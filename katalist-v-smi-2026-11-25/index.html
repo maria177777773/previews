@@ -461,6 +461,10 @@ html body .ccc-ov .ccl-sys,html body .ccc-ov .ccl-card.ask{display:none!importan
 #smi .smi-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
  box-shadow:0 2px 10px rgba(10,10,10,.04);transition:transform .2s,box-shadow .2s}
 #smi .smi-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(10,10,10,.08)}
+#smi .smi-card{position:relative}
+#smi .smi-card h2 a::after{content:'';position:absolute;inset:0;z-index:1}
+#smi .smi-exp{position:relative;z-index:2}
+#smi .smi-card:hover h2 a{color:var(--g)}
 #smi .smi-card[hidden]{display:none}
 #smi .smi-img{display:block;aspect-ratio:16/10;background:#f2f4f9;overflow:hidden}
 #smi .smi-img img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover}
@@ -476,8 +480,8 @@ html body .ccc-ov .ccl-sys,html body .ccc-ov .ccl-card.ask{display:none!importan
 #smi .smi-more{margin-top:auto;display:inline-flex;align-items:center;gap:10px;font-family:var(--h);font-size:18px;font-weight:700;color:var(--g);text-decoration:none}
 #smi .smi-arr{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:2px solid var(--g);border-radius:50%;transition:transform .2s,background .2s}
 #smi .smi-arr svg{display:block}
-#smi .smi-more:hover .smi-arr{transform:translateX(4px);background:var(--g)}
-#smi .smi-more:hover .smi-arr path{stroke:#fff}
+#smi .smi-card:hover .smi-arr{transform:translateX(4px);background:var(--g)}
+#smi .smi-card:hover .smi-arr path{stroke:#fff}
 @media (max-width:980px){#smi .smi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){#smi .smi-wrap{padding:40px 16px 90px}#smi .smi-grid{grid-template-columns:1fr}#smi .smi-lead{font-size:18px}
 }
@@ -1933,7 +1937,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
         opacity: 0;
         pointer-events: none;
     }
-</style> <!-- HTML разметка чатбота --> <div class="catalyst-chatbot-overlay" id="catalystChatbotOverlay"></div> <div class="catalyst-chatbot-popup" id="catalystChatbotPopup"> <!-- Шапка --> <div class="catalyst-chatbot-header"> <div class="catalyst-chatbot-header-top"> <div class="catalyst-chatbot-header-left"> <img src="" class="catalyst-chatbot-logo" id="catalystChatbotLogo" alt="Каталист" style="display:none;"> <div class="catalyst-chatbot-title" role="heading" aria-level="2" style="font-weight:800">Обсудим проект?</div> </div> <button type="button" class="catalyst-chatbot-close" id="catalystChatbotClose" aria-label="Закрыть">&times;</button> </div> <div class="catalyst-chatbot-contacts" id="catalystChatbotContacts"></div> </div> <!-- Сообщения --> <div class="catalyst-chatbot-messages" id="catalystChatbotMessages"> </div> <!-- Поле ввода --> <div class="catalyst-chatbot-input-area"> <div class="catalyst-chatbot-input-wrapper"> <input type="text" class="catalyst-chatbot-input" id="catalystChatbotInput" placeholder="Введите сообщение..." disabled> <button type="button" class="catalyst-chatbot-send" id="catalystChatbotSend" disabled> <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> </button> </div> </div> <!-- Футер --> <div class="catalyst-chatbot-footer" id="catalystChatbotFooter"></div> <!-- Скрытое видео для предзагрузки --> <video class="catalyst-chatbot-preload-video" id="catalystChatbotPreloadVideo" preload="auto" muted playsinline></video> </div>  <!-- nominify end --> </div> </div> </div> </div> </header> <!--/header--> <div id="smi-rec" class="r t-rec"><section id="smi" aria-labelledby="smi-h1"><div class="smi-wrap">
+</style> <!-- HTML разметка чатбота --> <div class="catalyst-chatbot-overlay" id="catalystChatbotOverlay"></div> <div class="catalyst-chatbot-popup" id="catalystChatbotPopup"> <!-- Шапка --> <div class="catalyst-chatbot-header"> <div class="catalyst-chatbot-header-top"> <div class="catalyst-chatbot-header-left"> <img src="" class="catalyst-chatbot-logo" id="catalystChatbotLogo" alt="Каталист" style="display:none;"> <div class="catalyst-chatbot-title" role="heading" aria-level="2" style="font-weight:800">Обсудим проект?</div> </div> <button type="button" class="catalyst-chatbot-close" id="catalystChatbotClose" aria-label="Закрыть">&times;</button> </div> <div class="catalyst-chatbot-contacts" id="catalystChatbotContacts"></div> </div> <!-- Сообщения --> <div class="catalyst-chatbot-messages" id="catalystChatbotMessages"> </div> <!-- Поле ввода --> <div class="catalyst-chatbot-input-area"> <div class="catalyst-chatbot-input-wrapper"> <input type="text" class="catalyst-chatbot-input" id="catalystChatbotInput" placeholder="Введите сообщение..." disabled> <button type="button" class="catalyst-chatbot-send" id="catalystChatbotSend" disabled> <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> </button> </div> </div> <!-- Футер --> <div class="catalyst-chatbot-footer" id="catalystChatbotFooter"></div> <!-- Скрытое видео для предзагрузки --> <video class="catalyst-chatbot-preload-video" id="catalystChatbotPreloadVideo" preload="auto" muted playsinline></video> </div>  <!-- nominify end --> </div> </div> </div> </div> </header> <!--/header--> <div id="smi-rec" class="r t-rec"><section id="smi" data-cc-skip aria-labelledby="smi-h1"><div class="smi-wrap">
 <nav class="smi-crumbs" aria-label="Хлебные крошки"><a href="https://catalystrussia.ru/">Главная</a> / <a href="https://catalystrussia.ru/about/">О компании</a> / Каталист в СМИ</nav>
 <h1 id="smi-h1">Каталист в <span class="gr">СМИ</span></h1>
 <p class="smi-lead">Статьи, интервью и колонки о компании Каталист в деловых и отраслевых изданиях. Мария Варламова и Ирек Мансуров пишут о тимбилдингах, корпоративах и бюджетах ивентов. Сначала публикации в деловых и отраслевых СМИ, ниже материалы на блог-площадках.</p>
@@ -2015,10 +2019,11 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
    Причина бага: общий загрузчик сайта (_lead.js, обработчик «CTA в бот») слушает click на document в фазе capture и открывает окно
    «Заказать тимбилдинг» для любой ссылки, в тексте которой есть «сколько стоит», «рассчитать стоимость», «заказать КП» и т.п.
    В заголовках публикаций такие слова бывают («Сколько стоит корпоратив…»). Обработчик на самом #smi в фазе bubble опаздывает.
-   Поэтому слушаем window в фазе capture (она раньше document) и гасим дальнейшее всплытие только для ссылок внутри #smi.
+   Основная правка в _lead.js: он пропускает всё внутри [data-cc-skip] и ставит window.__ccSkip (патч patches.lead, уезжает вместе с /smi/).
+   Пока _lead.js на сайте старый (превью грузит живой), работает страховка: слушаем window в фазе capture (она раньше document) и гасим дальнейшее всплытие только для ссылок внутри #smi.
    preventDefault не вызываем: сама ссылка открывается в новой вкладке как обычно. */
 (function(){var s=document.getElementById('smi');if(!s)return;
-window.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&s.contains(a))e.stopPropagation();},true);})();
+window.addEventListener('click',function(e){if(window.__ccSkip)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(a&&s.contains(a))e.stopPropagation();},true);})();
 </script>
 <div id="rec550200401" class="r t-rec" style=" " data-record-type="215"> <a name="contacts" style="font-size:0;"></a> </div> <!--SHARED:contacts--><section class="ctc ctc-vt" id="contacts" aria-labelledby="ctc-h">
 <style>
