@@ -1,0 +1,1487 @@
+<?xml version='1.0' encoding='utf-8'?>
+<yml_catalog date="2026-11-28 23:00">
+  <shop>
+    <name>Прокат Столица</name>
+    <company>Прокат Столица</company>
+    <url>https://prokat-stolitsa.ru/</url>
+    <currencies>
+      <currency id="RUB" rate="1" />
+    </currencies>
+    <categories>
+      <category id="1">Фотозоны и пресс-воллы</category>
+      <category id="2">Шатры, тенты, беседки</category>
+      <category id="3">Сцены, подиумы, подмостки</category>
+      <category id="4">Звук</category>
+      <category id="5">Фотобудки</category>
+      <category id="6">Столы банкетные, фуршетные, коктейльные</category>
+      <category id="7">Барные стулья и барная мебель</category>
+      <category id="8">Мягкая мебель: диваны, пуфы, кресла</category>
+      <category id="9">Тиры, спорт, силовые и ярмарочные</category>
+      <category id="11">Свет и спецэффекты</category>
+      <category id="12">Декор и неон</category>
+      <category id="13">Батуты и надувные</category>
+      <category id="15">Мебель (прочая)</category>
+    </categories>
+    <offers>
+      <offer id="PS84aa3843" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/dekorativnaya-derevyannaya-fotozona/</url>
+        <price>8000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/dekorativnaya-derevyannaya-fotozona.jpg</picture>
+        <name>Декоративная деревянная фотозона</name>
+        <description>Прокат декоративной деревянной фотозоны Деревянная фотозона создаст романтичную атмосферу для вашей фотосессии. Она выполнена из качественных натуральных материалов, которые являются безопасными.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS6694f9ac" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-iz-gipsovyh-figur/</url>
+        <price>8500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-iz-gipsovyh-figur-2023-1.jpg</picture>
+        <name>Фотозона из гипсовых фигур</name>
+        <description>Прокат фотозоны с гипсовыми фигурами "Кто я? Для чего мы живём? Какого моё предназначение?" - частые философские вопросы, возникающие в мыслях каждого человека.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc0f1753a" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/cvetochnaya-svadebnaya-arka/</url>
+        <price>9000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/45883/fotozona_67.jpg</picture>
+        <name>Цветочная свадебная арка</name>
+        <description>Прокат цветочной свадебной арки Цветочная арка - это оригинальное и необходимое украшение на любой свадьбе! Цветы символизируют любовь, радость, доброту, и являются символом счастья. Конструкция свадебной арки выполнена из прочного металла.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSd085140c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-dlya-floristiki-rhombus/</url>
+        <price>10000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-dlya-floristiki-rhombus.jpg</picture>
+        <name>Фотозона для флористики Rhombus</name>
+        <description>Фотозона Rhombus представляет собой металлическую конструкцию, которая служит изящной основой для создания великолепных флористических композиций.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS0a48a9f4" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-mafiya/</url>
+        <price>13000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/photozona-mafiya-art-2024-new-1.jpg</picture>
+        <name>Фотозона Мафия</name>
+        <description>Предлагаем вам возможность создать незабываемую атмосферу и запечатлеть яркие моменты в стиле западного криминала прямо на вашем празднике, корпоративе или любом другом мероприятии. Что включает в себя наша фотозона «Мафия»?</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS9766857b" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-polaroid/</url>
+        <price>15000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-polaroid-art-2023-4.jpg</picture>
+        <name>Фотозона Полароид</name>
+        <description>Фотозона фоторамка в аренду Фотозона «Полароид» - это отличное решение для проведения яркого и незабываемого мероприятия. Конструкция представляет собой увеличенную фотографию полароида, в которой каждый гость может сделать оригинальный снимок.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSaa085730" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-skazochnaya-arka/</url>
+        <price>19000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/skazochnaya-arka-art-2024-new-1.jpg</picture>
+        <name>Фотозона Сказочная арка</name>
+        <description>Новогодняя фотозона «Сказочная арка» напрокат Представьте, как волшебно преобразится ваше мероприятие с нашей сказочной фотозоной! Мы предлагаем в аренду уникальную композицию, которая создаст атмосферу зимней сказки и подарит гостям незабываемые впечатления.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSd0b625de" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-cirk/</url>
+        <price>20000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-retro-circus-round-art-2024-new-1.jpg</picture>
+        <name>Фотозона Цирк</name>
+        <description>Аренда фотозоны «Цирк» на мероприятие Хотите добавить ярких красок и веселья вашему мероприятию? Предлагаем вам уникальную фотозону «Цирк», которая перенесет ваших гостей в атмосферу волшебства и детской радости.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS97720f78" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-iz-folgi/</url>
+        <price>26000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona_iz_folgi-2024-11.jpg</picture>
+        <name>Фотозона из фольги</name>
+        <description>Фотозона из фольги - это декоративное место, оформленное с использованием фольги и других блестящих материалов, предназначенное для создания эффектных фотографий. Фольга обладает уникальным свойством отражать свет, создавая потрясающие визуальные эффекты.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS0d16ae75" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-8-marta/</url>
+        <price>27000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-8-marta-2025-14.jpg</picture>
+        <name>Фотозона 8 марта</name>
+        <description>8 марта - это особенный день. Создание уютной и праздничной атмосферы помогает подчеркнуть значимость этого праздника. Фотозона 8 марта в аренду станет изюминкой вашего мероприятия, добавив ему изысканности и шарма.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSda87e57e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-black-steel/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-black-steel-2025-11.jpg</picture>
+        <name>Фотозона «Black Steel»</name>
+        <description>Мечтаете о месте, где можно сделать яркие и незабываемые снимки? Фотозона Black Steel - это идеальный вариант, который мы можем доставить прямо к вам на мероприятие или в офис.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSa79b84d5" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-serdechki/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-serdechki-foto-1.jpg</picture>
+        <name>Фотозона «Сердечки»</name>
+        <description>Фотозона «Сердечки» с сухим бассейном стала невероятно популярной в последние годы. Это не просто декорация, а настоящий магнит для гостей и участников мероприятий.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS10a7211b" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-iz-folgirovannyh-sharov/</url>
+        <price>29000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-iz-folgirovannyh-sharov-2025-11.jpg</picture>
+        <name>Фотозона из фольгированных шаров</name>
+        <description>Фотозона - это специально оформленное место на вашем мероприятии, предназначенное для создания ярких и незабываемых фотографий. В наши дни фотозоны становятся неотъемлемой частью любого праздника.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSe1fb51fa" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-disko/</url>
+        <price>32000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozone-disko-mayami-new-ng-8.jpg</picture>
+        <name>Фотозона «Диско»</name>
+        <description>Аренда фотозоны в стиле Диско Запускайте диско шар, ведь яркий и веселый стиль диско 90-х годов вернулся в нашей новой тематической фотозоне!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSaa80ecf9" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-23-fevralya/</url>
+        <price>33000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/45832/i675_whatsapp_image_2019-01-24_at_13.16.30.jpeg</picture>
+        <name>Фотозона 23 февраля</name>
+        <description>Совершенно верно, оригинальный подарок всегда приносит больше радости и удовольствия. И наша военная выездная фотозона идеально подходит для подарка к 23 Февраля.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS11865870" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-kosmos/</url>
+        <price>33000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-kosmos-2024-1.jpg</picture>
+        <name>Фотозона «Космос»</name>
+        <description>Фотозона «Космос» напрокат Фотозона «Космос» погрузит вас в мир космических приключений! Задник размером 3х2.4 метра перенесет вас в бескрайнее пространство, полное мерцающих звезд.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS1074a9ed" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-russkiy-senoval/</url>
+        <price>33000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-russkiy-senoval-gallery-2024-3.jpg</picture>
+        <name>Фотозона «Русский сеновал»</name>
+        <description>Вы когда-нибудь мечтали окунуться в атмосферу старинной русской деревни, почувствовать тепло деревенского уюта и сделать незабываемые фотографии? Фотозона 'Русский сеновал' - это ваш шанс открыть двери в прошлое и подарить гостям незабываемые впечатления.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS4fab425d" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-na-9-maya-ugolok-pamyati/</url>
+        <price>33000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona_1.jpg</picture>
+        <name>Фотозона на 9 мая «Уголок памяти»</name>
+        <description>Устраиваете мероприятие на 9 мая? Хотите добавить событию нечто действительно потрясающее? Тогда обратите внимание на нашу фотозону. Здесь вы найдете потрясающие военные декорации, включающие в себя элементы времен Второй Мировой войны.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS22acf008" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-nezhnost/</url>
+        <price>35000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-nezhnost-art-2024-new-4.jpg</picture>
+        <name>Фотозона «Нежность»</name>
+        <description>Мечтаете добавить неповторимый шарм вашему свадебному торжеству, корпоративному событию или вечеринке? Наша фотозона «Нежность» - идеальное решение для тех, кто ценит красоту в деталях.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS4cebc2ec" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-getsbi/</url>
+        <price>36000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-getsbi-fotogalereya-2024-3.jpg</picture>
+        <name>Фотозона «Гэтсби»</name>
+        <description>Ваше мероприятие станет неповторимым благодаря атмосфере роскоши и элегантности, которую приносит Фотозона «Гэтсби». Мы предлагаем в аренду уникальное оформление, вдохновленное стилем эпохи Великого Гэтсби.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS754f7429" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-telefonnaya-budka/</url>
+        <price>37000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/telefon-budka-foto-5.jpg</picture>
+        <name>Фотозона «Телефонная будка»</name>
+        <description>Телефонная будка - это не просто интересный декор, а настоящий портал в прошлое. Она выполнена дерева и оснащена телефоном прошлых лет, что придает ей особую атмосферу.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS3b8a935e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-pit-stop/</url>
+        <price>37000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-pit-sto-art-2023-gal-1.jpg</picture>
+        <name>Фотозона Пит-стоп</name>
+        <description>Фотозона Пит-стоп напрокат Мы предлагаем вам возможность создать уникальные и запоминающиеся фотографии, которые запечатают вашу радость, веселье и любовь.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSe3f4b576" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-lyubov/</url>
+        <price>38000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-love-new-art-2025-1.jpg</picture>
+        <name>Фотозона «Любовь»</name>
+        <description>Аренда фотозоны «Любовь» Невероятно популярная в 1990-х годах сладкая жвачка "Любовь..." давно стала культовой частью поп-культуры. Фотостена смоделирована по образцу обертки всем известной жвачки, и станет отличным ярким фоном для романтичной фотосессии.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS39c6b152" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-francuzskiy-dvorik/</url>
+        <price>38000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-francuzskiy-dvorik-6.jpg</picture>
+        <name>Фотозона «Французский дворик»</name>
+        <description>Фотозона Французский дворик в аренду Фотозона «Французский дворик» - это отличный выбор для создания уютной атмосферы на вашем мероприятии.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS695b8670" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-serdce-iz-tkani/</url>
+        <price>40000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/dsd.jpg</picture>
+        <name>Фотозона Сердце из ткани</name>
+        <description>Фотозона "Сердце из ткани" - это идеальное решение для создания незабываемых фотографий на вашем мероприятии. Благодаря своей уникальности и элегантности, эта декорация становится центром внимания и дарит гостям волшебные впечатления.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb1544a4b" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-gender-pati/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-gender-pati-foto-2024-3.jpg</picture>
+        <name>Фотозона «Гендер-пати»</name>
+        <description>Ждете момента когда узнаете пол вашего малыша? Или, быть может, вы просто хотите создать веселую и запоминающуюся атмосферу на вашем мероприятии? Наша фотозона «Гендер-пати» - идеальное решение для вас!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS651b80e1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-russkiy-stil/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-russkiy-stil-2024-1_2.jpg</picture>
+        <name>Фотозона «Русский стиль»</name>
+        <description>Добавьте яркости и оригинальности вашему мероприятию с помощью наших услуг аренды фотозоны «Русский стиль»! Наша фотозона вдохновлена уникальным русским наследием и обещает создать незабываемые воспоминания для вас и ваших гостей.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5d7e5580" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-staryy-gorod/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-staryy-gorod-1.jpg</picture>
+        <name>Фотозона «Старый город»</name>
+        <description>Фотозона Старый город в аренду Предлагаем вашему вниманию фотозону «Старый город» в аренду на ваше мероприятие. В комплектацию входит тематический баннер, украшенный цветами белый мостик и горящий фонарь.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS2e5363bd" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-kukolka/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/photozona-barbie-art-2023-4.jpg</picture>
+        <name>Фотозона Куколка</name>
+        <description>Аренда фотозоны «Куколка» Мы с радостью предлагаем вам уникальную услугу аренды фотозоны для вашего особого мероприятия. Фотозона "Куколка" - это не просто фон для фотографий, это настоящее волшебство, которое добавит в ваше событие немного магии и радости.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS421e4b80" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/cvetochnaya-stena-golubye-rozy/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-iz-tsvetov-2023-4_3_1.jpg</picture>
+        <name>Цветочная стена Голубые розы</name>
+        <description>Цветочная фотозона - это не просто декор, это настоящая возможность создать уникальную атмосферу на вашем празднеству.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSf6e643d5" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/cvetochnaya-stena-rozovye-rozy/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-iz-tsvetov-2023-6_2_1.jpg</picture>
+        <name>Цветочная стена Розовые розы</name>
+        <description>Цветочная фотозона - это специально оформленное место для фотографий, украшенное живыми или искусственными цветами. Она служит идеальным фоном для фотосессий, добавляя стиль и изысканность любому событию.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc7c70f5c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-pushistye-cvety/</url>
+        <price>44000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-pushistye-tsvety-art-2025-new-7.jpg</picture>
+        <name>Фотозона Пушистые цветы</name>
+        <description>Организуем волшебное пространство, наполненное огромными цветами с мягкими пушистыми лепестками. Каждый бутон словно сошел с иллюстраций волшебной сказки, где реальность переплетается с фантазией.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc75b9ce3" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-v-stile-lego-ai/</url>
+        <price>47000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/interaktiv-lego-ai-art-2025-new-3.jpg</picture>
+        <name>Фотозона в стиле Лего AI</name>
+        <description>Волшебство AI: теперь каждый может стать частью мира Lego Предлагаем аренду уникальной фотозоны «Lego AI» для различных мероприятий - от детских праздников до корпоративных вечеринок и тематических событий.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb84764b5" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-suhoy-basseyn-afisha/</url>
+        <price>47000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/60678/fotozona_suhoy_basseyn_afisha_36.jpg</picture>
+        <name>Фотозона сухой бассейн «Афиша»</name>
+        <description>Фотозона сухой бассейн «Афиша» на мероприятие Представляем вашему вниманию фотозону «Афиша» - яркое и запоминающееся решение для любого мероприятия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5ee62d3a" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/pryamaya-3h2-5-svetodiodnaya-fotozona/</url>
+        <price>48000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/58938/led_fotozona_4.jpg</picture>
+        <name>Прямая 3х2,5 светодиодная фотозона</name>
+        <description>Светодиодная фотозона - это инновационное решение для создания незабываемых фотографий на любом мероприятии. Это не просто место для снимков, а целый вихрь креатива, который сделает ваше событие уникальным и запоминающимся.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS8f7f9e0c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-grob-drakuly/</url>
+        <price>48000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/grob-drakuli-art-2024-new-3.jpg</picture>
+        <name>Фотозона «Гроб Дракулы»</name>
+        <description>Аренда фотозоны «Гроб Дракулы» Дорогие друзья, мы рады представить вам уникальное предложение в преддверии самого загадочного и волнующего праздника года - Хэллоуина!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSa695bc44" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-dinozavry/</url>
+        <price>49000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-dinozavry-komplekt-3-2024-3_1.jpg</picture>
+        <name>Фотозона «Динозавры»</name>
+        <description>Загляните в глубины времени и встретьте сказочное приключение на вашем мероприятии! Мы предлагаем вам уникальную услугу аренды фотозоны «Динозавры» - захватывающие путешествие опыт, который привнесет нотку динозавров в вашу вечеринку или праздник.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSd4ab8c15" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-boho/</url>
+        <price>49000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/photozona-boho-art-2023-new-1.jpg</picture>
+        <name>Фотозона Бохо</name>
+        <description>Аренда фотозоны в стиле Бохо Мы рады предложить вам уникальную возможность добавить неповторимый шарм и атмосферу стиля Бохо на вашем мероприятии.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS8434ed66" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/proekcionnaya-fotozona/</url>
+        <price>53000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/proekcionnaya-fotozona-foto-galereya-2024-1.jpg</picture>
+        <name>Проекционная фотозона</name>
+        <description>Аренда проекционной фотозоны на мероприятие - это отличная возможность заинтриговать и удивить своих гостей. Фотозона с проекцией создает яркие и неповторимые кадры, которые будут радовать вас и ваших гостей долгое время.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5ff09561" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-manekeny/</url>
+        <price>54000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-manekeny-2023-7.jpg</picture>
+        <name>Фотозона «Манекены»</name>
+        <description>Есть великое множество различных фотозон, выполненных в романтическом, веселом или даже колдовском стиле, но мы хотим вам предложить нечто интересное и необычное. Фотозона, выполненная в абстрактно футуристическом стиле с флером фантастики.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc113cb07" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-vostochnaya/</url>
+        <price>54000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/photozona-vostok-art-2024-new-3.jpg</picture>
+        <name>Фотозона Восточная</name>
+        <description>Фотозона «Восточная» - покои султана на вашем событии Окунитесь в атмосферу роскоши и загадочности Востока! Предлагаем вам арендовать фотозону «Восточная» - воплощение величественного шатра турецкого султана.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS69a08745" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-zerkalnaya-otkrytka/</url>
+        <price>56000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/55188/silver_mercury_2024_4.jpg</picture>
+        <name>Фотозона «Зеркальная открытка»</name>
+        <description>Зеркальная открытка - это уникальный видеоинтерактив, который позволяет гостям оставлять персональные сообщения и рисунки на специальном зеркале.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS3686afc7" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-disko-shar/</url>
+        <price>59000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-disko-shary-art-2024-5.jpg</picture>
+        <name>Фотозона Диско-шар</name>
+        <description>Хотите привнести немного магии диско-эпохи на ваше мероприятие? Мы предлагаем вам уникальную возможность аренды фотозоны « Дискошар » , которая превратит любое событие в настоящую вечеринку под открытым небом!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS4d765eaa" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/pryamaya-4h2-5-svetodiodnaya-fotozona/</url>
+        <price>64000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/58943/led_fotozona_6.jpg</picture>
+        <name>Прямая 4х2,5 светодиодная фотозона</name>
+        <description>Светодиодная фотозона - это идеальное решение для тех, кто хочет сделать каждое фото особенным. Она не только создает изысканное освещение, но и добавляет волшебство и креативность в любое мероприятие.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb4e5ac3e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/pryamaya-4h3-svetodiodnaya-fotozona/</url>
+        <price>76000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/58944/led_fotozona_7.jpg</picture>
+        <name>Прямая 4х3 светодиодная фотозона</name>
+        <description>Прямая 4х3 светодиодная фотозона послужит отличным фоном для ярких и запоминающихся фотосессий на вашем мероприятии! Средние размеры стенда позволят комфортно разместиться в кадре 2-3 гостям, и оставят достаточно места для вашего логотипа.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS40739791" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/uglovaya-2-5h2-5-svetodiodnaya-fotozona/</url>
+        <price>79000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/58947/svetodiodnaya_fotozona_11.jpg</picture>
+        <name>Угловая 2,5х2,5 светодиодная фотозона</name>
+        <description>Фотозоны уже давно стали неотъемлемой частью современных мероприятий. Но наша угловая светодиодная фотозона выводит этот тренд на новый уровень.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS63abfc53" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/uglovaya-3h2-5-svetodiodnaya-fotozona/</url>
+        <price>95000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/58948/led_fotozona_1.jpg</picture>
+        <name>Угловая 3х2,5 светодиодная фотозона</name>
+        <description>Светодиодная фотозона - это современное решение для создания ярких и запоминающихся моментов на вашем мероприятии. Она представляет собой конструкцию, украшенную светодиодами, которые могут менять цвет и интенсивность освещения.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS410b088e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotozony-i-press-volly/fotozona-krasnye-fonariki/</url>
+        <price>118000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>1</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotozona-krasnye-fonariki-art-2026-1-1.jpg</picture>
+        <name>Фотозона «Красные фонарики»</name>
+        <description>Аренда фотозоны с китайскими красными фанариками Фотозона «Красные фонарики» - это эффектное декоративное решение для мероприятий, которое сразу притягивает внимание гостей и создает атмосферу праздника.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc8501655" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/tent-bystrovozvodimyy-2h2/</url>
+        <price>6000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/whatsapp-image-2024-05-09-at-120350.jpeg</picture>
+        <name>Тент быстровозводимый 2х2</name>
+        <description>Прокат мобильного тента площадью 4 кв. м. Быстровозводимый тент 2х2 метра - ваш надежный компаньон на мероприятиях! Соберите его всего за несколько минут и наслаждайтесь комфортным пространством для отдыха или работы на свежем воздухе.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7481e0a7" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-pagoda-2h2/</url>
+        <price>7000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shater-pagoda-2x2-2024-4.jpg</picture>
+        <name>Шатёр Пагода 2х2</name>
+        <description>Шатер Пагода 2х2 - уникальное решение для тех, кто хочет сделать свое мероприятие незабываемым.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS74350582" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/tent-bystrovozvodimyy-3h3/</url>
+        <price>9000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fdgdf.jpg</picture>
+        <name>Тент быстровозводимый 3х3</name>
+        <description>Аренда мобильного тента площадью 9 кв. м. Требуется арендовать шатер размером 3х3 метра на некоторое мероприятие в ближайшее время? Обращайтесь к нам!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7e9d3cb0" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/tent-bystrovozvodimyy-4h4/</url>
+        <price>10000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/tent-bystrovozvodimyy-4x4-2024-1.jpg</picture>
+        <name>Тент быстровозводимый 4х4</name>
+        <description>Мобильный тент площадью 16 кв. м. на мероприятие Добро пожаловать на самое быстрое мероприятие года, благодаря нашему тенту быстрого монтажа 4x4!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS2682de9a" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-pagoda-4h4/</url>
+        <price>10000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/den-indii-7.jpg</picture>
+        <name>Шатёр Пагода 4х4</name>
+        <description>Шатер Пагода 4x4 - это уникальная быстровозводимая конструкция, которая, благодаря своей конусной крыше, привлекает внимание и выделяется среди других шатров.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS1a05218e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/tent-bystrovozvodimyy-3h4-5/</url>
+        <price>11000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/tent-bystrovozvodimyy-3x45-2024-2.jpg</picture>
+        <name>Тент быстровозводимый 3х4,5</name>
+        <description>Прокат мобильного тента площадью 13 кв. м. Вы хотите устроить феерическое мероприятие на свежем воздухе, но боитесь плохой погоды? Не переживайте! Наш быстровозводимый тент размером 3x4,5 поможет вам создать уютную и защищенную зону в любых условиях.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS9b2cdc3b" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-4h3-metallik/</url>
+        <price>11000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-4h3-metallik-2024-5.jpg</picture>
+        <name>Шатёр Односкатный из ферм 4х3 Металлик</name>
+        <description>Планируете незабываемое мероприятие под открытым небом? Позвольте нам сделать ваше событие по-настоящему впечатляющим! Мы рады предложить вам аренду нашего односкатного шатра из ферм 4х3 металлической конструкции.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5d1d6d39" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/tent-bystrovozvodimyy-4h6/</url>
+        <price>13000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/tent-bystrovozvodimyy-4x6-2024-1.jpg</picture>
+        <name>Тент быстровозводимый 4х6</name>
+        <description>Представьте картину: зеленые поляны, голубое небо и ваше мероприятие, которое в мгновение ока находит свое уютное место под солнцем. Как? Все благодаря нашему быстровозводимому тенту размером 4х6 метров. Этот тент - легкость и универсальность в одном флаконе.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5f3431bd" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/arka-shater/</url>
+        <price>17000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shater-arka-s-zhivymi-czvetami1.jpg</picture>
+        <name>Арка-шатёр</name>
+        <description>Вы планируете выездное мероприятие и хотите удивить гостей уникальным декором? Тогда обратите внимание на наш шатер-арку, ведь это то, что вам нужно! Такой элемент декора сочетает в себе изысканность и неповторимый шик.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSebd2fff4" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-6h4-metallik/</url>
+        <price>22000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-6h4-metallik-2024-4.jpg</picture>
+        <name>Шатёр Односкатный из ферм 6х4 Металлик</name>
+        <description>Планируете мероприятие под открытым небом? Создайте незабываемую атмосферу с нашим односкатным шатром из ферм 6х4 металлик! Наша компания предлагает услуги аренды высококачественных шатров, и наш односкатный шатёр - идеальное решение для вашего мероприятия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS9238f003" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-dvuskatnyy-iz-ferm-6h4-metallik/</url>
+        <price>24000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-dvuskatnyy-iz-ferm-6h4-metallik-2024-5.jpg</picture>
+        <name>Шатёр Двускатный из ферм 6х4 Металлик</name>
+        <description>Загляните в будущее вашего мероприятия с элегантным и практичным решением от нас - аренда двускатного шатра из ферм размером 6х4 метра.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7ce079b8" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-dvuskatnyy-iz-ferm-6h4-chernyy/</url>
+        <price>29000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-dvuskatnyy-iz-ferm-6h4-chyornyy-2024-5.jpg</picture>
+        <name>Шатёр Двускатный из ферм 6х4 Черный</name>
+        <description>Мы предлагаем услуги аренды шатров для вашего мероприятия. Если вам нужен элегантный и практичный шатёр для создания атмосферы уюта и комфорта, то наш двускатный шатёр из ферм размером 6х4 метра в классическом черном цвете идеально подойдет для вашего случая.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSfce4e7a0" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-4h3-chernyy/</url>
+        <price>29000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-4h3-chyornaya-2024-5.jpg</picture>
+        <name>Шатёр Односкатный из ферм 4х3 Черный</name>
+        <description>Вы ищете идеальное решение для проведения вашего мероприятия на открытом воздухе? Мы предлагаем вам шатёр односкатный из ферм 4x3 метра в классическом черном цвете!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS375bf721" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-sfera-6x6/</url>
+        <price>35000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shater-sfera-d6-finale-2.jpg</picture>
+        <name>Шатёр сфера 6x6</name>
+        <description>Шатер сфера 6x6 - это идеальное решение для организации праздников, как летом, так и зимой. Благодаря высоким потолкам и прозрачным окнам, он создает ощущение простора и свободы. Заинтересованы в нестандартных решениях?</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS46ad9293" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-6h4-chernyy/</url>
+        <price>39000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-6h4-chyornaya-2024-4.jpg</picture>
+        <name>Шатёр Односкатный из ферм 6х4 Черный</name>
+        <description>Вы ищете что-то особенное для вашего события под открытым небом? Наше предложение - односкатный шатёр из ферм размером 6х4 метра в элегантном черном цвете.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS12e15cf1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-8h6-metallik/</url>
+        <price>44000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-8h6-metallik-2024-5.jpg</picture>
+        <name>Шатёр Односкатный из ферм 8х6 Металлик</name>
+        <description>Загляните в будущее вашего мероприятия с нашими услугами аренды шатра односкатного из ферм 8х6 металлик!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc620f603" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-dvuskatnyy-iz-ferm-8h6-metallik/</url>
+        <price>47000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-dvuskatnyy-iz-ferm-8h6-metallik-2024-4.jpg</picture>
+        <name>Шатёр Двускатный из ферм 8х6 Металлик</name>
+        <description>Загляните в будущее вашего мероприятия с нашими двускатными шатрами из ферм размером 8х6 метров! Мы предлагаем широкий выбор услуг аренды, чтобы сделать ваше событие незабываемым и комфортным для всех гостей.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSe17e46b4" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-tonnelnyy-iz-ferm-10h8-metallik/</url>
+        <price>47000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-tonnelnyy-iz-fermy-10h8-metallik-2024-4.jpg</picture>
+        <name>Шатёр Тоннельный из ферм 10х8 Металлик</name>
+        <description>Загляните в мир возможностей с нашей услугой аренды шатров тоннельного типа!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS1ede0bf1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-tonnelnyy-iz-ferm-8h6-chernyy/</url>
+        <price>49000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-tonnelnyy-iz-fermy-8h6-chyornyy-2024-5.jpg</picture>
+        <name>Шатёр Тоннельный из ферм 8х6 Черный</name>
+        <description>Приглашаем вас сделать ваше мероприятие незабываемым с помощью наших шатров тоннелей премиум-класса! У нас в аренде шатёр «Тоннельный из фермы 8x6 Чёрный», который подчеркнёт стиль вашего мероприятия и создаст комфортное пространство для гостей.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5544cc59" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/yarmarochnyy-domik-v-russkom-stile/</url>
+        <price>49000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/36585/yarm_domik_v_rus_stile_3.jpg</picture>
+        <name>Ярмарочный домик в русском стиле</name>
+        <description>Ярмарочный домик в русском стиле напрокат Яркий и практичный ярмарочный домик великолепно подойдет для организации выставок, презентаций, продажи хенд-мейда, а также реализации горячего питания.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS368bf3da" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-8h6-chernyy/</url>
+        <price>52000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-8h6-chyornyy-2024-4.jpg</picture>
+        <name>Шатёр Односкатный из ферм 8х6 Черный</name>
+        <description>Загляните в будущее с нашими односкатными шатрами! Мы предлагаем услуги аренды шатров, которые превратят ваше мероприятие в незабываемое событие. Наши шатры имеют фермы из прочных материалов, обеспечивая надежность и безопасность вашего мероприятия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb6c062f0" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-dvuskatnyy-iz-ferm-8h6-chernyy/</url>
+        <price>53000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-dvuskatnyy-iz-ferm-8h6-chyornyy-2024-4.jpg</picture>
+        <name>Шатёр Двускатный из ферм 8х6 Черный</name>
+        <description>Превратите своё мероприятие в незабываемое событие благодаря нашим услугам аренды шатра! Мы рады предложить вам шатёр двускатный из ферм размером 8х6 метров в стильном черном исполнении.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS111ce2fb" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-10h8-chernyy/</url>
+        <price>63000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-10h8-chyornaya-2024-5.jpg</picture>
+        <name>Шатёр Односкатный из ферм 10х8 Черный</name>
+        <description>Планируете важное событие под открытым небом? Мы предлагаем вам идеальное решение - аренду односкатного шатра из ферм размером 10х8 метров в элегантном черном цвете.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS070e2f79" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-tonnelnyy-iz-ferm-12h10-metallik/</url>
+        <price>65000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-tonnelnyy-iz-fermy-12h10-metallik-2024-5.jpg</picture>
+        <name>Шатёр Тоннельный из ферм 12х10 Металлик</name>
+        <description>Mы рады предложить вам самые надежные и функциональные услуги аренды шатра тоннеля. Идеальное решение для вашего мероприятия!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS80d6e52c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-10h8-metallik/</url>
+        <price>73000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-10h8-metallik-2024-5.jpg</picture>
+        <name>Шатёр Односкатный из ферм 10х8 Металлик</name>
+        <description>Загляните в будущее вашего мероприятия с элегантным и практичным решением от нас - аренда односкатных шатров из ферм размером 10х8 метров.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSde6edf16" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-sfera-9x9/</url>
+        <price>76000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shater-sfera-d9-finale-4.jpg</picture>
+        <name>Шатёр сфера 9x9</name>
+        <description>Шатер сфера 9x9 - идеальное решение для проведения мероприятий любого типа. Уникальная форма шатра, которая напоминает сферу, привлекает внимание и создает особую атмосферу.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7658b9ad" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-dvuskatnyy-iz-ferm-10h8-metallik/</url>
+        <price>78000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-dvuskatnyy-iz-ferm-10h8-metallik-2024-4.jpg</picture>
+        <name>Шатёр Двускатный из ферм 10х8 Металлик</name>
+        <description>Шатер двускатный из ферм 10х8 Металлик - идеальное решение для вашего мероприятия! Мы рады предложить вам услуги аренды этого уникального и функционального шатра, который станет идеальным пространством для любого мероприятия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSf913fc47" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-tonnelnyy-iz-ferm-12h10-chernyy/</url>
+        <price>78000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-tonnelnyy-iz-fermy-12h10-chyornyy-2024-4.jpg</picture>
+        <name>Шатёр Тоннельный из ферм 12х10 Черный</name>
+        <description>Загляните в мир элегантности и практичности с нашими услугами аренды Шатёра Тоннельного из фермы размером 12х10 в цвете Чёрном. Наш шатёр станет неотъемлемой частью вашего мероприятия, придавая ему неповторимый шарм и защищая гостей от любых погодных условий.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb8e5bca6" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-odnoskatnyy-iz-ferm-12h10-metallik/</url>
+        <price>110000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shatyor-odnoskatnyy-iz-ferm-12h10-metallik-2024-4.jpg</picture>
+        <name>Шатёр Односкатный из ферм 12х10 Металлик</name>
+        <description>Добро пожаловать в мир незабываемых мероприятий с нашими шатрами односкатными из ферм размером 12х10 металлик! Вы ищете идеальное место для своего мероприятия под открытым небом?</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS76b49d8f" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/shatry-tenty-besedki/shater-sfera-12x12/</url>
+        <price>134000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>2</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/shater-sfera-d12-finale-2.jpg</picture>
+        <name>Шатёр сфера 12x12</name>
+        <description>Купольный шатер 113м для мероприятий Шатер сфера 12x12 - прекрасный выбор для тех, кто желает сделать праздник запоминающимся, а фотоснимки эффектными. Арендовать домик можно, если планируется проведение торжества в кругу семьи, банкета глэмпинга, выставки.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSe218cecc" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/das-audio-vantec-15a-akusticheskaya-sistema-aktivnaya/</url>
+        <price>3000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/das-audio-vantec-15a-new-toto-1.jpg</picture>
+        <name>DAS Audio VANTEC-15A Акустическая система активная</name>
+        <description>Дас Аудио Вантек 15А - один из немногих в нашем прокате звуковой монитор, способный принимать сигнал от мобильных телефонов, планшетов и других гаджетов без проводов - по bluetooth!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSd85e0225" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/scena-iz-ferm-6h4/</url>
+        <price>27000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/scena-1-1-art-2025-new-2.jpg</picture>
+        <name>Сцена из ферм 6х4</name>
+        <description>Широкий ассортимент различных сцен любого размера в наличии по низким ценам.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS10289e3e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/naduvnaya-scena-rakushka-trikolor-9x4-5x4-5-m/</url>
+        <price>36000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/naduvnaya-sczena-rakushka-trikolor-9kh45kh45-m1.jpg</picture>
+        <name>Надувная сцена ракушка «Триколор» 9x4,5x4,5 м</name>
+        <description>Предоставим надувную сцену ракушка «Триколор» 9х4,5х4,5 м для организации мероприятия любого масштаба и формата. Аренда надувной сцены позволит провести интересные события на открытом воздухе.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS3769decf" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/odnoskatnaya-scena-4h3-metallik/</url>
+        <price>40000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59086/scena_odnoskatnaya_4h3_metallik_ava.jpg</picture>
+        <name>Односкатная сцена 4х3 металлик</name>
+        <description>Услуги проката сцены "Односкатная" 4х3 металлик - это идеальное решение для организации мероприятий любого масштаба. Сцена имеет уникальный дизайн и легкую конструкцию, что делает ее простой в установке и удобной в использовании.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSaf69e191" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/dvuskatnaya-scena-6h4-metallik/</url>
+        <price>49000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/54615/sczena_6x4_m_ava.jpg</picture>
+        <name>Двускатная сцена 6х4 металлик</name>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS3764024e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/arochnaya-scena-6h4-metallik/</url>
+        <price>59000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59089/scena_arochnaya_6h4_metallik_ava.jpg</picture>
+        <name>Арочная сцена 6х4 металлик</name>
+        <description>Прокат сцены "Арочная" 6х4 металлик - это уникальное предложение для организации мероприятий любого масштаба. Эта сцена имеет уникальный арочный дизайн, который придаст вашему мероприятию особую изысканность и оригинальность.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS4505c5df" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/dvuskatnaya-scena-8h6-metallik/</url>
+        <price>70000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59093/scena_dvuskatnaya_8h6_metallik_ava.jpg</picture>
+        <name>Двускатная сцена 8х6 металлик</name>
+        <description>Хотите сделать ваше мероприятие по-настоящему запоминающимся? Тогда вам стоит обратить внимание на услуги проката сцены "Двускатная" 8х6 металлик.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSbacf3aff" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/odnoskatnaya-scena-6h4-chernaya/</url>
+        <price>80000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59092/scena_odnoskatnaya_6h4_chernaya_ava.jpg</picture>
+        <name>Односкатная сцена 6х4 черная</name>
+        <description>Уникальное решение для вашего мероприятия - прокат сцены "Односкатная" 6х4 черная. Наша услуга предоставляет вам возможность быстро и легко создать пространство для различных выступлений и мероприятий.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS45cfbc73" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/dvuskatnaya-scena-10h8-m-metallik/</url>
+        <price>112000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59098/ccena_dvuskatnaya_10h8_metallik_ava.jpg</picture>
+        <name>Двускатная сцена 10х8 м металлик</name>
+        <description>Аренда двускатной сцены (10х8 м) дает возможность организовать выступления, концерты, представления и прочие подобные мероприятия в любом месте.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7e07283d" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/scena-arochnaya-10x8-metallik/</url>
+        <price>133000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/scena-arochnaya-10h8-metallik-2024-1.jpg</picture>
+        <name>Сцена Арочная 10x8 Металлик</name>
+        <description>Сцена “Арочная” 10х8 м металлик в аренду Наша компания предлагает в аренду сцену "Арочная" габаритами 10х8 метров. Эта сцена имеет стильный металлический цвет, который придаст вашему событию современный и выразительный вид.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSbf14fd33" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/scena-odnoskatnaya-10x8-metallik/</url>
+        <price>148000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/scena-odnoskatnaya-10h8-metallik-2024-1.jpg</picture>
+        <name>Сцена Односкатная 10x8 Металлик</name>
+        <description>Сцена “Односкатная” 10х8 м металлик в аренду Позвольте себе яркую и стильную Сцену 10х8 м "Односкатную" в металлическом цвете! Эта сцена идеально подходит для различных мероприятий, от концертов и фестивалей до корпоративных вечеринок и свадеб.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS68baccbe" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/arochnaya-scena-12h10-metallik/</url>
+        <price>160000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59110/scena_arochnaya_12h10_metallik_ava.jpg</picture>
+        <name>Арочная сцена 12х10 металлик</name>
+        <description>Прокат сцены "Арочная" 12х10 металлик - это уникальная возможность арендовать высококачественную и эстетичную сцену для проведения мероприятий любого масштаба.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSa9a20bfb" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/odnoskatnaya-scena-10h8-chernaya/</url>
+        <price>182000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59107/scena_10h8_odnoskatnaya_chernaya_ava.jpg</picture>
+        <name>Односкатная сцена 10х8 черная</name>
+        <description>Сцена 10х8 "Односкатная" черная - это надежное и удобное решение для организации концертов, выступлений, корпоративных мероприятий и шоу.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSa2793e88" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/arochnaya-scena-14h10-metallik/</url>
+        <price>194000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/59122/ccena_14h10_arochnaya_metallik_ava.jpg</picture>
+        <name>Арочная сцена 14х10 металлик</name>
+        <description>С нами ваше мероприятие станет оригинальным и незабываемым, благодаря уникальному дизайну и безопасности предоставляемых услуг.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS8fbf68c6" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/scena-dvuskatnaya-14x10-metallik/</url>
+        <price>225000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/scena-dvuskatnaya-14h10-metallik-2024-1.jpg</picture>
+        <name>Сцена двускатная 14x10 Металлик</name>
+        <description>Сцена “Двускатная” 14х10 м металлик в аренду У вас есть мероприятие, которое требует профессионального оборудования для создания незабываемой атмосферы? Тогда наша услуга проката сцены "Двускатная" 14х10 м металлик идеально подходит для вас!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc411f367" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/sceny-podiumy-podmostki/scena-dvuskatnaya-14x10-chernaya/</url>
+        <price>257000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>3</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/scena-dvuskatnaya-14h10-chyornaya-2024-1.jpg</picture>
+        <name>Сцена двускатная 14x10 Черная</name>
+        <description>Сцена “Двускатная” 14х10 м черная в аренду Наша услуга проката сцены "Двускатная" 14х10 черного цвета предоставляет возможность создать элегантную и функциональную площадку для проведения различных мероприятий.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSf52877be" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/aktivnaya-kolonka-s-radiomikrofonom/</url>
+        <price>3000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/aktivnaya-kolonka-s-radiomikrofonom-new-foto-6-1.jpg</picture>
+        <name>Активная колонка с радиомикрофоном</name>
+        <description>Мобильная акустическая система со встроенным усилителем, бумбокс-комбик в едином корпусе (реплика Sony), с неплохим радиомикрофоном. Легка в переноске, звучит намного лучше и чище большинства аналогов.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSfe95fc87" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/aktivnye-akkumulyatornye-kolonki-mivo-md-167/</url>
+        <price>3600</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/aktivnye-akkumulyatornye-kolonki-mivo-md-167-new-foto-3.jpg</picture>
+        <name>Активные аккумуляторные колонки mivo-md-167</name>
+        <description>Следующая ступень развития в области переносных акустических систем с цветомузыкальной панелью и парой радиомикрофонов, вставляющихся в специальные петли из прорезиненного материала. Легкий многофункциональный прибор с возможностью постановки на триногу.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS08000280" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/miksher-behringer-xr18/</url>
+        <price>3900</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/miksher-behringer-xr18-new-art-2025-2.jpg</picture>
+        <name>Микшер Behringer XR18</name>
+        <description>Behringer XR18 - компактный цифровой микшер в формате стейджбокса, полностью управляемый с планшета, компьютера или смартфона. Он объединяет мобильность, качественное звучание и широкие возможности аудиообработки, оставаясь при этом простым и удобным в работе.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSa7a6d1c1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/mikshernyy-pult-cifrovoy-mackie-dl1608/</url>
+        <price>4800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/mikshernyy-pult-tsifrovoy-mackie-dl1608-new-foto-6.jpg</picture>
+        <name>Микшерный пульт цифровой Mackie DL1608</name>
+        <description>Mackie DL1608 - это новая модель микшерной консоли, которая объединяет мобильность и функциональность iPad с мощью цифрового микшера. iPad удобно крепится прямо на микшере.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7272bd94" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/miksher-behringer-x32-compact/</url>
+        <price>5500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/audioboks-behringer-x32-compact-new-art-2025-1.jpg</picture>
+        <name>Микшер Behringer X32 Compact</name>
+        <description>Behringer X32 Compact - микшер, объединяющий возможности флагманского X32 с удобством уменьшенного корпуса. Он отлично подходит для гастрольных туров, инсталляций и различных мероприятий, где важны функциональность, мобильность и надёжность.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSd460ec52" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/kolonki-i-usilok-garmoniya-70m/</url>
+        <price>8500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/kolonki-i-usilok-garmoniya-70m-new-art-2025-1.jpg</picture>
+        <name>Колонки и усилок Гармония-70М</name>
+        <description>Высокие 3-динамиковые колонки с клетчатой сеткой советских времен 80-90-х годов неплохо смотрятся в качестве атмосферного реквизита на вечеринках в стиле "Мы из СССР", "Диско" и других ностальгических танцевальных программах.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSbef5e890" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/zvukovoy-nabor-700-vt-na-35-chelovek/</url>
+        <price>10000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/45110/group-4.png</picture>
+        <name>Звуковой набор 700 Вт на 35 человек</name>
+        <description>Набор из музыкального оборудования мощностью 700 Вт подойдет для компании до 35 человек.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb88a9ec1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/zvukovoy-komplekt-3kvt-na-30-90-chelovek/</url>
+        <price>14000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/pravki-zvik-komplekt-4-3_3.jpg</picture>
+        <name>Звуковой комплект 3кВт на 30-90 человек</name>
+        <description>Когда дело доходит до организации незабываемого мероприятия, звук играет ключевую роль. Наш звуковой комплект 3 кВт предлагает мощное, чистое и насыщенное аудио, которое подходит для любого события.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS264be97d" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/zvukovoy-komplekt-5-kvt-nova-visio-vs-212-vs-218-sub/</url>
+        <price>19000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/zvukovoy-komplekt-5-kvt-nova-new-foto-7.jpg</picture>
+        <name>Звуковой комплект 5 квт Nova VISIO VS 212/VS 218 SUB</name>
+        <description>Комплект Nova VISIO VS-212 с сабвуферами VS-218 SUB предлагает универсальные акустические системы, которые можно устанавливать горизонтально, вертикально, подвешивать или ставить на стойки.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS08415c39" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/zvukovoy-nabor-4-5-kvt-na-100-chelovek/</url>
+        <price>19000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/60033/zvukovoy_nabor_4_5_kvt_v_arendu.jpg</picture>
+        <name>Звуковой набор 4,5 кВт на 100 человек</name>
+        <description>Комплект музыкального оборудования для мероприятий, рассчитанный на 4,5 кВт, станет отличным выбором для компании численностью до 100 человек.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5c292335" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/karaoke-s-tv-50-i-kolonkoy-1-5-kvt/</url>
+        <price>26000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/karaoke-s-tv-50-i-kolonkoy-15-kvt-art-2025-new-1.jpg</picture>
+        <name>Караоке с ТВ 50 и колонкой 1,5 кВт</name>
+        <description>Огромный выбор разнообразных караоке на праздники по низким ценам.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS67b8f791" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/karaoke-s-tv-65-i-kolonkoy-1-5-kvt/</url>
+        <price>29000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/karaoke-s-tv-65-i-kolonkoy-15-kvt-art-2025-new-1.jpg</picture>
+        <name>Караоке с ТВ 65 и колонкой 1,5 кВт</name>
+        <description>Огромный выбор разнообразных караоке на праздники по низким ценам.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS0e24a866" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/karaoke-s-plazmoy-65-i-kolonkoy-3-kvt/</url>
+        <price>30000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/60101/karaoke_sistema_v_arendu_16.jpg</picture>
+        <name>Караоке с плазмой 65'' и колонкой 3 кВт</name>
+        <description>Организуйте незабываемое музыкальное мероприятие с помощью нашего набора для караоке в аренду. В комплект входит плазма 65'' и мощная колонка мощностью 3 кВт. Этот набор станет отличным выбором для вечеринок любого формата и масштаба.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5da0be65" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/akusticheskaya-sistema-l-acoustics-syva/</url>
+        <price>45000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/akusticheskaya-sistema-lacoustics-syva-new-art-2025-1.jpg</picture>
+        <name>Акустическая система L-Acoustics Syva</name>
+        <description>--&gt; Акустическая система L-Acoustics Syva в аренду Уникальная акустическая система формата колонного массива (Colinear Source), созданная для исключительной разборчивости, равномерного покрытия и премиального качества звучания.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSdfa58f4b" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/zvuk/akusticheskaya-sistema-kara-sb18/</url>
+        <price>99000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>4</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/akusticheskaya-sistema-kara-sb18-new-art-2025-1.jpg</picture>
+        <name>Акустическая система Kara SB18</name>
+        <description>--&gt; Акустическая система Kara SB18 в аренду Профессиональный звуковой комплекс L-Acoustics Kara + SB18 - это одно из самых востребованных решений в мире концертного звука.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS4d1b38c2" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/fotobudka-dzhoker/</url>
+        <price>22500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/djoker-fb-art-2024-new-1-1_1.jpg</picture>
+        <name>Фотобудка джокер</name>
+        <description>Огромный ассортимент фотобудок в прокат на любой праздник по низкой цене в наличии.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS74632f05" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/fotobudka-kvadratnaya/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/45719/fotobudka_kvadrat_10.jpg</picture>
+        <name>Фотобудка Квадратная</name>
+        <description>Широкий ассортимент разнообразных фото интерактивов по низким ценам в наличии.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS02df5c91" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/svadebnaya-kvadratnaya-fotobudka/</url>
+        <price>28500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/photobudka-kvadrat-svadba-new-art-2025-1-1.jpg</picture>
+        <name>Свадебная Квадратная Фотобудка</name>
+        <description>Аренда свадебной квадратной фотобудки для вашего торжества. Создайте весёлые и трогательные моменты с незабываемыми фотографиями на вашей свадьбе.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS9e616826" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/fotobudka-ovalnaya/</url>
+        <price>29500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/45724/fotobudka_oval_naya_16.jpg</picture>
+        <name>Фотобудка Овальная</name>
+        <description>Фотобудка с печатью фотографий с вашим логотипом на них станет решением задачи! Такие яркие фото будет приятно показать не только друзьям и близким, но и выложить в соц.сетях.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSfd9b6eb1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/svadebnaya-fotobudka/</url>
+        <price>30000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/fotobudka-foto-2024-1_1.jpg</picture>
+        <name>Свадебная фотобудка</name>
+        <description>Сделайте свадебное торжество незабываемым с арендой свадебной фотобудки. Захватите моменты счастья вместе с вашими гостями и создайте весёлые фотоотчёты для вечных воспоминаний.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS956aa35c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/fotozona-videobudka/</url>
+        <price>43000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/30241/videobudka3.jpeg</picture>
+        <name>Фотозона «Видеобудка»</name>
+        <description>С помощью Видеобудки ваши гости смогут записать видеосообщение для "виновников" торжества: именниника, молодоженов, молодым родителям и многим другим.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSeb9e7c24" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/zerkalnaya-fotobudka/</url>
+        <price>90000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/zerkalnaya-fotobudka-2024-11.jpg</picture>
+        <name>Зеркальная фотобудка</name>
+        <description>Организация выездных праздников с фотозонами и различным реквизитом. Более 300 готовых фотозон на праздники.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS76a83dd5" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/fotobudki/svadebnaya-zerkalnaya-fotobudka/</url>
+        <price>97000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>5</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/arenda-svadebnoy-fotobudki-ava.jpg</picture>
+        <name>Свадебная Зеркальная Фотобудка</name>
+        <description>Очаруйте гостей своей свадьбы с нашей зеркальной фотобудкой! Создайте незабываемые снимки и моменты на вашем празднике. Забронируйте прямо сейчас!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS5f70dbda" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/stoly-banketnye-furshetnye-kokteylnye/zhurnalnyy-stol-kenya-rotang/</url>
+        <price>1700</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>6</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/zhurnalnyj-stol-kenya-rotang1.jpg</picture>
+        <name>Журнальный стол Kenya, ротанг</name>
+        <description>Журнальный стол Kenya ротанг --&gt; Взять плетеный журнальный стол из ротанга Kenya напрокат Услуга проката ротангового стола Kenya - это прекрасный вариант для тех, кто хотел бы добавить уют и стиль в свое мероприятие.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSd65da534" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/stoly-banketnye-furshetnye-kokteylnye/kokteylnye-stoliki-s-chehlom/</url>
+        <price>1800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>6</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/6639/cocktail_stol2.jpg</picture>
+        <name>Коктейльные столики с чехлом</name>
+        <description>Коктейльные столики с чехлом --&gt; Коктейльные столики с чехлом напрокат Создайте уютное пространство для общения с элегантными коктейльными столиками. Чехол добавит изюминку и подчеркнёт изысканность интерьера.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS3f46c697" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/barnye-stulya-i-barnaya-mebel/barnaya-stoyka-iz-pallet/</url>
+        <price>2430</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>7</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/barnaya-stojka-iz-pallet.jpg</picture>
+        <name>Барная стойка из паллет</name>
+        <description>Наша компания предлагает услугу проката барных стоек из палет для различных мероприятий, таких как свадьбы, корпоративы, выставки, вечеринки и т.д.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS011a153c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/barnye-stulya-i-barnaya-mebel/barnaya-stoyka-wsd/</url>
+        <price>3200</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>7</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/barnaya-stojka-wsd1.jpg</picture>
+        <name>Барная стойка WSD</name>
+        <description>Барная стойка WSD --&gt; Взять барную стойку WSD напрокат Барная стойка - это не только предмет интерьера, но и рабочее место. Ведь она имеет большое значение для заведения. При разработке проекта барной мебели желательно учитывать особенности интерьера.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS55d158be" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/barnye-stulya-i-barnaya-mebel/barnaya-stoyka-s-kokteylnymi-stolami/</url>
+        <price>12000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>7</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/42614/stojka_so_stolami3.jpg</picture>
+        <name>Барная стойка с коктейльными столами</name>
+        <description>Барная стойка с коктейльными столами --&gt; Взять барную стойку с коктейльными столами напрокат Мебель с яркой и светящейся подсветкой - это всегда уникальное и необычное решение для весёлых вечеринок или других выездных мероприятий!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS0486f466" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/myagkaya-mebel-divany-pufy-kresla/puf-geometriya-belyy/</url>
+        <price>1190</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>8</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/puf-geometriya-belyj1.jpg</picture>
+        <name>Пуф Геометрия белый</name>
+        <description>Пуф Геометрия белый --&gt; Пуф Геометрия белый напрокат Белый пуфик Геометрия, выполненный в форме куба, отличается своей мягкостью и комфортом. Изделие выполнено из прочного и долговечного материала. Модель будет отлично смотреться в комнате с любым интерьером.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PScae102ad" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/myagkaya-mebel-divany-pufy-kresla/puf-geometriya-krasnyy/</url>
+        <price>1190</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>8</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/puf-geometriya-krasnyj1.jpg</picture>
+        <name>Пуф Геометрия красный</name>
+        <description>Пуф Геометрия красный --&gt; Пуф Геометрия красный напрокат Мягкий пуфик в форме куба отлично подойдёт для людей всех возрастов. Пуфик-кубик можно поставить как в детскую комнату, так и в гостиную.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PScb06a9f2" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/myagkaya-mebel-divany-pufy-kresla/divan-iz-belyh-pallet-uglovoy-segment-chernyy/</url>
+        <price>1450</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>8</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/divan-iz-belyh-pallet-uglovoy-segment-chyornyy-art-2025-new-1.jpg</picture>
+        <name>Диван из белых паллет (угловой сегмент) чёрный</name>
+        <description>Диван из белых паллет (угловой сегмент) чёрный Диван из белых паллет (угловой сегмент) с чёрной подушкой - стильное и универсальное решение для аренды на мероприятия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS459b519a" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/myagkaya-mebel-divany-pufy-kresla/divan-kenya-rotang/</url>
+        <price>2940</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>8</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/53546/kreslo-pletenoe-kenya-rotang-9.jpg</picture>
+        <name>Диван Kenya, ротанг</name>
+        <description>Диван Kenya, ротанг --&gt; Взять плетеный диван из ротанга Kenya напрокат Кения - это коричневый диван из ротанга, который идеально подходит для тех, кто хочет создать уютный уголок отдыха в своем доме.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSa108c9a9" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/myagkaya-mebel-divany-pufy-kresla/divan-iz-belyh-pallet-uglovoy-segment-seryy/</url>
+        <price>3500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>8</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/divan-iz-belyh-pallet-uglovoy-segment-seryy-art-2025-new-1.jpg</picture>
+        <name>Диван из белых паллет (угловой сегмент) серый</name>
+        <description>Диван из белых паллет (угловой сегмент) серый Диван из белых паллет (угловой сегмент) с серой подушкой - стильный и удобный элемент мебели для аренды на мероприятия. Белая основа придаёт лёгкость и современность, а серая подушка добавляет сдержанности и уюта.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSb8f04fc9" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/darts/</url>
+        <price>2700</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/2083/darts_gallery1.jpg</picture>
+        <name>Дартс</name>
+        <description>Дартс - это классическая спортивная игра, в которой участники бросают дротики в специальную мишень, разделённую на сектора с числами. Цель игры - набрать определённое количество очков, используя ограниченное количество дротиков. Артикул: 07000-2083</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS07b3ac7d" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/aerohokkey/</url>
+        <price>16000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/505/aerohokkey1.jpg</picture>
+        <name>Аэрохоккей</name>
+        <description>Абсолютно верно! Аэрохоккей - это замечательная идея для развлечения на любом корпоративном празднике или вечеринке. Это не только увлекательная и быстрая игра, но и отличный способ поднять настроение и развеять скуку.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSe800aea1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/drotikovyy-tir/</url>
+        <price>17000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/2355/drotikoviy_tir9.jpg</picture>
+        <name>Дротиковый тир</name>
+        <description>Выездной дротиковый тир на праздник - это великолепная возможность разнообразить ваше мероприятие и добавить в него элемент спортивной борьбы.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS2e7d4257" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/robo-sumo/</url>
+        <price>24000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/61787/robo_sumo_20.jpg</picture>
+        <name>Робо-сумо</name>
+        <description>Робо-сумо - интерактивное развлечение на вашем мероприятии Мы предлагаем вам возможность арендовать Робо-сумо - увлекательное развлечение, сочетающее в себе азарт соревнований, технологичность и простоту взаимодействия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS2e015de4" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/gigantskie-kegli/</url>
+        <price>27000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/33747/gigantskie-kegli-1.jpg</picture>
+        <name>Гигантские кегли</name>
+        <description>Гигантский боулинг напрокат Гигантские кегли - это ваша возможность незабываемо провести время и получить новый опыт, ведь в эти кегли можно играть, выбивая их зорбом с человеком внутри!</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PScc01163c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/tir-sssr/</url>
+        <price>53000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/2459/tir_SSSR_2024_3.jpg</picture>
+        <name>Тир СССР</name>
+        <description>Это классический тир, где стрелку необходимо сбить несколько целей или попасть по мишени. Ваши гости смогут весело провести время и почувствовать себя настоящим стрелком.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS79323e25" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/futbolnyy-darts-yarilo/</url>
+        <price>54500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/9953/naduvnoi_darts7.jpg</picture>
+        <name>Футбольный дартс Ярило</name>
+        <description>Это уникальное сочетание двух популярных игр - дартса и футбола, которое подарит незабываемые эмоции и веселье всем гостям, независимо от их возраста. Это огромная надувная мишень, на которую игроки могут бросать или ударять специальные мячи.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS2bf8b49a" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/tiry-sport-silovye-i-yarmarochnye/interaktivnyy-tir/</url>
+        <price>97000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>9</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/1435/interaktivnyy_tir_1.jpg</picture>
+        <name>Интерактивный тир</name>
+        <description>Интерактивный тир в аренду на мероприятие Интерактивный тир - это развлечение, созданное с применением высоких технологий и отлично вписывается практические в любое праздничное мероприятие.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS3785918e" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/svet-i-speceffekty/retrogirlyandy-s-lampami-nakalivaniya/</url>
+        <price>2500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>11</categoryId>
+        <picture>https://www.art-active24.ru/images/upload/retrogirlyandy-s-lampami-nakalivaniya-1.jpg</picture>
+        <name>Ретрогирлянды с лампами накаливания</name>
+        <description>Эти гирлянды - это идеальное решение для создания атмосферы ностальгии на любом мероприятии, таком как свадьба, день рождения, корпоративная вечеринка или любое другое важное событие.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSdfb07138" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/svet-i-speceffekty/bukvy-i-cifry-s-sharami-i-podsvetkoy/</url>
+        <price>7500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>11</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/60771/f423b1f4c777957c7b864d39c92c341f.jpg</picture>
+        <name>Буквы и цифры с шарами и подсветкой</name>
+        <description>Аренда букв и цифр из шаров с подсветкой - волшебство в каждой детали Создайте атмосферу волшебства на любом празднике с помощью ярких цифр и букв из воздушных шаров, подсвеченных мягким неоновым светом.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS1382fa63" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/svet-i-speceffekty/bukvy-i-cifry-iz-zhivyh-cvetov-s-podsvetkoy/</url>
+        <price>17000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>11</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/60772/bukvy_i_cifry_iz_zhivyh_cvetov_s_podsvetkoy_1.jpg</picture>
+        <name>Буквы и цифры из живых цветов с подсветкой</name>
+        <description>Свежесть природы и магия света: цифры и буквы с живыми цветами и подсветкой Яркие моменты жизни хочется запечатлеть особенно - с атмосферой, которая подчеркнёт настроение и станет частью воспоминаний.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSe921db29" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/dekor-i-neon/neonovaya-vyveska-kommercheskaya/</url>
+        <price>3800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>12</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/62681/neonovaya_vyveska_kommercheskaya_1.jpg</picture>
+        <name>Неоновая вывеска «Коммерческая»</name>
+        <description>Создаем уникальные неоновые вывески по вашим эскизам или проектам для декорирования мероприятий, фотозон, welcome-зон и коммерческих объектов вроде салонов красоты и цветочных лавок.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSdd921b56" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/dekor-i-neon/neonovaya-girlyanda/</url>
+        <price>3800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>12</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/62683/neonovaya_girlyanda_18.jpg</picture>
+        <name>Неоновая гирлянда</name>
+        <description>Насладитесь магией света с помощью наших стильных неоновых гирлянд в аренду! Индивидуально подберём подходящую длину и насыщенность цвета, бережно доставим и профессионально установим.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS75f8fb37" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/dekor-i-neon/neonovaya-vyveska-tematicheskaya/</url>
+        <price>4000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>12</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/62680/neonovaya_vyveska_tematicheskaya_3.jpg</picture>
+        <name>Неоновая вывеска «Тематическая»</name>
+        <description>Изготовление тематических неоновых вывесок на заказ Универсальный световой декор, который помогает задать стиль и атмосферу любому мероприятию.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSf575f004" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/dekor-i-neon/arka-treugolnaya/</url>
+        <price>9000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>12</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/56011/arka_treugol1.jpg</picture>
+        <name>Арка треугольная</name>
+        <description>Вы мечтаете окунуться в атмосферу тропиков на своем следующем событии? Наша арка в стиле тропиков поможет создать уникальную и незабываемую обстановку.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS7c6b78a1" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/batuty-i-naduvnye/batut-zamok-princessy/</url>
+        <price>25000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>13</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/9079/batut_zamok_princessi1.jpg</picture>
+        <name>Батут «Замок Принцессы»</name>
+        <description>Батут "Замок Принцессы" - это прекрасное решение для развлечения детей на любых мероприятиях, будь то небольшие семейные праздники или крупные массовые мероприятия.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS83b7068c" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/batuty-i-naduvnye/naduvnaya-gorka-detskaya/</url>
+        <price>25000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>13</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/805/654.jpg</picture>
+        <name>Надувная горка «Детская»</name>
+        <description>Одним из самых востребованных вариантов являются надувные горки. Они привлекают внимание своими яркими цветами, безопасностью и невероятным весельем, которое они могут подарить малышам.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PS35e0b146" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/batuty-i-naduvnye/naduvnaya-gorka-kapitan-kryuk/</url>
+        <price>39000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>13</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/842/batut_kapitan_kruk1.jpg</picture>
+        <name>Надувная горка «Капитан Крюк»</name>
+        <description>Надувная горка в пиратском стиле идеально подходит для таких мероприятий. Она не только развлекает детей, но и добавляет элемент приключения, который так привлекает юных любителей морских путешествий.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+      <offer id="PSc6b51b4b" available="true">
+        <url>https://prokat-stolitsa.ru/catalog/mebel-prochaya/tron-svadebnyy-klassicheskiy/</url>
+        <price>16000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>15</categoryId>
+        <picture>https://pro-interactive.ru/netcat_files/multifile/160/40683/tron-svadebnyj-klassicheskij-1.jpg</picture>
+        <name>Трон Свадебный классический</name>
+        <description>Трон свадебный классический --&gt; Трон классический свадебный напрокат Свадьба - это отличный повод для брачующихся осуществить все свои мечты детства и превратиться в настоящих принца и принцессу.</description>
+        <sales_notes>От: минимальная комплектация, 1 день, без доставки</sales_notes>
+      </offer>
+    </offers>
+  </shop>
+</yml_catalog>
