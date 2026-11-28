@@ -41,7 +41,7 @@ function igraMetrics(p){
 function igraMetLine(m){
   if (!m) return 'Данных по макету пока нет.';
   var t = 'Показы: ' + fmtNum(m.shows) + '. Клики: ' + fmtNum(m.clicks) + '. CTR: ' + ctrText(m.ctr) + '.';
-  t += (m.zayavki == null) ? ' Заявок по макету пока нет данных.' : ' Заявки: ' + m.zayavki + '.';
+  t += (m.zayavki == null) ? '' : ' Заявки: ' + m.zayavki + '.';
   return t;
 }
 function igraNote(cls, text){ return el('p', 'note ' + (cls || ''), text); }

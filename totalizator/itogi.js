@@ -161,7 +161,7 @@ function itCard(b, f, isLider){
   function line(k, v){ var r = el('div', 'it-met-r'); r.appendChild(el('dt', null, k)); r.appendChild(el('dd', null, v)); dl.appendChild(r); }
   if (f) {
     line('Показы', fmtNum(f.shows)); line('Клики', fmtNum(f.clicks)); line('CTR', ctrText(f.ctr));
-    if (f.zayavki == null) { dl.appendChild(el('p', 'it-met-n', 'Заявок по макету пока нет данных.')); }
+    if (f.zayavki == null) { /* без заявок строку не показываем */ }
     else line('Заявки', String(f.zayavki));
   } else {
     dl.appendChild(el('p', 'it-met-n', 'Данных по макету пока нет.'));
