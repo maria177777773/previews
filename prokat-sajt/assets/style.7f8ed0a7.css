@@ -155,6 +155,8 @@ main>.sec:last-child{padding-bottom:var(--sec)}
 .smeta-rows .r-n{font-weight:700}
 .smeta-rows .r-p{display:block;color:var(--mute);font-size:var(--fs-s);font-weight:400}
 .smeta-rows input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;text-align:center;font:700 var(--fs-s) var(--f-text)}
+.smeta-rows .r-k{display:flex;align-items:center;gap:8px;margin-top:8px;color:var(--mute);font-size:var(--fs-s);font-weight:400}
+.smeta-rows .r-k input{width:72px;flex:none}
 .r-x{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--mute);font:700 var(--fs-s) var(--f-text);cursor:pointer}
 .smeta-days{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:700}
 .smeta-days input{width:84px;height:44px;border:1px solid var(--line);border-radius:8px;text-align:center;font:700 var(--fs-s) var(--f-text)}

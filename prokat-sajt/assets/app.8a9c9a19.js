@@ -10,13 +10,26 @@
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function int(v, min, max) { v = parseInt(v, 10); if (!(v >= min)) v = min; return Math.min(v, max); }
 
+  // единица цены: сутки x дни, час или блок часов x раз, штука/комплект x 1
+  function unit(u) {
+    u = (u || 'сутки').toLowerCase();
+    if (/сут|день|дн/.test(u)) return { day: true };
+    var m = u.match(/(\d+)?\s*час/);
+    if (m) return { k: true, h: m[1] ? +m[1] : 1, lab: m[1] ? 'Раз по ' + m[1] + ' ч' : 'Часов' };
+    return {};
+  }
+  function line(it) {
+    var un = unit(it.u), k = un.k ? (it.k || 1) : 1;
+    return it.p * it.q * k * (un.day ? st.days : 1);
+  }
   function sum() {
-    var t = 0, np = 0, n = 0;
+    var t = 0, np = 0, n = 0, d = 0;
     Object.keys(st.items).forEach(function (id) {
       var it = st.items[id]; n++;
-      if (it.p) t += it.p * it.q; else np++;
+      if (unit(it.u).day) d++;
+      if (it.p) t += line(it); else np++;
     });
-    return { t: t * st.days, np: np, n: n };
+    return { t: t, np: np, n: n, d: d };
   }
 
   function render() {
@@ -29,7 +42,14 @@
         li.innerHTML = '<span class="r-n"></span><input type="number" min="1" max="999" inputmode="numeric" aria-label="Количество"><button type="button" class="r-x">Убрать</button>';
         li.firstChild.textContent = it.n;
         var sp = document.createElement('span'); sp.className = 'r-p'; sp.textContent = pr; li.firstChild.appendChild(sp);
-        var inp = li.querySelector('input'); inp.value = it.q;
+        var un = unit(it.u);
+        if (un.k) {
+          var lb = document.createElement('label'); lb.className = 'r-k'; lb.textContent = un.lab + ' ';
+          var ki = document.createElement('input'); ki.type = 'number'; ki.min = 1; ki.max = 999; ki.setAttribute('inputmode', 'numeric'); ki.value = it.k || 1;
+          ki.addEventListener('change', function () { it.k = int(ki.value, 1, 999); ki.value = it.k; save(); render(); });
+          lb.appendChild(ki); li.firstChild.appendChild(lb);
+        }
+        var inp = li.children[1]; inp.value = it.q;
         inp.addEventListener('change', function () { it.q = int(inp.value, 1, 999); inp.value = it.q; save(); render(); });
         li.querySelector('.r-x').addEventListener('click', function () { delete st.items[id]; save(); render(); });
         ul.appendChild(li);
@@ -66,7 +86,8 @@
     if (st.items[c.dataset.id] && q) q.value = st.items[c.dataset.id].q;
     if (!b) return;
     b.addEventListener('click', function () {
-      st.items[c.dataset.id] = { n: c.dataset.name, p: c.dataset.price ? +c.dataset.price : 0, u: c.dataset.unit, q: int(q && q.value, 1, 999) };
+      var was = st.items[c.dataset.id];
+      st.items[c.dataset.id] = { n: c.dataset.name, p: c.dataset.price ? +c.dataset.price : 0, u: c.dataset.unit, q: int(q && q.value, 1, 999), k: was && was.k || 1 };
       save(); render();
     });
     if (q) q.addEventListener('change', function () {
@@ -135,10 +156,11 @@
   function text(form) {
     var f = form.elements, s = sum(), lines = [];
     if (form.dataset.mode === 'smeta') {
-      lines.push('Смета, дней аренды: ' + st.days);
+      lines.push(s.d ? 'Смета, дней аренды: ' + st.days : 'Смета');
       Object.keys(st.items).forEach(function (id) {
-        var it = st.items[id];
-        lines.push('- ' + it.n + ', ' + it.q + ' шт., ' + (it.p ? 'от ' + fmt(it.p) + ' ₽ / ' + (it.u || 'сутки') : 'цена у менеджера'));
+        var it = st.items[id], un = unit(it.u);
+        var kk = un.k ? (un.h > 1 ? ', ' + (it.k || 1) + ' раз по ' + un.h + ' ч' : ', ' + (it.k || 1) + ' ч') : '';
+        lines.push('- ' + it.n + ', ' + it.q + ' шт.' + kk + ', ' + (it.p ? 'от ' + fmt(it.p) + ' ₽ / ' + (it.u || 'сутки') : 'цена у менеджера'));
       });
       lines.push('Итого от ' + fmt(s.t) + ' ₽');
     } else {
