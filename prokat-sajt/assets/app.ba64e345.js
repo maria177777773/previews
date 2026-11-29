@@ -77,6 +77,14 @@
   var days = $('#smeta-days');
   if (days) days.addEventListener('change', function () { st.days = int(days.value, 1, 60); save(); render(); });
 
+  // ключ чипа совпадает только с начала слова: «4 квт» не ловит «64 квт», «6х4» не ловит «12х6х4»
+  function hit(s, k) {
+    if (!/[0-9a-zа-яё]/.test(k.charAt(0))) return s.indexOf(k) > -1;
+    for (var i = s.indexOf(k); i > -1; i = s.indexOf(k, i + 1)) {
+      if (i === 0 || !/[0-9a-zа-яё,.]/.test(s.charAt(i - 1))) return true;
+    }
+    return false;
+  }
   // фильтры и «показать ещё»
   $$('.cards').forEach(function (list) {
     var sec = list.closest('section'), chips = $$('.chip', sec), more = $('.btn-more', sec), empty = $('.cards-empty', sec);
@@ -86,7 +94,7 @@
         chips.forEach(function (x) { x.classList.toggle('is-on', x === ch); x.setAttribute('aria-pressed', x === ch); });
         var kw = ch.dataset.kw ? ch.dataset.kw.split('|') : [], shown = 0;
         $$('.card', list).forEach(function (c) {
-          var ok = !kw.length || kw.some(function (k) { return c.dataset.s.indexOf(k) > -1; });
+          var ok = !kw.length || kw.some(function (k) { return hit(c.dataset.s, k); });
           c.classList.toggle('is-hidden', !ok); if (ok) shown++;
         });
         list.classList.toggle('show-all', open || kw.length > 0);
