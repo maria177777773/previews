@@ -173,3 +173,25 @@
 
   render();
 }());
+
+/* karusel */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('.karusel'), function (k) {
+    var t = k.querySelector('.kr-t'), n = t.children.length;
+    if (n < 2) return;
+    var d = document.createElement('div'); d.className = 'kr-d'; d.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < n; i++) d.appendChild(document.createElement('i'));
+    function cur() { return Math.round(t.scrollLeft / Math.max(1, t.clientWidth)); }
+    function go(i) { i = (i + n) % n; t.scrollTo({ left: i * t.clientWidth, behavior: 'smooth' }); }
+    function mark() { var c = cur(); Array.prototype.forEach.call(d.children, function (x, i) { x.className = i === c ? 'on' : ''; }); }
+    [['kr-b kr-p', 'Предыдущее фото', '\u2039', -1], ['kr-b kr-n', 'Следующее фото', '\u203a', 1]].forEach(function (b) {
+      var e = document.createElement('button'); e.type = 'button'; e.className = b[0];
+      e.setAttribute('aria-label', b[1]); e.textContent = b[2];
+      e.addEventListener('click', function (ev) { ev.preventDefault(); ev.stopPropagation(); go(cur() + b[3]); });
+      k.appendChild(e);
+    });
+    k.appendChild(d); mark();
+    t.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+  });
+})();
