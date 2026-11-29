@@ -1,5 +1,5 @@
 {
- "obnovleno": "2026-11-26T13:30:19Z",
+ "obnovleno": "2026-11-29T19:20:14Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -81,7 +81,8 @@
    "luchshee": 0,
    "serija": 0,
    "znachki": [
-    "pervaya"
+    "pervaya",
+    "dvojnoj"
    ]
   },
   {
@@ -193,7 +194,7 @@
  "zayavki": [],
  "chislo_stavok": {
   "2026-W48-RSYA-NY": 3,
-  "2026-W49-NY": 0,
-  "2026-W49-OB": 0
+  "2026-W49-NY": 1,
+  "2026-W49-OB": 1
  }
 }
