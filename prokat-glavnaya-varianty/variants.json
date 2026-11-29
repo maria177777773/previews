@@ -1,0 +1,106 @@
+{
+  "topic": "Главная Прокат Столица",
+  "prefix": "V-",
+  "next": 9,
+  "created": "2026-11-29",
+  "brand": "obshchee/brand.json",
+  "approved_file": "",
+  "variants": [
+    {
+      "n": 1,
+      "id": "v1",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v1.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v1.html",
+      "label": "Как сейчас",
+      "concept": "текущее превью сайта без изменений",
+      "approach": "поиск по разделам и смета, как на сайте"
+    },
+    {
+      "n": 2,
+      "id": "v2",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v2.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v2.html",
+      "label": "Витрина каталога",
+      "concept": "первым экраном мозаика из 10 разделов с фото и ценой от",
+      "approach": "человек сразу видит ассортимент и идёт в раздел"
+    },
+    {
+      "n": 3,
+      "id": "v3",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v3.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v3.html",
+      "label": "Календарь праздников",
+      "concept": "первым экраном лента поводов года, под ней готовые наборы с выбором числа гостей",
+      "approach": "сезонный спрос: 23 февраля, 8 марта, Масленица, выпускной, лето, Новый год"
+    },
+    {
+      "n": 4,
+      "id": "v4",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v4.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v4.html",
+      "label": "Подбор набора за 3 вопроса",
+      "concept": "тёмный первый экран с подбором: праздник, формат, гости",
+      "approach": "ответ сразу готовым набором с фото, составом и ценой от"
+    },
+    {
+      "n": 5,
+      "id": "v5",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v5.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v5.html",
+      "label": "Фото первым",
+      "concept": "полноэкранное фото шатра и крупная фото-лента позиций",
+      "approach": "продаёт картинкой, текста минимум"
+    },
+    {
+      "n": 6,
+      "id": "v6",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v6.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v6.html",
+      "label": "Поиск первым",
+      "concept": "крупная строка поиска с подсказками и все разделы от А до Я",
+      "approach": "для тех, кто знает, что ищет"
+    },
+    {
+      "n": 7,
+      "id": "v7",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v7.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v7.html",
+      "label": "Праздник на 50 гостей под ключ",
+      "concept": "первым экраном готовые наборы на 40-80 гостей одним заказом",
+      "approach": "продаёт результат, а не позиции"
+    },
+    {
+      "n": 8,
+      "id": "v8",
+      "status": "active",
+      "added": "2026-11-29",
+      "kind": "html",
+      "file": "parts/v8.html",
+      "source": "/home/claude-work/noch-24/n29-prokat-glavnaya/podborka/v8.html",
+      "label": "Соберите площадку",
+      "concept": "план площадки сверху: нажимаете на зону и видите, что поставить",
+      "approach": "шатёр, сцена, мебель, фотозона, игры, детская зона, обогрев"
+    }
+  ]
+}
