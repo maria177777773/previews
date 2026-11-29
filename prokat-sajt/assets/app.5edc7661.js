@@ -67,11 +67,24 @@
       $('.bar-n', bar).textContent = s.n + ' ' + plural(s.n);
       $('.bar-s', bar).textContent = fmt(s.t);
     }
-    $$('.card').forEach(function (c) {
+    $$('.card, .card-row').forEach(function (c) {
       var b = $('.btn-add', c); if (!b) return;
       var on = !!st.items[c.dataset.id];
       b.classList.toggle('is-in', on); b.textContent = on ? 'В смете' : 'В смету';
     });
+    $$('.btn-nabor').forEach(function (b) {
+      var on = setIn(setItems(b));
+      b.classList.toggle('is-in', on); b.textContent = on ? 'Набор в смете' : 'Добавить набор в смету';
+    });
+    var chk = $('input[name=programma]');
+    $$('.btn-programma').forEach(function (b) {
+      var on = !!(chk && chk.checked);
+      b.classList.toggle('is-in', on); b.textContent = on ? 'Программа добавлена' : 'Добавить программу';
+    });
+  }
+  function setItems(b) { try { return JSON.parse(b.dataset.items) || []; } catch (e) { return []; } }
+  function setIn(rows) {
+    return rows.length > 0 && rows.every(function (r) { var it = st.items[r.id]; return it && it.q >= r.q; });
   }
   function plural(n) {
     var a = n % 10, b = n % 100;
@@ -81,7 +94,7 @@
   }
 
   // карточки: в смету
-  $$('.card').forEach(function (c) {
+  $$('.card, .card-row').forEach(function (c) {
     var b = $('.btn-add', c), q = $('.qty input', c);
     if (st.items[c.dataset.id] && q) q.value = st.items[c.dataset.id].q;
     if (!b) return;
@@ -95,6 +108,34 @@
       if (st.items[c.dataset.id]) { st.items[c.dataset.id].q = +q.value; save(); render(); }
     });
   });
+  // наборы: все позиции набора в смету, количество не уменьшается, если позиция уже есть
+  $$('.btn-nabor').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setItems(b).forEach(function (r) {
+        var was = st.items[r.id];
+        st.items[r.id] = { n: r.n, p: r.p || 0, u: r.u, q: Math.max(was ? was.q : 0, r.q), k: was && was.k || 1 };
+      });
+      save(); render();
+    });
+  });
+  // допродажа «Программа для команды»: кнопка ставит галочку в форме сметы и ведёт к смете, крестик скрывает блок до конца сессии
+  var DOPKEY = 'ps-dop-closed', dopChk = $('input[name=programma]');
+  function dopShut() { try { return sessionStorage.getItem(DOPKEY) === '1'; } catch (e) { return false; } }
+  if (dopShut()) $$('[data-dop]').forEach(function (e) { e.hidden = true; });
+  $$('.dop-x').forEach(function (x) {
+    x.addEventListener('click', function () {
+      try { sessionStorage.setItem(DOPKEY, '1'); } catch (e) {}
+      $$('[data-dop]').forEach(function (e) { e.hidden = true; });
+    });
+  });
+  $$('.btn-programma').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (dopChk) dopChk.checked = true;
+      render();
+      var sm = $('#smeta'); if (sm && !b.closest('#smeta')) sm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  if (dopChk) dopChk.addEventListener('change', render);
   var days = $('#smeta-days');
   if (days) days.addEventListener('change', function () { st.days = int(days.value, 1, 60); save(); render(); });
 
@@ -118,6 +159,11 @@
           var ok = !kw.length || kw.some(function (k) { return hit(c.dataset.s, k); });
           c.classList.toggle('is-hidden', !ok); if (ok) shown++;
         });
+        $$('.card-row', sec).forEach(function (c) {
+          var ok = !kw.length || kw.some(function (k) { return hit(c.dataset.s, k); });
+          c.classList.toggle('is-hidden', !ok); if (ok) shown++;
+        });
+        $$('.more-sizes', sec).forEach(function (m) { m.hidden = !$('.card-row:not(.is-hidden)', m); });
         list.classList.toggle('show-all', open || kw.length > 0);
         if (more) more.parentNode.hidden = open || kw.length > 0;
         if (empty) empty.hidden = shown > 0;
@@ -152,10 +198,37 @@
     });
   });
 
+  // быстрая заявка с карточки
+  var qd = $('dialog.qd'), qItem = null, qFrom = null;
+  function qReset(form) {
+    $('.form-err', form).hidden = true; $('.form-ok', form).hidden = true;
+    $('.fallback', form).hidden = true; $('.btn-send', form).hidden = false;
+    var cp = $('.btn-copy', form); if (cp) cp.textContent = 'Скопировать текст';
+  }
+  if (qd) {
+    var qf = $('form', qd);
+    $$('.btn-order').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var c = b.closest('.card');
+        qItem = { id: c.dataset.id, n: c.dataset.name, p: c.dataset.price ? +c.dataset.price : 0, u: c.dataset.unit, q: 1 };
+        $('.qd-item', qd).textContent = qItem.n;
+        qReset(qf); qFrom = b;
+        if (qd.showModal) qd.showModal(); else qd.setAttribute('open', '');
+        $('input[name=name]', qd).focus();
+      });
+    });
+    function qClose() { if (qd.close) qd.close(); else qd.open = false; if (qFrom) qFrom.focus(); }
+    $('.qd-x', qd).addEventListener('click', qClose);
+    qd.addEventListener('click', function (e) { if (e.target === qd) qClose(); });
+  }
+
   // отправка
   function text(form) {
     var f = form.elements, s = sum(), lines = [];
-    if (form.dataset.mode === 'smeta') {
+    if (form.dataset.mode === 'quick') {
+      lines.push('Быстрая заявка');
+      if (qItem) lines.push('Позиция: ' + qItem.n);
+    } else if (form.dataset.mode === 'smeta') {
       lines.push(s.d ? 'Смета, дней аренды: ' + st.days : 'Смета');
       Object.keys(st.items).forEach(function (id) {
         var it = st.items[id], un = unit(it.u);
@@ -163,6 +236,7 @@
         lines.push('- ' + it.n + ', ' + it.q + ' шт.' + kk + ', ' + (it.p ? 'от ' + fmt(it.p) + ' ₽ / ' + (it.u || 'сутки') : 'цена у менеджера'));
       });
       lines.push('Итого от ' + fmt(s.t) + ' ₽');
+      if (f.programma && f.programma.checked) lines.push('Нужна программа для команды (от 299 000 ₽, скидка 10% на аренду при заказе вместе)');
     } else {
       lines.push('ТЗ с сайта');
       if (f.company && f.company.value) lines.push('Компания: ' + f.company.value);
@@ -172,6 +246,17 @@
     if (f.date && f.date.value) lines.push('Дата: ' + f.date.value.split('-').reverse().join('.'));
     if (f.comment && f.comment.value) lines.push('Комментарий: ' + f.comment.value);
     return lines.join('\n');
+  }
+  // метки рекламы из адреса страницы
+  function utmData() {
+    var out = {}, any = false, q = location.search.replace(/^\?/, '').split('&');
+    q.forEach(function (kv) {
+      var i = kv.indexOf('='), k = i < 0 ? kv : kv.slice(0, i), v = i < 0 ? '' : kv.slice(i + 1);
+      if (/^utm_(source|medium|campaign|term|content)$/.test(k) && v) {
+        try { out[k] = decodeURIComponent(v.replace(/\+/g, ' ')).slice(0, 200); any = true; } catch (e) {}
+      }
+    });
+    return any ? out : null;
   }
   function fallback(form, t) {
     var fb = $('.fallback', form);
@@ -193,8 +278,11 @@
       if (!good) return;
       var t = text(form), ep = form.dataset.endpoint;
       if (!ep) { fallback(form, t); return; }
-      var data = { mode: form.dataset.mode, text: t, name: f.name.value, phone: '+7' + digits(f.phone.value), page: location.pathname };
+      var data = { mode: form.dataset.mode, text: t, name: f.name.value, phone: '+7' + digits(f.phone.value), page: location.pathname,
+        website: f.website ? f.website.value : '', consent: true, programma: !!(f.programma && f.programma.checked) };
+      var utm = utmData(); if (utm) data.utm = utm;
       if (form.dataset.mode === 'smeta') { data.items = st.items; data.days = st.days; }
+      if (form.dataset.mode === 'quick' && qItem) { data.items = {}; data.items[qItem.id] = { n: qItem.n, p: qItem.p, u: qItem.u, q: 1 }; data.days = 1; }
       fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { if (!r.ok) throw 0; ok.hidden = false; $('.btn-send', form).hidden = true; })
         .catch(function () { fallback(form, t); });
