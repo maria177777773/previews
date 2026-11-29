@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<yml_catalog date="2026-11-29 03:46">
+<yml_catalog date="2026-11-29 03:53">
   <shop>
     <name>Прокат Столица</name>
     <company>Прокат Столица</company>
@@ -23,6 +23,7 @@
       <category id="132374">Настольные и салонные игры</category>
       <category id="907509">Паллетная и светящаяся мебель</category>
       <category id="826189">Свет и спецэффекты</category>
+      <category id="854904">Стенды и витрины для выставок</category>
       <category id="309118">Столы банкетные, фуршетные, коктейльные</category>
       <category id="620744">Сцены, подиумы, подмостки</category>
       <category id="832513">Техника (прочая)</category>
@@ -943,21 +944,6 @@
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>592777</collectionId>
       </offer>
-      <offer id="ps-468e998c" available="true">
-        <url>https://prokat-stolitsa.ru/attrakciony/vr/videopult-roland-vr-50hd-468e/</url>
-        <price>24000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>817250</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/videopult-roland-vr-50hd-468e.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: видеопульт Roland VR-50HD</name>
-        <description>Видеопульт Roland VR-50HD в аренду на мероприятие в Москве и области. Интерактивная зона для корпоратива, выставки и презентации. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>472591</collectionId>
-      </offer>
       <offer id="ps-e84a90bf" available="true">
         <url>https://prokat-stolitsa.ru/fotozony/interaktivnye/interaktivnyj-stol-32-dyujma-fhd-e84a/</url>
         <price>24000</price>
@@ -1081,7 +1067,6 @@
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>472591</collectionId>
-        <collectionId>778731</collectionId>
       </offer>
       <offer id="ps-8e939228" available="true">
         <url>https://prokat-stolitsa.ru/attrakciony/vr/vr-puteshestvie-po-prirode-8e93/</url>
@@ -3433,7 +3418,6 @@
         <param name="Цена">от, минимальная комплектация</param>
         <param name="Характеристики">6 x 5 x 3,2 м, до 8 чел., 2,5 кВт</param>
         <collectionId>698236</collectionId>
-        <collectionId>778731</collectionId>
       </offer>
       <offer id="ps-c648297d" available="true">
         <url>https://prokat-stolitsa.ru/attrakciony/batuty/batut-s-gorkoj-kot-v-sapogah-c648/</url>
@@ -4301,23 +4285,6 @@
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>675993</collectionId>
       </offer>
-      <offer id="ps-5352bc1d" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/popkorn-vata/apparat-dlya-varki-kukuruzy-5352/</url>
-        <price>2800</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>306111</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/apparat-dlya-varki-kukuruzy-5352.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: аппарат для варки кукурузы</name>
-        <description>Аппарат для варки кукурузы в аренду на мероприятие в Москве и области. Характеристики: 48 x 48 x 54 см, 2,5 кВт. Оформление зала, сцены и фотозоны. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">48 x 48 x 54 см, 2,5 кВт</param>
-        <collectionId>963161</collectionId>
-        <collectionId>675993</collectionId>
-      </offer>
       <offer id="ps-dd64a114" available="true">
         <url>https://prokat-stolitsa.ru/na-svadbu/makaronovarka-dd64/</url>
         <price>2800</price>
@@ -4878,40 +4845,6 @@
         <collectionId>778731</collectionId>
         <collectionId>691562</collectionId>
         <collectionId>675993</collectionId>
-      </offer>
-      <offer id="ps-3f1a072d" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/kartochnyj-stend-novogodnij-3f1a/</url>
-        <price>27000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>306111</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/kartochnyj-stend-novogodnij-3f1a.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: карточный стенд Новогодний</name>
-        <description>Карточный стенд Новогодний в аренду на мероприятие в Москве и области. Характеристики: до 10 чел.. Оформление зала, сцены и фотозоны. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">до 10 чел.</param>
-        <collectionId>675993</collectionId>
-        <collectionId>532547</collectionId>
-      </offer>
-      <offer id="ps-69f39600" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/stend-1-1h1-75-dlya-1-ventilyatora-69f3/</url>
-        <price>28000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>306111</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/stend-1-1h1-75-dlya-1-ventilyatora-69f3.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: стенд 1,1х1,75 для 1 вентилятора</name>
-        <description>Стенд 1,1х1,75 для 1 вентилятора в аренду на мероприятие в Москве и области. Характеристики: 1,5 кВт. Оформление зала, сцены и фотозоны. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">1,5 кВт</param>
-        <collectionId>675993</collectionId>
-        <collectionId>532547</collectionId>
       </offer>
       <offer id="ps-8f92056a" available="true">
         <url>https://prokat-stolitsa.ru/na-svadbu/step-arkada-8f92/</url>
@@ -6274,22 +6207,6 @@
         <collectionId>591584</collectionId>
         <collectionId>131041</collectionId>
       </offer>
-      <offer id="ps-a04185a9" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/avtomaticheskij-tkanevyj-stend-light-up-s-a041/</url>
-        <price>1950</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>414563</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/avtomaticheskij-tkanevyj-stend-light-up-s-a041.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: автоматический тканевый стенд Light Up с односторонней печатью</name>
-        <description>Автоматический тканевый стенд Light Up с односторонней печатью в аренду на мероприятие в Москве и области. Игровая зона для корпоратива, вечеринки и праздника в стиле казино. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>161796</collectionId>
-        <collectionId>532547</collectionId>
-      </offer>
       <offer id="ps-01d788a0" available="true">
         <url>https://prokat-stolitsa.ru/attrakciony/igrovye-avtomaty/avtomat-basketbol-novogodnij-01d7/</url>
         <price>9000</price>
@@ -7015,6 +6932,21 @@
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>763720</collectionId>
       </offer>
+      <offer id="ps-c133a8f1" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-d-360-mm-c133/</url>
+        <price>1100</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-d-360-mm-c133.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: мармит для вторых блюд круглый 3.5 л D=360 мм</name>
+        <description>Мармит для вторых блюд круглый 3.5 л D=360 мм в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>763720</collectionId>
+      </offer>
       <offer id="ps-0e661e39" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/mangaly/vertel-na-mangal-0e66/</url>
         <price>1200</price>
@@ -7030,6 +6962,21 @@
         <param name="Цена">от, минимальная комплектация</param>
         <param name="Характеристики">140 x 40 см</param>
         <collectionId>469426</collectionId>
+      </offer>
+      <offer id="ps-4ad32e17" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-360-mm-4ad3/</url>
+        <price>1200</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-360-mm-4ad3.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: мармит для вторых блюд круглый 3.5 л 360 мм</name>
+        <description>Мармит для вторых блюд круглый 3.5 л 360 мм в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>763720</collectionId>
       </offer>
       <offer id="ps-a65a99ab" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/mini-holodilnik-a65a/</url>
@@ -7094,6 +7041,52 @@
         <param name="Цена">от, минимальная комплектация</param>
         <param name="Характеристики">59 x 48 x 88 см</param>
         <collectionId>405382</collectionId>
+      </offer>
+      <offer id="ps-7bd934c6" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/podvesnoj-obogrevatel-7bd9/</url>
+        <price>1800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/podvesnoj-obogrevatel-7bd9.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: подвесной обогреватель</name>
+        <description>Подвесной обогреватель в аренду на мероприятие в Москве и области. Характеристики: 0,88 x 0,12 x 0,26 м. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">0,88 x 0,12 x 0,26 м</param>
+        <collectionId>913091</collectionId>
+      </offer>
+      <offer id="ps-dc5f3d2d" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-vtoryh-blyud-elektricheskij-dc5f/</url>
+        <price>2000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-vtoryh-blyud-elektricheskij-dc5f.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: мармит для вторых блюд электрический 622х360х235 мм</name>
+        <description>Мармит для вторых блюд электрический 622х360х235 мм в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>763720</collectionId>
+      </offer>
+      <offer id="ps-d4c70773" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-supa-2-po-4-5-l-610h360h365-mm-d4c7/</url>
+        <price>2000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-supa-2-po-4-5-l-610h360h365-mm-d4c7.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: мармит для супа 2 по 4.5 л 610х360х365 мм</name>
+        <description>Мармит для супа 2 по 4.5 л 610х360х365 мм в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>763720</collectionId>
       </offer>
       <offer id="ps-e10c0ed1" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/holodilnik-180-l-e10c/</url>
@@ -7223,6 +7216,39 @@
         <param name="Характеристики">60 x 48 x 150 см</param>
         <collectionId>405382</collectionId>
       </offer>
+      <offer id="ps-5352bc1d" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/popkorn-vata/apparat-dlya-varki-kukuruzy-5352/</url>
+        <price>2800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/apparat-dlya-varki-kukuruzy-5352.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: аппарат для варки кукурузы</name>
+        <description>Аппарат для варки кукурузы в аренду на мероприятие в Москве и области. Характеристики: 48 x 48 x 54 см, 2,5 кВт. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">48 x 48 x 54 см, 2,5 кВт</param>
+        <collectionId>963161</collectionId>
+        <collectionId>675993</collectionId>
+      </offer>
+      <offer id="ps-46206ced" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/ulichnyj-gazovyj-obogrevatel-grib-4620/</url>
+        <price>2800</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/ulichnyj-gazovyj-obogrevatel-grib-4620.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: уличный газовый обогреватель «Гриб»</name>
+        <description>Уличный газовый обогреватель «Гриб» в аренду на мероприятие в Москве и области. Характеристики: 0,82 x 0,82 м. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">0,82 x 0,82 м</param>
+        <collectionId>913091</collectionId>
+      </offer>
       <offer id="ps-c8699614" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/holodilnik-dlya-bara-35-l-c869/</url>
         <price>2800</price>
@@ -7269,6 +7295,21 @@
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>469426</collectionId>
+      </offer>
+      <offer id="ps-0da2f857" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/gazovyj-obogrevatel-ballu-18-0da2/</url>
+        <price>2950</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-18-0da2.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: газовый обогреватель «Ballu 18»</name>
+        <description>Газовый обогреватель «Ballu 18» в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>913091</collectionId>
       </offer>
       <offer id="ps-5c16fbca" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/mangaly/gril-kontaktnyj-viatto-gh-811eh-5c16/</url>
@@ -7366,6 +7407,21 @@
         <param name="Характеристики">30 x 30 x 20 см, 1 кВт</param>
         <collectionId>469426</collectionId>
       </offer>
+      <offer id="ps-0668fb69" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/gazovyj-obogrevatel-ballu-15-0668/</url>
+        <price>4200</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-15-0668.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: газовый обогреватель «Ballu 15»</name>
+        <description>Газовый обогреватель «Ballu 15» в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>913091</collectionId>
+      </offer>
       <offer id="ps-36e5ca47" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/mangaly/gril-kontaktnyj-ecolun-majestic-e1653016-36e5/</url>
         <price>4200</price>
@@ -7430,6 +7486,22 @@
         <param name="Характеристики">0,2 x 0,6 м, 2,2 кВт</param>
         <collectionId>469426</collectionId>
       </offer>
+      <offer id="ps-f00f0a6e" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/infrakrasnyj-obogrevatel-podvesnoj-ballu-f00f/</url>
+        <price>4500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/infrakrasnyj-obogrevatel-podvesnoj-ballu-f00f.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: инфракрасный обогреватель подвесной Ballu</name>
+        <description>Инфракрасный обогреватель подвесной Ballu в аренду на мероприятие в Москве и области. Характеристики: 58,5 x 58,5 x 35 см. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">58,5 x 58,5 x 35 см</param>
+        <collectionId>913091</collectionId>
+      </offer>
       <offer id="ps-72f68b47" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/mangaly/gazovyj-gril-72f6/</url>
         <price>5500</price>
@@ -7461,6 +7533,21 @@
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>334103</collectionId>
       </offer>
+      <offer id="ps-429302ba" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/teplovaya-pushka-4293/</url>
+        <price>5500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/teplovaya-pushka-4293.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: тепловая пушка</name>
+        <description>Тепловая пушка в аренду на мероприятие в Москве и области. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>913091</collectionId>
+      </offer>
       <offer id="ps-2135436f" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/holodilnik-260-l-2135/</url>
         <price>5500</price>
@@ -7476,6 +7563,22 @@
         <param name="Цена">от, минимальная комплектация</param>
         <param name="Характеристики">54 x 60 x 171 см, 0,257 кВт</param>
         <collectionId>405382</collectionId>
+      </offer>
+      <offer id="ps-30963684" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/shkaf-marmit-dlya-podogreva-tarelok-3096/</url>
+        <price>5500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/shkaf-marmit-dlya-podogreva-tarelok-3096.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: шкаф-мармит для подогрева тарелок</name>
+        <description>Шкаф-мармит для подогрева тарелок в аренду на мероприятие в Москве и области. Характеристики: 45 x 45 x 85 см, 0,75 кВт. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">45 x 45 x 85 см, 0,75 кВт</param>
+        <collectionId>763720</collectionId>
       </offer>
       <offer id="ps-286932ff" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/holodilnik-316-l-2869/</url>
@@ -7508,6 +7611,22 @@
         <param name="Цена">от, минимальная комплектация</param>
         <param name="Характеристики">60 x 60 x 196 см</param>
         <collectionId>405382</collectionId>
+      </offer>
+      <offer id="ps-936ab87e" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/elektricheskij-obogrevatel-simple-936a/</url>
+        <price>6400</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/elektricheskij-obogrevatel-simple-936a.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: электрический обогреватель Simple</name>
+        <description>Электрический обогреватель Simple в аренду на мероприятие в Москве и области. Характеристики: 0,58 x 0,58 x 2,24 м, 3 кВт. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">0,58 x 0,58 x 2,24 м, 3 кВт</param>
+        <collectionId>913091</collectionId>
       </offer>
       <offer id="ps-4ed43d24" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/mangaly/mangal-s-kryshej-4ed4/</url>
@@ -7587,6 +7706,22 @@
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>405382</collectionId>
+      </offer>
+      <offer id="ps-fc7f301b" available="true">
+        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/obogrevatel-kamin-fc7f/</url>
+        <price>11500</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>236207</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/obogrevatel-kamin-fc7f.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: обогреватель Камин</name>
+        <description>Обогреватель Камин в аренду на мероприятие в Москве и области. Характеристики: 0,48 x 0,48 м. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">0,48 x 0,48 м</param>
+        <collectionId>913091</collectionId>
       </offer>
       <offer id="ps-0de2dcd7" available="true">
         <url>https://prokat-stolitsa.ru/kejtering/kofemashiny/kapsulnaya-kofevarka-1-3-kvt-serebristaya-0de2/</url>
@@ -7715,22 +7850,6 @@
         <param name="Характеристики">160 x 80 x 170 см</param>
         <collectionId>469426</collectionId>
       </offer>
-      <offer id="ps-476f27c2" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/suvid-termostat-476f/</url>
-        <price>17000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>236207</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/suvid-termostat-476f.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: сувид (термостат)</name>
-        <description>Сувид (термостат) в аренду на мероприятие в Москве и области. Характеристики: 13 x 26 x 38 см, 2 кВт. Оборудование для кейтеринга и уличной площадки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">13 x 26 x 38 см, 2 кВт</param>
-        <collectionId>763720</collectionId>
-      </offer>
       <offer id="ps-f4b9cf31" available="true">
         <url>https://prokat-stolitsa.ru/dekor/kovrovaya-dorozhka/krasnaya-kovrovaya-dorozhka-f4b9/</url>
         <price>600</price>
@@ -7745,54 +7864,6 @@
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>894553</collectionId>
-      </offer>
-      <offer id="ps-ca886c13" available="true">
-        <url>https://prokat-stolitsa.ru/dekor/na-svadbu/parkovaya-skamejka-modern-ca88/</url>
-        <price>650</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>627941</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/parkovaya-skamejka-modern-ca88.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: парковая скамейка Modern</name>
-        <description>Парковая скамейка Modern в аренду на мероприятие в Москве и области. Характеристики: длина 60 см, ширина 1,22 м, высота 80 см. Для оформления площадки, регистрации и зоны отдыха. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">длина 60 см, ширина 1,22 м, высота 80 см</param>
-        <collectionId>778731</collectionId>
-      </offer>
-      <offer id="ps-104922a1" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/vystavochnaya-tumba-1049/</url>
-        <price>1220</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>627941</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/vystavochnaya-tumba-1049.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: выставочная тумба</name>
-        <description>Выставочная тумба в аренду на мероприятие в Москве и области. Характеристики: длина 1,39 м, ширина 51 см, высота 1,01 м. Для оформления площадки, регистрации и зоны отдыха. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">длина 1,39 м, ширина 51 см, высота 1,01 м</param>
-        <collectionId>532547</collectionId>
-      </offer>
-      <offer id="ps-30963684" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/shkaf-marmit-dlya-podogreva-tarelok-3096/</url>
-        <price>5500</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>627941</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/shkaf-marmit-dlya-podogreva-tarelok-3096.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: шкаф-мармит для подогрева тарелок</name>
-        <description>Шкаф-мармит для подогрева тарелок в аренду на мероприятие в Москве и области. Характеристики: 45 x 45 x 85 см, 0,75 кВт. Для оформления площадки, регистрации и зоны отдыха. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">45 x 45 x 85 см, 0,75 кВт</param>
-        <collectionId>763720</collectionId>
       </offer>
       <offer id="ps-48ff8ce6" available="true">
         <url>https://prokat-stolitsa.ru/dekor/tron/tron-molodozheny-48ff/</url>
@@ -9159,22 +9230,6 @@
         <param name="Характеристики">0,7 x 0,7 м</param>
         <collectionId>659999</collectionId>
       </offer>
-      <offer id="ps-fe30fd61" available="true">
-        <url>https://prokat-stolitsa.ru/dekor/na-svadbu/shahmaty-parkovye-fe30/</url>
-        <price>4900</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>132374</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/shahmaty-parkovye-fe30.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: шахматы парковые</name>
-        <description>Шахматы парковые в аренду на мероприятие в Москве и области. Характеристики: 1,2 x 1,2 м. Игровая зона для корпоратива, семейного дня и праздника в офисе. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">1,2 x 1,2 м</param>
-        <collectionId>778731</collectionId>
-      </offer>
       <offer id="ps-e56b9aee" available="true">
         <url>https://prokat-stolitsa.ru/attrakciony/aerohokkej/pinbol-nastolnyj-e56b/</url>
         <price>5500</price>
@@ -9647,36 +9702,6 @@
         <param name="Характеристики">34 x 175 x 180 см</param>
         <collectionId>791747</collectionId>
       </offer>
-      <offer id="ps-a7588f5e" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/vystavochnaya-vitrina-belaya-a758/</url>
-        <price>8000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>907509</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/vystavochnaya-vitrina-belaya-a758.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: выставочная витрина белая</name>
-        <description>Выставочная витрина белая в аренду на мероприятие в Москве и области. Для лаунж-зоны, летней площадки и вечеринки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>532547</collectionId>
-      </offer>
-      <offer id="ps-20cdba3d" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/vystavochnaya-vitrina-chernaya-20cd/</url>
-        <price>8000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>907509</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/vystavochnaya-vitrina-chernaya-20cd.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: выставочная витрина черная</name>
-        <description>Выставочная витрина черная в аренду на мероприятие в Москве и области. Для лаунж-зоны, летней площадки и вечеринки. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>532547</collectionId>
-      </offer>
       <offer id="ps-5aa7dec4" available="true">
         <url>https://prokat-stolitsa.ru/mebel/stellazh-na-25-yacheek-5aa7/</url>
         <price>8000</price>
@@ -9864,21 +9889,6 @@
         <collectionId>108361</collectionId>
         <collectionId>532547</collectionId>
       </offer>
-      <offer id="ps-429302ba" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/teplovaya-pushka-4293/</url>
-        <price>5500</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>826189</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/teplovaya-pushka-4293.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: тепловая пушка</name>
-        <description>Тепловая пушка в аренду на мероприятие в Москве и области. Для сцены, танцпола и шоу-программы. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>913091</collectionId>
-      </offer>
       <offer id="ps-17f45595" available="true">
         <url>https://prokat-stolitsa.ru/dekor/na-svadbu/stend-altec-arh-1-arka-1-svetilnik-s-17f4/</url>
         <price>5600</price>
@@ -9954,22 +9964,6 @@
         <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>483391</collectionId>
-      </offer>
-      <offer id="ps-67299de1" available="true">
-        <url>https://prokat-stolitsa.ru/svet/osvetitelnaya-machta-6729/</url>
-        <price>7000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>826189</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/osvetitelnaya-machta-6729.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: осветительная мачта</name>
-        <description>Осветительная мачта в аренду на мероприятие в Москве и области. Характеристики: 5,4 кВт. Для сцены, танцпола и шоу-программы. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">5,4 кВт</param>
         <collectionId>483391</collectionId>
       </offer>
       <offer id="ps-60029525" available="true">
@@ -10079,38 +10073,6 @@
         <param name="Характеристики">1,5 кВт</param>
         <collectionId>483391</collectionId>
       </offer>
-      <offer id="ps-12ca407e" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/golograficheskij-stend-1-5h2-dlya-1-ventilyatora-12ca/</url>
-        <price>28000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>826189</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/golograficheskij-stend-1-5h2-dlya-1-ventilyatora-12ca.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: голографический стенд 1,5х2 для 1 вентилятора</name>
-        <description>Голографический стенд 1,5х2 для 1 вентилятора в аренду на мероприятие в Москве и области. Характеристики: 1,5 кВт. Для сцены, танцпола и шоу-программы. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">1,5 кВт</param>
-        <collectionId>532547</collectionId>
-      </offer>
-      <offer id="ps-221dca81" available="true">
-        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/golograficheskij-stend-led-2h1-4-dlya-6-221d/</url>
-        <price>28000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>826189</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/golograficheskij-stend-led-2h1-4-dlya-6-221d.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: голографический стенд LED 2х1,4 для 6 вентиляторов</name>
-        <description>Голографический стенд LED 2х1,4 для 6 вентиляторов в аренду на мероприятие в Москве и области. Характеристики: 1,5 кВт. Для сцены, танцпола и шоу-программы. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">1,5 кВт</param>
-        <collectionId>532547</collectionId>
-      </offer>
       <offer id="ps-c8f57c69" available="true">
         <url>https://prokat-stolitsa.ru/svet/lazernaya-arfa-c8f5/</url>
         <price>42000</price>
@@ -10158,16 +10120,144 @@
         <param name="Характеристики">3 x 2 м, 1 кВт</param>
         <collectionId>483391</collectionId>
       </offer>
+      <offer id="ps-104922a1" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/vystavochnaya-tumba-1049/</url>
+        <price>1220</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/vystavochnaya-tumba-1049.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: выставочная тумба</name>
+        <description>Выставочная тумба в аренду на мероприятие в Москве и области. Характеристики: длина 1,39 м, ширина 51 см, высота 1,01 м. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">длина 1,39 м, ширина 51 см, высота 1,01 м</param>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-a04185a9" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/avtomaticheskij-tkanevyj-stend-light-up-s-a041/</url>
+        <price>1950</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/avtomaticheskij-tkanevyj-stend-light-up-s-a041.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: автоматический тканевый стенд Light Up с односторонней печатью</name>
+        <description>Автоматический тканевый стенд Light Up с односторонней печатью в аренду на мероприятие в Москве и области. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>161796</collectionId>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-a7588f5e" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/vystavochnaya-vitrina-belaya-a758/</url>
+        <price>8000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/vystavochnaya-vitrina-belaya-a758.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: выставочная витрина белая</name>
+        <description>Выставочная витрина белая в аренду на мероприятие в Москве и области. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-20cdba3d" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/vystavochnaya-vitrina-chernaya-20cd/</url>
+        <price>8000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/vystavochnaya-vitrina-chernaya-20cd.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: выставочная витрина черная</name>
+        <description>Выставочная витрина черная в аренду на мероприятие в Москве и области. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-3f1a072d" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/kartochnyj-stend-novogodnij-3f1a/</url>
+        <price>27000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/kartochnyj-stend-novogodnij-3f1a.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: карточный стенд Новогодний</name>
+        <description>Карточный стенд Новогодний в аренду на мероприятие в Москве и области. Характеристики: до 10 чел.. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">до 10 чел.</param>
+        <collectionId>675993</collectionId>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-12ca407e" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/golograficheskij-stend-1-5h2-dlya-1-ventilyatora-12ca/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/golograficheskij-stend-1-5h2-dlya-1-ventilyatora-12ca.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: голографический стенд 1,5х2 для 1 вентилятора</name>
+        <description>Голографический стенд 1,5х2 для 1 вентилятора в аренду на мероприятие в Москве и области. Характеристики: 1,5 кВт. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">1,5 кВт</param>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-221dca81" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/golograficheskij-stend-led-2h1-4-dlya-6-221d/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/golograficheskij-stend-led-2h1-4-dlya-6-221d.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: голографический стенд LED 2х1,4 для 6 вентиляторов</name>
+        <description>Голографический стенд LED 2х1,4 для 6 вентиляторов в аренду на мероприятие в Москве и области. Характеристики: 1,5 кВт. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">1,5 кВт</param>
+        <collectionId>532547</collectionId>
+      </offer>
+      <offer id="ps-69f39600" available="true">
+        <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/stend-1-1h1-75-dlya-1-ventilyatora-69f3/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>854904</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/stend-1-1h1-75-dlya-1-ventilyatora-69f3.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: стенд 1,1х1,75 для 1 вентилятора</name>
+        <description>Стенд 1,1х1,75 для 1 вентилятора в аренду на мероприятие в Москве и области. Характеристики: 1,5 кВт. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">1,5 кВт</param>
+        <collectionId>675993</collectionId>
+        <collectionId>532547</collectionId>
+      </offer>
       <offer id="ps-0910fa70" available="true">
         <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/golograficheskij-stend-0-7h2-dlya-3h-0910/</url>
         <price>65000</price>
         <currencyId>RUB</currencyId>
-        <categoryId>826189</categoryId>
+        <categoryId>854904</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/golograficheskij-stend-0-7h2-dlya-3h-0910.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: голографический стенд 0,7х2 для 3х вентиляторов</name>
-        <description>Голографический стенд 0,7х2 для 3х вентиляторов в аренду на мероприятие в Москве и области. Для сцены, танцпола и шоу-программы. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <description>Голографический стенд 0,7х2 для 3х вентиляторов в аренду на мероприятие в Москве и области. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
         <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
@@ -10177,12 +10267,12 @@
         <url>https://prokat-stolitsa.ru/vystavki-i-konferencii/golograficheskij-stend-shirokij-0-8h1-8-dlya-1-2b68/</url>
         <price>65000</price>
         <currencyId>RUB</currencyId>
-        <categoryId>826189</categoryId>
+        <categoryId>854904</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/golograficheskij-stend-shirokij-0-8h1-8-dlya-1-2b68.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: голографический стенд широкий 0,8х1,8 для 1 вентилятора</name>
-        <description>Голографический стенд широкий 0,8х1,8 для 1 вентилятора в аренду на мероприятие в Москве и области. Для сцены, танцпола и шоу-программы. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <description>Голографический стенд широкий 0,8х1,8 для 1 вентилятора в аренду на мероприятие в Москве и области. Для выставки, конференции и презентации: стенд, витрина или ресепшн под ваш макет. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
         <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
@@ -12036,130 +12126,6 @@
         <param name="Характеристики">14 x 10 м</param>
         <collectionId>312976</collectionId>
       </offer>
-      <offer id="ps-284d42fc" available="true">
-        <url>https://prokat-stolitsa.ru/dekor/na-svadbu/doska-s-melovoj-i-markernoj-poverhnostyami-284d/</url>
-        <price>490</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/doska-s-melovoj-i-markernoj-poverhnostyami-284d.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: доска с меловой и маркерной поверхностями 40x118см</name>
-        <description>Доска с меловой и маркерной поверхностями 40x118см в аренду на мероприятие в Москве и области. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>778731</collectionId>
-      </offer>
-      <offer id="ps-c7618b37" available="true">
-        <url>https://prokat-stolitsa.ru/dekor/na-svadbu/magnitno-markernaya-doska-75h100sm-c761/</url>
-        <price>970</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/magnitno-markernaya-doska-75h100sm-c761.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: магнитно-маркерная доска 75х100см</name>
-        <description>Магнитно-маркерная доска 75х100см в аренду на мероприятие в Москве и области. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>778731</collectionId>
-      </offer>
-      <offer id="ps-7bd934c6" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/podvesnoj-obogrevatel-7bd9/</url>
-        <price>1800</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/podvesnoj-obogrevatel-7bd9.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: подвесной обогреватель</name>
-        <description>Подвесной обогреватель в аренду на мероприятие в Москве и области. Характеристики: 0,88 x 0,12 x 0,26 м. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">0,88 x 0,12 x 0,26 м</param>
-        <collectionId>913091</collectionId>
-      </offer>
-      <offer id="ps-46206ced" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/ulichnyj-gazovyj-obogrevatel-grib-4620/</url>
-        <price>2800</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/ulichnyj-gazovyj-obogrevatel-grib-4620.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: уличный газовый обогреватель «Гриб»</name>
-        <description>Уличный газовый обогреватель «Гриб» в аренду на мероприятие в Москве и области. Характеристики: 0,82 x 0,82 м. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">0,82 x 0,82 м</param>
-        <collectionId>913091</collectionId>
-      </offer>
-      <offer id="ps-0da2f857" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/gazovyj-obogrevatel-ballu-18-0da2/</url>
-        <price>2950</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-18-0da2.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: газовый обогреватель «Ballu 18»</name>
-        <description>Газовый обогреватель «Ballu 18» в аренду на мероприятие в Москве и области. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>913091</collectionId>
-      </offer>
-      <offer id="ps-0668fb69" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/gazovyj-obogrevatel-ballu-15-0668/</url>
-        <price>4200</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-15-0668.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: газовый обогреватель «Ballu 15»</name>
-        <description>Газовый обогреватель «Ballu 15» в аренду на мероприятие в Москве и области. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>913091</collectionId>
-      </offer>
-      <offer id="ps-f00f0a6e" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/infrakrasnyj-obogrevatel-podvesnoj-ballu-f00f/</url>
-        <price>4500</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/infrakrasnyj-obogrevatel-podvesnoj-ballu-f00f.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: инфракрасный обогреватель подвесной Ballu</name>
-        <description>Инфракрасный обогреватель подвесной Ballu в аренду на мероприятие в Москве и области. Характеристики: 58,5 x 58,5 x 35 см. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">58,5 x 58,5 x 35 см</param>
-        <collectionId>913091</collectionId>
-      </offer>
-      <offer id="ps-936ab87e" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/elektricheskij-obogrevatel-simple-936a/</url>
-        <price>6400</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/elektricheskij-obogrevatel-simple-936a.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: электрический обогреватель Simple</name>
-        <description>Электрический обогреватель Simple в аренду на мероприятие в Москве и области. Характеристики: 0,58 x 0,58 x 2,24 м, 3 кВт. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">0,58 x 0,58 x 2,24 м, 3 кВт</param>
-        <collectionId>913091</collectionId>
-      </offer>
       <offer id="ps-0c0ffdd1" available="true">
         <url>https://prokat-stolitsa.ru/tehnicheskoe-obespechenie/2-metrovyj-krug-iz-ferm-kvadrolajt-0c0f/</url>
         <price>10000</price>
@@ -12174,22 +12140,6 @@
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>190234</collectionId>
-      </offer>
-      <offer id="ps-fc7f301b" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/teplovye-pushki/obogrevatel-kamin-fc7f/</url>
-        <price>11500</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>832513</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/obogrevatel-kamin-fc7f.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: обогреватель Камин</name>
-        <description>Обогреватель Камин в аренду на мероприятие в Москве и области. Характеристики: 0,48 x 0,48 м. Техническое обеспечение мероприятия. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <param name="Характеристики">0,48 x 0,48 м</param>
-        <collectionId>913091</collectionId>
       </offer>
       <offer id="ps-7ec4f48a" available="true">
         <url>https://prokat-stolitsa.ru/tehnicheskoe-obespechenie/palma-iz-ferm-7ec4/</url>
@@ -12958,66 +12908,6 @@
         <collectionId>976526</collectionId>
         <collectionId>593472</collectionId>
       </offer>
-      <offer id="ps-c133a8f1" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-d-360-mm-c133/</url>
-        <price>1100</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>488453</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-d-360-mm-c133.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: мармит для вторых блюд круглый 3.5 л D=360 мм</name>
-        <description>Мармит для вторых блюд круглый 3.5 л D=360 мм в аренду на мероприятие в Москве и области. Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>763720</collectionId>
-      </offer>
-      <offer id="ps-4ad32e17" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-360-mm-4ad3/</url>
-        <price>1200</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>488453</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-vtoryh-blyud-kruglyj-3-5-l-360-mm-4ad3.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: мармит для вторых блюд круглый 3.5 л 360 мм</name>
-        <description>Мармит для вторых блюд круглый 3.5 л 360 мм в аренду на мероприятие в Москве и области. Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>763720</collectionId>
-      </offer>
-      <offer id="ps-dc5f3d2d" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-vtoryh-blyud-elektricheskij-dc5f/</url>
-        <price>2000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>488453</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-vtoryh-blyud-elektricheskij-dc5f.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: мармит для вторых блюд электрический 622х360х235 мм</name>
-        <description>Мармит для вторых блюд электрический 622х360х235 мм в аренду на мероприятие в Москве и области. Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>763720</collectionId>
-      </offer>
-      <offer id="ps-d4c70773" available="true">
-        <url>https://prokat-stolitsa.ru/kejtering/marmity-chafindishi/marmit-dlya-supa-2-po-4-5-l-610h360h365-mm-d4c7/</url>
-        <price>2000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>488453</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/marmit-dlya-supa-2-po-4-5-l-610h360h365-mm-d4c7.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: мармит для супа 2 по 4.5 л 610х360х365 мм</name>
-        <description>Мармит для супа 2 по 4.5 л 610х360х365 мм в аренду на мероприятие в Москве и области. Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>763720</collectionId>
-      </offer>
       <offer id="ps-1b19f4d3" available="true">
         <url>https://prokat-stolitsa.ru/fotobudki/svadebnaya-fotobudka-kalejdoskop-1b19/</url>
         <price>21500</price>
@@ -13668,7 +13558,6 @@
         <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>970322</collectionId>
         <collectionId>396365</collectionId>
       </offer>
       <offer id="ps-f46e82f0" available="true">
@@ -15232,6 +15121,21 @@
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>970322</collectionId>
       </offer>
+      <offer id="ps-62afe0f8" available="true">
+        <url>https://prokat-stolitsa.ru/fotozony/fotozona-foto-na-oblozhku-62af/</url>
+        <price>28000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>685541</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/fotozona-foto-na-oblozhku-62af.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: фотозона «Фото на обложку»</name>
+        <description>Фотозона «Фото на обложку» в аренду на мероприятие в Москве и области. Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за 3 часа; доставка в смете</sales_notes>
+        <param name="Срок аренды">3 часа</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>970322</collectionId>
+      </offer>
       <offer id="ps-7de0761b" available="true">
         <url>https://prokat-stolitsa.ru/fotozony/fotozona-iz-folgi-zolotaya-7de0/</url>
         <price>28000</price>
@@ -15384,7 +15288,7 @@
         <collectionId>970322</collectionId>
       </offer>
       <offer id="ps-83291668" available="true">
-        <url>https://prokat-stolitsa.ru/fotozony/na-svadbu/fotozona-dom-deda-moroza-8329/</url>
+        <url>https://prokat-stolitsa.ru/fotozony/fotozona-dom-deda-moroza-8329/</url>
         <price>29000</price>
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
@@ -15398,7 +15302,6 @@
         <param name="Цена">от, минимальная комплектация</param>
         <param name="Характеристики">4,7 x 4,7 м, 2 кВт</param>
         <collectionId>970322</collectionId>
-        <collectionId>691562</collectionId>
       </offer>
       <offer id="ps-10a7211b" available="true">
         <url>https://prokat-stolitsa.ru/fotozony/detskie/fotozona-iz-folgirovannyh-sharov-10a7/</url>
@@ -15585,6 +15488,22 @@
         <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>970322</collectionId>
+      </offer>
+      <offer id="ps-5ddcf589" available="true">
+        <url>https://prokat-stolitsa.ru/fotozony/fotozona-oblozhka-zhurnala-5ddc/</url>
+        <price>32000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>685541</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/fotozona-oblozhka-zhurnala-5ddc.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: фотозона Обложка журнала</name>
+        <description>Фотозона Обложка журнала в аренду на мероприятие в Москве и области. Характеристики: 2,2 x 2 м, 1,5 кВт. Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <param name="Характеристики">2,2 x 2 м, 1,5 кВт</param>
         <collectionId>970322</collectionId>
       </offer>
       <offer id="ps-e51f4a27" available="true">
@@ -15997,6 +15916,21 @@
         <collectionId>970322</collectionId>
         <collectionId>691562</collectionId>
       </offer>
+      <offer id="ps-c181a3c8" available="true">
+        <url>https://prokat-stolitsa.ru/fotozony/fotozona-foto-oblozhka-zhurnala-c181/</url>
+        <price>36000</price>
+        <currencyId>RUB</currencyId>
+        <categoryId>685541</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/big/fotozona-foto-oblozhka-zhurnala-c181.jpg</picture>
+        <delivery>true</delivery>
+        <pickup>false</pickup>
+        <name>Аренда: фотозона «Фото обложка журнала»</name>
+        <description>Фотозона «Фото обложка журнала» в аренду на мероприятие в Москве и области. Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
+        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
+        <param name="Срок аренды">сутки</param>
+        <param name="Цена">от, минимальная комплектация</param>
+        <collectionId>970322</collectionId>
+      </offer>
       <offer id="ps-42ff1a21" available="true">
         <url>https://prokat-stolitsa.ru/fotozony/na-svadbu/fotozona-cvetochnoe-panno-42ff/</url>
         <price>36000</price>
@@ -16314,7 +16248,7 @@
         <collectionId>970322</collectionId>
       </offer>
       <offer id="ps-bf5f3898" available="true">
-        <url>https://prokat-stolitsa.ru/fotozony/na-svadbu/fotozona-oleni-deda-moroza-bf5f/</url>
+        <url>https://prokat-stolitsa.ru/fotozony/fotozona-oleni-deda-moroza-bf5f/</url>
         <price>38000</price>
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
@@ -16327,7 +16261,6 @@
         <param name="Срок аренды">сутки</param>
         <param name="Цена">от, минимальная комплектация</param>
         <collectionId>970322</collectionId>
-        <collectionId>691562</collectionId>
       </offer>
       <offer id="ps-9d1bf014" available="true">
         <url>https://prokat-stolitsa.ru/fotozony/fotozona-mortal-combat-9d1b/</url>
@@ -16592,21 +16525,6 @@
         <collectionId>740230</collectionId>
         <collectionId>980680</collectionId>
         <collectionId>469031</collectionId>
-      </offer>
-      <offer id="ps-7cf3a532" available="true">
-        <url>https://prokat-stolitsa.ru/fotozony/videofotozona-selfi-skaner-7cf3/</url>
-        <price>42000</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>685541</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/videofotozona-selfi-skaner-7cf3.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: видеофотозона Селфи Сканер</name>
-        <description>Видеофотозона Селфи Сканер в аренду на мероприятие в Москве и области. Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию. Доставка, монтаж и вывоз по Москве и области. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <param name="Цена">от, минимальная комплектация</param>
-        <collectionId>970322</collectionId>
       </offer>
       <offer id="ps-c48733b8" available="true">
         <url>https://prokat-stolitsa.ru/fotozony/fotozona-pink-phone-box-c487/</url>
