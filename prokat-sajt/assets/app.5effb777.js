@@ -1,0 +1,175 @@
+(function () {
+  'use strict';
+  var KEY = 'ps-smeta', PHONE = '+7 991 150-10-01';
+  var st;
+  try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { st = {}; }
+  st.items = st.items || {}; st.days = st.days || 1;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function int(v, min, max) { v = parseInt(v, 10); if (!(v >= min)) v = min; return Math.min(v, max); }
+
+  function sum() {
+    var t = 0, np = 0, n = 0;
+    Object.keys(st.items).forEach(function (id) {
+      var it = st.items[id]; n++;
+      if (it.p) t += it.p * it.q; else np++;
+    });
+    return { t: t * st.days, np: np, n: n };
+  }
+
+  function render() {
+    var s = sum();
+    $$('.smeta-rows').forEach(function (ul) {
+      ul.innerHTML = '';
+      Object.keys(st.items).forEach(function (id) {
+        var it = st.items[id], li = document.createElement('li');
+        var pr = it.p ? 'от ' + fmt(it.p) + ' ₽ / ' + (it.u || 'сутки') : 'цену назовёт менеджер';
+        li.innerHTML = '<span class="r-n"></span><input type="number" min="1" max="999" inputmode="numeric" aria-label="Количество"><button type="button" class="r-x">Убрать</button>';
+        li.firstChild.textContent = it.n;
+        var sp = document.createElement('span'); sp.className = 'r-p'; sp.textContent = pr; li.firstChild.appendChild(sp);
+        var inp = li.querySelector('input'); inp.value = it.q;
+        inp.addEventListener('change', function () { it.q = int(inp.value, 1, 999); inp.value = it.q; save(); render(); });
+        li.querySelector('.r-x').addEventListener('click', function () { delete st.items[id]; save(); render(); });
+        ul.appendChild(li);
+      });
+    });
+    $$('.smeta-empty').forEach(function (e) { e.hidden = s.n > 0; });
+    $$('.smeta-sum').forEach(function (e) { e.textContent = fmt(s.t); });
+    $$('.smeta-np').forEach(function (e) { e.hidden = !s.np; });
+    var d = $('#smeta-days'); if (d) d.value = st.days;
+    $$('.smeta-count').forEach(function (e) { e.hidden = !s.n; e.textContent = s.n; });
+    var bar = $('.bar');
+    if (bar) {
+      bar.hidden = !s.n;
+      document.body.classList.toggle('has-bar', !!s.n);
+      $('.bar-n', bar).textContent = s.n + ' ' + plural(s.n);
+      $('.bar-s', bar).textContent = fmt(s.t);
+    }
+    $$('.card').forEach(function (c) {
+      var b = $('.btn-add', c); if (!b) return;
+      var on = !!st.items[c.dataset.id];
+      b.classList.toggle('is-in', on); b.textContent = on ? 'В смете' : 'В смету';
+    });
+  }
+  function plural(n) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return 'позиция';
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return 'позиции';
+    return 'позиций';
+  }
+
+  // карточки: в смету
+  $$('.card').forEach(function (c) {
+    var b = $('.btn-add', c), q = $('.qty input', c);
+    if (st.items[c.dataset.id] && q) q.value = st.items[c.dataset.id].q;
+    if (!b) return;
+    b.addEventListener('click', function () {
+      st.items[c.dataset.id] = { n: c.dataset.name, p: c.dataset.price ? +c.dataset.price : 0, u: c.dataset.unit, q: int(q && q.value, 1, 999) };
+      save(); render();
+    });
+    if (q) q.addEventListener('change', function () {
+      q.value = int(q.value, 1, 999);
+      if (st.items[c.dataset.id]) { st.items[c.dataset.id].q = +q.value; save(); render(); }
+    });
+  });
+  var days = $('#smeta-days');
+  if (days) days.addEventListener('change', function () { st.days = int(days.value, 1, 60); save(); render(); });
+
+  // фильтры и «показать ещё»
+  $$('.cards').forEach(function (list) {
+    var sec = list.closest('section'), chips = $$('.chip', sec), more = $('.btn-more', sec), empty = $('.cards-empty', sec);
+    var open = false;
+    chips.forEach(function (ch) {
+      ch.addEventListener('click', function () {
+        chips.forEach(function (x) { x.classList.toggle('is-on', x === ch); x.setAttribute('aria-pressed', x === ch); });
+        var kw = ch.dataset.kw ? ch.dataset.kw.split('|') : [], shown = 0;
+        $$('.card', list).forEach(function (c) {
+          var ok = !kw.length || kw.some(function (k) { return c.dataset.s.indexOf(k) > -1; });
+          c.classList.toggle('is-hidden', !ok); if (ok) shown++;
+        });
+        list.classList.toggle('show-all', open || kw.length > 0);
+        if (more) more.parentNode.hidden = open || kw.length > 0;
+        if (empty) empty.hidden = shown > 0;
+      });
+    });
+    if (more) more.addEventListener('click', function () { open = true; list.classList.add('show-all'); more.parentNode.hidden = true; });
+  });
+
+  // маска телефона: (925) 123-45-67
+  function digits(v) {
+    var d = v.replace(/\D/g, '');
+    if (d.length > 10 && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+    return d.slice(0, 10);
+  }
+  function mask(d) {
+    var r = '';
+    if (d.length) r = '(' + d.slice(0, 3);
+    if (d.length >= 3) r += ') ' + d.slice(3, 6);
+    if (d.length >= 6) r += '-' + d.slice(6, 8);
+    if (d.length >= 8) r += '-' + d.slice(8, 10);
+    return r;
+  }
+  $$('input[type=tel]').forEach(function (i) {
+    i.addEventListener('input', function () {
+      var d = i.value.replace(/\D/g, '');
+      if (d.length === 11 && (d[0] === '7' || d[0] === '8')) d = d.slice(1);
+      i.value = mask(d.slice(0, 10));
+    });
+    i.addEventListener('paste', function (e) {
+      var t = (e.clipboardData || window.clipboardData).getData('text');
+      e.preventDefault(); i.value = mask(digits(t));
+    });
+  });
+
+  // отправка
+  function text(form) {
+    var f = form.elements, s = sum(), lines = [];
+    if (form.dataset.mode === 'smeta') {
+      lines.push('Смета, дней аренды: ' + st.days);
+      Object.keys(st.items).forEach(function (id) {
+        var it = st.items[id];
+        lines.push('- ' + it.n + ', ' + it.q + ' шт., ' + (it.p ? 'от ' + fmt(it.p) + ' ₽ / ' + (it.u || 'сутки') : 'цена у менеджера'));
+      });
+      lines.push('Итого от ' + fmt(s.t) + ' ₽');
+    } else {
+      lines.push('ТЗ с сайта');
+      if (f.company && f.company.value) lines.push('Компания: ' + f.company.value);
+    }
+    if (f.name && f.name.value) lines.push('Имя: ' + f.name.value);
+    if (f.phone && f.phone.value) lines.push('Телефон: +7 ' + f.phone.value);
+    if (f.date && f.date.value) lines.push('Дата: ' + f.date.value.split('-').reverse().join('.'));
+    if (f.comment && f.comment.value) lines.push('Комментарий: ' + f.comment.value);
+    return lines.join('\n');
+  }
+  function fallback(form, t) {
+    var fb = $('.fallback', form);
+    $('textarea', fb).value = t; fb.hidden = false;
+  }
+  $$('form.form').forEach(function (form) {
+    var err = $('.form-err', form), ok = $('.form-ok', form), btn = $('.btn-copy', form);
+    if (btn) btn.addEventListener('click', function () {
+      var ta = $('.fallback textarea', form);
+      ta.select();
+      if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(function () { document.execCommand('copy'); });
+      else document.execCommand('copy');
+      btn.textContent = 'Скопировано';
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = form.elements, good = f.name.value.trim() && digits(f.phone.value).length === 10;
+      err.hidden = !!good;
+      if (!good) return;
+      var t = text(form), ep = form.dataset.endpoint;
+      if (!ep) { fallback(form, t); return; }
+      var data = { mode: form.dataset.mode, text: t, name: f.name.value, phone: '+7' + digits(f.phone.value), page: location.pathname };
+      if (form.dataset.mode === 'smeta') { data.items = st.items; data.days = st.days; }
+      fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { if (!r.ok) throw 0; ok.hidden = false; $('.btn-send', form).hidden = true; })
+        .catch(function () { fallback(form, t); });
+    });
+  });
+
+  render();
+}());
