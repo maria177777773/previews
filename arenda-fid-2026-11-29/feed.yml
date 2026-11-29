@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<yml_catalog date="2026-11-29 15:09">
+<yml_catalog date="2026-11-29 15:15">
   <shop>
     <name>Прокат Столица</name>
     <company>Прокат Столица</company>
@@ -48,11 +48,14 @@
         <price>57000</price>
         <currencyId>RUB</currencyId>
         <categoryId>318762</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9b96cd-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9b96cd-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9b96cd-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9fcc16-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9fcc16-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9fcc16-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-voennye-9d08.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-1-5-kvt-ab78.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 23 февраля в офис «Мужской разговор»</name>
@@ -69,12 +72,14 @@
         <price>97300</price>
         <currencyId>RUB</currencyId>
         <categoryId>318762</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-f539e8-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-f539e8-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-f539e8-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-voennye-9d08.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/tir-sssr-cc01.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-1-5-kvt-ab78.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 23 февраля за городом «Учебная стрельба»</name>
@@ -91,14 +96,14 @@
         <price>170000</price>
         <currencyId>RUB</currencyId>
         <categoryId>318762</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-a2ccb9-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-a2ccb9-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-a2ccb9-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-voennyj-bullet-time-2cd3.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/kvadratnaya-fotobudka-na-23-fevralya-610a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 23 февраля в офис «Боевая подготовка»</name>
@@ -115,14 +120,14 @@
         <price>233000</price>
         <currencyId>RUB</currencyId>
         <categoryId>318762</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-a2ccb9-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-a2ccb9-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-a2ccb9-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-8de5ca-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-voennyj-bullet-time-2cd3.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/kvadratnaya-fotobudka-na-23-fevralya-610a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-1004ef-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-1004ef-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 23 февраля в офис «Генеральский смотр»</name>
@@ -139,14 +144,14 @@
         <price>237300</price>
         <currencyId>RUB</currencyId>
         <categoryId>318762</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-51c51e-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-51c51e-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-51c51e-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-943082-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-943082-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-943082-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-voennye-9d08.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/tir-sssr-cc01.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 23 февраля за городом «Военные сборы»</name>
@@ -163,14 +168,14 @@
         <price>374300</price>
         <currencyId>RUB</currencyId>
         <categoryId>318762</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-943082-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-943082-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-943082-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-67f240-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-voennye-9d08.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/interaktivnyj-tir-2bf8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-39af37-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-39af37-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-39af37-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-51c51e-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-51c51e-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 23 февраля за городом «Большие манёвры»</name>
@@ -187,14 +192,14 @@
         <price>60300</price>
         <currencyId>RUB</currencyId>
         <categoryId>696668</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/kreslo-egg-chair-shaggy-pink-6ed1.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-700-vatt-na-10-35-chelovek-a049.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 8 Марта в офис «Весна пришла»</name>
@@ -211,14 +216,14 @@
         <price>153300</price>
         <currencyId>RUB</currencyId>
         <categoryId>696668</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/kreslo-egg-chair-shaggy-pink-6ed1.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 8 Марта в офис «Весна в каждом кадре»</name>
@@ -259,14 +264,14 @@
         <price>217900</price>
         <currencyId>RUB</currencyId>
         <categoryId>696668</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-d7ad26-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-c956c7-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/kreslo-egg-chair-shaggy-pink-6ed1.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 8 Марта в офис «Цветущий офис»</name>
@@ -286,11 +291,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-12bd08-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-12bd08-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-12bd08-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-b553ed-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-b553ed-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-b553ed-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-6c7cdb-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-6c7cdb-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-6c7cdb-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-stena-iz-shampanskogo-ec97.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 8 Марта в ресторан «Шампанское и розы»</name>
@@ -313,8 +318,8 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-6c7cdb-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-6c7cdb-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-6c7cdb-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-stena-iz-shampanskogo-ec97.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zerkalnaya-fotobudka-eb9e.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-be420a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-be420a-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на 8 Марта в ресторан «Звёздный вечер»</name>
@@ -331,10 +336,14 @@
         <price>76400</price>
         <currencyId>RUB</currencyId>
         <categoryId>355726</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-d936af-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-d936af-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-d936af-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-b92c40-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-b92c40-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-a8d53e-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-a8d53e-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-a8d53e-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-yarmarochnye-6bc2.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Масленицу во двор «Блины и самовар»</name>
@@ -351,14 +360,14 @@
         <price>191000</price>
         <currencyId>RUB</currencyId>
         <categoryId>355726</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-14e5de-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-14e5de-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-14e5de-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-892237-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-892237-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-892237-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-a8d53e-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-a8d53e-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-a8d53e-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-russkaya-dusha-361a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-4-5-kvt-5efe.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-dc1ae9-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-dc1ae9-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Масленицу во двор «Широкая Масленица»</name>
@@ -375,13 +384,14 @@
         <price>254300</price>
         <currencyId>RUB</currencyId>
         <categoryId>355726</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-892237-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-892237-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-892237-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-russkij-stil-651b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-russkaya-dusha-361a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/tent-palatka-yarmarochnaya-2-5h2-5-m-0e94.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-3524d0-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-3524d0-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-3524d0-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-f9ea86-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-f9ea86-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-f9ea86-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-14e5de-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-14e5de-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Масленицу во двор «Ярмарка на весь двор»</name>
@@ -425,10 +435,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-16757c-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-16757c-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-16757c-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/tent-palatka-yarmarochnaya-2-5h2-5-m-0e94.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-russkaya-dusha-361a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-18-0da2.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-453fed-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-453fed-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-453fed-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-bfffa5-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-bfffa5-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Масленицу для ярмарки «Ярмарка-раздолье»</name>
@@ -448,10 +459,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-16757c-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-16757c-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-16757c-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/tent-palatka-yarmarochnaya-2-5h2-5-m-0e94.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-russkaya-dusha-361a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-18-0da2.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-178a10-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-178a10-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-178a10-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-bfffa5-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-bfffa5-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Масленицу для ярмарки «Гулянье на всю округу»</name>
@@ -471,8 +483,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnyaya-arka-f39f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-700-vatt-na-10-35-chelovek-a049.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-97f76e-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-97f76e-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-97f76e-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-42cdd2-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-42cdd2-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Новый год в офис «Ёлочка, гори»</name>
@@ -492,11 +507,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-4117d0-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-4117d0-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-4117d0-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnyaya-arka-f39f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-novogodnyaya-fbae.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-9d77e8-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-9d77e8-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-9d77e8-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-d69327-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-d69327-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Новый год в офис «Зимняя сказка в офисе»</name>
@@ -516,11 +531,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-15f225-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-15f225-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-15f225-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnyaya-arka-f39f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-novogodnyaya-fbae.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/proektor-barco-rlm-w14-c92b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-4-5-kvt-5efe.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/ekran-draper-323h426-sm-b5c8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-17c92c-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-17c92c-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-17c92c-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-b4fa9f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-b4fa9f-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Новый год в зал «Новогодний вечер»</name>
@@ -540,11 +555,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-57482e-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-4117d0-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-4117d0-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-4117d0-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnyaya-arka-f39f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-767297-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-767297-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-f4ab3a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-f4ab3a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-f4ab3a-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Новый год в офис «Новый год с огоньком»</name>
@@ -561,11 +576,14 @@
         <price>652200</price>
         <currencyId>RUB</currencyId>
         <categoryId>802248</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnyaya-arka-f39f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/proektor-barco-rlm-w14-c92b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/ekran-draper-323h426-sm-b5c8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-40c6d5-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-40c6d5-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-40c6d5-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-9c7259-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-9c7259-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-9c7259-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-b4fa9f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-b4fa9f-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Новый год в зал «Голубой огонёк»</name>
@@ -582,12 +600,14 @@
         <price>1003000</price>
         <currencyId>RUB</currencyId>
         <categoryId>802248</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnyaya-arka-f39f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zerkalnaya-fotobudka-eb9e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/proektor-barco-rlm-w14-c92b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/ekran-draper-323h426-sm-b5c8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-60d06a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-60d06a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-60d06a-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-05dda6-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-05dda6-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-05dda6-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-9c7259-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-9c7259-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на Новый год в зал «Новогодний бал»</name>
@@ -604,11 +624,14 @@
         <price>66180</price>
         <currencyId>RUB</currencyId>
         <categoryId>497507</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-1d7118-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-1d7118-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-1d7118-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-veselye-d48f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-1-5-kvt-ab78.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-347ba9-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-347ba9-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на выпускной в детсаду «До свидания, детский сад»</name>
@@ -625,14 +648,14 @@
         <price>142800</price>
         <currencyId>RUB</currencyId>
         <categoryId>497507</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-722f63-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-722f63-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-722f63-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-veselye-d48f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-kukolnyj-domik-8241.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/naduvnaya-gorka-detskaya-83b7.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/batut-zamok-princessy-7c6b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-4-5-kvt-5efe.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-3a84b8-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-3a84b8-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на выпускной в детсаду «Мы уже большие»</name>
@@ -652,9 +675,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-762f79-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-762f79-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-762f79-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-disko-e1fb.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/puf-rubik-0d3f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-4-5-kvt-5efe.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-e86489-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-e86489-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-e86489-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-ed5e80-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-ed5e80-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на школьный выпускной «Выпускной на все сто»</name>
@@ -693,14 +718,14 @@
         <price>254480</price>
         <currencyId>RUB</currencyId>
         <categoryId>497507</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-bfa104-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-bfa104-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-bfa104-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-722f63-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-722f63-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-722f63-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-mashinki-5b6e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-kukolnyj-domik-8241.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/naduvnaya-gorka-kapitan-kryuk-35e0.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/batut-zamok-princessy-7c6b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-17b65a-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-17b65a-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на выпускной в детсаду «Праздник на весь сад»</name>
@@ -764,10 +789,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-409943-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-409943-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-409943-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-neonovyj-tonnel-916f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/svetyaschijsya-pufik-5833.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-023603-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-023603-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на школьный выпускной «Весь выпуск вместе»</name>
@@ -784,10 +810,14 @@
         <price>908200</price>
         <currencyId>RUB</currencyId>
         <categoryId>497507</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-disko-shar-3686.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zerkalnaya-fotobudka-eb9e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/svetyaschijsya-pufik-5833.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-8f6ea0-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-8f6ea0-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-8f6ea0-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-a059e1-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-a059e1-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на школьный выпускной «Выпускной как в Вегасе»</name>
@@ -825,11 +855,11 @@
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-74ab7a-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-74ab7a-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-74ab7a-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c62582-b.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c62582-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c62582-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/shater-arochnyj-8x8-7d84.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-1-5-kvt-ab78.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c544b0-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c544b0-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c544b0-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на летний корпоратив «Пикник отдела»</name>
@@ -870,14 +900,14 @@
         <price>242100</price>
         <currencyId>RUB</currencyId>
         <categoryId>137377</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-b994f3-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-b994f3-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-b994f3-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-3624fe-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-3624fe-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-3624fe-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-5e79a6-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-5e79a6-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-5e79a6-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-veselye-d48f.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/shater-pavilon-10h15-ec2c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на семейный день компании «Семейный выходной»</name>
@@ -894,14 +924,14 @@
         <price>386080</price>
         <currencyId>RUB</currencyId>
         <categoryId>137377</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-c36100-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-c36100-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-c36100-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/shater-pavilon-10h20-3522.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-neonovyj-tonnel-na-svadbu-452a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/cvetochnaya-svadebnaya-arka-c0f1.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/svadebnaya-fotobudka-kalejdoskop-1b19.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/stul-chiavari-crystal-817e.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-7a8e8f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-7a8e8f-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор с шатром «Праздник в саду»</name>
@@ -918,11 +948,14 @@
         <price>424920</price>
         <currencyId>RUB</currencyId>
         <categoryId>137377</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/shater-pavilon-10h20-3522.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/stul-chiavari-crystal-817e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/banketnyj-stol-180-sm-8746.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c544b0-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c544b0-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-c544b0-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-29406b-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-29406b-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на летний корпоратив «Лето, шатёр, сцена»</name>
@@ -939,14 +972,14 @@
         <price>697320</price>
         <currencyId>RUB</currencyId>
         <categoryId>137377</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-c36100-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-c36100-a.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-c36100-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-neonovyj-tonnel-na-svadbu-452a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/cvetochnaya-svadebnaya-arka-c0f1.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/svadebnaya-fotobudka-kalejdoskop-1b19.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/stul-chiavari-crystal-817e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-7a8e8f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-7a8e8f-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор с шатром «Большой шатёр под открытым небом»</name>
@@ -963,14 +996,14 @@
         <price>702400</price>
         <currencyId>RUB</currencyId>
         <categoryId>137377</categoryId>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-970d76-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-970d76-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-970d76-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-13fe3e-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-13fe3e-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-13fe3e-c.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-5e79a6-b.jpg</picture>
         <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-5e79a6-a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-5e79a6-c.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-mashinki-5b6e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/byk-rodeo-57ed.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/naduvnaya-gorka-kapitan-kryuk-35e0.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/batut-zamok-princessy-7c6b.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на семейный день компании «Город детства»</name>
@@ -987,14 +1020,14 @@
         <price>1043040</price>
         <currencyId>RUB</currencyId>
         <categoryId>137377</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/fotozona-bullet-time-bullet-tajm-f029.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/byk-rodeo-57ed.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/naves-scenicheskij-bolshoj-e275.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/naduvnaya-gorka-pushka-fb7a.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/stul-chiavari-crystal-817e.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/banketnyj-stol-180-sm-8746.jpg</picture>
-        <picture>https://prokat-stolitsa.ru/img/big/zvukovoj-komplekt-6-kvt-na-100-150-chelovek-41c6.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-ad01af-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-ad01af-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-ad01af-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-2ee2ac-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-2ee2ac-a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-2ee2ac-c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-0db41f-a.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Набор на летний корпоратив «Фестиваль компании»</name>
@@ -3514,6 +3547,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>957169</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/batut-zamok-princessy-7c6b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-3a84b8-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: батут «Замок Принцессы»</name>
@@ -3767,6 +3801,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>957169</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/naduvnaya-gorka-kapitan-kryuk-35e0.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-17b65a-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: надувная горка «Капитан Крюк»</name>
@@ -5962,6 +5997,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>734164</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/karaoke-s-tv-65-i-kolonkoj-1-5-kvt-67b8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-d69327-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: караоке с ТВ 65 и колонкой 1,5 кВт</name>
@@ -6873,6 +6909,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>236207</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/gazovyj-obogrevatel-ballu-18-0da2.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-yarmarka-bfffa5-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: газовый обогреватель «Ballu 18»</name>
@@ -7392,6 +7429,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>627941</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/krasnaya-kovrovaya-dorozhka-f4b9.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-venue-be420a-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: красная ковровая дорожка</name>
@@ -7465,6 +7503,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>462729</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/puf-rubik-0d3f.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-e86489-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: пуф Рубик</name>
@@ -7510,6 +7549,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>462729</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/svetyaschijsya-pufik-5833.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-7ede74-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: светящийся пуфик</name>
@@ -8305,6 +8345,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>462729</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/kreslo-egg-chair-shaggy-pink-6ed1.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-91d90a-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: кресло Egg Chair Shaggy Pink</name>
@@ -8460,6 +8501,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>462729</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/divan-outdoor-collection-white-02f9.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-ab8fda-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: диван Outdoor Collection White</name>
@@ -8520,6 +8562,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>462729</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/divan-chesterfield-classic-trehmestnyj-43ef.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-b1b256-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: диван Chesterfield Classic трехместный</name>
@@ -9842,6 +9885,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>309118</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/banketnyj-stol-180-sm-8746.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-81ea91-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: банкетный стол 180 см</name>
@@ -10552,6 +10596,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>946565</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/stul-chiavari-crystal-817e.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-29406b-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: стул Chiavari Crystal</name>
@@ -11842,6 +11887,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>620744</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/naves-scenicheskij-bolshoj-e275.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-58905e-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: навес сценический большой</name>
@@ -12995,6 +13041,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>472945</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/tir-sssr-cc01.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-ed07a8-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: тир СССР</name>
@@ -13026,6 +13073,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>472945</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/byk-rodeo-57ed.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-2ee2ac-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: бык Родео</name>
@@ -13073,6 +13121,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>472945</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/interaktivnyj-tir-2bf8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-poligon-39af37-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: интерактивный тир</name>
@@ -13275,6 +13324,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>488453</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/svadebnaya-fotobudka-kalejdoskop-1b19.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-7a8e8f-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: свадебная Фотобудка Калейдоскоп</name>
@@ -13304,6 +13354,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>488453</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/kvadratnaya-fotobudka-na-23-fevralya-610a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0e3457-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: квадратная фотобудка на 23 февраля</name>
@@ -13724,6 +13775,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>488453</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotobudka-s-nejrosetyu-b435.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-767297-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотобудка с нейросетью</name>
@@ -13797,6 +13849,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>488453</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/zerkalnaya-fotobudka-eb9e.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-60d06a-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: зеркальная фотобудка</name>
@@ -14426,6 +14479,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-voennye-9d08.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-9b96cd-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Тантамарески военные»</name>
@@ -14556,6 +14610,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-veselye-d48f.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-160e6a-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Тантамарески веселые»</name>
@@ -14570,6 +14625,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-tantamareski-yarmarochnye-6bc2.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-d936af-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Тантамарески ярмарочные»</name>
@@ -15418,6 +15474,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-bullet-time-bullet-tajm-f029.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-korp-ad01af-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона Bullet Time (Буллет Тайм)</name>
@@ -16065,6 +16122,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-cvetochnoe-panno-42ff.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-b42766-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона Цветочное панно</name>
@@ -16109,6 +16167,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-novogodnee-retro-5b2a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-office-f4956b-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Новогоднее ретро»</name>
@@ -16333,6 +16392,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-voennyj-bullet-time-2cd3.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/f23-office-0ce5ea-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона Военный Bullet Time</name>
@@ -16403,6 +16463,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-ruki-s-shampanskim-cvetochnaya-af41.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-1b1043-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона руки с шампанским «Цветочная»</name>
@@ -16557,6 +16618,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-iz-zerkalnyh-sharov-rozovaya-faec.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-34b8ea-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона из зеркальных шаров Розовая</name>
@@ -16682,6 +16744,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-russkij-stil-651b.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-3524d0-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Русский стиль»</name>
@@ -16815,6 +16878,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/cvetochnaya-stena-rozovye-rozy-f6e6.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-3d78ff-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: цветочная стена Розовые розы</name>
@@ -17546,6 +17610,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-neonovyj-tonnel-na-svadbu-452a.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-shater-cc7445-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Неоновый тоннель» на свадьбу</name>
@@ -17749,6 +17814,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-mashinki-5b6e.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-sad-bfa104-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Машинки»</name>
@@ -17968,6 +18034,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-disko-shar-3686.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/vyp-shkola-8f6ea0-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона Диско-шар</name>
@@ -18089,6 +18156,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-zvezda-iz-cvetov-27a8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-cd7702-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Звезда из цветов»</name>
@@ -18436,6 +18504,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>685541</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/fotozona-pervye-dni-vesny-832f.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/m8-office-88cd57-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: фотозона «Первые дни весны»</name>
@@ -19338,6 +19407,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>628241</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/tent-palatka-yarmarochnaya-2-5h2-5-m-0e94.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/masl-dvor-f9ea86-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: тент палатка ярмарочная 2,5х2,5 м</name>
@@ -20243,6 +20313,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>628241</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/shater-pavilon-10h15-ec2c.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/leto-semya-b994f3-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: шатёр Павильон 10х15</name>
@@ -21642,6 +21713,7 @@
         <currencyId>RUB</currencyId>
         <categoryId>282733</categoryId>
         <picture>https://prokat-stolitsa.ru/img/big/ekran-draper-323h426-sm-b5c8.jpg</picture>
+        <picture>https://prokat-stolitsa.ru/img/nabory/ny-venue-b4fa9f-c.jpg</picture>
         <delivery>true</delivery>
         <pickup>false</pickup>
         <name>Аренда: экран Draper (323х426 см)</name>
