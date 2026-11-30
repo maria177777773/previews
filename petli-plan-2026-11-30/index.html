@@ -24,11 +24,11 @@ p{margin:0 0 12px}
 .fact.w b{color:#9a6200}.fact.r b{color:var(--red)}
 .fact span{font-size:var(--fs-small)}
 .box{background:var(--warn);border-radius:var(--radius);padding:16px 20px;margin:16px 0}
-.cards{display:grid;gap:var(--gap)}
-.card{border:2px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.card{min-width:0;border:2px solid var(--line);border-radius:var(--radius);padding:20px;background:#fff}
 .card.yes{border-color:var(--green);background:var(--green-soft)}
 .card.no{border-color:#999;background:var(--bg-soft)}
-.card-h{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.card-h{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
 .num{background:var(--black);color:#fff;border-radius:10px;padding:4px 12px;font-weight:700;white-space:nowrap}
 .row{margin-bottom:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--grey);font-size:var(--fs-small);margin:12px 0 16px}
