@@ -111,7 +111,7 @@
               <li><a href="${maxUrl}">Max</a></li>
             </ul></nav>
           </div>
-          <p class="journal-footer-bottom"><a href="${site}/">Каталист</a></p>
+          <p class="journal-footer-bottom"><a href="${site}/">© Каталист</a></p>
         </div>
       </footer>`;
   }
