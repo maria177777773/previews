@@ -58,7 +58,8 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
  z-index:99;display:none}
 .empty{padding:48px;text-align:center;color:var(--muted)}
 @media (max-width:640px){.top{padding:12px 16px}main{padding:16px}.vb{padding:12px}#vt{width:200px}}
-@font-face{font-family:TT;src:url(tt.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Roboto;src:url(roboto.woff2) format('woff2');font-weight:100 900;font-display:swap}.kg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kg figure{margin:0}.kg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e1e1e1;background:#fff}.kg figcaption{font:500 15px/1.3 Roboto,Arial,sans-serif;color:#5f6368;margin-top:6px}.kg .z,.kg .m{grid-column:span 1}.kg2{display:contents}@media(min-width:900px){.kg{grid-template-columns:repeat(6,1fr)}.kg .d{grid-column:span 3}.kg .z{grid-column:span 2}.kg .m{grid-column:span 2}.kg .z img{max-width:430px}}@media(max-width:899px){.kg .d{grid-column:span 2}.kg .z{grid-column:span 2}.kg .z img{max-width:430px;margin:0 auto}}.kl{margin:16px 0 0}.kbtn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:30px;background:#141414;color:#fff;text-decoration:none;font:700 18px/1 TT,Arial,sans-serif}.intro{padding:24px 32px 0;max-width:1000px}.intro p{margin:0 0 10px}</style></head>
+@media (max-width:767px){#vt{display:none!important}}
+@font-face{font-family:TT;src:url(tt.woff2) format('woff2');font-weight:100 900;font-display:swap}@font-face{font-family:Roboto;src:url(roboto.woff2) format('woff2');font-weight:100 900;font-display:swap}.kg{display:grid;grid-template-columns:1fr 1fr;gap:16px}.kg figure{margin:0}.kg img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #e1e1e1;background:#fff}.kg figcaption{font:500 15px/1.3 Roboto,Arial,sans-serif;color:#5f6368;margin-top:6px}.kg .z,.kg .m{grid-column:span 1}.kg2{display:contents}@media(min-width:900px){.kg{grid-template-columns:repeat(6,1fr)}.kg .d{grid-column:span 3}.kg .z{grid-column:span 2}.kg .m{grid-column:span 2}.kg .z img{max-width:430px}.kg .z,.kg .m{align-self:start}}@media(max-width:899px){.kg{grid-template-columns:1fr}.kg .d,.kg .z,.kg .m{grid-column:auto}.kg .z img,.kg .m img{max-width:390px;margin:0 auto}.kg figcaption{text-align:center}}.kl{margin:16px 0 0}.kbtn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:30px;background:#141414;color:#fff;text-decoration:none;font:700 18px/1 TT,Arial,sans-serif}.intro{padding:24px 32px 0;max-width:1000px}.intro p{margin:0 0 10px}</style></head>
 <body>
 <header class="top"><img class="logo" src="parts/logo.png" alt="Каталист"><h1>Кнопка связи: цвета и третья кнопка</h1>
 <nav><a href="#v1" data-to="v1">К1</a>
@@ -74,14 +75,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v1" data-variant="К1">
   <div class="vh">
     <div class="num">К1</div>
-    <div class="cap"><b>Зелёный круг, белое окно, третья кнопка «Рассчитать стоимость»</b><span>концепция: Зелёный круг, белое окно · подход: как сейчас на превью; мессенджеры белые со значком в своём цвете</span></div>
+    <div class="cap"><b>Зелёный круг, белое окно</b><span>концепция: Зелёный круг, белое окно · подход: как сейчас на превью; Max и Telegram белые со значками в своих цветах; третья кнопка «Рассчитать стоимость»</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-1">Утвердить К-1</button>
       <button class="btn x" data-x="v1" data-name="К1" aria-label="Убрать К1 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Зелёный круг, белое окно | approach: как сейчас на превью; мессенджеры белые со значком в своём цвете | label: Зелёный круг, белое окно, третья кнопка «Рассчитать стоимость» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k1-1440-closed.webp" alt="К-1, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k1-1440-open.webp" alt="К-1, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k1-1440-zoom.webp" alt="К-1, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -95,14 +95,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v2" data-variant="К2">
   <div class="vh">
     <div class="num">К2</div>
-    <div class="cap"><b>Жёлтый круг, белое окно, третья кнопка «Рассчитать цену»</b><span>концепция: Жёлтый круг, белое окно · подход: круг цвета кнопки «Рассчитать стоимость» на главной; мессенджеры в своих цветах</span></div>
+    <div class="cap"><b>Жёлтый круг, белое окно</b><span>концепция: Жёлтый круг, белое окно · подход: круг в цвет главной кнопки сайта; Max и Telegram в своих цветах; третья кнопка «Рассчитать цену», для неё нужна правка скрипта</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-2">Утвердить К-2</button>
       <button class="btn x" data-x="v2" data-name="К2" aria-label="Убрать К2 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Жёлтый круг, белое окно | approach: круг цвета кнопки «Рассчитать стоимость» на главной; мессенджеры в своих цветах | label: Жёлтый круг, белое окно, третья кнопка «Рассчитать цену» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k2-1440-closed.webp" alt="К-2, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k2-1440-open.webp" alt="К-2, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k2-1440-zoom.webp" alt="К-2, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -116,14 +115,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v3" data-variant="К3">
   <div class="vh">
     <div class="num">К3</div>
-    <div class="cap"><b>Чёрный круг, чёрное окно, третья кнопка «Получить КП»</b><span>концепция: Чёрный круг, чёрное окно · подход: строгий контраст; зелёный центр и зелёный расчёт</span></div>
+    <div class="cap"><b>Чёрный круг, чёрное окно</b><span>концепция: Чёрный круг, чёрное окно · подход: строгий контраст, зелёный центр и зелёный расчёт; третья кнопка «Получить КП»</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-3">Утвердить К-3</button>
       <button class="btn x" data-x="v3" data-name="К3" aria-label="Убрать К3 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Чёрный круг, чёрное окно | approach: строгий контраст; зелёный центр и зелёный расчёт | label: Чёрный круг, чёрное окно, третья кнопка «Получить КП» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k3-1440-closed.webp" alt="К-3, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k3-1440-open.webp" alt="К-3, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k3-1440-zoom.webp" alt="К-3, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -137,14 +135,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v4" data-variant="К4">
   <div class="vh">
     <div class="num">К4</div>
-    <div class="cap"><b>Зелёный круг, кремовое окно, третья кнопка «Рассчитать стоимость»</b><span>концепция: Зелёный круг, кремовое окно · подход: тёплый фон #f2f0eb; расчёт жёлтый, как главная кнопка сайта</span></div>
+    <div class="cap"><b>Зелёный круг, кремовое окно</b><span>концепция: Зелёный круг, кремовое окно · подход: тёплое кремовое окно, жёлтый расчёт как главная кнопка сайта; третья кнопка «Рассчитать стоимость»</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-4">Утвердить К-4</button>
       <button class="btn x" data-x="v4" data-name="К4" aria-label="Убрать К4 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Зелёный круг, кремовое окно | approach: тёплый фон #f2f0eb; расчёт жёлтый, как главная кнопка сайта | label: Зелёный круг, кремовое окно, третья кнопка «Рассчитать стоимость» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k4-1440-closed.webp" alt="К-4, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k4-1440-open.webp" alt="К-4, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k4-1440-zoom.webp" alt="К-4, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -158,14 +155,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v5" data-variant="К5">
   <div class="vh">
     <div class="num">К5</div>
-    <div class="cap"><b>Чёрный круг, жёлтое окно, третья кнопка «Рассчитать цену»</b><span>концепция: Чёрный круг, жёлтое окно · подход: окно в цвет «Обсудим ваше мероприятие?»; жёлтая надпись по кругу</span></div>
+    <div class="cap"><b>Чёрный круг, жёлтое окно</b><span>концепция: Чёрный круг, жёлтое окно · подход: окно в цвет «Обсудим ваше мероприятие?», жёлтая надпись по кругу; третья кнопка «Рассчитать цену», для неё нужна правка скрипта</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-5">Утвердить К-5</button>
       <button class="btn x" data-x="v5" data-name="К5" aria-label="Убрать К5 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Чёрный круг, жёлтое окно | approach: окно в цвет «Обсудим ваше мероприятие?»; жёлтая надпись по кругу | label: Чёрный круг, жёлтое окно, третья кнопка «Рассчитать цену» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k5-1440-closed.webp" alt="К-5, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k5-1440-open.webp" alt="К-5, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k5-1440-zoom.webp" alt="К-5, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -179,14 +175,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v6" data-variant="К6">
   <div class="vh">
     <div class="num">К6</div>
-    <div class="cap"><b>Белый круг, зелёное окно, третья кнопка «Получить КП»</b><span>концепция: Белый круг, зелёное окно · подход: окно зелёное, на нём только белый текст; белые кнопки мессенджеров</span></div>
+    <div class="cap"><b>Белый круг, зелёное окно</b><span>концепция: Белый круг, зелёное окно · подход: зелёное окно, на нём только белый текст; третья кнопка «Получить КП»</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-6">Утвердить К-6</button>
       <button class="btn x" data-x="v6" data-name="К6" aria-label="Убрать К6 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Белый круг, зелёное окно | approach: окно зелёное, на нём только белый текст; белые кнопки мессенджеров | label: Белый круг, зелёное окно, третья кнопка «Получить КП» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k6-1440-closed.webp" alt="К-6, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k6-1440-open.webp" alt="К-6, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k6-1440-zoom.webp" alt="К-6, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -200,14 +195,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v7" data-variant="К7">
   <div class="vh">
     <div class="num">К7</div>
-    <div class="cap"><b>Мягкий зелёный #54b864, третья кнопка «Рассчитать стоимость»</b><span>концепция: Мягкий зелёный #54b864 · подход: круг и шапка окна #54b864; мессенджеры в своих цветах</span></div>
+    <div class="cap"><b>Мягкий зелёный круг, зелёная шапка</b><span>концепция: Мягкий зелёный круг, зелёная шапка · подход: спокойный зелёный оттенок сайта на круге и шапке окна; третья кнопка «Рассчитать стоимость»</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-7">Утвердить К-7</button>
       <button class="btn x" data-x="v7" data-name="К7" aria-label="Убрать К7 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Мягкий зелёный #54b864 | approach: круг и шапка окна #54b864; мессенджеры в своих цветах | label: Мягкий зелёный #54b864, третья кнопка «Рассчитать стоимость» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k7-1440-closed.webp" alt="К-7, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k7-1440-open.webp" alt="К-7, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k7-1440-zoom.webp" alt="К-7, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -221,14 +215,13 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 <section class="v" id="v8" data-variant="К8">
   <div class="vh">
     <div class="num">К8</div>
-    <div class="cap"><b>Кремовый круг, жёлтая шапка, третья кнопка «Рассчитать цену»</b><span>концепция: Кремовый круг, жёлтая шапка · подход: круг #f2f0eb с жёлтым центром; шапка окна жёлтая</span></div>
+    <div class="cap"><b>Кремовый круг, жёлтая шапка</b><span>концепция: Кремовый круг, жёлтая шапка · подход: кремовый круг с жёлтым центром, жёлтая шапка окна; третья кнопка «Рассчитать цену», для неё нужна правка скрипта</span></div>
     <div class="acts">
       <button class="btn main" data-ok="К-8">Утвердить К-8</button>
       <button class="btn x" data-x="v8" data-name="К8" aria-label="Убрать К8 из сравнения">×</button>
     </div>
   </div>
-  <div class="vb"><!-- concept: Кремовый круг, жёлтая шапка | approach: круг #f2f0eb с жёлтым центром; шапка окна жёлтая | label: Кремовый круг, жёлтая шапка, третья кнопка «Рассчитать цену» -->
-<div class="kg">
+  <div class="vb"><div class="kg" data-ui-snimok>
 <figure class="d"><img src="shots/k8-1440-closed.webp" alt="К-8, ПК 1440, закрыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · закрыто</figcaption></figure>
 <figure class="d"><img src="shots/k8-1440-open.webp" alt="К-8, ПК 1440, открыто" width="1440" height="900" loading="eager"><figcaption>ПК 1440 · открыто</figcaption></figure>
 <figure class="z"><img src="shots/k8-1440-zoom.webp" alt="К-8, ПК, окно в натуральную величину" width="430" height="560" loading="eager"><figcaption>ПК · окно в натуральную величину</figcaption></figure>
@@ -242,14 +235,14 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 </main>
 <aside id="vt"><div class="drag-handle"><span class="grip"></span>Варианты: <span id="cnt">8</span>
 <button class="btn" id="vt-min" aria-label="Свернуть панель">−</button></div>
-<div class="list"><a href="#v1" data-to="v1">К1 · Зелёный круг, белое окно, третья кнопка «Рассчитать стоимость»</a>
-<a href="#v2" data-to="v2">К2 · Жёлтый круг, белое окно, третья кнопка «Рассчитать цену»</a>
-<a href="#v3" data-to="v3">К3 · Чёрный круг, чёрное окно, третья кнопка «Получить КП»</a>
-<a href="#v4" data-to="v4">К4 · Зелёный круг, кремовое окно, третья кнопка «Рассчитать стоимость»</a>
-<a href="#v5" data-to="v5">К5 · Чёрный круг, жёлтое окно, третья кнопка «Рассчитать цену»</a>
-<a href="#v6" data-to="v6">К6 · Белый круг, зелёное окно, третья кнопка «Получить КП»</a>
-<a href="#v7" data-to="v7">К7 · Мягкий зелёный #54b864, третья кнопка «Рассчитать стоимость»</a>
-<a href="#v8" data-to="v8">К8 · Кремовый круг, жёлтая шапка, третья кнопка «Рассчитать цену»</a></div></aside>
+<div class="list"><a href="#v1" data-to="v1">К1 · Зелёный круг, белое окно</a>
+<a href="#v2" data-to="v2">К2 · Жёлтый круг, белое окно</a>
+<a href="#v3" data-to="v3">К3 · Чёрный круг, чёрное окно</a>
+<a href="#v4" data-to="v4">К4 · Зелёный круг, кремовое окно</a>
+<a href="#v5" data-to="v5">К5 · Чёрный круг, жёлтое окно</a>
+<a href="#v6" data-to="v6">К6 · Белый круг, зелёное окно</a>
+<a href="#v7" data-to="v7">К7 · Мягкий зелёный круг, зелёная шапка</a>
+<a href="#v8" data-to="v8">К8 · Кремовый круг, жёлтая шапка</a></div></aside>
 <div id="toast" role="status"></div>
 <script src="drag-panel.js"></script>
 <script>
