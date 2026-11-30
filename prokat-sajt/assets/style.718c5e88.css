@@ -290,13 +290,17 @@ html{scroll-padding-bottom:calc(var(--btn-h-s) + 24px)}
 .nabor{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
 .nabor-img{aspect-ratio:3/2;background:var(--bg2)}
 .nabor-img img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover}
+.nabor-img img.kat{object-fit:contain;background:#fff;padding:12px}
 .nabor-b{display:flex;flex-direction:column;flex:1;padding:18px}
 .nabor-t{font-size:var(--fs-h3);margin:0 0 6px}
 .nabor-g{margin:0 0 12px;color:var(--mute);font-size:var(--fs-s)}
 .nabor-p{margin:0 0 14px;font-size:var(--fs-s)}
 .nabor-p b{font-family:var(--f-head);font-size:24px;color:var(--ink)}
 .nabor-sostav{margin:0 0 16px;border-top:1px solid var(--line)}
-.nabor-sostav summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-weight:700;font-size:var(--fs-s)}
+.nabor-sostav summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:48px;cursor:pointer;font-weight:700;font-size:var(--fs-s)}
+.nabor-sostav summary::-webkit-details-marker{display:none}
+.nabor-sostav summary::after{content:"+";font:800 24px/1 var(--f-head);color:var(--acc);flex:none}
+.nabor-sostav[open] summary::after{content:"\2212"}
 .nabor-sostav ul{list-style:none;margin:0 0 8px;padding:0;font-size:var(--fs-s)}
 .nabor-sostav li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--bg2)}
 .nabor-q{flex:none;color:var(--mute)}
