@@ -1154,4 +1154,5 @@ function tkSched(){if(!tkFrame)tkFrame=requestAnimationFrame(tkCheck)}
 addEventListener('scroll',tkSched,{passive:true});
 })();</script><script id="tk-chat-hide">(function(){var a=document.querySelector('.hero .hero-actions');if(!a||!('IntersectionObserver' in window))return;var st=document.createElement('style');st.textContent='@media (max-width:700px){body.tk-hero-btns .chat-working.catalyst-chrome{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}}';document.head.appendChild(st);new IntersectionObserver(function(e){document.body.classList.toggle('tk-hero-btns',e[0].isIntersecting)}).observe(a)})();</script><script id="tk-logos-js">(function(){var b=document.querySelector('.tk-logos');if(!b)return;
 function on(){b.classList.add('tk-paused')}function off(){b.classList.remove('tk-paused')}
+b.addEventListener('mouseenter',on);b.addEventListener('mouseleave',off);
 b.addEventListener('touchstart',on,{passive:true});b.addEventListener('touchend',off);b.addEventListener('touchcancel',off);})();</script></body></html>
