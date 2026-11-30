@@ -221,7 +221,7 @@ function renderCalc(m){
   '<label class="of-a"><input type="checkbox" name="agree"><span>Согласен на обработку персональных данных, <a href="'+SITE+'politika/" target="_blank" rel="noopener">политика</a></span></label><p class="f-err" role="alert"></p><button class="btn btn-red" type="submit">Отправить</button></form>'+
   '</div></aside></div><div class="calc-bar" hidden><div class="cb-t">Итого от <b data-total>0</b> ₽</div><button type="button" class="btn btn-red cb-go">Смета</button></div>';
  var grid=$('.calc-grid',m),mb=$('.calc-more',m),side=$('.cs',m),bar=$('.calc-bar',m),go=null;
- function tileH(it){var q=store.qty(it.id);return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+it.foto[0]+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';}
+ function tileH(it){var q=store.qty(it.id);return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';}
  function tiles(){var l=ITEMS.filter(function(i){return !st.raz||i.razdel===st.raz;});grid.innerHTML=l.slice(0,st.shown).map(tileH).join('');mb.hidden=l.length<=st.shown;}
  function side_(){
   var a=store.get(),o=store.opt(),tot=store.total();

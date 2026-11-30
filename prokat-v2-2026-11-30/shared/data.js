@@ -1595,36 +1595,36 @@ window.PS_RAZDELY = [
   "key": "shatry",
   "name": "Шатры",
   "ot": 2800,
-  "foto": "../shared/img/i/21863626-1.jpg"
+  "foto": "../shared/img/i/21863626-3.jpg"
  },
  {
   "key": "mebel",
   "name": "Мебель",
   "ot": 250,
-  "foto": "../shared/img/i/817ecafe-1.jpg"
+  "foto": "../shared/img/i/817ecafe-3.jpg"
  },
  {
   "key": "dekor",
   "name": "Арки и декор",
   "ot": 370,
-  "foto": "../shared/img/i/c0f1753a-1.jpg"
+  "foto": "../shared/img/i/c0f1753a-3.jpg"
  },
  {
   "key": "fotozony",
   "name": "Фотозоны",
   "ot": 10000,
-  "foto": "../shared/img/i/8771031c-1.jpg"
+  "foto": "../shared/img/i/8771031c-3.jpg"
  },
  {
   "key": "svet",
   "name": "Свет и звук",
   "ot": 750,
-  "foto": "../shared/img/i/ae27cd18-1.jpg"
+  "foto": "../shared/img/i/8d34879d-3.jpg"
  },
  {
   "key": "tekstil",
   "name": "Текстиль",
   "ot": 750,
-  "foto": "../shared/img/i/1cf96cdf-1.jpg"
+  "foto": "../shared/img/i/1cf96cdf-3.jpg"
  }
 ];
