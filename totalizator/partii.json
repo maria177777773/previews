@@ -1,6 +1,6 @@
 {
  "api": "https://api.kp-catalyst.ru/zavod/tot",
- "sobrano": "2026-11-30T01:20:27Z",
+ "sobrano": "2026-11-30T09:20:45Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -56,7 +56,7 @@
      "img": "img/2026-W48-RSYA-NY/NY5.jpg"
     }
    ],
-   "status": "otkryta",
+   "status": "zakryta",
    "tek": {
     "obnovleno": "2026-11-30T01:20:23Z",
     "fakt": [
@@ -103,8 +103,78 @@
     ],
     "uslovnyj": true
    },
-   "itog": null,
+   "itog": {
+    "data": "2026-11-30T09:20:35Z",
+    "luchshie": [
+     "NY4",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY1",
+     "NY3n"
+    ],
+    "lider": [
+     "NY4"
+    ],
+    "cvet": null,
+    "uslovnyj": true,
+    "promezhutochnyj": true,
+    "prichina": "Промежуточный итог: реклама шла 5 дн., показов у самой слабой карточки: 74. Победителя среди карточек нет: нужно 14 дней и 10 000 показов на карточку.",
+    "fakt": [
+     {
+      "id": "NY4",
+      "shows": 74,
+      "clicks": 2,
+      "zayavki": 0,
+      "ctr": 2.703,
+      "rel": 1.927722
+     },
+     {
+      "id": "NY5",
+      "shows": 3871,
+      "clicks": 48,
+      "zayavki": 0,
+      "ctr": 1.24,
+      "rel": 0.912957
+     },
+     {
+      "id": "NY2",
+      "shows": 7551,
+      "clicks": 77,
+      "zayavki": 0,
+      "ctr": 1.02,
+      "rel": 0.847128
+     },
+     {
+      "id": "NY1",
+      "shows": 7024,
+      "clicks": 35,
+      "zayavki": 0,
+      "ctr": 0.498,
+      "rel": 0.641035
+     },
+     {
+      "id": "NY3n",
+      "shows": 5199,
+      "clicks": 8,
+      "zayavki": 0,
+      "ctr": 0.154,
+      "rel": 0.241256
+     }
+    ]
+   },
    "claude": {
+    "top": [
+     "NY3n",
+     "NY1"
+    ],
+    "hudshie": [
+     "NY2",
+     "NY4"
+    ],
+    "lider": "NY3n",
+    "cvet": null,
+    "pochemu": "Яркий контрастный кадр и конкретное действие в заголовке; «вашей мечты» звучит общо; «зимний» слабее «новогоднего» в сезон.",
     "vremya": "2026-11-25T10:09:48Z"
    }
   },
@@ -174,7 +244,7 @@
      "img_g_big": "img/makety/NY5g-big.jpg"
     }
    ],
-   "status": "otkryta",
+   "status": "idet",
    "tek": {
     "obnovleno": "2026-11-30T01:20:26Z",
     "fakt": [],
@@ -182,6 +252,17 @@
    },
    "itog": null,
    "claude": {
+    "top": [
+     "NY1",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY3",
+     "NY4"
+    ],
+    "lider": "NY1",
+    "cvet": "g",
+    "pochemu": "NY1 и NY5 показывают людей и действие, а NY3 с небом и NY4 с детьми в костюмах выглядят слабее; зелёный фон заметнее в ленте.",
     "vremya": "2026-11-26T13:29:58Z"
    }
   },
@@ -341,7 +422,7 @@
      "img_big": "img/makety/R35-big.jpg"
     }
    ],
-   "status": "otkryta",
+   "status": "idet",
    "tek": {
     "obnovleno": "2026-11-30T01:20:27Z",
     "fakt": [],
@@ -349,7 +430,260 @@
    },
    "itog": null,
    "claude": {
+    "top": [
+     "R21",
+     "R2",
+     "R20",
+     "R17",
+     "R27"
+    ],
+    "hudshie": [
+     "R1b",
+     "R35",
+     "R31",
+     "R33",
+     "R29"
+    ],
+    "lider": "R21",
+    "cvet": null,
+    "pochemu": "Яркое конкретное фото и понятный образ (пицца, гонки, ниндзя, город) цепляют лучше, чем абстрактные офисные сцены и общие слова про нейросети.",
     "vremya": "2026-11-26T13:30:18Z"
+   }
+  },
+  {
+   "id": "2026-W50-NY",
+   "nedelya": "2026-W50",
+   "liga": "ny",
+   "nazvanie": "Новогодние",
+   "opisanie": "Шесть новогодних карточек, у каждой светлая и зелёная версия. Назовите 2 лучшие, 2 худшие, фаворита и цвет, который кликают лучше.",
+   "k": 2,
+   "h": 2,
+   "gz": true,
+   "start": "2026-12-07T09:15:00Z",
+   "zakrytie": "2026-12-07T09:15:00Z",
+   "konec": "2026-12-14T09:15:00Z",
+   "okno": {
+    "s": "2026-12-07",
+    "po": "2026-12-13"
+   },
+   "bannery": [
+    {
+     "id": "NY1",
+     "podpis": "Новогодний 1",
+     "img": "img/makety/NY1.jpg",
+     "img_big": "img/makety/NY1-big.jpg",
+     "img_g": "img/makety/NY1g.jpg",
+     "img_g_big": "img/makety/NY1g-big.jpg"
+    },
+    {
+     "id": "NY2",
+     "podpis": "Новогодний 2",
+     "img": "img/makety/NY2.jpg",
+     "img_big": "img/makety/NY2-big.jpg",
+     "img_g": "img/makety/NY2g.jpg",
+     "img_g_big": "img/makety/NY2g-big.jpg"
+    },
+    {
+     "id": "NY3",
+     "podpis": "Новогодний 3",
+     "img": "img/makety/NY3.jpg",
+     "img_big": "img/makety/NY3-big.jpg",
+     "img_g": "img/makety/NY3g.jpg",
+     "img_g_big": "img/makety/NY3g-big.jpg"
+    },
+    {
+     "id": "NY3n",
+     "podpis": "Новогодний 3 (ночь)",
+     "img": "img/makety/NY3n.jpg",
+     "img_big": "img/makety/NY3n-big.jpg",
+     "img_g": "img/makety/NY3ng.jpg",
+     "img_g_big": "img/makety/NY3ng-big.jpg"
+    },
+    {
+     "id": "NY4",
+     "podpis": "Новогодний 4",
+     "img": "img/makety/NY4.jpg",
+     "img_big": "img/makety/NY4-big.jpg",
+     "img_g": "img/makety/NY4g.jpg",
+     "img_g_big": "img/makety/NY4g-big.jpg"
+    },
+    {
+     "id": "NY5",
+     "podpis": "Новогодний 5",
+     "img": "img/makety/NY5.jpg",
+     "img_big": "img/makety/NY5-big.jpg",
+     "img_g": "img/makety/NY5g.jpg",
+     "img_g_big": "img/makety/NY5g-big.jpg"
+    }
+   ],
+   "status": "otkryta",
+   "tek": null,
+   "itog": null,
+   "claude": {
+    "vremya": "2026-11-30T09:20:16Z"
+   }
+  },
+  {
+   "id": "2026-W50-OB",
+   "nedelya": "2026-W50",
+   "liga": "ob",
+   "nazvanie": "Обычные",
+   "opisanie": "Двадцать три карточки обычных баннеров. Назовите 5 лучших, 5 худших и фаворита.",
+   "k": 5,
+   "h": 5,
+   "gz": false,
+   "start": "2026-12-07T09:15:00Z",
+   "zakrytie": "2026-12-07T09:15:00Z",
+   "konec": "2026-12-14T09:15:00Z",
+   "okno": {
+    "s": "2026-12-07",
+    "po": "2026-12-13"
+   },
+   "bannery": [
+    {
+     "id": "R1",
+     "podpis": "Обычный 1",
+     "img": "img/makety/R1.jpg",
+     "img_big": "img/makety/R1-big.jpg"
+    },
+    {
+     "id": "R1b",
+     "podpis": "Обычный 1б",
+     "img": "img/makety/R1b.jpg",
+     "img_big": "img/makety/R1b-big.jpg"
+    },
+    {
+     "id": "R2",
+     "podpis": "Обычный 2",
+     "img": "img/makety/R2.jpg",
+     "img_big": "img/makety/R2-big.jpg"
+    },
+    {
+     "id": "R2b",
+     "podpis": "Обычный 2б",
+     "img": "img/makety/R2b.jpg",
+     "img_big": "img/makety/R2b-big.jpg"
+    },
+    {
+     "id": "R3",
+     "podpis": "Обычный 3",
+     "img": "img/makety/R3.jpg",
+     "img_big": "img/makety/R3-big.jpg"
+    },
+    {
+     "id": "R4",
+     "podpis": "Обычный 4",
+     "img": "img/makety/R4.jpg",
+     "img_big": "img/makety/R4-big.jpg"
+    },
+    {
+     "id": "R4b",
+     "podpis": "Обычный 4б",
+     "img": "img/makety/R4b.jpg",
+     "img_big": "img/makety/R4b-big.jpg"
+    },
+    {
+     "id": "R7",
+     "podpis": "Обычный 7",
+     "img": "img/makety/R7.jpg",
+     "img_big": "img/makety/R7-big.jpg"
+    },
+    {
+     "id": "R11",
+     "podpis": "Обычный 11",
+     "img": "img/makety/R11.jpg",
+     "img_big": "img/makety/R11-big.jpg"
+    },
+    {
+     "id": "R16",
+     "podpis": "Обычный 16",
+     "img": "img/makety/R16.jpg",
+     "img_big": "img/makety/R16-big.jpg"
+    },
+    {
+     "id": "R17",
+     "podpis": "Обычный 17",
+     "img": "img/makety/R17.jpg",
+     "img_big": "img/makety/R17-big.jpg"
+    },
+    {
+     "id": "R18",
+     "podpis": "Обычный 18",
+     "img": "img/makety/R18.jpg",
+     "img_big": "img/makety/R18-big.jpg"
+    },
+    {
+     "id": "R20",
+     "podpis": "Обычный 20",
+     "img": "img/makety/R20.jpg",
+     "img_big": "img/makety/R20-big.jpg"
+    },
+    {
+     "id": "R21",
+     "podpis": "Обычный 21",
+     "img": "img/makety/R21.jpg",
+     "img_big": "img/makety/R21-big.jpg"
+    },
+    {
+     "id": "R27",
+     "podpis": "Обычный 27",
+     "img": "img/makety/R27.jpg",
+     "img_big": "img/makety/R27-big.jpg"
+    },
+    {
+     "id": "R28",
+     "podpis": "Обычный 28",
+     "img": "img/makety/R28.jpg",
+     "img_big": "img/makety/R28-big.jpg"
+    },
+    {
+     "id": "R29",
+     "podpis": "Обычный 29",
+     "img": "img/makety/R29.jpg",
+     "img_big": "img/makety/R29-big.jpg"
+    },
+    {
+     "id": "R30",
+     "podpis": "Обычный 30",
+     "img": "img/makety/R30.jpg",
+     "img_big": "img/makety/R30-big.jpg"
+    },
+    {
+     "id": "R31",
+     "podpis": "Обычный 31",
+     "img": "img/makety/R31.jpg",
+     "img_big": "img/makety/R31-big.jpg"
+    },
+    {
+     "id": "R32",
+     "podpis": "Обычный 32",
+     "img": "img/makety/R32.jpg",
+     "img_big": "img/makety/R32-big.jpg"
+    },
+    {
+     "id": "R33",
+     "podpis": "Обычный 33",
+     "img": "img/makety/R33.jpg",
+     "img_big": "img/makety/R33-big.jpg"
+    },
+    {
+     "id": "R34",
+     "podpis": "Обычный 34",
+     "img": "img/makety/R34.jpg",
+     "img_big": "img/makety/R34-big.jpg"
+    },
+    {
+     "id": "R35",
+     "podpis": "Обычный 35",
+     "img": "img/makety/R35.jpg",
+     "img_big": "img/makety/R35-big.jpg"
+    }
+   ],
+   "status": "otkryta",
+   "tek": null,
+   "itog": null,
+   "claude": {
+    "vremya": "2026-11-30T09:20:35Z"
    }
   }
  ],
