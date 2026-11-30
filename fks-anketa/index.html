@@ -36,9 +36,9 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
 .fa-tel .flag{display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;border-right:1.5px solid var(--line);font-weight:600;color:var(--ink);white-space:nowrap}
 .fa-tel .flag i{display:block;width:24px;height:16px;border-radius:2px;background:linear-gradient(#fff 0 33.3%,#0039a6 33.3% 66.6%,#d52b1e 66.6%);box-shadow:inset 0 0 0 1px #d0d5dd}
 .fa-tel input{border:0!important;box-shadow:none!important;border-radius:0!important}
-.fa-opts{display:grid;gap:10px}
-.fa-opts.cols{grid-template-columns:repeat(4,1fr)}
-.fa-opt{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.fa-opts{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.fa-opts.cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fa-opt{position:relative;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
 .fa-opt:hover{border-color:var(--blue)}
 .fa-opt input{position:absolute;opacity:0;pointer-events:none}
 .fa-opt .m{flex:none;width:22px;height:22px;border:2px solid #a9b4c6;border-radius:50%;background:#fff;position:relative}
@@ -49,6 +49,8 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
 .fa-opt:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
 .fa-opt input:focus-visible+.m{outline:3px solid var(--blue-100);outline-offset:2px}
 .fa-other{margin-top:10px}
+.fa-opts.cols .fa-opt{white-space:nowrap}
+@media (max-width:1000px){.fa-opts.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fa-agree{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--muted);cursor:pointer;margin:0 0 24px}
 .fa-agree input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
 .fa-agree a{color:var(--blue)}
@@ -72,7 +74,9 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
   .fa-card{padding:24px 18px;border-radius:16px}
   .fa h2{font-size:22px}
   .fa .grid2{grid-template-columns:1fr}
-  .fa-opts.cols{grid-template-columns:1fr 1fr}
+  .fa-opts.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fa-opt{padding:12px;gap:10px;font-size:16px}
+  .fa-opts.cols .fa-opt{white-space:normal;overflow-wrap:anywhere}
 }
 </style>
 </head>
@@ -167,13 +171,13 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
         <div class="fa-opts">
           <label class="fa-opt"><input type="radio" name="consent_publish" value="Да, с указанием моего имени и организации"><span class="m"></span>Да, с указанием моего имени и организации</label>
           <label class="fa-opt"><input type="radio" name="consent_publish" value="Да, без указания имени и организации"><span class="m"></span>Да, без указания имени и организации</label>
-          <label class="fa-opt"><input type="radio" name="consent_publish" value="Нет, отзыв предназначен только для внутреннего использования"><span class="m"></span>Нет, отзыв предназначен только для внутреннего использования</label>
+          <label class="fa-opt"><input type="radio" name="consent_publish" value="Нет, отзыв предназначен только для организаторов"><span class="m"></span>Нет, отзыв предназначен только для организаторов</label>
         </div></fieldset>
     </section>
 
     <div class="fa-card">
       <div class="fa-trap" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="fa-agree"><input type="checkbox" id="f-agree" checked required><span>Я согласен(на) на обработку персональных данных на условиях <a href="https://center-fks.ru/politika_konfidencialnosti" target="_blank" rel="noopener">политики обработки персональных данных</a></span></label>
+      <label class="fa-agree"><input type="checkbox" id="f-agree" required><span>Я согласен(на) на обработку персональных данных на условиях <a href="https://center-fks.ru/politika_konfidencialnosti" target="_blank" rel="noopener">политики обработки персональных данных</a></span></label>
       <button type="submit" class="fa-btn" id="fa-send">Отправить анкету</button>
       <p class="fa-msg" id="fa-msg" role="alert"></p>
     </div>
