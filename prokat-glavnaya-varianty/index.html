@@ -48,16 +48,17 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 #vt .drag-handle .grip{width:14px;height:14px;border-left:3px dotted var(--muted);border-right:3px dotted var(--muted)}
 #vt .drag-handle .btn{margin-left:auto;height:32px;width:32px;padding:0}
 #vt .list{display:flex;flex-direction:column;gap:8px;padding:12px}
-#vt .list a{display:block;height:var(--btn-h);line-height:calc(var(--btn-h) - 2px);padding:0 12px;border:1px solid var(--line);
+#vt .list a{display:flex;align-items:center;min-height:var(--btn-h);line-height:1.2;padding:6px 12px;border:1px solid var(--line);
  border-radius:calc(var(--r) * .75);color:var(--text);text-decoration:none;font-weight:600;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ white-space:normal;overflow:visible;overflow-wrap:anywhere}
 #vt .list a.on{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 #vt.min .list{display:none}
 #toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%);background:var(--accent);
  color:var(--accent-text);padding:14px 20px;border-radius:calc(var(--r) * .75);font:600 var(--fs-small)/1.3 var(--f-body);
  z-index:99;display:none}
 .empty{padding:48px;text-align:center;color:var(--muted)}
-@media (max-width:640px){.top{padding:12px 16px}main{padding:16px}.vb{padding:12px}#vt{width:200px}}
+@media (max-width:640px){.top{padding:12px 16px}main{padding:16px}.vb{padding:12px}#vt{width:200px}
+body{display:flex;flex-direction:column}main{order:2}#vt{order:1;position:static!important;width:auto!important;margin:12px 16px 0;touch-action:auto!important}#vt .drag-handle{cursor:default}}
 </style></head>
 <body>
 <header class="top"><h1>Главная Прокат Столица</h1>
@@ -75,7 +76,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-1</div>
     <div class="cap"><b>Как сейчас</b><span>концепция: текущее превью сайта без изменений · подход: поиск по разделам и смета, как на сайте</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--1">Утвердить V--1</button>
+      <button class="btn main" data-ok="V-1">Утвердить V-1</button>
       <button class="btn x" data-x="v1" data-name="V-1" aria-label="Убрать V-1 из сравнения">×</button>
     </div>
   </div>
@@ -84,9 +85,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="../prokat-sajt/" title="V-1 на компьютере" loading="lazy"></iframe></div><a href="../prokat-sajt/" target="_blank" rel="noopener">Открыть V-1 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="../prokat-sajt/" title="V-1 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="../prokat-sajt/" title="V-1 на компьютере"></iframe></div><a href="../prokat-sajt/" target="_blank" rel="noopener">Открыть V-1 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="../prokat-sajt/" title="V-1 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -95,7 +96,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-2</div>
     <div class="cap"><b>Витрина каталога</b><span>концепция: первым экраном мозаика из 10 разделов с фото и ценой от · подход: человек сразу видит ассортимент и идёт в раздел</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--2">Утвердить V--2</button>
+      <button class="btn main" data-ok="V-2">Утвердить V-2</button>
       <button class="btn x" data-x="v2" data-name="V-2" aria-label="Убрать V-2 из сравнения">×</button>
     </div>
   </div>
@@ -104,9 +105,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v2/" title="V-2 на компьютере" loading="lazy"></iframe></div><a href="v2/" target="_blank" rel="noopener">Открыть V-2 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v2/" title="V-2 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v2/" title="V-2 на компьютере"></iframe></div><a href="v2/" target="_blank" rel="noopener">Открыть V-2 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v2/" title="V-2 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -115,7 +116,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-3</div>
     <div class="cap"><b>Календарь праздников</b><span>концепция: первым экраном лента поводов года, под ней готовые наборы с выбором числа гостей · подход: сезонный спрос: 23 февраля, 8 марта, Масленица, выпускной, лето, Новый год</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--3">Утвердить V--3</button>
+      <button class="btn main" data-ok="V-3">Утвердить V-3</button>
       <button class="btn x" data-x="v3" data-name="V-3" aria-label="Убрать V-3 из сравнения">×</button>
     </div>
   </div>
@@ -124,9 +125,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v3/" title="V-3 на компьютере" loading="lazy"></iframe></div><a href="v3/" target="_blank" rel="noopener">Открыть V-3 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v3/" title="V-3 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v3/" title="V-3 на компьютере"></iframe></div><a href="v3/" target="_blank" rel="noopener">Открыть V-3 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v3/" title="V-3 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -135,7 +136,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-4</div>
     <div class="cap"><b>Подбор набора за 3 вопроса</b><span>концепция: тёмный первый экран с подбором: праздник, формат, гости · подход: ответ сразу готовым набором с фото, составом и ценой от</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--4">Утвердить V--4</button>
+      <button class="btn main" data-ok="V-4">Утвердить V-4</button>
       <button class="btn x" data-x="v4" data-name="V-4" aria-label="Убрать V-4 из сравнения">×</button>
     </div>
   </div>
@@ -144,9 +145,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v4/" title="V-4 на компьютере" loading="lazy"></iframe></div><a href="v4/" target="_blank" rel="noopener">Открыть V-4 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v4/" title="V-4 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v4/" title="V-4 на компьютере"></iframe></div><a href="v4/" target="_blank" rel="noopener">Открыть V-4 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v4/" title="V-4 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -155,7 +156,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-5</div>
     <div class="cap"><b>Фото первым</b><span>концепция: полноэкранное фото шатра и крупная фото-лента позиций · подход: продаёт картинкой, текста минимум</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--5">Утвердить V--5</button>
+      <button class="btn main" data-ok="V-5">Утвердить V-5</button>
       <button class="btn x" data-x="v5" data-name="V-5" aria-label="Убрать V-5 из сравнения">×</button>
     </div>
   </div>
@@ -164,9 +165,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v5/" title="V-5 на компьютере" loading="lazy"></iframe></div><a href="v5/" target="_blank" rel="noopener">Открыть V-5 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v5/" title="V-5 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v5/" title="V-5 на компьютере"></iframe></div><a href="v5/" target="_blank" rel="noopener">Открыть V-5 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v5/" title="V-5 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -175,7 +176,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-6</div>
     <div class="cap"><b>Поиск первым</b><span>концепция: крупная строка поиска с подсказками и все разделы от А до Я · подход: для тех, кто знает, что ищет</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--6">Утвердить V--6</button>
+      <button class="btn main" data-ok="V-6">Утвердить V-6</button>
       <button class="btn x" data-x="v6" data-name="V-6" aria-label="Убрать V-6 из сравнения">×</button>
     </div>
   </div>
@@ -184,9 +185,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v6/" title="V-6 на компьютере" loading="lazy"></iframe></div><a href="v6/" target="_blank" rel="noopener">Открыть V-6 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v6/" title="V-6 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v6/" title="V-6 на компьютере"></iframe></div><a href="v6/" target="_blank" rel="noopener">Открыть V-6 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v6/" title="V-6 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -195,7 +196,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-7</div>
     <div class="cap"><b>Праздник на 50 гостей под ключ</b><span>концепция: первым экраном готовые наборы на 40-80 гостей одним заказом · подход: продаёт результат, а не позиции</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--7">Утвердить V--7</button>
+      <button class="btn main" data-ok="V-7">Утвердить V-7</button>
       <button class="btn x" data-x="v7" data-name="V-7" aria-label="Убрать V-7 из сравнения">×</button>
     </div>
   </div>
@@ -204,9 +205,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v7/" title="V-7 на компьютере" loading="lazy"></iframe></div><a href="v7/" target="_blank" rel="noopener">Открыть V-7 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v7/" title="V-7 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v7/" title="V-7 на компьютере"></iframe></div><a href="v7/" target="_blank" rel="noopener">Открыть V-7 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v7/" title="V-7 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
@@ -215,7 +216,7 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
     <div class="num">V-8</div>
     <div class="cap"><b>Соберите площадку</b><span>концепция: план площадки сверху: нажимаете на зону и видите, что поставить · подход: шатёр, сцена, мебель, фотозона, игры, детская зона, обогрев</span></div>
     <div class="acts">
-      <button class="btn main" data-ok="V--8">Утвердить V--8</button>
+      <button class="btn main" data-ok="V-8">Утвердить V-8</button>
       <button class="btn x" data-x="v8" data-name="V-8" aria-label="Убрать V-8 из сравнения">×</button>
     </div>
   </div>
@@ -224,9 +225,9 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
 .pg-fr{position:relative;overflow:hidden;border:1px solid #d6dfda;border-radius:8px;background:#fff}.pg-fr iframe{position:absolute;left:0;top:0;width:1440px;height:960px;border:0;transform-origin:0 0;border-radius:0}
 .pg-m iframe{display:block;width:390px;height:780px;border:1px solid #d6dfda;border-radius:18px;background:#fff}.pg a{display:inline-block;margin-top:10px;font-weight:700;color:#0a7850}
 @media(max-width:1000px){.pg{grid-template-columns:1fr}.pg-m iframe{width:100%;max-width:390px}}</style>
-<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v8/" title="V-8 на компьютере" loading="lazy"></iframe></div><a href="v8/" target="_blank" rel="noopener">Открыть V-8 целиком</a></div>
-<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v8/" title="V-8 на телефоне" loading="lazy"></iframe></div></div>
-<script>(function(){if(window.__pg)return;window.__pg=1;function f(){document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440;b.style.height=Math.round(960*s)+'px';b.firstElementChild.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
+<div class="pg"><div class="pg-d"><p class="pg-c">Компьютер, 1440 точек</p><div class="pg-fr"><iframe src="v8/" title="V-8 на компьютере"></iframe></div><a href="v8/" target="_blank" rel="noopener">Открыть V-8 целиком</a></div>
+<div class="pg-m"><p class="pg-c">Телефон, 390 точек</p><iframe src="v8/" title="V-8 на телефоне"></iframe></div></div>
+<script>(function(){if(window.__pg)return;window.__pg=1;function f(){var w=innerWidth>1000;document.querySelectorAll('.pg-fr').forEach(function(b){var s=b.clientWidth/1440,h=w?780:Math.round(960*s),i=b.firstElementChild;b.style.height=h+'px';i.style.height=Math.round(h/s)+'px';i.style.transform='scale('+s+')'})}addEventListener('resize',f);addEventListener('DOMContentLoaded',f);addEventListener('load',f)})()</script>
 </div>
   
 </section>
