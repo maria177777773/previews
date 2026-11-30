@@ -116,7 +116,6 @@
 
 /* сводка справа */
 .sm-r-col{position:sticky;top:calc(var(--hh,90px) + 16px);align-self:start}
-.sm-r-col.sm-long{position:relative;top:auto}
 .sm-sgh em{justify-self:end}
 .sm-side{padding:20px 20px 22px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 28px rgba(23,33,28,.06)}
 .sm-sh{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
@@ -176,7 +175,7 @@
  .sm-bt small{font-size:13px;color:var(--mute)}
  .sm-bt b{font:800 20px/1 var(--head)}
  .sm-bar .btn{min-height:50px;padding:0 22px;font-size:16px}
- body.sm-has-bar{padding-bottom:76px}
+ body.sm-has-bar{padding-bottom:76px} body.sm-has-bar .toast{bottom:96px}
  .sm-recap{display:block;margin-top:28px;padding:18px;border-radius:18px;background:#fff;border:1px solid var(--line)}
  .sm-recap ul{list-style:none;margin:0;padding:0;font-size:15px}
  .sm-recap li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}

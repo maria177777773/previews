@@ -261,7 +261,7 @@ function fitSide(){
   $$('.sm-sg',side).forEach(function(s){var k=s.dataset.g,on=openG[k]!=null?openG[k]:k===lastG;s.classList.toggle('open',on);$('.sm-sgh',s).setAttribute('aria-expanded',on);});}
  longSide();
 }
-function longSide(){var c=side.parentNode,hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||90;c.classList.toggle('sm-long',!matchMedia('(max-width:900px)').matches&&side.offsetHeight>innerHeight-hh-32);}
+function longSide(){var c=side.parentNode,hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||90;var lg=!matchMedia('(max-width:900px)').matches&&side.offsetHeight>innerHeight-hh-32;c.classList.toggle('sm-long',lg);c.style.top=lg?(innerHeight-side.offsetHeight-16)+'px':'';}
 function renderBar(){var a=cartLines(),n=a.length;bar.hidden=!n||S.step===5;$('[data-bn]',bar).textContent=n+' поз.';$('[data-bt]',bar).textContent='от '+fmt(sumOf(a))+' ₽';document.body.classList.toggle('sm-has-bar',!bar.hidden);}
 function updCards(){$$('.sm-c',pane).forEach(function(c){var it=BY[c.dataset.id]||PB[c.dataset.id];if(it)$('.sm-cc',c).innerHTML=ctrlH(it);});}
 function updTake(){var cn=curNabor();$$('[data-take]',pane).forEach(function(b){var t=+b.dataset.take,on=cn&&cn.t===t&&cn.povod===S.povod&&cn.g===S.g;b.className='btn '+(on?'btn-line':'btn-red')+' sm-take';b.textContent=on?'Набор в смете':'Взять набор';});}
