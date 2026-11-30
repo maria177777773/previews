@@ -1,6 +1,6 @@
 {
  "api": "https://api.kp-catalyst.ru/zavod/tot",
- "sobrano": "2026-11-29T04:20:16Z",
+ "sobrano": "2026-11-30T01:20:27Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -58,7 +58,7 @@
    ],
    "status": "otkryta",
    "tek": {
-    "obnovleno": "2026-11-29T04:20:13Z",
+    "obnovleno": "2026-11-30T01:20:23Z",
     "fakt": [
      {
       "id": "NY4",
@@ -66,39 +66,39 @@
       "clicks": 2,
       "zayavki": 0,
       "ctr": 2.703,
-      "rel": 2.124555
+      "rel": 1.927722
      },
      {
       "id": "NY5",
-      "shows": 3322,
-      "clicks": 31,
+      "shows": 3871,
+      "clicks": 48,
       "zayavki": 0,
-      "ctr": 0.933,
-      "rel": 0.903884
+      "ctr": 1.24,
+      "rel": 0.912957
      },
      {
       "id": "NY2",
-      "shows": 7052,
-      "clicks": 63,
+      "shows": 7551,
+      "clicks": 77,
       "zayavki": 0,
-      "ctr": 0.893,
-      "rel": 0.849513
+      "ctr": 1.02,
+      "rel": 0.847128
      },
      {
       "id": "NY1",
-      "shows": 6459,
-      "clicks": 24,
+      "shows": 7024,
+      "clicks": 35,
       "zayavki": 0,
-      "ctr": 0.372,
-      "rel": 0.519497
+      "ctr": 0.498,
+      "rel": 0.641035
      },
      {
       "id": "NY3n",
-      "shows": 5187,
+      "shows": 5199,
       "clicks": 8,
       "zayavki": 0,
       "ctr": 0.154,
-      "rel": 0.256241
+      "rel": 0.241256
      }
     ],
     "uslovnyj": true
@@ -175,7 +175,11 @@
     }
    ],
    "status": "otkryta",
-   "tek": null,
+   "tek": {
+    "obnovleno": "2026-11-30T01:20:26Z",
+    "fakt": [],
+    "uslovnyj": false
+   },
    "itog": null,
    "claude": {
     "vremya": "2026-11-26T13:29:58Z"
@@ -338,7 +342,11 @@
     }
    ],
    "status": "otkryta",
-   "tek": null,
+   "tek": {
+    "obnovleno": "2026-11-30T01:20:27Z",
+    "fakt": [],
+    "uslovnyj": false
+   },
    "itog": null,
    "claude": {
     "vremya": "2026-11-26T13:30:18Z"
