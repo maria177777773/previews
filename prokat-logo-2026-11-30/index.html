@@ -39,7 +39,7 @@ h2{font-family:'Podkova',Georgia,serif;font-weight:800;font-size:30px;line-heigh
 .banner{position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#333}
 .banner .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,13,.78) 0%,rgba(10,16,13,.45) 55%,rgba(10,16,13,.1) 100%);padding:7% 8%;display:flex;flex-direction:column;justify-content:center;gap:18px}
-.plate{align-self:flex-start;max-width:62%;padding:16px 20px;border-radius:12px;background:rgba(10,16,13,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.plate{align-self:flex-start;max-width:min(75%,340px);padding:16px 20px;border-radius:12px;background:rgba(10,16,13,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .bl{display:block;width:300px;max-width:100%;max-height:180px;object-fit:contain;object-position:left center}
 .ov p{margin:0;color:#fff;font-family:'Podkova',Georgia,serif;font-weight:800;font-size:clamp(18px,2.2vw,26px);line-height:1.2;max-width:78%}
 .fav{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:20px}
@@ -55,7 +55,7 @@ footer{padding:8px 0 48px;font-size:16px;color:#56635c}
 @media (min-width:901px){.g2-b{align-items:stretch}.g2-b .banner{aspect-ratio:auto;height:auto;min-height:340px}}
 @media (max-width:900px){.g2{grid-template-columns:1fr}.tile{height:200px}}
 @media (max-width:560px){h1{font-size:32px}.card{padding:16px}.card-h{flex-direction:column}.pick{width:100%}
- .hdr-in{min-height:68px;gap:12px;padding:0 12px}.hdr-logo{height:55px;max-width:calc(100% - 52px);min-width:0}.tel-i{display:flex}.hide-m{display:none}
+ .hdr-in{min-height:68px;gap:8px;padding:0 6px}.hdr-logo{height:55px;max-width:calc(100% - 42px);min-width:0}.tel-i{display:flex;width:34px;height:34px}.hide-m{display:none}
  .strip{padding:8px 12px}.strip-r{display:none}.strip>span{white-space:nowrap}.banner{aspect-ratio:1/1}.plate{max-width:94%;padding:10px 12px}.bl{width:270px;max-height:190px}.ov{gap:12px;padding:5%}.ov p{max-width:86%;font-size:17px}}
 </style></head>
 <body>
@@ -74,7 +74,7 @@ footer{padding:8px 0 48px;font-size:16px;color:#56635c}
  </div>
  <div class="site">
   <div class="strip"><span>Работаем с компаниями по договору</span><span class="strip-r"><span class="hide-m">Москва и область</span><span>Тендеры и закупки</span></span></div>
-  <div class="hdr-in"><img class="hdr-logo" src="logo/L1-hdr.svg" alt="Л-1 в шапке сайта" loading="lazy" data-cap="36" data-vbw="530.05" data-vbh="129.02"><div class="hdr-act"><span class="tel hide-m">+7&nbsp;991&nbsp;150-10-01</span><span class="tel-i" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="btn hide-m">Смета</span></div></div>
+  <div class="hdr-in"><img class="hdr-logo" src="logo/L1-hdr.svg" alt="Л-1 в шапке сайта" loading="lazy" data-cap="36" data-vbw="496.02" data-vbh="129.02"><div class="hdr-act"><span class="tel hide-m">+7&nbsp;991&nbsp;150-10-01</span><span class="tel-i" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="btn hide-m">Смета</span></div></div>
   <nav class="nav"><ul><li><span>Шатры</span></li><li><span>Фотозоны</span></li><li><span>Сцена и свет</span></li><li><span>Мебель</span></li><li><span>Декор</span></li><li><span>Аттракционы</span></li></ul></nav>
  </div>
  <div class="g2 g2-b">
@@ -164,7 +164,7 @@ footer{padding:8px 0 48px;font-size:16px;color:#56635c}
  </div>
  <div class="site">
   <div class="strip"><span>Работаем с компаниями по договору</span><span class="strip-r"><span class="hide-m">Москва и область</span><span>Тендеры и закупки</span></span></div>
-  <div class="hdr-in"><img class="hdr-logo" src="logo/L4-hdr.svg" alt="Л-4 в шапке сайта" loading="lazy" data-cap="40" data-vbw="714.67" data-vbh="124"><div class="hdr-act"><span class="tel hide-m">+7&nbsp;991&nbsp;150-10-01</span><span class="tel-i" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="btn hide-m">Смета</span></div></div>
+  <div class="hdr-in"><img class="hdr-logo" src="logo/L4-hdr.svg" alt="Л-4 в шапке сайта" loading="lazy" data-cap="36" data-vbw="487.23" data-vbh="127.31"><div class="hdr-act"><span class="tel hide-m">+7&nbsp;991&nbsp;150-10-01</span><span class="tel-i" aria-label="Позвонить"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span class="btn hide-m">Смета</span></div></div>
   <nav class="nav"><ul><li><span>Шатры</span></li><li><span>Фотозоны</span></li><li><span>Сцена и свет</span></li><li><span>Мебель</span></li><li><span>Декор</span></li><li><span>Аттракционы</span></li></ul></nav>
  </div>
  <div class="g2 g2-b">
