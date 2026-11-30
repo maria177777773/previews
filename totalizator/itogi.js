@@ -93,7 +93,7 @@ function itWinPlaque(w, cond){
   var top = null;
   (w.tablica || []).forEach(function(r){ if (names.indexOf(r.imya) >= 0 && (top === null || r.ochki > top)) top = r.ochki; });
   if (top != null) win.appendChild(el('div', 'it-win-p', names.length > 1 ? 'У каждого ' + itPts(top) : itPts(top)));
-  if (cond) win.appendChild(el('div', 'it-cond', 'Условный итог: показов было мало'));
+  if (cond) win.appendChild(el('div', 'it-cond', w.promezhutochnyj ? 'Промежуточный итог: победителя среди карточек пока нет' : 'Условный итог: показов было мало'));
   return win;
 }
 function itPodium(w){
@@ -209,7 +209,8 @@ function itTour(box, p, w){
     box.appendChild(sec); return;
   }
   var t = p.itog, fm = itFaktMap(p), liders = t.lider || [];
-  if (t.uslovnyj) sec.appendChild(el('p', 'note it-note-c', 'Условный итог: показов было мало. Очки начислены, но цифры могут сдвинуться.'));
+  if (t.promezhutochnyj) sec.appendChild(el('p', 'note it-note-c', (t.prichina || 'Промежуточный итог: победителя среди карточек нет.') + ' Очки начислены, но цифры могут сдвинуться.'));
+  else if (t.uslovnyj) sec.appendChild(el('p', 'note it-note-c', 'Условный итог: показов было мало. Очки начислены, но цифры могут сдвинуться.'));
   var g1 = itGroup(p, 'Реальные лучшие карточки', t.luchshie || [], fm, liders);
   var g2 = itGroup(p, 'Реальные худшие карточки', t.hudshie || [], fm, liders);
   if (g1) sec.appendChild(g1);

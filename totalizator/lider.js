@@ -165,7 +165,7 @@ function ldNedelya(box, ws){
   var zn = {};
   (RATE.sezon_tablica || []).forEach(function(r){ zn[r.imya] = r.znachki || []; });
   var wins = w.pobediteli || [];
-  if (w.uslovnyj) { var n = el('p', 'note ld-cond', 'Условный итог: показов было мало.'); box.appendChild(n); }
+  if (w.uslovnyj) { var n = el('p', 'note ld-cond', w.promezhutochnyj ? 'Промежуточный итог: победителя среди карточек пока нет.' : 'Условный итог: показов было мало.'); box.appendChild(n); }
   var ul = el('ol', 'ld-rows'); ul.id = 'ldRows';
   w.tablica.forEach(function(r){
     var row = { imya: r.imya, ochki: r.ochki, mesto: r.mesto, znachki: zn[r.imya] || [] };

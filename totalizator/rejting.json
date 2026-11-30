@@ -1,5 +1,5 @@
 {
- "obnovleno": "2026-11-29T21:20:03Z",
+ "obnovleno": "2026-11-30T08:20:04Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -36,7 +36,8 @@
     []
    ],
    "bez_pobeditelya": false,
-   "uslovnyj": false
+   "uslovnyj": false,
+   "promezhutochnyj": false
   },
   {
    "id": "2026-W49",
@@ -55,7 +56,8 @@
     []
    ],
    "bez_pobeditelya": false,
-   "uslovnyj": false
+   "uslovnyj": false,
+   "promezhutochnyj": false
   }
  ],
  "sezon_tablica": [
