@@ -339,6 +339,7 @@ body{background:var(--bg)}
 .ord-t{margin-bottom:16px;font:700 26px/1.15 var(--head)}
 .msgr{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .msgr .btn{flex:1 1 150px;min-height:56px;padding:0 14px;font-size:17px}
+@media (max-width:560px){.msgr .btn{flex:1 1 100%}}
 .corp{padding:28px;border-radius:24px;background:#f3e8c9}
 .corp-t{font:700 24px/1.2 var(--head)}
 .corp p{margin-top:12px;font-size:17px}
@@ -427,3 +428,9 @@ body{background:var(--bg)}
 .ct-nf{padding:14px 14px 14px;gap:4px}
 .ct-nf .ct-n{margin-top:0;min-height:2.5em}
 .calc-r .cs-r{gap:0}
+
+/* починка по приёмщику: кнопки связи равные, отступ перед футером */
+.msgr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.msgr .btn{width:100%}
+main>.sec:last-child{padding-bottom:140px}
+@media (max-width:560px){.msgr{grid-template-columns:1fr}main>.sec:last-child{padding-bottom:80px}}
