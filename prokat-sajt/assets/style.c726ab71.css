@@ -320,3 +320,5 @@ html{scroll-padding-bottom:calc(var(--btn-h-s) + 24px)}
 @media (max-width:720px){.dop{padding:24px 56px 24px 20px}.dop .btn,.dop-s .btn{width:100%;min-width:0}}
 @media print{.mbar,.qd{display:none!important}}
 [hidden]{display:none!important}
+
+.card-img img.sq,.kr-card .kr-s img.sq{object-fit:contain;background:#fff}
