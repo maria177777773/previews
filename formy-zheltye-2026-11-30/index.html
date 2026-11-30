@@ -14,7 +14,7 @@ h1{font-size:44px;line-height:1.1;margin:48px 0 12px}
 .nav a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:22px;background:#f3f2ed;color:#141414;text-decoration:none;font-weight:700}
 .nav a:hover{background:#ffdf4a}.nav .gl{font-weight:500;color:#5f6368;margin:0 6px 0 12px}.nav .gl:first-child{margin-left:0}
 section.blk{margin:72px 0}h2{font-size:40px;line-height:1.15;margin-bottom:12px}
-.now{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px;align-items:start}
 .box{background:#f3f2ed;border-radius:24px;padding:28px}.box h3{font-size:26px;margin-bottom:12px}
 .box ul{margin:0 0 16px;padding-left:22px}.box li{margin:6px 0}
 .shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
@@ -33,7 +33,7 @@ section.blk{margin:72px 0}h2{font-size:40px;line-height:1.15;margin-bottom:12px}
 .sc{position:relative;overflow:hidden;border-radius:16px;border:1px solid #e1e1e1;background:#fff}
 .sc iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;display:block}
 @media (max-width:1100px){.now{grid-template-columns:1fr}.frames{flex-direction:column}.fr.mb{flex:none;width:100%;max-width:390px}.fr.dk{width:100%}}
-@media (max-width:600px){.nav .in{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}.nav .in::-webkit-scrollbar{display:none}.nav a{flex:none;min-width:40px;height:40px}.nav .gl{flex:none;white-space:nowrap;margin:0 2px 0 8px}.in{padding:0 12px}h1{font-size:32px}h2{font-size:30px}.lead{font-size:17px}.sh.ph{flex:1 1 45%}.box{padding:18px}}
+@media (max-width:600px){.nav .in{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.nav .in::-webkit-scrollbar{display:none}.nav a{flex:none;min-width:40px;height:40px}.nav .gl{flex:none;white-space:nowrap;margin:0 2px 0 8px}.in{padding:0 12px}h1{font-size:32px}h2{font-size:30px}.lead{font-size:17px}.sh.ph{flex:1 1 45%}.box{padding:18px}}
 </style></head><body>
 <div class="in"><h1>Жёлтая форма и всплывашка</h1>
 <p class="lead">Сверху то, что сейчас на сайте, и утверждённый ранее вариант. Ниже 5 всплывашек (1-5) и 5 форм на страницу (6-10). Все варианты живые: кнопки переключаются, маска работает, отправка ничего никуда не шлёт. Напиши номер всплывашки и номер формы.</p></div>
@@ -51,8 +51,8 @@ section.blk{margin:72px 0}h2{font-size:40px;line-height:1.15;margin-bottom:12px}
 <div class="shots">
 <figure class="sh"><img src="img/live-pop-home-1440.png" alt="Главная, окно при прокрутке, 1440" loading="lazy"><figcaption>Главная, окно при прокрутке, 1440</figcaption></figure>
 <figure class="sh"><img src="img/live-pop-korp-1440.png" alt="/korporativ/, окно при прокрутке, 1440" loading="lazy"><figcaption>/korporativ/, окно при прокрутке, 1440</figcaption></figure>
-<figure class="sh ph"><img src="img/live-pop-home-390.png" alt="Главная, 390" loading="lazy"><figcaption>Главная, 390</figcaption></figure>
-<figure class="sh ph"><img src="img/live-pop-korp-390.png" alt="/korporativ/, 390" loading="lazy"><figcaption>/korporativ/, 390</figcaption></figure>
+<figure class="sh ph"><img src="img/live-pop-home-390-okno.png" alt="Главная, 390" loading="lazy"><figcaption>Главная, 390</figcaption></figure>
+<figure class="sh ph"><img src="img/live-pop-korp-390-okno.png" alt="/korporativ/, 390" loading="lazy"><figcaption>/korporativ/, 390</figcaption></figure>
 <figure class="sh"><img src="img/live-korp-block-1440.png" alt="/korporativ/, жёлтая полоса на странице" loading="lazy"><figcaption>/korporativ/, жёлтая полоса на странице</figcaption></figure>
 <figure class="sh"><img src="img/korp-strip-1440.png" alt="Корпоративные страницы, превью 28.11: «Обсудим ваш советский вечер?»" loading="lazy"><figcaption>Корпоративные страницы, превью 28.11: «Обсудим ваш советский вечер?»</figcaption></figure>
 <figure class="sh ph"><img src="img/korp-strip-390.png" alt="То же на 390" loading="lazy"><figcaption>То же на 390</figcaption></figure>
@@ -100,9 +100,9 @@ section.blk{margin:72px 0}h2{font-size:40px;line-height:1.15;margin-bottom:12px}
 <div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Компьютер, 1440 px</div><div class="sc"><iframe src="parts/v5.html" title="Вариант 5, компьютер" loading="lazy"></iframe></div></div>
 <div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Телефон, 390 px</div><div class="sc"><iframe src="parts/v5.html" title="Вариант 5, телефон" loading="lazy"></iframe></div></div>
 </div></article></section>
-<section class="blk" id="b"><h2>Б. Жёлтая форма на странице</h2><p class="lead">Одна семья со всплывашкой: тот же жёлтый, те же кнопки, поле и галочка. Пары: 8 к 1, 10 к 3, 9 к 5. Галочка везде в сетке формы.</p><article class="v" id="v6">
+<section class="blk" id="b"><h2>Б. Жёлтая форма на странице</h2><p class="lead">Одна семья со всплывашкой: тот же жёлтый, те же кнопки, поле и галочка. Пары: 8 к 1, 10 к 3, 9 к 5. Галочка везде в сетке формы.</p><p class="lead">Во всех десяти вариантах кнопки «Телефон», «Telegram», «Max» по заданию. В утверждённом варианте 4 на сайте они называются «Позвонить», «Max», «Telegram»: порядок и названия поменяю под твой выбор.</p><article class="v" id="v6">
 <header class="vh"><span class="num">6</span><div><h3>Одна строка: вопрос, кнопки, поле, «Отправить»</h3>
-<p><span class="chip">кнопки слева от поля</span>Полоса в одну строку, галочка ровно под полем, а не под заголовком. Центры всех элементов строки на одной линии.</p></div></header>
+<p><span class="chip">кнопки слева от поля</span>Полоса в одну строку, галочка ровно под полем, а не под заголовком. Центры всех элементов строки на одной линии. На телефоне складывается в колонку, как 8.</p></div></header>
 <div class="frames">
 <div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">Компьютер, 1440 px</div><div class="sc"><iframe src="parts/v6.html" title="Вариант 6, компьютер" loading="lazy"></iframe></div></div>
 <div class="fr mb" data-w="390" data-kind="inl"><div class="cap">Телефон, 390 px</div><div class="sc"><iframe src="parts/v6.html" title="Вариант 6, телефон" loading="lazy"></iframe></div></div>

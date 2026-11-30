@@ -112,7 +112,7 @@ body.k-inl{background:#fff}
 /* Б9 */
 .b9{grid-template-columns:1fr 480px}
 /* Б10 */
-.b10{max-width:720px;margin:0 auto}
+.b10{max-width:720px}
 
 /* телефон */
 @media (max-width:600px){
