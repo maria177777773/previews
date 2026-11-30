@@ -35,6 +35,21 @@
     var inp = f.querySelector('.fld input'), fld = f.querySelector('.fld'), st = f.querySelector('.st'), cons = f.querySelector('.cons');
     f.setAttribute('data-way', 'tel');
     var store = {tel: '', max: '', tg: ''};
+    // ширина поля ввода = ширина полной маски: флажок и номер стоят группой по центру и не сдвигаются при наборе
+    var m = document.createElement('span');
+    m.setAttribute('aria-hidden', 'true');
+    m.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:pre';
+    document.body.appendChild(m);
+    function fitInput() {
+      var cs = getComputedStyle(inp);
+      m.style.fontFamily = cs.fontFamily; m.style.fontSize = cs.fontSize; m.style.fontWeight = cs.fontWeight; m.style.fontStyle = cs.fontStyle; m.style.fontVariantNumeric = cs.fontVariantNumeric; m.style.letterSpacing = cs.letterSpacing;
+      m.textContent = inp.placeholder; var w = m.getBoundingClientRect().width;
+      if (inp.value) { m.textContent = inp.value; w = Math.max(w, m.getBoundingClientRect().width); }
+      inp.style.width = Math.ceil(w) + 2 + 'px';
+    }
+    fitInput();
+    addEventListener('load', fitInput); addEventListener('resize', fitInput);
+    if (document.fonts) document.fonts.ready.then(fitInput);
     f.querySelectorAll('.way').forEach(function (b) {
       b.addEventListener('click', function () {
         store[way(f)] = inp.value;
@@ -47,6 +62,7 @@
         inp.setAttribute('aria-label', w === 'tg' ? 'Ник в Telegram' : 'Телефон');
         inp.value = store[w] || (w === 'max' ? store.tel : '') || '';
         fld.classList.remove('err'); if (st) { st.textContent = ''; st.className = 'st'; }
+        fitInput();
       });
     });
     inp.addEventListener('keydown', function (e) {
@@ -69,6 +85,7 @@
       if (way(f) === 'tg') {
         var t = inp.value.replace(/\s+/g, '').replace(/^@+/, '').replace(/^(https?:\/\/)?t\.me\//i, '').replace(/^@+/, '');
         inp.value = t ? '@' + t : '';
+        fitInput();
         return;
       }
       var v = inp.value, pos = inp.selectionStart;
