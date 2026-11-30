@@ -220,7 +220,7 @@ function renderCalc(m){
   '<form class="of cs-form" data-form novalidate hidden><label class="of-f"><span>Имя</span><input name="name" autocomplete="name" required></label><label class="of-f"><span>Телефон</span><input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (925) 123-45-67"></label><label class="of-f"><span>Дата</span><input type="date" name="data"></label>'+
   '<label class="of-a"><input type="checkbox" name="agree"><span>Согласен на обработку персональных данных, <a href="'+SITE+'politika/" target="_blank" rel="noopener">политика</a></span></label><p class="f-err" role="alert"></p><button class="btn btn-red" type="submit">Отправить</button></form>'+
   '</div></aside></div><div class="calc-bar" hidden><div class="cb-t">Итого от <b data-total>0</b> ₽</div><button type="button" class="btn btn-red cb-go">Смета</button></div>';
- var grid=$('.calc-grid',m),mb=$('.calc-more',m),side=$('.cs',m),bar=$('.calc-bar',m);
+ var grid=$('.calc-grid',m),mb=$('.calc-more',m),side=$('.cs',m),bar=$('.calc-bar',m),go=null;
  function tileH(it){var q=store.qty(it.id);return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+it.foto[0]+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';}
  function tiles(){var l=ITEMS.filter(function(i){return !st.raz||i.razdel===st.raz;});grid.innerHTML=l.slice(0,st.shown).map(tileH).join('');mb.hidden=l.length<=st.shown;}
  function side_(){
@@ -247,6 +247,7 @@ function renderCalc(m){
   if(t.closest('.calc-more')){st.shown+=step;tiles();return;}
   if(t.closest('.ct-img')){openPopup(t.closest('.ct').dataset.id,t.closest('button'));return;}
   if(t.closest('[data-chairs]')){var need=store.opt().gosti-store.qty('817ecafe');if(need>0)store.add('817ecafe',need);return;}
+  if(t.closest('.cs-send')&&go){go(3);return;}
   if(t.closest('.cs-send')){var f=$('.cs-form',m);f.hidden=false;var dt=$('[name=data]',f);if(dt&&!dt.value)dt.value=store.opt().data;$('[name=name]',f).focus();return;}
   if(t.closest('.cb-go')){side.scrollIntoView({behavior:'smooth',block:'start'});return;}
  });
@@ -256,6 +257,34 @@ function renderCalc(m){
  var rq=0;function chk(){if(rq)return;rq=requestAnimationFrame(function(){rq=0;bar.hidden=!(store.count()&&inView());});}
  window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);
  tiles();side_();
+ if(m.hasAttribute('data-steps')){
+  var calc=$('.calc',m),cl=$('.calc-l',m),opt=$('.calc-opt',m),tabs=$('.calc-tabs',m),more=$('.cat-more',m),fm=$('.cs-form',m);
+  var PV=['Свадьба','Корпоратив','День компании','Выпускной','Праздник на улице','Другое'],pv0=store.opt().povod;
+  var ST=['Повод и гости','Позиции','Отправка'];
+  var strip=document.createElement('div');strip.className='stp';strip.setAttribute('role','group');strip.setAttribute('aria-label','Шаги сметы');
+  strip.innerHTML=ST.map(function(n,i){return '<button type="button" class="stp-b" data-step="'+(i+1)+'"><span class="stp-n">'+(i+1)+'</span>'+n+'</button>';}).join('');
+  var p1=document.createElement('div'),p2=document.createElement('div'),p3=document.createElement('div');
+  p1.className='pane';p1.dataset.p='1';p2.className='pane';p2.dataset.p='2';p3.className='pane';p3.dataset.p='3';
+  p1.innerHTML='<div class="pane-h">Какой повод</div><div class="pv-g" role="group" aria-label="Повод">'+PV.map(function(n){return '<button type="button" class="pv" data-pv="'+n+'" aria-pressed="'+(n===pv0)+'">'+n+'</button>';}).join('')+'</div><div class="pane-h">Гости и срок</div>';
+  p1.appendChild(opt);
+  p1.insertAdjacentHTML('beforeend','<div class="stp-nav"><button type="button" class="btn btn-red" data-go="2">Далее: позиции</button></div>');
+  p2.appendChild(tabs);p2.appendChild(grid);p2.appendChild(more);
+  p2.insertAdjacentHTML('beforeend','<div class="stp-nav"><button type="button" class="btn btn-line" data-go="1">Назад</button><button type="button" class="btn btn-red" data-go="3">Далее: отправка</button></div>');
+  fm.hidden=false;fm.classList.add('cs-form3');
+  p3.innerHTML='<div class="pane-h">Отправить смету менеджеру</div><p class="pane-s">Менеджер проверит наличие на вашу дату и рассчитает доставку.</p>';
+  p3.appendChild(fm);
+  p3.insertAdjacentHTML('beforeend','<div class="pane-h">Или напишите сами</div><div class="msgr"><a class="btn btn-line" href="https://t.me/+79911501001" target="_blank" rel="noopener">Telegram</a><button class="btn btn-line" type="button" data-max>Max</button><a class="btn btn-line" href="tel:+79911501001">Позвонить</a></div><div class="stp-nav"><button type="button" class="btn btn-line" data-go="2">Назад</button></div>');
+  while(cl.firstChild)cl.removeChild(cl.firstChild);
+  cl.appendChild(strip);cl.appendChild(p1);cl.appendChild(p2);cl.appendChild(p3);
+  go=function(n){calc.dataset.st=n;$$('.stp-b',m).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.step==n);});
+   if(n==3){var dt=$('[name=data]',fm);if(dt&&!dt.value)dt.value=store.opt().data;}
+   var r=strip.getBoundingClientRect(),hh=(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||90)+12;
+   if(r.top<hh||r.top>innerHeight*0.6)window.scrollTo({top:scrollY+r.top-hh,behavior:'smooth'});};
+  m.addEventListener('click',function(e){var t=e.target,sb=t.closest('[data-step]'),g=t.closest('[data-go]'),pb=t.closest('[data-pv]');
+   if(sb){go(+sb.dataset.step);return;}if(g){go(+g.dataset.go);return;}
+   if(pb){var v=pb.getAttribute('aria-pressed')==='true'?'':pb.dataset.pv;store.setOpt({povod:v});$$('.pv',m).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pv===v);});}});
+  go(1);
+ }
 }
 
 /* ---------- запуск ---------- */
