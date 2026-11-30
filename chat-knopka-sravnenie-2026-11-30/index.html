@@ -7,6 +7,12 @@ var f=window.fetch;window.fetch=function(u,o){var m=(o&&o.method)||(u&&u.method)
 var xo=XMLHttpRequest.prototype.open,xs=XMLHttpRequest.prototype.send;
 XMLHttpRequest.prototype.open=function(m){this._m=String(m).toUpperCase();return xo.apply(this,arguments)};
 XMLHttpRequest.prototype.send=function(){if(this._m&&this._m!=='GET'){var x=this;Object.defineProperty(x,'readyState',{value:4});Object.defineProperty(x,'status',{value:200});Object.defineProperty(x,'responseText',{value:'{"ok":true}'});setTimeout(function(){x.onreadystatechange&&x.onreadystatechange();x.onload&&x.onload();x.dispatchEvent(new Event('load'))},50);return}return xs.apply(this,arguments)};
+var FX=function(t){return t.replace(/url\((["']?)(?:https:\/\/catalystrussia\.ru)?\/[^"')]*?fonts\/(TT_Commons_Pro_Bold|TT_Commons_Pro_ExtraBold|roboto-cyrillic|roboto-latin|title|body)\.woff2\1\)/g,function(m,q,n){return 'url("'+window.CW_BASE+'fonts/'+n+'.woff2")'})};
+var fixSt=function(n){if(n&&n.tagName==='STYLE'&&/woff2/.test(n.textContent)){var t=FX(n.textContent);if(t!==n.textContent)n.textContent=t}};
+['appendChild','insertBefore'].forEach(function(k){var o=Node.prototype[k];Node.prototype[k]=function(n){fixSt(n);return o.apply(this,arguments)}});
+['append','prepend'].forEach(function(k){[Element.prototype,ShadowRoot.prototype].forEach(function(P){var o=P[k];if(o)P[k]=function(){[].forEach.call(arguments,fixSt);return o.apply(this,arguments)}})});
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fixSt)})}).observe(document.documentElement,{childList:true,subtree:true});
+var aS=ShadowRoot&&Element.prototype.attachShadow;if(aS)Element.prototype.attachShadow=function(){var r=aS.apply(this,arguments);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fixSt)})}).observe(r,{childList:true,subtree:true});return r};
 if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};
 document.addEventListener('submit',function(e){if(!e.defaultPrevented)e.preventDefault()},false);
 HTMLFormElement.prototype.submit=function(){};
