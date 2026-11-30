@@ -3,8 +3,9 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:var(--body)/1.45 system-ui,sans-serif}
 header,main{max-width:1480px;margin:auto;padding-inline:clamp(16px,4vw,56px)}
 header{padding-block:48px 32px}h1{font-size:var(--h1);line-height:1.05;margin:0 0 20px}h2{font-size:var(--h2);margin:0 0 20px}h3{font-size:var(--body);margin:0 0 12px}
-nav{display:flex;flex-wrap:wrap;gap:8px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:624px;gap:8px}
 button,nav a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--btn-h);padding:0 15px;border:1px solid currentColor;border-radius:6px;color:inherit;background:transparent;font:inherit;text-decoration:none;cursor:pointer}
+nav a{padding-inline:6px;text-align:center}
 nav a:hover,button:hover{background:#0001}a:focus-visible,button:focus-visible{outline:3px solid #346bf4;outline-offset:3px}
 main>section{padding-block:32px 56px;border-top:1px solid var(--rule);scroll-margin-top:12px}
 .group+.group{margin-top:32px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -19,4 +20,4 @@ dialog img{width:100%;height:100%;object-fit:contain;min-height:0}
 dialog footer{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 dialog button:hover{background:#fff2}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}:root{--body:16px;--h1:36px;--h2:24px}header{padding-block:32px 24px}main>section{padding-block:24px 36px}dialog{padding-inline:8px}dialog button{padding-inline:9px}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}:root{--body:16px;--h1:36px;--h2:24px}header{padding-block:32px 24px}nav a{padding-inline:3px;font-size:14px}main>section{padding-block:24px 36px}dialog{padding-inline:8px}dialog button{padding-inline:9px}}
