@@ -12624,20 +12624,6 @@
         <param name="Срок аренды">сутки</param>
         <collectionId>976526</collectionId>
       </offer>
-      <offer id="ps-c7271e06" available="true">
-        <url>https://prokat-stolitsa.ru/attrakciony/igra-bolshie-gonki-c727/</url>
-        <price>1900</price>
-        <currencyId>RUB</currencyId>
-        <categoryId>421082</categoryId>
-        <picture>https://prokat-stolitsa.ru/img/big/igra-bolshie-gonki-c727.jpg</picture>
-        <delivery>true</delivery>
-        <pickup>false</pickup>
-        <name>Аренда: игра «Большие гонки»</name>
-        <description>Игра «Большие гонки» в аренду на мероприятие в Москве и области. Оборудование для командных игр на корпоративе и выездном дне. В одну смету собираем звук, мебель, фотозоны, шатры и сцену.</description>
-        <sales_notes>Цена от, за сутки; доставка в смете</sales_notes>
-        <param name="Срок аренды">сутки</param>
-        <collectionId>976526</collectionId>
-      </offer>
       <offer id="ps-e9edf582" available="true">
         <url>https://prokat-stolitsa.ru/attrakciony/igra-bolshoj-sport-e9ed/</url>
         <price>2300</price>
