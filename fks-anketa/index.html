@@ -78,6 +78,27 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
   .fa-opt{padding:12px;gap:10px;font-size:16px}
   .fa-opts.cols .fa-opt{white-space:normal;overflow-wrap:anywhere}
 }
+
+.fa-mailwrap{position:relative}
+.fa-mailwrap .chk{position:absolute;right:14px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#2e9d5b;opacity:0;transform:scale(.6);transition:.2s}
+.fa-mailwrap .chk::after{content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fa-mailwrap.good .chk{opacity:1;transform:none}
+.fa-mailwrap input{padding-right:46px!important}
+.fa-err{display:none;color:var(--err);font-size:15px;margin:6px 0 0}
+.fa-err.on{display:block}
+.fa-done{overflow:hidden}
+.fa-done .ok{animation:faPop .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 0 0 rgba(66,107,189,.45);animation:faPop .6s cubic-bezier(.2,1.4,.4,1) both,faRing 1.6s .5s ease-out 2}
+.fa-done h2{font-size:34px;animation:faUp .5s .25s both}
+.fa-done p{animation:faUp .5s .4s both}
+.fa-done .sub{font-size:20px;color:var(--ink);font-weight:600;margin:0 auto 12px;max-width:600px}
+.fa-done .home{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 32px;margin-top:28px;border-radius:14px;background:var(--blue);color:#fff!important;font-weight:700;text-decoration:none;animation:faUp .5s .55s both}
+.fa-done .home:hover{background:var(--blue-d)}
+#fa-salut{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99999}
+@keyframes faPop{from{transform:scale(0)}to{transform:none}}
+@keyframes faUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes faRing{to{box-shadow:0 0 0 26px rgba(66,107,189,0)}}
+@media (max-width:720px){.fa-done{padding:48px 20px}.fa-done h2{font-size:26px}.fa-done .sub{font-size:18px}.fa-done .home{width:100%}}
+@media (prefers-reduced-motion:reduce){.fa-done *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -99,10 +120,10 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
     <section class="fa-card">
       <h2><span class="n">1</span>Информация об участнике</h2>
       <div class="grid2">
-        <div class="fa-q"><label class="t" for="f-fio">1. Фамилия, имя, отчество <span class="fa-req">*</span></label><input type="text" id="f-fio" name="fio" autocomplete="name" maxlength="200" required></div>
+        <div class="fa-q"><label class="t" for="f-fio">1. Фамилия, имя, отчество <span class="fa-req">*</span></label><input type="text" id="f-fio" name="fio" placeholder="Иванов Иван Иванович" autocomplete="name" maxlength="200" required></div>
         <div class="fa-q"><label class="t" for="f-tel">2. Контактный телефон <span class="fa-req">*</span></label>
-          <div class="fa-tel"><span class="flag"><i></i>+7</span><input type="tel" id="f-tel" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="(925) 123-45-67" maxlength="15" required></div></div>
-        <div class="fa-q"><label class="t" for="f-mail">3. Электронная почта</label><input type="email" id="f-mail" name="email" autocomplete="email" maxlength="200"></div>
+          <div class="fa-tel"><span class="flag"><i></i>+7</span><input type="tel" id="f-tel" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="(___) ___-__-__" maxlength="15" required></div></div>
+        <div class="fa-q"><label class="t" for="f-mail">3. Электронная почта</label><div class="fa-mailwrap"><input type="text" id="f-mail" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="name@mail.ru" list="fa-mail-dl"><span class="chk"></span></div><datalist id="fa-mail-dl"></datalist><p class="fa-err" id="fa-mail-err">Проверьте адрес: например, name@mail.ru</p></div>
         <div class="fa-q"><label class="t" for="f-pos">4. Должность</label><input type="text" id="f-pos" name="position" autocomplete="organization-title" maxlength="200"></div>
         <div class="fa-q"><label class="t" for="f-org">5. Наименование организации</label><input type="text" id="f-org" name="org" autocomplete="organization" maxlength="300"></div>
         <div class="fa-q"><label class="t" for="f-act">6. Основной вид деятельности организации</label><input type="text" id="f-act" name="activity" maxlength="300"></div>
@@ -177,7 +198,7 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
 
     <div class="fa-card">
       <div class="fa-trap" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <label class="fa-agree"><input type="checkbox" id="f-agree" required><span>Я согласен(на) на обработку персональных данных на условиях <a href="https://center-fks.ru/politika_konfidencialnosti" target="_blank" rel="noopener">политики обработки персональных данных</a></span></label>
+      <label class="fa-agree"><input type="checkbox" id="f-agree" required><span>Я согласен(на) на обработку персональных данных на условиях <a href="https://center-fks.ru/politika_konfidencialnosti" target="_blank" rel="noopener">политики обработки персональных данных</a> <span class="fa-req">*</span></span></label>
       <button type="submit" class="fa-btn" id="fa-send">Отправить анкету</button>
       <p class="fa-msg" id="fa-msg" role="alert"></p>
     </div>
@@ -185,8 +206,10 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
 
   <div class="fa-card fa-done" id="fa-done" hidden>
     <div class="ok"></div>
-    <h2>Благодарим за участие и обратную связь!</h2>
-    <p>Ваше мнение помогает нам выбирать актуальные темы, приглашать сильных экспертов и создавать мероприятия, которые действительно нужны профессиональному сообществу.</p>
+    <h2>Большое спасибо!</h2>
+    <p class="sub">Анкета отправлена, ваш отзыв уже у нас.</p>
+    <p>Ваше мнение помогает нам выбирать актуальные темы, приглашать сильных экспертов и создавать мероприятия, которые действительно нужны профессиональному сообществу. Ждём вас на следующих семинарах <span style="white-space:nowrap">ФКС-Центр</span>!</p>
+    <a class="home" href="https://center-fks.ru/">На сайт ФКС-Центр</a>
   </div>
   <p class="fa-foot">ФКС-Центр</p>
   </div>
@@ -197,7 +220,35 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
   var tel=document.getElementById('f-tel');
   function fmt(v){var d=v.replace(/\D/g,'');if(d.length>10&&(d[0]==='7'||d[0]==='8'))d=d.slice(1);d=d.slice(0,10);var r='';
     if(d.length>0)r='('+d.slice(0,3);if(d.length>=3)r+=') ';if(d.length>3)r+=d.slice(3,6);if(d.length>6)r+='-'+d.slice(6,8);if(d.length>8)r+='-'+d.slice(8,10);return r}
-  tel.addEventListener('input',function(){tel.value=fmt(tel.value)});
+  var telPrev='';tel.addEventListener('input',function(){var d=tel.value.replace(/\D/g,'');if(!telPrev.replace(/\D/g,'')&&d.length===1&&(d==='8'||d==='7')){tel.value='';telPrev='';return}tel.value=fmt(tel.value);telPrev=tel.value});
+
+  function cap(s){return s.replace(/(^|[\s\-«"(])([a-zа-яё])/g,function(m,a,b){return a+b.toUpperCase()})}
+  function clean(s){return s.replace(/\s{2,}/g,' ').replace(/^\s+/,'')}
+  var fioI=document.getElementById('f-fio');
+  fioI.addEventListener('input',function(){var p=fioI.selectionStart,o=fioI.value,v=cap(clean(o.replace(/[^A-Za-zА-Яа-яЁё\s\-']/g,'')));if(v!==o){fioI.value=v;try{fioI.setSelectionRange(p-(o.length-v.length),p-(o.length-v.length))}catch(e){}}});
+  ['f-pos','f-org','f-act'].forEach(function(id){var x=document.getElementById(id);x.addEventListener('input',function(){var o=x.value,v=clean(o);if(v)v=v[0].toUpperCase()+v.slice(1);if(v!==o){var p=x.selectionStart-(o.length-v.length);x.value=v;try{x.setSelectionRange(p,p)}catch(e){}}})});
+  var mailI=document.getElementById('f-mail'),mw=mailI.parentNode,me=document.getElementById('fa-mail-err'),dl=document.getElementById('fa-mail-dl');
+  var RE=/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/,DOM=['mail.ru','yandex.ru','gmail.com','bk.ru','list.ru','inbox.ru','rambler.ru','ya.ru'];
+  var RU='йцукенгшщзфывапролдячсмить',EN='qwertyuiopasdfghjklzxcvbnm';
+  mailI.addEventListener('input',function(){var o=mailI.value,v=o.toLowerCase().replace(/[а-яё]/g,function(c){var i=RU.indexOf(c);return i<0?'':EN[i]}).replace(/[^a-z0-9._%+\-@]/g,'');
+    var k=v.indexOf('@');if(k>=0)v=v.slice(0,k+1)+v.slice(k+1).replace(/@/g,'');
+    if(v!==o)mailI.value=v;
+    mw.classList.toggle('good',RE.test(v));if(RE.test(v)){mailI.classList.remove('bad');me.classList.remove('on')}
+    var h='';if(k>0){var name=v.slice(0,k),tail=v.slice(k+1);DOM.forEach(function(d){if(d.indexOf(tail)===0&&d!==tail)h+='<option value="'+name+'@'+d+'">'})}dl.innerHTML=h});
+  mailI.addEventListener('blur',function(){var v=mailI.value.trim();var b=v&&!RE.test(v);mailI.classList.toggle('bad',!!b);me.classList.toggle('on',!!b)});
+  function salut(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var c=document.createElement('canvas');c.id='fa-salut';document.body.appendChild(c);var x=c.getContext('2d'),W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+    function rs(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+    var COL=['#426bbd','#2f56a6','#7fa0e0','#b9cbef','#f2c94c','#ffffff'],P=[],t0=performance.now(),shots=[0,350,700,1100,1500,1900];
+    function burst(){var cx=W*(.15+Math.random()*.7),cy=H*(.15+Math.random()*.35),n=70+Math.random()*40|0,col=COL[Math.random()*5|0];
+      for(var i=0;i<n;i++){var a=Math.PI*2*i/n,s=2+Math.random()*4.5;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,c:Math.random()<.25?'#f2c94c':col,r:2+Math.random()*1.8})}}
+    for(var i=0;i<90;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,l:1.6,c:COL[Math.random()*6|0],r:3,conf:1,rot:Math.random()*6,vr:(Math.random()-.5)*.3});
+    (function tick(now){var t=now-t0;while(shots.length&&t>=shots[0]){shots.shift();burst()}
+      x.clearRect(0,0,W,H);for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.conf?.03:.06;p.vx*=.985;p.l-=p.conf?.004:.012;
+        if(p.l<=0||p.y>H+30){P.splice(i,1);continue}x.globalAlpha=Math.min(1,p.l);x.fillStyle=p.c;
+        if(p.conf){p.rot+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.rot);x.fillRect(-5,-3,10,6);x.restore()}else{x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}}
+      x.globalAlpha=1;if(P.length||shots.length)requestAnimationFrame(tick);else{c.remove();removeEventListener('resize',rs)}})(t0)}
+  window.faSalut=salut;
   var oth=document.getElementById('f-city-other'),ow=document.getElementById('f-other-wrap');
   oth.addEventListener('change',function(){ow.hidden=!oth.checked;if(oth.checked)document.getElementById('f-city-other-text').focus()});
   var sending=false;
@@ -210,7 +261,7 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
     if(digits.length!==10){tel.parentNode.classList.add('bad');bad=bad||tel}
     if(mail.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())){mail.classList.add('bad');bad=bad||mail}
     if(!document.getElementById('f-agree').checked){msg.textContent='Отметьте согласие на обработку персональных данных';return}
-    if(bad){msg.textContent='Заполните ФИО и телефон полностью';bad.focus();return}
+    if(bad){msg.textContent=bad===mail?'Проверьте электронную почту':'Заполните ФИО и телефон полностью';bad.focus();return}
     var fd=new FormData(f),data={};
     fd.forEach(function(v,k){v=String(v).trim();if(k==='cities'){(data.cities=data.cities||[]).push(v)}else if(v)data[k]=v});
     data.phone='+7 '+tel.value;
@@ -219,7 +270,7 @@ body{margin:0;background:var(--blue-50,#f2f4f9)}
     sending=true;btn.disabled=true;btn.textContent='Отправляем…';
     fetch(root.getAttribute('data-endpoint'),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
       .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
-      .then(function(){f.hidden=true;document.getElementById('fa-done').hidden=false;root.scrollIntoView({behavior:'smooth'})})
+      .then(function(){f.hidden=true;document.getElementById('fa-done').hidden=false;root.scrollIntoView({behavior:'smooth'});setTimeout(salut,250)})
       .catch(function(){sending=false;btn.disabled=false;btn.textContent='Отправить анкету';msg.textContent='Не получилось отправить. Проверьте интернет и нажмите ещё раз.'});
   });
 })();
