@@ -43,8 +43,8 @@ body.k-inl{background:#fff}
   background:rgba(255,255,255,.6);color:var(--ink);font:700 17px/1 Roboto,Arial,sans-serif;cursor:pointer;transition:background .15s,color .15s;white-space:nowrap}
 .way:hover{background:#fff}
 .way[aria-pressed="true"]{background:var(--g);border-color:var(--g);color:#fff}
-.way[aria-pressed="true"] svg.lg circle{fill:#fff}
-.way[aria-pressed="true"] svg.lg path{fill:var(--g)}
+.way svg.ph path{fill:var(--g)}
+.way[aria-pressed="true"] svg.ph path{fill:#fff}
 .way .lg{width:24px;height:24px;flex:none;display:block}
 .ways.tiles .way{flex-direction:column;gap:6px;height:84px;font-size:16px}
 .ways.tiles .way .lg{width:28px;height:28px}
@@ -93,7 +93,7 @@ body.k-inl{background:#fff}
 .c5 .col .send{width:100%}
 .c5 .cons{justify-content:flex-start}
 .c5 .st{text-align:left}
-.pop.wide{padding:48px 48px 40px}
+.pop.wide{padding:64px 48px 40px}
 
 /* Б6: одна строка */
 .b6{display:grid;grid-template-columns:1fr 410px 270px auto;column-gap:16px;row-gap:12px;align-items:center}
