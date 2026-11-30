@@ -42,10 +42,7 @@ window.PS_ITEMS = [
   "spec": "длина 60 см, ширина 1,2 м, высота 75 см",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/8e6c4d68-1.jpg",
-   "../shared/img/i/8e6c4d68-2.jpg",
-   "../shared/img/i/8e6c4d68-3.jpg",
-   "../shared/img/i/8e6c4d68-4.jpg"
+   "../shared/img/i/8e6c4d68-1.jpg"
   ],
   "hidden": false
  },
@@ -77,9 +74,7 @@ window.PS_ITEMS = [
   "foto": [
    "../shared/img/i/8771031c-1.jpg",
    "../shared/img/i/8771031c-2.jpg",
-   "../shared/img/i/8771031c-3.jpg",
-   "../shared/img/i/8771031c-4.jpg",
-   "../shared/img/i/8771031c-5.jpg"
+   "../shared/img/i/8771031c-3.jpg"
   ],
   "hidden": false
  },
@@ -401,11 +396,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/553683ba-1.jpg",
    "../shared/img/i/553683ba-2.jpg",
    "../shared/img/i/553683ba-3.jpg",
-   "../shared/img/i/553683ba-4.jpg",
-   "../shared/img/i/553683ba-5.jpg"
+   "../shared/img/i/553683ba-4.jpg"
   ],
   "hidden": false
  },
@@ -1377,9 +1370,7 @@ window.PS_ITEMS = [
   "spec": "1 кВт",
   "opis": "Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного.",
   "foto": [
-   "../shared/img/i/b2a49c62-1.jpg",
    "../shared/img/i/b2a49c62-2.jpg",
-   "../shared/img/i/b2a49c62-3.jpg",
    "../shared/img/i/b2a49c62-4.jpg"
   ],
   "hidden": false
@@ -1607,13 +1598,13 @@ window.PS_RAZDELY = [
   "key": "dekor",
   "name": "Арки и декор",
   "ot": 370,
-  "foto": "../shared/img/i/c0f1753a-3.jpg"
+  "foto": "../shared/img/i/2ca4f6b9-2.jpg"
  },
  {
   "key": "fotozony",
   "name": "Фотозоны",
   "ot": 10000,
-  "foto": "../shared/img/i/8771031c-3.jpg"
+  "foto": "../shared/img/i/185a771a-2.jpg"
  },
  {
   "key": "svet",
@@ -1625,6 +1616,6 @@ window.PS_RAZDELY = [
   "key": "tekstil",
   "name": "Текстиль",
   "ot": 750,
-  "foto": "../shared/img/i/1cf96cdf-3.jpg"
+  "foto": "../shared/img/i/1cf96cdf-2.jpg"
  }
 ];

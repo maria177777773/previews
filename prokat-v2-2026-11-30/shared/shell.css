@@ -422,3 +422,8 @@ body{background:var(--bg)}
  .stp-b{min-height:52px;font-size:16px}
  .stp-nav .btn{flex:1;min-width:0}
 }
+.sec:has(+ .how){padding-bottom:140px}
+@media (max-width:640px){.sec:has(+ .how){padding-bottom:96px}}
+.ct-nf{padding:14px 14px 14px;gap:4px}
+.ct-nf .ct-n{margin-top:0;min-height:2.5em}
+.calc-r .cs-r{gap:0}

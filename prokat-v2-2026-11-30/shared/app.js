@@ -211,22 +211,22 @@ function renderCalc(m){
  m.innerHTML='<div class="calc"><div class="calc-l"><div class="calc-opt">'+
   '<div class="co"><span class="co-l">Дней аренды</span>'+qtyH(o0.dni,'data-dni')+'</div>'+
   '<label class="co"><span class="co-l">Гостей</span><input class="co-i" type="number" min="0" max="5000" inputmode="numeric" data-gosti value="'+o0.gosti+'"></label>'+
-  '<label class="co"><span class="co-l">Дата мероприятия</span><input class="co-i" type="date" data-data value="'+esc(o0.data)+'"></label></div>'+
+  '<label class="co"><span class="co-l">Дата мероприятия</span><input class="co-i" type="text" inputmode="numeric" maxlength="10" placeholder="дд.мм.гггг" autocomplete="off" data-datemask data-data value="'+esc(o0.data)+'"></label></div>'+
   '<div class="calc-tabs" role="group" aria-label="Подраздел"><button type="button" class="ctab" data-r="" aria-pressed="true">Всё</button>'+rs.map(function(r){return '<button type="button" class="ctab" data-r="'+r.key+'" aria-pressed="false">'+esc(r.name)+'</button>';}).join('')+'</div>'+
   '<div class="calc-grid"></div><div class="cat-more"><button type="button" class="btn btn-line calc-more" hidden>Показать ещё</button></div></div>'+
-  '<aside class="calc-r" aria-label="Ваша смета"><div class="cs"><div class="cs-h">Ваша смета</div><ul class="cs-l"></ul><p class="cs-e">Добавьте позиции из плиток слева.</p><div class="cs-hint"></div>'+
+  '<aside class="calc-r" aria-label="Ваша смета"><div class="cs"><div class="cs-h">Ваша смета</div><ul class="cs-l"></ul><p class="cs-e">'+(m.hasAttribute('data-steps')?'Выберите позиции на шаге 2.':'Добавьте позиции кнопкой «+» в списке.')+'</p><div class="cs-hint"></div>'+
   '<div class="cs-t">Итого от <b data-total>0</b> ₽</div><div class="cs-g" hidden></div><p class="cs-d">Доставку и монтаж посчитает менеджер по адресу.</p>'+
   '<button type="button" class="btn btn-red cs-send">Отправить смету</button>'+
   '<form class="of cs-form" data-form novalidate hidden><label class="of-f"><span>Имя</span><input name="name" autocomplete="name" required></label><label class="of-f"><span>Телефон</span><input type="tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (925) 123-45-67"></label><label class="of-f"><span>Дата</span><input type="date" name="data"></label>'+
   '<label class="of-a"><input type="checkbox" name="agree"><span>Согласен на обработку персональных данных, <a href="'+SITE+'politika/" target="_blank" rel="noopener">политика</a></span></label><p class="f-err" role="alert"></p><button class="btn btn-red" type="submit">Отправить</button></form>'+
   '</div></aside></div><div class="calc-bar" hidden><div class="cb-t">Итого от <b data-total>0</b> ₽</div><button type="button" class="btn btn-red cb-go">Смета</button></div>';
- var grid=$('.calc-grid',m),mb=$('.calc-more',m),side=$('.cs',m),bar=$('.calc-bar',m),go=null;
- function tileH(it){var q=store.qty(it.id);return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';}
+ var nof=m.hasAttribute('data-nofoto'),grid=$('.calc-grid',m),mb=$('.calc-more',m),side=$('.cs',m),bar=$('.calc-bar',m),go=null;
+ function tileH(it){var q=store.qty(it.id);if(nof)return '<div class="ct ct-nf" data-id="'+it.id+'"><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';}
  function tiles(){var l=ITEMS.filter(function(i){return !st.raz||i.razdel===st.raz;});grid.innerHTML=l.slice(0,st.shown).map(tileH).join('');mb.hidden=l.length<=st.shown;}
  function side_(){
   var a=store.get(),o=store.opt(),tot=store.total();
-  $('.cs-l',m).innerHTML=a.map(function(r){var it=BY[norm(r.id)],th=it&&it.foto&&it.foto[0];
-   return '<li class="cs-r" data-id="'+esc(norm(r.id))+'">'+(th?'<img class="cs-th" src="'+th+'" alt="">':'<span class="cs-th"></span>')+'<div class="cs-rn">'+esc(r.name)+'<small>'+fmt(r.price)+' ₽ × '+r.qty+(o.dni>1?' × '+o.dni+' дн.':'')+'</small></div>'+qtyH(r.qty,'data-sq')+'</li>';}).join('');
+  $('.cs-l',m).innerHTML=a.map(function(r){var it=BY[norm(r.id)],th=!nof&&it&&it.foto&&it.foto[0];
+   return '<li class="cs-r" data-id="'+esc(norm(r.id))+'">'+(th?'<img class="cs-th" src="'+th+'" alt="">':nof?'':'<span class="cs-th"></span>')+'<div class="cs-rn">'+esc(r.name)+'<small>'+fmt(r.price)+' ₽ × '+r.qty+(o.dni>1?' × '+o.dni+' дн.':'')+'</small></div>'+qtyH(r.qty,'data-sq')+'</li>';}).join('');
   $('.cs-e',m).hidden=!!a.length;
   $$('[data-total]',m).forEach(function(e){e.textContent=fmt(tot);});
   var g=$('.cs-g',m);if(o.gosti>0&&tot>0){g.hidden=false;g.textContent='≈ '+fmt(tot/o.gosti)+' ₽ на гостя';}else g.hidden=true;
@@ -294,3 +294,5 @@ notify();
 
 window.PS={store:store,fmt:fmt,items:ITEMS,razdely:RAZ,openPopup:openPopup,closePopup:closePop,renderCalc:renderCalc,toast:toast,smetaUrl:smetaUrl};
 })();
+
+document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('input[data-datemask]'))return;var d=t.value.replace(/\D/g,'').slice(0,8),s=d.slice(0,2);if(d.length>2)s+='.'+d.slice(2,4);if(d.length>4)s+='.'+d.slice(4);t.value=s;});
