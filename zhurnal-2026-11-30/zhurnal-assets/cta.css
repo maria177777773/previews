@@ -9,9 +9,11 @@
 .article-shell{padding-bottom:0}
 .article-page .journal-footer{margin-block-start:72px}
 .article-table-wrap{position:relative}
-@media (max-width:700px){.article-table-wrap::before{content:'Таблицу можно прокрутить вбок';display:block;padding:10px 20px 0;color:#6b6b6b;font-size:13px}}
+@media (max-width:700px){.article-table td:nth-child(n+3),.article-table th:nth-child(n+3){display:none}}
 .journal-card img.journal-card-image{object-position:center 30%}
-.article-table{min-width:620px}
+.article-table td:nth-child(n+3),.article-table th:nth-child(n+3){width:15%}
+.article-case img{object-position:center 28%}
+.article-table{min-width:0}
 .article-table th,.article-table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
 .article-content>p+section,.article-content>p+p{margin-top:0}
 .article-content>p{margin:0 0 20px}
