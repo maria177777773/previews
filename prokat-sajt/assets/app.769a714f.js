@@ -57,6 +57,8 @@
     });
     $$('.smeta-empty').forEach(function (e) { e.hidden = s.n > 0; });
     $$('.smeta-sum').forEach(function (e) { e.textContent = fmt(s.t); });
+    $$('.smeta-total').forEach(function (e) { e.hidden = !(s.t > 0); });
+    $$('.smeta-hint').forEach(function (e) { e.hidden = s.n > 0; });
     $$('.smeta-np').forEach(function (e) { e.hidden = !s.np; });
     var d = $('#smeta-days'); if (d) d.value = st.days;
     $$('.smeta-count').forEach(function (e) { e.hidden = !s.n; e.textContent = s.n; });
@@ -240,7 +242,7 @@
         var kk = un.k ? (un.h > 1 ? ', ' + (it.k || 1) + ' раз по ' + un.h + ' ч' : ', ' + (it.k || 1) + ' ч') : '';
         lines.push('- ' + it.n + ', ' + it.q + ' шт.' + kk + ', ' + (it.p ? 'от ' + fmt(it.p) + ' ₽ / ' + (it.u || 'сутки') : 'цена у менеджера'));
       });
-      lines.push('Итого от ' + fmt(s.t) + ' ₽');
+      if (s.t > 0) lines.push('Итого от ' + fmt(s.t) + ' ₽');
       if (f.programma && f.programma.checked) lines.push('Нужна программа для команды (от 299 000 ₽, скидка 10% на аренду при заказе вместе)');
     } else {
       lines.push('ТЗ с сайта');
@@ -250,7 +252,7 @@
     if (f.phone && f.phone.value) lines.push('Телефон: +7 ' + f.phone.value);
     if (f.date && f.date.value) lines.push('Дата: ' + f.date.value.split('-').reverse().join('.'));
     if (f.comment && f.comment.value) lines.push('Комментарий: ' + f.comment.value);
-    return lines.join('\n');
+    return lines.join('\n').replace(/\u00a0/g, ' ');
   }
   // метки рекламы из адреса страницы
   function utmData() {
@@ -317,4 +319,18 @@
     k.appendChild(d); mark();
     t.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
   });
+})();
+
+/* нижняя панель «Позвонить / Смета»: только после ухода кнопок первого экрана */
+(function () {
+  'use strict';
+  var bar = document.querySelector('.mbar'), tg = document.querySelector('.hero-btns');
+  if (!bar || !tg || !('IntersectionObserver' in window)) return;
+  bar.classList.add('is-off');
+  var io = new IntersectionObserver(function (es) {
+    var e = es[es.length - 1];
+    var gone = !e.isIntersecting && e.boundingClientRect.bottom < 0;
+    bar.classList.toggle('is-off', !gone);
+  }, { rootMargin: '0px 0px -88px 0px' });
+  io.observe(tg);
 })();
