@@ -217,11 +217,8 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/421e4b80-1.jpg",
    "../shared/img/i/421e4b80-2.jpg",
-   "../shared/img/i/421e4b80-3.jpg",
-   "../shared/img/i/421e4b80-4.jpg",
-   "../shared/img/i/421e4b80-5.jpg"
+   "../shared/img/i/421e4b80-4.jpg"
   ],
   "hidden": false
  },
@@ -234,10 +231,7 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/a0490385-1.jpg",
-   "../shared/img/i/a0490385-2.jpg",
-   "../shared/img/i/a0490385-3.jpg",
-   "../shared/img/i/a0490385-4.jpg"
+   "../shared/img/i/a0490385-2.jpg"
   ],
   "hidden": false
  },
