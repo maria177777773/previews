@@ -9,7 +9,7 @@
 .article-shell{padding-bottom:0}
 .article-page .journal-footer{margin-block-start:72px}
 .article-table-wrap{position:relative}
-@media (max-width:700px){.article-table td:nth-child(n+3),.article-table th:nth-child(n+3){display:none}}
+@media (max-width:700px){.article-table{table-layout:fixed;width:100%}.article-table th,.article-table td{padding-left:10px;padding-right:10px;font-size:15px}.article-table td:nth-child(n+3),.article-table th:nth-child(n+3){width:17%}}
 .journal-card img.journal-card-image{object-position:center 0%}
 @media (max-width:700px){.article-related{display:grid;grid-template-columns:1fr}.article-related a{justify-content:space-between}}
 .article-table td:nth-child(n+3),.article-table th:nth-child(n+3){width:15%}
