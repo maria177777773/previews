@@ -3,7 +3,7 @@
   "prefix": "Ш",
   "next": 15,
   "created": "2026-11-30",
-  "brand": "",
+  "brand": "brand.json",
   "approved_file": "",
   "variants": [
     {
@@ -15,8 +15,8 @@
       "file": "parts/v1.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/01-Sh1.html",
       "label": "Montserrat Black",
-      "concept": "шрифт Montserrat Black",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 2,
@@ -27,8 +27,8 @@
       "file": "parts/v2.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/02-Sh2.html",
       "label": "Manrope ExtraBold",
-      "concept": "шрифт Manrope ExtraBold",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 3,
@@ -39,8 +39,8 @@
       "file": "parts/v3.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/03-Sh3.html",
       "label": "Nunito Black",
-      "concept": "шрифт Nunito Black",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 4,
@@ -51,8 +51,8 @@
       "file": "parts/v4.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/04-Sh4.html",
       "label": "Comfortaa Bold",
-      "concept": "шрифт Comfortaa Bold",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 5,
@@ -63,8 +63,8 @@
       "file": "parts/v5.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/05-Sh5.html",
       "label": "Exo 2 Black",
-      "concept": "шрифт Exo 2 Black",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 6,
@@ -75,8 +75,8 @@
       "file": "parts/v6.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/06-Sh6.html",
       "label": "Oswald Bold",
-      "concept": "шрифт Oswald Bold",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 7,
@@ -86,9 +86,9 @@
       "kind": "html",
       "file": "parts/v7.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/07-Sh7.html",
-      "label": "PT Sans Caption Bold",
-      "concept": "шрифт PT Sans Caption Bold",
-      "approach": "знак без изменений"
+      "label": "PT Sans Caption",
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 8,
@@ -99,8 +99,8 @@
       "file": "parts/v8.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/08-Sh8.html",
       "label": "Tektur ExtraBold",
-      "concept": "шрифт Tektur ExtraBold",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 9,
@@ -111,8 +111,8 @@
       "file": "parts/v9.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/09-Sh9.html",
       "label": "Prosto One",
-      "concept": "шрифт Prosto One",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 10,
@@ -123,8 +123,8 @@
       "file": "parts/v10.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/10-Sh10.html",
       "label": "Pattaya",
-      "concept": "шрифт Pattaya",
-      "approach": "знак без изменений"
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 11,
@@ -134,9 +134,9 @@
       "kind": "html",
       "file": "parts/v11.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/11-P1.html",
-      "label": "Вариант 1: Пастель",
-      "concept": "вариант 1 приглушённый",
-      "approach": "палитра «Пастель»"
+      "label": "Л7-1 тише: Пастель",
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 12,
@@ -146,9 +146,9 @@
       "kind": "html",
       "file": "parts/v12.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/12-P2.html",
-      "label": "Вариант 1: Пыльная роза",
-      "concept": "вариант 1 приглушённый",
-      "approach": "палитра «Пыльная роза»"
+      "label": "Л7-1 тише: Пыльная роза",
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 13,
@@ -158,9 +158,9 @@
       "kind": "html",
       "file": "parts/v13.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/13-P3.html",
-      "label": "Вариант 1: Ретро-ярмарка",
-      "concept": "вариант 1 приглушённый",
-      "approach": "палитра «Ретро-ярмарка»"
+      "label": "Л7-1 тише: Ретро-ярмарка",
+      "concept": "",
+      "approach": ""
     },
     {
       "n": 14,
@@ -170,9 +170,9 @@
       "kind": "html",
       "file": "parts/v14.html",
       "source": "/home/claude-work/noch-28/n30-prokat-logo-shrift/frag/14-P4.html",
-      "label": "Вариант 1: Цвета сайта",
-      "concept": "вариант 1 приглушённый",
-      "approach": "палитра «Цвета сайта»"
+      "label": "Л7-1 тише: Цвета сайта",
+      "concept": "",
+      "approach": ""
     }
   ]
 }
