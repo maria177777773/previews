@@ -6,4 +6,11 @@
 .blog-contact-ways svg{width:22px;height:22px}
 .blog-contact a.blog-contact-submit{display:inline-grid;place-items:center;text-decoration:none}
 .blog-contact a:focus-visible{outline:2px solid #234b33;outline-offset:4px}
+.article-shell{padding-bottom:clamp(40px,5vw,72px)}
+.article-table{min-width:620px}
+.article-table th,.article-table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.article-content>p+section,.article-content>p+p{margin-top:0}
+.article-content>p{margin:0 0 20px}
+.article-table-wrap+p,.article-content details+p{margin-top:24px}
+.journal-interview{margin-top:48px}
 @media (max-width:700px){.blog-contact a.blog-contact-submit{flex-basis:100%}}
