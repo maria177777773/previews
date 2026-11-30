@@ -30,7 +30,7 @@ main { padding: 8px var(--edge) var(--section); }
 section + section { margin-top: var(--section); }
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
 .thumb { display: block; border-radius: 8px; aspect-ratio: 3/2; overflow: hidden; background: var(--panel); }
-.thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 dialog { inset: 0; margin: 0; padding: 0; border: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: #111411; color: var(--ink); }
 dialog[open] { display: grid; grid-template-rows: 1fr auto; }
