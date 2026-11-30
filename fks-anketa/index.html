@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Анкета участника · ФКС-Центр</title>
+<meta name="description" content="Отзыв о мероприятии и пожелания к будущим семинарам ФКС-Центр">
+<meta name="robots" content="noindex">
+<style>
+.fa{--blue:#426bbd;--blue-d:#2f56a6;--blue-50:#f2f4f9;--blue-100:#e3e9f5;--ink:#121619;--text:#272c33;--muted:#59616e;--line:#dde3ee;--err:#c62828;
+  font:18px/1.55 Inter,Arial,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.fa *{box-sizing:border-box}
+body{margin:0;background:var(--blue-50,#f2f4f9)}
+.fa-top{background:var(--blue);color:#fff}
+.fa-top .in{max-width:880px;margin:0 auto;padding:28px 24px 72px}
+.fa-logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;font-size:20px}
+.fa-logo img{height:44px;width:auto}
+.fa h1{font-size:40px;line-height:1.15;margin:40px 0 12px;color:#fff;font-weight:800}
+.fa-lead{font-size:20px;margin:0;opacity:.92}
+.fa-wrap{max-width:880px;margin:-44px auto 0;padding:0 24px 64px}
+.fa-card{background:#fff;border-radius:20px;padding:40px;box-shadow:0 2px 12px rgba(18,22,25,.06);margin-bottom:24px}
+.fa-intro p{margin:0 0 12px}.fa-intro p:last-child{margin:0}
+.fa h2{font-size:26px;line-height:1.25;margin:0 0 28px;color:var(--ink);font-weight:800;display:flex;gap:14px;align-items:baseline}
+.fa h2 .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--blue-100);color:var(--blue-d);font-size:20px}
+.fa-q{margin:0 0 32px;border:0;padding:0;min-width:0}.fa-q:last-child{margin-bottom:0}
+.fa-q legend,.fa-q>label.t{display:block;font-weight:700;color:var(--ink);margin:0 0 6px;padding:0;font-size:19px}
+.fa-hint{color:var(--muted);font-size:16px;margin:0 0 12px}
+.fa-req{color:var(--blue)}
+.fa input[type=text],.fa input[type=tel],.fa input[type=email],.fa textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;outline:0;transition:border-color .15s}
+.fa textarea{min-height:120px;resize:vertical}
+.fa input:focus,.fa textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-100)}
+.fa .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.fa .grid2 .fa-q{margin:0}
+.fa-tel{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.fa-tel:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-100)}
+.fa-tel .flag{display:flex;align-items:center;gap:8px;padding:0 12px 0 16px;border-right:1.5px solid var(--line);font-weight:600;color:var(--ink);white-space:nowrap}
+.fa-tel .flag i{display:block;width:24px;height:16px;border-radius:2px;background:linear-gradient(#fff 0 33.3%,#0039a6 33.3% 66.6%,#d52b1e 66.6%);box-shadow:inset 0 0 0 1px #d0d5dd}
+.fa-tel input{border:0!important;box-shadow:none!important;border-radius:0!important}
+.fa-opts{display:grid;gap:10px}
+.fa-opts.cols{grid-template-columns:repeat(4,1fr)}
+.fa-opt{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;transition:border-color .15s,background .15s}
+.fa-opt:hover{border-color:var(--blue)}
+.fa-opt input{position:absolute;opacity:0;pointer-events:none}
+.fa-opt .m{flex:none;width:22px;height:22px;border:2px solid #a9b4c6;border-radius:50%;background:#fff;position:relative}
+.fa-opt input[type=checkbox]+.m{border-radius:6px}
+.fa-opt input:checked+.m{border-color:var(--blue);background:var(--blue)}
+.fa-opt input[type=radio]:checked+.m::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}
+.fa-opt input[type=checkbox]:checked+.m::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.fa-opt:has(input:checked){border-color:var(--blue);background:var(--blue-50)}
+.fa-opt input:focus-visible+.m{outline:3px solid var(--blue-100);outline-offset:2px}
+.fa-other{margin-top:10px}
+.fa-agree{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--muted);cursor:pointer;margin:0 0 24px}
+.fa-agree input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--blue)}
+.fa-agree a{color:var(--blue)}
+.fa-btn{display:flex;align-items:center;justify-content:center;width:100%;height:64px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 20px Inter,Arial,sans-serif;cursor:pointer;transition:background .15s}
+.fa-btn:hover{background:var(--blue-d)}.fa-btn:disabled{background:#9aa5b8;cursor:default}
+.fa-msg{margin:16px 0 0;color:var(--err);font-weight:600;min-height:1em}
+.fa .bad{border-color:var(--err)!important}
+.fa-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fa-done{text-align:center;padding:64px 40px}
+.fa-done .ok{width:72px;height:72px;border-radius:50%;background:var(--blue);margin:0 auto 24px;position:relative}
+.fa-done .ok::after{content:"";position:absolute;left:27px;top:16px;width:16px;height:30px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
+.fa-done h2{justify-content:center;margin-bottom:12px}
+.fa-done p{max-width:600px;margin:0 auto;color:var(--muted)}
+.fa-foot{text-align:center;color:var(--muted);font-size:15px;margin-top:8px}
+@media (max-width:720px){
+  .fa{font-size:17px}
+  .fa h1{font-size:30px;margin-top:28px}
+  .fa-lead{font-size:18px}
+  .fa-top .in{padding:20px 16px 64px}
+  .fa-wrap{padding:0 12px 40px}
+  .fa-card{padding:24px 18px;border-radius:16px}
+  .fa h2{font-size:22px}
+  .fa .grid2{grid-template-columns:1fr}
+  .fa-opts.cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="fa" id="fks-anketa" data-endpoint="https://nina.65-109-15-252.sslip.io/api/anketa/fks">
+  <header class="fa-top"><div class="in">
+    <a class="fa-logo" href="https://center-fks.ru/"><img src="img/logo-fks-white.svg" alt="ФКС-Центр"><span>ФКС-Центр</span></a>
+    <h1>Анкета участника</h1>
+    <p class="fa-lead">Отзыв о мероприятии и пожелания к будущим семинарам</p>
+  </div></header>
+
+  <div class="fa-wrap">
+  <form id="fa-form" novalidate>
+    <div class="fa-card fa-intro">
+      <p><b>Уважаемые коллеги!</b></p>
+      <p>Благодарим вас за участие в мероприятиях ФКС-Центр!</p>
+      <p>Мы стремимся делать наши семинары и конференции максимально полезными, актуальными и комфортными для участников. Просим вас ответить на несколько вопросов. Ваше мнение поможет нам совершенствовать программы, приглашать востребованных экспертов и выбирать удобные города для проведения мероприятий.</p>
+    </div>
+
+    <section class="fa-card">
+      <h2><span class="n">1</span>Информация об участнике</h2>
+      <div class="grid2">
+        <div class="fa-q"><label class="t" for="f-fio">1. Фамилия, имя, отчество <span class="fa-req">*</span></label><input type="text" id="f-fio" name="fio" autocomplete="name" maxlength="200" required></div>
+        <div class="fa-q"><label class="t" for="f-tel">2. Контактный телефон <span class="fa-req">*</span></label>
+          <div class="fa-tel"><span class="flag"><i></i>+7</span><input type="tel" id="f-tel" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="(925) 123-45-67" maxlength="15" required></div></div>
+        <div class="fa-q"><label class="t" for="f-mail">3. Электронная почта</label><input type="email" id="f-mail" name="email" autocomplete="email" maxlength="200"></div>
+        <div class="fa-q"><label class="t" for="f-pos">4. Должность</label><input type="text" id="f-pos" name="position" autocomplete="organization-title" maxlength="200"></div>
+        <div class="fa-q"><label class="t" for="f-org">5. Наименование организации</label><input type="text" id="f-org" name="org" autocomplete="organization" maxlength="300"></div>
+        <div class="fa-q"><label class="t" for="f-act">6. Основной вид деятельности организации</label><input type="text" id="f-act" name="activity" maxlength="300"></div>
+      </div>
+    </section>
+
+    <section class="fa-card">
+      <h2><span class="n">2</span>Оценка прошедшего мероприятия</h2>
+      <fieldset class="fa-q"><legend>7. Как вы оцениваете прошедший семинар или конференцию?</legend>
+        <div class="fa-opts">
+          <label class="fa-opt"><input type="radio" name="rating" value="Очень полезный и интересный"><span class="m"></span>Очень полезный и интересный</label>
+          <label class="fa-opt"><input type="radio" name="rating" value="Полезный и содержательный"><span class="m"></span>Полезный и содержательный</label>
+          <label class="fa-opt"><input type="radio" name="rating" value="В целом интересный"><span class="m"></span>В целом интересный</label>
+          <label class="fa-opt"><input type="radio" name="rating" value="Не полностью оправдал ожидания"><span class="m"></span>Не полностью оправдал ожидания</label>
+        </div></fieldset>
+      <div class="fa-q"><label class="t" for="f-topics">8. Какие темы программы оказались для вас наиболее полезными?</label><textarea id="f-topics" name="useful_topics" maxlength="3000"></textarea></div>
+      <div class="fa-q"><label class="t" for="f-lect">9. Выступления каких лекторов были для вас наиболее яркими и полезными?</label><textarea id="f-lect" name="best_lecturers" maxlength="3000"></textarea></div>
+      <div class="fa-q"><label class="t" for="f-liked">10. Что именно вам понравилось в выступлениях лекторов?</label><textarea id="f-liked" name="liked_in_lectures" maxlength="3000"></textarea></div>
+      <fieldset class="fa-q"><legend>11. Насколько полученная информация применима в вашей практической работе?</legend>
+        <div class="fa-opts">
+          <label class="fa-opt"><input type="radio" name="applicable" value="Полностью применима"><span class="m"></span>Полностью применима</label>
+          <label class="fa-opt"><input type="radio" name="applicable" value="Частично применима"><span class="m"></span>Частично применима</label>
+          <label class="fa-opt"><input type="radio" name="applicable" value="Скорее носит ознакомительный характер"><span class="m"></span>Скорее носит ознакомительный характер</label>
+          <label class="fa-opt"><input type="radio" name="applicable" value="Пока затрудняюсь ответить"><span class="m"></span>Пока затрудняюсь ответить</label>
+        </div></fieldset>
+    </section>
+
+    <section class="fa-card">
+      <h2><span class="n">3</span>Организация и формат мероприятий</h2>
+      <div class="fa-q"><label class="t" for="f-impr">12. Что бы вы хотели улучшить в организации и проведении наших семинаров?</label><textarea id="f-impr" name="improve" maxlength="3000"></textarea></div>
+      <fieldset class="fa-q"><legend>13. Какой формат участия для вас наиболее удобен?</legend>
+        <div class="fa-opts">
+          <label class="fa-opt"><input type="radio" name="format" value="Очное участие"><span class="m"></span>Очное участие</label>
+          <label class="fa-opt"><input type="radio" name="format" value="Онлайн-участие"><span class="m"></span>Онлайн-участие</label>
+          <label class="fa-opt"><input type="radio" name="format" value="Онлайн-участие с возможностью получить запись"><span class="m"></span>Онлайн-участие с возможностью получить запись</label>
+          <label class="fa-opt"><input type="radio" name="format" value="В зависимости от темы и места проведения"><span class="m"></span>В зависимости от темы и места проведения</label>
+        </div></fieldset>
+      <fieldset class="fa-q"><legend>14. В каких городах вам было бы предпочтительнее принимать участие в наших очных мероприятиях?</legend>
+        <p class="fa-hint">Можно выбрать несколько вариантов.</p>
+        <div class="fa-opts cols">
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Сочи"><span class="m"></span>Сочи</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Калининград"><span class="m"></span>Калининград</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Тюмень"><span class="m"></span>Тюмень</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Казань"><span class="m"></span>Казань</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Владивосток"><span class="m"></span>Владивосток</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Кисловодск"><span class="m"></span>Кисловодск</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Москва"><span class="m"></span>Москва</label>
+          <label class="fa-opt"><input type="checkbox" name="cities" value="Другой город" id="f-city-other"><span class="m"></span>Другой город</label>
+        </div>
+        <div class="fa-other" id="f-other-wrap" hidden><input type="text" name="city_other" id="f-city-other-text" maxlength="200" placeholder="Укажите город" aria-label="Другой город"></div>
+      </fieldset>
+    </section>
+
+    <section class="fa-card">
+      <h2><span class="n">4</span>Пожелания к будущим мероприятиям</h2>
+      <div class="fa-q"><label class="t" for="f-want">15. Каких лекторов, экспертов или практикующих специалистов вы хотели бы видеть на наших будущих семинарах и конференциях?</label>
+        <p class="fa-hint">Можно указать фамилии конкретных экспертов, известных вам специалистов или направления экспертизы.</p>
+        <textarea id="f-want" name="wanted_experts" maxlength="3000"></textarea></div>
+      <div class="fa-q"><label class="t" for="f-ftop">16. Какие темы семинаров, конференций и практических мероприятий были бы для вас наиболее актуальны в ближайшее время?</label><textarea id="f-ftop" name="future_topics" maxlength="3000"></textarea></div>
+    </section>
+
+    <section class="fa-card">
+      <h2><span class="n">5</span>Ваш отзыв</h2>
+      <div class="fa-q"><label class="t" for="f-rev">17. Пожалуйста, оставьте общий отзыв о мероприятии. Что вам особенно понравилось? Что можно улучшить?</label><textarea id="f-rev" name="review" maxlength="5000" style="min-height:160px"></textarea></div>
+      <fieldset class="fa-q"><legend>18. Разрешаете ли вы использовать ваш отзыв в информационных и рекламных материалах ФКС-Центр?</legend>
+        <div class="fa-opts">
+          <label class="fa-opt"><input type="radio" name="consent_publish" value="Да, с указанием моего имени и организации"><span class="m"></span>Да, с указанием моего имени и организации</label>
+          <label class="fa-opt"><input type="radio" name="consent_publish" value="Да, без указания имени и организации"><span class="m"></span>Да, без указания имени и организации</label>
+          <label class="fa-opt"><input type="radio" name="consent_publish" value="Нет, отзыв предназначен только для внутреннего использования"><span class="m"></span>Нет, отзыв предназначен только для внутреннего использования</label>
+        </div></fieldset>
+    </section>
+
+    <div class="fa-card">
+      <div class="fa-trap" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="fa-agree"><input type="checkbox" id="f-agree" checked required><span>Я согласен(на) на обработку персональных данных на условиях <a href="https://center-fks.ru/politika_konfidencialnosti" target="_blank" rel="noopener">политики обработки персональных данных</a></span></label>
+      <button type="submit" class="fa-btn" id="fa-send">Отправить анкету</button>
+      <p class="fa-msg" id="fa-msg" role="alert"></p>
+    </div>
+  </form>
+
+  <div class="fa-card fa-done" id="fa-done" hidden>
+    <div class="ok"></div>
+    <h2>Благодарим за участие и обратную связь!</h2>
+    <p>Ваше мнение помогает нам выбирать актуальные темы, приглашать сильных экспертов и создавать мероприятия, которые действительно нужны профессиональному сообществу.</p>
+  </div>
+  <p class="fa-foot">ФКС-Центр</p>
+  </div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('fks-anketa'),f=document.getElementById('fa-form'),btn=document.getElementById('fa-send'),msg=document.getElementById('fa-msg');
+  var tel=document.getElementById('f-tel');
+  function fmt(v){var d=v.replace(/\D/g,'');if(d.length>10&&(d[0]==='7'||d[0]==='8'))d=d.slice(1);d=d.slice(0,10);var r='';
+    if(d.length>0)r='('+d.slice(0,3);if(d.length>=3)r+=') ';if(d.length>3)r+=d.slice(3,6);if(d.length>6)r+='-'+d.slice(6,8);if(d.length>8)r+='-'+d.slice(8,10);return r}
+  tel.addEventListener('input',function(){tel.value=fmt(tel.value)});
+  var oth=document.getElementById('f-city-other'),ow=document.getElementById('f-other-wrap');
+  oth.addEventListener('change',function(){ow.hidden=!oth.checked;if(oth.checked)document.getElementById('f-city-other-text').focus()});
+  var sending=false;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();if(sending)return;msg.textContent='';
+    [].forEach.call(f.querySelectorAll('.bad'),function(x){x.classList.remove('bad')});
+    var fio=document.getElementById('f-fio'),digits=tel.value.replace(/\D/g,''),mail=document.getElementById('f-mail');
+    var bad=null;
+    if(!fio.value.trim()){fio.classList.add('bad');bad=bad||fio}
+    if(digits.length!==10){tel.parentNode.classList.add('bad');bad=bad||tel}
+    if(mail.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())){mail.classList.add('bad');bad=bad||mail}
+    if(!document.getElementById('f-agree').checked){msg.textContent='Отметьте согласие на обработку персональных данных';return}
+    if(bad){msg.textContent='Заполните ФИО и телефон полностью';bad.focus();return}
+    var fd=new FormData(f),data={};
+    fd.forEach(function(v,k){v=String(v).trim();if(k==='cities'){(data.cities=data.cities||[]).push(v)}else if(v)data[k]=v});
+    data.phone='+7 '+tel.value;
+    if(!oth.checked)delete data.city_other;
+    data.page=location.href;
+    sending=true;btn.disabled=true;btn.textContent='Отправляем…';
+    fetch(root.getAttribute('data-endpoint'),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+      .then(function(){f.hidden=true;document.getElementById('fa-done').hidden=false;root.scrollIntoView({behavior:'smooth'})})
+      .catch(function(){sending=false;btn.disabled=false;btn.textContent='Отправить анкету';msg.textContent='Не получилось отправить. Проверьте интернет и нажмите ещё раз.'});
+  });
+})();
+</script>
+</body>
+</html>
