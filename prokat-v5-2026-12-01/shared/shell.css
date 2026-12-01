@@ -454,5 +454,7 @@ main{padding-bottom:84px}
 .nb-l li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
 .nb-l b{flex:none;font-weight:600}
 @media (max-width:760px){.nb-acts .btn{font-size:15px;min-height:50px}.nb-acts.sc-acts2{padding:0 12px 12px}.nb .sc-sost{padding:0 12px 12px}}
+/* плашка повода на телефоне внизу фото: не закрывает лица */
+@media (max-width:760px){.nb .nb-t{top:auto;bottom:8px;max-width:calc(100% - 16px)}}
 /* ===== P6 конец */
 .foot .fld{box-shadow:none}.foot .fld:focus-within{outline:4px solid var(--yel)}.foot .f-msg{margin-top:12px;max-width:600px}.foot .btn-msg{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}.foot .btn-msg:hover{background:rgba(255,255,255,.12)}.foot .max-note,.foot .fmsg{color:#fff}.f-fmsg{margin-top:10px;max-width:600px}@media (max-width:560px){.foot .btn-msg{flex-basis:100%}}
