@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Окно «Акции»: было и стало</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Roboto,Arial,sans-serif;color:#111;background:#f3f3f3}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar h1{font-size:18px;margin:0 12px 0 0}
+.bar button{font:inherit;font-size:15px;min-height:44px;min-width:110px;padding:0 18px;border-radius:22px;border:1px solid #111;background:#fff;cursor:pointer}
+.bar button.on{background:#111;color:#fff}
+.note{max-width:900px;margin:16px auto;padding:0 16px;font-size:16px}
+.note p{margin:6px 0}
+.shot{display:flex;justify-content:center;padding:0 0 40px}
+.shot img{display:block;max-width:100%;height:auto;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.w1440 img{width:1440px}
+.w390 img{width:390px}
+</style></head><body>
+<div class="bar">
+  <h1>Окно «Акции»</h1>
+  <button id="b-bylo">Было</button><button id="b-stalo" class="on">Стало</button>
+  <span style="width:8px"></span>
+  <button id="w-1440" class="on">Компьютер</button><button id="w-390">Телефон</button>
+</div>
+<div class="note">
+  <p><b>Что меняется:</b> в бонусе «−10% за раннее бронирование» вместо «от 30 человек» будет «от 50 человек».</p>
+  <p>Это общее окно «Акции»: оно одно на всех страницах сайта, в том числе на главной и на странице корпоративов. Остальное на страницах не меняется.</p>
+  <p>Прямые ссылки на снимки: <a href="akcii-bylo-1440.png">было, компьютер</a> · <a href="akcii-stalo-1440.png">стало, компьютер</a> · <a href="akcii-bylo-390.png">было, телефон</a> · <a href="akcii-stalo-390.png">стало, телефон</a></p>
+</div>
+<div class="shot w1440" id="shot"><img id="img" src="akcii-stalo-1440.png" alt="Окно «Акции», стало, компьютер"></div>
+<script>
+var s='stalo',w='1440';
+function up(){var i=document.getElementById('img');i.src='akcii-'+s+'-'+w+'.png';
+i.alt='Окно «Акции», '+(s=='bylo'?'было':'стало')+', '+(w=='1440'?'компьютер':'телефон');
+document.getElementById('shot').className='shot w'+w;
+['bylo','stalo'].forEach(function(k){document.getElementById('b-'+k).className=k==s?'on':''});
+['1440','390'].forEach(function(k){document.getElementById('w-'+k).className=k==w?'on':''});}
+document.getElementById('b-bylo').onclick=function(){s='bylo';up()};
+document.getElementById('b-stalo').onclick=function(){s='stalo';up()};
+document.getElementById('w-1440').onclick=function(){w='1440';up()};
+document.getElementById('w-390').onclick=function(){w='390';up()};
+if(innerWidth<700){w='390';up()}
+</script>
+</body></html>
