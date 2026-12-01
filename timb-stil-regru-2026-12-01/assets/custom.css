@@ -7,8 +7,8 @@
 }
 /* ============ КАНОН ЗАГОЛОВКОВ (Маша 09.07.2026): H2 всегда ExtraBold 800, как «Каталог программ» ============
    Реальные файлы 700/800 (одиночный TT-Commons-Pro.woff «100 900» даёт фейковую тонкую жирность). */
-@font-face{font-family:'TTCommonsPro';src:url('https://catalystrussia.ru/../fonts/TT_Commons_Pro_Bold.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'TTCommonsPro';src:url('https://catalystrussia.ru/../fonts/TT_Commons_Pro_ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'TTCommonsPro';src:url('../fonts/TT_Commons_Pro_Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'TTCommonsPro';src:url('../fonts/TT_Commons_Pro_ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
 h2{font-weight:800 !important}
 h2 b,h2 strong{font-weight:800 !important}
 
