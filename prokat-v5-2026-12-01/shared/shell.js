@@ -19,16 +19,23 @@ $$('.mn>li.has-dd').forEach(function(li){var b=$('.dd-b',li);b.addEventListener(
 document.addEventListener('click',function(e){if(!e.target.closest('.mn')){$$('.mn>li.open').forEach(function(x){x.classList.remove('open');$('.dd-b',x).setAttribute('aria-expanded',false)});}
  if(nav&&nav.classList.contains('open')&&e.target.closest('.nav a')){nav.classList.remove('open');burger.setAttribute('aria-expanded',false);}});
 var gl=$('#garland');if(gl)gl.innerHTML='<i></i>'.repeat(64);
-/* ---------- маска телефона ---------- */
+/* ---------- маска телефона: весь шаблон «+7 (___) ___-__-__» виден сразу, цифры встают на места (правило 61.3) ---------- */
+var TPL='+7 (___) ___-__-__';
 function maskInit(inp){var prev='';
- function mask(e){var d=inp.value.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);d=d.slice(0,10);
-  if(e&&e.inputType&&e.inputType.indexOf('delete')===0&&d===prev)d=d.slice(0,-1);prev=d;var s='';
-  if(d.length){s='+7 ('+d.slice(0,3);if(d.length>=3)s+=') ';if(d.length>3)s+=d.slice(3,6);if(d.length>6)s+='-'+d.slice(6,8);if(d.length>8)s+='-'+d.slice(8,10);}
-  inp.value=s;}
+ function digs(v){var d=v.replace(/\D/g,'');if(/^\s*\+7/.test(v))d=d.slice(1);else if(d.length>=11&&/^[78]/.test(d))d=d.slice(1);else if(d.length===11)d=d.slice(1);return d.slice(0,10);}
+ function draw(d){var s='',k=0;for(var i=0;i<TPL.length;i++){var c=TPL[i];if(c==='_'){s+=k<d.length?d[k]:'_';k++;}else s+=c;}inp.value=s;
+  var pos=s.indexOf('_');if(pos<0)pos=s.length;try{if(document.activeElement===inp)inp.setSelectionRange(pos,pos)}catch(_){}}
+ function mask(e){var d=digs(inp.value);
+  if(e&&e.inputType&&e.inputType.indexOf('delete')===0&&d===prev&&d.length)d=d.slice(0,-1);
+  prev=d;draw(d);}
  inp.addEventListener('input',mask);
- inp.addEventListener('focus',function(){if(!inp.value)inp.value='+7 (';});
- inp.addEventListener('blur',function(){if(inp.value==='+7 ('||inp.value==='+7'){inp.value='';prev='';}});
- inp.digits=function(){return inp.value.replace(/\D/g,'').replace(/^[78]/,'').length};}
+ inp.addEventListener('paste',function(e){var t=(e.clipboardData||window.clipboardData);if(!t)return;var v=t.getData('text');if(!v)return;e.preventDefault();
+  var d=v.replace(/\D/g,'');if(d.length>=11&&/^[78]/.test(d))d=d.slice(1);d=(d.length>=10?d:prev+d).slice(0,10);prev=d;draw(d);});
+ inp.addEventListener('focus',function(){draw(prev);});
+ inp.addEventListener('click',function(){var pos=inp.value.indexOf('_');if(pos>=0)try{inp.setSelectionRange(pos,pos)}catch(_){}});
+ inp.addEventListener('blur',function(){if(!prev){inp.value='';}});
+ if(inp.value){prev=digs(inp.value);draw(prev);}
+ inp.digits=function(){return prev.length};}
 $$('input[data-tel]').forEach(maskInit);
 /* ---------- формы заявок (в превью без отправки) ---------- */
 $$('form[data-lead]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
@@ -79,9 +86,8 @@ if(cart){drawCart();
  window.addEventListener('storage',drawCart);}
 /* ---------- наборы ---------- */
 document.addEventListener('click',function(e){
- var m=e.target.closest('.sc-more');if(m){var c=m.closest('.sc'),o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);$('span',m).textContent=o?'Свернуть':'Подробнее';return;}
+ var m=e.target.closest('.sc-more');if(m){var c=m.closest('.sc,.nb'),o=c.classList.toggle('open');m.setAttribute('aria-expanded',o);$('span',m).textContent=o?'Свернуть':'Подробнее';return;}
  var mb=e.target.closest('.more-b');if(mb){var l=$(mb.dataset.target),o2=l.classList.toggle('all');mb.setAttribute('aria-expanded',o2);$('span',mb).textContent=o2?'Свернуть':'Ещё наборы';return;}
- var ad=e.target.closest('.sc-add');if(ad){var its=$$('.sc-i li',ad.closest('.sc')).map(function(li){return {id:li.dataset.id,name:li.dataset.n,price:+li.dataset.p,qty:+li.dataset.q}});addC(its);ad.textContent='Набор в смете';return;}
  var dt=e.target.closest('.sc-date');if(dt){var df=$('.sc-df',dt.closest('.sc'));df.classList.toggle('show');dt.setAttribute('aria-expanded',df.classList.contains('show'));
   var di=$('input[aria-label="Дата мероприятия"]',df);try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!di.value){di.type='date';di.value=g.d}}catch(_){}return;}
  var bb=e.target.closest('.bud-b');if(bb){var f=$('#'+bb.getAttribute('aria-controls')),o3=f.hidden;f.hidden=!o3;bb.setAttribute('aria-expanded',o3);return;}
@@ -125,3 +131,46 @@ window.ProkatShell={cart:{get:getC,add:addC},ctx:function(){try{return JSON.pars
 })();
 
 (function(){var b=document.querySelector('.mbar');if(!b)return;function t(){b.classList.toggle('on',scrollY>innerHeight*.8)}addEventListener('scroll',t,{passive:true});t()})();
+/* ===== P6: форма v2, «Заказать набор», полоса акций ===== */
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+window.P6LEADS=window.P6LEADS||[];
+function check(f){var t=$('input[data-tel]',f),m=$('.fmsg',f),a=$('input[data-agree]',f);
+ if(t&&t.digits&&t.digits()<10){t.focus({preventScroll:true});m.textContent='Введите телефон полностью';return false;}
+ if(a&&!a.checked){m.textContent='Отметьте согласие на обработку данных';return false;}return true;}
+function data(f){var o={};$$('input,select,textarea',f).forEach(function(i){if(i.type==='radio'){if(i.checked)o.sposob=i.value;}else if(i.type==='checkbox'){o.agree=i.checked}else if(i.dataset.tel!==undefined){o.tel=i.value}else if(i.dataset.name!==undefined){o.name=i.value}else if(i.name){o[i.name]=i.value}else if(i.type==='date'){o.date=i.value}});return o;}
+/* форма консультации v2 (в превью без отправки) */
+$$('form[data-lead2]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();if(!check(f))return;
+ var o=data(f);window.P6LEADS.push(o);var m=$('.fmsg',f);m.textContent=f.dataset.ok+(o.akciya?' Акция: '+o.akciya+'.':'');
+ var b=$('button[type=submit]',f);b.textContent='Принято';b.disabled=true;});});
+/* акция в заявку (страница акций) */
+document.addEventListener('click',function(e){var a=e.target.closest('[data-akciya]');if(!a)return;var f=$('form[data-lead2]');if(!f)return;
+ var h=$('input[name=akciya]',f);if(h)h.value=a.dataset.akciya;$$('[data-akciya]').forEach(function(x){x.setAttribute('aria-pressed',x===a)});});
+/* окно «Заказать набор» */
+var bg=$('#obg');
+if(bg){var last=null,fo=$('form[data-order]',bg);
+ var open=function(b){last=b;var n=b.dataset.set,s=+b.dataset.sum||0;$('#oTitle').textContent=n;$('#oSum').textContent=s?fmt(s)+' ₽ за сутки, доставку и монтаж посчитает менеджер':'';
+  $('input[name=nabor]',fo).value=n;$('.fmsg',fo).textContent='';var go=$('.o-go',fo);go.disabled=false;go.textContent='Отправить заявку';
+  try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!$('#oDate').value)$('#oDate').value=g.d}catch(_){}
+  bg.hidden=false;document.body.style.overflow='hidden';$('#oName').focus({preventScroll:true});};
+ var close=function(){bg.hidden=true;document.body.style.overflow='';if(last)last.focus({preventScroll:true});};
+ document.addEventListener('click',function(e){var b=e.target.closest('.sc-order');if(b){e.preventDefault();open(b);return;}if(e.target===bg||e.target.closest('#obg .px'))close();});
+ document.addEventListener('keydown',function(e){if(!bg.hidden&&e.key==='Escape')close();});
+ fo.addEventListener('submit',function(e){e.preventDefault();if(!check(fo))return;var o=data(fo);window.P6LEADS.push(o);
+  $('.fmsg',fo).textContent='Спасибо, заявка на набор «'+o.nabor+'» принята. Перезвоним в рабочее время.';var go=$('.o-go',fo);go.textContent='Принято';go.disabled=true;});}
+/* главная: при «Подробнее» карточки ряда держат высоту, кнопки не прыгают */
+document.addEventListener('click',function(e){var m=e.target.closest('.nb .sc-more');if(!m)return;var c=m.closest('.nb'),g=c.closest('.nbg')||document;
+ if(!c.classList.contains('open')){if(!$('.nb.open',g)){$$('.nb-a',g).forEach(function(x){x.style.minHeight=x.getBoundingClientRect().height+'px'});if(g.classList)g.classList.add('nb-pin');}}
+ else if($$('.nb.open',g).length===1){$$('.nb-a',g).forEach(function(x){x.style.minHeight=''});if(g.classList)g.classList.remove('nb-pin');}},true);
+/* полоса акций: через 30 секунд визита, раз за визит; ?akcii=0 показывает сразу */
+var ab=$('#akbar');
+if(ab){var q=new URLSearchParams(location.search),now=Date.now(),ss=window.sessionStorage,st=0,force=q.get('akcii')==='0';
+ var onAk=/\/akcii\/$/.test(location.pathname);
+ try{st=+ss.getItem('p6-visit')||0;if(!st){st=now;ss.setItem('p6-visit',String(st))}}catch(_){st=now}
+ var shown=false;try{shown=ss.getItem('p6-akbar')==='1'}catch(_){}
+ var show=function(){ab.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){ab.classList.add('on')})});try{ss.setItem('p6-akbar','1')}catch(_){}};
+ if(force)show();else if(!shown&&!onAk)setTimeout(show,Math.max(0,30000-(now-st)));
+ $('.akbar-x',ab).addEventListener('click',function(){ab.classList.remove('on');setTimeout(function(){ab.hidden=true},300);});}
+})();
+/* ===== P6 конец */
