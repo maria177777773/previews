@@ -757,6 +757,8 @@ html.fp-y body #catalog .kv-tv3 .kv-tway.kv-tway[aria-pressed="true"]{background
 html.fp-y body #catalog .kv-tv3 .kv-tile-field{background:#fff!important;border:1.5px solid transparent!important}
 html.fp-y body #catalog .kv-tv3 .kv-tile-field:focus-within{border-color:#141414!important}
 html.fp-y body #catalog .kv-tv3 .kv-tile-go{background:#0aba59!important;color:#fff!important}
+html.fp-y body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway:not([aria-pressed="true"]){border:1.5px solid #141414!important;box-shadow:none!important}
+html.fp-y body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway[aria-pressed="true"]{border:1.5px solid #0aba59!important;box-shadow:none!important}
 </style>
 <script>(function(){function set(){var k=location.hash==='#seraya'?'seraya':'zheltaya';document.documentElement.classList.toggle('fp-y',k==='zheltaya');document.querySelectorAll('#cw-switch a').forEach(function(a){a.setAttribute('aria-current',String(a.getAttribute('data-k')===k))})}
 function go(){var t=document.querySelector('#catalog [data-tile]');if(t){t.scrollIntoView({block:'center'});return true}return false}
