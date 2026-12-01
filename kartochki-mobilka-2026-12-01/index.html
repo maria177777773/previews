@@ -823,98 +823,98 @@ function bar(){var b=document.createElement('nav');b.className='fv-bar';b.innerH
 .km-row a{flex:none;display:grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:9px;background:#2e2e2e;color:#fff!important;text-decoration:none;font-weight:600}
 .km-row a[aria-current="true"]{background:#0aba59}
 .km-row a.km-was{padding:0 10px;font-weight:500}
-.km-name{margin:0 0 12px;font:600 15px/1.3 Roboto,Arial,sans-serif;color:#0aba59}
+.km-name{margin:0;font:600 13px/1.2 Roboto,Arial,sans-serif;color:#9be3b9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body{padding-bottom:110px}
 @media (min-width:761px){.km-bar{left:auto;right:16px;bottom:16px;max-width:520px}}
 
 @media (max-width:760px){
 /* ===== общее для всех новых карточек: крупное название, видимое описание ===== */
-html:not(.km0) body #catalog .catalog-card .catalog-card-copy h3{font:700 21px/1.15 TTCommonsPro,Arial,sans-serif!important;color:#141414!important;letter-spacing:0!important}
-html:not(.km0) body #catalog .catalog-card .catalog-card-copy p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:8px 0 0!important;padding:0!important;font:400 15px/1.35 Roboto,Arial,sans-serif!important;color:#3d3a2e!important}
-html:not(.km0) body #catalog .catalog-card .catalog-card-copy{padding:16px 14px 18px!important;flex-direction:column!important;align-items:flex-start!important}
-html:not(.km0) body #catalog .catalog-card{box-shadow:0 6px 22px rgba(20,20,20,.10)!important}
+html:not(.km0) body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy h3{font:700 21px/1.15 TTCommonsPro,Arial,sans-serif!important;color:#141414!important;letter-spacing:0!important}
+html:not(.km0) body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy p{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:8px 0 0!important;padding:0!important;font:400 15px/1.35 Roboto,Arial,sans-serif!important;color:#3d3a2e!important}
+html:not(.km0) body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{padding:16px 14px 18px!important;flex-direction:column!important;align-items:flex-start!important}
+html:not(.km0) body #catalog#catalog#catalog .catalog-card.catalog-card{box-shadow:0 6px 22px rgba(20,20,20,.10)!important}
 
 /* 1. Белая, крупное название, тёмный пунктир */
-html.km1 body #catalog .catalog-card{background:#fff!important;border:1.5px solid #e4e2da!important}
-html.km1 body #catalog .catalog-card .catalog-card-copy{border-top:2px dashed #141414!important;margin-top:10px!important}
+html.km1 body #catalog#catalog#catalog .catalog-card.catalog-card{background:#fff!important;border:1.5px solid #e4e2da!important}
+html.km1 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{border-top:2px dashed #141414!important;margin-top:10px!important}
 
 /* 2. Жёлтая подпись */
-html.km2 body #catalog .catalog-card{background:#ffdf4a!important}
-html.km2 body #catalog .catalog-card .catalog-card-copy{border-top:2px dashed #141414!important;margin-top:8px!important}
-html.km2 body #catalog .catalog-card .catalog-card-copy p{color:#141414!important}
+html.km2 body #catalog#catalog#catalog .catalog-card.catalog-card{background:#ffdf4a!important}
+html.km2 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{border-top:2px dashed #141414!important;margin-top:8px!important}
+html.km2 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy p{color:#141414!important}
 
 /* 3. Название на фото */
-html.km3 body #catalog .catalog-card{position:relative!important;background:#fff!important;padding:0!important;overflow:hidden!important}
-html.km3 body #catalog .catalog-card>img{border-radius:16px 16px 0 0!important}
-html.km3 body #catalog .catalog-card .catalog-card-copy{position:relative!important;border-top:3px dashed #0aba59!important;background:#fff!important}
-html.km3 body #catalog .catalog-card .catalog-card-copy h3{position:absolute!important;left:14px;right:14px;bottom:calc(100% + 14px);color:#fff!important;font-size:26px!important;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-html.km3 body #catalog .catalog-card .catalog-card-copy p{margin:0!important}
-html.km3 body #catalog .catalog-card>img{-webkit-mask-image:none}
-html.km3 body #catalog .catalog-card::after{content:"";position:absolute;left:0;right:0;top:0;height:var(--kmimg,62%);pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 45%,rgba(0,0,0,.6));border-radius:16px 16px 0 0}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card{position:relative!important;background:#fff!important;padding:0!important;overflow:hidden!important}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card>img{border-radius:16px 16px 0 0!important}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{position:relative!important;border-top:3px dashed #0aba59!important;background:#fff!important}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy h3{position:absolute!important;left:14px;right:14px;bottom:calc(100% + 14px);color:#fff!important;font-size:26px!important;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy p{margin:0!important}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card>img{-webkit-mask-image:none}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card::after{content:"";position:absolute;left:0;right:0;top:0;height:var(--kmimg,62%);pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 45%,rgba(0,0,0,.6));border-radius:16px 16px 0 0}
 
 /* 4. Билет: пунктир с вырезами */
-html.km4 body #catalog .catalog-card{position:relative!important;background:#fff!important;border:1.5px solid #141414!important;overflow:visible!important}
-html.km4 body #catalog .catalog-card .catalog-card-copy{position:relative!important;border-top:2.5px dashed #141414!important;margin-top:12px!important}
-html.km4 body #catalog .catalog-card .catalog-card-copy::before,html.km4 body #catalog .catalog-card .catalog-card-copy::after{content:""!important;position:absolute!important;top:-13px!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#fff!important;border:1.5px solid #141414!important;display:block!important}
-html.km4 body #catalog .catalog-card .catalog-card-copy::before{left:-19px!important;clip-path:inset(0 0 0 50%)}
-html.km4 body #catalog .catalog-card .catalog-card-copy::after{right:-19px!important;clip-path:inset(0 50% 0 0)}
+html.km4 body #catalog#catalog#catalog .catalog-card.catalog-card{position:relative!important;background:#fff!important;border:1.5px solid #141414!important;overflow:visible!important}
+html.km4 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{position:relative!important;border-top:2.5px dashed #141414!important;margin-top:12px!important}
+html.km4 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::before,html.km4 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::after{content:""!important;position:absolute!important;top:-13px!important;width:22px!important;height:22px!important;border-radius:50%!important;background:#fff!important;border:1.5px solid #141414!important;display:block!important}
+html.km4 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::before{left:-19px!important;clip-path:inset(0 0 0 50%)}
+html.km4 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::after{right:-19px!important;clip-path:inset(0 50% 0 0)}
 
 /* 5. С зелёной кнопкой */
-html.km5 body #catalog .catalog-card{background:#fff!important;border:1.5px solid #e4e2da!important}
-html.km5 body #catalog .catalog-card .catalog-card-copy{border-top:2px dashed #0aba59!important;margin-top:10px!important}
-html.km5 body #catalog .catalog-card .catalog-card-copy::after{content:"Смотреть программу →"!important;display:flex!important;align-items:center;justify-content:center;width:100%;height:52px;margin-top:14px;border-radius:14px;background:#0aba59;color:#fff;font:700 17px/1 Roboto,Arial,sans-serif;position:static!important;border:0!important}
+html.km5 body #catalog#catalog#catalog .catalog-card.catalog-card{background:#fff!important;border:1.5px solid #e4e2da!important}
+html.km5 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{border-top:2px dashed #0aba59!important;margin-top:10px!important}
+html.km5 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::after{content:"Смотреть программу →"!important;display:flex!important;align-items:center;justify-content:center;width:100%;height:52px;margin-top:14px;border-radius:14px;background:#0aba59;color:#fff;font:700 17px/1 Roboto,Arial,sans-serif;position:static!important;border:0!important}
 
 /* 6. Чёрная */
-html.km6 body #catalog .catalog-card{background:#141414!important}
-html.km6 body #catalog .catalog-card .catalog-card-copy{border-top:2px dashed #ffdf4a!important;margin-top:10px!important}
-html.km6 body #catalog .catalog-card .catalog-card-copy h3{color:#fff!important}
-html.km6 body #catalog .catalog-card .catalog-card-copy p{color:#d6d6d6!important}
+html.km6 body #catalog#catalog#catalog .catalog-card.catalog-card{background:#141414!important}
+html.km6 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{border-top:2px dashed #ffdf4a!important;margin-top:10px!important}
+html.km6 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy h3{color:#fff!important}
+html.km6 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy p{color:#d6d6d6!important}
 
 /* 7. Фото сбоку: больше программ на экране */
-html.km7 body #catalog .catalog-card{display:grid!important;grid-template-columns:44% 1fr!important;align-items:stretch!important;background:#fff!important;border:1.5px solid #e4e2da!important;padding:6px!important}
-html.km7 body #catalog .catalog-card>img{width:100%!important;height:100%!important;min-height:150px!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:12px!important}
-html.km7 body #catalog .catalog-card .catalog-card-copy{border-top:0!important;border-left:2px dashed #141414!important;margin-left:10px!important;padding:8px 6px 8px 12px!important;justify-content:center!important}
-html.km7 body #catalog .catalog-card .catalog-card-copy h3{font-size:19px!important}
-html.km7 body #catalog .catalog-card .catalog-card-copy p{-webkit-line-clamp:3;font-size:14px!important}
+html.km7 body #catalog#catalog#catalog .catalog-card.catalog-card{display:grid!important;grid-template-columns:44% 1fr!important;align-items:stretch!important;background:#fff!important;border:1.5px solid #e4e2da!important;padding:6px!important}
+html.km7 body #catalog#catalog#catalog .catalog-card.catalog-card>img{width:100%!important;height:100%!important;min-height:150px!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:12px!important}
+html.km7 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{border-top:0!important;border-left:2px dashed #141414!important;margin-left:10px!important;padding:8px 6px 8px 12px!important;justify-content:center!important}
+html.km7 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy h3{font-size:19px!important}
+html.km7 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy p{-webkit-line-clamp:3;font-size:14px!important}
 
 /* 8. Крупно с метками */
-html.km8 body #catalog .catalog-card{background:#fff!important;border:1.5px solid #e4e2da!important}
-html.km8 body #catalog .catalog-card .catalog-card-copy{border-top:2px dashed #141414!important;margin-top:10px!important}
-html.km8 body #catalog .catalog-card .catalog-card-copy h3{font-size:24px!important}
-html.km8 body #catalog .catalog-card .catalog-card-copy p{display:none!important}
-html.km8 body #catalog .catalog-card .km-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-html.km8 body #catalog .catalog-card .km-chips span{padding:8px 12px;border-radius:999px;background:#ffdf4a;color:#141414;font:600 14px/1 Roboto,Arial,sans-serif}
-html.km8 body #catalog .catalog-card .km-chips span+span{background:#f3f2ed}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card{background:#fff!important;border:1.5px solid #e4e2da!important}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy{border-top:2px dashed #141414!important;margin-top:10px!important}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy h3{font-size:24px!important}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy p{display:none!important}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips span{padding:8px 12px;border-radius:999px;background:#ffdf4a;color:#141414;font:600 14px/1 Roboto,Arial,sans-serif}
+html.km8 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips span+span{background:#f3f2ed}
 
 /* ===== форма «Отправить мне подборку» ===== */
-html:not(.kf0) body #catalog .kv-tv3 .kv-tile-h{font:700 26px/1.1 TTCommonsPro,Arial,sans-serif!important}
-html:not(.kf0) body #catalog .kv-tv3{box-shadow:0 10px 30px rgba(20,20,20,.16)!important}
-html:not(.kf0) body #catalog .kv-tv3 .kv-tile-go{height:56px!important;font-size:18px!important}
+html:not(.kf0) body #catalog#catalog#catalog .kv-tv3 .kv-tile-h{font:700 26px/1.1 TTCommonsPro,Arial,sans-serif!important}
+html:not(.kf0) body #catalog#catalog#catalog .kv-tv3{box-shadow:0 10px 30px rgba(20,20,20,.16)!important}
+html:not(.kf0) body #catalog#catalog#catalog .kv-tv3 .kv-tile-go{height:56px!important;font-size:18px!important}
 /* 1 жёлтая */
-html.kf1 body #catalog .kv-tv3,html.kf4 body #catalog .kv-tv3{background:#ffdf4a!important;color:#141414}
-html.kf1 body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway:not([aria-pressed="true"]),html.kf4 body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway:not([aria-pressed="true"]){background:rgba(255,255,255,.6)!important;border:1.5px solid #141414!important;color:#141414!important;box-shadow:none!important}
-html.kf1 body #catalog .kv-tv3 .kv-tile-field,html.kf4 body #catalog .kv-tv3 .kv-tile-field{background:#fff!important}
-html.kf1 body #catalog .kv-tv3 .kv-tile-h,html.kf4 body #catalog .kv-tv3 .kv-tile-h{color:#141414!important}
+html.kf1 body #catalog#catalog#catalog .kv-tv3,html.kf4 body #catalog#catalog#catalog .kv-tv3{background:#ffdf4a!important;color:#141414}
+html.kf1 body #catalog#catalog#catalog .kv-tv3 .kv-tway.kv-tway.kv-tway:not([aria-pressed="true"]),html.kf4 body #catalog#catalog#catalog .kv-tv3 .kv-tway.kv-tway.kv-tway:not([aria-pressed="true"]){background:rgba(255,255,255,.6)!important;border:1.5px solid #141414!important;color:#141414!important;box-shadow:none!important}
+html.kf1 body #catalog#catalog#catalog .kv-tv3 .kv-tile-field,html.kf4 body #catalog#catalog#catalog .kv-tv3 .kv-tile-field{background:#fff!important}
+html.kf1 body #catalog#catalog#catalog .kv-tv3 .kv-tile-h,html.kf4 body #catalog#catalog#catalog .kv-tv3 .kv-tile-h{color:#141414!important}
 /* 2 зелёная */
-html.kf2 body #catalog .kv-tv3{background:#0aba59!important;color:#fff}
-html.kf2 body #catalog .kv-tv3 .kv-tile-h{color:#fff!important}
-html.kf2 body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway{background:#fff!important;border:1.5px solid #fff!important;color:#141414!important;box-shadow:none!important}
-html.kf2 body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway[aria-pressed="true"]{background:#141414!important;border-color:#141414!important;color:#fff!important}
-html.kf2 body #catalog .kv-tv3 .kv-tile-field{background:#fff!important}
-html.kf2 body #catalog .kv-tv3 .kv-tile-go{background:#141414!important;color:#fff!important}
-html.kf2 body #catalog .kv-tv3 label,html.kf2 body #catalog .kv-tv3 .cc-consent,html.kf2 body #catalog .kv-tv3 .cc-consent *{color:#fff!important}
+html.kf2 body #catalog#catalog#catalog .kv-tv3{background:#0aba59!important;color:#fff}
+html.kf2 body #catalog#catalog#catalog .kv-tv3 .kv-tile-h{color:#fff!important}
+html.kf2 body #catalog#catalog#catalog .kv-tv3 .kv-tway.kv-tway.kv-tway{background:#fff!important;border:1.5px solid #fff!important;color:#141414!important;box-shadow:none!important}
+html.kf2 body #catalog#catalog#catalog .kv-tv3 .kv-tway.kv-tway.kv-tway[aria-pressed="true"]{background:#141414!important;border-color:#141414!important;color:#fff!important}
+html.kf2 body #catalog#catalog#catalog .kv-tv3 .kv-tile-field{background:#fff!important}
+html.kf2 body #catalog#catalog#catalog .kv-tv3 .kv-tile-go{background:#141414!important;color:#fff!important}
+html.kf2 body #catalog#catalog#catalog .kv-tv3 label,html.kf2 body #catalog#catalog#catalog .kv-tv3 .cc-consent,html.kf2 body #catalog#catalog#catalog .kv-tv3 .cc-consent *{color:#fff!important}
 /* 3 чёрная */
-html.kf3 body #catalog .kv-tv3{background:#141414!important;color:#fff}
-html.kf3 body #catalog .kv-tv3 .kv-tile-h{color:#fff!important}
-html.kf3 body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway{background:transparent!important;border:1.5px solid #fff!important;color:#fff!important;box-shadow:none!important}
-html.kf3 body #catalog .kv-tv3 .kv-tway.kv-tway.kv-tway[aria-pressed="true"]{background:#0aba59!important;border-color:#0aba59!important;color:#fff!important}
-html.kf3 body #catalog .kv-tv3 .kv-tile-field{background:#fff!important}
-html.kf3 body #catalog .kv-tv3 .kv-tile-go{background:#ffdf4a!important;color:#141414!important}
-html.kf3 body #catalog .kv-tv3 label,html.kf3 body #catalog .kv-tv3 .cc-consent,html.kf3 body #catalog .kv-tv3 .cc-consent *{color:#fff!important}
+html.kf3 body #catalog#catalog#catalog .kv-tv3{background:#141414!important;color:#fff}
+html.kf3 body #catalog#catalog#catalog .kv-tv3 .kv-tile-h{color:#fff!important}
+html.kf3 body #catalog#catalog#catalog .kv-tv3 .kv-tway.kv-tway.kv-tway{background:transparent!important;border:1.5px solid #fff!important;color:#fff!important;box-shadow:none!important}
+html.kf3 body #catalog#catalog#catalog .kv-tv3 .kv-tway.kv-tway.kv-tway[aria-pressed="true"]{background:#0aba59!important;border-color:#0aba59!important;color:#fff!important}
+html.kf3 body #catalog#catalog#catalog .kv-tv3 .kv-tile-field{background:#fff!important}
+html.kf3 body #catalog#catalog#catalog .kv-tv3 .kv-tile-go{background:#ffdf4a!important;color:#141414!important}
+html.kf3 body #catalog#catalog#catalog .kv-tv3 label,html.kf3 body #catalog#catalog#catalog .kv-tv3 .cc-consent,html.kf3 body #catalog#catalog#catalog .kv-tv3 .cc-consent *{color:#fff!important}
 /* 4 жёлтая крупно: подзаголовок виден, кнопка шире */
-html.kf4 body #catalog .kv-tv3 .kv-tile-h{font-size:30px!important}
-html.kf4 body #catalog .kv-tv3 .kv-tile-p{display:block!important;margin-top:8px!important;font:500 17px/1.35 Roboto,Arial,sans-serif!important;color:#141414!important}
-html.kf4 body #catalog .kv-tv3 .kv-tile-go{height:60px!important;font-size:19px!important;background:#141414!important;color:#fff!important}
+html.kf4 body #catalog#catalog#catalog .kv-tv3 .kv-tile-h{font-size:30px!important}
+html.kf4 body #catalog#catalog#catalog .kv-tv3 .kv-tile-p{display:block!important;margin-top:8px!important;font:500 17px/1.35 Roboto,Arial,sans-serif!important;color:#141414!important}
+html.kf4 body #catalog#catalog#catalog .kv-tv3 .kv-tile-go{height:60px!important;font-size:19px!important;background:#141414!important;color:#fff!important}
 }
 </style><script>(function(){
 var Q=new URLSearchParams(location.search),K=+(Q.get('k')||1),F=+(Q.get('f')||1);
@@ -928,7 +928,7 @@ function bar(){var b=document.createElement('nav');b.className='km-bar';
  b.innerHTML=row('Карточка',8,K,function(i){return u(i,F,'catalog')})+row('Форма',4,F,function(i){return u(K,i,'podborka')});
  document.body.appendChild(b);
  var n=document.createElement('div');n.className='km-name';n.textContent='Карточка '+(K?K+'. ':'')+KN[K]+' · форма '+(F?F+'. ':'')+FN[F];
- var cat=document.getElementById('catalog');if(cat)cat.insertBefore(n,cat.firstChild);
+ b.insertBefore(n,b.firstChild);
  if(location.hash==='#podborka'){var t0=Date.now();(function go(){var t=document.querySelector('#catalog [data-tile]');if(t){t.id='podborka';setTimeout(function(){scrollTo(0,t.getBoundingClientRect().top+scrollY-90)},300)}else if(Date.now()-t0<8000)setTimeout(go,200)})()}
 }
 
