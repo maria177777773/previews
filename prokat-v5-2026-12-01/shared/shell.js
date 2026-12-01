@@ -117,7 +117,7 @@ if(bg){var w=$('.pw',bg),last=null,cur=null;
  document.addEventListener('click',function(e){var b=e.target.closest('[data-item]');if(b){e.preventDefault();open(b.dataset.item,b);return;}if(e.target===bg||e.target.closest('.px'))close();});
  document.addEventListener('keydown',function(e){if(bg.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1);
   if(e.key==='Tab'){var f=$$('button,a[href]',w).filter(function(x){return !x.disabled&&x.offsetParent});var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
- var q0=new URLSearchParams(location.search);if(q0.get('nabor')==='1'){var c0=$('.sc,.nb');if(c0){var m0=$('.sc-more',c0);if(m0)m0.click();}}if(q0.get('item')){var b0=$('[data-item="'+q0.get('item')+'"]');setTimeout(function(){open(q0.get('item'),b0)},300);}
+ var q0=new URLSearchParams(location.search);if(q0.get('nabor')==='1'){var c0=$('.sc,.nb');if(c0){var m0=$('.sc-more',c0);if(m0)m0.click();setTimeout(function(){var l=$('.sc-sost,.nb-l',c0)||c0,y=l.getBoundingClientRect().top+scrollY-150;scrollTo(0,Math.max(0,y));},350);}}if(q0.get('item')){var b0=$('[data-item="'+q0.get('item')+'"]');setTimeout(function(){open(q0.get('item'),b0)},300);}
  $('#pAdd').onclick=function(){addC([{id:cur.id,name:cur.name,price:cur.price,qty:1}]);this.textContent='Добавлено';$('#pMsg').textContent='Позиция в смете. Смета сверху справа.';};}
 /* ---------- подвал на мобильной: разделы свёрнуты ---------- */
 if(window.matchMedia('(max-width:760px)').matches)$$('.f-cols details').forEach(function(d){d.open=false});
