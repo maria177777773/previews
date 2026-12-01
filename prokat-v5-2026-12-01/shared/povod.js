@@ -21,15 +21,15 @@ function match(text){
  }
  return {ev:ev,cat:cat};
 }
-function card(e,s){return '<li><a class="vc vc-set" href="'+e.u+'"><img src="'+esc(s.ph)+'" alt="'+esc(s.n)+'" width="800" height="600" loading="lazy"><span class="vc-when">'+esc(e.n)+'</span><span class="vc-b"><span class="vc-n">'+esc(s.n)+'</span><span class="vc-s">'+esc(s.g)+'<br><b>'+fmt(s.t)+'</b> за сутки</span></span></a></li>'}
+function card(e,s,i){return '<li><a class="vc vc-set vc'+(i%3)+'" href="'+e.u+'"><span class="vc-i"><img src="'+esc(s.ph)+'" alt="'+esc(s.n)+'" width="800" height="600" loading="lazy"><span class="vc-when">'+esc(e.n)+'</span></span><span class="vc-b"><span class="vc-n">'+esc(s.n)+'</span><span class="vc-s">'+esc(s.g)+'<br><b>'+fmt(s.t)+'</b> за сутки</span></span></a></li>'}
 function run(){
  var v=q.value;x.hidden=!v;
  [].forEach.call(document.querySelectorAll('.pv-chip'),function(c){c.setAttribute('aria-pressed',norm(c.textContent)===norm(v))});
  var m=match(v);
  if(!m){res.hidden=true;rail.hidden=false;st.textContent=DEF;return}
  var html='',seen={},n=0;
- m.ev.forEach(function(s,i){var e=EV[s];e.sets.slice(0,i===0?3:2).forEach(function(z){if(n<10&&!seen[z.ph]){seen[z.ph]=1;html+=card(e,z);n++}})});
- if(!n){html='<li><a class="vc vc-set" href="#konsultaciya"><img src="'+esc(D.ev[0].sets[0].ph)+'" alt="" width="800" height="600" loading="lazy"><span class="vc-b"><span class="vc-n">Подберём набор за вас</span><span class="vc-s">Расскажите о празднике, пришлём варианты</span></span></a></li>'}
+ m.ev.forEach(function(s,i){var e=EV[s];e.sets.slice(0,i===0?3:2).forEach(function(z){if(n<10&&!seen[z.ph]){seen[z.ph]=1;html+=card(e,z,n);n++}})});
+ if(!n){html='<li><a class="vc vc-set vc0" href="#konsultaciya"><span class="vc-i"><img src="'+esc(D.ev[0].sets[0].ph)+'" alt="" width="800" height="600" loading="lazy"></span><span class="vc-b"><span class="vc-n">Подберём набор за вас</span><span class="vc-s">Расскажите о празднике, пришлём варианты</span></span></a></li>'}
  res.innerHTML=html;res.hidden=false;rail.hidden=true;res.scrollLeft=0;
  var cats=m.cat.slice(0,4).map(function(k){return '<a href="'+D.cat[k][1]+'">'+esc(D.cat[k][0])+'</a>'}).join(', ');
  st.innerHTML=n?('Наборы: '+m.ev.slice(0,3).map(function(s){return esc(EV[s].n)}).join(', ')+(cats?'. Разделы каталога: '+cats:'')):'Такого повода пока нет в списке. Подберём набор вручную'+(cats?'. Посмотрите разделы: '+cats:'');

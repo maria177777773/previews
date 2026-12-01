@@ -220,3 +220,15 @@ html[data-v3=c] .gd-c{display:block}
 .rail-wrap .rail[hidden]{display:none!important}
 .pv-st{line-height:1.5;height:1.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 @media (max-width:760px){.pv-st{height:4.5em;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}}
+/* v5.1: карточка вертикальная, фото в ней горизонтальное, под фото фирменная плашка */
+.vc{display:flex;flex-direction:column;background:var(--blue)}
+.vc::after{content:none}
+.vc-i{position:relative;display:block;flex:0 0 auto;aspect-ratio:6/5;overflow:hidden;background:#d8d2c4}
+.vc-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vc-b{position:static;flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:14px 18px 16px}
+.vc.vc1{background:var(--red)}
+.vc.vc2{background:var(--yel);color:var(--ink)}
+.vc.vc2 .vc-s b,.vc-set.vc2 .vc-s b{color:var(--ink)}
+.vc-set .vc-s b{color:#fff}
+.vc-n{font-size:22px}
+@media (max-width:760px){.vc-b{padding:12px 14px 14px}.vc-n{font-size:20px}}
