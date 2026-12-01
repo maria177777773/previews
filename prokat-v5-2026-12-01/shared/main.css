@@ -242,3 +242,5 @@ html[data-v3=c] .gd-c{display:block}
 @media (max-width:760px){.vc-b{min-height:164px}}
 .vc-n,.vc-s{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .vc-n{-webkit-line-clamp:2}.vc-s{-webkit-line-clamp:3}
+/* v5.2: воздух между подзаголовком и сеткой (приёмщик 01.12) */
+#aktualnye .sec-sub,#gotovye-nabory .sec-sub,#katalog .sec-sub,#povod .sec-sub{margin-bottom:32px}
