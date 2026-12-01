@@ -1,16 +1,47 @@
-/* Страница акций: свой префикс ak-, общий shell.css не трогаем */
-.ak-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.ak{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:36px;border:1.5px solid var(--line);border-radius:24px;background:#fff;scroll-margin-top:110px}
-.ak-ic{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--blue);color:#fff}
-.ak:nth-child(even) .ak-ic{background:var(--red)}
-.ak:nth-child(3) .ak-ic{background:var(--yel);color:var(--ink)}
-.ak-ic svg{width:38px;height:38px}
-.ak-h{font:700 28px/1.2 var(--head);letter-spacing:-.01em;min-height:2.4em}
-.ak-t{font-size:18px;line-height:1.5;color:var(--mute);margin-bottom:10px}
-.ak-b{margin-top:auto;min-width:220px}
+/* Страница акций: свой префикс ak-, общий shell.css не трогаем. Фигуры вырезаны с белого фона, торчат над карточкой. */
+.ak-panel{padding:36px 32px 28px;border-radius:32px;background:var(--blue);color:#fff}
+.ak-ph{font:700 clamp(30px,3.4vw,44px)/1.1 var(--head);letter-spacing:-.01em;margin-bottom:12px}
+.ak-body{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:32px;align-items:start}
+.ak-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:92px 16px;padding-top:70px}
+.ak{position:relative;display:flex;flex-direction:column;gap:10px;padding:92px 20px 20px;border-radius:24px;background:#e8eef9;color:var(--ink);scroll-margin-top:110px;transition:background .2s,transform .2s}
+.ak:hover{transform:translateY(-3px)}
+.ak.is-on{background:var(--yel)}
+.ak-fig{position:absolute;left:50%;bottom:calc(100% - 78px);transform:translateX(-50%);width:auto;height:auto;max-width:78%;max-height:150px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(23,33,28,.22))}
+.ak-h{font:700 22px/1.15 var(--head);letter-spacing:-.01em;min-height:2.3em}
+.ak-t{font-size:17px;line-height:1.4;color:#3b4640;margin-bottom:6px}
+.ak.is-on .ak-t{color:var(--ink)}
+.ak-b{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:600 17px/1 var(--head);text-decoration:none;transition:background .18s,color .18s}
+.ak-b:hover{background:var(--ink);color:#fff}
+.ak.is-on .ak-b{background:var(--ink);color:#fff}
+.ak-smeta{padding-top:20px;background:#fff}
+.ak-smeta .ak-b{background:var(--red);color:#fff}
+.ak-smeta .ak-b:hover{background:#b92f20}
+.ak-form{position:sticky;top:100px;margin-top:70px;padding:28px 24px 24px;border-radius:24px;background:var(--bg);color:var(--ink)}
+.ak-fh{font:700 30px/1.1 var(--head);letter-spacing:-.01em}
+.ak-chip{display:inline-block;margin:12px 0 18px;padding:7px 14px;border-radius:999px;background:#ffe9a8;font:600 15px/1.25 var(--head)}
+.ak-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ak-c{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:0 6px;border:2px solid var(--line);border-radius:999px;background:#fff;font:600 15px/1 var(--head)}
+.ak-c svg{width:20px;height:20px;flex:none}
+.ak-c.is-on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ak-f{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.ak-fld{border:2px solid var(--line)}
+.ak-fld input{font-size:17px}
+.ak-send{width:100%}
+.ak-agree{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.35;color:var(--mute)}
+.ak-agree input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--blue)}
+.ak-agree a{text-decoration:underline}
+.f-err{font-size:14px;color:var(--red)}
+.f-err:empty{display:none}
+.f-ok{padding:18px 0;font:700 22px/1.2 var(--head);color:var(--blue)}
+.ak-rule{margin-top:20px;font-size:15px;color:rgba(255,255,255,.85)}
+@media (max-width:1180px){
+ .ak-body{grid-template-columns:minmax(0,1fr)}
+ .ak-form{position:static;margin-top:44px;max-width:520px}
+ .ak-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:760px){
- .ak-grid{grid-template-columns:1fr;gap:16px}
- .ak{padding:24px}
- .ak-h{font-size:24px;min-height:0}
- .ak-b{width:100%}
+ .ak-panel{padding:26px 16px 22px;border-radius:24px}
+ .ak-grid{grid-template-columns:minmax(0,1fr);gap:84px 0;padding-top:62px}
+ .ak-h{min-height:0;font-size:24px}
+ .ak-form{margin-top:36px;max-width:none}
 }

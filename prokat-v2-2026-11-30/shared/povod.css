@@ -74,3 +74,26 @@
 /* акции: плашка в карточке шатра и мебели */
 .ak-pl{display:inline-block;align-self:flex-start;margin-top:8px;padding:4px 10px;border-radius:999px;background:#eef2f9;font:600 13px/1.2 var(--head);color:var(--blue);text-decoration:none;white-space:normal;max-width:100%}
 .ak-pl:hover{background:var(--blue);color:#fff}
+/* Правки 5: калькулятор бюджета под кнопкой */
+.bud-b::after{content:"";width:9px;height:9px;margin-left:12px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.bud-b[aria-expanded=true]::after{transform:translateY(2px) rotate(-135deg)}
+.bud-f{margin-top:18px;padding:28px;border-radius:24px;background:#fff;border:1px solid var(--line);max-width:820px;color:var(--ink)}
+.bud-f[hidden]{display:none}
+#bud-sm{max-width:none;margin-top:14px}
+.bud-t{font:700 24px/1.2 var(--head);margin-bottom:18px}
+.bud-g{margin-bottom:16px}
+.bud-fl{display:flex;flex-direction:column;gap:6px;max-width:220px;font-size:15px;color:var(--mute)}
+.bud-fl input{height:56px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;font:600 18px var(--head);color:var(--ink);background:#fff}
+.bud-s{border:0;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.bud-s legend{font-size:15px;color:var(--mute);padding:0;margin-bottom:8px}
+.bud-o{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer}
+.bud-o input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+.bud-on{flex:1;font-weight:600;font-size:17px}
+.bud-op{flex:none;font-weight:600;font-size:17px}
+.bud-r{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 12px}
+.bud-r dt{font-size:15px;color:var(--mute)}
+.bud-r dd{margin:4px 0 0;font:700 28px/1.1 var(--head)}
+.bud-d{font-size:16px;color:#2f6f63;margin-bottom:18px}
+.bud-go{min-height:56px;min-width:240px}
+.bud-n{font-size:17px}
+@media (max-width:640px){.bud-f{padding:20px 16px}.bud-r{grid-template-columns:1fr}.bud-r dd{font-size:24px}.bud-go,.hero-cta .bud-b{width:100%}.bud-fl{max-width:none}.bud-o{flex-wrap:wrap}.bud-on{flex-basis:calc(100% - 40px)}.bud-op{margin-left:34px}}
