@@ -55,11 +55,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
+   "../shared/img/i/c0f1753a-5.jpg",
    "../shared/img/i/c0f1753a-1.jpg",
    "../shared/img/i/c0f1753a-2.jpg",
    "../shared/img/i/c0f1753a-3.jpg",
-   "../shared/img/i/c0f1753a-4.jpg",
-   "../shared/img/i/c0f1753a-5.jpg"
+   "../shared/img/i/c0f1753a-4.jpg"
   ],
   "hidden": false
  },
@@ -72,8 +72,8 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/8771031c-1.jpg",
    "../shared/img/i/8771031c-2.jpg",
+   "../shared/img/i/8771031c-1.jpg",
    "../shared/img/i/8771031c-3.jpg"
   ],
   "hidden": false
