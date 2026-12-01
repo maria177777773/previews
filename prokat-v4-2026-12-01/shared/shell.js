@@ -116,10 +116,12 @@ $$('.faq-col details').forEach(function(d){d.addEventListener('toggle',function(
 var DAY=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var pl=function(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14))?b:c};
 var pd=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
-function left(s,f){if(s<=today&&f>=today)return 'идёт сейчас';var n=Math.round((s-today)/DAY);if(n<=0)return null;if(n===1)return 'завтра';
+function left(s,f){if(s<=today&&f>=today)return 'сезон уже идёт';var n=Math.round((s-today)/DAY);if(n<=0)return null;if(n===1)return 'завтра';
  if(n<=6)return 'через '+n+' '+pl(n,'день','дня','дней');if(n<=10)return 'через неделю';if(n<=13)return 'через '+n+' '+pl(n,'день','дня','дней');
  if(n<35){var k=Math.round(n/7);return 'через '+k+' '+pl(k,'неделю','недели','недель');}
  var m=Math.round(n/30.4);if(m<=1)return 'через месяц';if(m>=12)return 'через год';return 'через '+m+' '+pl(m,'месяц','месяца','месяцев');}
 $$('[data-s]').forEach(function(el){var t=left(pd(el.dataset.s),pd(el.dataset.f||el.dataset.s));if(t)el.textContent=t;});
 window.ProkatShell={cart:{get:getC,add:addC},ctx:function(){try{return JSON.parse(localStorage.getItem('prokat-gd')||'{}')}catch(_){return {}}}};
 })();
+
+(function(){var b=document.querySelector('.mbar');if(!b)return;function t(){b.classList.toggle('on',scrollY>innerHeight*.8)}addEventListener('scroll',t,{passive:true});t()})();
