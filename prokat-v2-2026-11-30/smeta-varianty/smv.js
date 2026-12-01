@@ -187,7 +187,7 @@ function nabor(t){
  }
  var names=NAMES[pv]||NAMES['Другое'];
  var d=discounts(L,t===2);
- return {t:t,name:names[t],tier:TIER[t],L:L,d:d,sum:d.net,foto:(L.filter(function(r){return !r.it.lyudi&&r.it.foto&&r.it.foto.length&&(r.it.razdel==='fotozony'||r.it.razdel==='shatry');}).pop()||L[0]).it};
+ return {t:t,name:names[t],tier:TIER[t],L:L,d:d,sum:d.net,foto:nbFoto(L)};
 }
 /* «Взять набор»: прежний набор снимаем ровно на то, что он добавил; позиции, лежавшие до него, не задваиваем */
 function takeNabor(n){
@@ -232,6 +232,9 @@ function paramsH(){
  '</div>';
 }
 function nbTitle(){return 'Готовые наборы'+(S.povod?': '+esc(S.povod.toLowerCase()):'')+' на '+S.g+' '+gw(S.g);}
+function nbFoto(L){var ok=function(it){return it&&!it.lyudi&&it.foto&&it.foto.length&&/^(fotozony|shatry|arki|dekor)$/.test(it.razdel);};
+ var r=L.filter(function(r){return ok(r.it);}).pop();if(r)return r.it;
+ var any=(window.PS_ITEMS||[]).filter(function(it){return ok(it)&&it.razdel==='shatry';});return any[0]||L[0].it;}
 function naboryH(){var cn=curNabor();
  return '<p class="sm-s">Всё нужное уже собрано и посчитано. Набором выгоднее, любую позицию можно поменять в смете.</p><div class="sm-nb">'+[0,1,2].map(function(t){var nb=nabor(t),on=cn&&cn.t===t&&cn.povod===S.povod&&cn.g===S.g,it=nb.foto,shown=nb.L.slice(0,4);
    return '<article class="sm-n'+(t===1?' sm-n-mid':'')+'"><div class="sm-ni"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="400" height="300"><span class="sm-nt">'+nb.tier+'</span></div>'+
