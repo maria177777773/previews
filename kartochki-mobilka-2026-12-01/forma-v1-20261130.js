@@ -74,7 +74,6 @@
     g.innerHTML = '';
     var i = document.createElement('i'); i.textContent = v; g.appendChild(i); g.appendChild(document.createTextNode(rest));
   }
-
   var meter;
   function fitInput(inp) {
     if (!inp.isConnected) return;
@@ -89,7 +88,7 @@
     var w = 0; [inp.placeholder, PH.tel, PH.max, PH.tg].forEach(function (t) { m.textContent = t; w = Math.max(w, m.getBoundingClientRect().width); });
     if (inp.value) { m.textContent = inp.value; w = Math.max(w, m.getBoundingClientRect().width); }
     inp.style.setProperty('width', Math.ceil(w) + 2 + 'px', 'important');
-    if (inp.__ghf) ghost(inp, inp.__ghf);
+    if (inp.__ghf) ghost(inp, inp.__ghf); /*maska-prizrak*/
   }
   var live = [];
   function refit() { live = live.filter(function (i) { return i.isConnected; }); live.forEach(fitInput); }
@@ -168,7 +167,7 @@
       var c = {form: f, input: inp, button: send, status: st, way: w, channel: CH[w], contact: w === 'tg' ? v : '+7' + digits(v)};
       try { (o.send || sendLead)(c, o); } catch (err) { st.classList.add('bad'); st.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз.'; }
     });
-    ['input', 'keyup', 'focus', 'blur', 'change', 'paste', 'cut'].forEach(function (ev) { inp.addEventListener(ev, function () { ghost(inp, f); setTimeout(function () { ghost(inp, f); }, 0); }); });
+    ['input', 'keyup', 'focus', 'blur', 'change', 'paste', 'cut'].forEach(function (ev) { inp.addEventListener(ev, function () { ghost(inp, f); setTimeout(function () { ghost(inp, f); }, 0); }); }); /*maska-prizrak*/
     inp.__ghf = f; setTimeout(function () { ghost(inp, f); }, 0);
     live.push(inp);
     return f;
