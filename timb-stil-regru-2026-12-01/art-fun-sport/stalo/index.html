@@ -548,6 +548,7 @@ body[data-rg]{counter-reset:rgn}
  [data-rg] .rgc,[data-rg] .rgd{padding:20px;gap:14px}
  [data-rg] .rgd-n{padding-right:56px}
  [data-rg] .rgd-n::after{top:20px;right:20px}
+ [data-rg] .rgc h4,[data-rg] .rgd h4{overflow-wrap:break-word}
  [data-rg] .rgc h4,[data-rg] .rgd h4{font-size:18px}
  [data-rg] .rgc-1 h4{font-size:16px}
  [data-rg] .rg-sub,[data-rg] .rgn-d{font-size:16px}
@@ -572,6 +573,10 @@ body[data-rg]{counter-reset:rgn}
  [data-rg] .rgn .rg-h2{grid-column:2;font-size:26px;line-height:30px;padding-top:9px}
  [data-rg] .rgn .rgn-d{grid-column:1 / -1}
 }
+
+/* приёмщик 01.12: сайт на телефоне масштабирует запись t858 (zoom 1.22), и в наших карточках длинное слово
+   («Последовательное», «профессиональных») заезжало под номер этапа. Наши записи в рамках идут без масштаба. */
+[data-rg] .rgx{zoom:1!important}
 
 html body[data-rg] div#rec1176503871.rgx.rgx{margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
 html body[data-rg] div#rec1176503881.rgx.rgx{margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important}
