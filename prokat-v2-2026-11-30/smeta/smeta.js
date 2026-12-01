@@ -89,6 +89,31 @@ function cartLines(){
  var p=ppl.get();Object.keys(p).forEach(function(k){if(PB[k])a.push({it:PB[k],q:p[k]});});
  return a;
 }
+/* ---------- акции: ОДНА функция скидок, её берут набор, сводка, итог, строка на гостя, текст сметы ---------- */
+var FOTO_MIN=500000,AKCII_URL='/previews/prokat-v2-2026-11-30/akcii/';
+function discounts(list,turnkey){
+ var gross=sumOf(list),tent=list.some(function(r){return r.q>0&&isTent(r.it);}),mb=0;
+ if(tent)list.forEach(function(r){if(r.it.razdel==='mebel')mb+=lineSum(r.it,r.q);});
+ var m20=tent?Math.round(mb*0.2):0,net=gross-m20;
+ return {gross:gross,tent:tent,mebelBase:mb,mebel20:m20,net:net,obedy:!!turnkey&&list.length>0,foto:net>=FOTO_MIN,fotoLeft:Math.max(0,FOTO_MIN-net)};
+}
+function curTurnkey(){var nb=rj(NKEY,null);return !!nb&&nb.t===2;}
+function cartDisc(a){return discounts(a||cartLines(),curTurnkey());}
+function totalOf(a){return cartDisc(a).net;}
+function akH(it){
+ if(it.lyudi)return '';
+ if(isTent(it))return '<a class="sm-ak" href="'+AKCII_URL+'">Мебель −20% к шатру</a>';
+ if(it.razdel==='mebel')return '<a class="sm-ak" href="'+AKCII_URL+'">−20% при аренде шатра</a>';
+ return '';
+}
+function discH(a){
+ var d=cartDisc(a),r='';
+ if(d.mebel20)r+='<li class="sm-dl"><span>Скидка 20% на мебель при аренде шатра</span><b>−'+fmt(d.mebel20)+' ₽</b></li>';
+ if(d.obedy)r+='<li class="sm-dl"><span>Обеды для персонала</span><b>за наш счёт</b></li>';
+ if(d.foto)r+='<li class="sm-dl"><span>Фотоотчёт с мероприятия</span><b>в подарок</b></li>';
+ return r?'<ul class="sm-disc">'+r+'</ul>':'';
+}
+function fotoHint(a){var d=cartDisc(a);return d.net>0&&!d.foto?'<p class="sm-fh">До фотоотчёта в подарок: '+fmt(d.fotoLeft)+' ₽</p>':'';}
 function onRequest(list){return list.some(function(r){return r.it.lyudi&&!r.it.rate;});}
 
 /* ---------- подбор «лучших под гостей» ---------- */
@@ -162,7 +187,8 @@ function nabor(t){
   if(pv==='День компании'||pv==='Праздник на улице')add(PB['l-anim']);
  }
  var names=NAMES[pv]||NAMES['Другое'];
- return {t:t,name:names[t],tier:TIER[t],L:L,sum:sumOf(L),foto:(L.filter(function(r){return !r.it.lyudi&&r.it.foto&&r.it.foto.length&&(r.it.razdel==='fotozony'||r.it.razdel==='shatry');}).pop()||L[0]).it};
+ var d=discounts(L,t===2);
+ return {t:t,name:names[t],tier:TIER[t],L:L,d:d,sum:d.net,foto:(L.filter(function(r){return !r.it.lyudi&&r.it.foto&&r.it.foto.length&&(r.it.razdel==='fotozony'||r.it.razdel==='shatry');}).pop()||L[0]).it};
 }
 /* «Взять набор»: прежний набор снимаем ровно на то, что он добавил; позиции, лежавшие до него, не задваиваем */
 function takeNabor(n){
@@ -185,7 +211,7 @@ function ctrlH(it){var q=qtyOf(it.id),p=presetQty(it);return q?qtyH(it.id,q):'<b
 function priceH(it){if(it.lyudi)return it.rate?'от '+fmt(it.rate)+' ₽ за '+it.unit:'Цена по запросу';return 'от '+fmt(it.price)+' ₽ за сутки';}
 function cardH(it){
  var img=it.lyudi?'<div class="sm-ci sm-ci-ic">'+IC[it.ic]+'</div>':'<button type="button" class="sm-ci" data-open="'+esc(it.id)+'" aria-label="Открыть: '+esc(it.name)+'"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="400" height="300"></button>';
- return '<article class="sm-c" data-id="'+esc(it.id)+'">'+img+'<div class="sm-cb"><h4 class="sm-cn">'+esc(it.name)+'</h4><p class="sm-cw">'+esc(why(it))+'</p><p class="sm-cp">'+priceH(it)+'</p><div class="sm-cc">'+ctrlH(it)+'</div></div></article>';
+ return '<article class="sm-c" data-id="'+esc(it.id)+'">'+img+'<div class="sm-cb"><h4 class="sm-cn">'+esc(it.name)+'</h4><p class="sm-cw">'+esc(why(it))+'</p><p class="sm-cp">'+priceH(it)+'</p>'+akH(it)+'<div class="sm-cc">'+ctrlH(it)+'</div></div></article>';
 }
 function navH(back,mid,next){return '<div class="sm-nav"><div>'+(back?'<button type="button" class="btn btn-line" data-go="'+back+'">Назад</button>':'')+'</div><div class="sm-nav-m">'+(mid||'')+'</div><div>'+(next?'<button type="button" class="btn btn-red" data-go="'+next+'">Далее</button>':'')+'</div></div>';}
 
@@ -202,12 +228,12 @@ function paneH(n){
  if(n===3){var cn=curNabor();return '<h2 class="sm-h">Готовые наборы'+(S.povod?': '+esc(S.povod.toLowerCase()):'')+' на '+S.g+' гостей</h2><p class="sm-s">Всё нужное уже собрано и посчитано. Возьмите набор и поменяйте любую позицию в смете.</p>'+
   '<div class="sm-nb">'+[0,1,2].map(function(t){var nb=nabor(t),on=cn&&cn.t===t&&cn.povod===S.povod&&cn.g===S.g,it=nb.foto,shown=nb.L.slice(0,4);
    return '<article class="sm-n'+(t===1?' sm-n-mid':'')+'"><div class="sm-ni"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="400" height="300"><span class="sm-nt">'+nb.tier+'</span></div>'+
-   '<div class="sm-nbd"><h3 class="sm-nn">'+esc(nb.name)+'</h3><p class="sm-np">от '+fmt(nb.sum)+' ₽</p><p class="sm-ng">≈ '+fmt(nb.sum/(S.g||1))+' ₽ на гостя'+(S.dni>1?', '+S.dni+' сут.':'')+'</p>'+
+   '<div class="sm-nbd"><h3 class="sm-nn">'+esc(nb.name)+'</h3><p class="sm-np">от '+fmt(nb.sum)+' ₽</p><p class="sm-ng">≈ '+fmt(nb.sum/(S.g||1))+' ₽ на гостя'+(S.dni>1?', '+S.dni+' сут.':'')+'</p>'+(nb.d.mebel20?'<p class="sm-ng">Скидка 20% на мебель при шатре: −'+fmt(nb.d.mebel20)+' ₽</p>':'')+(nb.d.obedy?'<a class="sm-ak sm-ak-n" href="'+AKCII_URL+'">Обеды для персонала за наш счёт</a>':'')+
    '<ul class="sm-nl">'+shown.map(function(r){return '<li>'+esc(r.it.name)+(r.q>1?' <b>× '+r.q+'</b>':'')+'</li>';}).join('')+'</ul>'+
-   '<details class="sm-nd"><summary>Весь состав и цены: '+nb.L.length+' поз.</summary><ul>'+nb.L.map(function(r){return '<li><span>'+esc(r.it.name)+' × '+r.q+(r.it.lyudi?' '+r.it.per:'')+'</span><b>'+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽')+'</b></li>';}).join('')+'</ul></details>'+
+   '<details class="sm-nd"><summary>Весь состав и цены: '+nb.L.length+' поз.</summary><ul>'+nb.L.map(function(r){return '<li><span>'+esc(r.it.name)+' × '+r.q+(r.it.lyudi?' '+r.it.per:'')+'</span><b>'+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽')+'</b></li>';}).join('')+(nb.d.mebel20?'<li><span>Скидка 20% на мебель при аренде шатра</span><b>−'+fmt(nb.d.mebel20)+' ₽</b></li>':'')+(nb.d.obedy?'<li><span>Обеды для персонала</span><b>за наш счёт</b></li>':'')+'</ul></details>'+
    '<button type="button" class="btn '+(on?'btn-line':'btn-red')+' sm-take" data-take="'+t+'">'+(on?'Набор в смете':'Взять набор')+'</button></div></article>';}).join('')+'</div>'+
   navH(2,'<button type="button" class="sm-lnk" data-go="4">Не подошло? Наберите по отдельности</button>',4);}
- if(n===4)return '<h2 class="sm-h">Позиции в аренду</h2><p class="sm-s">В каждом разделе три варианта под '+S.g+' гостей: дешевле, середина и лучше. Остальное по кнопке «Показать ещё».</p>'+
+ if(n===4)return '<h2 class="sm-h">Позиции в аренду</h2><p class="sm-s">В каждом разделе три варианта под '+S.g+' гостей: дешевле, середина и лучше. Остальное по кнопке «Показать ещё».</p><p class="sm-akb">Закажите кейтеринг: доставка еды бесплатно. <a href="'+AKCII_URL+'">Все акции</a></p>'+
   CATS.map(function(c){var l=pool(c.k),k=S.shown[c.k]||3;if(!l.length)return '';
    return '<section class="sm-cat" data-cat="'+c.k+'"><h3 class="sm-ch">'+c.n+'</h3><div class="sm-g">'+l.slice(0,k).map(cardH).join('')+'</div>'+(l.length>k?'<div class="sm-more"><button type="button" class="btn btn-line" data-more="'+c.k+'">Показать ещё</button></div>':'')+'</section>';}).join('')+
   navH(3,'',5);
@@ -215,7 +241,7 @@ function paneH(n){
   '<div class="sm-ch3"><button type="button" class="sm-chn sm-tg" data-ch="tg">'+IC.tg+'<span>Telegram</span></button><button type="button" class="sm-chn sm-mx" data-ch="max">'+IC.max+'<span>Max</span></button><button type="button" class="sm-chn sm-ph" data-ch="ph" aria-expanded="false">'+IC.ph+'<span>Телефон</span></button></div>'+
   '<form class="sm-phf" data-form novalidate hidden><label class="sm-fl"><span>Ваш телефон</span><input class="sm-in" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (925) 123-45-67"></label><label class="sm-agree"><input type="checkbox" name="agree"><span>Согласен на обработку персональных данных, <a href="/previews/prokat-sajt/politika/" target="_blank" rel="noopener">политика</a></span></label><p class="f-err" role="alert"></p><button class="btn btn-red" type="submit">Жду звонка</button></form>'+
   '<p class="sm-s sm-or">Или позвоните: <a href="tel:'+TEL+'">'+PHONE+'</a></p>'+
-  '<div class="sm-recap"><h3 class="sm-ch">Ваша смета</h3><ul>'+a.map(function(r){return '<li><span>'+esc(r.it.name)+' × '+r.q+'</span><b>'+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽')+'</b></li>';}).join('')+'</ul><p class="sm-rt">Итого от <b>'+fmt(sumOf(a))+' ₽</b></p></div>'
+  '<div class="sm-recap"><h3 class="sm-ch">Ваша смета</h3><ul>'+a.map(function(r){return '<li><span>'+esc(r.it.name)+' × '+r.q+'</span><b>'+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽')+'</b></li>';}).join('')+discH(a).replace('<ul class="sm-disc">','').replace('</ul>','')+'</ul><p class="sm-rt">Итого от <b>'+fmt(totalOf(a))+' ₽</b></p>'+fotoHint(a)+'</div>'
   :'<p class="sm-s">В смете пока пусто. Возьмите готовый набор или добавьте позиции.</p><div class="sm-nav"><div><button type="button" class="btn btn-line" data-go="4">Назад</button></div><div class="sm-nav-m"></div><div><button type="button" class="btn btn-red" data-go="3">К наборам</button></div></div>')+
   (a.length?navH(4,'',0):'');}
  return '';
@@ -223,7 +249,7 @@ function paneH(n){
 
 /* ---------- сводка справа: как корзина билетов ---------- */
 function asideH(){
- var a=cartLines(),tot=sumOf(a),g=S.g,nb=curNabor(),groups={},order=[];
+ var a=cartLines(),tot=totalOf(a),g=S.g,nb=curNabor(),groups={},order=[];
  a.forEach(function(r){var k=catOf(r.it);if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(r);});
  order.sort(function(x,y){return CATS.map(function(c){return c.k;}).indexOf(x)-CATS.map(function(c){return c.k;}).indexOf(y);});
  var meta=[g+' '+gw(g),S.data,S.povod,S.dni+' '+(S.dni===1?'сутки':'сут.')].filter(Boolean).join(' · ');
@@ -234,8 +260,9 @@ function asideH(){
     var unit=it.lyudi?(it.rate?fmt(it.rate)+' ₽ × '+r.q+' '+it.per:r.q+' '+it.per+', по запросу'):fmt(it.price)+' ₽ × '+r.q+(S.dni>1?' × '+S.dni+' сут.':'');
     return '<li class="sm-r">'+th+'<div class="sm-rn"><span>'+esc(it.name)+'</span><small>'+unit+'</small></div><div class="sm-rr"><b>'+(it.lyudi&&!it.rate?'':fmt(lineSum(it,r.q))+' ₽')+'</b>'+qtyH(it.id,r.q)+'</div><button type="button" class="sm-rx" data-x="'+esc(it.id)+'" aria-label="Убрать: '+esc(it.name)+'">'+IC.x+'</button></li>';}).join('')+'</ul></section>';}).join('')+'</div>'
    :'<p class="sm-se">Пока пусто. Возьмите готовый набор на шаге 3 или добавьте позиции на шаге 4.</p>')+
+  discH(a)+
   '<div class="sm-tot"><span>Итого от</span><b>'+fmt(tot)+' ₽</b></div>'+
-  (tot&&g?'<p class="sm-pg">≈ '+fmt(tot/g)+' ₽ на гостя</p>':'')+
+  (tot&&g?'<p class="sm-pg">≈ '+fmt(tot/g)+' ₽ на гостя</p>':'')+fotoHint(a)+
   '<p class="sm-sd">'+(onRequest(a)?'Цены по запросу и ':'')+'доставку с монтажом посчитает менеджер по адресу.</p>'+
   (S.step<5?'<button type="button" class="btn btn-red sm-get" data-go="5"'+(a.length?'':' disabled')+'>Получить смету</button>':'');
 }
@@ -262,7 +289,7 @@ function fitSide(){
  longSide();
 }
 function longSide(){var c=side.parentNode,hh=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh'))||90;var lg=!matchMedia('(max-width:900px)').matches&&side.offsetHeight>innerHeight-hh-32;c.classList.toggle('sm-long',lg);c.style.top=lg?(innerHeight-side.offsetHeight-16)+'px':'';}
-function renderBar(){var a=cartLines(),n=a.length;bar.hidden=!n||S.step===5;$('[data-bn]',bar).textContent=n+' поз.';$('[data-bt]',bar).textContent='от '+fmt(sumOf(a))+' ₽';document.body.classList.toggle('sm-has-bar',!bar.hidden);}
+function renderBar(){var a=cartLines(),n=a.length;bar.hidden=!n||S.step===5;$('[data-bn]',bar).textContent=n+' поз.';$('[data-bt]',bar).textContent='от '+fmt(totalOf(a))+' ₽';document.body.classList.toggle('sm-has-bar',!bar.hidden);}
 function updCards(){$$('.sm-c',pane).forEach(function(c){var it=BY[c.dataset.id]||PB[c.dataset.id];if(it)$('.sm-cc',c).innerHTML=ctrlH(it);});}
 function updTake(){var cn=curNabor();$$('[data-take]',pane).forEach(function(b){var t=+b.dataset.take,on=cn&&cn.t===t&&cn.povod===S.povod&&cn.g===S.g;b.className='btn '+(on?'btn-line':'btn-red')+' sm-take';b.textContent=on?'Набор в смете':'Взять набор';});}
 var busy=0;
@@ -278,8 +305,11 @@ function go(n){if(!n||n===S.step)return;
 }
 function nomer(){var n=rj(NUMKEY,0);if(!n){n=1000+Math.floor(Math.random()*9000);wj(NUMKEY,n);}return n;}
 function smetaText(){
- var a=cartLines();
- return ['Смета № '+nomer(),[S.povod,S.g+' '+gw(S.g),S.data,S.dni+' сут.'].filter(Boolean).join(', ')].concat(a.map(function(r){return r.it.name+' × '+r.q+(r.it.lyudi?' '+r.it.per:'')+' = '+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽');}),['Итого от '+fmt(sumOf(a))+' ₽']).join('\n');
+ var a=cartLines(),d=cartDisc(a),ex=[];
+ if(d.mebel20)ex.push('Скидка 20% на мебель при аренде шатра: −'+fmt(d.mebel20)+' ₽');
+ if(d.obedy)ex.push('Обеды для персонала: за наш счёт');
+ if(d.foto)ex.push('Фотоотчёт с мероприятия: в подарок');
+ return ['Смета № '+nomer(),[S.povod,S.g+' '+gw(S.g),S.data,S.dni+' сут.'].filter(Boolean).join(', ')].concat(a.map(function(r){return r.it.name+' × '+r.q+(r.it.lyudi?' '+r.it.per:'')+' = '+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽');}),ex,['Итого от '+fmt(totalOf(a))+' ₽']).join('\n');
 }
 function copy(t){try{if(navigator.clipboard){navigator.clipboard.writeText(t).catch(function(){});return;}}catch(e){}
  var x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();try{document.execCommand('copy');}catch(e){}x.remove();}
@@ -316,5 +346,5 @@ bar.addEventListener('click',function(e){if(e.target.closest('[data-go]'))go(5);
 window.addEventListener('resize',function(){fitSide();});
 
 renderPane();renderSide();
-window.PS_SMETA={nabor:function(t){return nabor(t);},cart:cartLines,sum:sumOf,go:go,state:S,pool:pool,cap:cap,text:smetaText};
+window.PS_SMETA={nabor:function(t){return nabor(t);},cart:cartLines,sum:totalOf,gross:sumOf,disc:discounts,cartDisc:cartDisc,go:go,state:S,pool:pool,cap:cap,text:smetaText};
 })();

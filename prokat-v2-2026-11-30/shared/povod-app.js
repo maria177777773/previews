@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var ROOT='/previews/prokat-v2-2026-11-30/',SITE='/previews/prokat-sajt/',PHONE='+7 991 150-10-01',TEL='+79911501001';
+var akP=function(it){var u=ROOT+'akcii/';if(it.razdel==='shatry'&&it.id!=='46206ced')return '<a class="ak-pl" href="'+u+'">Мебель −20% к шатру</a>';if(it.razdel==='mebel')return '<a class="ak-pl" href="'+u+'">−20% при аренде шатра</a>';return '';};
 var CATN={shatry:'Шатры и тенты',fotozony:'Фотозоны',fotobudki:'Фотобудки',stseny:'Сцены',ekrany:'Экраны',zvuk:'Звук',svet:'Свет',mebel:'Мебель',stoly:'Столы',stulya:'Стулья',dekor:'Декор',elki:'Ёлки',attrakciony:'Аттракционы',kejtering:'Кейтеринг',tekstil:'Текстиль',posuda:'Посуда',tendery:'Тендеры',prazdniki:'Праздники'};
 var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
 var fmt=function(n){return String(Math.round(+n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');};
@@ -163,7 +164,7 @@ document.addEventListener('keydown',function(e){
 var PR=[['','Любая цена'],['0-1000','До 1 000 ₽'],['1000-5000','От 1 000 до 5 000 ₽'],['5000-20000','От 5 000 до 20 000 ₽'],['20000-','От 20 000 ₽']];
 function inPr(p,k){if(!k)return true;var a=k.split('-'),lo=+a[0]||0,hi=a[1]?+a[1]:1e12;return p>=lo&&p<hi;}
 function cardH(it){var q=store.qty(it.id);
- return '<div class="pc" data-id="'+it.id+'"><button type="button" class="pc-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+it.foto[0]+'" alt="'+esc(it.name)+'" loading="lazy" width="400" height="300"></button><div class="pc-b"><div class="pc-n" data-open>'+esc(it.name)+'</div><div class="pc-p">от '+fmt(it.price)+' ₽<small> за сутки</small></div><div class="pc-act"><button type="button" class="btn btn-line pc-more" data-open>Подробнее</button><button type="button" class="btn btn-red" data-add>'+(q?'В смете: '+q:'В смету')+'</button></div></div></div>';}
+ return '<div class="pc" data-id="'+it.id+'"><button type="button" class="pc-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+it.foto[0]+'" alt="'+esc(it.name)+'" loading="lazy" width="400" height="300"></button><div class="pc-b"><div class="pc-n" data-open>'+esc(it.name)+'</div><div class="pc-p">от '+fmt(it.price)+' ₽<small> за сутки</small></div>'+akP(it)+'<div class="pc-act"><button type="button" class="btn btn-line pc-more" data-open>Подробнее</button><button type="button" class="btn btn-red" data-add>'+(q?'В смете: '+q:'В смету')+'</button></div></div></div>';}
 function initCatalog(m){
  var step=+m.dataset.step||18,pool=ITEMS.slice(0,+m.dataset.pool||ITEMS.length);
  var st={raz:'',pr:'',shown:step};
@@ -222,7 +223,7 @@ function renderCalc(m){
   '<label class="of-a"><input type="checkbox" name="agree"><span>Согласен на обработку персональных данных, <a href="'+SITE+'politika/" target="_blank" rel="noopener">политика</a></span></label><p class="f-err" role="alert"></p><button class="btn btn-red" type="submit">Отправить</button></form>'+
   '</div></aside></div><div class="calc-bar" hidden><div class="cb-t">Итого от <b data-total>0</b> ₽</div><button type="button" class="btn btn-red cb-go">Смета</button></div>';
  var nof=m.hasAttribute('data-nofoto'),grid=$('.calc-grid',m),mb=$('.calc-more',m),side=$('.cs',m),bar=$('.calc-bar',m),go=null;
- function tileH(it){var q=store.qty(it.id);if(nof)return '<div class="ct ct-nf" data-id="'+it.id+'"><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+qtyH(q,'data-tq')+'</div>';}
+ function tileH(it){var q=store.qty(it.id);if(nof)return '<div class="ct ct-nf" data-id="'+it.id+'"><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+akP(it)+qtyH(q,'data-tq')+'</div>';return '<div class="ct" data-id="'+it.id+'"><button type="button" class="ct-img" data-open aria-label="Открыть: '+esc(it.name)+'"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="300" height="225"></button><div class="ct-n">'+esc(it.name)+'</div><div class="ct-p">от '+fmt(it.price)+' ₽ за сутки</div>'+akP(it)+qtyH(q,'data-tq')+'</div>';}
  function tiles(){var l=ITEMS.filter(function(i){return !st.raz||i.razdel===st.raz;});grid.innerHTML=l.slice(0,st.shown).map(tileH).join('');mb.hidden=l.length<=st.shown;}
  function side_(){
   var a=store.get(),o=store.opt(),tot=store.total();

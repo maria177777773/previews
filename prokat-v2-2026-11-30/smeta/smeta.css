@@ -159,6 +159,19 @@
 
 .sm-bar{display:none}
 
+/* акции */
+.sm-ak{display:inline-block;align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:999px;background:#eef2f9;font:600 13px/1.2 var(--head);color:var(--blue);text-decoration:none;white-space:nowrap}
+.sm-ak:hover{background:var(--blue);color:#fff}
+.sm-ak-n{margin-top:4px;white-space:normal}
+.sm-akb{display:inline-block;margin:-8px 0 20px;padding:10px 16px;border-radius:14px;background:#eef2f9;font:600 15px/1.35 var(--head);color:var(--ink)}
+.sm-akb a{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sm-disc{list-style:none;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#eef2f9}
+.sm-dl{display:flex;justify-content:space-between;gap:10px;font:600 14px/1.3 var(--head);color:var(--blue)}
+.sm-dl+.sm-dl{margin-top:6px}
+.sm-dl b{white-space:nowrap}
+.sm-fh{margin:6px 0 0;text-align:right;font:600 14px/1.3 var(--head);color:var(--mute)}
+.sm-recap .sm-dl{padding:6px 0;border-top:1px solid var(--line)}
+
 @media (max-width:1180px){
  .sm{grid-template-columns:minmax(0,1fr) 340px;gap:24px}
  .sm-nb,.sm-g{grid-template-columns:repeat(2,minmax(0,1fr))}
