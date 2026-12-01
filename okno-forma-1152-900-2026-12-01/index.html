@@ -1656,7 +1656,7 @@ function set(x){v=x;document.documentElement.setAttribute('data-w',v);
 document.documentElement.setAttribute('data-w',v);
 document.addEventListener('DOMContentLoaded',function(){
  var b=document.createElement('div');b.id='okno-bar';
- b.innerHTML='<span>Ширина окна формы:</span><a href="https://maria177777773.github.io/previews/okno-forma-1152-900-2026-12-01/?v=1152" data-v="1152">1152 px (сейчас)</a><a href="https://maria177777773.github.io/previews/okno-forma-1152-900-2026-12-01/?v=900" data-v="900">900 px</a><span id="okno-w"></span>';
+ b.innerHTML='<span>Ширина окна формы:</span><a href="https://maria177777773.github.io/previews/okno-forma-1152-900-2026-12-01/?v=1152" data-v="1152">1152 px (сейчас)</a><a href="https://maria177777773.github.io/previews/okno-forma-1152-900-2026-12-01/?v=900" data-v="900">900 px</a><a href="https://maria177777773.github.io/previews/okno-forma-1152-900-2026-12-01/snimki.html" style="border-color:#888;font-weight:400;font-size:15px;height:38px">Снимки рядом</a><span id="okno-w"></span>';
  document.body.appendChild(b);
  b.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();set(a.dataset.v)});
  set(v)});
