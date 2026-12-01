@@ -831,7 +831,7 @@ body{padding-bottom:110px}
 body #catalog#catalog .kv4-side{top:0!important;margin-bottom:16px}
 html:not(.km0):not(.km8) body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips{display:block;margin-top:10px;font:700 15px/1.3 Roboto,Arial,sans-serif;color:#141414}
 html:not(.km0):not(.km8) body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips span+span::before{content:" · "}
-html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips{color:#fff!important}
+html.km3 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips{color:#0a7a3c!important}
 html.km6 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips{color:#ffdf4a!important}
 html.km5 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips,html.km1 body #catalog#catalog#catalog .catalog-card.catalog-card .km-chips{color:#0a7a3c!important}
 html:not(.km0):not(.km4):not(.km5) body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::before,html:not(.km0):not(.km4):not(.km5) body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::after,html.km5 body #catalog#catalog#catalog .catalog-card.catalog-card .catalog-card-copy::before{display:none!important}
@@ -945,7 +945,7 @@ function fix(){
   if(K>0&&!c.querySelector('.km-chips')){var cp=c.querySelector('.catalog-card-copy');if(!cp)return;var t=(cp.querySelector('p')||{}).textContent||'',ch=[];
    var m=t.match(/от (\d[\d\s]*) до (\d[\d\s]*) человек/);if(m)ch.push('от '+m[1].trim()+' до '+m[2].trim()+' человек');
    var b=c.querySelector('.kv-badge:not(.kv-q)');if(b)ch.push(b.textContent.trim());
-   var d=t.match(/(\d+(?:[,.]\d+)?\s*(?:час|ч\.|мин)[^\s·,]*)/);if(d)ch.push(d[1]);
+   var d=t.match(/((?:от |до |около )?\d+(?:[,.]\d+)?(?:[-–]\d+)?\s*(?:час|ч\.|мин)[^\s·,.;]*)/);if(d)ch.push(d[1]);
    if(!ch.length)return;
    var w=document.createElement('div');w.className='km-chips';w.innerHTML=ch.map(function(x){return '<span>'+x.replace(/</g,'')+'</span>'}).join('');cp.appendChild(w)}
  });
