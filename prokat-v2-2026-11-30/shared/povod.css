@@ -72,5 +72,5 @@
 .tp{align-items:start}
 
 /* акции: плашка в карточке шатра и мебели */
-.ak-pl{display:inline-block;align-self:flex-start;margin-top:8px;padding:4px 10px;border-radius:999px;background:#eef2f9;font:600 13px/1.2 var(--head);color:var(--blue);text-decoration:none;white-space:nowrap}
+.ak-pl{display:inline-block;align-self:flex-start;margin-top:8px;padding:4px 10px;border-radius:999px;background:#eef2f9;font:600 13px/1.2 var(--head);color:var(--blue);text-decoration:none;white-space:normal;max-width:100%}
 .ak-pl:hover{background:var(--blue);color:#fff}
