@@ -1,0 +1,92 @@
+/* Варианты сметы: поверх base.css (копия стилей сметы v3) */
+.sv .sm-pane{min-height:0}
+.sv-sec{padding:28px 32px 32px;border-radius:24px;background:#fff;border:1px solid var(--line);margin-bottom:20px}
+.sv-h{display:flex;align-items:center;gap:12px;font:700 26px/1.2 var(--head);margin:0 0 18px}
+.sv-h i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:700 18px/1 var(--head);font-style:normal}
+.sv-h3{font:700 24px/1.2 var(--head);margin:40px 0 14px}
+.sv-par{display:flex;flex-direction:column;gap:20px}
+.sv-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 16px}
+.sv-row .sv-g{width:130px}.sv-row .sv-d{width:180px}
+.sv-pvw{display:flex;flex-direction:column;gap:10px}
+.sv-lb{font:600 16px/1.2 var(--head)}
+.sv-pv{display:flex;flex-wrap:wrap;gap:8px}
+.sv-pvb{min-height:48px;padding:0 18px;border:1.5px solid #cfc6af;border-radius:999px;background:#fff;font:600 16px/1 var(--head);color:var(--ink)}
+.sv-pvb:hover{background:#f6efdb}
+.sv-pvb[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.sv .sm-where{margin:0}
+/* вкладки разделов */
+.sv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sv-tab{min-height:44px;padding:0 16px;border:1.5px solid #cfc6af;border-radius:999px;background:#fff;font:600 15px/1 var(--head);color:var(--ink)}
+.sv-tab:hover{background:#f6efdb}
+.sv-tab[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.sv-tip{margin:0 0 14px;font-size:15px;color:var(--mute)}
+.sv-more{display:flex;justify-content:center;margin-top:16px;min-height:52px}
+/* уровни набора */
+.sv-tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sv-tier{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px;border:1.5px solid #cfc6af;border-radius:18px;background:#fff;text-align:left;color:var(--ink)}
+.sv-tier:hover{background:#f6efdb}
+.sv-tn{font:700 14px/1 var(--head);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.sv-tier b{font:800 24px/1.1 var(--head)}
+.sv-tier small{font-size:14px;color:var(--mute)}
+.sv-tier[aria-pressed=true]{border-color:var(--blue);box-shadow:0 0 0 1.5px var(--blue);background:#eef3fb}
+.sv-tier[aria-pressed=true] .sv-tn{color:var(--blue)}
+/* сводка: строка как билет. Название целиком, под ним счётчик и сумма в одну линию */
+.sv-sht{display:flex;justify-content:space-between;align-items:center}
+.sv-close{display:none}
+.sv-r{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;align-items:start;gap:12px;padding:10px 0;border-top:1px solid #f0ead9}
+.sv-r:first-child{border-top:0}
+.sv-r .sm-rth{width:44px;height:44px}
+.sv-rn{min-width:0;display:flex;flex-direction:column;gap:3px}
+.sv-rn>span{font:600 15px/1.3 var(--head)}
+.sv-rn small{font-size:13px;color:var(--mute)}
+.sv-rq{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.sv-rq .sm-q{height:30px;border-width:1px}
+.sv-rq .sm-q button{width:28px}
+.sv-rq .sm-q svg{width:13px;height:13px}
+.sv-rq .sm-q output{min-width:26px;font-size:14px}
+.sv-rq b{font:700 15px/1 var(--head);white-space:nowrap}
+.sv-get{width:100%;margin-top:16px}
+.sv-get:disabled{opacity:.45;cursor:default}
+/* отправка */
+.sv-send{margin-top:8px}
+.sv-sendh{font:700 20px/1.2 var(--head);margin:0 0 12px}
+.sv-send-in{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sv-send-in .sv-sendh{font-size:17px}
+.sv-send-in .sm-ch3{grid-template-columns:1fr;gap:8px}
+.sv-send-in .sm-chn{flex-direction:row;justify-content:flex-start;gap:12px;min-height:52px;padding:0 16px}
+.sv-send-in .sm-phf{margin-top:10px;padding:12px}
+.sv-send-in .sm-phf .sm-in{width:100%}
+.sv-or{margin:14px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
+.sv-or a{color:var(--blue);font-weight:700;white-space:nowrap}
+.sv-bd{display:none}
+@media (max-width:900px){
+ .sv-sec{padding:20px 16px 22px;border-radius:20px}
+ .sv-h{font-size:22px}
+ .sv .sm-r-col{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:90;max-height:86vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;visibility:hidden}
+ .sv .sm-side{border-radius:22px 22px 0 0}
+ body.sv-sheet .sv .sm-r-col{transform:none;visibility:visible}
+ body.sv-sheet .sv-bd{display:block;position:fixed;inset:0;z-index:85;background:rgba(23,33,28,.45)}
+ .sv-close{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#f3ecd9;color:var(--ink)}
+ .sv .sv-get{display:none}
+ .sv-tiers{grid-template-columns:1fr}
+ .sv-tier{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}
+ .sv-tier small{flex-basis:100%}
+}
+@media (max-width:640px){
+ .sv-row .sm-fl{flex:1 1 40%}
+ .sv-row .sv-g,.sv-row .sv-d{width:100%}
+ .sv-row .sm-chips{order:3;flex:1 1 100%}
+ .sv-pvb{flex:1 1 40%;padding:0 10px;font-size:15px}
+ .sv .sm-seg{display:flex;width:100%}.sv .sm-seg button{flex:1;padding:0 8px;font-size:14px}
+ .sv-tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 12px;padding:0 16px 4px;scrollbar-width:none}
+ .sv-tab{flex:none}
+ .sv-h3{font-size:21px}
+}
+/* полоса переключения вариантов */
+.svbar{background:#17211c;color:#fff;font:600 14px/1.2 var(--head)}
+.svbar-in{display:flex;align-items:center;gap:8px;min-height:52px;overflow-x:auto;scrollbar-width:none}
+.svbar-l{flex:none;margin-right:4px;color:#cfd6d2}
+.svbar a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;color:#fff;text-decoration:none;background:rgba(255,255,255,.1)}
+.svbar a:hover{background:rgba(255,255,255,.2)}
+.svbar a[aria-current=page]{background:#fff;color:#17211c}
+.sv .sm-nb{align-items:stretch}.sv .sm-n .sm-nbd{flex:1}.sv .sm-n .sm-take{margin-top:auto}.sv .sm-nd{margin-bottom:10px}
