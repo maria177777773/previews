@@ -83,12 +83,12 @@ document.addEventListener('click',function(e){
  var mb=e.target.closest('.more-b');if(mb){var l=$(mb.dataset.target),o2=l.classList.toggle('all');mb.setAttribute('aria-expanded',o2);$('span',mb).textContent=o2?'Свернуть':'Ещё наборы';return;}
  var ad=e.target.closest('.sc-add');if(ad){var its=$$('.sc-i li',ad.closest('.sc')).map(function(li){return {id:li.dataset.id,name:li.dataset.n,price:+li.dataset.p,qty:+li.dataset.q}});addC(its);ad.textContent='Набор в смете';return;}
  var dt=e.target.closest('.sc-date');if(dt){var df=$('.sc-df',dt.closest('.sc'));df.classList.toggle('show');dt.setAttribute('aria-expanded',df.classList.contains('show'));
-  var di=$('input[type=date]',df);try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!di.value)di.value=g.d}catch(_){}return;}
+  var di=$('input[aria-label="Дата мероприятия"]',df);try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!di.value){di.type='date';di.value=g.d}}catch(_){}return;}
  var bb=e.target.closest('.bud-b');if(bb){var f=$('#'+bb.getAttribute('aria-controls')),o3=f.hidden;f.hidden=!o3;bb.setAttribute('aria-expanded',o3);return;}
 });
 /* ---------- гости и даты ---------- */
 $$('form[data-gd]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
- var g=$('select',f).value,d=$('input[type=date]',f).value,gt=$('select',f).selectedOptions[0].text;
+ var g=$('select',f).value,d=$('input[aria-label="Дата мероприятия"]',f).value,gt=$('select',f).selectedOptions[0].text;
  try{localStorage.setItem('prokat-gd',JSON.stringify({g:g,d:d}))}catch(_){}
  var s=$('.gd-msg',f.closest('.gd'));var dd=d?d.split('-').reverse().join('.'):'дата не указана';s.textContent='Запомнили: '+gt+', '+dd+'. Наборы подберём под эти данные.';});});
 var gdp=$('#gdPill');if(gdp){gdp.addEventListener('click',function(){var o=gdp.closest('.gd-c').classList.toggle('open');gdp.setAttribute('aria-expanded',o);});}
@@ -116,10 +116,12 @@ $$('.faq-col details').forEach(function(d){d.addEventListener('toggle',function(
 var DAY=864e5,now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 var pl=function(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14))?b:c};
 var pd=function(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
-function left(s,f){if(s<=today&&f>=today)return 'идёт сейчас';var n=Math.round((s-today)/DAY);if(n<=0)return null;if(n===1)return 'завтра';
+function left(s,f){if(s<=today&&f>=today)return 'сезон уже идёт';var n=Math.round((s-today)/DAY);if(n<=0)return null;if(n===1)return 'завтра';
  if(n<=6)return 'через '+n+' '+pl(n,'день','дня','дней');if(n<=10)return 'через неделю';if(n<=13)return 'через '+n+' '+pl(n,'день','дня','дней');
  if(n<35){var k=Math.round(n/7);return 'через '+k+' '+pl(k,'неделю','недели','недель');}
  var m=Math.round(n/30.4);if(m<=1)return 'через месяц';if(m>=12)return 'через год';return 'через '+m+' '+pl(m,'месяц','месяца','месяцев');}
 $$('[data-s]').forEach(function(el){var t=left(pd(el.dataset.s),pd(el.dataset.f||el.dataset.s));if(t)el.textContent=t;});
 window.ProkatShell={cart:{get:getC,add:addC},ctx:function(){try{return JSON.parse(localStorage.getItem('prokat-gd')||'{}')}catch(_){return {}}}};
 })();
+
+(function(){var b=document.querySelector('.mbar');if(!b)return;function t(){b.classList.toggle('on',scrollY>innerHeight*.8)}addEventListener('scroll',t,{passive:true});t()})();
