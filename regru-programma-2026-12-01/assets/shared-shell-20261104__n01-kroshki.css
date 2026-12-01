@@ -1,0 +1,21 @@
+/* n01 01.12.2026: крошки вариантом 2 (капсула), белая полоса под меню убрана */
+html body nav.seo-breadcrumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);margin:16px 0 0 max(16px,calc(50% - 696px));padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.05);color:#222;font:400 15px/1.4 Roboto,Arial,sans-serif;overflow-wrap:anywhere}
+html body nav.seo-breadcrumbs a{color:#222;text-decoration:none;opacity:.75}
+html body nav.seo-breadcrumbs a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+html body nav.seo-breadcrumbs [aria-current]{color:#222;font-weight:500}
+html body nav.seo-breadcrumbs span[aria-hidden]{margin:0;opacity:.6}
+/* тёмный первый экран: капсула поверх него, как в утверждённом варианте 2 */
+html:is(:has(link[rel="canonical"][href^="https://catalystrussia.ru/cases/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/korporativ/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/tv_show_game/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/new-year-teambuildings/"])) body nav.seo-breadcrumbs{position:absolute;z-index:5;left:max(16px,calc(50% - 696px));margin:16px 0 0;background:rgba(0,0,0,.14);color:#fff}
+html:is(:has(link[rel="canonical"][href^="https://catalystrussia.ru/cases/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/korporativ/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/tv_show_game/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/new-year-teambuildings/"])) body nav.seo-breadcrumbs :is(a,[aria-current]){color:#fff}
+html:is(:has(link[rel="canonical"][href^="https://catalystrussia.ru/cases/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/korporativ/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/tv_show_game/"]),:has(link[rel="canonical"][href="https://catalystrussia.ru/new-year-teambuildings/"])) body nav.seo-breadcrumbs + :is(#allrecords#allrecords,main,section){margin-top:0!important}
+@media (max-width:700px){html body nav.seo-breadcrumbs{font-size:14px;margin-top:12px}}
+@media (max-width:480px){html body nav.seo-breadcrumbs>*{display:none}html body nav.seo-breadcrumbs>a:has(+span[aria-hidden]+[aria-current]){display:inline}html body nav.seo-breadcrumbs>a:has(+span[aria-hidden]+[aria-current])::before{content:"← "}}
+/* мобильный: текст первого экрана не уходит под капсулу */
+@media (max-width:700px){html body nav.seo-breadcrumbs + main > .hero > .hero-body{padding-top:72px!important}
+html body nav.seo-breadcrumbs + .cine-hero:not(.cine-nomedia){display:flex;flex-direction:column;justify-content:flex-end;height:auto!important;min-height:calc(100svh - 60px)}
+html body nav.seo-breadcrumbs + .cine-hero:not(.cine-nomedia) > .inner{position:relative;bottom:auto;padding:76px 0 60px}}
+/* 01.12.2026: крошки в одну строку, длинные звенья сокращаются многоточием (сокращается последнее звено) */
+html body nav.seo-breadcrumbs{flex-wrap:nowrap!important;white-space:nowrap;overflow-wrap:normal;overflow:hidden;min-width:0}
+html body nav.seo-breadcrumbs>:is(a,[aria-current]){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body nav.seo-breadcrumbs>:is(a,span[aria-hidden]){flex:none}
+html body nav.seo-breadcrumbs>[aria-current]{flex:0 1 auto}

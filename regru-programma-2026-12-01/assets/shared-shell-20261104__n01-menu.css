@@ -1,0 +1,3 @@
+/* n01 01.12.2026: «Каталог программ» и «Портфолио» в меню на размер крупнее */
+html body .mega-menu[data-kind="programs"] .mega-head h3{font-size:28px!important}
+html body :is(#mobile-site-navigation,#catalyst-site-navigation,nav,div) a.mobile-row[href$="/cases/"],html body :is(#mobile-site-navigation,#catalyst-site-navigation,nav,div) a.mobile-row[href$="/cases/"]>span{font-size:18px!important}

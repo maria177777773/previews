@@ -1,0 +1,5 @@
+/* Каталист: плавный переход между страницами (27.11.2026). Короткое растворение вместо резкой смены. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.26s;animation-timing-function:ease}
+}
