@@ -83,12 +83,12 @@ document.addEventListener('click',function(e){
  var mb=e.target.closest('.more-b');if(mb){var l=$(mb.dataset.target),o2=l.classList.toggle('all');mb.setAttribute('aria-expanded',o2);$('span',mb).textContent=o2?'Свернуть':'Ещё наборы';return;}
  var ad=e.target.closest('.sc-add');if(ad){var its=$$('.sc-i li',ad.closest('.sc')).map(function(li){return {id:li.dataset.id,name:li.dataset.n,price:+li.dataset.p,qty:+li.dataset.q}});addC(its);ad.textContent='Набор в смете';return;}
  var dt=e.target.closest('.sc-date');if(dt){var df=$('.sc-df',dt.closest('.sc'));df.classList.toggle('show');dt.setAttribute('aria-expanded',df.classList.contains('show'));
-  var di=$('input[type=date]',df);try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!di.value)di.value=g.d}catch(_){}return;}
+  var di=$('input[aria-label="Дата мероприятия"]',df);try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!di.value){di.type='date';di.value=g.d}}catch(_){}return;}
  var bb=e.target.closest('.bud-b');if(bb){var f=$('#'+bb.getAttribute('aria-controls')),o3=f.hidden;f.hidden=!o3;bb.setAttribute('aria-expanded',o3);return;}
 });
 /* ---------- гости и даты ---------- */
 $$('form[data-gd]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
- var g=$('select',f).value,d=$('input[type=date]',f).value,gt=$('select',f).selectedOptions[0].text;
+ var g=$('select',f).value,d=$('input[aria-label="Дата мероприятия"]',f).value,gt=$('select',f).selectedOptions[0].text;
  try{localStorage.setItem('prokat-gd',JSON.stringify({g:g,d:d}))}catch(_){}
  var s=$('.gd-msg',f.closest('.gd'));var dd=d?d.split('-').reverse().join('.'):'дата не указана';s.textContent='Запомнили: '+gt+', '+dd+'. Наборы подберём под эти данные.';});});
 var gdp=$('#gdPill');if(gdp){gdp.addEventListener('click',function(){var o=gdp.closest('.gd-c').classList.toggle('open');gdp.setAttribute('aria-expanded',o);});}
