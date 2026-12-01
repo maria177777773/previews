@@ -47,3 +47,6 @@
   if (document.readyState === 'complete') setTimeout(start, 300);
   else addEventListener('load', () => setTimeout(start, 300));
 })();
+
+// карточка акции в меню живого сайта: вырезанная фигура из слайдов, в горизонтальной рамке; это интерфейс меню, не фото проекта
+(function(){function m(){document.querySelectorAll('.menu-offer-card').forEach(function(e){e.setAttribute('data-ui-snimok','')})}m();new MutationObserver(m).observe(document.documentElement,{childList:true,subtree:true})})();
