@@ -1,4 +1,4 @@
-<!DOCTYPE html> <html data-kv-build="20261201-112456" lang="ru"> <head><script>(function(){try{sessionStorage.setItem('catalyst:prompts:help-pop-shown','1');sessionStorage.setItem('catalyst:prompts:catalog-shown','1')}catch(e){}
+<!DOCTYPE html> <html data-kv-build="20261201-113232" lang="ru"> <head><script>(function(){try{sessionStorage.setItem('catalyst:prompts:help-pop-shown','1');sessionStorage.setItem('catalyst:prompts:catalog-shown','1')}catch(e){}
 window.ym=function(){};var M=function(m){return m&&String(m).toUpperCase()!=='GET'&&String(m).toUpperCase()!=='HEAD'};
 var F=window.fetch;window.fetch=function(u,o){if(M((o&&o.method)||(u&&u.method)))return Promise.resolve(new Response('{"ok":true,"preview":true}',{status:200,headers:{'Content-Type':'application/json'}}));return F.apply(this,arguments)};
 var X=XMLHttpRequest.prototype.open,S=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m){this.__kvb=M(m);return X.apply(this,arguments)};XMLHttpRequest.prototype.send=function(){if(this.__kvb)return;return S.apply(this,arguments)};
@@ -2111,7 +2111,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv4-dot{width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 6px rgba(10,186,89,.15)}
 .kv4-btns{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:16px;margin-top:40px}
 .kv4-btns .kv-btn{width:100%}
-.kv4-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:120px;border-top:1px solid var(--line);padding-top:40px}
+.kv4-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,1.5fr);gap:32px;margin-top:120px;border-top:1px solid var(--line);padding-top:40px}
 .kv4-lb{font:700 14px/1.2 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:12px}
 .kv4-v{margin:0;font:700 22px/1.3 TTCommonsPro,'TT Commons Pro',Arial,sans-serif;color:var(--ink)}
 .kv4-s{margin:6px 0 0;color:var(--mut);font-size:16px}
