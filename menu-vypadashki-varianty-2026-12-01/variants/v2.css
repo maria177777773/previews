@@ -1,0 +1,12 @@
+/* Вариант 2: Две колонки: список и фото с нашего проекта */
+html body{--pv-sel-bg:#f3f2ed;--pv-sel-c:#0a0a0a;--pv-r:24px}
+/* Мега-меню «Тимбилдинг» и «Корпоративы»: крупнее текст. Выкатка: в shared-shell-20261104/n01-menu.css */
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] .mega-head :is(h2,h3){font-size:34px!important;line-height:1.05!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] button.mega-category{font-size:18px!important;line-height:1.25!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] button.mega-category.selected{background:var(--pv-sel-bg)!important;color:var(--pv-sel-c)!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] h4{font-size:28px!important;line-height:1.1!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] .program-name{font-size:18px!important;line-height:1.2!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] :is(a.catalog-all-button,a.mega-all-category,.service-switch a){font-size:18px!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] .menu-offer-card strong{font-size:22px!important;line-height:1.15!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] :is(.menu-offer-description,a.experiment-button,.experiment-top p,.catalog-menu-assistance :is(a,button,p,span)){font-size:16px!important;line-height:1.3!important}
+html body:not(#pv-a):not(#pv-b) #header details.mega-menu[data-kind] .mega-panel{border-radius:var(--pv-r)!important}

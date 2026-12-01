@@ -1,0 +1,15 @@
+.pv-bar{position:fixed;z-index:2147483000;top:8px;left:216px;display:flex;align-items:center;gap:2px;max-width:calc(100vw - 660px);padding:4px 14px 4px 14px;border-radius:999px;background:#0a0a0a;color:#fff;box-shadow:0 6px 20px #0003;font:500 14px/1 Roboto,Arial,sans-serif;white-space:nowrap}
+.pv-bar a{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;color:#fff;text-decoration:none}
+.pv-bar a:hover{background:#2a2a2a}
+.pv-bar a[aria-current]{background:#0aba59;color:#fff}
+.pv-l{margin-right:6px;color:#cfcfc8}
+.pv-sep{width:1px;height:20px;margin:0 8px;background:#444}
+.pv-bar>*{flex:none}
+.pv-bar>.pv-cap{flex:0 1 auto;min-width:0;margin-left:10px;overflow:hidden;text-overflow:ellipsis;color:#cfcfc8}
+@media (max-width:768px){
+.pv-bar{top:auto;bottom:10px;left:10px;right:10px;transform:none;max-width:none;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 10px;border-radius:16px}
+.pv-bar a{min-width:36px;height:36px}
+.pv-bar.pv-in{position:static;flex:none;margin:0 12px 6px}
+.pv-m,.pv-sep{display:none!important}
+.pv-cap{flex-basis:100%;margin:4px 0 0;text-align:center;white-space:normal}
+}
