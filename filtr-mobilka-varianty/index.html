@@ -688,12 +688,7 @@ html body #catalog .kv-pre+.kv-v{padding-left:.3em}
 html body :is(.cf-consent,.ti-consent,.cq-consent) input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;accent-color:#fff;border:1.5px solid #141414!important;border-radius:4px!important;background-color:#fff!important;box-sizing:border-box}
 html body :is(.cf-consent,.ti-consent,.cq-consent) input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.4 4.8 9 10 3.2' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:12px 12px!important}
 </style>
-<script defer src="/shared-shell-20261104/formy-20261128.js?v=9"></script><script defer src="/shared-shell-20261104/forma-v1-20261130.js?v=4"></script><style>@font-face{font-family:TTCommonsPro;src:url("https://maria177777773.github.io/previews/filtr-mobilka-varianty/fonts/TT_Commons_Pro_Bold.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:TTCommonsPro;src:url("https://maria177777773.github.io/previews/filtr-mobilka-varianty/fonts/TT_Commons_Pro_ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Roboto;src:url("https://maria177777773.github.io/previews/filtr-mobilka-varianty/fonts/roboto-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
-@font-face{font-family:Roboto;src:url("https://maria177777773.github.io/previews/filtr-mobilka-varianty/fonts/roboto-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
-@font-face{font-family:TT;src:url("https://maria177777773.github.io/previews/filtr-mobilka-varianty/fonts/title.woff2");font-weight:700;font-display:swap}
-.fv-bar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#141414;color:#fff;border-radius:16px;font:600 14px/1 TTCommonsPro,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);overflow-x:auto}
+<script defer src="/shared-shell-20261104/formy-20261128.js?v=9"></script><script defer src="/shared-shell-20261104/forma-v1-20261130.js?v=4"></script><style>.fv-bar{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147483000;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#141414;color:#fff;border-radius:16px;font:600 14px/1 TTCommonsPro,Arial,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);overflow-x:auto}
 .fv-bar span{padding:0 4px;opacity:.7;white-space:nowrap}
 .fv-bar a{flex:none;display:flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border-radius:10px;background:#2a2a2a;color:#fff;text-decoration:none;font-size:17px}
 .fv-bar a.fv-was{font-size:14px;white-space:nowrap}
@@ -786,16 +781,6 @@ html body #catalog.catalog .fvw .fv-sum .fv-lab{margin:0 0 8px;line-height:44px;
 html body #catalog.catalog .fvw .fv-sumv{padding-right:0;font-size:19px}
 html body #catalog.catalog .fvw .fv-edit{top:14px;transform:none}
 }
-@media (min-width:761px){.fv-bar{display:none}}
-.fv-bar{gap:5px;padding:6px}
-.fv-bar span{display:none}
-.fv-bar a{min-width:38px;height:42px;padding:0 8px}
-.fv-bar a.fv-was{margin-left:auto}
-@media (max-width:760px){
-html body #catalog.catalog .fvw .kv-f .kv-ar{width:40px!important;height:40px!important;align-self:center!important;margin:0 8px 0 auto!important;border-radius:10px!important;background:#c9f0d6!important;border:0!important}
-html body #catalog.catalog .fvw .kv-f .kv-ch{border-color:#141414!important}
-html body #catalog.catalog .fvw4 .kv-f .kv-ar{width:32px!important;height:32px!important;margin-right:6px!important;border-radius:8px!important}
-}
 </style><script>(function(){
 var Q=new URLSearchParams(location.search),V=+(Q.get('v')||1);if(!(V>=0&&V<=6))V=1;
 window.FV_V=V;window.FV_SHEET=false;
@@ -827,7 +812,7 @@ document.addEventListener('click',function(e){
  var sh=e.target.closest('[data-fsheet]');if(sh){window.FV_SHEET=sh.getAttribute('data-fsheet')==='1';var el=document.querySelector('.fv-sheet');if(el)el.classList.toggle('is-open',window.FV_SHEET);document.documentElement.classList.toggle('fv-lock',window.FV_SHEET)}
 },true);
 var NAMES=['','Фраза крупно','Анкета','Кнопки-ответы','Плитки 2×2','Одна строка + шторка','Плюс-минус'];
-function bar(){var b=document.createElement('nav');b.className='fv-bar';b.innerHTML=[1,2,3,4,5,6].map(function(i){return '<a href="'+location.pathname+'?v='+i+'#catalog" title="'+NAMES[i]+'"'+(i===V?' aria-current="true"':'')+'>'+i+'</a>'}).join('')+'<a href="'+location.pathname+'?v=0#catalog" class="fv-was"'+(V===0?' aria-current="true"':'')+'>как сейчас</a>';document.body.appendChild(b);
+function bar(){var b=document.createElement('nav');b.className='fv-bar';b.innerHTML='<span>Вариант</span>'+[1,2,3,4,5,6].map(function(i){return '<a href="'+location.origin+location.pathname+'?v='+i+'#catalog" title="'+NAMES[i]+'"'+(i===V?' aria-current="true"':'')+'>'+i+'</a>'}).join('')+'<a href="'+location.origin+location.pathname+'?v=0#catalog" class="fv-was"'+(V===0?' aria-current="true"':'')+'>как сейчас</a>';document.body.appendChild(b);
  var n=document.createElement('div');n.className='fv-name';n.textContent=V?('Вариант '+V+'. '+NAMES[V]):'Как сейчас на сайте';var cat=document.getElementById('catalog');if(cat)cat.insertBefore(n,cat.firstChild)}
 if(document.readyState!=='loading')bar();else document.addEventListener('DOMContentLoaded',bar);
 })();
