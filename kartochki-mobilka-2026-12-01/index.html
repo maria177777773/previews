@@ -817,13 +817,13 @@ function bar(){var b=document.createElement('nav');b.className='fv-bar';b.innerH
 
 })();
 </script><style id="km-css">/* переключатель вариантов */
-.km-bar{position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483600;display:flex;flex-direction:column;gap:6px;padding:8px 8px;border-radius:18px;background:rgba(20,20,20,.94);font:500 14px/1 Roboto,Arial,sans-serif;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.km-bar{position:fixed;left:6px;right:6px;bottom:6px;z-index:2147483600;display:flex;flex-direction:column;gap:6px;padding:8px 8px;border-radius:18px;background:#141414;font:500 14px/1 Roboto,Arial,sans-serif;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .km-row{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
 .km-row span{flex:none;width:62px;color:#cfcfcf}
 .km-row a{flex:none;display:grid;place-items:center;min-width:32px;height:34px;padding:0 4px;border-radius:9px;background:#2e2e2e;color:#fff!important;text-decoration:none;font-weight:600}
 .km-row a[aria-current="true"]{background:#0aba59}
 .km-row a.km-was{padding:0 10px;font-weight:500}
-.km-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.km-top a{flex:none;color:#fff!important;font:500 13px/1 Roboto,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}.km-name{margin:0;font:600 13px/1.2 Roboto,Arial,sans-serif;color:#9be3b9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.km-top a{flex:none;color:#fff!important;font:500 13px/1 Roboto,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}.km-name{margin:0;min-width:0;font:500 13px/1.25 Roboto,Arial,sans-serif;color:#9fe8bd;white-space:normal}
 body{padding-bottom:110px}
 @media (min-width:761px){.km-bar{left:auto;right:16px;bottom:16px;max-width:520px}}
 
@@ -928,7 +928,7 @@ function bar(){var b=document.createElement('nav');b.className='km-bar';
  var row=function(lab,n,cur,mk,hs){var r='<div class="km-row"><span>'+lab+'</span>';for(var i=1;i<=n;i++)r+='<a href="'+mk(i)+'"'+(i===cur?' aria-current="true"':'')+'>'+i+'</a>';r+='</div>';return r};
  b.innerHTML=row('Карточка',8,K,function(i){return u(i,F,'catalog')})+row('Форма',4,F,function(i){return u(K,i,'podborka')});
  document.body.appendChild(b);
- var n=document.createElement('div');n.className='km-top';n.innerHTML='<span class="km-name"></span><a href="'+u(K?0:1,F?0:1,'catalog')+'">'+(K||F?'как сейчас':'к вариантам')+'</a>';n.firstChild.textContent=(K||F)?('Карточка '+(K?K+'. ':'')+KN[K]+' · форма '+(F?F+'. ':'')+FN[F]):'Как сейчас на сайте';
+ var n=document.createElement('div');n.className='km-top';n.innerHTML='<span class="km-name"></span><a href="'+u(K?0:1,F?0:1,'catalog')+'">'+(K||F?'как сейчас':'к вариантам')+'</a>';n.firstChild.textContent=(K||F)?(KN[K]+' · форма: '+FN[F].toLowerCase()):'Как сейчас на сайте';
  b.insertBefore(n,b.firstChild);
  if(location.hash==='#podborka'){var t0=Date.now();(function go(){var t=document.querySelector('#catalog [data-tile]');if(t){t.id='podborka';setTimeout(function(){scrollTo(0,t.getBoundingClientRect().top+scrollY-90)},300)}else if(Date.now()-t0<8000)setTimeout(go,200)})()}
 }
