@@ -1,4 +1,4 @@
-<!DOCTYPE html> <html data-kv-build="20261201-111113" lang="ru"> <head><script>(function(){try{sessionStorage.setItem('catalyst:prompts:help-pop-shown','1');sessionStorage.setItem('catalyst:prompts:catalog-shown','1')}catch(e){}
+<!DOCTYPE html> <html data-kv-build="20261201-112456" lang="ru"> <head><script>(function(){try{sessionStorage.setItem('catalyst:prompts:help-pop-shown','1');sessionStorage.setItem('catalyst:prompts:catalog-shown','1')}catch(e){}
 window.ym=function(){};var M=function(m){return m&&String(m).toUpperCase()!=='GET'&&String(m).toUpperCase()!=='HEAD'};
 var F=window.fetch;window.fetch=function(u,o){if(M((o&&o.method)||(u&&u.method)))return Promise.resolve(new Response('{"ok":true,"preview":true}',{status:200,headers:{'Content-Type':'application/json'}}));return F.apply(this,arguments)};
 var X=XMLHttpRequest.prototype.open,S=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m){this.__kvb=M(m);return X.apply(this,arguments)};XMLHttpRequest.prototype.send=function(){if(this.__kvb)return;return S.apply(this,arguments)};
@@ -1877,6 +1877,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv .kv-soc a{color:#fff!important}
 .kv-map{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);line-height:0}
 .kv-map img{width:100%;height:auto;display:block}
+@media(max-width:640px){.kv-soc{gap:10px}.kv-soc a{width:46px;height:46px}.kv-soc svg{width:21px;height:21px}}
 
 /* вариант 1: крупные карточки способов связи */
 .kv1{padding:56px 0 140px}
@@ -1952,6 +1953,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv .kv-soc a{color:#fff!important}
 .kv-map{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);line-height:0}
 .kv-map img{width:100%;height:auto;display:block}
+@media(max-width:640px){.kv-soc{gap:10px}.kv-soc a{width:46px;height:46px}.kv-soc svg{width:21px;height:21px}}
 
 /* вариант 2: карта на всю ширину с карточкой контактов */
 .kv2{padding:24px 0 140px}
@@ -1972,7 +1974,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv2-lb{font:700 14px/1.2 Roboto,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:12px}
 .kv2-it p{margin:0;font-size:18px;font-weight:500}
 @media(max-width:900px){.kv2-map{height:auto}.kv2-if{position:relative;height:360px}.kv2-wrap{height:auto;display:block;padding-top:0}.kv2-card{width:auto;margin-top:-40px;position:relative;padding:28px 20px}.kv2-row{grid-template-columns:1fr;gap:28px;margin-top:56px}}
-@media(max-width:640px){.kv2{padding:8px 0 80px}.kv2-h1{font-size:32px}.kv2-tel{font-size:34px}.kv2-btns{grid-template-columns:1fr}}
+@media(max-width:640px){.kv2{padding:8px 0 80px}.kv2-h1{font-size:32px}.kv2-tel{font-size:32px}.kv2-btns{grid-template-columns:1fr}}
 </style><section class="kv kv2" id="kv-kontakty">
 <div class="kv2-map">
  <iframe class="kv2-if" src="https://yandex.ru/map-widget/v1/?ll=37.606052%2C55.740700&amp;z=16&amp;pt=37.609052,55.740700,pm2gnm" title="Офис агентства «Каталист» на Яндекс Картах" loading="eager" allowfullscreen></iframe>
@@ -2026,6 +2028,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv .kv-soc a{color:#fff!important}
 .kv-map{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);line-height:0}
 .kv-map img{width:100%;height:auto;display:block}
+@media(max-width:640px){.kv-soc{gap:10px}.kv-soc a{width:46px;height:46px}.kv-soc svg{width:21px;height:21px}}
 
 /* вариант 3: фото команды и контакты слева, форма справа */
 .kv3{padding:56px 0 140px}
@@ -2046,7 +2049,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv3-fhead p{margin:12px 0 24px;color:#333;font-size:17px}
 .kv3-r [data-cc-v1-inline]{min-height:200px}
 @media(max-width:1000px){.kv3-grid{grid-template-columns:1fr}.kv3-r{position:static}}
-@media(max-width:640px){.kv3{padding:28px 0 80px}.kv3-grid{margin-top:32px;gap:32px}.kv3-tel{font-size:36px}.kv3-btns{grid-template-columns:1fr}}
+@media(max-width:640px){.kv3{padding:28px 0 80px}.kv3-grid{margin-top:32px;gap:32px}.kv3-tel{font-size:32px}.kv3-btns{grid-template-columns:1fr}}
 </style><section class="kv kv3" id="kv-kontakty"><div class="kv-w">
 <div class="kv3-head"><h1 class="kv-h1">Контакты агентства <span class="kv-gr">«Каталист»</span></h1><p class="kv-lead">Мы на связи ежедневно с 8 до 22 часов. Ответим на все вопросы, поможем выбрать тимбилдинг, сориентируем по стоимости. Предложение с вариантами программ и ценами отправляем в течение 10 минут.</p></div>
 <div class="kv3-grid">
@@ -2096,6 +2099,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv .kv-soc a{color:#fff!important}
 .kv-map{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);line-height:0}
 .kv-map img{width:100%;height:auto;display:block}
+@media(max-width:640px){.kv-soc{gap:10px}.kv-soc a{width:46px;height:46px}.kv-soc svg{width:21px;height:21px}}
 
 /* вариант 4: минимализм, крупный телефон */
 .kv4{padding:64px 0 140px}
@@ -2113,7 +2117,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv4-s{margin:6px 0 0;color:var(--mut);font-size:16px}
 .kv4 .kv-soc{gap:10px}.kv4 .kv-soc a{width:44px;height:44px}.kv4 .kv-soc svg{width:20px;height:20px}
 @media(max-width:1100px){.kv4-phone{font-size:88px}.kv4-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.kv4{padding:28px 0 80px}.kv4-h1{font-size:34px}.kv4-phone{margin-top:40px;font-size:46px}.kv4-hours{font-size:17px}.kv4-btns{grid-template-columns:1fr;margin-top:28px}.kv4-row{grid-template-columns:1fr;gap:28px;margin-top:64px;padding-top:28px}.kv4-v{font-size:20px}}
+@media(max-width:640px){.kv4{padding:28px 0 80px}.kv4-h1{font-size:34px}.kv4-phone{margin-top:40px;font-size:40px}.kv4-hours{font-size:17px}.kv4-btns{grid-template-columns:1fr;margin-top:28px}.kv4-row{grid-template-columns:1fr;gap:28px;margin-top:64px;padding-top:28px}.kv4-v{font-size:20px}}
 </style><section class="kv kv4" id="kv-kontakty"><div class="kv-w">
 <h1 class="kv-h1 kv4-h1">Контакты агентства <span class="kv-gr">«Каталист»</span></h1>
 <p class="kv-lead kv4-lead">Мы на связи ежедневно с 8 до 22 часов. Ответим на все вопросы, поможем выбрать тимбилдинг, сориентируем по стоимости. Предложение с вариантами программ и ценами отправляем в течение 10 минут.</p>
@@ -2163,11 +2167,12 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv .kv-soc a{color:#fff!important}
 .kv-map{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);line-height:0}
 .kv-map img{width:100%;height:auto;display:block}
+@media(max-width:640px){.kv-soc{gap:10px}.kv-soc a{width:46px;height:46px}.kv-soc svg{width:21px;height:21px}}
 
 /* вариант 5: связь и дорога по шагам */
 .kv5{padding:56px 0 140px}
 .kv5-head{max-width:900px}
-.kv5-h2{margin-top:100px}
+.kv5-h2{margin-top:0!important;padding-top:100px}
 .kv5-steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;counter-reset:none}
 .kv5-st{background:var(--soft);border-radius:24px;padding:32px 28px;display:flex;flex-direction:column}
 .kv5-st p{margin:12px 0 0;color:#333;font-size:17px;line-height:1.5}
@@ -2189,7 +2194,7 @@ class="t-form__errorbox-text t-text t-text_md"> <li class="t-form__errorbox-item
 .kv5-socw{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:100px;flex-wrap:wrap}
 .kv5-h3{font-size:32px;font-weight:800}
 @media(max-width:1100px){.kv5-steps{grid-template-columns:1fr}.kv5-find{grid-template-columns:1fr}}
-@media(max-width:640px){.kv5{padding:28px 0 80px}.kv5-h2{margin-top:56px}.kv5-steps{margin-top:24px;gap:14px}.kv5-st{padding:24px 20px}.kv5-t{font-size:23px}.kv5-find{margin-top:64px;gap:28px}.kv5-addr{font-size:25px}.kv5-fb{grid-template-columns:1fr}.kv5-socw{margin-top:56px}.kv5-h3{font-size:26px}}
+@media(max-width:640px){.kv5{padding:28px 0 80px}.kv5-h2{padding-top:56px}.kv5-steps{margin-top:24px;gap:14px}.kv5-st{padding:24px 20px}.kv5-t{font-size:23px}.kv5-find{margin-top:64px;gap:28px}.kv5-addr{font-size:25px}.kv5-fb{grid-template-columns:1fr}.kv5-socw{margin-top:56px}.kv5-h3{font-size:26px}}
 </style><section class="kv kv5" id="kv-kontakty"><div class="kv-w">
 <div class="kv5-head"><h1 class="kv-h1">Контакты агентства <span class="kv-gr">«Каталист»</span></h1><p class="kv-lead">Мы на связи ежедневно с 8 до 22 часов. Ответим на все вопросы, поможем выбрать тимбилдинг, сориентируем по стоимости. Предложение с вариантами программ и ценами отправляем в течение 10 минут.</p></div>
 <h2 class="kv-h2 kv5-h2">Как с нами связаться</h2>
