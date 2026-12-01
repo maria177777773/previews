@@ -26,7 +26,7 @@ document.addEventListener('click',function(e){
 var kview=$('#kview');if(!kview)return;
 var q=new URLSearchParams(location.search),KAT=window.KAT,ST=!!KAT.k,k=ST?KAT.k:q.get('k');
 if(!k||!KAT.cats[k])return;
-var cat=KAT.cats[k],D=null,list=[],shown=0,sel={},pmin=null,pmax=null,qs='',sort='a';
+var cat=KAT.cats[k],D=null,list=[],shown=0,sel={},pmin=null,pmax=null,qs='',sort='p';
 var pre=$$('#kgrid .kc').length;
 if(!ST){var ka=$('#kall');if(ka)ka.hidden=true;kview.hidden=false;
 var h1='Аренда '+cat[1]+' для мероприятий';
@@ -51,7 +51,7 @@ function apply(keep){var any=Object.keys(sel).some(function(i){return sel[i]});
  var t=norm(qs).split(/[^a-zа-я0-9]+/).filter(Boolean).map(stem);
  list=D.items.filter(function(r){if(any&&!sel[r.s])return false;if(pmin!==null&&r.p<pmin)return false;if(pmax!==null&&r.p>pmax)return false;
   for(var j=0;j<t.length;j++){var x=t[j];if(!r.nw.some(function(w){return w.indexOf(x)===0||(x.length>=4&&w.indexOf(x)>0)}))return false;}return true;});
- list.sort(function(a,b){return sort==='a'?(a.p-b.p||(a.n<b.n?-1:1)):(b.p-a.p||(a.n<b.n?-1:1))});
+ if(sort!=='p')list.sort(function(a,b){return sort==='a'?(a.p-b.p||(a.n<b.n?-1:1)):(b.p-a.p||(a.n<b.n?-1:1))});
  if(keep&&pre&&pre<=list.length){shown=pre;tail();return;}
  shown=0;$('#kgrid').innerHTML='';more();}
 function more(){var g=$('#kgrid'),n=Math.min(PAGE,list.length-shown);
@@ -67,6 +67,6 @@ $('#kpmin').addEventListener('input',function(){pmin=num(this.value);apply();});
 $('#kpmax').addEventListener('input',function(){pmax=num(this.value);apply();});
 var qt;$('#kq').addEventListener('input',function(){var v=this.value;clearTimeout(qt);qt=setTimeout(function(){qs=v;apply();},120);});
 $('#ksort').addEventListener('change',function(){sort=this.value;apply();});
-$('#kreset').addEventListener('click',function(){sel={};pmin=pmax=null;qs='';sort='a';$$('#ksubs input').forEach(function(c){c.checked=false});$('#kpmin').value='';$('#kpmax').value='';$('#kq').value='';$('#ksort').value='a';apply();});
+$('#kreset').addEventListener('click',function(){sel={};pmin=pmax=null;qs='';sort='p';$$('#ksubs input').forEach(function(c){c.checked=false});$('#kpmin').value='';$('#kpmax').value='';$('#kq').value='';$('#ksort').value='p';apply();});
 var fo=$('#kfOpen');fo.addEventListener('click',function(){var o=$('#kside').classList.toggle('open');fo.setAttribute('aria-expanded',o);});
 })();
