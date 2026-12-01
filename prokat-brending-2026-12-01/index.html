@@ -18,7 +18,7 @@ p,li{margin:6px 0}
 .itog{background:#fff;border:2px solid var(--acc);border-radius:12px;padding:18px 22px;margin:24px 0}
 .itog b{color:var(--acc)}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.nav a{display:block;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;min-height:44px}
+.nav a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:15px;min-height:44px}
 .wrap{overflow-x:auto;margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -27,11 +27,11 @@ td.n{text-align:right;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 .src{font-size:14px;color:var(--mute)}
 a{color:var(--acc)}
-.tag{display:inline;font-size:13px;padding:1px 8px;border-radius:6px;background:#e8f3ee;color:var(--acc);}
+.tag{display:inline-block;max-width:100%;font-size:13px;padding:1px 8px;border-radius:6px;background:#e8f3ee;color:var(--acc);}
 .tag.no{background:#f4e9e6;color:#9b3b22}
 .tag.mid{background:#f5f0dc;color:#7a5b00}
 .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
 @media(max-width:640px){body{font-size:16px}h1{font-size:27px}h2{font-size:22px}.two{grid-template-columns:1fr}main{padding:24px 16px 64px}}
 td:first-child{min-width:180px}
 @media(max-width:600px){.wrap{background:none;border:0}.wrap table,.wrap tbody,.wrap tr,.wrap td{display:block;width:100%}.wrap tr:first-child{display:none}.wrap tr{background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 10px;padding:6px 0}.wrap td{border:0;padding:4px 14px;text-align:left!important;white-space:normal!important}.wrap td::before{content:attr(data-label);display:block;font-size:13px;color:var(--mute)}.wrap td[data-label=""]::before{display:none}.wrap td:first-child{font-weight:600}}
@@ -48,7 +48,7 @@ td:first-child{min-width:180px}
 <ul>
 <li>галочка «С вашим логотипом» в каждой карточке и смете;</li>
 <li>раздел «Брендинг» на сайте под поиск;</li>
-<li>тендеры: 141 закупка стендов за 2026 год, медиана 2,0 млн ₽.</li>
+<li>тендеры: 141 закупка стендов за 2026 год, медиана 2,0 млн ₽.</li>
 </ul>
 <p>Отдельный сайт под тендеры сейчас не рекомендую. Сначала раздел с кейсами на сайте проката.</p>
 </div>
@@ -68,81 +68,81 @@ td:first-child{min-width:180px}
 <div class="wrap"><table>
 <tr><th>Что</th><th>ПроИнтерактив</th><th>Арт Актив</th><th>Аренда Плюс</th></tr>
 <tr><td data-label="Что">Ролл-ап, X и L-баннер, pop-up, fold-up, промостойки</td><td data-label="ПроИнтерактив"><span class="tag">есть, с ценами</span></td><td data-label="Арт Актив"><span class="tag">есть, с ценами</span></td><td data-label="Аренда Плюс"><span class="tag">есть, с ценами</span></td></tr>
-<tr><td data-label="Что">Пресс-волл, бренд-волл</td><td data-label="ПроИнтерактив"><span class="tag">самый широкий: 17 видов</span></td><td data-label="Арт Актив"><span class="tag">есть</span></td><td data-label="Аренда Плюс"><span class="tag">«Тритикс» от 1 600 ₽</span></td></tr>
+<tr><td data-label="Что">Пресс-волл, бренд-волл</td><td data-label="ПроИнтерактив"><span class="tag">самый широкий: 17 видов</span></td><td data-label="Арт Актив"><span class="tag">есть</span></td><td data-label="Аренда Плюс"><span class="tag">«Тритикс» от 1 600 ₽</span></td></tr>
 <tr><td data-label="Что">Мобильные стенды-комплекты</td><td data-label="ПроИнтерактив"><span class="tag">есть</span></td><td data-label="Арт Актив"><span class="tag">готовые решения</span></td><td data-label="Аренда Плюс"><span class="tag">есть + калькулятор «под ключ»</span></td></tr>
-<tr><td data-label="Что">Брендирование шатров</td><td data-label="ПроИнтерактив"><span class="tag">от 2 500 ₽ за м²</span></td><td data-label="Арт Актив"><span class="tag mid">не нашли</span></td><td data-label="Аренда Плюс"><span class="tag mid">только кейсы</span></td></tr>
-<tr><td data-label="Что">Кресла-мешки, пуфы с логотипом</td><td data-label="ПроИнтерактив"><span class="tag">от 2 950 ₽</span></td><td data-label="Арт Актив"><span class="tag mid">не нашли</span></td><td data-label="Аренда Плюс"><span class="tag mid">не нашли</span></td></tr>
-<tr><td data-label="Что">Широкоформатная печать за м²</td><td data-label="ПроИнтерактив"><span class="tag mid">без цен</span></td><td data-label="Арт Актив"><span class="tag">баннер от 500 ₽, плёнка от 380 ₽, накатка от 1 500 ₽</span></td><td data-label="Аренда Плюс"><span class="tag no">нет</span></td></tr>
+<tr><td data-label="Что">Брендирование шатров</td><td data-label="ПроИнтерактив"><span class="tag">от 2 500 ₽ за м²</span></td><td data-label="Арт Актив"><span class="tag mid">не нашли</span></td><td data-label="Аренда Плюс"><span class="tag mid">только кейсы</span></td></tr>
+<tr><td data-label="Что">Кресла-мешки, пуфы с логотипом</td><td data-label="ПроИнтерактив"><span class="tag">от 2 950 ₽</span></td><td data-label="Арт Актив"><span class="tag mid">не нашли</span></td><td data-label="Аренда Плюс"><span class="tag mid">не нашли</span></td></tr>
+<tr><td data-label="Что">Широкоформатная печать за м²</td><td data-label="ПроИнтерактив"><span class="tag mid">без цен</span></td><td data-label="Арт Актив"><span class="tag">баннер от 500 ₽, плёнка от 380 ₽, накатка от 1 500 ₽</span></td><td data-label="Аренда Плюс"><span class="tag no">нет</span></td></tr>
 <tr><td data-label="Что">Застройка стенда под ключ</td><td data-label="ПроИнтерактив"><span class="tag mid">есть, цена по смете</span></td><td data-label="Арт Актив"><span class="tag mid">есть, цена по смете</span></td><td data-label="Аренда Плюс"><span class="tag mid">есть, цена по смете</span></td></tr>
 <tr><td data-label="Что">Брендирование авто, униформа, оформление конференции под ключ</td><td data-label="ПроИнтерактив"><span class="tag no">нет</span></td><td data-label="Арт Актив"><span class="tag no">нет</span></td><td data-label="Аренда Плюс"><span class="tag no">нет</span></td></tr>
 </table></div>
 <p class="src">Источник: сайты pro-interactive.ru, art-active24.ru, arenda-attrakcionov.ru, снято 01.12.2026; таблицы цен с адресами страниц в <a href="istochniki/partnery.md">файле по партнёрам</a>.</p>
-<p>Сильный готовый кейс у Аренда Плюс: брендирование промо-стенда на VK Fest, 705 000 ₽, 235 гостей.</p>
+<p>Сильный готовый кейс у Аренда Плюс: брендирование промо-стенда на VK Fest, 705 000 ₽, 235 гостей.</p>
 <p class="src">Источник: arenda-attrakcionov.ru/cases/</p>
 
 <h3>Конкуренты из выдачи Яндекса</h3>
 <p>Сняли выдачу Москвы по 15 запросам про брендинг. Лидера нет: ни один сайт не стоит в топе больше чем по 4 запросам из 15.</p>
 <div class="wrap"><table>
 <tr><th>Сайт</th><th>В топе по запросам</th><th>Как продаёт</th></tr>
-<tr><td data-label="Сайт">mosstand.ru</td><td data-label="В топе по запросам" class="n">4 из 15</td><td data-label="Как продаёт">Прайс-таблица «конструкция + печать отдельно», «за 24 часа». Минимальный заказ 50 000 ₽</td></tr>
+<tr><td data-label="Сайт">mosstand.ru</td><td data-label="В топе по запросам" class="n">4 из 15</td><td data-label="Как продаёт">Прайс-таблица «конструкция + печать отдельно», «за 24 часа». Минимальный заказ 50 000 ₽</td></tr>
 <tr><td data-label="Сайт">white-project.ru</td><td data-label="В топе по запросам" class="n">3 из 15</td><td data-label="Как продаёт">Полный цикл, свой парк мебели. Цены почти везде «по запросу»</td></tr>
 <tr><td data-label="Сайт">prokat-i-arenda.ru</td><td data-label="В топе по запросам" class="n">3 из 15</td><td data-label="Как продаёт">Прокат: пакет «каркас, полотно, монтаж» одной ценой, бесплатный макет</td></tr>
 <tr><td data-label="Сайт">rpktvoybrand.ru</td><td data-label="В топе по запросам" class="n">3 из 15</td><td data-label="Как продаёт">Квиз из 6 вопросов, кейсы с размерами и датой</td></tr>
 <tr><td data-label="Сайт">universtand.ru</td><td data-label="В топе по запросам" class="n">3 из 15</td><td data-label="Как продаёт">Аренда и печать по материалам, скидки на тираж</td></tr>
-<tr><td data-label="Сайт">party2go.ru</td><td data-label="В топе по запросам" class="n">0 из 15</td><td data-label="Как продаёт">Прокат: галочка «Брендирование» в карточке, 10 000-45 000 ₽</td></tr>
+<tr><td data-label="Сайт">party2go.ru</td><td data-label="В топе по запросам" class="n">0 из 15</td><td data-label="Как продаёт">Прокат: галочка «Брендирование» в карточке, 10 000-45 000 ₽</td></tr>
 </table></div>
 <p class="src">Источник: выдача Яндекса Москва через XMLRiver, 01.12.2026; подробно в <a href="istochniki/konkurenty.md">файле по конкурентам</a>.</p>
 
 <h3>Цены рынка по типовым позициям</h3>
 <div class="wrap"><table>
 <tr><th>Позиция</th><th>от</th><th>медиана</th><th>до</th></tr>
-<tr><td data-label="Позиция">Пресс-волл 3×2, аренда с печатью</td><td data-label="от" class="n">6 800 ₽</td><td data-label="медиана" class="n">6 950 ₽</td><td data-label="до" class="n">10 500 ₽</td></tr>
-<tr><td data-label="Позиция">Пресс-волл 3×2, изготовление</td><td data-label="от" class="n">10 400 ₽</td><td data-label="медиана" class="n">12 000 ₽</td><td data-label="до" class="n">13 200 ₽</td></tr>
-<tr><td data-label="Позиция">Промостойка, изготовление</td><td data-label="от" class="n">14 000 ₽</td><td data-label="медиана" class="n">28 000 ₽</td><td data-label="до" class="n">57 000 ₽</td></tr>
-<tr><td data-label="Позиция">Стенд pop-up, аренда в день</td><td data-label="от" class="n">10 000 ₽</td><td data-label="медиана" class="n">13 300 ₽</td><td data-label="до" class="n">25 400 ₽</td></tr>
-<tr><td data-label="Позиция">Фотозона с логотипом, допуслуга</td><td data-label="от" class="n">10 000 ₽</td><td data-label="медиана" class="n">30 000 ₽</td><td data-label="до" class="n">45 000 ₽</td></tr>
-<tr><td data-label="Позиция">Застройка мобильного стенда за м²</td><td data-label="от" class="n">15 278 ₽</td><td data-label="медиана" class="n">31 875 ₽</td><td data-label="до" class="n">51 611 ₽</td></tr>
-<tr><td data-label="Позиция">Оклейка и печать за м²</td><td data-label="от" class="n">350 ₽</td><td data-label="медиана" class="n">600 ₽</td><td data-label="до" class="n">1 500 ₽</td></tr>
+<tr><td data-label="Позиция">Пресс-волл 3×2, аренда с печатью</td><td data-label="от" class="n">6 800 ₽</td><td data-label="медиана" class="n">6 950 ₽</td><td data-label="до" class="n">10 500 ₽</td></tr>
+<tr><td data-label="Позиция">Пресс-волл 3×2, изготовление</td><td data-label="от" class="n">10 400 ₽</td><td data-label="медиана" class="n">12 000 ₽</td><td data-label="до" class="n">13 200 ₽</td></tr>
+<tr><td data-label="Позиция">Промостойка, изготовление</td><td data-label="от" class="n">14 000 ₽</td><td data-label="медиана" class="n">28 000 ₽</td><td data-label="до" class="n">57 000 ₽</td></tr>
+<tr><td data-label="Позиция">Стенд pop-up, аренда в день</td><td data-label="от" class="n">10 000 ₽</td><td data-label="медиана" class="n">13 300 ₽</td><td data-label="до" class="n">25 400 ₽</td></tr>
+<tr><td data-label="Позиция">Фотозона с логотипом, допуслуга</td><td data-label="от" class="n">10 000 ₽</td><td data-label="медиана" class="n">30 000 ₽</td><td data-label="до" class="n">45 000 ₽</td></tr>
+<tr><td data-label="Позиция">Застройка мобильного стенда за м²</td><td data-label="от" class="n">15 278 ₽</td><td data-label="медиана" class="n">31 875 ₽</td><td data-label="до" class="n">51 611 ₽</td></tr>
+<tr><td data-label="Позиция">Оклейка и печать за м²</td><td data-label="от" class="n">350 ₽</td><td data-label="медиана" class="n">600 ₽</td><td data-label="до" class="n">1 500 ₽</td></tr>
 </table></div>
 <p class="src">Источник: mosstand.ru, universtand.ru, prokat-i-arenda.ru, rpktvoybrand.ru, party2go.ru, 01.12.2026. Медианы посчитаны по найденным ценам.</p>
 <p><b>Свободная ниша:</b> шатёр 3×3 с логотипом как готовая позиция с ценой. Ни у одного из шести конкурентов его нет, у ПроИнтерактив есть цена за м².</p>
 
-<h2 id="p2">2. Спрос</h2>
+<h2 id="p2">2. Спрос и тендеры</h2>
 
 <h3>Вордстат: ищут товар, а не «брендирование»</h3>
 <div class="wrap"><table>
 <tr><th>Что ищут</th><th>Москва в месяц</th><th>Россия в месяц</th><th>Чей спрос</th></tr>
-<tr><td data-label="Что ищут">ролл-ап</td><td data-label="Москва в месяц" class="n">2 358</td><td data-label="Россия в месяц" class="n">10 479</td><td data-label="Чей спрос"><span class="tag mid">в основном покупка, аренду ищут 2 раза в месяц</span></td></tr>
-<tr><td data-label="Что ищут">пресс-волл</td><td data-label="Москва в месяц" class="n">1 784</td><td data-label="Россия в месяц" class="n">6 000</td><td data-label="Чей спрос"><span class="tag mid">в основном покупка, аренду ищут 43 раза в месяц</span></td></tr>
-<tr><td data-label="Что ищут">выставочный стенд</td><td data-label="Москва в месяц" class="n">3 154</td><td data-label="Россия в месяц" class="n">10 086</td><td data-label="Чей спрос"><span class="tag mid">наш и покупка у производителей</span></td></tr>
+<tr><td data-label="Что ищут">ролл-ап</td><td data-label="Москва в месяц" class="n">2 358</td><td data-label="Россия в месяц" class="n">10 479</td><td data-label="Чей спрос"><span class="tag mid">в основном покупка, аренду ищут 2 раза в месяц</span></td></tr>
+<tr><td data-label="Что ищут">пресс-волл</td><td data-label="Москва в месяц" class="n">1 784</td><td data-label="Россия в месяц" class="n">6 000</td><td data-label="Чей спрос"><span class="tag mid">в основном покупка, аренду ищут 43 раза в месяц</span></td></tr>
+<tr><td data-label="Что ищут">выставочный стенд</td><td data-label="Москва в месяц" class="n">3 154</td><td data-label="Россия в месяц" class="n">10 086</td><td data-label="Чей спрос"><span class="tag mid">наш и покупка у производителей</span></td></tr>
 <tr><td data-label="Что ищут">застройка выставочных стендов</td><td data-label="Москва в месяц" class="n">300</td><td data-label="Россия в месяц" class="n">628</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
-<tr><td data-label="Что ищут">аренда фотозоны</td><td data-label="Москва в месяц" class="n">866</td><td data-label="Россия в месяц" class="n">3 252</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
-<tr><td data-label="Что ищут">шатёр для мероприятия</td><td data-label="Москва в месяц" class="n">322</td><td data-label="Россия в месяц" class="n">1 775</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
+<tr><td data-label="Что ищут">аренда фотозоны</td><td data-label="Москва в месяц" class="n">866</td><td data-label="Россия в месяц" class="n">3 252</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
+<tr><td data-label="Что ищут">шатёр для мероприятия</td><td data-label="Москва в месяц" class="n">322</td><td data-label="Россия в месяц" class="n">1 775</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
 <tr><td data-label="Что ищут">оформление мероприятий москва</td><td data-label="Москва в месяц" class="n">91</td><td data-label="Россия в месяц" class="n">152</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
 <tr><td data-label="Что ищут">брендирование мероприятия</td><td data-label="Москва в месяц" class="n">33</td><td data-label="Россия в месяц" class="n">119</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
 <tr><td data-label="Что ищут">фотозона с логотипом</td><td data-label="Москва в месяц" class="n">16</td><td data-label="Россия в месяц" class="n">99</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
 <tr><td data-label="Что ищут">шатёр с логотипом</td><td data-label="Москва в месяц" class="n">5</td><td data-label="Россия в месяц" class="n">16</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
 <tr><td data-label="Что ищут">брендирование мебели</td><td data-label="Москва в месяц" class="n">5</td><td data-label="Россия в месяц" class="n">32</td><td data-label="Чей спрос"><span class="tag">наш</span></td></tr>
-<tr><td data-label="Что ищут">брендирование авто</td><td data-label="Москва в месяц" class="n">296</td><td data-label="Россия в месяц" class="n">1 514</td><td data-label="Чей спрос"><span class="tag no">чужой: такси, оклейка</span></td></tr>
-<tr><td data-label="Что ищут">широкоформатная печать</td><td data-label="Москва в месяц" class="n">3 342</td><td data-label="Россия в месяц" class="n">10 558</td><td data-label="Чей спрос"><span class="tag no">чужой: типографии</span></td></tr>
-<tr><td data-label="Что ищут">брендирование (без уточнения)</td><td data-label="Москва в месяц" class="n">5 469</td><td data-label="Россия в месяц" class="n">25 829</td><td data-label="Чей спрос"><span class="tag no">чужой: фирменный стиль</span></td></tr>
+<tr><td data-label="Что ищут">брендирование авто</td><td data-label="Москва в месяц" class="n">296</td><td data-label="Россия в месяц" class="n">1 514</td><td data-label="Чей спрос"><span class="tag no">чужой: такси, оклейка</span></td></tr>
+<tr><td data-label="Что ищут">широкоформатная печать</td><td data-label="Москва в месяц" class="n">3 342</td><td data-label="Россия в месяц" class="n">10 558</td><td data-label="Чей спрос"><span class="tag no">чужой: типографии</span></td></tr>
+<tr><td data-label="Что ищут">брендирование (без уточнения)</td><td data-label="Москва в месяц" class="n">5 469</td><td data-label="Россия в месяц" class="n">25 829</td><td data-label="Чей спрос"><span class="tag no">чужой: фирменный стиль</span></td></tr>
 </table></div>
 <p class="src">Источник: Вордстат через XMLRiver, 01.12.2026, регионы Москва (213) и Россия (225), 194 фразы; полная таблица в <a href="istochniki/vordstat.md">файле по спросу</a>. Это снимок одного месяца, сезонность по нему не видна.</p>
 <p>Вывод: отдельная страница нужна там, где ищут товар (стенды, пресс-волл, ролл-ап). Брендирование шатров, мебели и арок даём блоком и галочкой в карточке.</p>
 
 <h3>Тендеры: главные деньги в стендах</h3>
 <div class="two">
-<div class="box"><b>141 закупка</b> стендов и оформления мероприятий за 2026 год с ценой от 50 000 ₽</div>
-<div class="box"><b>2,0 млн ₽</b> медиана начальной цены. Половина закупок от 0,46 до 6,0 млн ₽</div>
+<div class="box"><b>141 закупка</b> стендов и оформления мероприятий за 2026 год с ценой от 50 000 ₽</div>
+<div class="box"><b>2,0 млн ₽</b> медиана начальной цены. Половина закупок от 0,46 до 6,0 млн ₽</div>
 <div class="box"><b>~15 в месяц</b> по одному запросу «застройка выставочного стенда»: 161 за 11 месяцев (прикидка)</div>
-<div class="box"><b>29% в Москве</b>: 41 из 139 закупок с указанным регионом, медиана в Москве 3,9 млн ₽</div>
+<div class="box"><b>29% в Москве</b>: 41 из 139 закупок с указанным регионом, медиана в Москве 3,9 млн ₽</div>
 </div>
 <ul>
 <li>По законам: 223-ФЗ 84, 44-ФЗ 28, коммерческие 29.</li>
-<li>Половина выборки из 40 карточек куплена у единственного поставщика. Медиана у них 0,9 млн ₽, у остальных 3,4 млн ₽.</li>
+<li>Половина выборки из 40 карточек куплена у единственного поставщика. Медиана у них 0,9 млн ₽, у остальных 3,4 млн ₽.</li>
 <li>Устойчивого сезонного пика нет: от 7 до 21 тендера в месяц.</li>
 <li>Коммерческие закупки на b2b-center.ru: «застройка стенда» 252, «брендирование» 764, «оформление мероприятия» 604, все в архиве.</li>
-<li>Для масштаба: стенд «Образование и карьера» в Гостином дворе, который уже делал ПроИнтерактив, стоил 2 477 876 ₽. Это близко к медиане рынка.</li>
+<li>Для масштаба: стенд «Образование и карьера» в Гостином дворе, который уже делал ПроИнтерактив, стоил 2 477 876 ₽. Это близко к медиане рынка.</li>
 </ul>
 <p class="src">Источник: rostender.info, b2b-center.ru, tenderguru.ru, выдача на 01.12.2026; таблица 40 закупок со ссылками в <a href="istochniki/tendery.md">файле по тендерам</a>. Счёт по открытым агрегаторам, а не по всему рынку.</p>
 
@@ -165,7 +165,7 @@ td:first-child{min-width:180px}
 <ul>
 <li><b>Меню:</b> пункт «Брендинг» верхнего уровня, рядом с «Выставки и конференции».</li>
 <li><b>Главная:</b> плитка «С вашим логотипом» в ряду разделов и полоса «Логотип на любом оборудовании».</li>
-<li><b>Карточки:</b> галочка «Брендирование» с ценой «от» в шатрах, фотозонах, кресла-мешках, стойках, надувных арках. Цены: шатёр от 2 500 ₽ за м², кресло-мешок от 2 950 ₽.</li>
+<li><b>Карточки:</b> галочка «Брендирование» с ценой «от» в шатрах, фотозонах, кресла-мешках, стойках, надувных арках. Цены: шатёр от 2 500 ₽ за м², кресло-мешок от 2 950 ₽.</li>
 <li><b>Смета и наборы:</b> строка «Добавить логотип» в смете и в каждом наборе. Так брендинг продаётся тем, кто пришёл за арендой.</li>
 <li><b>Шатры:</b> позиция «Шатёр 3×3 с логотипом» с готовой ценой. Такой нет ни у одного конкурента.</li>
 <li><b>Фид Яндекс Товаров:</b> ролл-апы, пресс-воллы, мобильные стенды, промостойки с ценами «от».</li>
@@ -178,11 +178,11 @@ td:first-child{min-width:180px}
 <tr><th></th><th>Минимум, рекомендую</th><th>База, после 4 недель</th><th>Максимум, не рекомендую</th></tr>
 <tr><td data-label="">Кампании</td><td data-label="Минимум, рекомендую">Поиск: аренда стендов, фотозона с логотипом, брендирование мероприятия, шатры с логотипом</td><td data-label="База, после 4 недель">+ застройка стендов, + товарная по фиду</td><td data-label="Максимум, не рекомендую">+ ролл-апы и пресс-воллы на печать, + РСЯ по сегментам</td></tr>
 <tr><td data-label="">Клики в месяц</td><td data-label="Минимум, рекомендую" class="n">82</td><td data-label="База, после 4 недель" class="n">126</td><td data-label="Максимум, не рекомендую" class="n">211</td></tr>
-<tr><td data-label="">Расход в месяц с НДС</td><td data-label="Минимум, рекомендую" class="n">10 682 ₽</td><td data-label="База, после 4 недель" class="n">30 657 ₽</td><td data-label="Максимум, не рекомендую" class="n">85 976 ₽</td></tr>
-<tr><td data-label="">Доля от 150 000 ₽</td><td data-label="Минимум, рекомендую" class="n">7%</td><td data-label="База, после 4 недель" class="n">20%</td><td data-label="Максимум, не рекомендую" class="n">57%</td></tr>
+<tr><td data-label="">Расход в месяц с НДС</td><td data-label="Минимум, рекомендую" class="n">10 682 ₽</td><td data-label="База, после 4 недель" class="n">30 657 ₽</td><td data-label="Максимум, не рекомендую" class="n">85 976 ₽</td></tr>
+<tr><td data-label="">Доля от рекламного бюджета проката 150 000 ₽</td><td data-label="Минимум, рекомендую" class="n">7%</td><td data-label="База, после 4 недель" class="n">20%</td><td data-label="Максимум, не рекомендую" class="n">57%</td></tr>
 <tr><td data-label="">Обращения в месяц</td><td data-label="Минимум, рекомендую" class="n">1,6</td><td data-label="База, после 4 недель" class="n">3,2</td><td data-label="Максимум, не рекомендую" class="n">6,3</td></tr>
-<tr><td data-label="">Итог после рекламы при 70% сделок и марже 50%</td><td data-label="Минимум, рекомендую" class="n">+12 234 ₽</td><td data-label="База, после 4 недель" class="n">+12 887 ₽</td><td data-label="Максимум, не рекомендую" class="n">−20 335 ₽</td></tr>
-<tr><td data-label="">Итог при 20% сделок</td><td data-label="Минимум, рекомендую" class="n">−4 135 ₽</td><td data-label="База, после 4 недель" class="n">−18 216 ₽</td><td data-label="Максимум, не рекомендую" class="n">−67 222 ₽</td></tr>
+<tr><td data-label="">Итог после рекламы при 70% сделок и марже 50%</td><td data-label="Минимум, рекомендую" class="n">+12 234 ₽</td><td data-label="База, после 4 недель" class="n">+12 887 ₽</td><td data-label="Максимум, не рекомендую" class="n">−20 335 ₽</td></tr>
+<tr><td data-label="">Итог при 20% сделок</td><td data-label="Минимум, рекомендую" class="n">−4 135 ₽</td><td data-label="База, после 4 недель" class="n">−18 216 ₽</td><td data-label="Максимум, не рекомендую" class="n">−67 222 ₽</td></tr>
 </table></div>
 <p class="src">Клики и цена клика: прогноз бюджета Директа, Москва и область, 01.12.2026. 70% сделок с обращения: твоя оценка конверсии ниши, мы её не проверяли. Конверсия сайта 2-3%, маржа 50% и средние чеки: допущения. 20% сделок: из консилиума проката 28.11. Кампании, минус-слова, 14 объявлений и пороги остановки в <a href="istochniki/reklama.md">файле по рекламе</a>.</p>
 <ul>
@@ -195,7 +195,7 @@ td:first-child{min-width:180px}
 <div class="two">
 <div class="box"><b>За</b>
 <ul>
-<li>Деньги в тендерах: медиана 2,0 млн ₽ против чека 30-47 тыс. ₽ на поиске.</li>
+<li>Деньги в тендерах: медиана 2,0 млн ₽ против чека 30-47 тыс. ₽ на поиске.</li>
 <li>На отборе заказчик смотрит портфолио. Узкий сайт «застройка стендов» с кейсами выглядит профильнее, чем прокат стульев.</li>
 <li>Свой запрос «застройка выставочных стендов»: 300 в месяц по Москве.</li>
 </ul></div>
@@ -207,7 +207,7 @@ td:first-child{min-width:180px}
 <li>Второй сайт = вторая поддержка и отдельный бюджет. Рекламы на стенды хватает на 41-85 кликов в месяц.</li>
 </ul></div>
 </div>
-<p class="src">Источник: медиана тендеров и 300 запросов в месяц: раздел 2; чеки 30-47 тыс. ₽ и 41-85 кликов на стенды: <a href="istochniki/reklama.md">файл по рекламе</a>; профильные сайты: выдача Яндекса Москва, 01.12.2026, <a href="istochniki/konkurenty.md">файл по конкурентам</a>.</p>
+<p class="src">Источник: медиана тендеров и 300 запросов в месяц: раздел 2; чеки 30-47 тыс. ₽ и 41-85 кликов на стенды: <a href="istochniki/reklama.md">файл по рекламе</a>; профильные сайты: выдача Яндекса Москва, 01.12.2026, <a href="istochniki/konkurenty.md">файл по конкурентам</a>.</p>
 <div class="itog">
 <p><b>Рекомендация:</b> отдельный сайт сейчас не делать. Вместо него:</p>
 <ol>
