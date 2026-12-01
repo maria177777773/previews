@@ -1,0 +1,6 @@
+.t-store.cat-done{padding:0!important;min-height:0!important;}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;max-width:1180px;margin:0 auto;padding:24px 20px;}
+.cat-card{display:block;background:#fff;border:1px solid #eceef1;border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .18s ease,border-color .18s ease;}
+.cat-card:hover{transform:translateY(-4px);border-color:#14cc67;}
+.cat-card__img{width:100%;aspect-ratio:3/2;background-size:cover;background-position:center;background-color:#f2f4f9;}
+.cat-card__t{padding:15px 17px 18px;font-family:'TTCommonsPro','TT Commons Pro',Arial,sans-serif;font-weight:600;font-size:17px;line-height:1.25;color:#1a1a1a;}
