@@ -55,9 +55,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
+   "../shared/img/i/c0f1753a-2.jpg",
    "../shared/img/i/c0f1753a-5.jpg",
    "../shared/img/i/c0f1753a-1.jpg",
-   "../shared/img/i/c0f1753a-2.jpg",
    "../shared/img/i/c0f1753a-3.jpg",
    "../shared/img/i/c0f1753a-4.jpg"
   ],
@@ -117,8 +117,8 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/3459582e-1.jpg",
    "../shared/img/i/3459582e-2.jpg",
+   "../shared/img/i/3459582e-1.jpg",
    "../shared/img/i/3459582e-3.jpg",
    "../shared/img/i/3459582e-4.jpg",
    "../shared/img/i/3459582e-5.jpg"

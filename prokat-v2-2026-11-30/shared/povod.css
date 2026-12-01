@@ -104,8 +104,5 @@ input[type=tel]{padding-left:52px!important;background:#fff url("data:image/svg+
 /* pravki5: в .fld флажок свой */
 .fld input[type=tel]{padding-left:0!important;background:none!important}
 
-/* pravki5: ks-f cover */
-@media(min-width:900px){.ks-f{height:100%!important;aspect-ratio:auto!important;align-self:stretch!important}}
-
 /* pravki5: ly 4 */
 @media(min-width:1100px){.ly-grid:has(> .ly:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
