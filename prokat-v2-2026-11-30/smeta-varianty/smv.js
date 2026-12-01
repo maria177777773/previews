@@ -240,7 +240,7 @@ function naboryH(){var cn=curNabor();
    return '<article class="sm-n'+(t===1?' sm-n-mid':'')+'"><div class="sm-ni"><img src="'+(it.foto[1]||it.foto[0])+'" alt="'+esc(it.name)+'" loading="lazy" width="400" height="300"><span class="sm-nt">'+nb.tier+'</span></div>'+
    '<div class="sm-nbd"><h3 class="sm-nn">'+esc(nb.name)+'</h3><p class="sm-np">от '+fmt(nb.sum)+' ₽</p><p class="sm-ng">≈ '+fmt(nb.sum/(S.g||1))+' ₽ на гостя</p>'+
    '<ul class="sm-nl">'+shown.map(function(r){return '<li>'+esc(r.it.name)+(r.q>1?' <b>× '+r.q+'</b>':'')+'</li>';}).join('')+'</ul>'+
-   '<details class="sm-nd"><summary>Весь состав и цены</summary><ul>'+nb.L.map(function(r){return '<li><span>'+esc(r.it.name)+' × '+r.q+(r.it.lyudi?' '+r.it.per:'')+'</span><b>'+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽')+'</b></li>';}).join('')+(nb.d.mebel20?'<li><span>Скидка 20% на мебель при аренде шатра</span><b>−'+fmt(nb.d.mebel20)+' ₽</b></li>':'')+(nb.d.obedy?'<li><span>Обеды для персонала</span><b>за наш счёт</b></li>':'')+'</ul></details>'+
+   '<details class="sm-nd"><summary>Весь состав и цены</summary><ul>'+nb.L.map(function(r){var it=r.it;return '<li class="sm-ndl">'+(it.lyudi?'<span class="sm-ndb"><span class="sm-ndt sm-ndt-ic">'+(IC[it.ic]||'')+'</span><span class="sm-ndn">'+esc(it.name)+' × '+r.q+' '+it.per+'</span></span>':'<button type="button" class="sm-ndb" data-open="'+esc(it.id)+'" aria-label="Открыть: '+esc(it.name)+'"><span class="sm-ndt">'+(it.foto&&it.foto[0]?'<img src="'+it.foto[0]+'" alt="" loading="lazy" width="72" height="72">':'')+'</span><span class="sm-ndn">'+esc(it.name)+' × '+r.q+'</span></button>')+'<b>'+(r.it.lyudi&&!r.it.rate?'по запросу':fmt(lineSum(r.it,r.q))+' ₽')+'</b></li>';}).join('')+(nb.d.mebel20?'<li><span>Скидка 20% на мебель при аренде шатра</span><b>−'+fmt(nb.d.mebel20)+' ₽</b></li>':'')+(nb.d.obedy?'<li><span>Обеды для персонала</span><b>за наш счёт</b></li>':'')+'</ul></details>'+
    '<button type="button" class="btn '+(on?'btn-line':'btn-red')+' sm-take" data-take="'+t+'">'+(on?'Набор в смете':'Взять набор')+'</button></div></article>';}).join('')+'</div>';
 }
 function gridH(){var l=pool(S.tab),k=S.shown[S.tab]||3;
@@ -263,9 +263,9 @@ function tiersH(){var cn=curNabor();
 }
 
 /* ---------- сводка справа ---------- */
-function rowH(r){var it=r.it,th=it.lyudi?'<span class="sm-rth sm-rth-ic">'+IC[it.ic]+'</span>':(it.foto&&it.foto[0]?'<img class="sm-rth" src="'+it.foto[0]+'" alt="" loading="lazy" width="40" height="40">':'<span class="sm-rth"></span>');
+function rowH(r){var it=r.it,th=it.lyudi?'<span class="sm-rth sm-rth-ic">'+IC[it.ic]+'</span>':(it.foto&&it.foto[0]?'<button type="button" class="sm-rthb" data-open="'+esc(it.id)+'" aria-label="Открыть: '+esc(it.name)+'"><img class="sm-rth" src="'+it.foto[0]+'" alt="" loading="lazy" width="64" height="64"></button>':'<span class="sm-rth"></span>');
  var unit=it.lyudi?(it.rate?fmt(it.rate)+' ₽ за '+it.unit:'по запросу'):fmt(it.price)+' ₽ за сутки';
- return '<li class="sv-r">'+th+'<div class="sv-rn"><span>'+esc(it.name)+'</span><small>'+unit+'</small><div class="sv-rq">'+qtyH(it.id,r.q)+'<b>'+(it.lyudi&&!it.rate?'':fmt(lineSum(it,r.q))+' ₽')+'</b></div></div><button type="button" class="sm-rx" data-x="'+esc(it.id)+'" aria-label="Убрать: '+esc(it.name)+'">'+IC.x+'</button></li>';}
+ return '<li class="sv-r">'+th+'<div class="sv-rn"><span'+(it.lyudi?'':' class="sm-rnl" data-open="'+esc(it.id)+'"')+'>'+esc(it.name)+'</span><small>'+unit+'</small><div class="sv-rq">'+qtyH(it.id,r.q)+'<b>'+(it.lyudi&&!it.rate?'':fmt(lineSum(it,r.q))+' ₽')+'</b></div></div><button type="button" class="sm-rx" data-x="'+esc(it.id)+'" aria-label="Убрать: '+esc(it.name)+'">'+IC.x+'</button></li>';}
 function asideH(){
  var a=cartLines(),tot=totalOf(a),g=S.g,nb=curNabor(),groups={},order=[],ks=CATS.map(function(c){return c.k;});
  a.forEach(function(r){var k=catOf(r.it);if(!groups[k]){groups[k]=[];order.push(k);}groups[k].push(r);});
