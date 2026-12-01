@@ -11,6 +11,7 @@
 .bar a{flex:0 0 auto;margin-left:auto;color:#9be7bd;font-size:15px;white-space:nowrap}
 .sep{flex:0 0 1px;height:28px;background:#3a3b3f;margin:0 6px}
 iframe{position:fixed;left:0;right:0;top:64px;bottom:0;width:100%;height:calc(100% - 64px);border:0;background:#fff}
+@media (max-width:700px){.bar{height:112px;flex-wrap:wrap;align-content:center;gap:8px;padding:0 10px;overflow:visible}.bar b,.sep{display:none}.bar button{width:auto;flex:1 1 calc(33% - 8px);height:44px;font-size:14px}.bar a{margin:0;flex:1 1 calc(33% - 8px);text-align:center;font-size:14px}iframe{top:112px;height:calc(100% - 112px)}}
 </style></head><body>
 <div class="bar" role="toolbar" aria-label="Переключатель вариантов">
 <b>Русский стиль</b>
