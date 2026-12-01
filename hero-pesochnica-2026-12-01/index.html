@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Песочница первого экрана главной</title>
+<link rel="icon" href="https://catalystrussia.ru/favicon.ico">
+<style>
+@font-face{font-family:Roboto;src:url("fonts/roboto-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Roboto;src:url("fonts/roboto-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e9e9e4;font:400 15px/1.35 Roboto,Arial,sans-serif;color:#141414}
+.bar{position:sticky;top:0;z-index:20;background:#141414;color:#fff;padding:10px 16px 10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ttl{font-weight:700;font-size:17px;margin-right:10px;white-space:nowrap}
+.grp{display:inline-flex;gap:6px;flex-wrap:wrap}
+.btn{height:40px;min-width:150px;padding:0 14px;border-radius:20px;border:1.5px solid #4a4a46;background:#232321;color:#fff;font:500 15px/1 Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#8d8d86}
+.btn[aria-pressed="true"]{background:#0aba59;border-color:#0aba59;color:#fff}
+.btn.main{background:#ffdf4a;border-color:#ffdf4a;color:#141414;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{margin:8px 0 0;color:#d6d6d0;font-size:14px;line-height:1.45;max-width:1200px}
+.hint b{color:#fff}
+.stagewrap{overflow:auto;padding:0;display:flex;justify-content:flex-start}
+.stagewrap.m{justify-content:center;padding:18px 8px 40px}
+iframe{display:block;border:0;background:#fff;flex:none}
+.stagewrap.m iframe{border-radius:28px;box-shadow:0 0 0 10px #141414,0 18px 50px rgba(0,0,0,.25)}
+.panel{position:fixed;right:18px;bottom:18px;z-index:30;width:330px;max-width:calc(100vw - 24px);max-height:calc(100vh - 150px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.28);padding:14px 16px 16px}
+.panel h2{font-size:17px;margin:0 0 10px;padding-right:110px;font-weight:700}
+.panel .fold{position:absolute;right:12px;top:10px;height:32px;min-width:100px;border-radius:16px;border:1.5px solid #d7d7d0;background:#fff;font:500 14px/1 Roboto,Arial,sans-serif;cursor:pointer}
+.panel.folded{width:auto}
+.panel.folded .body{display:none}
+.panel.folded h2{margin:0}
+.muted{color:#5f5f5a;font-size:14px}
+.ctl{margin:12px 0 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:4px}
+.ctl output{font-variant-numeric:tabular-nums;color:#5f5f5a}
+.ctl input[type=range]{width:100%;accent-color:#0aba59;height:24px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pbtn{height:40px;border-radius:20px;border:1.5px solid #d7d7d0;background:#fff;font:500 14px/1 Roboto,Arial,sans-serif;cursor:pointer;color:#141414}
+.pbtn:hover{border-color:#141414}
+.pbtn.red{border-color:#f0b7b5;color:#b3261e}
+.gone{margin-top:14px;border-top:1px solid #ececE6;padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{height:34px;border-radius:17px;border:1.5px solid #d7d7d0;background:#f6f6f1;padding:0 12px;font:500 13px/1 Roboto,Arial,sans-serif;cursor:pointer}
+.note{font-size:13px;color:#5f5f5a;margin-top:6px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.card{background:#fff;border-radius:16px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card input,.card textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid #d7d7d0;border-radius:10px;padding:10px}
+.card textarea{height:260px;resize:vertical}
+.card .pbtns{grid-template-columns:repeat(2,minmax(0,220px))}
+.toast{position:fixed;left:50%;top:120px;transform:translateX(-50%);background:#0aba59;color:#fff;padding:10px 18px;border-radius:20px;font-weight:500;z-index:60;display:none}
+.loading{position:absolute;left:0;right:0;top:0;padding:40px;text-align:center;color:#5f5f5a}
+@media (max-width:760px){
+ .bar{padding:8px 10px}
+ .ttl{width:100%;font-size:16px}
+ .btn{min-width:0;flex:1 1 calc(50% - 6px);height:38px;font-size:14px;padding:0 8px}
+ .grp{width:100%}
+ .hint{font-size:13px}
+ .stagewrap.m{padding:10px 0 120px}
+ .stagewrap.m iframe{border-radius:0;box-shadow:none}
+ .panel{left:8px;right:8px;bottom:8px;width:auto;max-height:55vh}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+ <div class="row">
+  <span class="ttl">Песочница первого экрана</span>
+  <span class="grp" role="group" aria-label="Ширина экрана">
+   <button class="btn" type="button" id="m-d" aria-pressed="true">Компьютер 1440</button>
+   <button class="btn" type="button" id="m-m" aria-pressed="false">Телефон 390</button>
+  </span>
+  <span class="grp">
+   <button class="btn" type="button" id="b-edit" aria-pressed="true">Режим правки</button>
+   <button class="btn" type="button" id="b-undo" disabled>Отменить шаг</button>
+   <button class="btn" type="button" id="b-back">Вернуть всё</button>
+   <button class="btn" type="button" id="b-reset">Как на сайте</button>
+   <button class="btn main" type="button" id="b-save">Сохранить вариант</button>
+  </span>
+ </div>
+ <p class="hint"><b>Тяните мышью</b> кнопки, фото, наклейки и надписи. <b>Нажмите</b> на надпись: справа появятся ползунки размера, толщины и интервала, а у картинки ползунок ширины. <b>Красный крестик</b> убирает надпись, «Вернуть всё» возвращает убранное, «Отменить шаг» отменяет последнее действие. Готово: «Сохранить вариант», ссылка скопируется, пришлите её мне.</p>
+</div>
+<div class="stagewrap" id="wrap"><div class="loading" id="loading">Загружаю копию главной…</div><iframe id="stage" title="Копия первого экрана главной" src="about:blank"></iframe></div>
+
+<aside class="panel" id="panel" aria-live="polite">
+ <button class="fold" type="button" id="p-fold">Свернуть</button>
+ <h2 id="p-title">Выберите элемент</h2>
+ <div class="body" id="p-body">
+  <p class="muted" id="p-empty">Нажмите на надпись, кнопку или картинку на экране слева.</p>
+  <div id="p-ctls"></div>
+  <div class="gone" id="p-gone" hidden><div class="muted">Убрано с экрана, нажмите, чтобы вернуть:</div><div class="chips" id="p-chips"></div></div>
+ </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="card">
+  <h3 id="mt">Вариант сохранён</h3>
+  <p class="muted" id="m-copied">Ссылка и настройки скопированы. Пришлите ссылку в чат.</p>
+  <p style="margin:12px 0 4px;font-weight:500">Ссылка на этот вариант</p>
+  <input id="m-link" readonly>
+  <p style="margin:14px 0 4px;font-weight:500">Настройки для переноса на сайт</p>
+  <textarea id="m-json" readonly></textarea>
+  <div class="pbtns"><button class="pbtn" type="button" id="m-copy">Скопировать ещё раз</button><button class="pbtn" type="button" id="m-close">Закрыть</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var frame=$('stage'),wrap=$('wrap');
+var SIZES={d:{w:1440},m:{w:390,h:844}};
+var state={d:{},m:{}},mode='d',edit=true,SB=null,hist={d:[],m:[]},committed={d:'{}',m:'{}'},current=null,loadToken=0;
+
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+function readHash(){var m=location.hash.match(/[#&]v=([^&]+)/);if(!m)return null;try{return JSON.parse(b64d(m[1]))}catch(e){return null}}
+var saved=readHash();
+if(saved){state.d=saved.d||{};state.m=saved.m||{};mode=saved.mode==='m'?'m':'d'}
+else if(innerWidth<900)mode='m';
+committed.d=JSON.stringify(state.d);committed.m=JSON.stringify(state.m);
+
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2200)}
+function sizeFrame(){
+ var bar=$('bar').getBoundingClientRect().height;
+ if(mode==='d'){frame.style.width=SIZES.d.w+'px';frame.style.height=Math.max(640,innerHeight-bar)+'px';wrap.className='stagewrap'}
+ else{var w=Math.min(SIZES.m.w,innerWidth);frame.style.width=w+'px';frame.style.height=(innerWidth<760?Math.max(600,innerHeight-bar-10):SIZES.m.h)+'px';wrap.className='stagewrap m'}
+}
+function load(){
+ var tok=++loadToken;SB=null;$('loading').style.display='block';renderPanel(null);
+ sizeFrame();frame.src='stage.html?w='+mode+'&t='+tok;
+ var t0=Date.now();
+ (function wait(){
+  if(tok!==loadToken)return;
+  var w=frame.contentWindow,d=w&&w.document;
+  var fresh=false;try{fresh=w&&new RegExp('[?&]t='+tok+'$').test(w.location.search)}catch(e){}/* старая страница ещё висит, пока грузится новая */
+  var ok=fresh&&w.SB&&d&&d.querySelector('.collage[data-layout-ready]');
+  if(ok||(fresh&&w.SB&&Date.now()-t0>9000)){
+   SB=w.SB;SB.init(mode,state,api);SB.setEdit(edit);$('loading').style.display='none';
+   /* второй прогон через кадр: раскладка коллажа досчитывается после шрифтов */
+   setTimeout(function(){if(SB&&tok===loadToken){SB.setState(state);renderGone()}},400);
+   renderGone();updUndo();document.documentElement.setAttribute('data-sb-ready','1');return;
+  }
+  setTimeout(wait,120);
+ })();
+}
+var api={
+ onSelect:function(inf){current=inf;renderPanel(inf)},
+ onCommit:function(){commit()},
+ onUndoKey:function(){undo()}
+};
+function snap(){return JSON.stringify(state[mode]||{})}
+function commit(){var s=snap();if(s===committed[mode])return;hist[mode].push(committed[mode]);if(hist[mode].length>200)hist[mode].shift();committed[mode]=s;updUndo();renderGone()}
+function undo(){if(!SB||!hist[mode].length)return;var prev=hist[mode].pop();state[mode]=JSON.parse(prev);committed[mode]=prev;SB.setState(state);updUndo();renderGone();if(current)renderPanel(SB.info(current.k));toast('Шаг отменён')}
+function updUndo(){$('b-undo').disabled=!hist[mode].length}
+function renderGone(){
+ if(!SB)return;var list=SB.hidden(),box=$('p-chips');box.innerHTML='';
+ $('p-gone').hidden=!list.length;
+ list.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=h.name;b.onclick=function(){SB.show(h.k);commit()};box.appendChild(b)});
+}
+function slider(label,min,max,step,val,fmt,onInput){
+ var d=document.createElement('div');d.className='ctl';
+ var id='c'+Math.random().toString(36).slice(2,8);
+ d.innerHTML='<label for="'+id+'"><span>'+label+'</span><output></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+ var inp=d.querySelector('input'),out=d.querySelector('output');out.textContent=fmt(+val);
+ inp.addEventListener('input',function(){out.textContent=fmt(+inp.value);onInput(+inp.value)});
+ inp.addEventListener('change',function(){commit()});
+ return d;
+}
+function renderPanel(inf){
+ var c=$('p-ctls');c.innerHTML='';
+ if(!inf){$('p-title').textContent='Выберите элемент';$('p-empty').hidden=false;return}
+ $('p-title').textContent=inf.name;$('p-empty').hidden=true;
+ var o=inf.o||{},b=inf.base,k=inf.k;
+ if(inf.text){
+  var fs=o.fs||b.fs,lo=Math.max(8,Math.round(b.fs*.4)),hi=Math.round(Math.max(b.fs*2.2,b.fs+20));
+  c.appendChild(slider('Размер',lo,hi,0.5,fs,function(v){return v+' px'},function(v){SB.set(k,'fs',v)}));
+  var isTT=/TT/i.test(b.fam);var wmin=isTT?700:400,wmax=isTT?800:700,wstep=isTT?100:50;
+  var fw=Math.min(wmax,Math.max(wmin,o.fw||b.fw));
+  c.appendChild(slider('Толщина',wmin,wmax,wstep,fw,function(v){return v+(v<=400?' обычный':v>=700?' жирный':' средний')},function(v){SB.set(k,'fw',v)}));
+  var ls=o.ls!==undefined?o.ls:b.ls;
+  c.appendChild(slider('Интервал между буквами',-0.08,0.2,0.005,ls,function(v){return (Math.round(v*1000)/1000)+' em'},function(v){SB.set(k,'ls',v)}));
+  var n=document.createElement('p');n.className='note';n.textContent='Шрифт '+b.fam+' на сайте есть в толщине от '+wmin+' до '+wmax+', ползунок дальше не идёт.';c.appendChild(n);
+ }
+ if(inf.img||inf.block&&!inf.text){
+  c.appendChild(slider('Ширина',30,250,1,o.w||100,function(v){return v+'%'+(b.wpx?' · '+Math.round(b.wpx*v/100)+' px':'')},function(v){SB.set(k,'w',v)}));
+ }
+ var pb=document.createElement('div');pb.className='pbtns';
+ var bPos=document.createElement('button');bPos.type='button';bPos.className='pbtn';bPos.textContent='На место';
+ bPos.onclick=function(){SB.unset(k,['x','y']);commit();renderPanel(SB.info(k))};
+ var bAll=document.createElement('button');bAll.type='button';bAll.className='pbtn';bAll.textContent='Как на сайте';
+ bAll.onclick=function(){SB.unset(k,['x','y','w','fs','fw','ls','h','b']);commit();renderPanel(SB.info(k))};
+ var bHide=document.createElement('button');bHide.type='button';bHide.className='pbtn red';bHide.textContent='Убрать';
+ bHide.onclick=function(){SB.hide(k)};
+ var bOk=document.createElement('button');bOk.type='button';bOk.className='pbtn';bOk.textContent='Снять выбор';
+ bOk.onclick=function(){SB.select(null)};
+ pb.appendChild(bPos);pb.appendChild(bAll);pb.appendChild(bHide);pb.appendChild(bOk);c.appendChild(pb);
+}
+function setMode(m){if(m===mode&&SB)return;if(SB)state=SB.getState();mode=m;$('m-d').setAttribute('aria-pressed',m==='d');$('m-m').setAttribute('aria-pressed',m==='m');current=null;load()}
+$('m-d').onclick=function(){setMode('d')};$('m-m').onclick=function(){setMode('m')};
+$('b-edit').onclick=function(){edit=!edit;this.setAttribute('aria-pressed',edit);this.textContent=edit?'Режим правки':'Просмотр';if(SB)SB.setEdit(edit);if(!edit)renderPanel(null)};
+$('b-undo').onclick=undo;
+$('b-back').onclick=function(){if(!SB)return;var l=SB.hidden();if(!l.length){toast('Ничего не убрано');return}l.forEach(function(h){SB.show(h.k)});commit();toast('Вернул: '+l.length)};
+$('b-reset').onclick=function(){if(!SB)return;state[mode]={};SB.setState(state);commit();renderPanel(null);SB.select(null);toast('Как на сайте')};
+$('p-fold').onclick=function(){var p=$('panel');p.classList.toggle('folded');this.textContent=p.classList.contains('folded')?'Открыть':'Свернуть'};
+function exportText(link){
+ var d=SB?SB.describe('d'):[],m=SB?SB.describe('m'):[];
+ var o={страница:'https://catalystrussia.ru/ первый экран',сохранено:new Date().toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК',ссылка:link,слайд:'первый (Формула-1), смена слайдов в песочнице остановлена',компьютер_1440:d,телефон_390:m,настройки:{d:state.d,m:state.m}};
+ return JSON.stringify(o,null,2);
+}
+function copy(text){
+ if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallbackCopy(text)});
+ return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+$('b-save').onclick=function(){
+ if(!SB)return;state=SB.getState();
+ var payload={v:1,mode:mode,d:state.d,m:state.m};
+ var link=location.href.replace(/#.*$/,'')+'#v='+b64e(JSON.stringify(payload));
+ history.replaceState(null,'',link);
+ var json=exportText(link);
+ $('m-link').value=link;$('m-json').value=json;
+ copy(link+'\n\n'+json).then(function(ok){$('m-copied').textContent=ok?'Ссылка и настройки скопированы. Пришлите ссылку в чат.':'Скопировать не вышло, выделите ссылку ниже и скопируйте.';$('modal').classList.add('on')});
+};
+$('m-copy').onclick=function(){copy($('m-link').value+'\n\n'+$('m-json').value).then(function(ok){toast(ok?'Скопировано':'Выделите текст вручную')})};
+$('m-close').onclick=function(){$('modal').classList.remove('on')};
+$('modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.code==='KeyZ'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape')$('modal').classList.remove('on')});
+addEventListener('resize',sizeFrame);
+$('m-d').setAttribute('aria-pressed',mode==='d');$('m-m').setAttribute('aria-pressed',mode==='m');
+if(innerWidth<760)$('panel').classList.add('folded'),$('p-fold').textContent='Открыть';
+window.SBshell={get:function(){return {state:state,mode:mode,hist:hist[mode].length,sb:!!SB}},api:api};
+load();
+})();
+</script>
+</body>
+</html>
