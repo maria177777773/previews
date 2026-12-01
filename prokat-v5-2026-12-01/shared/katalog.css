@@ -18,9 +18,9 @@ div.kc-top{cursor:default}
 .kc-i{display:block;aspect-ratio:4/3;background:#efe6d0;overflow:hidden}
 .kc-i img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 .kc-i img[src*="3d-selfi-360-56ff42"]{object-position:50% 0}
-.kc-n{overflow-wrap:anywhere;hyphens:auto;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.6em;margin:14px 18px 0;font:700 18px/1.2 var(--head)}
+.kc-n{overflow-wrap:break-word;hyphens:manual;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.6em;margin:14px 18px 0;font:700 18px/1.2 var(--head)}
 .kc-w{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:8px 18px 0;font-size:15px;line-height:1.4;color:var(--mute)}
-.kc-p{margin:auto 18px 0;padding-top:12px;font:700 17px/1.2 var(--body);color:var(--blue)}
+.kc-p{white-space:nowrap;margin:auto 18px 0;padding-top:12px;font:700 17px/1.2 var(--body);color:var(--blue)}
 .kc-q{color:var(--mute)}
 .kc-add{margin:14px 18px 18px;min-height:48px;padding:0 18px;font-size:16px}
 .kc-add.done{background:#1f7a4d}

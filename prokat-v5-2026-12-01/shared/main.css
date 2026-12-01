@@ -212,7 +212,7 @@ html[data-v3=c] .gd-c{display:block}
 .kcg{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .kc{border-radius:12px}
 .kc-b{padding:6px 6px 8px}
-.kc-n{font-size:12px;min-height:2.5em;hyphens:auto;overflow-wrap:anywhere}
+.kc-n{font-size:12px;min-height:2.5em;hyphens:manual;overflow-wrap:break-word}
 .kc-p{font-size:11px}
 [data-cov="5"] .kc-ic{width:30px;height:30px;right:6px;bottom:6px}
 [data-cov="5"] .kc-ic .ico{width:17px;height:17px}
@@ -244,3 +244,24 @@ html[data-v3=c] .gd-c{display:block}
 .vc-n{-webkit-line-clamp:2}.vc-s{-webkit-line-clamp:3}
 /* v5.2: воздух между подзаголовком и сеткой (приёмщик 01.12) */
 #aktualnye .sec-sub,#gotovye-nabory .sec-sub,#katalog .sec-sub,#povod .sec-sub{margin-bottom:32px}
+
+/* Блок «Акции» для главной проката. Только переменные и шрифты shell.css (--blue --red --yel --ink --line --mute --head --body). Префикс abl-. */
+.abl-grid{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.abl-c{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border:1.5px solid var(--line);border-radius:24px;background:#fff}
+.abl-ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;flex:none}
+.abl-c:nth-child(even) .abl-ic{background:var(--red)}
+.abl-c:nth-child(3) .abl-ic{background:var(--yel);color:var(--ink)}
+.abl-ic svg{width:32px;height:32px}
+.abl-h{font:700 22px/1.2 var(--head);letter-spacing:-.01em}
+.abl-t{font-size:17px;line-height:1.5;color:var(--mute)}
+.abl-all{display:flex;justify-content:center;margin-top:36px}
+@media (max-width:1100px){
+ .abl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+ /* телефон: лента с прокруткой вбок, карточка одного размера */
+ .abl-grid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin:28px -24px 0;padding:0 24px 8px;-webkit-overflow-scrolling:touch}
+ .abl-c{flex:0 0 82%;scroll-snap-align:start;padding:24px}
+ .abl-h{font-size:21px}
+ .abl-all .btn{width:100%}
+}
