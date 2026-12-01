@@ -160,7 +160,7 @@
 .sm-bar{display:none}
 
 /* акции */
-.sm-ak{display:inline-block;align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:999px;background:#eef2f9;font:600 13px/1.2 var(--head);color:var(--blue);text-decoration:none;white-space:nowrap}
+.sm-ak{display:inline-block;align-self:flex-start;margin-top:2px;padding:4px 10px;border-radius:999px;background:#eef2f9;font:600 13px/1.2 var(--head);color:var(--blue);text-decoration:none;white-space:normal;max-width:100%}
 .sm-ak:hover{background:var(--blue);color:#fff}
 .sm-ak-n{margin-top:4px;white-space:normal}
 .sm-akb{display:inline-block;margin:-8px 0 20px;padding:10px 16px;border-radius:14px;background:#eef2f9;font:600 15px/1.35 var(--head);color:var(--ink)}
