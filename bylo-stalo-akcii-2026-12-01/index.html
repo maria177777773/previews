@@ -26,12 +26,12 @@ body{margin:0;font:16px/1.45 Roboto,Arial,sans-serif;color:#111;background:#f3f3
 <div class="note">
   <p><b>Что меняется:</b> в бонусе «−10% за раннее бронирование» вместо «от 30 человек» будет «от 50 человек».</p>
   <p>Это общее окно «Акции»: оно одно на всех страницах сайта, в том числе на главной и на странице корпоративов. Остальное на страницах не меняется.</p>
-  <p>Прямые ссылки на снимки: <a href="akcii-bylo-1440.png">было, компьютер</a> · <a href="akcii-stalo-1440.png">стало, компьютер</a> · <a href="akcii-bylo-390.png">было, телефон</a> · <a href="akcii-stalo-390.png">стало, телефон</a></p>
+  <p>Прямые ссылки на снимки: <a href="akcii-bylo-1440.png">было, компьютер</a> · <a href="akcii-stalo-1440.png">стало, компьютер</a> · <a href="akcii-bylo-390.png">было, телефон целиком</a> · <a href="akcii-stalo-390.png">стало, телефон целиком</a></p>
 </div>
 <div class="shot w1440" id="shot"><img id="img" src="akcii-stalo-1440.png" alt="Окно «Акции», стало, компьютер"></div>
 <script>
 var s='stalo',w='1440';
-function up(){var i=document.getElementById('img');i.src='akcii-'+s+'-'+w+'.png';
+function up(){var i=document.getElementById('img');i.src='akcii-'+s+'-'+(w=='390'?'390-kartochka':w)+'.png';
 i.alt='Окно «Акции», '+(s=='bylo'?'было':'стало')+', '+(w=='1440'?'компьютер':'телефон');
 document.getElementById('shot').className='shot w'+w;
 ['bylo','stalo'].forEach(function(k){document.getElementById('b-'+k).className=k==s?'on':''});
