@@ -947,6 +947,7 @@ function fix(){
    var b=c.querySelector('.kv-badge:not(.kv-q)');if(b)ch.push(b.textContent.trim());
    var d=t.match(/((?:от |до |около )?\d+(?:[,.]\d+)?(?:[-–]\d+)?\s*(?:час|ч\.|мин)[^\s·,.;]*)/);if(d)ch.push(d[1]);
    if(!ch.length)return;
+   var pp=cp.querySelector('p');if(pp&&m){var cut=pp.textContent.replace(/[\s·,.;:]*(?:для групп[а-я]* )?от \d[\d\s]* до \d[\d\s]* человек[\s\S]*$/,'').trim();pp.textContent=cut?cut.replace(/[,;:]$/,'')+(/[.!?…]$/.test(cut)?'':'.'):'';if(!cut)pp.style.display='none'}
    var w=document.createElement('div');w.className='km-chips';w.innerHTML=ch.map(function(x){return '<span>'+x.replace(/</g,'')+'</span>'}).join('');cp.appendChild(w)}
  });
  var tp=document.querySelector('#catalog .kv-tv3 .kv-tile-p');if(tp&&tp.textContent.indexOf('Менеджер')>=0)tp.textContent='Программы с ценами на вашу группу';
