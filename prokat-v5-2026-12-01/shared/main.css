@@ -240,3 +240,5 @@ html[data-v3=c] .gd-c{display:block}
 .vt>li,#povodyRail>li,#pvRes>li{display:flex}
 .vc-b{min-height:172px}
 @media (max-width:760px){.vc-b{min-height:164px}}
+.vc-n,.vc-s{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.vc-n{-webkit-line-clamp:2}.vc-s{-webkit-line-clamp:3}
