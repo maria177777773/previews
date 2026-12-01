@@ -1,3 +1,4 @@
+(function(){var v=(new URLSearchParams(location.search).get('sost')||'a').toLowerCase();document.documentElement.setAttribute('data-sost','abc'.indexOf(v)<0?'a':v);})();
 /* shell.js: поведение оболочки проката v4 */
 (function(){
 var ROOT='/previews/prokat-v5-2026-12-01/',SITE='/previews/prokat-sajt/',PHONE='+7 991 150-10-01',KEY='prokat-smeta';
@@ -101,18 +102,22 @@ var gdp=$('#gdPill');if(gdp){gdp.addEventListener('click',function(){var o=gdp.c
 /* ---------- попап позиции ---------- */
 var bg=$('#pbg'),ITEMS=window.PROKAT_ITEMS||{};
 if(bg){var w=$('.pw',bg),last=null,cur=null;
- var show=function(i){$('.pm img',bg).src=cur.photos[i];$('.pm img',bg).alt=cur.name;$$('.pt button',bg).forEach(function(b,k){b.setAttribute('aria-current',k===i)});};
+ var ci=0,show=function(i){var n=cur.photos.length;if(!n)return;ci=(i+n)%n;$('.pm img',bg).src=cur.photos[ci];$('.pm img',bg).alt=cur.name+(n>1?', фото '+(ci+1):'');$$('.pt button',bg).forEach(function(b,k){b.setAttribute('aria-current',k===ci)});var c=$('.pm-n',bg);if(c)c.textContent=n>1?(ci+1)+' / '+n:'';$$('.pm-a',bg).forEach(function(a){a.hidden=n<2});};
+ (function(){var pm=$('.pm',bg);if(!pm||$('.pm-a',pm))return;pm.insertAdjacentHTML('beforeend','<button class="pm-a pm-prev" type="button" aria-label="Предыдущее фото">‹</button><button class="pm-a pm-next" type="button" aria-label="Следующее фото">›</button><span class="pm-n" aria-live="polite"></span>');
+  $('.pm-prev',pm).onclick=function(){show(ci-1)};$('.pm-next',pm).onclick=function(){show(ci+1)};
+  var x0=null;pm.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});pm.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)show(ci+(dx<0?1:-1));},{passive:true});})();
  var open=function(k,from){cur=ITEMS[k];if(!cur)return;last=from;
   $('#pTitle').textContent=cur.name;$('#pCost').innerHTML='от '+fmt(cur.price)+' ₽<small>за сутки, без доставки и монтажа</small>';
-  $('#pWhat').textContent=cur.what;var sp=$('#pSpec');sp.hidden=!cur.spec;$('dd',sp).textContent=cur.spec||'';
+  $('#pWhat').textContent=cur.what;var sp=$('#pSpec');sp.hidden=!cur.spec;$('dd',sp).textContent=cur.spec||'';var pg=$('#pGrp');if(pg){pg.hidden=!cur.grp;$('dd',pg).textContent=cur.grp||'';}var pq=$('#pQty'),q=from&&from.dataset&&+from.dataset.q;if(pq){pq.hidden=!q;$('dd',pq).textContent=q?q+' шт, '+fmt(q*cur.price)+' ₽ за сутки':'';}
   $('.pt',bg).innerHTML=cur.photos.length>1?cur.photos.map(function(p,i){return '<button type="button" aria-label="Фото '+(i+1)+'"><img src="'+p+'" alt=""></button>'}).join(''):'';
   $$('.pt button',bg).forEach(function(b,i){b.onclick=function(){show(i)}});
   $('#pAll').href=cur.sec||(ROOT+'katalog/');$('#pAdd').textContent='В смету';$('#pAdd').disabled=false;$('#pMsg').textContent='';
   show(0);bg.hidden=false;document.body.style.overflow='hidden';$('.px',bg).focus({preventScroll:true});};
  var close=function(){bg.hidden=true;document.body.style.overflow='';if(last)last.focus({preventScroll:true});};
  document.addEventListener('click',function(e){var b=e.target.closest('[data-item]');if(b){e.preventDefault();open(b.dataset.item,b);return;}if(e.target===bg||e.target.closest('.px'))close();});
- document.addEventListener('keydown',function(e){if(bg.hidden)return;if(e.key==='Escape')close();
+ document.addEventListener('keydown',function(e){if(bg.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1);
   if(e.key==='Tab'){var f=$$('button,a[href]',w).filter(function(x){return !x.disabled&&x.offsetParent});var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+ var q0=new URLSearchParams(location.search);if(q0.get('nabor')==='1'){var c0=$('.sc,.nb');if(c0){var m0=$('.sc-more',c0);if(m0)m0.click();}}if(q0.get('item')){var b0=$('[data-item="'+q0.get('item')+'"]');setTimeout(function(){open(q0.get('item'),b0)},300);}
  $('#pAdd').onclick=function(){addC([{id:cur.id,name:cur.name,price:cur.price,qty:1}]);this.textContent='Добавлено';$('#pMsg').textContent='Позиция в смете. Смета сверху справа.';};}
 /* ---------- подвал на мобильной: разделы свёрнуты ---------- */
 if(window.matchMedia('(max-width:760px)').matches)$$('.f-cols details').forEach(function(d){d.open=false});
@@ -163,14 +168,6 @@ if(bg){var last=null,fo=$('form[data-order]',bg);
 document.addEventListener('click',function(e){var m=e.target.closest('.nb .sc-more');if(!m)return;var c=m.closest('.nb'),g=c.closest('.nbg')||document;
  if(!c.classList.contains('open')){if(!$('.nb.open',g)){$$('.nb-a',g).forEach(function(x){x.style.minHeight=x.getBoundingClientRect().height+'px'});if(g.classList)g.classList.add('nb-pin');}}
  else if($$('.nb.open',g).length===1){$$('.nb-a',g).forEach(function(x){x.style.minHeight=''});if(g.classList)g.classList.remove('nb-pin');}},true);
-/* полоса акций: через 30 секунд визита, раз за визит; ?akcii=0 показывает сразу */
-var ab=$('#akbar');
-if(ab){var q=new URLSearchParams(location.search),now=Date.now(),ss=window.sessionStorage,st=0,force=q.get('akcii')==='0';
- var onAk=/\/akcii\/$/.test(location.pathname);
- try{st=+ss.getItem('p6-visit')||0;if(!st){st=now;ss.setItem('p6-visit',String(st))}}catch(_){st=now}
- var shown=false;try{shown=ss.getItem('p6-akbar')==='1'}catch(_){}
- var show=function(){ab.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){ab.classList.add('on')})});try{ss.setItem('p6-akbar','1')}catch(_){}};
- if(force)show();else if(!shown&&!onAk)setTimeout(show,Math.max(0,30000-(now-st)));
- $('.akbar-x',ab).addEventListener('click',function(){ab.classList.remove('on');setTimeout(function(){ab.hidden=true},300);});}
+/* полоса акций убрана 01.12 по слову Маши */
 })();
 /* ===== P6 конец */
