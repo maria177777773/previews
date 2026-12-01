@@ -1,0 +1,23 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Как выглядит каталог: варианты</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1d2420;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+.bar{position:fixed;inset:0 0 auto 0;z-index:2;background:#1d2420;color:#fff;padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.bar h1{font-size:16px;margin:0;font-weight:700;white-space:nowrap}
+.bar .vs{display:flex;flex-wrap:wrap;gap:6px}
+.bar a.v{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#2f3a34;color:#fff;text-decoration:none;font-weight:600;white-space:nowrap}
+.bar a.v:hover{background:#3d4a43}.bar a.v[aria-current="true"]{background:#fff;color:#1d2420}
+.bar p{margin:0;flex-basis:100%;font-size:13px;color:#c9d2cc}
+iframe{position:fixed;left:0;right:0;bottom:0;width:100%;border:0;background:#fff}
+@media(max-width:760px){.bar{padding:6px 10px;gap:6px}.bar h1{font-size:14px;flex-basis:100%}.bar .vs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}.bar a.v{min-height:36px;padding:0 12px;font-size:14px}.bar p{display:none}}</style></head><body>
+<div class="bar"><h1>Как выглядит каталог</h1><nav class="vs" aria-label="Варианты"><a class="v" data-v="1" href="/previews/prokat-vybor-2026-12-02/katalog/?v=1" aria-current="false">Вариант 1</a><a class="v" data-v="2" href="/previews/prokat-vybor-2026-12-02/katalog/?v=2" aria-current="false">Вариант 2</a><a class="v" data-v="3" href="/previews/prokat-vybor-2026-12-02/katalog/?v=3" aria-current="false">Вариант 3</a><a class="v" data-v="4" href="/previews/prokat-vybor-2026-12-02/katalog/?v=4" aria-current="false">Вариант 4</a><a class="v" data-v="5" href="/previews/prokat-vybor-2026-12-02/katalog/?v=5" aria-current="false">Вариант 5</a><a class="v" data-v="6" href="/previews/prokat-vybor-2026-12-02/katalog/?v=6" aria-current="false">Вариант 6</a><a class="v" data-v="7" href="/previews/prokat-vybor-2026-12-02/katalog/?v=7" aria-current="false">Вариант 7</a><a class="v" data-v="8" href="/previews/prokat-vybor-2026-12-02/katalog/?v=8" aria-current="false">Вариант 8</a></nav><p>Блок «Каталог» на главной. Меняется только оформление обложек разделов.</p></div>
+<iframe src="/previews/prokat-v5-2026-12-01/?cov=1#katalog" title="Вариант 1"></iframe>
+<script>(function(){var V=[["1", "Вариант 1", "/previews/prokat-v5-2026-12-01/?cov=1#katalog"], ["2", "Вариант 2", "/previews/prokat-v5-2026-12-01/?cov=2#katalog"], ["3", "Вариант 3", "/previews/prokat-v5-2026-12-01/?cov=3#katalog"], ["4", "Вариант 4", "/previews/prokat-v5-2026-12-01/?cov=4#katalog"], ["5", "Вариант 5", "/previews/prokat-v5-2026-12-01/?cov=5#katalog"], ["6", "Вариант 6", "/previews/prokat-v5-2026-12-01/?cov=6#katalog"], ["7", "Вариант 7", "/previews/prokat-v5-2026-12-01/?cov=7#katalog"], ["8", "Вариант 8", "/previews/prokat-v5-2026-12-01/?cov=8#katalog"]],bar=document.querySelector('.bar'),fr=document.querySelector('iframe'),cur=null;
+function fit(){var h=bar.getBoundingClientRect().height;fr.style.top=h+'px';fr.style.height=(innerHeight-h)+'px';}
+function hide(){try{var d=fr.contentDocument;if(!d||d.getElementById('vyb-hide'))return;var s=d.createElement('style');s.id='vyb-hide';s.textContent='.vbar,.svbar{display:none!important}';d.head.appendChild(s);}catch(_){}}
+function go(k,push){var v=V.find(function(x){return x[0]===k})||V[0];if(cur===v[0])return;cur=v[0];
+ try{Object.keys(localStorage).forEach(function(x){if(x.indexOf('prokat-smeta')===0)localStorage.removeItem(x)})}catch(_){}
+ fr.src=v[2];fr.title=v[1];document.querySelectorAll('.bar a.v').forEach(function(a){a.setAttribute('aria-current',a.dataset.v===v[0]?'true':'false');if(a.dataset.v===v[0]){var n=a.parentNode;n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2;}});
+ var u=new URL(location.href);u.searchParams.set('v',v[0]);if(push)history.pushState(null,'',u);else history.replaceState(null,'',u);}
+fr.addEventListener('load',hide);setInterval(hide,1500);
+document.querySelectorAll('.bar a.v').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(a.dataset.v,true);});});
+addEventListener('popstate',function(){cur=null;go(new URLSearchParams(location.search).get('v'),false)});
+addEventListener('resize',fit);fit();go(new URLSearchParams(location.search).get('v'),false);})();</script></body></html>
