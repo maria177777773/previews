@@ -27,6 +27,8 @@ tr:last-child td{border-bottom:0}
 td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
 td a{color:var(--blue);font-weight:600;text-decoration:none}
 td a:hover{text-decoration:underline}
+@media(max-width:600px){td:empty{display:none}}
+.mt{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--mute)}
 .more{display:block;margin:8px auto 56px;height:52px;padding:0 28px;border:0;border-radius:14px;background:var(--red);color:#fff;font:600 18px 'Rubik',system-ui,sans-serif;cursor:pointer}
 .empty{padding:28px;text-align:center;color:var(--mute)}
 @media(max-width:860px){.wrap{padding:0 18px}header h1{font-size:28px}}
@@ -43,7 +45,7 @@ td a:hover{text-decoration:underline}
 <div class="chips" id="chips"><button type="button" class="chip on" data-t="">Все</button><button type="button" class="chip" data-t="Усадьба">Усадьба</button><button type="button" class="chip" data-t="Загородный клуб">Загородный клуб</button><button type="button" class="chip" data-t="База отдыха">База отдыха</button><button type="button" class="chip" data-t="Лофт">Лофт</button><button type="button" class="chip" data-t="Банкетный зал">Банкетный зал</button><button type="button" class="chip" data-t="Парк">Парк</button><button type="button" class="chip" data-t="Другое">Другое</button></div>
 <label class="tent"><input type="checkbox" id="tent"> Ставят шатёр</label>
 </div>
-<div class="tw"><table><thead><tr><th>Название</th><th>Тип</th><th>Район</th><th>Вместимость</th><th>Под шатёр</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="tw"><table><thead><tr><th>Название</th><th>Тип</th><th>Район</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="empty" id="empty" hidden>Ничего не нашлось. Попробуйте другое слово или тип.</div></div>
 <button class="more" id="more" type="button">Показать ещё</button>
 </main>
@@ -53,8 +55,9 @@ td a:hover{text-decoration:underline}
 var D=window.PL||[],T='',Q='',K=false,N=60,rows=document.getElementById('rows');
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cur(){var q=Q.toLowerCase();return D.filter(function(x){return(!T||x.t===T)&&(!K||x.k)&&(!q||(x.n+' '+x.a+' '+x.t).toLowerCase().indexOf(q)>-1)})}
+function meta(x){var m=[];if(x.c)m.push('до '+x.c+' гостей');if(x.k)m.push('можно поставить шатёр');return m.length?'<small class="mt">'+m.join(' · ')+'</small>':''}
 function draw(){var L=cur(),h='';L.slice(0,N).forEach(function(x){
-h+='<tr><td class="nm" data-l="">'+(x.s?'<a href="'+esc(x.s)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>':esc(x.n))+'</td><td data-l="Тип">'+esc(x.t)+'</td><td data-l="Район">'+esc(x.a)+'</td><td class="n" data-l="Вместимость">'+(x.c?'до '+x.c+' гостей':'')+'</td><td data-l="Под шатёр">'+(x.k?'да':'')+'</td></tr>'});
+h+='<tr><td class="nm" data-l="">'+(x.s?'<a href="'+esc(x.s)+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>':esc(x.n))+meta(x)+'</td><td data-l="Тип">'+esc(x.t)+'</td><td data-l="Район">'+esc(x.a)+'</td></tr>'});
 rows.innerHTML=h;document.getElementById('empty').hidden=L.length>0;document.getElementById('more').style.display=L.length>N?'block':'none'}
 document.getElementById('q').addEventListener('input',function(e){Q=e.target.value.trim();N=60;draw()});
 document.getElementById('tent').addEventListener('change',function(e){K=e.target.checked;N=60;draw()});

@@ -45,3 +45,4 @@
  .ak-h{min-height:0;font-size:24px}
  .ak-form{margin-top:36px;max-width:none}
 }
+@media(max-width:420px){.ak-ch{gap:6px}.ak-c{gap:4px;padding:0 4px;font-size:14px}.ak-c svg{display:none}}
