@@ -13,3 +13,6 @@
 .pv-m,.pv-sep{display:none!important}
 .pv-cap{flex-basis:100%;margin:4px 0 0;text-align:center;white-space:normal}
 }
+/* подборка показывает только меню: ниже первого экрана главная не нужна */
+html body main > :not(.hero), html body main ~ section, html body footer, html body .site-footer, html body #s9 ~ *{display:none!important}
+@media (max-width:767px){html body .hero img[src*="tower"]{display:none!important}}
