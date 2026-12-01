@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Кнопка связи: вариант вживую</title>
+<style>
+@font-face{font-family:TT;src:url(tt.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Roboto;src:url(roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font:400 18px/1.5 Roboto,Arial,sans-serif;color:#141414;background:#fff}
+h1,h2,h3{font-family:TT,Arial,sans-serif;color:#141414;margin:0}
+.gr{color:#0aba59}
+.wrap{width:min(1280px,100% - 48px);margin:0 auto}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e8e8e8}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{height:44px;width:44px;display:block}
+nav{display:flex;gap:28px;font:500 20px/1 TT,Arial,sans-serif}
+nav a{color:#141414;text-decoration:none}
+.hero{padding:96px 0 120px}
+.hero h1{font-weight:800;font-size:clamp(40px,7vw,96px);line-height:.98;letter-spacing:-1.5px;max-width:980px}
+.hero p{font-size:22px;max-width:640px;margin:28px 0 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 36px;border-radius:35px;background:#0aba59;color:#fff;font:700 20px/1 TT,Arial,sans-serif;text-decoration:none}
+section{padding:0 0 140px}
+section h2{font-weight:700;font-size:42px;line-height:1.14;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid #e1e1e1;border-radius:16px;padding:28px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+.card h3{font-weight:700;font-size:22px;margin-bottom:10px}
+.card p{margin:0;font-size:17.5px}
+footer{background:#141414;color:#fff;padding:56px 0 150px;font-size:16px}
+@media (max-width:820px){nav{gap:16px;font-size:17px}.grid{grid-template-columns:1fr}.hero{padding:56px 0 72px}section h2{font-size:32px}}
+
+/* ===== Виджет связи ===== */
+.cw{--ring-bg:#0aba59;--ring-tx:#fff;--ring-bd:transparent;--ring-sh:rgba(10,186,89,.38);--core-bg:#141414;--core-ic:#fff;
+  --p-bg:#fff;--p-tx:#141414;--p-mut:#5a5a5a;--p-head:transparent;--p-head-tx:var(--p-tx);--x-bg:#f1f1f1;--x-ic:#141414;
+  --c-bg:#0aba59;--c-tx:#fff;--c-hv:#141414;--c-hv-tx:#fff;--m-bg:#fff;--m-tx:#141414;--m-bd:#dcdcdc;--m-hv:#141414;
+  position:fixed;right:24px;bottom:24px;z-index:9990;font-family:Roboto,Arial,sans-serif}
+.cw-trigger{position:relative;display:block;width:104px;height:104px;padding:0;border:2px solid var(--ring-bd);border-radius:50%;background:var(--ring-bg);color:var(--ring-tx);cursor:pointer;box-shadow:0 10px 28px var(--ring-sh),0 2px 8px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.cw-trigger:hover{transform:scale(1.06)}
+.cw-trigger:active{transform:scale(.97)}
+.cw-trigger:focus-visible{outline:3px solid #141414;outline-offset:4px}
+.cw-ring{position:absolute;inset:0;width:100%;height:100%;animation:cw-spin 18s linear infinite;pointer-events:none}
+.cw-ring text{font:700 11px/1 TT,Arial,sans-serif;fill:var(--ring-tx);letter-spacing:.3px}
+.cw-core{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--core-bg);color:var(--core-ic);display:grid;place-items:center;transition:transform .25s}
+.cw-trigger:hover .cw-core{transform:scale(1.08)}
+.cw-core svg{grid-area:1/1;width:22px;height:22px;transition:opacity .2s,transform .25s}
+.cw-ic-close{opacity:0;transform:rotate(-90deg) scale(.6)}
+.cw.is-open .cw-ic-chat{opacity:0;transform:rotate(90deg) scale(.6)}
+.cw.is-open .cw-ic-close{opacity:1;transform:none}
+.cw.is-open .cw-ring{animation-play-state:paused}
+.cw.still .cw-ring{animation:none}
+@keyframes cw-spin{to{transform:rotate(360deg)}}
+
+.cw-panel{position:absolute;right:0;bottom:calc(100% + 16px);width:368px;max-width:calc(100vw - 32px);background:var(--p-bg);color:var(--p-tx);border-radius:20px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.22),0 2px 10px rgba(0,0,0,.08);transform-origin:100% 100%;opacity:0;visibility:hidden;transform:translateY(10px) scale(.94);transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+.cw.is-open .cw-panel{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.cw-head{position:relative;padding:28px 24px 0;background:var(--p-head)}
+.cw.band .cw-head{padding-bottom:20px}
+.cw-title{font:800 28px/1.1 TT,Arial,sans-serif;color:var(--p-head-tx);margin:0 40px 8px 0;letter-spacing:-.3px}
+.cw-lead{margin:0;font-size:17px;line-height:1.4;color:var(--p-head-tx)}
+.cw-body{padding:20px 24px 24px}
+.cw-actions{display:grid;gap:12px}
+.cw-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:56px;padding:0 20px;border-radius:35px;font:700 20px/1 TT,Arial,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,filter .2s,color .2s}
+.cw-btn:focus-visible,.cw-x:focus-visible{outline:3px solid #141414;outline-offset:3px}
+.cw-ico{flex:none;display:block;width:28px;height:28px}
+/* мессенджеры: белая кнопка и значок в фирменном цвете */
+.m-badge .cw-btn.msg{background:var(--m-bg);color:var(--m-tx);border:2px solid var(--m-bd)}
+.m-badge .cw-btn.msg:hover{border-color:var(--m-hv)}
+.m-badge .cw-btn .wh{display:none}
+/* мессенджеры: кнопка целиком в фирменном цвете, белый значок и текст */
+.m-fill .cw-btn.msg{color:#fff;border:0}
+.m-fill .cw-btn.max{background:linear-gradient(75deg,#44ccff 0%,#5533ee 66.2%,#9933dd 100%)}
+.m-fill .cw-btn.tg{background:linear-gradient(180deg,#2AABEE,#229ED9)}
+.m-fill .cw-btn.msg:hover{filter:brightness(.9)}
+.m-fill .cw-btn .br{display:none}
+.cw-btn.calc{background:var(--c-bg);color:var(--c-tx);border:0}
+.cw-btn.calc:hover{background:var(--c-hv);color:var(--c-hv-tx)}
+.cw-hours{margin:18px 0 0;font-size:15px;line-height:1.4;color:var(--p-mut)}
+.cw-x{position:absolute;top:16px;right:16px;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--x-bg);color:var(--x-ic);cursor:pointer;display:grid;place-items:center}
+
+/* ===== 8 вариантов ===== */
+/* К-1 зелёный круг, белое окно */
+.v1{}
+/* К-2 жёлтый круг, белое окно, мессенджеры в своих цветах */
+.v2{--ring-bg:#ffdf4a;--ring-tx:#141414;--ring-sh:rgba(255,200,0,.45);--c-bg:#141414;--c-hv:#0aba59}
+/* К-3 чёрный круг, чёрное окно */
+.v3{--ring-bg:#141414;--ring-tx:#fff;--ring-sh:rgba(0,0,0,.35);--core-bg:#0aba59;--p-bg:#141414;--p-tx:#fff;--p-mut:#b9b9b9;--x-bg:#2a2a2a;--x-ic:#fff;--c-hv:#fff;--c-hv-tx:#141414}
+/* К-4 зелёный круг, кремовое окно, жёлтый расчёт */
+.v4{--p-bg:#f2f0eb;--x-bg:#e4e1d9;--m-bd:#e4e1d9;--c-bg:#ffdf4a;--c-tx:#141414}
+/* К-5 чёрный круг с жёлтой надписью, жёлтое окно как «Обсудим ваше мероприятие?» */
+.v5{--ring-bg:#141414;--ring-tx:#ffdf4a;--ring-sh:rgba(0,0,0,.35);--core-bg:#ffdf4a;--core-ic:#141414;--p-bg:#ffdf4a;--p-mut:#3d3a2a;--x-bg:rgba(20,20,20,.1);--m-bd:#fff;--c-bg:#141414;--c-hv:#0aba59}
+/* К-6 белый круг, зелёное окно */
+.v6{--ring-bg:#fff;--ring-tx:#141414;--ring-bd:#141414;--ring-sh:rgba(0,0,0,.2);--core-bg:#0aba59;--p-bg:#0aba59;--p-tx:#fff;--p-mut:#fff;--x-bg:rgba(255,255,255,.2);--x-ic:#fff;--m-bd:#fff;--c-bg:#141414;--c-hv:#fff;--c-hv-tx:#141414}
+/* К-7 мягкий зелёный #54b864: круг и шапка окна */
+.v7{--ring-bg:#54b864;--ring-sh:rgba(84,184,100,.4);--core-bg:#fff;--core-ic:#54b864;--p-head:#54b864;--p-head-tx:#fff;--x-bg:rgba(255,255,255,.22);--x-ic:#fff}
+/* К-8 кремовый круг, кремовое окно с жёлтой шапкой */
+.v8{--ring-bg:#f2f0eb;--ring-tx:#141414;--ring-bd:#141414;--ring-sh:rgba(0,0,0,.18);--core-bg:#ffdf4a;--core-ic:#141414;--p-bg:#f2f0eb;--p-head:#ffdf4a;--p-head-tx:#141414;--x-bg:rgba(20,20,20,.1);--c-bg:#141414;--c-hv:#0aba59}
+
+@media (max-width:560px){
+  .cw{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .cw-trigger{width:88px;height:88px}
+  .cw-ring text{font-size:12px}
+  .cw-core{width:40px;height:40px;margin:-20px 0 0 -20px}
+  .cw-core svg{width:20px;height:20px}
+  .cw-panel{width:calc(100vw - 32px)}
+  .cw-head{padding:24px 20px 0}
+  .cw-body{padding:18px 20px 20px}
+  .cw-title{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){.cw-ring{animation:none}.cw-trigger,.cw-core,.cw-core svg,.cw-panel{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.png" alt="Каталист" width="44" height="44"><nav aria-label="Основное меню"><a href="#catalog">Каталог</a><a href="#about">О нас</a><a href="#contacts">Контакты</a></nav></div></header>
+<main>
+<div class="hero"><div class="wrap"><h1>Корпоративные <span class="gr">ивенты</span> и тимбилдинг</h1><p>Придумываем и проводим программы для команд от 10 до 3&nbsp;000 человек по всей России.</p><a class="btn" href="#catalog">Выбрать программу</a></div></div>
+<section id="catalog"><div class="wrap"><h2>Каталог <span class="gr">программ</span></h2>
+<div class="grid">
+<div class="card"><h3>Командная гонка</h3><p>Команды проходят станции и набирают очки за скорость и смекалку.</p></div>
+<div class="card"><h3>Квест по офису</h3><p>Сюжет, загадки и роли для сотрудников прямо на вашей территории.</p></div>
+<div class="card"><h3>Мастер-класс</h3><p>Команда вместе создаёт продукт и защищает его перед коллегами.</p></div>
+</div></div></section>
+</main>
+<footer id="contacts"><div class="wrap">Каталист, корпоративные ивенты и тимбилдинг</div></footer>
+
+<div class="cw" id="cw">
+  <div class="cw-panel" id="cw-panel" role="dialog" aria-modal="false" aria-labelledby="cw-title" aria-describedby="cw-lead">
+    <div class="cw-head">
+      <button class="cw-x" type="button" aria-label="Закрыть окно связи"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      <h2 class="cw-title" id="cw-title">Напишите нам</h2>
+      <p class="cw-lead" id="cw-lead">Выберите удобный способ связи.</p>
+    </div>
+    <div class="cw-body">
+      <div class="cw-actions">
+        <a class="cw-btn msg max" href="https://max.ru/u/f9LHodD0cOKJGPNk8tLsr7rNfEOQc77ksLyB_spYPyOeeyFZdwIjxNIvtZs" target="_blank" rel="noopener nofollow"><img class="cw-ico br" src="max.svg" alt="" width="28" height="28"><svg class="cw-ico wh" viewBox="120 100 780 800" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg><span>Max</span></a>
+        <a class="cw-btn msg tg" href="https://telegram.me/irek_stn" target="_blank" rel="noopener nofollow"><img class="cw-ico br" src="tg.svg" alt="" width="28" height="28"><svg class="cw-ico wh" viewBox="40 55 150 140" fill="#fff" aria-hidden="true"><path d="M54.3,118.8c35-15.2,58.3-25.3,70-30.2 c33.3-13.9,40.3-16.3,44.8-16.4c1,0,3.2,0.2,4.7,1.4c1.2,1,1.5,2.3,1.7,3.3s0.4,3.1,0.2,4.7c-1.8,19-9.6,65.1-13.6,86.3 c-1.7,9-5,12-8.2,12.3c-7,0.6-12.3-4.6-19-9c-10.6-6.9-16.5-11.2-26.8-18c-11.9-7.8-4.2-12.1,2.6-19.1c1.8-1.8,32.5-29.8,33.1-32.3 c0.1-0.3,0.1-1.5-0.6-2.1c-0.7-0.6-1.7-0.4-2.5-0.2c-1.1,0.2-17.9,11.4-50.6,33.5c-4.8,3.3-9.1,4.9-13,4.8 c-4.3-0.1-12.5-2.4-18.7-4.4c-7.5-2.4-13.5-3.7-13-7.9C45.7,123.3,48.7,121.1,54.3,118.8z"/></svg><span>Telegram</span></a>
+        <a class="cw-btn calc" href="https://catalystrussia.ru/" target="_blank" rel="noopener" data-brief=""><svg class="cw-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg><span class="calc-t">Рассчитать стоимость</span></a>
+      </div>
+      <p class="cw-hours">Наши менеджеры всегда на связи ежедневно с 8 до 22</p>
+    </div>
+  </div>
+  <button class="cw-trigger" type="button" aria-label="Задать вопрос: открыть способы связи" aria-expanded="false" aria-controls="cw-panel">
+    <svg class="cw-ring" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><defs><path id="cw-circle" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/></defs><text><textPath href="#cw-circle" textLength="231" lengthAdjust="spacing">задать вопрос · задать вопрос · </textPath></text></svg>
+    <span class="cw-core" aria-hidden="true">
+      <svg class="cw-ic-chat" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.9 3 3 6.6 3 11c0 2.3 1.1 4.4 2.9 5.8L5 21l4.4-2.1c.8.2 1.7.3 2.6.3 5.1 0 9-3.6 9-8.2S17.1 3 12 3Z"/></svg>
+      <svg class="cw-ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </span>
+  </button>
+</div>
+
+<script>
+(function(){
+  /* Варианты: окраска, вид кнопок мессенджеров, подпись третьей кнопки */
+  var V={1:['m-badge','Рассчитать стоимость'],2:['m-fill','Рассчитать цену'],3:['m-fill','Получить КП'],4:['m-badge','Рассчитать стоимость'],
+         5:['m-badge','Рассчитать цену'],6:['m-badge','Получить КП'],7:['m-fill band','Рассчитать стоимость'],8:['m-fill band','Рассчитать цену']};
+  var q=new URLSearchParams(location.search),n=+q.get('v')||1;if(!V[n])n=1;
+  var t=q.get('t');var label={s:'Рассчитать стоимость',c:'Рассчитать цену',k:'Получить КП'}[t]||V[n][1];
+  var root=document.getElementById('cw');root.className='cw v'+n+' '+V[n][0];
+  root.querySelector('.calc-t').textContent=label;
+  document.title='Кнопка связи К-'+n;
+  var btn=root.querySelector('.cw-trigger'),panel=document.getElementById('cw-panel'),x=root.querySelector('.cw-x'),first=panel.querySelector('.cw-btn');
+  var shot=q.get('open')==='1';
+  if(q.get('still')==='1')root.classList.add('still');
+  function open(focus){root.classList.add('is-open');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Закрыть окно связи');if(focus)setTimeout(function(){first.focus({preventScroll:true})},30)}
+  function close(back){root.classList.remove('is-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Задать вопрос: открыть способы связи');if(back)btn.focus({preventScroll:true})}
+  btn.addEventListener('click',function(){root.classList.contains('is-open')?close(true):open(true)});
+  x.addEventListener('click',function(){close(true)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('is-open'))close(true)});
+  if(shot){open(false);return}
+  document.addEventListener('click',function(e){if(root.classList.contains('is-open')&&!root.contains(e.target))close(false)});
+  root.addEventListener('focusout',function(e){if(root.classList.contains('is-open')&&e.relatedTarget&&!root.contains(e.relatedTarget))close(false)});
+})();
+</script>
+</body>
+</html>

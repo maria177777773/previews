@@ -1,0 +1,576 @@
+{
+ "obnovleno": "2026-11-30T09:20:45Z",
+ "sezon": {
+  "id": "2026-S1",
+  "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
+  "s": "2026-11-23",
+  "po": "2027-05-30",
+  "nedel_proshlo": 1,
+  "nedel_vsego": 27
+ },
+ "uchastniki": [
+  "Маша",
+  "Ирек",
+  "Никита",
+  "Claude"
+ ],
+ "stavki": {
+  "2026-W48-RSYA-NY": [
+   {
+    "imya": "Маша",
+    "top": [
+     "NY5",
+     "NY4"
+    ],
+    "hudshie": [
+     "NY2",
+     "NY1"
+    ],
+    "lider": "NY5",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-25T19:04:42Z",
+    "posle_starta": false,
+    "ochki": 3,
+    "razbor": {
+     "luchshie": 2,
+     "hudshie": 1,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   },
+   {
+    "imya": "Никита",
+    "top": [
+     "NY2",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY1",
+     "NY3n"
+    ],
+    "lider": "NY2",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-26T08:20:43Z",
+    "posle_starta": false,
+    "ochki": 3,
+    "razbor": {
+     "luchshie": 1,
+     "hudshie": 2,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   },
+   {
+    "imya": "Ирек",
+    "top": [
+     "NY1",
+     "NY2"
+    ],
+    "hudshie": [
+     "NY4",
+     "NY3n"
+    ],
+    "lider": "NY1",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-26T07:58:20Z",
+    "posle_starta": false,
+    "ochki": 1,
+    "razbor": {
+     "luchshie": 0,
+     "hudshie": 1,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   },
+   {
+    "imya": "Claude",
+    "top": [
+     "NY3n",
+     "NY1"
+    ],
+    "hudshie": [
+     "NY2",
+     "NY4"
+    ],
+    "lider": "NY3n",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-25T10:09:48Z",
+    "posle_starta": false,
+    "ochki": 0,
+    "razbor": {
+     "luchshie": 0,
+     "hudshie": 0,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   }
+  ],
+  "2026-W49-NY": [
+   {
+    "imya": "Claude",
+    "top": [
+     "NY1",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY3",
+     "NY4"
+    ],
+    "lider": "NY1",
+    "cvet": "g",
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-26T13:29:58Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   },
+   {
+    "imya": "Ирек",
+    "top": [
+     "NY1",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY4",
+     "NY3n"
+    ],
+    "lider": "NY1",
+    "cvet": "g",
+    "rezhim": "igra",
+    "vremya": "2026-11-29T19:15:54Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   }
+  ],
+  "2026-W49-OB": [
+   {
+    "imya": "Claude",
+    "top": [
+     "R21",
+     "R2",
+     "R20",
+     "R17",
+     "R27"
+    ],
+    "hudshie": [
+     "R1b",
+     "R35",
+     "R31",
+     "R33",
+     "R29"
+    ],
+    "lider": "R21",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-26T13:30:18Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   },
+   {
+    "imya": "Ирек",
+    "top": [
+     "R18",
+     "R7",
+     "R2",
+     "R29",
+     "R21"
+    ],
+    "hudshie": [
+     "R17",
+     "R30",
+     "R1b",
+     "R33",
+     "R3"
+    ],
+    "lider": "R18",
+    "cvet": null,
+    "rezhim": "igra",
+    "vremya": "2026-11-29T19:19:09Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   }
+  ],
+  "2026-W50-NY": [],
+  "2026-W50-OB": []
+ },
+ "nedeli": [
+  {
+   "id": "2026-W48",
+   "mon": "2026-11-23",
+   "sun": "2026-11-29",
+   "status": "zakryta",
+   "turi": [
+    "2026-W48-RSYA-NY"
+   ],
+   "tablica": [
+    {
+     "imya": "Маша",
+     "ochki": 3,
+     "mesto": 1
+    },
+    {
+     "imya": "Никита",
+     "ochki": 3,
+     "mesto": 1
+    },
+    {
+     "imya": "Ирек",
+     "ochki": 1,
+     "mesto": 3
+    },
+    {
+     "imya": "Claude",
+     "ochki": 0,
+     "mesto": 4
+    }
+   ],
+   "pobediteli": [
+    "Маша",
+    "Никита"
+   ],
+   "podium": [
+    [
+     "Маша",
+     "Никита"
+    ],
+    [],
+    [
+     "Ирек"
+    ]
+   ],
+   "bez_pobeditelya": false,
+   "uslovnyj": true,
+   "promezhutochnyj": true
+  },
+  {
+   "id": "2026-W49",
+   "mon": "2026-11-30",
+   "sun": "2026-12-06",
+   "status": "idet",
+   "turi": [
+    "2026-W49-NY",
+    "2026-W49-OB"
+   ],
+   "tablica": [],
+   "pobediteli": [],
+   "podium": [
+    [],
+    [],
+    []
+   ],
+   "bez_pobeditelya": false,
+   "uslovnyj": false,
+   "promezhutochnyj": false
+  },
+  {
+   "id": "2026-W50",
+   "mon": "2026-12-07",
+   "sun": "2026-12-13",
+   "status": "idet",
+   "turi": [
+    "2026-W50-NY",
+    "2026-W50-OB"
+   ],
+   "tablica": [],
+   "pobediteli": [],
+   "podium": [
+    [],
+    [],
+    []
+   ],
+   "bez_pobeditelya": false,
+   "uslovnyj": false,
+   "promezhutochnyj": false
+  }
+ ],
+ "sezon_tablica": [
+  {
+   "imya": "Маша",
+   "ochki": 3,
+   "mesto": 1,
+   "nedel": 1,
+   "top3": 1,
+   "luchshee": 3,
+   "serija": 1,
+   "znachki": [
+    "pervaya",
+    "snajper"
+   ]
+  },
+  {
+   "imya": "Никита",
+   "ochki": 3,
+   "mesto": 1,
+   "nedel": 1,
+   "top3": 1,
+   "luchshee": 3,
+   "serija": 1,
+   "znachki": [
+    "pervaya",
+    "chuyote"
+   ]
+  },
+  {
+   "imya": "Ирек",
+   "ochki": 1,
+   "mesto": 3,
+   "nedel": 1,
+   "top3": 1,
+   "luchshee": 1,
+   "serija": 1,
+   "znachki": [
+    "pervaya",
+    "dvojnoj"
+   ]
+  },
+  {
+   "imya": "Claude",
+   "ochki": 0,
+   "mesto": 4,
+   "nedel": 1,
+   "top3": 0,
+   "luchshee": 0,
+   "serija": 0,
+   "znachki": [
+    "pervaya",
+    "dvojnoj"
+   ]
+  }
+ ],
+ "lider_sezona": [
+  "Маша",
+  "Никита"
+ ],
+ "znachki": [
+  {
+   "id": "pervaya",
+   "nazvanie": "Первая ставка",
+   "ikonka": "🎲",
+   "opisanie": "Первая ставка, которую приняли в зачёт."
+  },
+  {
+   "id": "snajper",
+   "nazvanie": "Снайпер",
+   "ikonka": "🎯",
+   "opisanie": "Угаданы 3 карточки и больше из лучших в «Обычных» или обе лучшие в «Новогодних»."
+  },
+  {
+   "id": "chuyote",
+   "nazvanie": "Чутьё на худших",
+   "ikonka": "🔍",
+   "opisanie": "Угаданы все худшие в «Новогодних» или 3 карточки и больше из 5 в «Обычных»."
+  },
+  {
+   "id": "lider",
+   "nazvanie": "Фаворит угадан",
+   "ikonka": "⭐",
+   "opisanie": "Ваш фаворит стал лидером недели и принёс дополнительные 2 очка."
+  },
+  {
+   "id": "cvet",
+   "nazvanie": "Цвет угадан",
+   "ikonka": "🎨",
+   "opisanie": "Вы верно выбрали, какая версия кликается лучше, белая или зелёная, и получили 3 очка."
+  },
+  {
+   "id": "seriya",
+   "nazvanie": "Серия",
+   "ikonka": "🔥",
+   "opisanie": "Три недели подряд вы в тройке лучших."
+  },
+  {
+   "id": "chempion",
+   "nazvanie": "Чемпион недели",
+   "ikonka": "🏆",
+   "opisanie": "Первое место недели, когда итог не условный и очки набраны."
+  },
+  {
+   "id": "postoyanstvo",
+   "nazvanie": "Постоянство",
+   "ikonka": "📅",
+   "opisanie": "Вы делаете ставки четыре недели подряд."
+  },
+  {
+   "id": "dvojnoj",
+   "nazvanie": "Двойной удар",
+   "ikonka": "⚡",
+   "opisanie": "Вы сделали ставки в обеих лигах в течение одной недели."
+  },
+  {
+   "id": "avtor",
+   "nazvanie": "Автор",
+   "ikonka": "💡",
+   "opisanie": "Вы подали заявку «Тоже запустить в Директ» со своим баннером."
+  },
+  {
+   "id": "igrok",
+   "nazvanie": "Игрок",
+   "ikonka": "🎮",
+   "opisanie": "Пять ставок в режиме «Кто лучше»."
+  }
+ ],
+ "istoriya": {
+  "Маша": [
+   {
+    "partiya": "2026-W48-RSYA-NY",
+    "nedelya": "2026-W48",
+    "liga": "old",
+    "ochki": 3,
+    "mesto_v_nedele": 1,
+    "razbor": {
+     "luchshie": 2,
+     "hudshie": 1,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   }
+  ],
+  "Никита": [
+   {
+    "partiya": "2026-W48-RSYA-NY",
+    "nedelya": "2026-W48",
+    "liga": "old",
+    "ochki": 3,
+    "mesto_v_nedele": 1,
+    "razbor": {
+     "luchshie": 1,
+     "hudshie": 2,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   }
+  ],
+  "Ирек": [
+   {
+    "partiya": "2026-W48-RSYA-NY",
+    "nedelya": "2026-W48",
+    "liga": "old",
+    "ochki": 1,
+    "mesto_v_nedele": 3,
+    "razbor": {
+     "luchshie": 0,
+     "hudshie": 1,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   },
+   {
+    "partiya": "2026-W49-NY",
+    "nedelya": "2026-W49",
+    "liga": "ny",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
+   },
+   {
+    "partiya": "2026-W49-OB",
+    "nedelya": "2026-W49",
+    "liga": "ob",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
+   }
+  ],
+  "Claude": [
+   {
+    "partiya": "2026-W48-RSYA-NY",
+    "nedelya": "2026-W48",
+    "liga": "old",
+    "ochki": 0,
+    "mesto_v_nedele": 4,
+    "razbor": {
+     "luchshie": 0,
+     "hudshie": 0,
+     "lider": 0,
+     "cvet": 0,
+     "vne_zachyota": false
+    }
+   },
+   {
+    "partiya": "2026-W49-NY",
+    "nedelya": "2026-W49",
+    "liga": "ny",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
+   },
+   {
+    "partiya": "2026-W49-OB",
+    "nedelya": "2026-W49",
+    "liga": "ob",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
+   }
+  ]
+ },
+ "znachki_u": {
+  "Claude": [
+   {
+    "id": "pervaya",
+    "kogda": "2026-11-25T10:09:48Z",
+    "za": "2026-W48-RSYA-NY"
+   },
+   {
+    "id": "dvojnoj",
+    "kogda": "2026-11-26T13:30:18Z",
+    "za": "2026-W49-OB"
+   }
+  ],
+  "Ирек": [
+   {
+    "id": "pervaya",
+    "kogda": "2026-11-26T07:58:20Z",
+    "za": "2026-W48-RSYA-NY"
+   },
+   {
+    "id": "dvojnoj",
+    "kogda": "2026-11-29T19:19:09Z",
+    "za": "2026-W49-OB"
+   }
+  ],
+  "Маша": [
+   {
+    "id": "pervaya",
+    "kogda": "2026-11-25T19:04:42Z",
+    "za": "2026-W48-RSYA-NY"
+   },
+   {
+    "id": "snajper",
+    "kogda": "2026-11-30T09:20:35Z",
+    "za": "2026-W48-RSYA-NY"
+   }
+  ],
+  "Никита": [
+   {
+    "id": "pervaya",
+    "kogda": "2026-11-26T08:20:43Z",
+    "za": "2026-W48-RSYA-NY"
+   },
+   {
+    "id": "chuyote",
+    "kogda": "2026-11-30T09:20:35Z",
+    "za": "2026-W48-RSYA-NY"
+   }
+  ]
+ },
+ "zayavki": [],
+ "chislo_stavok": {
+  "2026-W50-NY": 0,
+  "2026-W50-OB": 0
+ }
+}

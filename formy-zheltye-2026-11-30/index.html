@@ -1,0 +1,143 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Жёлтая форма и всплывашка: варианты</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:TTCommonsPro;src:url("fonts/TT_Commons_Pro_Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Roboto;src:url("fonts/roboto-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+400-45F}
+@font-face{font-family:Roboto;src:url("fonts/roboto-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+2000-206F}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.5 Roboto,Arial,sans-serif;color:#141414;background:#fff}
+.in{max-width:1500px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:TTCommonsPro,Arial,sans-serif;font-weight:700;margin:0}
+h1{font-size:44px;line-height:1.1;margin:48px 0 12px}
+.lead{font-size:20px;color:#5f6368;margin:0 0 20px;max-width:900px}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid #eee}
+.nav .in{display:flex;gap:8px;align-items:center;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.nav a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:22px;background:#f3f2ed;color:#141414;text-decoration:none;font-weight:700}
+.nav a:hover{background:#ffdf4a}.nav .gl{font-weight:500;color:#5f6368;margin:0 6px 0 12px}.nav .gl:first-child{margin-left:0}
+section.blk{margin:72px 0}h2{font-size:40px;line-height:1.15;margin-bottom:12px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px;align-items:start}
+.box{background:#f3f2ed;border-radius:24px;padding:28px}.box h3{font-size:26px;margin-bottom:12px}
+.box ul{margin:0 0 16px;padding-left:22px}.box li{margin:6px 0}
+.shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.sh{margin:0;flex:1 1 100%}.sh.ph{flex:0 0 220px}
+.sh img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #e1e1e1;background:#fff}
+.sh figcaption{font-size:14px;color:#5f6368;margin-top:6px}
+.box a{color:#141414}
+.v{margin:40px 0 64px;scroll-margin-top:72px}section.blk{scroll-margin-top:72px}
+.vh{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.num{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#ffdf4a;font:700 26px/1 TTCommonsPro,Arial,sans-serif}
+.vh h3{font-size:26px;line-height:1.2;margin:4px 0 6px}.vh p{margin:0;color:#3d3a2e}
+.chip{display:inline-block;font-size:14px;font-weight:700;background:#141414;color:#fff;border-radius:12px;padding:2px 10px;margin-right:10px}
+.frames{display:flex;gap:24px;align-items:flex-start}
+.vk{font:500 15px/1.3 Roboto,Arial,sans-serif;color:#5f6368;margin:20px 0 8px}.fr .cap{font-size:14px;color:#5f6368;margin-bottom:6px}.fr .cap a{color:#141414;text-underline-offset:3px}
+.fr.dk{margin-bottom:20px}.fr.mb{flex:0 1 390px;min-width:0}
+.sc{position:relative;overflow:hidden;border-radius:16px;border:1px solid #e1e1e1;background:#fff}
+.sc iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;display:block}
+@media (max-width:1100px){.now{grid-template-columns:1fr}.frames{flex-wrap:wrap}}
+@media (max-width:600px){.nav .in{gap:6px}.nav a{flex:none;min-width:40px;height:40px}.nav .gl{flex:none;white-space:nowrap;margin:0 2px 0 8px}.in{padding:0 12px}h1{font-size:32px}h2{font-size:30px}.lead{font-size:17px}.sh.ph{flex:1 1 45%}.box{padding:18px}}
+</style></head><body>
+<div class="in"><h1>Жёлтая форма и всплывашка</h1>
+<p class="lead">Сверху то, что сейчас на сайте, и утверждённый ранее вариант. Ниже 10 вариантов формы, каждый в двух видах: всплывашка и форма на странице во всю ширину контейнера. Все живые: кнопки переключаются, маска работает, отправка ничего никуда не шлёт. Напиши номер варианта.</p></div>
+<nav class="nav"><div class="in"><a href="#sejchas" style="padding:0 16px">Сейчас</a><span class="gl">Варианты</span><a href="#v1">1</a><a href="#v2">2</a><a href="#v3">3</a><a href="#v4">4</a><a href="#v5">5</a><a href="#v6">6</a><a href="#v7">7</a><a href="#v8">8</a><a href="#v9">9</a><a href="#v10">10</a></div></nav>
+<div class="in">
+<section class="blk" id="sejchas"><h2>Сейчас на сайте и утверждённая ранее</h2>
+<div class="now">
+<div class="box"><h3>Сейчас на сайте</h3>
+<ul>
+<li>Главная и большинство страниц: окно «Помочь с выбором программы?» с тремя кнопками «Позвонить», «Max», «Telegram». Это утверждённый вариант 4.</li>
+<li>Окно открывается при прокрутке, а не при уходе со страницы: на главной у блока «О компании», на страницах программ ближе к подвалу. Один раз за посещение.</li>
+<li>/korporativ/: в окне «Помочь с выбором сценария?» стоит полоса, утверждённая 16.11: три круглые иконки без подписей, поле и кнопка в одну строку. 26.11 её сменил вариант 4, а на /korporativ/ замена не доехала.</li>
+<li>Жёлтая полоса на /korporativ/ и на корпоративных страницах из превью 28.11 («Обсудим ваш советский вечер?»): галочка слева под заголовком, вне сетки формы, поэтому по вертикали ничего не совпадает.</li>
+</ul>
+<div class="shots">
+<figure class="sh"><img src="img/live-pop-home-1440.png" alt="Главная, окно при прокрутке, 1440"><figcaption>Главная, окно при прокрутке, 1440</figcaption></figure>
+<figure class="sh"><img src="img/live-pop-korp-1440.png" alt="/korporativ/, окно при прокрутке, 1440"><figcaption>/korporativ/, окно при прокрутке, 1440</figcaption></figure>
+<figure class="sh ph"><img src="img/live-pop-home-390-okno.png" alt="Главная, 390"><figcaption>Главная, 390</figcaption></figure>
+<figure class="sh ph"><img src="img/live-pop-korp-390-okno.png" alt="/korporativ/, 390"><figcaption>/korporativ/, 390</figcaption></figure>
+<figure class="sh"><img src="img/live-korp-block-1440.png" alt="/korporativ/, жёлтая полоса на странице"><figcaption>/korporativ/, жёлтая полоса на странице</figcaption></figure>
+<figure class="sh"><img src="img/korp-strip-1440.png" alt="Корпоративные страницы, превью 28.11: «Обсудим ваш советский вечер?»"><figcaption>Корпоративные страницы, превью 28.11: «Обсудим ваш советский вечер?»</figcaption></figure>
+<figure class="sh ph"><img src="img/korp-strip-390.png" alt="То же на 390"><figcaption>То же на 390</figcaption></figure>
+</div></div>
+<div class="box"><h3>Утверждённая ранее</h3>
+<ul>
+<li>Вариант 4 «три карточки»: ты выбрала его 26.11 в превью подбора, 27.11 выбранная кнопка стала зелёной, логотипы Telegram и Max цветными.</li>
+<li>27.11 эта форма стала окном вместо «Пришлём каталог программ» с тем же условием показа.</li>
+<li>Отдельной всплывашки именно при уходе со страницы я не нашёл: её нет в решениях по сайту, в превью и в коде сайта.</li>
+</ul>
+<p>Источник: <a href="https://maria177777773.github.io/previews/podbor-fraza4/?help=4" target="_blank" rel="noopener">превью подбора, вариант 4</a></p>
+<div class="shots">
+<figure class="sh"><img src="img/approved-f4-help4-1440.png" alt="Вариант 4 в превью 26.11, до правки 27.11. После правки он на главной сайта, снимки слева"><figcaption>Вариант 4 в превью 26.11, до правки 27.11. После правки он на главной сайта, снимки слева</figcaption></figure>
+<figure class="sh ph"><img src="img/approved-f4-help4-390.png" alt="То же на телефоне"><figcaption>То же на телефоне</figcaption></figure>
+</div></div>
+</div></section>
+<section class="blk" id="var"><h2>Варианты</h2><p class="lead">Любую всплывашку можно показывать при уходе со страницы (курсор уходит к вкладкам, на телефоне быстрая прокрутка вверх) или при прокрутке, как сейчас. Напиши вместе с номером, какой момент нужен.</p><p class="lead">Во всех вариантах кнопки «Телефон», «Telegram», «Max» по заданию. В утверждённом варианте 4 на сайте они называются «Позвонить», «Max», «Telegram»: порядок и названия поменяю под твой выбор.</p><p class="lead">На телефоне варианты 1, 3, 8 и 10 почти совпадают: поле и кнопка встают друг под друга. Разница между ними видна на компьютере.</p><article class="v" id="v1">
+<header class="vh"><span class="num">1</span><div><h3>Кнопки сверху, поле и «Отправить» в строку</h3>
+<p><span class="chip">кнопки сверху</span>Ближе всего к утверждённому варианту 4: три кнопки, под ними поле и «Отправить» одной высоты, галочка по центру под ними.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v1-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v1-pop.html" title="Вариант 1, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v1-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v1-inl.html" title="Вариант 1, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v1-pop.html" title="Вариант 1, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v1-inl.html" title="Вариант 1, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v2">
+<header class="vh"><span class="num">2</span><div><h3>Поле и «Отправить» сверху, кнопки способа связи под ними</h3>
+<p><span class="chip">поле сверху</span>Сначала номер, потом выбор, куда ответить. Подходит, если чаще оставляют телефон.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v2-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v2-pop.html" title="Вариант 2, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v2-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v2-inl.html" title="Вариант 2, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v2-pop.html" title="Вариант 2, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v2-inl.html" title="Вариант 2, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v3">
+<header class="vh"><span class="num">3</span><div><h3>Плитки с иконкой над подписью, широкая «Отправить»</h3>
+<p><span class="chip">кнопки сверху</span>Крупные плитки выбора, под ними поле и широкая «Отправить». Всё по одной центральной оси.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v3-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v3-pop.html" title="Вариант 3, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v3-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v3-inl.html" title="Вариант 3, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v3-pop.html" title="Вариант 3, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v3-inl.html" title="Вариант 3, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v4">
+<header class="vh"><span class="num">4</span><div><h3>Поле сверху, кнопки, широкая «Отправить» внизу</h3>
+<p><span class="chip">поле сверху</span>Все строки одной ширины: поле, выбор, «Отправить», галочка по центру. Самый спокойный вид.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v4-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v4-pop.html" title="Вариант 4, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v4-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v4-inl.html" title="Вариант 4, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v4-pop.html" title="Вариант 4, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v4-inl.html" title="Вариант 4, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v5">
+<header class="vh"><span class="num">5</span><div><h3>Две колонки: слева вопрос, справа форма</h3>
+<p><span class="chip">кнопки сверху</span>Заголовок крупнее и с подзаголовком. На телефоне колонки встают друг под друга.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v5-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v5-pop.html" title="Вариант 5, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v5-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v5-inl.html" title="Вариант 5, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v5-pop.html" title="Вариант 5, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v5-inl.html" title="Вариант 5, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v6">
+<header class="vh"><span class="num">6</span><div><h3>Выбор, поле и «Отправить» одной строкой</h3>
+<p><span class="chip">кнопки слева от поля</span>На широкой странице управление в одну линию, галочка по центру под ней. В узком окне строка переносится.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v6-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v6-pop.html" title="Вариант 6, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v6-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v6-inl.html" title="Вариант 6, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v6-pop.html" title="Вариант 6, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v6-inl.html" title="Вариант 6, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v7">
+<header class="vh"><span class="num">7</span><div><h3>Вопрос слева, справа поле, под ним кнопки</h3>
+<p><span class="chip">поле сверху</span>Справа поле и «Отправить» в строку, под ними выбор способа связи и галочка по центру колонки.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v7-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v7-pop.html" title="Вариант 7, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v7-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v7-inl.html" title="Вариант 7, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v7-pop.html" title="Вариант 7, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v7-inl.html" title="Вариант 7, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v8">
+<header class="vh"><span class="num">8</span><div><h3>Кнопки сверху, поле и широкая «Отправить» отдельными строками</h3>
+<p><span class="chip">кнопки сверху</span>Как 1, но поле и «Отправить» каждое во всю ширину: на телефоне и в окне выглядят одинаково.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v8-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v8-pop.html" title="Вариант 8, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v8-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v8-inl.html" title="Вариант 8, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v8-pop.html" title="Вариант 8, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v8-inl.html" title="Вариант 8, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v9">
+<header class="vh"><span class="num">9</span><div><h3>Две колонки, поле сверху</h3>
+<p><span class="chip">поле сверху</span>Пара к 5: слева вопрос и подзаголовок, справа поле, выбор и широкая «Отправить».</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v9-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v9-pop.html" title="Вариант 9, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v9-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v9-inl.html" title="Вариант 9, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v9-pop.html" title="Вариант 9, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v9-inl.html" title="Вариант 9, на странице, телефон"></iframe></div></div></div>
+</article><article class="v" id="v10">
+<header class="vh"><span class="num">10</span><div><h3>Плитки сверху, поле и «Отправить» в строку</h3>
+<p><span class="chip">кнопки сверху</span>Пара к 3: те же плитки, под ними поле с «Отправить» в одну строку.</p></div></header>
+<h4 class="vk">Компьютер, 1440 px</h4><div class="fr dk" data-w="1440" data-kind="pop"><div class="cap">Всплывашка · <a href="parts/v10-pop.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v10-pop.html" title="Вариант 10, всплывашка, компьютер"></iframe></div></div><div class="fr dk" data-w="1440" data-kind="inl"><div class="cap">На странице, во всю ширину контейнера · <a href="parts/v10-inl.html" target="_blank">открыть в полный размер</a></div><div class="sc"><iframe src="parts/v10-inl.html" title="Вариант 10, на странице, компьютер"></iframe></div></div>
+<h4 class="vk">Телефон, 390 px</h4><div class="frames"><div class="fr mb" data-w="390" data-kind="pop"><div class="cap">Всплывашка</div><div class="sc"><iframe src="parts/v10-pop.html" title="Вариант 10, всплывашка, телефон"></iframe></div></div><div class="fr mb" data-w="390" data-kind="inl"><div class="cap">На странице</div><div class="sc"><iframe src="parts/v10-inl.html" title="Вариант 10, на странице, телефон"></iframe></div></div></div>
+</article></section>
+</div>
+<script>
+(function(){
+  function fit(fr){
+    var w=+fr.dataset.w, sc=fr.querySelector('.sc'), ifr=sc.querySelector('iframe');
+    var box=sc.clientWidth||w, k=Math.min(1, box/w);
+    var h=+ifr.dataset.h||(fr.dataset.kind==='pop'?(w>1000?800:820):480);
+    ifr.style.width=w+'px'; ifr.style.height=h+'px'; ifr.style.transform='scale('+k+')';
+    sc.style.height=Math.ceil(h*k)+'px';
+  }
+  function measure(fr){ fr.querySelector('iframe').addEventListener('load',function(){ fit(fr); }); }
+  addEventListener('message',function(e){
+    var h=e.data&&e.data.formyH; if(!h) return;
+    frs.forEach(function(fr){ var ifr=fr.querySelector('iframe'); if(ifr.contentWindow===e.source&&fr.dataset.kind==='inl'&&+ifr.dataset.h!==h){ ifr.dataset.h=h; fit(fr); } });
+  });
+  var frs=[].slice.call(document.querySelectorAll('.fr'));
+  frs.forEach(function(fr){ fit(fr); measure(fr); });
+  addEventListener('resize',function(){ frs.forEach(fit); });
+})();
+</script>
+</body></html>

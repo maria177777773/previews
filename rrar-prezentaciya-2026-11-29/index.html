@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ивент-агентство «Каталист»: презентация</title>
+<link rel="preload" href="fonts/TT-Commons-Pro.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"TTCommonsPro";src:url(fonts/TT-Commons-Pro.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Roboto";src:url(fonts/roboto-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:"Roboto";src:url(fonts/roboto-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;font-display:swap}
+:root{--g:#0aba59;--ink:#0a0a0a;--grey:#5f6368;--k:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#eef0f2}
+body{font-family:Roboto,Arial,sans-serif;color:#030303}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;background:#fff;border-bottom:1px solid #e3e5e8}
+.top img{height:44px;width:44px;display:block}
+.top a{font:700 18px/1 TTCommonsPro,Arial,sans-serif;color:#fff;background:var(--g);padding:14px 24px;border-radius:14px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}
+.deck{padding:20px 16px 60px}
+.wrap{width:calc(1920px*var(--k));height:calc(1080px*var(--k));margin:0 auto 20px;overflow:hidden;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.s{width:1920px;height:1080px;background:#fff;position:relative;overflow:hidden;transform:scale(var(--k));transform-origin:0 0}
+h1,h2,.n,.tag,.cl{font-family:TTCommonsPro,Arial,sans-serif;color:var(--ink)}
+h1{font-size:92px;font-weight:800;line-height:1.02;letter-spacing:-2.5px}
+h2{font-size:76px;font-weight:700;line-height:1.06;letter-spacing:-1.5px}
+.gr{color:var(--g)}
+.lead{font-size:32px;line-height:1.4;color:var(--grey)}
+.ph{display:block;object-fit:cover;border-radius:28px}
+.logo{width:150px;height:150px;display:block}
+.num{position:absolute;right:56px;bottom:40px;font:700 24px/1 TTCommonsPro,Arial,sans-serif;color:#b5b9be}
+/* обложка */
+.cover .l{position:absolute;left:100px;top:110px;width:660px}
+.cover .l h1{margin-top:110px;font-size:76px}
+.cover .l .lead{margin-top:36px}
+.cover .ph{position:absolute;right:90px;top:170px;width:1080px;height:720px;border-radius:28px}
+/* цифры */
+.p{position:absolute;left:110px;right:110px;top:100px}
+.grid5{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px}
+.tile{background:#f4f6f7;border-radius:28px;padding:36px 34px 40px;min-height:290px}
+.tile .pre{font:700 34px/1 TTCommonsPro,Arial,sans-serif;color:var(--g);height:34px}
+.tile .n{white-space:nowrap;font-size:104px;font-weight:800;line-height:1;letter-spacing:-3px;margin-top:14px}
+.tile p{font-size:30px;line-height:1.3;margin-top:22px;color:#030303}
+.strip{position:absolute;left:110px;right:110px;bottom:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.strip .ph{width:100%;height:400px}
+/* что делаем */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}
+.list li{list-style:none;font-size:34px;line-height:1.3;padding:20px 0 20px 52px;position:relative;border-bottom:1px solid #e6e8ea}
+.list li:before{content:"";position:absolute;left:0;top:32px;width:22px;height:22px;border-radius:50%;background:var(--g)}
+.do .ph{width:100%;height:402px;margin-top:34px}
+/* кейсы */
+.case .ph{position:absolute;left:100px;top:180px;width:1080px;height:720px;border-radius:28px}
+.case .r{position:absolute;left:1250px;top:100px;width:590px}
+.tag{display:inline-block;font-size:26px;font-weight:700;background:#f4f6f7;border-radius:40px;padding:14px 26px}
+.case h2{margin-top:30px;font-size:68px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.kpi>div{border-top:4px solid var(--g);padding-top:18px}
+.kpi .n{font-size:58px;font-weight:800;line-height:1;letter-spacing:-1.5px}
+.kpi p{font-size:23px;line-height:1.3;margin-top:10px;color:var(--grey)}
+.case .txt{font-size:28px;line-height:1.42;margin-top:38px}
+.case .res{font-size:28px;line-height:1.42;margin-top:24px;padding:24px 28px;background:#f4f6f7;border-radius:24px}
+.case .res b{font-family:TTCommonsPro,Arial,sans-serif}
+/* награды */
+.aw{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:64px}
+.aw>div{background:#f4f6f7;border-radius:28px;padding:0 56px;height:290px;display:flex;align-items:center}
+.aw .n{font-size:96px;font-weight:800;line-height:1.05;letter-spacing:-2px}
+.aw .y{font-size:26px;color:var(--g);font-family:TTCommonsPro,Arial,sans-serif;font-weight:700;margin-top:10px}
+.aw p{font-size:28px;line-height:1.35;margin-top:16px}
+/* клиенты */
+.cls{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:64px}
+.cl{background:#f4f6f7;border-radius:22px;height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 18px;font-size:34px;font-weight:700;line-height:1.05}
+/* контакты */
+.kont .l{position:absolute;left:100px;top:110px;width:720px}
+.kont .ph{position:absolute;right:90px;top:170px;width:1000px;height:667px;border-radius:28px}
+.kont dl{margin-top:60px}
+.kont dt{font-size:24px;color:var(--grey);margin-top:30px}
+.kont dd{font:700 40px/1.15 TTCommonsPro,Arial,sans-serif;color:var(--ink);margin-top:6px}
+.kont dd a{color:inherit;text-decoration:none}
+@media screen and (max-width:768px){
+.top{padding:8px 16px;gap:12px}.top img{height:36px;width:36px}
+.top a{font-size:15px;padding:10px 16px;min-height:44px;border-radius:12px}
+.deck{padding:12px 12px 40px}
+.wrap{width:auto;height:auto;margin:0 auto 14px;border-radius:16px}
+.s{width:auto;height:auto;transform:none;padding:12px 12px 36px;display:flex;flex-direction:column}
+.s>*{position:static!important}
+.s .ph{width:100%!important;height:auto!important;aspect-ratio:3/2;border-radius:14px;order:-1}
+.s .l,.s .r,.s .p{width:auto;left:auto;right:auto;top:auto;padding:20px 8px 0}
+.s .num{position:absolute!important;right:20px;bottom:12px;font-size:14px}
+h1{font-size:34px;line-height:1.08;letter-spacing:-.8px}
+h2{font-size:30px;line-height:1.1;letter-spacing:-.6px}
+.lead{font-size:17px;line-height:1.45}
+.logo{width:56px;height:56px}
+.cover .l h1{margin-top:20px;font-size:34px}
+.cover .l .lead{margin-top:14px}
+.grid5{grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.tile{padding:18px 16px 20px;min-height:0;border-radius:16px}
+.tile .pre{font-size:16px;height:auto}
+.tile .n{font-size:44px;letter-spacing:-1.2px;margin-top:6px}
+.tile p{font-size:15px;margin-top:8px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 8px 0;order:2}
+.s .strip .ph{aspect-ratio:1/1;order:0;border-radius:10px}
+.two{grid-template-columns:1fr;gap:12px;margin-top:20px}
+.list li{font-size:16px;line-height:1.35;padding:12px 0 12px 30px}
+.list li:before{top:18px;width:14px;height:14px}
+.do .ph{aspect-ratio:2/1;margin-top:16px;order:0}
+.tag{font-size:15px;padding:8px 16px}
+.case h2{margin-top:14px;font-size:30px}
+.kpi{gap:10px;margin-top:20px}
+.kpi>div{border-top-width:3px;padding-top:10px}
+.kpi .n{font-size:32px;letter-spacing:-.8px}
+.kpi p{font-size:15px;margin-top:6px;line-height:1.25}
+.case .txt{font-size:16px;line-height:1.45;margin-top:20px}
+.case .res{font-size:16px;line-height:1.45;margin-top:14px;padding:14px 16px;border-radius:14px}
+.aw{grid-template-columns:1fr;gap:10px;margin-top:20px}
+.aw>div{padding:0 22px;height:auto;min-height:76px;border-radius:16px}
+.aw .n{font-size:30px;letter-spacing:-.6px}
+.cls{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.cl{height:auto;min-height:58px;padding:10px 12px;font-size:17px;line-height:1.15;border-radius:14px}
+.kont h2{margin-top:16px!important}
+.kont dl{margin-top:8px}
+.kont dt{font-size:15px;margin-top:16px}
+.kont dd{font-size:22px;margin-top:4px;overflow-wrap:anywhere}
+.kont dd[style]{font-size:18px!important}
+}
+@page{size:1920px 1080px;margin:0}
+@media print{html,body{background:#fff}.top{display:none}.deck{padding:0}.wrap{width:1920px;height:1080px;margin:0;border-radius:0;box-shadow:none;break-after:page}.s{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="img/logo-catalyst.png" alt="Каталист" width="44" height="44">
+  <a href="katalist-prezentaciya.pdf" download>Скачать PDF</a>
+</header>
+<main class="deck">
+
+<div class="wrap"><section class="s cover">
+  <div class="l">
+    <img class="logo" src="img/logo-catalyst.png" alt="Каталист" width="150" height="150">
+    <h1>Тимбилдинги и корпоративные <span class="gr">ивенты</span> под ключ</h1>
+    <p class="lead">Ивент-агентство «Каталист». Москва, выезды по всей России</p>
+  </div>
+  <img class="ph" src="img/cover.jpg" alt="Участники тимбилдинга на берегу озера" width="1080" height="720">
+  <span class="num">1</span>
+</section></div>
+
+<div class="wrap"><section class="s">
+  <div class="p">
+    <h2>Каталист в <span class="gr">цифрах</span></h2>
+    <div class="grid5">
+      <div class="tile"><div class="pre">больше</div><div class="n">5 000</div><p>проектов</p></div>
+      <div class="tile"><div class="pre">больше</div><div class="n">45</div><p>своих программ</p></div>
+      <div class="tile"><div class="pre">от 50 до</div><div class="n">3 000</div><p>человек в группе</p></div>
+      <div class="tile"><div class="pre">больше</div><div class="n">15</div><p>лет опыта</p></div>
+    </div>
+  </div>
+  <div class="strip">
+    <img class="ph" src="img/s2a.jpg" alt="Гонки Формула-1" width="1600" height="400" style="aspect-ratio:3/2">
+    <img class="ph" src="img/s2b.jpg" alt="Гонки на плотах" width="1600" height="400" style="aspect-ratio:3/2">
+    <img class="ph" src="img/s2c.jpg" alt="WOW Пицца" width="1600" height="400" style="aspect-ratio:3/2">
+  </div>
+  <span class="num">2</span>
+</section></div>
+
+<div class="wrap"><section class="s do">
+  <div class="p">
+    <h2>Что мы <span class="gr">делаем</span></h2>
+    <div class="two">
+      <ul class="list">
+        <li>Тимбилдинги всех форматов</li>
+        <li>Корпоративы и праздники под ключ</li>
+        <li>Программы под задачу клиента</li>
+        <li>Квесты, тренинги, бизнес-игры</li>
+        <li>Фестивали и события на природе</li>
+      </ul>
+      <div>
+        <ul class="list">
+          <li>Программы придумываем и тестируем сами, без франшиз</li>
+          <li>Своя школа ведущих, аниматоров и актёров</li>
+          <li>Своё производство реквизита и склад 500 м²</li>
+        </ul>
+        <img class="ph" src="img/do.jpg" alt="Участницы корпоративной Картины по номерам рисуют вместе" width="805" height="402">
+      </div>
+    </div>
+  </div>
+  <span class="num">3</span>
+</section></div>
+
+<div class="wrap"><section class="s case">
+  <img class="ph" src="img/wilo.jpg" alt="Сотрудники Wilo собирают болид" width="1080" height="720">
+  <div class="r">
+    <span class="tag">Кейс · Wilo</span>
+    <h2>Гонки <span class="gr">Формула-1</span></h2>
+    <div class="kpi"><div><div class="n">350</div><p>участников</p></div><div><div class="n">50+</div><p>болидов собрали</p></div><div><div class="n">1</div><p>чемпион дня</p></div></div>
+    <p class="txt">Сотрудники стали инженерами, дизайнерами и гонщиками: собрали свои болиды, прошли техническую проверку жюри и вышли на старт.</p>
+    <p class="res"><b>Результат:</b> коллеги познакомились в неформальной обстановке, новички быстро стали частью команды.</p>
+  </div>
+  <span class="num">4</span>
+</section></div>
+
+<div class="wrap"><section class="s case">
+  <img class="ph" src="img/fixprice.jpg" alt="Сотрудники Fix Price на программе WOW Пицца" width="1080" height="720">
+  <div class="r">
+    <span class="tag">Кейс · Fix Price</span>
+    <h2>WOW <span class="gr">Пицца</span></h2>
+    <div class="kpi"><div><div class="n">300</div><p>сотрудников со всей России</p></div><div><div class="n">3 м</div><p>диаметр пиццы</p></div><div><div class="n">3 ч</div><p>программа</p></div></div>
+    <p class="txt">У каждой команды свой сектор: тесто, соусы, начинка. Под руководством шеф-повара секторы сошлись в одну пиццу.</p>
+    <p class="res"><b>Результат:</b> люди из складов, магазинов и офисов разных городов познакомились за общим делом.</p>
+  </div>
+  <span class="num">5</span>
+</section></div>
+
+<div class="wrap"><section class="s case">
+  <img class="ph" src="img/foodtrucks.jpg" alt="Участница с вывеской у фудтрака на Фестивале Фудтраков" width="1080" height="720">
+  <div class="r">
+    <span class="tag">Кейс</span>
+    <h2>Фестиваль <span class="gr">Фудтраков</span></h2>
+    <div class="kpi"><div><div class="n">6+</div><p>фудтраков в одном фестивале</p></div><div><div class="n">100%</div><p>команд со своим брендом и меню</p></div><div><div class="n">3 ч</div><p>программа</p></div></div>
+    <p class="txt">Команды с нуля строят фудтраки, придумывают бренд и меню, а в финале выходят на общий гастро-фестиваль.</p>
+    <p class="res"><b>Результат:</b> команды создали свои бренды и вместе вышли на фестиваль. Проект получил «Событие года», «Event прорыв» и «Золотой пазл».</p>
+  </div>
+  <span class="num">6</span>
+</section></div>
+
+<div class="wrap"><section class="s case">
+  <img class="ph" src="img/ice.jpg" alt="Команда собирает ларёк на Фестивале мороженого" width="1080" height="720">
+  <div class="r">
+    <span class="tag">Кейс · Pasmedia</span>
+    <h2>Фестиваль <span class="gr">мороженого</span></h2>
+    <div class="kpi"><div><div class="n">170</div><p>участников с семьями</p></div><div><div class="n">20+</div><p>ларьков с мороженым</p></div><div><div class="n">3 ч</div><p>программа</p></div></div>
+    <p class="txt">Сотрудники и их семьи разделились на команды, собрали ларьки, придумали свои сорта мороженого и прошли станции с дегустацией.</p>
+    <p class="res"><b>Результат:</b> летний праздник, на котором в стороне не остался никто: дети и взрослые сделали общее дело.</p>
+  </div>
+  <span class="num">7</span>
+</section></div>
+
+<div class="wrap"><section class="s">
+  <div class="p">
+    <h2>Наши проекты получают <span class="gr">награды</span></h2>
+    <div class="aw">
+      <div><div class="n">Событие года</div></div>
+      <div><div class="n">Event прорыв</div></div>
+      <div><div class="n">Золотой пазл</div></div>
+      <div><div class="n">BEMA</div></div>
+    </div>
+  </div>
+  <span class="num">8</span>
+</section></div>
+
+<div class="wrap"><section class="s">
+  <div class="p">
+    <h2>Нам <span class="gr">доверяют</span></h2>
+    <div class="cls">
+      <div class="cl">Райффайзенбанк</div><div class="cl">PepsiCo</div><div class="cl">X5 Group</div><div class="cl">ВкусВилл</div>
+      <div class="cl">Додо Пицца</div><div class="cl">RuStore</div><div class="cl">Сбер Университет</div><div class="cl">ВТБ</div>
+      <div class="cl">Газпром</div><div class="cl">Совкомбанк</div><div class="cl">Северсталь</div><div class="cl">Интеррос</div>
+      <div class="cl">ВКонтакте</div><div class="cl">Johnson &amp; Johnson</div><div class="cl">Campari</div><div class="cl">НСПК</div>
+      <div class="cl">Салым Петролеум</div><div class="cl">Сравни.ру</div><div class="cl">Аэроклуб</div><div class="cl">Fix Price</div>
+    </div>
+  </div>
+  <span class="num">9</span>
+</section></div>
+
+<div class="wrap"><section class="s kont">
+  <div class="l">
+    <img class="logo" src="img/logo-catalyst.png" alt="Каталист" width="150" height="150">
+    <h2 style="margin-top:70px"><span class="gr">Контакты</span></h2>
+    <dl>
+      <dt>Мария Варламова, генеральный директор</dt>
+      <dd><a href="tel:+79911501001">+7 991 150-10-01</a></dd>
+      <dt>Почта</dt>
+      <dd><a href="mailto:info@catalystrussia.ru">info@catalystrussia.ru</a></dd>
+      <dt>Сайт</dt>
+      <dd><a href="https://catalystrussia.ru/">catalystrussia.ru</a></dd>
+      <dt>Офис</dt>
+      <dd style="font-size:36px">Москва, Берсеневская набережная, 6, стр. 3</dd>
+    </dl>
+  </div>
+  <img class="ph" src="img/kontakty.jpg" alt="Команда собирает плот" width="1000" height="667">
+  <span class="num">10</span>
+</section></div>
+
+</main>
+<script>
+(function(){function f(){var w=Math.min(document.documentElement.clientWidth-32,1600);document.documentElement.style.setProperty('--k',Math.max(w,200)/1920)}f();addEventListener('resize',f)})();
+</script>
+</body>
+</html>
