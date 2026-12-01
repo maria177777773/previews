@@ -97,3 +97,6 @@
 .bud-go{min-height:56px;min-width:240px}
 .bud-n{font-size:17px}
 @media (max-width:640px){.bud-f{padding:20px 16px}.bud-r{grid-template-columns:1fr}.bud-r dd{font-size:24px}.bud-go,.hero-cta .bud-b{width:100%}.bud-fl{max-width:none}.bud-o{flex-wrap:wrap}.bud-on{flex-basis:calc(100% - 40px)}.bud-op{margin-left:34px}}
+
+/* pravki5: флажок РФ в поле телефона */
+input[type=tel]{padding-left:52px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Crect width='9' height='2' fill='%23fff'/%3E%3Crect y='2' width='9' height='2' fill='%230039a6'/%3E%3Crect y='4' width='9' height='2' fill='%23d52b1e'/%3E%3Crect width='9' height='6' fill='none' stroke='%23ccc' stroke-width='.3'/%3E%3C/svg%3E") no-repeat 16px 50%/24px 16px!important}

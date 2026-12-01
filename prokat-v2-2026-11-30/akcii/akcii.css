@@ -46,3 +46,6 @@
  .ak-form{margin-top:36px;max-width:none}
 }
 @media(max-width:420px){.ak-ch{gap:6px}.ak-c{gap:4px;padding:0 4px;font-size:14px}.ak-c svg{display:none}}
+
+/* pravki5: флажок РФ в поле телефона */
+input[type=tel]{padding-left:52px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Crect width='9' height='2' fill='%23fff'/%3E%3Crect y='2' width='9' height='2' fill='%230039a6'/%3E%3Crect y='4' width='9' height='2' fill='%23d52b1e'/%3E%3Crect width='9' height='6' fill='none' stroke='%23ccc' stroke-width='.3'/%3E%3C/svg%3E") no-repeat 16px 50%/24px 16px!important}
