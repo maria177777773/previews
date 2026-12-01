@@ -232,3 +232,11 @@ html[data-v3=c] .gd-c{display:block}
 .vc-set .vc-s b{color:#fff}
 .vc-n{font-size:22px}
 @media (max-width:760px){.vc-b{padding:12px 14px 14px}.vc-n{font-size:20px}}
+/* v5.2: высота фото набора только от aspect-ratio, не от исходного кадра (приёмщик 01.12) */
+.nb-i{flex:none;overflow:hidden;min-height:0}
+.nb-i img{position:absolute;inset:0}
+/* v5.2: высота карточки по содержимому, текст не обрезается (приёмщик 01.12) */
+.vc{aspect-ratio:auto;width:100%;min-height:100%}
+.vt>li,#povodyRail>li,#pvRes>li{display:flex}
+.vc-b{min-height:172px}
+@media (max-width:760px){.vc-b{min-height:164px}}
