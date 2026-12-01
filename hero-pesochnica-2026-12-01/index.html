@@ -63,6 +63,7 @@ iframe{display:block;border:0;background:#fff;flex:none}
  .stagewrap.m{padding:10px 0 120px}
  .stagewrap.m iframe{border-radius:0;box-shadow:none}
  .panel{left:8px;right:8px;bottom:8px;width:auto;max-height:55vh}
+ .panel.idle{display:none}
 }
 </style>
 </head>
@@ -129,7 +130,7 @@ function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clear
 function sizeFrame(){
  var bar=$('bar').getBoundingClientRect().height;
  if(mode==='d'){frame.style.width=SIZES.d.w+'px';frame.style.height=Math.max(640,innerHeight-bar)+'px';wrap.className='stagewrap'}
- else{var w=Math.min(SIZES.m.w,innerWidth);frame.style.width=w+'px';frame.style.height=(innerWidth<760?Math.max(600,innerHeight-bar-10):SIZES.m.h)+'px';wrap.className='stagewrap m'}
+ else{var w=Math.min(SIZES.m.w,innerWidth);frame.style.width=w+'px';frame.style.height=(innerWidth<760?Math.max(870,innerHeight-bar-10):SIZES.m.h)+'px';wrap.className='stagewrap m'}
 }
 function load(){
  var tok=++loadToken;SB=null;$('loading').style.display='block';renderPanel(null);
@@ -174,7 +175,9 @@ function slider(label,min,max,step,val,fmt,onInput){
 }
 function renderPanel(inf){
  var c=$('p-ctls');c.innerHTML='';
+ $('panel').classList.toggle('idle',!inf);/* на узком экране пустая панель не закрывает первый экран */
  if(!inf){$('p-title').textContent='Выберите элемент';$('p-empty').hidden=false;return}
+ if(innerWidth<760){$('panel').classList.remove('folded');$('p-fold').textContent='Свернуть'}
  $('p-title').textContent=inf.name;$('p-empty').hidden=true;
  var o=inf.o||{},b=inf.base,k=inf.k;
  if(inf.text){
