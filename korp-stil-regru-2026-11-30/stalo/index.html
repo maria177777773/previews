@@ -1241,4 +1241,25 @@ addEventListener('scroll',tkSched,{passive:true});
 })();</script><script id="tk-chat-hide">(function(){var a=document.querySelector('.hero .hero-actions');if(!a||!('IntersectionObserver' in window))return;var st=document.createElement('style');st.textContent='@media (max-width:700px){body.tk-hero-btns .chat-working.catalyst-chrome{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility .2s}}';document.head.appendChild(st);new IntersectionObserver(function(e){document.body.classList.toggle('tk-hero-btns',e[0].isIntersecting)}).observe(a)})();</script><script id="tk-logos-js">(function(){var b=document.querySelector('.tk-logos');if(!b)return;
 function on(){b.classList.add('tk-paused')}function off(){b.classList.remove('tk-paused')}
 b.addEventListener('mouseenter',on);b.addEventListener('mouseleave',off);
-b.addEventListener('touchstart',on,{passive:true});b.addEventListener('touchend',off);b.addEventListener('touchcancel',off);})();</script></body></html>
+b.addEventListener('touchstart',on,{passive:true});b.addEventListener('touchend',off);b.addEventListener('touchcancel',off);})();</script><style id="ritm-98-79">
+/* ритм 98/79 (02.12.2026): зазор от визуального низа контента до верха следующей секции 98 px на компьютере, 79 px на телефоне. Числа из замера t/meas.py. У фото подвала параллакс (сдвиг до 48 px при прокрутке), стык с подвалом мерится без сдвига */
+@media (min-width:641px){
+ html body .tk-sec#sostav,html body .tk-sec#dress-kod{margin-top:101px!important}
+ html body .tk-sec#kak-prohodit,html body .tk-sec#foto{margin-top:70px!important}
+ html body .tk-sec.rg-duo,html body .tk-sec#drugie-temy,html body .tk-sec#zayavka,html body .tk-sec#faq{margin-top:98px!important}
+ html[data-kv-mode] body > #s6.continuation-block,html body > #s6.continuation-block{margin-top:99px!important}
+ html body #s6 + section#s10.continuation-block{margin-top:158px!important}
+}
+@media (max-width:640px){
+ html body .tk-sec#sostav,html body .tk-sec#dress-kod{margin-top:82px!important}
+ html body .tk-sec#kak-prohodit,html body .tk-sec#foto{margin-top:55px!important}
+ html body .tk-sec.rg-duo,html body .tk-sec#drugie-temy,html body .tk-sec#zayavka,html body .tk-sec#faq{margin-top:79px!important}
+ html[data-kv-mode] body > #s6.continuation-block,html body > #s6.continuation-block{margin-top:80px!important}
+ html body #s6 + section#s10.continuation-block{margin-top:109px!important}
+}
+/* один размер H2 секций на телефоне, как на компьютере (там все 42) */
+@media (max-width:640px){
+ html body :is(.tk-sec,#s6) h2,html body > section#s6.continuation-block h2{font-size:32px!important;line-height:1.1!important}
+}
+</style>
+</body></html>
