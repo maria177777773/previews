@@ -21,13 +21,13 @@ a.b{display:block;text-align:center;max-width:360px;background:#0aba59;color:#ff
 <div class="v"><b>3</b>Особые условия для агентств: тимбилдинги «Каталист»</div>
 <div class="pre" style="margin-top:10px">Прехедер: Программы тимбилдинга для ваших клиентов. Посчитаем за 15 минут.</div></div>
 <div class="mail">
-<div><div class="sm">Компьютер, 600</div><div class="fw" data-w="640"><iframe class="fr" src="pismo.html" width="640" height="1500" title="Письмо 600"></iframe></div></div>
-<div><div class="sm">Телефон, 360</div><div class="fw" data-w="360"><iframe class="fr" src="pismo.html" width="360" height="1700" title="Письмо 360"></iframe></div></div>
+<div><div class="sm">Компьютер, 600</div><div class="fw" data-w="640"><iframe class="fr" src="pismo.html" width="640" height="300" title="Письмо 600"></iframe></div></div>
+<div><div class="sm">Телефон, 360</div><div class="fw" data-w="360"><iframe class="fr" src="pismo.html" width="360" height="300" title="Письмо 360"></iframe></div></div>
 </div>
 <div class="card" style="margin-top:20px"><div class="sm">Презентация по кнопке в письме (PDF, 2,9 МБ)</div><p><a class="b" href="top20-programm-timbildinga-3mb.pdf">Открыть презентацию программ</a></p></div>
 </div><script>
 function fit(){document.querySelectorAll('.fw').forEach(function(w){var f=w.firstElementChild,W=+w.dataset.w,k=Math.min(1,(document.documentElement.clientWidth-40)/W);
 var h=f.dataset.h||f.height;f.style.transform='scale('+k+')';w.style.width=(W*k)+'px';w.style.height=(h*k)+'px';});}
-document.querySelectorAll('iframe').forEach(function(f){f.addEventListener('load',function(){try{var d=f.contentDocument;f.dataset.h=Math.ceil(d.documentElement.scrollHeight);f.height=f.dataset.h;fit();}catch(e){}});});
+document.querySelectorAll('iframe').forEach(function(f){f.addEventListener('load',function(){try{var d=f.contentDocument;f.dataset.h=Math.ceil(d.body.scrollHeight+8);f.height=f.dataset.h;fit();}catch(e){}});});
 addEventListener('resize',fit);fit();
 </script></body></html>
