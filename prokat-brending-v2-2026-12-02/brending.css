@@ -129,7 +129,7 @@
 @media (max-width:760px){
  .bk-g{gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:0 -24px;padding:4px 24px 8px;scrollbar-width:none}
  .bk-g::-webkit-scrollbar{display:none}
- .bk-g li{flex:0 0 100px;scroll-snap-align:start}
+ .bk-g li{flex:0 0 96px;scroll-snap-align:start}
  .cat-i{width:88px}
  .cat-n{font-size:14px}
  .bh{padding-top:22px}
