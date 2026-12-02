@@ -1,0 +1,84 @@
+/* hab.css: главная с верхом v3, хаб «Готовые наборы», страницы поводов (n02-prokat-glavnaya-hab3) */
+/* верх v3 и лента категорий: правила v3 байт-в-байт, с приставкой .hero3, чтобы не задеть другие страницы */
+.hero.hero3{padding:64px 0 0}
+.hero3{text-align:center}
+.hero3 h1{font:700 clamp(34px,4.6vw,60px)/1.06 var(--head);letter-spacing:-.015em;max-width:15em;margin:0 auto}
+.hero3 .lead{margin:16px auto 0;font-size:20px;color:var(--mute);max-width:36em;min-height:3em}
+.hero3 .hsrch{position:relative;margin:30px auto 0;max-width:720px;text-align:left}
+.hero3 .hsrch .srch{flex:none;width:100%;max-width:none;margin:0;min-width:0}
+.hero3 .hsrch .srch input{height:64px;padding-left:54px;font-size:18px;border-width:2px}
+.hero3 .hsrch .srch>svg{left:20px;width:23px;height:23px;margin-top:-11.5px}
+.hero3 .hsrch .sug{width:100%}
+.lenta{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.lenta ul{display:flex;gap:10px;list-style:none;margin:0 auto;padding:16px 24px;max-width:1320px;overflow-x:auto;scrollbar-width:thin;justify-content:flex-start}
+.lenta li{flex:0 0 auto}
+.lenta a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 6px;border:1.5px solid #cfc6af;border-radius:999px;background:#fcf7ec;text-decoration:none;font:600 17px/1 var(--head);white-space:nowrap;color:var(--ink)}
+.lenta a:hover{background:#f3e8c9}
+.lenta img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+@media (min-width:981px){.lenta ul{flex-wrap:wrap;justify-content:center;overflow:visible}}
+@media (max-width:760px){.hero.hero3{padding-top:36px}.hero3 .hsrch .srch input{height:56px;font-size:17px}.lenta ul{padding:12px 16px}}
+
+/* хаб «Готовые наборы» по поводам и масштабу: 4 в ряд */
+.tiles.hab4{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.tiles.hab4 .tile-n{font-size:20px}
+.tiles.hab4 .tile-s b{color:var(--ink)}
+@media (max-width:1100px){.tiles.hab4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.tiles.hab4{grid-template-columns:1fr}}
+.sec-more{margin-top:28px;display:flex}
+.sec-more .btn{min-width:320px}
+@media (max-width:560px){.sec-more .btn{width:100%;min-width:0}}
+
+/* якоря #nabor-… не прячутся под шапкой */
+.sets>li[id]{scroll-margin-top:110px}
+
+/* пилюли масштаба и места в карточке набора */
+.sc-m.sc-pl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sc-pl span{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:999px;background:#f3ecdb;font:600 15px/1 var(--head);color:var(--ink)}
+
+/* верх страницы повода: одна кнопка «Заказать» */
+.ev-cta .ev-zak{min-width:260px}
+@media (max-width:560px){.ev-cta .ev-zak{width:100%;min-width:0}}
+
+/* «Хиты на <повод>»: 12 карточек, 4 в ряд; люди и разделы ведут на свои страницы */
+.hity{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hity a.pop-c{text-decoration:none}
+.hity .pop-i,.nh-sec .pop-i{overflow:hidden;aspect-ratio:4/3}
+.hity .pop-i img,.nh-sec .pop-i img{width:100%;height:100%;object-fit:cover;display:block}
+.hity .pop-go{margin-top:auto;padding-top:6px;font:700 16px/1.2 var(--head);color:var(--red)}
+.hity .pop-go::after{content:" \203A"}
+.hity .pop-hub .pop-p{color:var(--mute);font-weight:600}
+
+/* «Как заказать»: отступы по ритму страницы */
+.sec.sec-ritm{padding-top:96px;padding-bottom:12px}
+@media (max-width:760px){.sec.sec-ritm{padding-top:64px;padding-bottom:8px}}
+
+/* заголовок-ссылка «Готовые наборы под любой повод» */
+.sec-h .h-link{color:inherit;text-decoration:none}
+.sec-h .h-link::after{content:" \203A";color:var(--red)}
+.sec-h .h-link:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+
+/* фильтр «Готовые наборы под любой повод»: повод, гостей, бюджет */
+.hf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.hf label{display:flex;flex-direction:column;gap:8px;font:700 16px/1.2 var(--head);color:var(--ink)}
+.hf select{height:56px;padding:0 44px 0 18px;border:2px solid #cfc6af;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 18px center;-webkit-appearance:none;appearance:none;font:600 17px/1 var(--body);color:var(--ink);cursor:pointer}
+.hf select:focus{outline:3px solid #f3d27a;outline-offset:1px}
+@media (max-width:760px){.hf{grid-template-columns:1fr}}
+.hf-none{margin-top:24px;font-size:18px;color:var(--mute)}
+.tiles>.tile.nf,.tiles>li.nf{display:none!important}
+
+/* вложенные хабы: персонал, ёлки */
+.nh-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;margin:32px 0 0;padding:0}
+@media (max-width:1100px){.nh-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.nh-g{grid-template-columns:1fr}}
+.nh-c{display:flex;flex-direction:column;height:100%;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);scroll-margin-top:110px}
+.nh-c img{flex:none;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;background:#efe6d0}
+.sec.nh-sec{padding-top:8px}
+.nh-b{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.nh-n{font:700 20px/1.2 var(--head)}
+.nh-d{font-size:16px;line-height:1.4;color:var(--mute)}
+.nh-p{font:700 17px/1.2 var(--body);color:var(--blue)}
+.nh-b .btn{margin-top:auto;width:100%}
+
+/* подвал: кружки Max и Telegram под «Тендеры и закупки» */
+.f-cols .f-soc-li{margin-top:14px;list-style:none}
+.f-cols .f-soc-li .f-soc{margin:0}
