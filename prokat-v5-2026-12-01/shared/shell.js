@@ -107,8 +107,8 @@ if(bg){var w=$('.pw',bg),last=null,cur=null;
   $('.pm-prev',pm).onclick=function(){show(ci-1)};$('.pm-next',pm).onclick=function(){show(ci+1)};
   var x0=null;pm.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});pm.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)show(ci+(dx<0?1:-1));},{passive:true});})();
  var open=function(k,from){cur=ITEMS[k];if(!cur)return;last=from;
-  $('#pTitle').textContent=cur.name;$('#pCost').innerHTML='от '+fmt(cur.price)+' ₽<small>за сутки, без доставки и монтажа</small>';
-  $('#pWhat').textContent=cur.what;var sp=$('#pSpec');sp.hidden=!cur.spec;$('dd',sp).textContent=cur.spec||'';var pg=$('#pGrp');if(pg){pg.hidden=!cur.grp;$('dd',pg).textContent=cur.grp||'';}var pq=$('#pQty'),q=from&&from.dataset&&+from.dataset.q;if(pq){pq.hidden=!q;$('dd',pq).textContent=q?q+' шт, '+fmt(q*cur.price)+' ₽ за сутки':'';}
+  $('#pTitle').textContent=cur.name;var uu=cur.u&&cur.u!=='сутки'?cur.u:'';$('#pCost').innerHTML='от '+fmt(cur.price)+' ₽<small>'+(uu?'за '+uu:'за сутки, без доставки и монтажа')+'</small>';
+  $('#pWhat').textContent=cur.what;var sp=$('#pSpec');sp.hidden=!cur.spec;$('dd',sp).textContent=cur.spec||'';var pg=$('#pGrp');if(pg){pg.hidden=!cur.grp;$('dd',pg).textContent=cur.grp||'';}var pq=$('#pQty'),q=from&&from.dataset&&+from.dataset.q;if(pq){pq.hidden=!q;$('dd',pq).textContent=q?q+' шт, '+fmt(q*cur.price)+' ₽ за '+(uu||'сутки'):'';}
   $('.pt',bg).innerHTML=cur.photos.length>1?cur.photos.map(function(p,i){return '<button type="button" aria-label="Фото '+(i+1)+'"><img src="'+p+'" alt=""></button>'}).join(''):'';
   $$('.pt button',bg).forEach(function(b,i){b.onclick=function(){show(i)}});
   $('#pAll').href=cur.sec||(ROOT+'katalog/');$('#pAdd').textContent='В смету';$('#pAdd').disabled=false;$('#pMsg').textContent='';
