@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Площадки для ваших событий в Москве и Подмосковье | Прокат Столица</title>
+<meta name="description" content="Площадки для корпоратива, свадьбы, выпускного и дня рождения в Москве и Подмосковье. Подберём площадку и привезём шатёр, мебель, звук и кейтеринг.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/previews/prokat-v5-2026-12-01/shared/logo/sh12-znak.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="/previews/prokat-v5-2026-12-01/shared/shell.css?v=nm3">
+<link rel="stylesheet" href="/previews/prokat-v5-2026-12-01/shared/main.css">
+<style>
+.scr{padding:64px 0 88px;border-top:6px solid var(--ink)}
+.scr:first-of-type{border-top:0;padding-top:28px}
+.scr-k{display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;font:700 15px/1 var(--head);text-transform:uppercase;letter-spacing:.06em;color:var(--blue)}
+.scr-k b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px}
+.sn{background:var(--ink);color:#fff}
+.sn .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;min-height:52px;scrollbar-width:none}
+.sn span{font:600 14px/1 var(--body);opacity:.7;white-space:nowrap;margin-right:6px}
+.sn a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font:600 15px/1 var(--head);text-decoration:none;white-space:nowrap}
+.sn a:hover,.sn a.on{background:var(--yel);color:var(--ink)}
+.crumbs{font-size:15px;opacity:.75;margin-bottom:10px}
+.crumbs a{text-decoration:none}
+h1.ph{font:800 clamp(36px,5vw,64px)/1.04 var(--head);letter-spacing:-.01em}
+.lead{max-width:860px;margin-top:16px;font-size:clamp(18px,1.6vw,21px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:600 16px/1 var(--head)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kat{display:grid;grid-template-columns:300px 1fr;gap:32px;margin-top:34px;align-items:start}
+.flt{background:#fff;border-radius:22px;padding:22px}
+.flt summary{font:700 20px/1 var(--head);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.flt summary::-webkit-details-marker{display:none}
+.fg{margin-top:20px}
+.fg>b,.fg>label>b{display:block;font:700 15px/1.2 var(--head);margin-bottom:9px}
+.fg select,.fg input[type=number],.fg input[type=date]{width:100%;min-height:48px;border:2px solid #d9d2c2;border-radius:14px;padding:0 14px;font:600 16px var(--body);background:#fff;color:var(--ink)}
+.ck{display:flex;align-items:center;gap:10px;min-height:34px;font-size:16px;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--blue)}
+.ck small{margin-left:auto;opacity:.55;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:grid;place-items:center;min-height:42px;border-radius:12px;border:2px solid #d9d2c2;font:600 15px var(--head);cursor:pointer;text-align:center;padding:0 6px}
+.seg input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--ink)}
+.f-reset{margin-top:22px;width:100%;min-height:48px;border-radius:999px;border:2px solid var(--ink);background:transparent;font:600 16px var(--head)}
+.res-h{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.res-h p{font:700 22px/1.2 var(--head)}
+.res-h select{min-height:44px;border-radius:12px;border:2px solid #d9d2c2;padding:0 12px;font:600 15px var(--body);background:#fff}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plc{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 rgba(23,33,28,.08)}
+.plc-i{position:relative;aspect-ratio:3/2;background:#e9e1cf}
+.plc-i img{width:100%;height:100%;object-fit:cover}
+.plc-t{position:absolute;left:12px;top:12px;background:var(--yel);color:var(--ink);padding:6px 12px;border-radius:999px;font:700 13px/1 var(--head)}
+.plc-b{display:flex;flex-direction:column;flex:1;padding:18px 18px 20px}
+.plc-b h3{font:700 21px/1.18 var(--head)}
+.plc-m{margin-top:6px;font-size:15px;opacity:.75}
+.plc-s{display:flex;gap:14px;margin-top:12px;font:600 15px var(--body)}
+.plc-p{margin-top:10px;font:700 20px/1.2 var(--head);color:var(--red)}
+.plc-p small{font:600 15px var(--body);color:var(--ink);opacity:.7}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tg i{font-style:normal;font-size:13px;font-weight:700;background:#eef2f8;color:var(--blue);padding:5px 10px;border-radius:999px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:18px}
+.acts .btn{width:100%;min-height:52px;padding:0 10px;font-size:16px}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#1c437f}
+.btn-ln{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.on{background:#1f7a46;color:#fff}
+.empty{padding:40px;background:#fff;border-radius:22px;text-align:center;font-size:18px}
+/* карточка */
+.vk{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:start;margin-top:20px}
+.gal-m{border-radius:22px;overflow:hidden;aspect-ratio:3/2;background:#e9e1cf}
+.gal-m img{width:100%;height:100%;object-fit:cover}
+.gal-t{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+.gal-t button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:#e9e1cf}
+.gal-t button[aria-pressed="true"]{border-color:var(--red)}
+.gal-t img{width:100%;height:100%;object-fit:cover}
+.vk-p{background:#fff;border-radius:22px;padding:26px;position:sticky;top:64px}
+.vk-p .plc-t{position:static;display:inline-block}
+.vk-p h2{font:800 clamp(28px,3vw,40px)/1.08 var(--head);margin-top:12px}
+.vk-a{margin-top:10px;font-size:16px;opacity:.8}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.st3 div{background:var(--bg);border-radius:14px;padding:12px}
+.st3 small{display:block;font-size:13px;opacity:.7}
+.st3 b{font:700 18px/1.2 var(--head);white-space:nowrap}
+@media (max-width:640px){.st3 b{font-size:16px}.st3 div{padding:10px 8px}}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.calc label b{display:block;font:700 14px var(--head);margin-bottom:6px}
+.calc input{width:100%;min-height:48px;border:2px solid #d9d2c2;border-radius:14px;padding:0 12px;font:600 16px var(--body)}
+.est{margin-top:14px;font:700 22px/1.25 var(--head);color:var(--red)}
+.est small{display:block;font:600 15px/1.35 var(--body);color:var(--ink);opacity:.75;margin-top:4px}
+.vk-p .acts{padding-top:18px}
+.note{margin-top:12px;font-size:15px;opacity:.75}
+.vk-sec{margin-top:48px}
+.vk-sec h3{font:800 clamp(24px,2.4vw,32px)/1.1 var(--head);margin-bottom:18px}
+.fl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 24px;list-style:none;padding:0}
+.fl li{position:relative;padding-left:32px;font-size:17px}
+.fl li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#1f7a46 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.3l3 3 6-6.3' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.desc{max-width:900px;font-size:18px}
+.map{border-radius:22px;overflow:hidden;background:#e9e1cf;position:relative}
+.map img{width:100%;aspect-ratio:960/420;object-fit:cover}
+.map figcaption{padding:14px 18px;background:#fff;font-size:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.map figcaption small{opacity:.55}
+.ug{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.uc{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
+.uc-i{aspect-ratio:4/3;background:#e9e1cf}
+.uc-i img{width:100%;height:100%;object-fit:cover}
+.uc-b{display:flex;flex-direction:column;flex:1;padding:16px}
+.uc-b h4{font:700 19px/1.2 var(--head)}
+.uc-b p{font-size:15px;opacity:.75;margin-top:4px}
+.uc-b .plc-p{font-size:19px}
+.uc-b .btn{margin-top:auto;width:100%;min-height:50px;font-size:16px}
+.uc-b .pz{margin-bottom:14px}
+/* подбор */
+.pod{background:var(--yel)}
+.pod h2,.sm h2,.vk-h2{font:800 clamp(32px,4vw,52px)/1.05 var(--head)}
+.pf{display:grid;grid-template-columns:repeat(5,1fr) 1.2fr;gap:12px;margin-top:26px;background:#fff;border-radius:22px;padding:18px;align-items:end}
+.pf label b{display:block;font:700 14px var(--head);margin-bottom:6px}
+.pf select,.pf input{width:100%;min-height:52px;border:2px solid #d9d2c2;border-radius:14px;padding:0 12px;font:600 16px var(--body);background:#fff;color:var(--ink)}
+.pf .btn{width:100%;min-height:52px}
+.pr-h{margin:34px 0 16px;font:700 24px/1.2 var(--head)}
+.pr .plc-b ul{margin-top:12px;padding-left:0;list-style:none;font-size:15px}
+.pr .plc-b li{padding-left:24px;position:relative;margin-top:4px}
+.pr .plc-b li::before{content:"✓";position:absolute;left:0;color:#1f7a46;font-weight:800}
+.pick{outline:4px solid var(--red);outline-offset:-4px}
+/* смета */
+.sm-g{display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;margin-top:24px}
+.sv{display:grid;grid-template-columns:180px 1fr;gap:20px;background:#fff;border-radius:22px;padding:18px;align-items:center}
+.sv img{width:180px;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.sv h3{font:700 23px/1.15 var(--head)}
+.sv p{font-size:16px;margin-top:4px}
+.sv .ok{display:inline-block;margin-top:8px;font:700 14px var(--head);background:#e6f4ec;color:#1f7a46;padding:6px 12px;border-radius:999px}
+.sm-st{margin-top:30px;font:800 clamp(26px,3vw,38px)/1.1 var(--head)}
+.sm-st+p{margin-top:6px;font-size:17px;opacity:.8}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px}
+.tabs button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:600 16px var(--head)}
+.tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.sum{background:#fff;border-radius:22px;padding:24px;position:sticky;top:64px}
+.sum h3{font:800 26px/1.1 var(--head)}
+.sum ul{list-style:none;padding:0;margin-top:14px}
+.sum li{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid #eee3cc;font-size:16px}
+.sum li b{font:700 17px var(--head)}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font:700 18px var(--head)}
+.sum .tot b{font:800 26px var(--head);white-space:nowrap}
+.sum .tot+p{font-size:15px;opacity:.75;margin-top:6px}
+.sum form{margin-top:18px;display:grid;gap:10px}
+.sum .fld{display:flex;align-items:center;gap:10px;min-height:54px;border:2px solid #d9d2c2;border-radius:14px;padding:0 14px;background:#fff}
+.sum .fld input{border:0;outline:0;font:600 17px var(--body);width:100%;background:transparent}
+.sum .btn{width:100%}
+.fmsg{font-size:15px;min-height:1em}
+.ag{display:flex;gap:8px;font-size:14px;align-items:flex-start}
+.ag input{margin-top:3px;width:18px;height:18px}
+/* окно «похожие» */
+.dlg{position:fixed;inset:0;background:rgba(23,33,28,.55);z-index:90;display:grid;place-items:center;padding:16px}
+.dlg[hidden]{display:none}
+.dw{background:var(--bg);border-radius:26px;max-width:1040px;width:100%;max-height:92vh;overflow:auto;padding:28px;position:relative}
+.dw h2{font:800 clamp(24px,3vw,34px)/1.1 var(--head);padding-right:40px}
+.dw>p{margin-top:6px}
+.dw .vg{grid-template-columns:repeat(3,1fr);margin-top:18px}
+.dx{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:26px;line-height:1}
+.dw-n{margin-top:20px;display:grid;grid-template-columns:1fr;gap:10px}
+.dw-n .btn{width:100%}
+@media (max-width:1100px){.vg{grid-template-columns:repeat(2,1fr)}.pf{grid-template-columns:repeat(3,1fr)}.ug{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:900px){.kat,.vk,.sm-g{grid-template-columns:1fr}.flt,.vk-p,.sum{position:static;max-height:none}.fl{grid-template-columns:1fr}}
+@media (max-width:640px){.vg,.dw .vg,.ug{grid-template-columns:1fr}.pf{grid-template-columns:1fr}.st3{grid-template-columns:1fr 1fr 1fr}.sv{grid-template-columns:1fr}.sv img{width:100%}.gal-t{grid-template-columns:repeat(3,1fr)}.scr{padding:44px 0 60px}.acts .btn{font-size:15px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap top-in">
+  <a class="logo" href="/previews/prokat-v5-2026-12-01/" aria-label="Прокат Столица"><img src="/previews/prokat-v5-2026-12-01/shared/logo/sh12.svg" alt="Прокат Столица" width="152" height="68"></a>
+  <nav class="nav" id="nav" aria-label="Разделы">
+   <form class="srch srch-m" role="search" data-srch autocomplete="off" onsubmit="return false"><label class="sr" for="q-nav">Поиск по каталогу</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-nav" type="search" placeholder="шатёр" autocomplete="off" aria-autocomplete="list"><div class="sug" hidden></div></form>
+   <ul class="mn"><li class="has-dd"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Каталог<i></i></button><div class="dd dd-wide"><ul><li><a href="/previews/prokat-v5-2026-12-01/katalog/shatry/">Шатры и тенты</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/stseny/">Сцены</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/zvuk/">Звук</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/svet/">Свет</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/ekrany/">Экраны</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/mebel/">Мебель</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/stoly/">Столы</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/stulya/">Стулья</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/fotozony/">Фотозоны</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/fotobudki/">Фотобудки</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/dekor/">Декор</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/elki/">Ёлки</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/attrakciony/">Аттракционы</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/kejtering/">Кейтеринг</a></li><li><a href="/previews/prokat-v5-2026-12-01/didzhital/">Диджитал</a></li><li><a href="/previews/prokat-v5-2026-12-01/personal/">Персонал</a></li></ul></div></li><li class="has-dd"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Готовые наборы<i></i></button><div class="dd"><ul><li><a href="/previews/prokat-v5-2026-12-01/svadba/">Свадьба<small>от 30 540 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/den-rozhdeniya/">День рождения и юбилей<small>от 32 180 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/novyj-god/">Новый год<small>от 56 300 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/detskij-prazdnik/">Детский праздник<small>от 58 770 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/vypusknoj/">Выпускной<small>от 72 000 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/prazdnik-na-ulice/">Праздник на улице<small>от 32 970 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/koncert-festival/">Концерт и фестиваль<small>от 52 900 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/korporativ/">Корпоратив<small>от 31 470 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/konferenciya-vystavka/">Конференция и выставка<small>от 14 330 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/sportivnoe-meropriyatie/">Спортивное мероприятие<small>от 55 680 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/den-kompanii/">День компании<small>от 113 400 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/gender-pati/">Гендер-пати<small>от 41 190 ₽</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/timbilding/">Тимбилдинг<small>от 51 280 ₽</small></a></li></ul><a class="dd-all" href="/previews/prokat-v5-2026-12-01/gotovye-nabory/">Все готовые наборы</a></div></li><li class="has-dd"><button class="dd-b" type="button" aria-expanded="false" aria-haspopup="true">Праздники<i></i></button><div class="dd"><ul><li><a href="/previews/prokat-v5-2026-12-01/novyj-god/">Новый год<small>сезон уже идёт</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/den-bankovskogo-rabotnika/">День банковского работника<small>сезон уже идёт</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/den-energetika/">День энергетика<small>через 3 недели</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/rozhdestvo/">Рождество и детские ёлки<small>через 3 недели</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/tatyanin-den/">Татьянин день<small>через 2 месяца</small></a></li><li><a href="/previews/prokat-v5-2026-12-01/14-fevralya/">14 февраля<small>через 2 месяца</small></a></li></ul><a class="dd-all" href="/previews/prokat-v5-2026-12-01/prazdniki/">Весь календарь праздников</a></div></li><li><a href="/previews/prokat-v5-2026-12-01/korporativ/">Для компаний</a></li><li><a href="/previews/prokat-v5-2026-12-01/#kak-zakazat">Как заказать</a></li></ul>
+  </nav>
+  <form class="srch " role="search" data-srch autocomplete="off" onsubmit="return false"><label class="sr" for="q-top">Поиск по каталогу</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q-top" type="search" placeholder="шатёр" autocomplete="off" aria-autocomplete="list"><div class="sug" hidden></div></form>
+  <a class="ph" href="tel:+79911501001" aria-label="Позвонить +7 991 150-10-01"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>+7 991 150-10-01</span></a>
+  <div class="cartw"><button class="cart" id="cart" type="button" hidden aria-expanded="false" aria-controls="cartPan" aria-label="Смета"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.5L21.5 8H6"/><circle cx="10" cy="20.5" r="1.5"/><circle cx="18" cy="20.5" r="1.5"/></svg><b class="cart-n">0</b></button>
+   <div class="cart-pan" id="cartPan" hidden><h3>Ваша смета</h3><ul class="cl"></ul><p class="cart-sum"><span>Итого за сутки</span><b></b></p>
+    <button class="btn btn-red" type="button" data-getsmeta>Получить смету</button>
+    <form class="lead-f cart-f" data-lead hidden data-ok="Спасибо, пришлём смету в течение 15 минут."><label class="fld fld-t"><span class="sr">Имя</span><input type="text" data-name autocomplete="given-name" placeholder="Ваше имя" ></label><label class="fld fld-t"><svg class="flag" width="27" height="18" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="6" fill="#fff"/><rect y="6" width="27" height="6" fill="#0039a6"/><rect y="12" width="27" height="6" fill="#d52b1e"/><rect x=".5" y=".5" width="26" height="17" rx="2.5" fill="none" stroke="#b9c1bd"/></svg><span class="sr">Телефон</span><input type="tel" data-tel inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" ></label><button class="btn btn-red" type="submit">Отправить</button><p class="fmsg" role="status"></p></form></div></div>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="nav"><i></i></button>
+ </div>
+</header>
+<nav class="sn" aria-label="Экраны макета"><div class="wrap"><span>Экраны:</span><a href="#katalog">1. Каталог</a><a href="#kartochka">2. Карточка</a><a href="#podbor">3. Подбор</a><a href="#smeta">4. Смета</a></div></nav>
+<main>
+
+<section class="scr" id="katalog">
+<div class="wrap">
+<p class="crumbs"><a href="/previews/prokat-v5-2026-12-01/">Главная</a> / Площадки</p>
+<h1 class="ph">Площадки для ваших событий</h1>
+<p class="lead">Поставить шатёр, провести корпоратив, свадьбу, выпускной или день рождения. Выберите площадку, а шатёр, мебель, звук и кейтеринг привезём мы.</p>
+<div class="chips" id="chips">
+<button class="chip" type="button" data-q="tent" aria-pressed="false">Под шатёр и на улице</button>
+<button class="chip" type="button" data-q="korporativ" aria-pressed="false">Корпоратив</button>
+<button class="chip" type="button" data-q="svadba" aria-pressed="false">Свадьба</button>
+<button class="chip" type="button" data-q="den-rozhdeniya" aria-pressed="false">День рождения</button>
+<button class="chip" type="button" data-q="vypusknoj" aria-pressed="false">Выпускной</button>
+<button class="chip" type="button" data-q="konferenciya" aria-pressed="false">Конференция</button>
+</div>
+<div class="kat">
+<details class="flt" id="flt" open><summary>Фильтры</summary>
+<form id="ff" onsubmit="return false">
+<div class="fg"><label><b>Событие</b><select name="ev"><option value="">Любое</option></select></label></div>
+<div class="fg"><label><b>Гостей</b><input type="number" name="g" min="5" max="5000" step="5" value="60" inputmode="numeric"></label></div>
+<div class="fg"><b>Тип площадки</b><div id="types"></div></div>
+<div class="fg"><b>Где</b><div class="seg" id="where"></div></div>
+<div class="fg"><label><b>Метро</b><select name="metro"><option value="">Любое</option></select></label></div>
+<div class="fg"><label><b>Бюджет на гостя</b><select name="bud"><option value="">Любой</option><option value="3000">до 3 000 ₽</option><option value="5000">до 5 000 ₽</option><option value="10000">до 10 000 ₽</option></select></label></div>
+<div class="fg"><b>На площадке</b>
+<label class="ck"><input type="checkbox" name="open">Открытая территория, шатёр<small data-c="open"></small></label>
+<label class="ck"><input type="checkbox" name="parking">Парковка<small data-c="parking"></small></label>
+<label class="ck"><input type="checkbox" name="kitchen">Кухня или зона кейтеринга<small data-c="kitchen"></small></label>
+<label class="ck"><input type="checkbox" name="sound">Свой звук и свет<small data-c="sound"></small></label>
+</div>
+<button class="f-reset" type="reset">Сбросить фильтры</button>
+</form>
+</details>
+<div>
+<div class="res-h"><p id="found"></p><label><span class="sr">Сортировка</span><select id="sort"><option value="fit">Сначала подходящие</option><option value="cheap">Сначала дешевле на гостя</option><option value="big">Сначала вместительные</option></select></label></div>
+<div class="vg" id="grid"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="scr" id="kartochka">
+<div class="wrap">
+<p class="scr-k"><b>2</b>Карточка площадки</p>
+<p class="crumbs" id="vk-cr"></p>
+<div class="vk">
+<div>
+<div class="gal-m"><img id="gal-m" src="" alt="" width="1200" height="800"></div>
+<div class="gal-t" id="gal-t"></div>
+</div>
+<aside class="vk-p" id="vk-p"></aside>
+</div>
+<div class="vk-sec"><h3>Что есть на площадке</h3><ul class="fl" id="vk-fl"></ul></div>
+<div class="vk-sec"><h3>О площадке</h3><p class="desc" id="vk-d"></p></div>
+<div class="vk-sec"><h3>Как добраться</h3><figure class="map"><img id="vk-map" src="" alt="Площадка на карте" width="960" height="420" loading="lazy"><figcaption><span id="vk-ad"></span><small>Карта © участники OpenStreetMap</small></figcaption></figure></div>
+<div class="vk-sec"><h3>Что понадобится на этой площадке</h3><div class="ug" id="vk-up"></div></div>
+<div class="vk-sec"><h3>Похожие площадки</h3><div class="vg" id="vk-sim"></div></div>
+</div>
+</section>
+
+<section class="scr pod" id="podbor">
+<div class="wrap">
+<p class="scr-k"><b>3</b>Подбор площадки</p>
+<h2>Подберём площадку под ваше событие</h2>
+<p class="lead">Укажите дату, гостей и бюджет. Покажем три подходящие площадки, свободную дату подтвердит менеджер.</p>
+<form class="pf" id="pf" onsubmit="return false">
+<label><b>Дата</b><input type="date" name="d" value="2027-06-19"></label>
+<label><b>Гостей</b><input type="number" name="g" min="5" max="5000" step="5" value="80" inputmode="numeric"></label>
+<label><b>Событие</b><select name="ev"></select></label>
+<label><b>Где</b><select name="w"><option value="">Неважно</option><option>Центр Москвы</option><option>Москва</option><option>Подмосковье</option></select></label>
+<label><b>Бюджет на гостя</b><select name="bud"><option value="">Любой</option><option value="3000">до 3 000 ₽</option><option value="5000" selected>до 5 000 ₽</option><option value="10000">до 10 000 ₽</option></select></label>
+<button class="btn btn-red" type="submit">Подобрать площадки</button>
+</form>
+<p class="pr-h" id="pr-h"></p>
+<div class="vg pr" id="pr"></div>
+</div>
+</section>
+
+<section class="scr sm" id="smeta">
+<div class="wrap">
+<p class="scr-k"><b>4</b>Смета</p>
+<h2>Ваша смета</h2>
+<div class="sm-g">
+<div>
+<div class="sv" id="sv"></div>
+<p class="sm-st">Теперь выберите всё остальное</p>
+<p>Оборудование, ведущий, программа и кейтеринг: привезём на эту площадку и посчитаем в одной смете.</p>
+<div class="tabs" role="tablist" id="tabs">
+<button type="button" role="tab" data-g="oborud" aria-selected="true">Оборудование</button>
+<button type="button" role="tab" data-g="lyudi" aria-selected="false">Ведущий и персонал</button>
+<button type="button" role="tab" data-g="prog" aria-selected="false">Программа</button>
+<button type="button" role="tab" data-g="kejt" aria-selected="false">Кейтеринг</button>
+</div>
+<div class="ug" id="sm-up"></div>
+</div>
+<aside class="sum">
+<h3>Итого</h3>
+<ul id="sum-l"></ul>
+<p class="tot"><span>Прокат и услуги</span><b id="sum-t">0 ₽</b></p>
+<p id="sum-n"></p>
+<form data-lead data-ok="Спасибо! Менеджер проверит дату на площадке и позвонит в течение 15 минут.">
+<label class="fld"><span class="sr">Имя</span><input type="text" data-name autocomplete="given-name" placeholder="Ваше имя"></label>
+<label class="fld"><svg class="flag" width="27" height="18" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="6" fill="#fff"/><rect y="6" width="27" height="6" fill="#0039a6"/><rect y="12" width="27" height="6" fill="#d52b1e"/><rect x=".5" y=".5" width="26" height="17" rx="2.5" fill="none" stroke="#b9c1bd"/></svg><span class="sr">Телефон</span><input type="tel" data-tel inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label>
+<label class="ag"><input type="checkbox" checked><span>Согласен на обработку персональных данных</span></label>
+<button class="btn btn-red" type="submit">Отправить смету</button>
+<p class="fmsg" role="status"></p>
+</form>
+</aside>
+</div>
+</div>
+</section>
+</main>
+
+<div class="dlg" id="dlg" hidden><div class="dw" role="dialog" aria-modal="true" aria-labelledby="dlg-h"><button class="dx" type="button" aria-label="Закрыть">×</button>
+<h2 id="dlg-h"></h2><p>Посмотрите ещё две похожие, вдруг подойдут лучше. Выбранную можно заменить одним нажатием.</p>
+<div class="vg" id="dlg-g"></div>
+<div class="dw-n"><a class="btn btn-red" href="#smeta" id="dlg-go">Дальше: выбрать всё остальное</a></div>
+</div></div>
+
+<footer class="foot">
+ <div class="garland" id="garland" aria-hidden="true"></div>
+ <div class="wrap foot-grid">
+  <div>
+   <img class="f-logo" src="/previews/prokat-v5-2026-12-01/shared/logo/sh12-na-sinem.svg" alt="Прокат Столица" width="397" height="178">
+   <p class="f-line">Работаем с компаниями по договору</p>
+   <p class="f-line">Москва и область</p>
+   <div class="msgs f-soc"><a class="f-ci" href="https://t.me/+79911501001" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 3.3 2.6 10.6c-1.3.5-1.3 1.3-.2 1.6l4.8 1.5 1.8 5.6c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.3-.5-1.9-1.4-1.6zM8.4 13.2l10.2-6.4c.5-.3.9-.1.5.2l-8.3 7.5-.3 3.6z"/></svg></a><button class="f-ci" type="button" data-max aria-label="Написать в Max" title="Max"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3.5 6.6 3.5 11.2c0 2.2.9 4.2 2.4 5.6L5 21l4.3-1.6c.9.3 1.8.4 2.7.4 5 0 8.5-3.6 8.5-8.2S17 3 12 3z"/><path d="M8.5 14V9.5l3.5 4 3.5-4V14"/></svg></button></div>
+  </div>
+  <div>
+   <a class="f-phone" href="tel:+79911501001">+7 991 150-10-01</a>
+   <form class="f-form" data-lead data-ok="Спасибо, перезвоним в течение 15 минут." novalidate><label class="fld fld-t"><svg class="flag" width="27" height="18" viewBox="0 0 27 18" aria-hidden="true"><rect width="27" height="6" fill="#fff"/><rect y="6" width="27" height="6" fill="#0039a6"/><rect y="12" width="27" height="6" fill="#d52b1e"/><rect x=".5" y=".5" width="26" height="17" rx="2.5" fill="none" stroke="#b9c1bd"/></svg><span class="sr">Телефон</span><input type="tel" data-tel inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" ></label><button class="btn btn-yel" type="submit">Перезвоните мне</button></form>
+   <p class="fmsg f-fmsg" role="status"></p>
+  </div>
+ </div>
+ <div class="wrap f-cols"><details open><summary>Оборудование</summary><ul><li><a href="/previews/prokat-v5-2026-12-01/katalog/shatry/">Шатры и тенты</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/fotozony/">Фотозоны</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/fotobudki/">Фотобудки</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/stseny/">Сцена, экраны, звук и свет</a></li></ul></details><details open><summary>Мебель и декор</summary><ul><li><a href="/previews/prokat-v5-2026-12-01/katalog/mebel/">Мебель</a></li><li><a href="/previews/prokat-sajt/posuda/">Посуда и текстиль</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/dekor/">Декор и ёлки</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/attrakciony/">Аттракционы и игры</a></li><li><a href="/previews/prokat-v5-2026-12-01/katalog/kejtering/">Кейтеринг и обогрев</a></li></ul></details><details open><summary>Праздники и компании</summary><ul><li><a href="/previews/prokat-v5-2026-12-01/prazdniki/">Праздники</a></li><li><a href="/previews/prokat-v5-2026-12-01/svadba/">Свадьба</a></li><li><a href="/previews/prokat-v5-2026-12-01/korporativ/">Для компаний</a></li><li><a href="/previews/prokat-sajt/tendery/">Тендеры и закупки</a></li></ul></details></div>
+ <div class="wrap f-bot"><a href="/previews/prokat-sajt/politika/">Политика обработки персональных данных</a><span>© 2026 Прокат Столица</span></div>
+</footer>
+<script>window.PL={"v": [{"id": "apple-hill-ploshchadka-yablonevyj-sad", "name": "Apple Hill, площадка «Яблоневый сад»", "type": "Банкетный зал", "cap": 600, "area": 500, "price": 3500, "unit": "chel", "ulabel": "за гостя", "where": "Москва", "km": 12, "metro": "Крылатское, 17 мин", "address": "г. Москва, ул. Крылатская, 1с2", "tent": false, "open": true, "parking": true, "kitchen": false, "sound": true, "desc": "Уникальное мероприятие \"Яблоневый сад\" представляет собой огороженную площадку, идеально подходящую для различных мероприятий в любое время года. Здесь можно устроить тимбилдинг, провести конференцию, организовать семинар, выставку, корпоративное мероприятие, пикник, свадьбу, выездную регистрацию, спортивное событие, выпускной бал или даже день рождения. На территории сада расположены концертная сцена для выступлений, уютная беседка для отдыха, качели для приятного времяпровождения и декоративный пруд для создания атмосферы.", "features": ["Специально оборудованные места для курения", "Зона барбекю", "Качели", "Кондиционер и обогреватель", "Парковка", "Технический служебный вход", "Гардероб", "Сцена", "Танцпол", "Гримерки: 4 шт."], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya", "vypusknoj", "na-ulice"]}, {"id": "multiformatnyy-loft-pro-platforma", "name": "Мультиформатный лофт PRO-Platforma", "type": "Лофт", "cap": 500, "area": 280, "price": 3500, "unit": "chel", "ulabel": "за гостя", "where": "Москва", "km": 12, "metro": "МЦД Депо (D2), 4 мин", "address": "Москва, Егорьевский проезд, 2Ас10", "tent": true, "open": false, "parking": true, "kitchen": false, "sound": true, "desc": "PRO-Platforma, как многофункциональная аренда помещений, предоставляет разнообразные возможности для проведения мероприятий различной направленности: от роскошных приемов и свадеб до конференций, уроков мастерства, стримов и тематических праздников, включая даже вечера в стиле игорного заведения. Здесь каждая мелочь продумана с целью обеспечить удобство и эффективность организации любого события. Главное помещение, это зал под названием \"Атриум\", который занимает площадь 280 квадратных метров и привлекает внимание своей архитектурной изысканностью благодаря использованию стекла в куполе, пропускающем естественный свет и создающем особую атмосферу.", "features": ["Кондиционер", "Профессиональная сцена", "Свет для фотовидео: 2 000 ₽ /шт.", "LED-экран: 12 м²", "Бесплатная охраняемая парковка", "Возможность жарить и коптить на улице", "Универсальность пространства", "Разнообразные варианты расстановки мебели"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya", "vypusknoj", "konferenciya", "na-ulice"]}, {"id": "mason-stone", "name": "Mason Stone", "type": "Лофт", "cap": 150, "area": 200, "price": 62500, "unit": "chas", "ulabel": "за час", "where": "Центр Москвы", "km": 3, "metro": "Таганская, 1 мин", "address": "г. Москва, ул. Большие Каменщики, 1", "tent": false, "open": true, "parking": true, "kitchen": false, "sound": true, "desc": "Эксклюзивный ночной клуб MASON ST.ONE, находящийся на Таганской площади, представляет собой уникальное заведение с особым шармоОтличительной чертой клуба является его название - Большие Каменщики, 1 (переведенное с английского как \"Mason Street, One\"), которое указывает на его местоположение в самом загадочном районе города. Основными преимуществами клуба являются эксклюзивное барное меню с обширным выбором авторских коктейлей и редких спиртных напитков, высококлассные мастера по приготовлению кальяна и зоны для курения сигар. Хьюмидор клуба хранит десятки видов сигар из Кубы, Доминиканской Республики, Гондураса и Никарагуа.", "features": ["Прожекторы", "Светомузыка", "Дым-машина", "Стробоскоп", "Колонки", "AUX", "Микрофоны", "Диджейский пульт", "Wi-fi", "Проектор"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "den-rozhdeniya", "vypusknoj", "konferenciya", "na-ulice"]}, {"id": "yaht-klub-komandor", "name": "Яхт-клуб «Командор»", "type": "Яхт клуб", "cap": 350, "area": 20000, "price": 40000, "unit": "", "ulabel": "за аренду", "where": "Подмосковье", "km": 25, "metro": "", "address": "Городской округ Мытищи, дер. Новоалександрово, ул. Александровская, 55вл2", "tent": true, "open": true, "parking": true, "kitchen": false, "sound": true, "desc": "Стоимость аренды Шатёр Понедельник-среда: 70 000₽ Четверг: 90 000₽ Пятница: 120 000₽ Суббота: 150 000₽ Воскресенье: 120 000₽ Маяк Понедельник-среда: 40 000₽ Четверг: 50 000₽ Пятница: 65 000₽ Суббота: 100 000₽ Воскресенье: 65 000₽ Поляна Понедельник-воскресенье: 100 000₽ Депозит Понедельник-среда: 600 000₽ Четверг: 800 000₽ Пятница-воскресенье: 1 000 000₽ Яхт-клуб \"Командор\" представляет собой идеальное место для отдыха и развлечений. Расположенный всего в 8 километрах от МКАД, он легко доступен для посетителей. Посетители клуба могут насладиться обустроенной территорией, где можно как прогуляться, так и активно провести время.", "features": ["Собственная парковка: 50 м/м", "Пирс с причалом", "Поля для волейбола и мини-футбола", "Теннисные корты", "Световая и звуковая аппаратура", "Вертолетная площадка", "Прекрасная зеленая территория"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "vypusknoj", "na-ulice"]}, {"id": "yarovit-loft", "name": "Яровит Лофт", "type": "Лофт", "cap": 40, "area": 80, "price": 10000, "unit": "chas", "ulabel": "за час", "where": "Центр Москвы", "km": 2, "metro": "Октябрьская, 6 мин", "address": "г. Москва, ул. Большая Якиманка, 26", "tent": false, "open": false, "parking": false, "kitchen": false, "sound": true, "desc": "Наша компания предлагает вам уникальное пространство для проведения мероприятий с яркими неоновыми акцентами, представленными в виде оригинальных рисунков и геометрических узоров. Яркая розовая и глубокая синяя цветовые палитры органично сочетаются, обогащая атмосферу творчества и радости. «Яровит Лофт»: это креативное пространство площадью 80 м², способное вместить до 40 гостей одновременно.", "features": ["Экран: 5×2,5 м", "Профессиональное звуковое концертное оборудование: 6 кВт", "Комплект радиомикрофонов", "Караоке система: АСТ 3000", "Световое оборудование", "Интеллектуальные полноповоротные прожекторы", "Диван: 3,5×1,2 м", "Пуфы: 4 шт.", "Кафедра с мягкими подушками: на 20 человек", "Стулья: по запросу"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "den-rozhdeniya"]}, {"id": "loft-eyforiya", "name": "Лофт «Эйфория»", "type": "Лофт", "cap": 50, "area": 110, "price": 900, "unit": "chas", "ulabel": "за час", "where": "Центр Москвы", "km": 3, "metro": "Марксистская, 3 мин", "address": "Москва, ул. Марксистская, 20с8", "tent": false, "open": false, "parking": true, "kitchen": false, "sound": true, "desc": "Лофт SPACE VIBES: это современное место для организации разнообразных событий в столице России, расположенное в непосредственной близости от станции метро Марксистская (всего в 3-х минутах ходьбы). Общая площадь помещения составляет 110 квадратных метров, что позволяет вместить до 50 гостей, из них 35, за уютными столиками. Высота потолков варьируется от 2,4 до 5 метров.", "features": ["Парковка", "Отдельный вход", "Кондиционер", "Звук", "Свет", "Проектор", "Зеркала", "Барная стойка", "Зона чилл-аут", "Гардероб: 45 персон"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "den-rozhdeniya", "konferenciya"]}, {"id": "art-prostranstvo-tajnaya", "name": "Арт-пространство «Тайная»", "type": "Лофт", "cap": 35, "area": 100, "price": 4000, "unit": "chas", "ulabel": "за час", "where": "Москва", "km": 5, "metro": "Сокольники, 7 мин", "address": "г. Москва, ул. Русаковская, 19с5", "tent": false, "open": true, "parking": true, "kitchen": false, "sound": false, "desc": "Стоимость аренды Воскресенье: 10 000₽/час Понедельник: 9 000₽/час Вторник-пятница: 8 000₽/час Спорт/йога : 4 000₽/час Это уникальное художественное пространство - студия современного мастера искусства, которое она сама создала и ведет. Здесь она воплощает свои творческие идеи, а также проводит авторские мероприятия. Возможность организовать здесь свое мероприятие открыта и для вас: лекции, мастер-классы, семинары, презентации, выставки или частные интимные события.", "features": ["Большие окна", "Высокие потолки: 4 м", "Выход на просторную террасу", "Предметы искусства как уникальный фон", "Большая бесплатная парковка", "Отдельный вход на первом этаж", "Место для переодевания", "Зона отдыха на антресольном этаже", "Уникальная атмосфера искусства и затерянного мира"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "den-rozhdeniya", "na-ulice"]}, {"id": "banketnyj-zal-schastlivye-vremena", "name": "Площадка «Счастливые времена»", "type": "Усадьба", "cap": 200, "area": 350, "price": 300000, "unit": "", "ulabel": "за аренду", "where": "Подмосковье", "km": 26, "metro": "", "address": "Московская обл., городской округ Пушкинский, Тарасовка, ул. Большая Тарасовская, 104Г", "tent": false, "open": true, "parking": true, "kitchen": false, "sound": true, "desc": "Стоимость аренды Понедельник-четверг: 300 000₽ Пятница: 350 000₽ Суббота: 400 000₽ Воскресенье: 300 000₽ Красивые даты: 400 000₽ В 2021 году появилась площадка \"Счастливые времена\", задуманная как особенное место для проведения различных мероприятий. Своей популярностью она обязана современным технологиям и живописной природе, что привлекло внимание молодоженов. Здесь каждый имеет возможность создать свою историю любви в атмосфере уюта и природной красоты.", "features": ["Парковка", "Технический служебный вход", "Гардероб", "Сцена", "Танцпол", "Гримерка", "Свет"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "na-ulice"]}, {"id": "baza-otdyha-round-lake", "name": "База отдыха Round Lake", "type": "База отдыха", "cap": 3000, "area": 20000, "price": 220000, "unit": "", "ulabel": "за аренду", "where": "Подмосковье", "km": 36, "metro": "", "address": "Лобня, дер. Мышецкое, оз. Круглое", "tent": true, "open": true, "parking": true, "kitchen": false, "sound": false, "desc": "Стоимость аренды Шатёр и 2 прилегающих территории: 220 000₽ Участок пляжа: 750 000₽ Вся территория: 1 000 000₽ Озеро Круглое представляет собой типичный образец ледниковых водоемов, окруженный нетронутой и чистой природой. Здесь присутствует уникальное сочетание разнообразия и красоты, которое создает иллюзию полной отдаленности от Москвы, хотя на самом деле расстояние до столицы ничтожно. На берегах озера произрастают вековые деревья как хвойных, так и лиственных пород, что приносит настоящее удовольствие для ценителей природы.", "features": ["Собственный пляж", "Парковка", "Прокат лодок", "Технический служебный вход"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "vypusknoj", "na-ulice"]}, {"id": "apple-hill-ploshchadka-dvorik", "name": "Apple Hill, площадка «Дворик»", "type": "Банкетный зал", "cap": 200, "area": 200, "price": 3500, "unit": "chel", "ulabel": "за гостя", "where": "Москва", "km": 12, "metro": "Крылатское, 17 мин", "address": "г. Москва, ул. Крылатская, 1с2", "tent": true, "open": false, "parking": true, "kitchen": false, "sound": true, "desc": "Уникальное пространство \"Садовый Уголок\" общей площадью 800 квадратных метров предлагает уникальные возможности для проведения мероприятий, нацеленных на до 130 гостей. Также здесь находится стильный банкетный зал в 200 квадратных метров, который может использоваться как отдельное помещение для организации торжественных событий и деловых встреч. Окружающая площадка вокруг шатра обеспечивает гибкость в планировке мероприятий, позволяя разместить спортивное оборудование, садовую мебель и создать зону для гриля на свежем воздухе.", "features": ["Специально оборудованные места для курения", "Зона барбекю", "Качели", "Кондиционер и обогреватель", "Парковка", "Технический служебный вход", "Гардероб", "Сцена", "Танцпол", "Гримерки: 4 шт."], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya", "vypusknoj", "na-ulice"]}, {"id": "iskraholl-banketnyy-zal", "name": "ИскраХолл, Банкетный зал", "type": "Банкетный зал", "cap": 150, "area": 340, "price": 12000, "unit": "chas", "ulabel": "за час", "where": "Москва", "km": 6, "metro": "МЦД Гражданская (D2), 8 мин", "address": "Москва, Петровско-Разумовский проезд, 28", "tent": false, "open": false, "parking": true, "kitchen": false, "sound": true, "desc": "Помещение для проведения банкетов выделяется обширной площадью в 340 квадратных метров и величественной высотой потолков, достигающей 8 метров. Дизайн интерьера выполнен в современном стиле с включением элементов классического оформления, преобладают приглушенные оттенки и использованы роскошные материалы для отделки. Поток естественного света наполняет помещение благодатной атмосферой.", "features": ["Парковка", "Звук", "Свет", "Проектор", "Экран", "Сцена", "Бар", "Интерактивная подсветка", "VIP-зона", "Гримерки: 2 шт."], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya", "vypusknoj"]}, {"id": "voronin-loft", "name": "Voronin Loft", "type": "Лофт", "cap": 60, "area": 150, "price": 99000, "unit": "8ch", "ulabel": "за 8 часов", "where": "Центр Москвы", "km": 2, "metro": "", "address": "Москва, Болотная набережная, 3с2", "tent": false, "open": true, "parking": false, "kitchen": false, "sound": true, "desc": "Стоимость аренды с 15 декабря: 247 000₽ 18, 19, 25, 26 декабря: 297 000₽ Voronin Loft представляет собой уникальное пространство, объединяющее в себе уют домашнего очага, изысканный шик ресторана и атмосферу камерного элитного клуба. Здесь особое внимание уделяется каждой детали, чтобы создать окружение, которое балует все чувства. Вкусные блюда, ароматные цветы, изысканные цветовые сочетания, утонченные формы и текстуры: каждый элемент сплетается в гармоничное целое.", "features": ["Welcome зона", "Веранда", "Зал библиотеки", "Каминный зал", "Проекторы", "Экраны: 2 шт.", "Звук", "Свет", "Wi-Fi", "Кондиционер"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "den-rozhdeniya", "konferenciya", "na-ulice"]}, {"id": "vorobevy-holl", "name": "Воробьевы Холл", "type": "Event Hall", "cap": 300, "area": 350, "price": 220000, "unit": "", "ulabel": "за аренду", "where": "Москва", "km": 7, "metro": "Воробьевы горы, 9 мин", "address": "Москва, ул. Косыгина, 28с1", "tent": false, "open": true, "parking": false, "kitchen": false, "sound": true, "desc": "Стоимость аренды Каминный зал (1 этаж) Четверг-суббота: 650 000₽ Воскресенье-среда: 450 000₽ Зал «Event hall» (2 этаж) Четверг-суббота: 700 000₽ Воскресенье-среда: 500 000₽ Крыша (3 этаж) Четверг-суббота: 300 000₽ Воскресенье-среда: 220 000₽ Резиденция Воробьевы Холл представляет собой идеальное пространство для проведения как частных, так и корпоративных мероприятий. Этот двухэтажный особняк утопает в зелени старинного парка «Воробьёвы горы», неподалеку от панорамной смотровой площадки и канатной дороги, предлагая захватывающий вид на Москву через свои панорамные окна, веранду и крышу. Просторные залы готовы приспособиться под любые форматы мероприятий, обеспечивая при этом высочайший уровень комфорта.", "features": ["Парадная лестница", "Панарамные окна", "Бар", "Каминный зал", "Веранда", "LED экран: 7.5x4.5 м", "Сцена", "Свет", "Звук", "Кондиционер"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "vypusknoj", "konferenciya", "na-ulice"]}, {"id": "restoran-1812", "name": "Ресторан «18.12»", "type": "Банкетный зал", "cap": 60, "area": 210, "price": 2500, "unit": "chel", "ulabel": "за гостя", "where": "Москва", "km": 6, "metro": "Парк Победы, 6 мин", "address": "Москва, ул. 1812 года, 2к2", "tent": false, "open": false, "parking": true, "kitchen": false, "sound": true, "desc": "Поразительный ресторан «18.12» впечатляет своим стильным и современным дизайном. Используя изысканные оттенки серого и коричневого, элементы дерева, стекла и бархатные ткани, удачно подсвеченные, здесь создана атмосфера уюта и элегантности. Расположившись на двух этажах, ресторан позволяет разделить пространство на несколько зон: фуршетную, концертную и банкетную.", "features": ["Парковка", "Гардероб", "Свет", "Звука", "Панорамные окна", "Wi-Fi", "Велком зона", "Проектор", "TV экраны"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya"]}, {"id": "kafe-vishnevyy-sad", "name": "Кафе «Вишневый сад»", "type": "Банкетный зал", "cap": 100, "area": 300, "price": 1500, "unit": "chel", "ulabel": "за гостя", "where": "Подмосковье", "km": 20, "metro": "Новопеределкино, 9 мин", "address": "Москва, ул. Новоорловская, 3Г", "tent": false, "open": true, "parking": true, "kitchen": true, "sound": true, "desc": "Ресторан-винный бар «Сад Вишен» представляет собой универсальное заведение, сочетающее в себе функционал винного бара и кафе быстрого питания. Здесь можно насладиться разнообразным выбором вин и блюд грузинской кухни, а также заказать фастфуд. Наличие уютной террасы с живописным видом делает это место идеальным для отдыха на свежем воздухе в тёплую погоду.", "features": ["Парковка: 20 мест", "Отдельный вход", "Бар", "Wi-Fi", "Звук", "Свет", "Сцена", "Проектор", "TV экраны"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya", "vypusknoj", "na-ulice"]}, {"id": "osobnyak-smirnovyh", "name": "Особняк Смирновых", "type": "Усадьба", "cap": 250, "area": 220, "price": 400000, "unit": "", "ulabel": "за аренду", "where": "Центр Москвы", "km": 1, "metro": "Пушкинская, 5 мин", "address": "Москва, Тверской бульвар, 18с1", "tent": false, "open": true, "parking": false, "kitchen": true, "sound": true, "desc": "Ресторан открывает свои двери с престижного Тверского бульвара, что гарантирует дополнительный уровень безопасности благодаря постоянному присутствию службы охраны. Благодаря отсутствию временных и шумовых ограничений, здесь можно проводить мероприятия без каких-либо ограничений в плане продолжительности и уровня шума. Область кухни оборудована профессиональным кулинарным оборудованием и передовыми технологиями, что позволяет приготавливать блюда на самом высоком уровне.", "features": ["Отдельный вход с Тверского бульвара", "Охрана", "Отсутствие ограничений по времени и звуку", "Профессионально оборудованная кухня", "Барная стойка и профессиональное барное оборудование", "Гардероб: 300 мест", "Гримерная комната", "Сцена"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg"], "ev": ["korporativ", "svadba", "na-ulice"]}, {"id": "usadba-suhanovo", "name": "Усадьба Суханово", "type": "Усадьба", "cap": 120, "area": 260, "price": 3500, "unit": "chel", "ulabel": "за гостя", "where": "Подмосковье", "km": 26, "metro": "", "address": "Московская область, Ленинский городской округ, Усадьба Суханово, 1", "tent": false, "open": true, "parking": false, "kitchen": false, "sound": true, "desc": "Резиденция Суханово, всего в 5 километрах от МКАД, занимает огромную территорию площадью 25 га, окруженную зеленью и наполненную архитектурным наследием. Утонченные парки, система прудов и живописные видовые площадки создают особую атмосферу для проведения различных мероприятий. Для организации праздников и корпоративных мероприятий предоставлены два павильона.", "features": ["Два павильона", "Купольная конструкция с видом на ротонду и водоем", "Футбольное поле", "Волейбольная площадка", "Теннисные корты", "Конюшня", "Собственный причал с акваторией", "Места для временных сооружений", "Зелёные зоны, парки, система прудов и видовые площадки"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "den-rozhdeniya", "na-ulice"]}, {"id": "usadba-valuevo", "name": "Усадьба Валуево", "type": "Усадьба", "cap": 250, "area": 400, "price": 3500, "unit": "chel", "ulabel": "за гостя", "where": "Подмосковье", "km": 26, "metro": "", "address": "г. Москва, Новомосковский административный округ, поселок Валуево, с1", "tent": true, "open": true, "parking": true, "kitchen": true, "sound": false, "desc": "Расположенный среди живописных пейзажей, санаторий «Валуево» представляет собой идеальное место для проведения разнообразных мероприятий и торжеств. Здесь возможно устроить свадьбы, дни рождения, корпоративные вечера, выпускные вечера, семейные праздники и деловые встречи. Великолепная парковая зона включает в себя три открытые площадки, которые подойдут как для официальных церемоний, так и для активного времяпрепровождения.", "features": ["Площадь территории: 30 Га", "Шатер с прозрачными открывающимися стенками: 400 м2", "Всесезонная веранда: 200 м2", "Шатер геокупол с открывающимися прозрачными стенками: 170 м2", "Два просторных зала", "Возможность проведения выездной регистрации", "Церковный храм для церемонии венчания", "Уютные коттеджи и комфортабельные номера", "Парковая зона", "Высококлассное обслуживание и кухня"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "na-ulice"]}, {"id": "iksha-river-club", "name": "Iksha River Club", "type": "База отдыха", "cap": 500, "area": 460, "price": 300000, "unit": "", "ulabel": "за аренду", "where": "Подмосковье", "km": 42, "metro": "", "address": "Московская обл., городской округ Мытищи, деревня Большая Черная, ул. Высокая Горка, д.37", "tent": true, "open": true, "parking": true, "kitchen": false, "sound": false, "desc": "Уникальный клуб Iksha River Club расположен на привлекательном полуострове у живописного Икшинского водохранилища, всего в 25 километрах от МКАД. На территории клуба гостей встречают два элегантных шатра: первый: арочный белоснежный шатёр площадью 187 квадратных метров у озера, второй, купольный шатёр на 460 квадратных метров, утопающий в зелени у самой воды. Посетителям предоставляется широкий спектр развлечений: два бассейна (один из них с подогревом), песчаный пляж площадью 1200 квадратных метров, а также спортивные площадки для мини-футбола, волейбола, баскетбола, петанка и настольного тенниса.", "features": ["Площадь территории: 2,5 Га", "Два современных шатра", "Два бассейна (один из них подогреваемый)", "Песчаный пляж", "Спортивные площадки (мини-футбол, волейбол, баскетбол, волейбол, петанг, настольный теннис)", "Домики у воды", "Возможность застроить площадку", "Возможность организовать парусную регату, яхтинг, водные прогулки на катамаранах, водные лыжи, гидроскутеры", "Возможность использования пиротехники", "Две парковки"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "svadba", "vypusknoj", "na-ulice"]}, {"id": "iventprostranstvo-loft10", "name": "Ивент-пространство LOFT#10", "type": "Event-пространство", "cap": 4000, "area": 7850, "price": 7000, "unit": "chel", "ulabel": "за гостя", "where": "Москва", "km": 9, "metro": "Окская, 23 мин", "address": "г. Москва, Рязанский проспект, 8Ас10", "tent": false, "open": true, "parking": false, "kitchen": true, "sound": true, "desc": "LOFT#10 представляет собой инновационное мультиформатное пространство общей площадью 7000 квадратных метров, способное вместить от 25 до 4000 гостей. Расположенное на территории бывшего завода ВНИИМЕТМАШ, это место сочетает в себе индустриальный стиль с оригинальным дизайном и VIP-зонами для особых гостей. Здесь вы найдете универсальный зал с огромным LED-экраном, концертный комплекс TAU и пять разнообразных функциональных зон.", "features": ["Огромный LED-экран", "Концертный комплекс TAU", "Пять разнообразных функциональных зон", "Две просторные террасы", "Танцпол", "Возможность организации зоны «Театр»", "Шесть барных станций", "Авторская кухня", "Профессиональное обслуживание от школы сервиса LOFT HALL"], "foto": ["0.jpg", "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], "ev": ["korporativ", "vypusknoj", "konferenciya", "na-ulice"]}], "ev": {"korporativ": "Корпоратив", "svadba": "Свадьба", "den-rozhdeniya": "День рождения", "vypusknoj": "Выпускной", "konferenciya": "Конференция", "na-ulice": "Праздник на улице"}, "ups": [{"id": "nb-svadba-shater", "g": "oborud", "ev": ["svadba", "na-ulice"], "name": "Свадьба в шатре на 60 гостей", "sub": "Шатёр, мебель, свет", "price": 126300, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/shater-arochnyj-10x10-d386db.webp", "href": "/previews/prokat-v5-2026-12-01/svadba/"}, {"id": "nb-svadba-50", "g": "oborud", "ev": ["svadba"], "name": "Свадьба на 50 гостей", "sub": "Банкет, до 50 гостей", "price": 72560, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/zvukovoj-komplekt-na-1-5-kvt-na-20-75-ch-a65693.webp", "href": "/previews/prokat-v5-2026-12-01/svadba/"}, {"id": "nb-korporativ", "g": "oborud", "ev": ["korporativ", "konferenciya"], "name": "Набор «Корпоратив»", "sub": "Сцена, звук, свет", "price": 195400, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/scena-arochnaya-6h4-metallik-32a7cc.webp", "href": "/previews/prokat-v5-2026-12-01/korporativ/"}, {"id": "nb-ulica", "g": "oborud", "ev": ["na-ulice", "korporativ", "den-rozhdeniya"], "name": "Праздник на улице", "sub": "Тент и всё для двора", "price": 32970, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/tent-bystrovozvodimyj-4h4-4677a1.webp", "href": "/previews/prokat-v5-2026-12-01/prazdnik-na-ulice/"}, {"id": "nb-dr", "g": "oborud", "ev": ["den-rozhdeniya"], "name": "День рождения и юбилей", "sub": "Фотозона и декор", "price": 32180, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/fotozona-vozdushnyj-shar-s-sharikami-48e862.webp", "href": "/previews/prokat-v5-2026-12-01/den-rozhdeniya/"}, {"id": "nb-vypusknoj", "g": "oborud", "ev": ["vypusknoj"], "name": "Набор «Выпускной»", "sub": "Фотобудка, звук, декор", "price": 142200, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/fotobudka-kukolnyj-domik-473b4e.webp", "href": "/previews/prokat-v5-2026-12-01/vypusknoj/"}, {"id": "nb-konf", "g": "oborud", "ev": ["konferenciya"], "name": "Конференция и выставка", "sub": "Флипчарты, звук", "price": 14330, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/flipchart-ca6e39.webp", "href": "/previews/prokat-v5-2026-12-01/konferenciya-vystavka/"}, {"id": "lyudi-vedushchij", "g": "lyudi", "ev": ["*"], "name": "Ведущий", "sub": "Ведёт программу и держит ритм вечера", "price": 5500, "ul": "за час", "img": "/previews/prokat-v5-2026-12-01/shared/img/lyudi/vedushchij-zhivoj.webp", "href": "/previews/prokat-v5-2026-12-01/personal/"}, {"id": "lyudi-barmen", "g": "lyudi", "ev": ["*"], "name": "Бармен-шоу", "sub": "Шоу с коктейлями и барная стойка", "price": 27000, "ul": "за вечер", "img": "/previews/prokat-v5-2026-12-01/shared/img/lyudi/barmen-zhivoj.webp", "href": "/previews/prokat-v5-2026-12-01/personal/"}, {"id": "prog-timbilding", "g": "prog", "ev": ["korporativ", "vypusknoj", "na-ulice"], "name": "Тимбилдинг: игры и реквизит", "sub": "Аэрохоккей, эстафеты, командные игры", "price": 51280, "ul": "за сутки", "img": "/previews/prokat-sajt/img/z/aerohokkej-b0d644.webp", "href": "/previews/prokat-v5-2026-12-01/timbilding/"}, {"id": "prog-novyj-god", "g": "prog", "ev": ["korporativ"], "name": "Новогодняя программа и декор", "sub": "Ёлка, фотозона, декор", "price": 164900, "ul": "за сутки", "img": "/previews/prokat-v2-2026-11-30/shared/img/partnery/novyj-god-zimnyaya-skazka.webp", "href": "/previews/prokat-v5-2026-12-01/novyj-god/"}, {"id": "kejt-furshet-bar", "g": "kejt", "ev": ["*"], "name": "Фуршет и бар до 50 гостей", "sub": "Столы, посуда, барная стойка", "price": 41990, "ul": "за сутки", "img": "/previews/prokat-v2-2026-11-30/shared/img/partnery/svadba-furshet-i-bar.webp", "href": "/previews/prokat-v5-2026-12-01/svadba/"}, {"id": "kejt-tiki", "g": "kejt", "ev": ["*"], "name": "Выездной Тики-бар", "sub": "Бар с барменом на вашей площадке", "price": 38000, "ul": "за бар", "img": "/previews/prokat-ap-dopars-2026-12-01/img/ap1/tiki-bar-17db4b.webp", "href": "/previews/prokat-ap-dopars-2026-12-01/kejtering/vyezdnoj-bar/"}]};</script>
+<script src="/previews/prokat-v5-2026-12-01/shared/shell.js?v=nm3" defer></script>
+<script>
+(function(){
+var P=window.PL,V=P.v,EV=P.ev,U=P.ups,R='/previews/prokat-ploshchadki-koncept-2026-12-02/',VK='prokat-ploshchadka';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var fmt=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+var byId={};V.forEach(function(v){byId[v.id]=v});
+function img(v,i){return R+'img/'+v.id+'/'+(i==null?'k.jpg':v.foto[i])}
+function est(v,g){if(v.unit==='chel')return v.price*g;if(v.unit==='chas')return v.price*5;return v.price}
+function perG(v,g){return est(v,g)/Math.max(g,1)}
+function priceLine(v){return 'от '+fmt(v.price)+' ₽'+(v.ulabel&&v.unit?' <small>'+v.ulabel+'</small>':'')}
+function estLine(v,g){if(v.unit==='chel')return '≈ '+fmt(est(v,g))+' ₽ на '+g+' гостей';if(v.unit==='chas')return '≈ '+fmt(est(v,g))+' ₽ за 5 часов';if(v.unit==='8ch')return 'от '+fmt(v.price)+' ₽ за 8 часов';return 'от '+fmt(v.price)+' ₽'}
+function tags(v){var t=[];if(v.tent)t.push('Шатёр');if(v.open)t.push('Открытая территория');if(v.parking)t.push('Парковка');if(v.kitchen)t.push('Кухня');if(v.sound)t.push('Звук и свет');return t.slice(0,4).map(function(x){return '<i>'+x+'</i>'}).join('')}
+function card(v,o){o=o||{};var g=o.g||gGet();
+ return '<article class="plc'+(o.cls?' '+o.cls:'')+'" data-id="'+v.id+'"><div class="plc-i"><img src="'+img(v)+'" alt="'+v.name+'" width="640" height="427" loading="lazy"><span class="plc-t">'+v.type+'</span></div><div class="plc-b"><h3>'+v.name+'</h3><p class="plc-m">'+(v.metro||v.where)+'</p><p class="plc-s"><span>до '+fmt(v.cap)+' гостей</span>'+(v.area?'<span>'+fmt(v.area)+' м²</span>':'')+'</p><p class="plc-p">'+priceLine(v)+'</p>'+(o.why?'<ul>'+o.why.map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul>':'<div class="tg">'+tags(v)+'</div>')+
+ '<div class="acts">'+(o.pick?'<button class="btn btn-ln" type="button" data-more="'+v.id+'">Подробнее</button><button class="btn btn-red" type="button" data-pick="'+v.id+'">Выбрать эту</button>':'<button class="btn btn-ln" type="button" data-more="'+v.id+'">Подробнее</button><button class="btn btn-red" type="button" data-add="'+v.id+'">В смету</button>')+'</div></div></article>'}
+/* ---------- 1. каталог ---------- */
+var ff=$('#ff'),evSel=$('select[name=ev]',ff),mSel=$('select[name=metro]',ff);
+Object.keys(EV).forEach(function(k){evSel.insertAdjacentHTML('beforeend','<option value="'+k+'">'+EV[k]+'</option>');$('#pf select[name=ev]').insertAdjacentHTML('beforeend','<option value="'+k+'"'+(k==='korporativ'?' selected':'')+'>'+EV[k]+'</option>')});
+var TY={};V.forEach(function(v){TY[v.type]=(TY[v.type]||0)+1});
+$('#types').innerHTML=Object.keys(TY).sort(function(a,b){return TY[b]-TY[a]}).map(function(t){return '<label class="ck"><input type="checkbox" name="t" value="'+t+'">'+t+'<small>'+TY[t]+'</small></label>'}).join('');
+$('#where').innerHTML=['Все','Центр Москвы','Москва','Подмосковье'].map(function(w,i){return '<label><input type="radio" name="w" value="'+(i?w:'')+'"'+(i?'':' checked')+'><span>'+w+'</span></label>'}).join('');
+var MS={};V.forEach(function(v){if(v.metro&&v.where!=='Подмосковье'){var m=v.metro.split(',')[0].replace(/^метро /,'');MS[m]=1}});
+Object.keys(MS).sort().forEach(function(m){mSel.insertAdjacentHTML('beforeend','<option>'+m+'</option>')});
+['open','parking','kitchen','sound'].forEach(function(k){$('small[data-c='+k+']').textContent=V.filter(function(v){return v[k]}).length});
+function gGet(){var g=parseInt(ff.g.value,10);return g>0?g:60}
+var quick='';
+function pass(v){var g=gGet(),f=ff;
+ if(v.cap<g)return false;
+ var ts=$$('input[name=t]:checked',f).map(function(x){return x.value});if(ts.length&&ts.indexOf(v.type)<0)return false;
+ var w=$('input[name=w]:checked',f).value;if(w&&v.where!==w)return false;
+ if(f.metro.value&&(v.metro||'').indexOf(f.metro.value)!==0)return false;
+ if(f.ev.value&&v.ev.indexOf(f.ev.value)<0)return false;
+ if(f.bud.value&&perG(v,g)>+f.bud.value)return false;
+ if(f.open.checked&&!(v.open||v.tent))return false;
+ if(f.parking.checked&&!v.parking)return false;if(f.kitchen.checked&&!v.kitchen)return false;if(f.sound.checked&&!v.sound)return false;
+ if(quick==='tent'&&!(v.tent||v.open))return false;
+ return true}
+function draw(){var g=gGet(),a=V.filter(pass),s=$('#sort').value;
+ a.sort(s==='cheap'?function(x,y){return perG(x,g)-perG(y,g)}:s==='big'?function(x,y){return y.cap-x.cap}:function(x,y){return Math.abs(x.cap-g*1.5)-Math.abs(y.cap-g*1.5)});
+ $('#found').textContent=a.length?('Найдено площадок: '+a.length):'Ничего не нашлось';
+ $('#grid').innerHTML=a.length?a.map(function(v){return card(v)}).join(''):'<div class="empty">Под эти условия площадок нет. Уберите один фильтр или оставьте заявку: подберём вручную.</div>';
+ marks()}
+ff.addEventListener('input',draw);ff.addEventListener('change',draw);$('#sort').addEventListener('change',draw);
+ff.addEventListener('reset',function(){quick='';$$('#chips .chip').forEach(function(c){c.setAttribute('aria-pressed','false')});setTimeout(draw,0)});
+$('#chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;var on=c.getAttribute('aria-pressed')!=='true';
+ $$('#chips .chip').forEach(function(x){x.setAttribute('aria-pressed','false')});ff.ev.value='';quick='';
+ if(on){c.setAttribute('aria-pressed','true');if(c.dataset.q==='tent')quick='tent';else ff.ev.value=c.dataset.q}draw()});
+if(window.innerWidth<900)$('#flt').open=false;
+/* ---------- 2. карточка ---------- */
+var cur=null;
+function showVenue(id,scroll){var v=byId[id]||V[0];cur=v;var g=gGet();
+ $('#vk-cr').innerHTML='<a href="#katalog">Площадки</a> / '+v.type+' / '+v.name;
+ $('#gal-m').src=img(v,0);$('#gal-m').alt=v.name;
+ $('#gal-t').innerHTML=v.foto.map(function(f,i){return '<button type="button" data-gi="'+i+'" aria-pressed="'+(i===0)+'" aria-label="Фото '+(i+1)+'"><img src="'+img(v,i)+'" alt="" loading="lazy"></button>'}).join('');
+ $('#vk-p').innerHTML='<span class="plc-t">'+v.type+'</span><h2>'+v.name+'</h2><p class="vk-a">'+v.address+(v.metro?'<br>'+v.metro:'')+'</p>'+
+  '<div class="st3"><div><small>Вместимость</small><b>до '+fmt(v.cap)+'</b></div><div><small>Площадь</small><b>'+(v.area?fmt(v.area)+' м²':v.where)+'</b></div><div><small>Цена</small><b>'+fmt(v.price)+' ₽</b></div></div>'+
+  '<div class="calc"><label><b>Гостей</b><input type="number" id="vk-g" min="5" step="5" value="'+g+'" inputmode="numeric"></label><label><b>Дата</b><input type="date" id="vk-dt" value="2027-06-19"></label></div>'+
+  '<p class="est" id="vk-est"></p><div class="acts"><button class="btn btn-red" type="button" data-add="'+v.id+'">В смету</button><button class="btn btn-blue" type="button" data-sim="'+v.id+'">Подобрать похожие</button></div>'+
+  '<p class="note">Свободна ли дата, менеджер проверит на площадке и позвонит в течение 15 минут.</p>';
+ upd();$('#vk-g').addEventListener('input',upd);
+ $('#vk-fl').innerHTML=v.features.map(function(f){return '<li>'+f+'</li>'}).join('');
+ $('#vk-d').textContent=v.desc;
+ $('#vk-map').src=R+'img/'+v.id+'/karta.jpg';$('#vk-ad').textContent=v.address;
+ $('#vk-up').innerHTML=upsFor(v.ev[1]||v.ev[0],v).slice(0,3).map(upCard).join('');
+ $('#vk-sim').innerHTML=similar(v,3).map(function(x){return card(x)}).join('');
+ marks();if(scroll)$('#kartochka').scrollIntoView({behavior:'smooth'})}
+function upd(){var g=parseInt($('#vk-g').value,10)||60,v=cur;var p=perG(v,g);
+ $('#vk-est').innerHTML=estLine(v,g)+'<small>Цена площадки '+(v.ulabel&&v.unit?v.ulabel+' ':'')+'от '+fmt(v.price)+' ₽'+(v.unit!=='chel'?', на гостя около '+fmt(p)+' ₽':'')+'</small>'}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-gi]');if(t){var i=+t.dataset.gi;$('#gal-m').src=img(cur,i);$$('#gal-t button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)})}});
+function similar(v,n){return V.filter(function(x){return x.id!==v.id}).map(function(x){var s=0;if(x.type===v.type)s+=3;if(x.where===v.where)s+=2;
+  s+=x.ev.filter(function(e){return v.ev.indexOf(e)>=0}).length;var r=x.cap/v.cap;if(r>=.5&&r<=2)s+=3;if((x.tent||x.open)===(v.tent||v.open))s+=1;return [s,x]}).sort(function(a,b){return b[0]-a[0]}).slice(0,n).map(function(a){return a[1]})}
+/* ---------- допродажа ---------- */
+function upsFor(ev,v){var a=U.filter(function(u){return u.g==='oborud'||u.g==='lyudi'||u.g==='prog'||u.g==='kejt'});
+ return a.slice().sort(function(x,y){function sc(u){var s=0;if(u.ev.indexOf(ev)>=0)s+=4;if(u.ev.indexOf('*')>=0)s+=1;if(v&&(v.tent||v.open)&&u.ev.indexOf('na-ulice')>=0)s+=2;if(u.g==='oborud')s+=1;return s}return sc(y)-sc(x)})}
+function inCart(id){try{return (window.ProkatShell?ProkatShell.cart.get():[]).some(function(r){return r.id===id})}catch(_){return false}}
+function upCard(u){var on=inCart(u.id);return '<article class="uc"><div class="uc-i"><img src="'+u.img+'" alt="'+u.name+'" loading="lazy" width="480" height="360"></div><div class="uc-b"><h4>'+u.name+'</h4><p>'+u.sub+'</p><p class="plc-p pz">'+(u.g==='lyudi'?'от ':'')+fmt(u.price)+' ₽ <small>'+u.ul+'</small></p><button class="btn '+(on?'on':'btn-red')+'" type="button" data-up="'+u.id+'">'+(on?'В смете ✓':'Добавить в смету')+'</button></div></article>'}
+var tab='oborud';
+function drawSm(){var s=getV(),v=byId[s.id]||byId['apple-hill-ploshchadka-yablonevyj-sad'],ev=s.ev||'korporativ',g=s.g||80;
+ $('#sv').innerHTML='<img src="'+img(v)+'" alt="'+v.name+'" width="180" height="120"><div><h3>'+v.name+'</h3><p>'+(EV[ev]||'Событие')+', '+g+' гостей'+(s.d?', '+s.d.split('-').reverse().join('.'):'')+'</p><p><b>'+estLine(v,g)+'</b></p><span class="ok">Дату на площадке подтвердит менеджер</span></div>';
+ var a=upsFor(ev,v).filter(function(u){return u.g===tab});$('#sm-up').innerHTML=a.map(upCard).join('');
+ var c=[];try{c=ProkatShell.cart.get()}catch(_){}
+ var tot=c.reduce(function(s,r){return s+r.qty*r.price},0);
+ $('#sum-l').innerHTML='<li><span>Площадка: '+v.name+'</span><b>'+estLine(v,g).replace('≈ ','≈&nbsp;')+'</b></li>'+c.map(function(r){return '<li><span>'+r.name+'</span><b>'+fmt(r.qty*r.price)+' ₽</b></li>'}).join('');
+ $('#sum-t').textContent=fmt(tot)+' ₽';
+ $('#sum-n').textContent=c.length?'Площадку менеджер забронирует отдельно, её цену добавим в смету после подтверждения даты.':'Добавьте оборудование, ведущего или кейтеринг: итог посчитается здесь.'}
+$('#tabs').addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(!b)return;tab=b.dataset.g;$$('#tabs [role=tab]').forEach(function(x){x.setAttribute('aria-selected',x===b)});drawSm()});
+/* ---------- смета площадки ---------- */
+function getV(){try{return JSON.parse(localStorage.getItem(VK)||'{}')}catch(_){return {}}}
+function setV(o){try{localStorage.setItem(VK,JSON.stringify(o))}catch(_){}marks();drawSm()}
+function marks(){var s=getV();$$('[data-add]').forEach(function(b){var on=b.dataset.add===s.id;b.classList.toggle('on',on);b.classList.toggle('btn-red',!on);b.textContent=on?'В смете ✓':'В смету'})}
+function addVenue(id,o){var s=getV();o=o||{};setV({id:id,g:o.g||s.g||gGet(),ev:o.ev||s.ev||ff.ev.value||'korporativ',d:o.d||s.d||($('#vk-dt')&&$('#vk-dt').value)||''})}
+function openDlg(v){$('#dlg-h').textContent='«'+v.name+'» в смете';$('#dlg-g').innerHTML=[card(v,{pick:true,cls:'pick'})].concat(similar(v,2).map(function(x){return card(x,{pick:true})})).join('');
+ $$('#dlg-g [data-pick="'+v.id+'"]').forEach(function(b){b.textContent='Выбрана ✓';b.classList.add('on')});$('#dlg').hidden=false;$('#dlg .dx').focus()}
+function closeDlg(){$('#dlg').hidden=true}
+$('#dlg').addEventListener('click',function(e){if(e.target.id==='dlg'||e.target.closest('.dx')||e.target.closest('#dlg-go'))closeDlg()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDlg()});
+document.addEventListener('click',function(e){var b;
+ if(b=e.target.closest('[data-more]')){closeDlg();showVenue(b.dataset.more,true);return}
+ if(b=e.target.closest('[data-add]')){var id=b.dataset.add;addVenue(id,{g:$('#vk-g')&&cur&&cur.id===id?parseInt($('#vk-g').value,10):null});openDlg(byId[id]);return}
+ if(b=e.target.closest('[data-sim]')){openDlg(byId[b.dataset.sim]);$('#dlg-h').textContent='Похожие на «'+byId[b.dataset.sim].name+'»';return}
+ if(b=e.target.closest('[data-pick]')){var pf=$('#pf');addVenue(b.dataset.pick,b.closest('#pr')?{g:+pf.g.value,ev:pf.ev.value,d:pf.d.value}:{});
+   if(b.closest('#dlg')){openDlg(byId[b.dataset.pick])}else{$('#smeta').scrollIntoView({behavior:'smooth'})}return}
+ if(b=e.target.closest('[data-up]')){var u=U.filter(function(x){return x.id===b.dataset.up})[0];if(!window.ProkatShell)return;
+   var c=ProkatShell.cart.get();if(inCart(u.id)){}else ProkatShell.cart.add([{id:u.id,name:u.name,price:u.price,qty:1}]);
+   $$('[data-up="'+u.id+'"]').forEach(function(x){x.className='btn on';x.textContent='В смете ✓'});drawSm();return}
+});
+/* ---------- 3. подбор ---------- */
+function podbor(){var f=$('#pf'),g=+f.g.value||60,ev=f.ev.value,w=f.w.value,bud=+f.bud.value||0;
+ var a=V.filter(function(v){return v.cap>=g}).map(function(v){var s=0,why=[];
+   if(v.ev.indexOf(ev)>=0){s+=4;why.push('Подходит для события «'+EV[ev]+'»')}
+   var r=v.cap/g;if(r<=2.5){s+=3;why.push('Вместит '+g+' гостей, зал не будет пустым')}else why.push('Вместит '+g+' гостей с запасом');
+   if(w&&v.where===w){s+=3;why.push(w)}else if(w)s-=2;
+   var p=perG(v,g);if(bud&&p<=bud){s+=3;why.push('Около '+fmt(p)+' ₽ на гостя, в бюджете')}else if(bud)s-=4;
+   if(v.tent||v.open){s+=1;why.push('Можно выйти на улицу, есть открытая территория')}
+   return [s,v,why.slice(0,3)]}).sort(function(x,y){return y[0]-x[0]}).slice(0,3);
+ $('#pr-h').textContent=a.length?'Подобрали 3 площадки. Выберите одну, дальше соберём остальное.':'Под эти условия площадок нет. Измените число гостей или бюджет.';
+ $('#pr').innerHTML=a.map(function(x){return card(x[1],{pick:true,why:x[2],g:g})}).join('')}
+$('#pf').addEventListener('submit',podbor);
+/* ---------- старт ---------- */
+draw();showVenue('apple-hill-ploshchadka-yablonevyj-sad');podbor();
+window.addEventListener('load',function(){drawSm();marks()});
+window.addEventListener('storage',drawSm);
+var secs=$$('main .scr'),links=$$('.sn a');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id)})})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(function(s){io.observe(s)})}
+})();
+</script>
+</body>
+</html>
