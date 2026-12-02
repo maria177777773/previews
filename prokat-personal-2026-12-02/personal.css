@@ -1,0 +1,45 @@
+/* Персонал: лента ролей (копия ленты главной v3, index.html:280-285, 307, 309) + полосы разделов, карточки 4 в ряд */
+.lenta{margin-top:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.lenta ul{display:flex;gap:10px;list-style:none;margin:0 auto;padding:16px 24px;max-width:1320px;overflow-x:auto;scrollbar-width:thin;justify-content:flex-start}
+.lenta li{flex:0 0 auto}
+.lenta a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 6px;border:1.5px solid #cfc6af;border-radius:999px;background:#fcf7ec;text-decoration:none;font:600 17px/1 var(--head);white-space:nowrap;color:var(--ink)}
+.lenta a:hover{background:#f3e8c9}
+.lenta img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+@media (min-width:981px){.lenta ul{flex-wrap:wrap;justify-content:center;overflow:visible}}
+@media (max-width:760px){.lenta ul{padding:12px 16px}}
+
+/* Полосы: каждый раздел во всю ширину, заголовок над своей сеткой */
+.pstrip{padding:44px 0 0;scroll-margin-top:96px}
+.pstrip+.pstrip{margin-top:44px;border-top:1px solid var(--line)}
+.pstrip .kg-h{margin-bottom:24px}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0;align-items:stretch}
+
+/* Карточка: фиксированные слоты, чтобы высоты и цены совпадали по всей странице */
+.pgrid .kc{height:100%}
+.pgrid .kc-top{flex:1 1 auto}
+.pgrid .kc-t{display:block;height:78px;margin:16px 18px 0;overflow:hidden}
+.pgrid .kc-n{display:block;-webkit-line-clamp:unset;overflow:visible;min-height:0;height:auto;margin:0;font:700 19px/1.2 var(--head)}
+.pgrid .kc-w{display:block;-webkit-line-clamp:unset;overflow:visible;height:auto;margin:8px 0 0;font-size:15px;line-height:1.4;color:var(--mute)}
+.pgrid .kc-p{display:flex;flex-direction:column;gap:4px;margin:16px 18px 0;padding:0;white-space:nowrap}
+.pgrid .kc-p b{font:700 20px/1.2 var(--body);color:var(--blue)}
+.pgrid .kc-p small{font:600 14px/1.2 var(--body);color:var(--mute)}
+.pgrid .kc-q b{color:var(--ink)}
+/* Кнопки одного размера и цвета по всей странице: «В смету» и «Узнать цену» */
+.pgrid .kc-add,.pgrid .kc-ask-b{display:flex;align-self:stretch;width:auto;min-height:56px;margin:18px 18px 18px;padding:0 12px;font-size:17px;background:var(--red);color:#fff}
+.pgrid .kc-add:hover,.pgrid .kc-ask-b:hover{background:#b92f20}
+.pgrid .kc-add.done{background:#1f7a4d}
+
+@media (max-width:1000px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){
+ .pstrip{padding-top:40px}.pstrip+.pstrip{margin-top:40px}.pstrip .kg-h{margin-bottom:16px}
+ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .pgrid .kc-t{height:104px;margin:10px 12px 0}
+ .pgrid .kc-n{font-size:16px}
+ .pgrid .kc-w{margin:6px 0 0;font-size:13px}
+ .pgrid .kc-p{margin:10px 12px 0}
+ .pgrid .kc-p b{font-size:16px}.pgrid .kc-p small{font-size:12.5px}
+ .pgrid .kc-add,.pgrid .kc-ask-b{min-height:56px;margin:12px;font-size:15px}
+}
+
+/* Шапка: целый кегль меню (в общем shell.css 18.4px, гейт интерфейса требует целую шкалу) */
+.mn>li>a,.mn>li>.dd-b{font-size:18px}
