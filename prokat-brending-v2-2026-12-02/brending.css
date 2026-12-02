@@ -1,0 +1,148 @@
+/* Раздел «Брендирование»: свои блоки поверх shell.css v5 */
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;padding:22px 0 0;list-style:none;font-size:16px;color:var(--mute)}
+.crumbs li{display:inline-flex;align-items:center}
+.crumbs li+li::before{content:"›";margin:0 10px;color:#9aa39c}
+.crumbs a{color:var(--blue);text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+
+/* Пузыри подразделов, как лента главной */
+.bk{padding-top:26px}
+.bk-g{display:flex;justify-content:flex-start;gap:28px;list-style:none;margin:0;padding:0}
+.bk-g li{flex:0 0 150px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:var(--ink);text-align:center}
+.cat-i{display:block;width:132px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#efe6d0;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line);transition:transform .2s,box-shadow .2s}
+.cat-i img{width:100%;height:100%;object-fit:cover;display:block}
+.cat:hover .cat-i{transform:translateY(-3px);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--blue)}
+.cat-n{font:700 16px/1.25 var(--head)}
+.cat[aria-current] .cat-i{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--red)}
+.cat[aria-current] .cat-n{color:var(--red)}
+
+/* Первый экран */
+.bh{padding:34px 0 0}
+.bh-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
+.bh h1{margin:0;font:800 clamp(32px,3.6vw,52px)/1.08 var(--head);letter-spacing:-.015em}
+.bh-s{margin:20px 0 0;font-size:20px;line-height:1.5;color:#2c3630;max-width:36em}
+.bh-b{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px;max-width:560px}
+.bh-b .btn{width:100%}
+.bh-f{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:30px 0 0;padding:0;list-style:none;max-width:560px}
+.bh-f li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.35}
+.bh-f b{display:block;font:700 18px/1.2 var(--head)}
+.bh-f li::before{content:"";flex:0 0 12px;height:12px;margin-top:5px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 3px #fff3d6}
+.bh-p{margin:0;border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:#efe6d0}
+.bh-p img{width:100%;height:100%;object-fit:cover;display:block}
+.bh-p figcaption{position:absolute;left:-9999px}
+
+/* Общие заголовки */
+.sec-s{margin:14px 0 0;font-size:19px;line-height:1.5;color:#2c3630;max-width:44em}
+
+/* Было, оформили, запомнили */
+.bo-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:34px 0 0;padding:0;list-style:none}
+.bo-c{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.bo-f{position:relative;aspect-ratio:4/3;overflow:hidden;background:#efe6d0}
+.bo-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bo-t{position:absolute;left:16px;top:16px;padding:8px 16px;border-radius:999px;background:#fff;font:700 16px/1 var(--head)}
+.bo-c:nth-child(2) .bo-t{background:var(--yel)}
+.bo-c:nth-child(3) .bo-t{background:var(--red);color:#fff}
+.bo-b{padding:20px 22px 24px}
+.bo-b h3{margin:0;font:700 22px/1.2 var(--head)}
+.bo-b p{margin:8px 0 0;font-size:17px;line-height:1.45;color:#2c3630}
+
+/* Карточки подразделов и типов шатров */
+.bc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:34px 0 0;padding:0;list-style:none}
+.bc-g.c5{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bc-g.c5>li{grid-column:span 2}
+.bc-g.c5>li:nth-child(4){grid-column:2/span 2}
+.bc{display:flex;flex-direction:column;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 1px 0 var(--line);scroll-margin-top:110px;height:100%}
+.bc-f{position:relative;flex:none;aspect-ratio:4/3;overflow:hidden;background:#efe6d0}
+.bc-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bc-b{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.bc-b h3{margin:0;font:700 23px/1.2 var(--head)}
+.bc-b p{margin:10px 0 18px;font-size:17px;line-height:1.45;color:#2c3630;flex:1}
+.bc-b .btn{width:100%}
+.bc:target{box-shadow:0 0 0 4px var(--blue)}
+
+/* Что брендируем на шатре */
+.bp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:34px}
+.bp-f{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#efe6d0}
+.bp-f img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-l{margin:0;padding:0;list-style:none;counter-reset:p}
+.bp-l li{position:relative;padding:16px 0 16px 64px;border-bottom:1px solid var(--line);counter-increment:p}
+.bp-l li:first-child{border-top:2px solid var(--ink)}
+.bp-l li::before{content:counter(p);position:absolute;left:0;top:14px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 19px/1 var(--head)}
+.bp-l b{display:block;font:700 20px/1.25 var(--head)}
+.bp-l span{display:block;margin-top:4px;font-size:17px;line-height:1.45;color:#2c3630}
+
+/* Одна смета */
+.b1{margin-top:84px;background:var(--blue);color:#fff;padding:72px 0 76px}
+.b1 .sec-h{color:#fff}
+.b1 .sec-s{color:#dfe7f5}
+.b1-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:34px 0 0;padding:0;list-style:none}
+.b1-g li{background:rgba(255,255,255,.1);border-radius:20px;padding:22px 22px 24px}
+.b1-g b{display:block;font:700 21px/1.2 var(--head)}
+.b1-g span{display:block;margin-top:8px;font-size:17px;line-height:1.45;color:#e8eef8}
+.b1+.sec{padding-top:84px}
+
+/* Ссылки в каталог */
+.br-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:30px 0 0;padding:0;list-style:none}
+.br-g .btn{width:100%}
+
+/* Сроки и скидки */
+.bs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:34px 0 0;padding:0;list-style:none}
+.bs-g li{background:var(--card);border-radius:24px;padding:26px 26px 28px;box-shadow:0 1px 0 var(--line)}
+.bs-g b{display:block;font:800 44px/1 var(--head);color:var(--red)}
+.bs-g li:first-child b{color:var(--blue)}
+.bs-g h3{margin:14px 0 0;font:700 21px/1.25 var(--head)}
+.bs-g p{margin:8px 0 0;font-size:17px;line-height:1.45;color:#2c3630}
+.bs-n{margin:20px 0 0;font-size:18px;line-height:1.5}
+.bs-n a{color:var(--blue);font-weight:700}
+
+/* Как заказать: 5 шагов */
+.how .steps.s5{grid-template-columns:repeat(5,1fr)}
+.how .steps.s5::before{left:10%;right:10%}
+.st p{margin:8px auto 0;max-width:15em;font-size:17px;line-height:1.4;color:var(--ink)}
+.how+.sec,.sec.after-how{padding-top:84px}
+#sroki+.how{margin-top:84px}
+
+/* Что прислать */
+.bw-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:30px 0 0;padding:0;list-style:none}
+.bw-g li{background:var(--card);border-radius:20px;padding:20px 20px 22px;box-shadow:0 1px 0 var(--line)}
+.bw-g b{display:block;font:700 19px/1.25 var(--head)}
+.bw-g span{display:block;margin-top:6px;font-size:16px;line-height:1.45;color:#2c3630}
+.bw-n{margin:18px 0 0;font-size:18px;line-height:1.5}
+
+/* Форма: поле «что брендируем» */
+.cn2-r .fld.fld-a{display:block;height:auto;padding:0;border-radius:20px}
+.fld-a textarea{display:block;width:100%;min-height:104px;padding:14px 20px;border:0;outline:0;border-radius:20px;background:transparent;font:600 18px/1.4 var(--body);color:var(--ink);resize:vertical}
+.fld-a textarea::placeholder{color:#7a837e}
+#faq{padding-bottom:84px}
+
+@media (max-width:1100px){
+ .bh-in{grid-template-columns:1fr;gap:28px}
+ .bc-g,.bc-g.c5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bc-g.c5>li,.bc-g.c5>li:nth-child(4){grid-column:auto}
+ .b1-g,.br-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bw-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .how .steps.s5{grid-template-columns:repeat(3,1fr);row-gap:40px}
+ .how .steps.s5::before{display:none}
+}
+@media (max-width:760px){
+ .bk-g{gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:24px;margin:0 -24px;padding:4px 24px 8px;scrollbar-width:none}
+ .bk-g::-webkit-scrollbar{display:none}
+ .bk-g li{flex:0 0 100px;scroll-snap-align:start}
+ .cat-i{width:88px}
+ .cat-n{font-size:14px}
+ .bh{padding-top:22px}
+ .bh-s{font-size:18px}
+ .bh-b{grid-template-columns:1fr}
+ .bh-f{grid-template-columns:1fr}
+ .bo-g,.bc-g,.bc-g.c5,.bs-g,.b1-g,.br-g,.bw-g{grid-template-columns:1fr}
+ .bp{grid-template-columns:1fr;gap:24px}
+ .b1{margin-top:56px;padding:52px 0 56px}
+ .b1+.sec,.how+.sec,.sec.after-how{padding-top:56px}
+ #sroki+.how{margin-top:56px}
+ .how .steps.s5{grid-template-columns:1fr;row-gap:20px}
+ .how .steps.s5::before{display:block;left:43px;right:auto;top:20px;bottom:20px;border-top:0;border-left:5px dashed var(--ink)}
+ .st p{margin:4px 0 0;max-width:none;font-size:16px}
+ #faq{padding-bottom:56px}
+}
