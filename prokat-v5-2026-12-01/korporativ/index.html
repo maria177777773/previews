@@ -19,6 +19,8 @@
 <script>(function(){var q=new URLSearchParams(location.search),h=document.documentElement;if(q.get('clean')==='1')h.classList.add('clean');['v3','v14'].forEach(function(k){var v=(q.get(k)||'a').toLowerCase();h.setAttribute('data-'+k,'abc'.indexOf(v)<0?'a':v)})})();</script>
 </head>
 <body>
+<div class="garland garland-top" id="garland-top" aria-hidden="true"></div>
+<script>document.getElementById("garland-top").innerHTML="<i></i>".repeat(64)</script>
 <header class="top">
  <div class="wrap top-in">
   <a class="logo" href="/previews/prokat-v5-2026-12-01/" aria-label="Прокат Столица"><img src="/previews/prokat-v5-2026-12-01/shared/logo/sh12.svg" alt="Прокат Столица" width="152" height="68"></a>
