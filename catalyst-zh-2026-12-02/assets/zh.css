@@ -1,5 +1,6 @@
 
 @font-face{font-family:Roboto;src:url(roboto-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20BD}
+@font-face{font-family:Roboto;src:url(roboto-cyr.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0400-04FF}
 @font-face{font-family:"Noto Sans SC Sub";src:url(noto-sc.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--g:#0aba59;--ink:#141414;--mut:#5b5b5b;--bg:#f4f4f1;--r:16px;--btn-h:56px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -110,5 +111,5 @@ textarea:focus{border-color:var(--g)}
 .orig{display:block;font-size:16px;font-weight:500;color:var(--mut);margin-top:4px}
 .hd-r .lang{min-width:48px}
 .nw{white-space:nowrap}
-.prog .chips{margin-top:auto}.prog .more{margin-top:0}
+.prog .chips{margin-top:auto;padding-top:16px}.prog .more{margin-top:0}
 @media (max-width:780px){.hd-r .lang{min-width:40px;height:40px;font-size:14px}.btn-k{padding:0 12px}.brand b{display:none}}
