@@ -109,4 +109,6 @@ textarea:focus{border-color:var(--g)}
 }
 .orig{display:block;font-size:16px;font-weight:500;color:var(--mut);margin-top:4px}
 .hd-r .lang{min-width:48px}
+.nw{white-space:nowrap}
+.prog .chips{margin-top:auto}.prog .more{margin-top:0}
 @media (max-width:780px){.hd-r .lang{min-width:40px;height:40px;font-size:14px}.btn-k{padding:0 12px}.brand b{display:none}}
