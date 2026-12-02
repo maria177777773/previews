@@ -492,3 +492,4 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 .pi .pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .pi .pb .btn{width:100%;min-height:56px;padding:0 14px;font-size:18px;margin:0}
 @media (min-width:901px){#konsultaciya .cn2{align-items:stretch}#konsultaciya .cn2-r{margin:15px 0 19px}}
+@media (min-width:761px){.ev-hero .ev-cta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ev-hero .ev-cta .btn{width:100%;margin:0}}
