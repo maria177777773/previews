@@ -482,3 +482,13 @@ button.r-a:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border
 /* маска телефона как на сайте: чёрная 700, шаблон виден сразу (правило 61.3) */
 .fld input[data-tel],.fld-t input[data-tel]{color:#141414;font-weight:700}
 .fld input[data-tel]::placeholder{color:#141414;font-weight:700;opacity:1}
+/* n02-prokat-pravki8 (02.12.2026) */
+@font-face{font-family:'TelU';src:url(fonts/tel-u.woff2) format('woff2');font-weight:100 900;font-style:normal;unicode-range:U+5F}
+input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!important}
+.sc-tot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(23,33,28,.14)}
+.sc-tot-l{font:600 17px/1.2 var(--head);color:var(--ink)}
+.sc-tot-p{font:700 26px/1.1 var(--head);color:var(--ink);white-space:nowrap}
+.sc-tot-p small{font:400 15px/1 var(--body);color:var(--mute);margin-left:6px}
+.pi .pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pi .pb .btn{width:100%;min-height:56px;padding:0 14px;font-size:18px;margin:0}
+@media (min-width:901px){#konsultaciya .cn2{align-items:stretch}#konsultaciya .cn2-r{margin:15px 0 19px}}

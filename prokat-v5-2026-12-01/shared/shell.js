@@ -1,4 +1,4 @@
-(function(){var v=(new URLSearchParams(location.search).get('sost')||'a').toLowerCase();document.documentElement.setAttribute('data-sost','abc'.indexOf(v)<0?'a':v);})();
+(function(){var v=(new URLSearchParams(location.search).get('sost')||'b').toLowerCase();document.documentElement.setAttribute('data-sost','abc'.indexOf(v)<0?'b':v);})();
 /* shell.js: поведение оболочки проката v4 */
 (function(){
 var ROOT='/previews/prokat-v5-2026-12-01/',SITE='/previews/prokat-sajt/',PHONE='+7 991 150-10-01',KEY='prokat-smeta';
