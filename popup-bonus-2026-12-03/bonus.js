@@ -2,7 +2,7 @@
 (function(){
   var GIFT='<svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>';
   var IC='<span class="ic">'+GIFT+'</span>', N='<b class="n">−5%</b>', T='при бронировании через эту форму';
-  var DEF=window.__BONUS_DEFAULT||1;
+  var DEF=window.__BONUS_DEFAULT||window.__BAR_REC||4;
   function cur(){var m=/^#v(\d)/.exec(location.hash);var v=m?+m[1]:DEF;return v>=0&&v<=8?v:DEF}
   function wipe(root){[].forEach.call(root.querySelectorAll('.bn,.bn-bi'),function(e){e.remove()})}
   function html(v){
