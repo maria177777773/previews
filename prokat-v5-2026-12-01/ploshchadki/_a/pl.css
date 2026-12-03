@@ -229,3 +229,16 @@ select::-ms-expand{display:none}
 .pl-links{padding-bottom:84px}
 @media (max-width:1100px){.pf-lead{grid-template-columns:1fr 1fr;grid-template-areas:"d g" "n t" "ag ag" "b b"}.lk{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.pf-lead{grid-template-columns:1fr;grid-template-areas:"d" "g" "n" "t" "ag" "b"}.lk{grid-template-columns:1fr}.lmap{height:360px}.nb-g{grid-template-columns:1fr}.b5{font-size:16px}.vk-p .acts{grid-template-columns:1fr}}
+
+/* шкала кеглей раздела: 14/16/18/20 + заголовки */
+.plc-t{font-size:14px}
+.plc-m,.plc-s,.note,.vk-a,.map-c,.ck,.ck small,.tg i,.crumbs,.ag,.fmsg{font-size:16px}
+.tg i{font-size:14px}
+.b5 b{font-size:18px}
+#katalog .lead,.pl-map .lead,#nabory .lead,#pohozhie .lead{font-size:20px}
+.res-h p,.flt summary{font-size:20px}
+.fg>b,.fg>label>b,.pf label b,.seg button,.f-reset,.chip{font-size:16px}
+.plc-b h3,.pl-faq .fq summary{font-size:20px}
+.plc-p{font-size:20px}
+.mozh li,.fl li,.lk a,.vk-o{font-size:18px}
+.st3 small{font-size:14px}.st3 b{font-size:18px}
