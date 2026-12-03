@@ -1,0 +1,193 @@
+/* ряды «Топ-10»: снимок из kat2.css v5 */
+.t10{padding-top:72px}
+.t10+.t10{padding-top:56px}
+.t10-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.t10-hd .sec-h{font:700 clamp(26px,2.8vw,38px)/1.12 var(--head)}
+.t10-nav{display:flex;align-items:center;gap:10px;flex:none}
+.t10-all{font:700 17px/1.2 var(--head);color:var(--blue);text-decoration:none;margin-right:8px;white-space:nowrap}
+.t10-all:hover{text-decoration:underline;text-underline-offset:4px}
+.t10-ar{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #cfc6af;color:var(--ink);cursor:pointer}
+.t10-ar:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.t10-ar:disabled{opacity:.35;cursor:default;box-shadow:inset 0 0 0 2px #cfc6af}
+.t10-ar svg{width:22px;height:22px}
+.t10-l{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;list-style:none;margin:20px 0 0;padding:4px 2px 14px;scrollbar-width:none}
+.t10-l::-webkit-scrollbar{display:none}
+.t10-i{position:relative;flex:0 0 auto;display:flex;width:344px;padding-left:96px;scroll-snap-align:start}
+.t10-n{position:absolute;left:0;bottom:70px;z-index:0;font:800 168px/.78 var(--head);letter-spacing:-.09em;color:var(--bg,#fff6e3);-webkit-text-stroke:3px var(--blue);paint-order:stroke;pointer-events:none;user-select:none}
+.t10-c{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;padding:0;border:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:left;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.t10-c:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(23,33,28,.1)}
+.t10-ph{display:block;aspect-ratio:4/3;background:#efe6d0;overflow:hidden}
+.t10-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.t10-t{display:block;min-height:3.6em;margin:14px 18px 0;font:700 18px/1.2 var(--head)}
+.t10-p{margin:auto 18px 18px;padding-top:10px;font:700 17px/1.2 var(--body);color:var(--blue);white-space:nowrap}
+@media (max-width:760px){.t10{padding-top:56px}.t10+.t10{padding-top:44px}
+ .t10-hd{align-items:center}.t10-ar{display:none}.t10-all{margin:0;font-size:16px}
+ .t10-i{width:262px;padding-left:66px}.t10-n{font-size:124px;bottom:66px;-webkit-text-stroke:2.5px var(--blue)}
+ .t10-t{margin:12px 14px 0;font-size:16px}.t10-p{margin:auto 14px 14px;font-size:16px}}
+@media (max-width:760px){.t10-p{white-space:normal}}
+.t10-ph img{object-position:50% 12%}
+
+/* ===== переключатель вариантов (вместо «Обложки каталога») ===== */
+.pzbar a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border-radius:999px;color:#fff;text-decoration:none;font:700 16px/1 var(--head)}
+.pzbar a[aria-current]{background:#fff;color:#17211c}
+.pzbar-n{font:600 15px/1.2 var(--body);opacity:.85}
+html.clean .pzbar{display:none}
+@media (max-width:760px){.pzbar .t{display:none}.pzbar-n{font-size:14px}}
+
+/* ===== «Актуальные праздники»: общее для всех вариантов ===== */
+#aktualnye .pz-l{list-style:none;margin:32px 0 0;padding:0}
+#aktualnye .pz[hidden]{display:none}
+#aktualnye .pz-a{position:relative;display:flex;flex-direction:column;height:100%;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,box-shadow .2s}
+#aktualnye .pz-a:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(23,33,28,.1)}
+#aktualnye .pz-i{position:relative;display:block;overflow:hidden;background:#efe6d0}
+#aktualnye .pz-i img{display:block;width:100%;height:100%;object-fit:cover}
+#aktualnye .pz-b{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 20px 20px}
+#aktualnye .pz-when{order:-1;font:700 14px/1 var(--body);color:var(--ink);background:#f3ecdc;border-radius:999px;padding:7px 12px}
+#aktualnye .pz-date{display:none;font:700 15px/1.2 var(--body);color:var(--mute)}
+#aktualnye .pz-n{font:700 23px/1.15 var(--head)}
+#aktualnye .pz-sub{font:600 16px/1.3 var(--body);color:var(--mute)}
+#aktualnye .pz-go{display:none;margin-top:8px;font:700 17px/1.2 var(--head);color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#aktualnye .pz-tabs{display:none}
+#aktualnye .pz-wrap{position:relative}
+#aktualnye .pz-wrap>.t10-ar{display:none}
+@media (max-width:760px){
+ #aktualnye .pz-n{font-size:21px}
+ #aktualnye .pz-l.strip{display:flex}
+}
+
+/* полоса с листанием на телефоне: 1, 2, 5, 6, 8 */
+@media (max-width:760px){
+ html[data-pv="1"] #aktualnye .pz-l,html[data-pv="2"] #aktualnye .pz-l,html[data-pv="5"] #aktualnye .pz-l,html[data-pv="6"] #aktualnye .pz-l,html[data-pv="8"] #aktualnye .pz-l{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-24px;margin-right:-24px;padding:4px 24px 8px;scrollbar-width:none}
+ html[data-pv="1"] #aktualnye .pz,html[data-pv="2"] #aktualnye .pz,html[data-pv="5"] #aktualnye .pz,html[data-pv="6"] #aktualnye .pz,html[data-pv="8"] #aktualnye .pz{flex:0 0 76%!important;scroll-snap-align:start}
+}
+
+/* ===== 1. Белые карточки ===== */
+html[data-pv="1"] #aktualnye .pz-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+html[data-pv="1"] #aktualnye .pz-i{aspect-ratio:4/5}
+
+/* ===== 2. Подпись на фото ===== */
+html[data-pv="2"] #aktualnye .pz-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+html[data-pv="2"] #aktualnye .pz-i{aspect-ratio:3/4}
+html[data-pv="2"] #aktualnye .pz-b{position:absolute;left:0;right:0;bottom:0;padding:64px 22px 22px;color:#fff;background:linear-gradient(180deg,rgba(14,19,16,0) 0,rgba(14,19,16,.62) 55%,rgba(14,19,16,.74) 100%)}
+html[data-pv="2"] #aktualnye .pz-n{font-size:27px}
+html[data-pv="2"] #aktualnye .pz-sub{color:rgba(255,255,255,.9)}
+html[data-pv="2"] #aktualnye .pz-when{position:absolute;top:16px;left:16px;background:#fff}
+html[data-pv="2"] #aktualnye .pz-a{box-shadow:none}
+
+/* ===== 3. Главный праздник крупно ===== */
+html[data-pv="3"] #aktualnye .pz-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html[data-pv="3"] #aktualnye .pz-i{aspect-ratio:16/10}
+html[data-pv="3"] #aktualnye .pz-lead{grid-column:span 2;grid-row:span 2}
+html[data-pv="3"] #aktualnye .pz-lead .pz-i{position:absolute;inset:0;aspect-ratio:auto}
+html[data-pv="3"] #aktualnye .pz-lead .pz-b{position:relative;margin-top:auto;padding:110px 32px 30px;color:#fff;background:linear-gradient(180deg,rgba(14,19,16,0) 0,rgba(14,19,16,.66) 60%,rgba(14,19,16,.76) 100%)}
+html[data-pv="3"] #aktualnye .pz-lead .pz-a{min-height:100%;box-shadow:none}
+html[data-pv="3"] #aktualnye .pz-lead .pz-n{font-size:44px}
+html[data-pv="3"] #aktualnye .pz-lead .pz-sub{font-size:19px;color:rgba(255,255,255,.92)}
+html[data-pv="3"] #aktualnye .pz-lead .pz-when{position:absolute;top:24px;left:24px;background:#fff;font-size:16px;padding:9px 14px}
+html[data-pv="3"] #aktualnye .pz-lead .pz-go{display:block;color:#fff}
+html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-b{padding:14px 18px 18px}
+html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-i{aspect-ratio:16/9}
+@media (max-width:760px){
+ html[data-pv="3"] #aktualnye .pz-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html[data-pv="3"] #aktualnye .pz-lead{grid-column:1/-1;grid-row:auto}
+ html[data-pv="3"] #aktualnye .pz:nth-child(6){display:none}
+ html[data-pv="3"] #aktualnye .pz-lead .pz-a{min-height:440px}
+ html[data-pv="3"] #aktualnye .pz-lead .pz-n{font-size:32px}
+ html[data-pv="3"] #aktualnye .pz-lead .pz-b{padding:90px 20px 22px}
+ html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-i{aspect-ratio:1/1}
+ html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-b{padding:10px 12px 14px}
+ html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-n{font-size:17px}
+ html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-sub{font-size:14px}
+ html[data-pv="3"] #aktualnye .pz:not(.pz-lead) .pz-when{font-size:12px;padding:6px 9px}
+}
+
+/* ===== 4. Журнальный разворот ===== */
+html[data-pv="4"] #aktualnye .pz-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+html[data-pv="4"] #aktualnye .pz-i{aspect-ratio:4/3}
+html[data-pv="4"] #aktualnye .pz-lead{grid-column:1/-1;margin-bottom:12px}
+html[data-pv="4"] #aktualnye .pz-lead .pz-a{flex-direction:row;background:#f6f0e2;box-shadow:none}
+html[data-pv="4"] #aktualnye .pz-lead .pz-i{flex:0 0 66.6667%;aspect-ratio:3/2}
+html[data-pv="4"] #aktualnye .pz-lead .pz-b{flex:1;justify-content:center;gap:12px;padding:40px 44px}
+html[data-pv="4"] #aktualnye .pz-lead .pz-date{display:block;font:800 22px/1.2 var(--head);color:var(--ink)}
+html[data-pv="4"] #aktualnye .pz-lead .pz-n{font-size:46px;line-height:1.05}
+html[data-pv="4"] #aktualnye .pz-lead .pz-sub{font-size:19px}
+html[data-pv="4"] #aktualnye .pz-lead .pz-go{display:block}
+html[data-pv="4"] #aktualnye .pz-lead .pz-when{background:#fff}
+@media (max-width:760px){
+ html[data-pv="4"] #aktualnye .pz-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html[data-pv="4"] #aktualnye .pz-lead .pz-a{flex-direction:column}
+ html[data-pv="4"] #aktualnye .pz-lead .pz-i{flex:none;aspect-ratio:4/3.4}
+ html[data-pv="4"] #aktualnye .pz-lead .pz-b{padding:20px 20px 24px;gap:8px}
+ html[data-pv="4"] #aktualnye .pz-lead .pz-n{font-size:32px}
+ html[data-pv="4"] #aktualnye .pz:not(.pz-lead) .pz-i{aspect-ratio:1/1}
+ html[data-pv="4"] #aktualnye .pz:not(.pz-lead) .pz-b{padding:10px 12px 14px}
+ html[data-pv="4"] #aktualnye .pz:not(.pz-lead) .pz-n{font-size:17px}
+ html[data-pv="4"] #aktualnye .pz:not(.pz-lead) .pz-sub{font-size:14px}
+ html[data-pv="4"] #aktualnye .pz:not(.pz-lead) .pz-when{font-size:12px;padding:6px 9px}
+}
+
+/* ===== 5. Пастель ===== */
+html[data-pv="5"] #aktualnye .pz-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+html[data-pv="5"] #aktualnye .pz-i{aspect-ratio:4/5}
+html[data-pv="5"] #aktualnye .pz-a{box-shadow:none}
+html[data-pv="5"] #aktualnye .pz:nth-child(3n+1) .pz-a{background:#e5ebf2}
+html[data-pv="5"] #aktualnye .pz:nth-child(3n+2) .pz-a{background:#f2e3dd}
+html[data-pv="5"] #aktualnye .pz:nth-child(3n) .pz-a{background:#f3ebd5}
+html[data-pv="5"] #aktualnye .pz-when{position:absolute;top:14px;left:14px;background:#fff}
+html[data-pv="5"] #aktualnye .pz-b{padding:18px 20px 22px}
+
+/* ===== 6. Лента времени ===== */
+html[data-pv="6"] #aktualnye .pz-l{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding-top:58px}
+html[data-pv="6"] #aktualnye .pz-l::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:#d8cfb9}
+html[data-pv="6"] #aktualnye .pz{position:relative}
+html[data-pv="6"] #aktualnye .pz-a{overflow:visible}
+html[data-pv="6"] #aktualnye .pz-i{aspect-ratio:4/5;border-radius:22px 22px 0 0}
+html[data-pv="6"] #aktualnye .pz-date{display:block;position:absolute;top:-58px;left:0;padding-left:26px;font:800 17px/32px var(--head);color:var(--ink);white-space:nowrap}
+html[data-pv="6"] #aktualnye .pz-date::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
+html[data-pv="6"] #aktualnye .pz-lead .pz-date::before{background:var(--ink)}
+@media (max-width:760px){
+ html[data-pv="6"] #aktualnye .pz-l{padding-top:54px}
+ html[data-pv="6"] #aktualnye .pz-l::before{left:24px;right:auto;width:calc(var(--n,8)*80%)}
+}
+
+/* ===== 7. Один праздник на весь экран ===== */
+html[data-pv="7"] #aktualnye .pz-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:28px}
+html[data-pv="7"] #aktualnye .pz-tabs button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;min-height:72px;padding:12px 16px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-align:left;cursor:pointer}
+html[data-pv="7"] #aktualnye .pz-tabs button[aria-selected=true]{background:var(--ink);color:#fff;box-shadow:none}
+html[data-pv="7"] #aktualnye .pzt-n{font:700 17px/1.15 var(--head)}
+html[data-pv="7"] #aktualnye .pzt-d{font:600 14px/1.2 var(--body);opacity:.8}
+html[data-pv="7"] #aktualnye .pz-l{margin-top:16px}
+html[data-pv="7"] #aktualnye .pz:not(.on){display:none}
+html[data-pv="7"] #aktualnye .pz-a{box-shadow:none}
+html[data-pv="7"] #aktualnye .pz-i{height:min(66vh,640px);min-height:420px}
+html[data-pv="7"] #aktualnye .pz-b{position:absolute;left:0;right:0;bottom:0;padding:140px 44px 40px;color:#fff;background:linear-gradient(180deg,rgba(14,19,16,0) 0,rgba(14,19,16,.6) 55%,rgba(14,19,16,.74) 100%)}
+html[data-pv="7"] #aktualnye .pz-when{background:#fff;font-size:16px;padding:9px 14px}
+html[data-pv="7"] #aktualnye .pz-n{font-size:52px;line-height:1.05}
+html[data-pv="7"] #aktualnye .pz-sub{font-size:20px;color:rgba(255,255,255,.92)}
+html[data-pv="7"] #aktualnye .pz-go{display:block;color:#fff}
+@media (max-width:760px){
+ html[data-pv="7"] #aktualnye .pz-tabs{display:flex;overflow-x:auto;margin-left:-24px;margin-right:-24px;padding:0 24px 4px;scrollbar-width:none}
+ html[data-pv="7"] #aktualnye .pz-tabs button{flex:0 0 46%;min-height:64px}
+ html[data-pv="7"] #aktualnye .pz-i{height:62vh;min-height:380px}
+ html[data-pv="7"] #aktualnye .pz-b{padding:100px 20px 24px}
+ html[data-pv="7"] #aktualnye .pz-n{font-size:34px}
+ html[data-pv="7"] #aktualnye .pz-sub{font-size:17px}
+}
+
+/* ===== 8. Лента с листанием ===== */
+html[data-pv="8"] #aktualnye .pz-l{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:4px 2px 12px;scrollbar-width:none}
+html[data-pv="8"] #aktualnye .pz-l::-webkit-scrollbar{display:none}
+html[data-pv="8"] #aktualnye .pz{flex:0 0 calc((100% - 40px)/2.5);scroll-snap-align:start}
+html[data-pv="8"] #aktualnye .pz-i{aspect-ratio:3/2}
+html[data-pv="8"] #aktualnye .pz-b{padding:18px 22px 22px}
+html[data-pv="8"] #aktualnye .pz-n{font-size:26px}
+html[data-pv="8"] #aktualnye .pz-wrap>.t10-ar{display:inline-flex;position:absolute;top:calc(50% - 60px);z-index:2;background:#fff}
+html[data-pv="8"] #aktualnye .pz-wrap>.t10-ar[data-d="-1"]{left:-24px}
+html[data-pv="8"] #aktualnye .pz-wrap>.t10-ar[data-d="1"]{right:-24px}
+html[data-pv="8"] #aktualnye .pz-wrap>.t10-ar:disabled{display:none}
+@media (max-width:760px){html[data-pv="8"] #aktualnye .pz-wrap>.t10-ar{display:none!important}}
+
+/* ===== ряды «Топ-10» вместо «Готовых наборов» ===== */
+.t10s .t10:first-child{padding-top:84px}
+@media (max-width:760px){.t10s .t10:first-child{padding-top:56px}}
+.t10s .t10-hd .sec-h{font:700 clamp(28px,3.3vw,44px)/1.1 var(--head)}
