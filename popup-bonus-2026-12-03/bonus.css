@@ -93,4 +93,4 @@ html body #kv-help-pop#kv-help-pop#kv-help-pop .bn8 .n{font-size:23px}
 }
 
 /* окно не уходит под нижнюю панель выбора варианта (--pbh ставит bar.js) */
-html body #kv-help-pop#kv-help-pop#kv-help-pop .pop{top:calc((100% - var(--pbh,0px))/2)!important;max-height:calc(100% - var(--pbh,0px) - 24px)!important}
+html body #kv-help-pop#kv-help-pop#kv-help-pop#kv-help-pop .pop{top:calc((100% - var(--pbh,0px))/2)!important;max-height:calc(100% - var(--pbh,0px) - 24px)!important}
