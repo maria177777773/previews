@@ -442,7 +442,7 @@ function open(id){
   if(id.indexOf('pk')===0){var p=PK.filter(function(q){return q.id===id})[0];parts=p.ids.map(function(i){return BY[i]});
     x={t:'Пакет «'+p.t+'»',img:p.img,sub:'Для '+f(G)+' гостей, повод: '+L.lab[P],pr:p.sum,u:'за праздник'};}
   else x=BY[id];
-  var h='<div class="pp-hd"><img src="'+esc(x.img)+'" alt="'+esc(x.t)+'" width="420" height="315"><div><h2 id="pp-h">'+esc(x.t)+'</h2><p class="pp-m">'+esc(x.k==='set'?'До '+f(x.g)+' гостей. '+x.sub:x.sub)+'</p>'+
+  var h='<div class="pp-hd"><img src="'+esc(x.img)+'" alt="'+esc(x.t)+'" width="420" height="315"><div><h2 id="pp-h">'+esc(x.t)+'</h2><p class="pp-m">'+esc(x.k==='set'?('До '+f(x.g)+' гостей, '+x.sub).replace(/, $/,''):x.sub)+'</p>'+
     '<p class="pp-pr">'+(parts?f(x.pr)+' ₽':price(x))+(x.pr?'<small>'+esc(parts?x.u:unit(x))+'</small>':'')+'</p>'+
     (x.x&&x.x.length?'<div class="pp-gal">'+x.x.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy" width="200" height="150">'}).join('')+'</div>':'')+'</div></div>';
   if(parts)h+='<h3 class="pp-h3">Что входит</h3><ul class="pp-it">'+parts.map(function(y){return tile({n:y.t,img:y.img,p:cost(y),q:1})}).join('')+'</ul>';
