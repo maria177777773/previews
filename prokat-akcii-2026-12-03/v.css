@@ -1,0 +1,131 @@
+/* n03: 8 видов акций «Прокат Столица». Вид задаёт html[data-akv=N]. Цвета бренда: --blue #24529c, --yel #e9a51f. */
+html[data-akv] .ac-g{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;overflow:visible;scroll-snap-type:none}
+html[data-akv] .ac{flex:0 0 calc((100% - 60px)/4);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;margin:0;border:0;border-radius:20px;background:#fff;box-shadow:none;overflow:hidden;position:relative;scroll-snap-align:none}
+html[data-akv] .ac-m{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+html[data-akv] .ac-ph,html[data-akv] .ac-ic,html[data-akv] .ac-n{display:none}
+html[data-akv] .ac-ic svg{width:100%;height:100%;display:block}
+html[data-akv] .ac-b{flex:1;display:flex;flex-direction:column;gap:10px;padding:0;position:relative}
+html[data-akv] .ac-b h2,html[data-akv] .ac-b h3{margin:0;font:700 22px/1.22 var(--head);letter-spacing:-.01em;color:var(--ink)}
+html[data-akv] .ac-b p{flex:1;margin:0;font-size:17px;line-height:1.5;color:var(--mute)}
+html[data-akv] .ac-b .ak-go{width:100%;min-height:54px;margin-top:8px}
+html[data-akv] .ac-n{font-family:var(--head);font-variant-numeric:lining-nums}
+
+/* 1 Линия */
+html[data-akv="1"] .ac{padding:30px 28px;box-shadow:0 0 0 1px var(--line)}
+html[data-akv="1"] .ac-ic{display:block;width:46px;height:46px;color:var(--blue)}
+html[data-akv="1"] .ac-n{display:block;margin:22px 0 10px;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#a86e00}
+
+/* 2 Цифра */
+html[data-akv="2"] .ac{padding:30px 28px;box-shadow:0 0 0 1px var(--line)}
+html[data-akv="2"] .ac-m::before{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--yel);margin-bottom:22px}
+html[data-akv="2"] .ac-n{display:block;margin-bottom:18px;font-weight:800;font-size:44px;line-height:1;letter-spacing:-.02em;color:var(--blue)}
+
+/* 3 Фото сверху */
+html[data-akv="3"] .ac{box-shadow:0 0 0 1px var(--line),0 10px 26px rgba(36,82,156,.07)}
+html[data-akv="3"] .ac-ph{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+html[data-akv="3"] .ac-n{display:block;position:absolute;left:16px;top:16px;padding:9px 13px;border-radius:10px;background:var(--yel);color:var(--ink);font-weight:700;font-size:18px;line-height:1}
+html[data-akv="3"] .ac-b{padding:22px 24px 26px}
+
+/* 4 Фото фоном */
+html[data-akv="4"] .ac{min-height:470px;background:#10254a}
+html[data-akv="4"] .ak-c{min-height:500px}
+html[data-akv="4"] .ac-m{position:absolute;inset:0}
+html[data-akv="4"] .ac-ph{display:block;width:100%;height:100%;object-fit:cover}
+html[data-akv="4"] .ac-m::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,37,74,.12) 0%,rgba(16,37,74,.45) 30%,rgba(16,37,74,.95) 60%)}
+html[data-akv="4"] .ac-n{display:block;position:absolute;left:20px;top:20px;z-index:1;padding:10px 14px;border-radius:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:30px;line-height:1}
+html[data-akv="4"] .ac-n[data-w]{font-size:22px;padding:14px}
+html[data-akv="4"] .ac-b{margin-top:auto;flex:0 0 auto;padding:24px 24px 26px;z-index:1}
+html[data-akv="4"] .ac-b h2,html[data-akv="4"] .ac-b h3{color:#fff}
+html[data-akv="4"] .ac-b p{color:rgba(255,255,255,.88)}
+
+/* 5 Синяя панель */
+html[data-akv="5"] .ac-g{background:var(--blue);border-radius:28px;padding:44px 36px;gap:40px 0}
+html[data-akv="5"] .ac{flex-basis:25%;background:transparent;border-radius:0;padding:4px 22px}
+html[data-akv="5"] .ac-m{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:18px}
+html[data-akv="5"] .ac-ic{display:block;order:2;width:40px;height:40px;color:rgba(255,255,255,.8)}
+html[data-akv="5"] .ac-n{display:block;font-weight:800;font-size:40px;line-height:1;color:var(--yel)}
+html[data-akv="5"] .ac-b h2,html[data-akv="5"] .ac-b h3{color:#fff}
+html[data-akv="5"] .ac-b p{color:rgba(255,255,255,.86)}
+
+/* 6 Прайс-лист */
+html[data-akv="6"] .ac-g{flex-direction:column;flex-wrap:nowrap;gap:0;box-shadow:inset 0 1px 0 var(--line)}
+html[data-akv="6"] .ac{flex:none;width:100%;flex-direction:row;align-items:center;gap:36px;padding:28px 8px;border-radius:0;background:transparent;box-shadow:inset 0 -1px 0 var(--line)}
+html[data-akv="6"] .ac-m{flex:0 0 250px;flex-direction:row;align-items:center;gap:20px}
+html[data-akv="6"] .ac-ic{display:block;width:38px;height:38px;color:var(--blue);flex:none}
+html[data-akv="6"] .ac-n{display:block;font-weight:800;font-size:36px;line-height:1;color:var(--blue)}
+html[data-akv="6"] .ac-b{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:36px;row-gap:6px;align-items:center}
+html[data-akv="6"] .ac-b h2,html[data-akv="6"] .ac-b h3,html[data-akv="6"] .ac-b p{grid-column:1}
+html[data-akv="6"] .ac-b .ak-go{grid-column:2;grid-row:1/3;margin:0}
+html[data-akv="6"] .abl-c .ac-b{grid-template-columns:minmax(0,1fr)}
+
+/* 7 Купон */
+html[data-akv="7"] .ac{box-shadow:0 0 0 1px var(--line),0 10px 26px rgba(36,82,156,.07)}
+html[data-akv="7"] .ac-m{display:block;background:var(--blue);padding:26px 24px 24px}
+html[data-akv="7"] .ac-n{display:block;font-weight:800;font-size:44px;line-height:1;color:var(--yel)}
+html[data-akv="7"] .ac-ic{display:block;position:absolute;right:22px;top:24px;width:34px;height:34px;color:rgba(255,255,255,.75)}
+html[data-akv="7"] .ac-b{padding:26px 24px 26px;background:radial-gradient(circle at 0 0,var(--bg) 11px,transparent 12px) 0 0/100% 24px no-repeat,radial-gradient(circle at 100% 0,var(--bg) 11px,transparent 12px) 0 0/100% 24px no-repeat}
+html[data-akv="7"] .ac-b::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed rgba(36,82,156,.35)}
+
+/* 8 Главная плюс ряд */
+html[data-akv="8"] .ac-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html[data-akv="8"] .ac{padding:28px;box-shadow:0 0 0 1px var(--line)}
+html[data-akv="8"] .ac-ic{display:block;width:42px;height:42px;color:var(--blue)}
+html[data-akv="8"] .ac-n{display:block;margin:18px 0 10px;font-weight:800;font-size:28px;line-height:1;color:var(--blue)}
+html[data-akv="8"] .ac[data-feat]{order:-1;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);padding:0;background:var(--blue)}
+html[data-akv="8"] .ac[data-feat] .ac-m{display:block;min-height:360px}
+html[data-akv="8"] .ac[data-feat] .ac-ph{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html[data-akv="8"] .ac[data-feat] .ac-ic{display:none}
+html[data-akv="8"] .ac[data-feat] .ac-n{position:absolute;left:24px;top:24px;margin:0;padding:12px 16px;border-radius:12px;background:var(--yel);color:var(--ink);font-size:40px}
+html[data-akv="8"] .ac[data-feat] .ac-b{justify-content:center;padding:44px 48px}
+html[data-akv="8"] .ac[data-feat] .ac-b h2,html[data-akv="8"] .ac[data-feat] .ac-b h3{font-size:34px;color:#fff}
+html[data-akv="8"] .ac[data-feat] .ac-b p{flex:0 0 auto;font-size:19px;color:rgba(255,255,255,.88)}
+
+/* слова в метке вместо цифры: мельче, на той же высоте */
+html[data-akv="2"] .ac-n[data-w],html[data-akv="7"] .ac-n[data-w]{font-size:30px;height:44px;line-height:44px}
+html[data-akv="5"] .ac-n[data-w]{font-size:28px;height:40px;line-height:40px}
+html[data-akv="6"] .ac-n[data-w]{font-size:24px}
+html[data-akv="8"] .ac-n[data-w]{font-size:24px;height:28px;line-height:28px}
+/* планшет */
+@media (max-width:1100px){
+ html[data-akv] .ac{flex-basis:calc((100% - 20px)/2)}
+ html[data-akv="5"] .ac{flex-basis:50%}
+ html[data-akv="6"] .ac{flex-basis:auto}
+ html[data-akv="8"] .ac-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* телефон */
+@media (max-width:640px){
+ html[data-akv] .ac-g{margin:28px 0 0;gap:16px}
+ html[data-akv] .ac{flex-basis:100%}
+ html[data-akv] .ac-b h2,html[data-akv] .ac-b h3{font-size:21px}
+ html[data-akv="4"] .ac,html[data-akv="4"] .ak-c{min-height:420px}
+ html[data-akv="5"] .ac-g{padding:28px 6px;gap:30px 0}
+ html[data-akv="5"] .ac{flex-basis:100%}
+ html[data-akv="6"] .ac{flex-direction:column;align-items:flex-start;gap:14px;padding:24px 4px}
+ html[data-akv="6"] .ac-m{flex:none}
+ html[data-akv="6"] .ac-b{grid-template-columns:minmax(0,1fr);width:100%}
+ html[data-akv="6"] .ac-b .ak-go{grid-column:1;grid-row:auto;margin-top:8px}
+ html[data-akv="8"] .ac-g{grid-template-columns:minmax(0,1fr)}
+ html[data-akv="8"] .ac[data-feat]{grid-template-columns:minmax(0,1fr)}
+ html[data-akv="8"] .ac[data-feat] .ac-m{min-height:0;aspect-ratio:4/3}
+ html[data-akv="8"] .ac[data-feat] .ac-b{padding:26px 24px 28px}
+ html[data-akv="8"] .ac[data-feat] .ac-b h2,html[data-akv="8"] .ac[data-feat] .ac-b h3{font-size:26px}
+}
+
+/* панель вариантов */
+.vp{position:fixed;right:20px;bottom:20px;z-index:2000;width:340px;max-height:calc(100vh - 40px);overflow:auto;padding:16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(23,33,28,.12),0 18px 44px rgba(16,37,74,.22);font:15px/1.45 var(--body);color:var(--ink)}
+.vp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.vp-t{font:700 17px/1.2 var(--head)}
+.vp-o{font-size:14px;font-weight:700;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.vp-bs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.vp-b{height:40px;border:0;border-radius:10px;background:#eef2f9;color:var(--blue);font:700 16px/1 var(--head);cursor:pointer}
+.vp-b[aria-pressed=true]{background:var(--blue);color:#fff}
+.vp-i{margin-top:12px}
+.vp-i p,.vp-i ul{margin:0}
+.vp-n{font:700 17px/1.3 var(--head)}
+.vp-r{display:inline-block;margin-left:6px;padding:3px 8px;border-radius:8px;background:var(--yel);color:var(--ink);font-size:13px;vertical-align:2px}
+.vp-h{margin-top:4px!important;color:var(--mute)}
+.vp-v{margin-top:8px!important;font-weight:700}
+.vp-l{margin-top:8px!important;font-weight:700;color:var(--blue)}
+.vp-i ul{padding-left:18px}
+.vp-oc{margin-top:8px!important;font-weight:700}
+@media (max-width:767px){.vp{position:static;width:auto;max-height:none;margin:24px 16px 96px;box-shadow:0 0 0 1px rgba(23,33,28,.12)}}
