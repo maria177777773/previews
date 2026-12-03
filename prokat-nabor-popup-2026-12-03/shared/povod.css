@@ -1,0 +1,4 @@
+/* Страницы поводов: лента разделов над героем (волна поводов 02.12.2026) */
+.lenta.lenta-pov{margin-top:12px;border-top:0}
+.lenta.lenta-pov ul{padding:10px 24px 14px}
+@media (max-width:720px){.lenta.lenta-pov ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:8px 16px 12px}}
