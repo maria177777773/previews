@@ -191,3 +191,8 @@ html[data-pv="8"] #aktualnye .pz-wrap>.t10-ar:disabled{display:none}
 .t10s .t10:first-child{padding-top:84px}
 @media (max-width:760px){.t10s .t10:first-child{padding-top:56px}}
 .t10s .t10-hd .sec-h{font:700 clamp(28px,3.3vw,44px)/1.1 var(--head)}
+.t10s a.t10-c,.t10s a.t10-c:hover{text-decoration:none;color:inherit}
+/* широкие кадры: фото 23 февраля по центру, чтобы видны и «23», и человек */
+html[data-pv="4"] #aktualnye .pz-lead[data-k="23-fevralya"] img,html[data-pv="7"] #aktualnye .pz[data-k="23-fevralya"] img,html[data-pv="8"] #aktualnye .pz[data-k="23-fevralya"] img{object-position:5% 50%!important}
+/* дата совпадает с названием (14 февраля, 23 февраля): в развороте не повторяем */
+html[data-pv="4"] #aktualnye .pz-date.pz-dup{display:none}

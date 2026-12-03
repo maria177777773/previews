@@ -24,7 +24,7 @@ L.sort(function(a,b){return a.o.s-b.o.s});
 L.forEach(function(x,i){ul.appendChild(x.li);x.li.hidden=i>=LIM;x.li.classList.toggle('pz-lead',i===0);
  $('.pz-when',x.li).textContent=left(x.o.s,x.o.f);
  var a=$('.pz-sub[data-auto]',x.li);if(a)a.textContent=dtxt(x.o);
- var dt=document.createElement('span');dt.className='pz-date';dt.textContent=x.li.dataset.k==='novyj-god'?'декабрь':dtxt(x.o);$('.pz-b',x.li).insertBefore(dt,$('.pz-b',x.li).firstChild);});
+ var dt=document.createElement('span');dt.className='pz-date';dt.textContent=x.li.dataset.k==='novyj-god'?'декабрь':dtxt(x.o);if(dt.textContent.toLowerCase()===$('.pz-n',x.li).textContent.toLowerCase())dt.className+=' pz-dup';$('.pz-b',x.li).insertBefore(dt,$('.pz-b',x.li).firstChild);});
 $$('.pz',ul).forEach(function(li){if(!L.some(function(x){return x.li===li}))li.hidden=true});
 /* ряды «Топ-10»: два ближайших повода по порядку */
 var box=$('#top10');
