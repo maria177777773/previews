@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Спортивный квест: правки 3 декабря</title>
+<style>html,body{margin:0;height:100%;font:500 15px/1.3 Roboto,Arial,sans-serif}
+.bar{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px;background:#141414;z-index:2}
+.bar a{flex:1;max-width:220px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:999px;background:#2a2a2a;color:#fff;text-decoration:none}
+.bar a.on{background:#fff;color:#141414}
+iframe{position:fixed;top:56px;left:0;width:100%;height:calc(100% - 56px);border:0}</style></head><body>
+<div class="bar"><a href="#stalo" id="b-stalo" class="on">Стало</a><a href="#bylo" id="b-bylo">Было</a><a href="kropy.html">Было и стало по правкам</a></div>
+<iframe id="f" src="stalo.html"></iframe>
+<script>function go(){var k=location.hash=="#bylo"?"bylo":"stalo";document.getElementById("f").src=k+".html";["stalo","bylo"].forEach(function(x){document.getElementById("b-"+x).classList.toggle("on",x==k)})}addEventListener("hashchange",go);go()</script>
+</body></html>
