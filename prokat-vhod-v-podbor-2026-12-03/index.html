@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Вход в подбор площадки: 8 вариантов</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{--blue:#24529c;--red:#d23a2a;--yel:#e9a51f;--ink:#17211c;--bg:#fff6e3;--line:rgba(23,33,28,.14);--head:'Rubik',system-ui,sans-serif;--body:'Nunito Sans',system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font:400 16px/1.4 var(--body);color:var(--ink);background:#d9d6cc;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 14px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(23,33,28,.08);position:relative;z-index:5}
+.nums{display:flex;gap:6px}
+.nums button{width:48px;height:48px;border:2px solid var(--ink);border-radius:50%;background:#fff;font:600 19px/1 var(--head)}
+.nums button[aria-current="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.nums button:hover{background:#f3e8c9}
+.nums button[aria-current="true"]:hover{background:var(--blue)}
+.nm{flex:1 1 240px;min-width:0;font:600 18px/1.25 var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;padding:0 18px;border:0;background:#fff;font:600 16px/1 var(--head);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.act{display:flex;gap:8px}
+.act .b,.act a.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:999px;font:600 16px/1 var(--head);text-decoration:none;white-space:nowrap}
+.b-red{background:var(--red);color:#fff}.b-red:hover{background:#b92f20}
+.b-line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.b-line:hover{background:#f3e8c9}
+.b-copy{min-width:230px}
+.stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center;background:#c9c5b9}
+.stage iframe{border:0;background:#fff;height:100%;width:100%;display:block}
+.stage.m390 iframe{width:390px;flex:none;box-shadow:0 0 0 1px rgba(23,33,28,.25),0 10px 40px rgba(23,33,28,.25)}
+@media (max-width:760px){
+ .bar{gap:8px;padding:8px 8px}
+ .nums{width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+ .nums button{width:auto;height:48px;border-radius:14px;font-size:18px}
+ .nm{flex:1 1 100%;font-size:16px;white-space:normal}
+ .seg{flex:1 1 100%}.seg button{flex:1 1 0;padding:0 6px}
+ .act{flex:1 1 100%;flex-wrap:wrap}.act .b,.act a.b{flex:1 1 0;min-width:0;padding:0 8px;font-size:15px}
+ .act .b-copy{min-width:0;order:3;flex:1 1 100%}
+ .stage.m390 iframe{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar">
+ <div class="nums" id="nums" role="group" aria-label="Номер варианта"></div>
+ <div class="nm" id="nm"></div>
+ <div class="seg" role="group" aria-label="Режим просмотра"><button type="button" data-m="pk" aria-pressed="true">Компьютер</button><button type="button" data-m="390" aria-pressed="false">Телефон 390</button></div>
+ <div class="act"><button class="b b-red" type="button" id="now" hidden>Показать сейчас</button><button class="b b-line b-copy" type="button" id="cp">Скопировать ссылку на вариант</button><a class="b b-line" id="raw" href="#" target="_blank" rel="noopener">Без рамки</a></div>
+</div>
+<div class="stage" id="stage"><iframe id="fr" title="Вариант входа в подбор площадки"></iframe></div>
+<script>
+(function(){
+var VAR=[
+ [1,'Окно через 20 секунд на странице набора (свадьба)','page-povod.html',1],
+ [2,'Окно при уходе со страницы','page-povod.html',1],
+ [3,'Окно по кнопке «Нет площадки? Подберём»','page-povod.html',1],
+ [4,'Плашка над шапкой с крестиком','page.html',0],
+ [5,'Пункт «Площадки» в меню «Каталог»','page.html',0],
+ [6,'Блок под первым экраном и кнопка в hero','page.html',0],
+ [7,'Подсказка и кнопка в смете','page-smeta.html',0],
+ [8,'Нижняя панель после прокрутки на 50 процентов','page-povod.html',1]
+];
+var q=new URLSearchParams(location.search),cur=+q.get('v')||1,mode=q.get('m')==='390'?'390':'pk';
+if(cur<1||cur>8)cur=1;
+var fr=document.getElementById('fr'),st=document.getElementById('stage'),nm=document.getElementById('nm'),nums=document.getElementById('nums'),now=document.getElementById('now'),cp=document.getElementById('cp'),raw=document.getElementById('raw');
+VAR.forEach(function(v){var b=document.createElement('button');b.type='button';b.textContent=v[0];b.setAttribute('aria-label','Вариант '+v[0]+': '+v[1]);b.dataset.n=v[0];nums.appendChild(b)});
+function clearMem(){try{Object.keys(sessionStorage).forEach(function(k){if(k.indexOf('pvx_')===0)sessionStorage.removeItem(k)})}catch(e){}}
+function pageUrl(n,withNow){var v=VAR[n-1];return v[2]+'?v='+n+(withNow?'&now=1':'')}
+function render(withNow){
+ var v=VAR[cur-1];
+ [].forEach.call(nums.children,function(b){b.setAttribute('aria-current',+b.dataset.n===cur?'true':'false')});
+ nm.textContent=v[0]+'. '+v[1];nm.title=v[1];
+ now.hidden=!v[3];
+ [].forEach.call(document.querySelectorAll('.seg button'),function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
+ st.className='stage'+(mode==='390'?' m390':'');
+ raw.href=pageUrl(cur,false);
+ clearMem();
+ fr.src=pageUrl(cur,!!withNow);
+ history.replaceState(null,'','?v='+cur+'&m='+mode);
+ document.title='Вариант '+cur+': '+v[1];
+}
+nums.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.n;render(false)});
+document.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.dataset.m===mode)return;mode=b.dataset.m;render(false)});
+now.addEventListener('click',function(){render(true)});
+cp.addEventListener('click',function(){
+ var url=location.origin+location.pathname+'?v='+cur+'&m='+mode,old='Скопировать ссылку на вариант';
+ function ok(){cp.textContent='Ссылка скопирована';setTimeout(function(){cp.textContent=old},1800)}
+ function fb(){var t=document.createElement('textarea');t.value=url;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();ok()}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(ok,fb);else fb();
+});
+document.addEventListener('keydown',function(e){
+ if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(e.key==='ArrowRight'&&cur<8){cur++;render(false)}
+ if(e.key==='ArrowLeft'&&cur>1){cur--;render(false)}
+});
+render(false);
+})();
+</script>
+</body>
+</html>

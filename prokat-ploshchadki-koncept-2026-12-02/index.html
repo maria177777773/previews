@@ -387,7 +387,7 @@ if(window.innerWidth<900)$('#flt').open=false;
 var cur=null,shown=[],top3=[];
 function showVenue(id,scroll){var v=byId[id]||V[0];cur=v;var g=gGet();
  $('#vk-cr').innerHTML='<a href="#katalog">Площадки</a> / '+v.type+' / '+v.name;
- var gi=v.foto.length>1?1:0;$('#gal-m').src=img(v,gi);$('#gal-m').alt=v.name;
+ var gi=0;$('#gal-m').src=img(v,gi);$('#gal-m').alt=v.name;
  $('#gal-t').innerHTML=v.foto.map(function(f,i){if(i<gi)return '';return '<button type="button" data-gi="'+i+'" aria-pressed="'+(i===gi)+'" aria-label="Фото '+(i+1)+'"><img src="'+img(v,i)+'" alt="" loading="lazy"></button>'}).join('');
  $('#vk-p').innerHTML='<span class="plc-t">'+v.type+'</span><h2>'+v.name+'</h2><p class="vk-a">'+v.address+(v.metro?'<br>'+v.metro:'')+'</p>'+
   '<div class="st3"><div>'+(v.seat&&v.seat.length?'<small>'+v.seat[0][0]+'</small><b>'+v.seat[0][1]+'</b>':'<small>Вместимость</small><b>до '+fmt(v.cap)+'</b>')+'</div><div><small>Площадь</small><b>'+(v.area?fmt(v.area)+' м²':v.where)+'</b></div><div><small>Цена'+(v.ulabel?' '+v.ulabel:'')+'</small><b>'+fmt(v.price)+' ₽</b></div></div>'+(v.seat&&v.seat.length>1?'<p class="seat">'+v.seat.slice(1).map(function(x){return '<span><small>'+x[0]+'</small> '+x[1]+'</span>'}).join('')+'</p>':'')+
