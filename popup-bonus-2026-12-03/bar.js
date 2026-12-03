@@ -7,7 +7,7 @@
   var B=document.createElement('div');B.id='pb-bar';
   var items='<a data-n="0" href="'+BASE+(MODE==='tel'?'tel/':'')+'#v0">Сейчас</a>';
   for(var i=1;i<=8;i++)items+='<a data-n="'+i+'" href="'+BASE+(MODE==='tel'?'tel/':'')+'#v'+i+'">'+i+(i===REC?' ★':'')+'</a>';
-  B.innerHTML='<div class="pb-in"><div class="pb-head"><span class="pb-t"></span><span class="pb-rec">★ Рекомендую вариант '+REC+'</span></div><div class="pb-line"></div><div class="pb-row"><div class="pb-grp pb-v">'+items+'</div><div class="pb-grp pb-view"><a data-m="desk" href="'+BASE+'#v1">Компьютер</a><a data-m="tel" href="'+BASE+'tel/#v1">Телефон 390</a></div><div class="pb-grp pb-open"><button type="button">Открыть окно</button></div></div></div>';
+  B.innerHTML='<div class="pb-in"><div class="pb-head"><span class="pb-t"></span><span class="pb-rec">★ Рекомендую вариант '+REC+'</span></div><div class="pb-line"></div><div class="pb-row"><div class="pb-grp pb-v">'+items+'</div><div class="pb-grp pb-view"><a data-m="desk" href="'+BASE+'#v1">Компьютер</a><a data-m="tel" href="'+BASE+'tel/#v1">Телефон 390</a></div><div class="pb-grp pb-open"><button type="button"><span class="pb-lg">Открыть окно</span><span class="pb-sm">Окно</span></button></div></div></div>';
   function cur(){var m=/^#v(\d)/.exec(location.hash);var v=m?+m[1]:REC;return v>=0&&v<=8?v:REC}
   function sync(){
     var n=cur(),d=V[n]||{};
@@ -23,8 +23,9 @@
     try{(f&&f.contentWindow?f.contentWindow:window).__bonusOpen()}catch(e){}
   });
   B.querySelector('.pb-v').addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;e.preventDefault();location.hash='#v'+a.dataset.n});
-  addEventListener('hashchange',sync);
-  function mount(){document.body.appendChild(B);sync()}
+  addEventListener('hashchange',function(){sync();pbh()});
+  function pbh(){document.documentElement.style.setProperty('--pbh',B.offsetHeight+'px')}
+  function mount(){document.body.appendChild(B);sync();pbh();addEventListener('resize',pbh);setTimeout(pbh,500);setTimeout(pbh,2000)}
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
   window.__barSync=sync;
 })();
