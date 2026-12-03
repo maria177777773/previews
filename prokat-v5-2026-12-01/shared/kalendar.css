@@ -1,0 +1,29 @@
+.kal-h{padding:24px 0 0}
+.kal-h h1{font:800 clamp(34px,4.4vw,60px)/1.06 var(--head);letter-spacing:-.015em}
+.kal-h p{margin-top:14px;font-size:clamp(18px,1.6vw,21px);line-height:1.4;color:var(--mute);max-width:40em}
+.kl-leg{display:flex;align-items:center;gap:8px;margin-top:14px;font:600 16px/1.2 var(--body);color:var(--mute)}
+.kl-leg i{width:10px;height:10px;border-radius:50%;background:var(--red)}
+.kv a{color:var(--ink);text-decoration:none}
+.kv .ic{width:22px;height:22px;flex:none;color:var(--blue)}
+.kv .k-n,.kv .k-d,.kv .k-p{white-space:nowrap}
+.kv .k-d{color:var(--mute);font-weight:600}
+.kv .off .k-d{color:var(--red);font-weight:700}
+.kv .off .ic{color:var(--red)}
+.k2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.k2-m{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;min-height:196px}
+.k2-m h2{display:flex;align-items:baseline;justify-content:space-between;font:700 21px/1.1 var(--head);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.k2-m h2 small{font:600 14px/1 var(--body);color:var(--mute)}
+.k2-m ul{list-style:none;margin:6px 0 0;padding:0}
+.k2-r{display:flex;align-items:center;gap:8px;min-height:40px;font:700 14px/1.2 var(--body)}
+.k2-r .ic{width:19px;height:19px}
+.k2-r .k-n{flex:1 0 auto}
+.k2-r .k-d{font:700 15px/1 var(--head);color:var(--ink);padding-left:6px}
+.k2-r.off .k-d{color:var(--red)}
+.k2-r:hover .k-n{color:var(--red)}
+.kv2{padding:32px 0 0}
+.k2-r:after{content:"";flex:none;width:7px;height:7px;margin-left:8px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
+.k2-r:hover:after{border-color:var(--red)}
+@media (max-width:1360px){.k2-r{font-size:13px}}
+@media (max-width:1250px){.kv .k-n{white-space:normal}.k2-r .k-n{flex:1 1 auto;min-width:0}}
+@media (max-width:1100px){.k2{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.k2{grid-template-columns:1fr}.k2-m{min-height:0}.k2-r .k-n{flex:1 1 auto;min-width:0}.kv .k-n{white-space:normal}}
