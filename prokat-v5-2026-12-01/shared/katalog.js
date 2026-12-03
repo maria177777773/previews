@@ -45,7 +45,7 @@ fetch(ROOT+'katalog/data/'+k+'.json').then(function(r){return r.json()}).then(fu
  var cnt=d.subs.map(function(_,i){return d.items.filter(function(r){return r.s===i}).length});
  $('#ksubs').innerHTML=d.subs.length>1?d.subs.map(function(s,i){return '<label class="kf-o"><input type="checkbox" data-s="'+i+'"><span>'+esc(s)+'</span><small>'+cnt[i]+'</small></label>'}).join(''):'<p class="kf-rng">'+esc(d.subs[0])+'</p>';
  apply(true);var q0=q.get('q'),s0=q.get('s');if(s0)s0.split(',').forEach(function(i){sel[i]=true;var c=$('#ksubs input[data-s="'+i+'"]');if(c)c.checked=true});if(q0){qs=q0;$('#kq').value=q.get('n')||q0.replace(/\|/g,', ');}if(q0||s0)apply();});
-function card(r){return '<li class="kc"><button class="kc-top" type="button" data-item="'+r.i+'"><span class="kc-i"><img src="'+SITE+r.img+'" alt="'+esc(r.n)+'" width="800" height="600" loading="lazy"></span><span class="kc-n">'+esc(r.n)+'</span><span class="kc-p">'+unit(r.p,r.u)+'</span></button>'+
+function card(r){return '<li class="kc"><button class="kc-top" type="button" data-item="'+r.i+'"><span class="kc-i"><img src="'+SITE+r.img+'" alt="'+esc(window.ALT_T?ALT_T.replace('{Название}',r.n):r.n)+'" width="800" height="600" loading="lazy"></span><span class="kc-n">'+esc(r.n)+'</span><span class="kc-p">'+unit(r.p,r.u)+'</span></button>'+
  '<button class="btn btn-red kc-add" type="button" data-id="'+r.i+'" data-n="'+esc(r.n)+'" data-p="'+r.p+'">В смету</button></li>';}
 function apply(keep){var any=Object.keys(sel).some(function(i){return sel[i]});
  var T=norm(qs).split('|').map(function(a){return a.split(/[^a-zа-я0-9]+/).filter(Boolean).map(stem)}).filter(function(a){return a.length});
