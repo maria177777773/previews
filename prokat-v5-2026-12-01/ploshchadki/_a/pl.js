@@ -30,7 +30,7 @@ if(ff&&grid){
   if(v==='cheap')arr.sort(function(a,b){return perG(a,g)-perG(b,g)});
   else if(v==='big')arr.sort(function(a,b){return b.dataset.cap-a.dataset.cap});
   else arr.sort(function(a,b){var ga=g||60;return Math.abs(a.dataset.cap-ga*1.3)-Math.abs(b.dataset.cap-ga*1.3)});
-  arr.forEach(function(c){grid.appendChild(c)});
+  arr.forEach(function(c){grid.appendChild(c)});var cta=$('.plc-cta',grid);if(cta)grid.appendChild(cta);
   found.textContent=n+' '+plural(n)+(w?(w==='Подмосковье'?' в Подмосковье':w==='Центр Москвы'?' в центре Москвы':' в Москве'):' в Москве и Подмосковье');
   none.hidden=n>0;
   if(window.PLMAP)window.PLMAP(cards.filter(function(c){return !c.hidden}).map(function(c){return c.dataset.id}))}
@@ -74,7 +74,7 @@ function init(el){loadL(function(){var pts=JSON.parse(el.dataset.pts||'[]');if(!
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© участники OpenStreetMap'}).addTo(m);
  el.addEventListener('click',function(){m.scrollWheelZoom.enable()});el.addEventListener('mouseleave',function(){m.scrollWheelZoom.disable()});
  var mk={},b=[];
- pts.forEach(function(p){var ic=L.divIcon({className:'',html:'<span class="pin'+(p.main?' main':'')+'"><i>'+(p.c>=1000?Math.round(p.c/1000)+'т':p.c)+'</i></span>',iconSize:p.main?[44,44]:[34,34],iconAnchor:p.main?[22,44]:[17,34],popupAnchor:[0,-34]});
+ pts.forEach(function(p){var ic=L.divIcon({className:'',html:'<span class="pin2'+(p.main?' main':'')+'">'+(p.c>=1000?String(p.c).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):p.c)+'</span>',iconSize:[64,38],iconAnchor:[32,38],popupAnchor:[0,-36]});
   var d=document.createElement('div');d.className='pp';var bb=document.createElement('b');bb.textContent=p.n;d.appendChild(bb);d.appendChild(document.createTextNode(p.t+', до '+p.c+' гостей'));
   if(!p.main){var a=document.createElement('a');a.href=p.u;a.textContent='Открыть площадку';d.appendChild(document.createElement('br'));d.appendChild(a)}
   mk[p.id]=L.marker([p.la,p.lo],{icon:ic,title:p.n,zIndexOffset:p.main?1000:0}).bindPopup(d).addTo(m);b.push([p.la,p.lo])});

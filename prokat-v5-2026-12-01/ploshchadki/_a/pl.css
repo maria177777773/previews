@@ -211,10 +211,10 @@ select::-ms-expand{display:none}
 .dw .acts{max-width:640px}
 .pf-lead{grid-template-columns:1fr 1fr 1.2fr 1.6fr;grid-template-areas:"d g n t" "ag ag b b"}
 .pf-lead>label:nth-of-type(1){grid-area:d}.pf-lead>label:nth-of-type(2){grid-area:g}.pf-lead>label:nth-of-type(3){grid-area:n}
-.pf-lead .fld{grid-area:t}.pf-lead .ag{grid-area:ag;align-self:center}.pf-lead .btn{grid-area:b}.pf-lead .fmsg{grid-column:1/-1}
-.pf .fld{display:block;position:relative}
-.pf .fld .flag{position:absolute;left:14px;bottom:17px}
-.pf .fld input{padding-left:52px}
+.pf-lead .tf{grid-area:t}.pf-lead .ag{grid-area:ag;align-self:center}.pf-lead .btn{grid-area:b}.pf-lead .fmsg{grid-column:1/-1}
+.pf .tf{display:block;position:relative}
+.pf .tf .flag{position:absolute;left:14px;bottom:17px}
+.pf .tf input{padding-left:52px}
 .pod .lead{color:var(--ink);max-width:900px}
 .pl-faq .fq{background:#fff;border-radius:18px;margin-top:12px;padding:0 22px}
 .pl-faq .fq summary{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 19px/1.25 var(--head);cursor:pointer;list-style:none;padding:14px 0}
@@ -242,3 +242,17 @@ select::-ms-expand{display:none}
 .plc-p{font-size:20px}
 .mozh li,.fl li,.lk a,.vk-o{font-size:18px}
 .st3 small{font-size:14px}.st3 b{font-size:18px}
+/* приёмка 03.12: жёлтая секция без чёрной полосы, с отступом от карты, без пустого низа */
+.scr.pod{border-top:0;margin-top:120px;padding:96px 0}
+.pr:empty{display:none}
+@media (max-width:700px){.scr.pod{margin-top:72px;padding:64px 0}}
+.scr{border-top:0}
+.scr:not(.pod)+.pl-map{padding-top:0}
+.plc-cta{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 2px #e6dcc6}
+.plc-cta h3{font:800 clamp(22px,2vw,28px)/1.15 var(--head)}
+.plc-cta p{font:400 18px/1.45 var(--body);color:#3b4540}
+.plc-cta .btn{width:100%}
+.pin2{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);min-width:36px;height:28px;padding:0 9px;border-radius:14px;background:var(--blue);border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;font:800 13px/24px var(--head);text-align:center;white-space:nowrap}
+.pin2::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--blue)}
+.pin2.main{background:var(--red);height:32px;font-size:15px;line-height:28px;border-radius:16px}
+.pin2.main::after{border-top-color:var(--red)}
