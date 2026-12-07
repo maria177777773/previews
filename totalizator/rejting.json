@@ -1,5 +1,5 @@
 {
- "obnovleno": "2026-12-06T21:20:20Z",
+ "obnovleno": "2026-12-07T09:20:17Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -201,8 +201,54 @@
     "razbor": null
    }
   ],
-  "2026-W50-NY": [],
-  "2026-W50-OB": []
+  "2026-W50-NY": [
+   {
+    "imya": "Claude",
+    "top": [
+     "NY1",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY3",
+     "NY4"
+    ],
+    "lider": "NY1",
+    "cvet": "g",
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-30T09:20:16Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   }
+  ],
+  "2026-W50-OB": [
+   {
+    "imya": "Claude",
+    "top": [
+     "R2",
+     "R21",
+     "R20",
+     "R16",
+     "R3"
+    ],
+    "hudshie": [
+     "R35",
+     "R30",
+     "R32",
+     "R4b",
+     "R1"
+    ],
+    "lider": "R2",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-11-30T09:20:35Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   }
+  ],
+  "2026-W51-NY": [],
+  "2026-W51-OB": []
  },
  "nedeli": [
   {
@@ -257,10 +303,30 @@
    "id": "2026-W49",
    "mon": "2026-11-30",
    "sun": "2026-12-06",
-   "status": "idet",
+   "status": "bez_dannyh",
    "turi": [
     "2026-W49-NY",
     "2026-W49-OB"
+   ],
+   "tablica": [],
+   "pobediteli": [],
+   "podium": [
+    [],
+    [],
+    []
+   ],
+   "bez_pobeditelya": true,
+   "uslovnyj": false,
+   "promezhutochnyj": false
+  },
+  {
+   "id": "2026-W50",
+   "mon": "2026-12-07",
+   "sun": "2026-12-13",
+   "status": "idet",
+   "turi": [
+    "2026-W50-NY",
+    "2026-W50-OB"
    ],
    "tablica": [],
    "pobediteli": [],
@@ -274,13 +340,13 @@
    "promezhutochnyj": false
   },
   {
-   "id": "2026-W50",
-   "mon": "2026-12-07",
-   "sun": "2026-12-13",
+   "id": "2026-W51",
+   "mon": "2026-12-14",
+   "sun": "2026-12-20",
    "status": "idet",
    "turi": [
-    "2026-W50-NY",
-    "2026-W50-OB"
+    "2026-W51-NY",
+    "2026-W51-OB"
    ],
    "tablica": [],
    "pobediteli": [],
@@ -515,6 +581,22 @@
     "ochki": null,
     "mesto_v_nedele": null,
     "razbor": null
+   },
+   {
+    "partiya": "2026-W50-NY",
+    "nedelya": "2026-W50",
+    "liga": "ny",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
+   },
+   {
+    "partiya": "2026-W50-OB",
+    "nedelya": "2026-W50",
+    "liga": "ob",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
    }
   ]
  },
@@ -570,7 +652,7 @@
  },
  "zayavki": [],
  "chislo_stavok": {
-  "2026-W50-NY": 0,
-  "2026-W50-OB": 0
+  "2026-W51-NY": 0,
+  "2026-W51-OB": 0
  }
 }
