@@ -538,6 +538,7 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 @media (max-width:760px){.kc-bb,.kgrid-d .kc-bb,.pgrid .kc-bb{margin:auto 12px 12px;padding-top:10px}.kc-bb .kc-add,.kc-bb .kc-more{min-height:44px;font-size:15px;padding:0 6px}}
 .pgrid .kc-bb .kc-add,.pgrid .kc-bb .kc-more{min-height:56px}
 @media (max-width:760px){.pgrid .kc-bb .kc-add,.pgrid .kc-bb .kc-more{min-height:52px}}
+@media (min-width:1001px){header.top .srch:not(.srch-m){flex:0 0 46px;min-width:46px;max-width:46px;height:46px}header.top .srch:not(.srch-m) input{padding:0;cursor:pointer}header.top .srch:not(.srch-m) input::placeholder{color:transparent}header.top .srch:not(.srch-m):focus-within input{position:absolute;right:0;top:0;width:280px;padding:0 14px 0 42px;z-index:6;cursor:text}header.top .srch:not(.srch-m):focus-within input::placeholder{color:#7d857f}header.top .srch:not(.srch-m):focus-within>svg{left:auto;right:248px;z-index:7}header.top .srch:not(.srch-m) .sug{left:auto;right:0;width:420px;max-width:calc(100vw - 48px)}}
 .pi .svz-box{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .pi .svz-box[hidden]{display:none}
 .pi .svz-box .btn{width:100%;min-height:50px;padding:0 12px;margin:0;font-size:17px;white-space:nowrap}

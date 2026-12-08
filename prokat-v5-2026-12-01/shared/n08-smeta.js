@@ -121,7 +121,7 @@ function setDesc(x) {
   var names = x.it.map(function (i) { return i[1]; });
   var head = names.slice(0, 3).join(', ');
   var rest = names.length - 3;
-  return 'Для ' + x.lo + '-' + x.g + ' человек. ' + x.it.length + ' ' + plural(x.it.length, 'позиция', 'позиции', 'позиций') + ': ' + head + (rest > 0 ? ' и ещё ' + rest : '') + '.';
+  return 'Для ' + x.lo + '-' + x.g + ' человек, ' + x.it.length + ' ' + plural(x.it.length, 'позиция', 'позиции', 'позиций') + '.';
 }
 function plural(n, a, b, c) { var m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14)) ? b : c; }
 
