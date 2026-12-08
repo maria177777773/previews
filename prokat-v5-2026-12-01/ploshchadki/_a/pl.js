@@ -51,21 +51,34 @@ if(ff&&grid){
 /* ---------- галерея ---------- */
 var gm=$('#gal-m'),gt=$('#gal-t');
 if(gm&&gt)gt.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;gm.src=b.dataset.src;gm.alt=b.dataset.alt;$$('button',gt).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
-/* ---------- наборы ---------- */
-var dlg=$('#nbdlg'),cur=null;
-function closeD(){dlg.hidden=true;document.body.style.overflow='';if(cur)cur.focus()}
-if(dlg){
- document.addEventListener('click',function(e){var b=e.target.closest('[data-nb]');if(!b)return;var c=b.closest('.nb'),d=c.dataset;cur=b;
+/* ---------- окна: набор и бронь ---------- */
+var dlg=$('#nbdlg'),bk=$('#bkdlg'),cur=null,curSet=null,HTML=document.documentElement;
+function lock(on){HTML.classList.toggle('lk-on',on);document.body.style.overflow=on?'hidden':''}
+function shut(d){if(d)d.hidden=true;lock(false);if(cur){try{cur.focus({preventScroll:true})}catch(_){}}}
+function openBk(b,setName){if(!bk)return;var h=$('#bk-h'),vn=b&&b.dataset.venue,nm=$('#bk-n'),nv=$('#bk-nv'),vv=$('#bk-v');
+ if(vn){h.textContent=vn+', скидка 5%';vv.value=vn}
+ nv.value=setName||'';nm.hidden=!setName;nm.textContent=setName?'Набор «'+setName+'»':'';
+ var f=$('.pf-bk',bk),m=$('.fmsg',f);if(m)m.textContent='';
+ bk.hidden=false;lock(true);var x=$('.dx',bk);if(x)x.focus({preventScroll:true})}
+document.addEventListener('click',function(e){
+ var k=e.target.closest('[data-bk]');if(k){e.preventDefault();cur=k;if(dlg)dlg.hidden=true;openBk(k,'');return}
+ var st=e.target.closest('.nb-strip');if(st){e.preventDefault();var t=$('#nabory');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
+ var b=e.target.closest('[data-nb]');if(b&&dlg){var c=b.closest('.nb'),d=c.dataset;cur=b;curSet=d.set;
   $('#nb-h').textContent=d.set;$('#nb-m').textContent=$('.plc-m',c).textContent;var im=$('img',c);$('#nb-i').src=im.src;$('#nb-i').alt=im.alt;
   var L=JSON.parse(d.items||'[]'),ul=$('#nb-l');ul.textContent='';
-  L.forEach(function(x){var li=document.createElement('li'),a=document.createElement('span'),q=document.createElement('b');a.textContent=x[0];q.textContent=x[1]+' шт.';li.appendChild(a);li.appendChild(q);ul.appendChild(li)});
-  $('#nb-p').textContent=fmt(+d.sum)+' ₽ за сутки';var a=$('#nb-pov');a.href=d.pov;a.textContent='Все наборы: '+d.povn;
-  $('#nb-go').dataset.set=d.set;dlg.hidden=false;document.body.style.overflow='hidden';$('.dx',dlg).focus()});
- dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.dx'))closeD()});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dlg.hidden)closeD()});
- $('#nb-go').addEventListener('click',function(){var f=$('.pf-lead');if(f){f.elements.nabor.value=this.dataset.set;var p=$('.fmsg',f);if(p)p.textContent='В заявку добавлен набор «'+this.dataset.set+'»';}
-  dlg.hidden=true;document.body.style.overflow='';$('#podbor').scrollIntoView({behavior:'smooth'})});
-}
+  L.forEach(function(x){var li=document.createElement('li'),ph=document.createElement('img'),a=document.createElement('span'),q=document.createElement('b');
+   ph.src=x[4]||im.src;ph.alt=x[0];ph.width=56;ph.height=56;ph.loading='lazy';a.textContent=x[0];q.textContent=x[1]+' шт.';li.appendChild(ph);li.appendChild(a);li.appendChild(q);ul.appendChild(li)});
+  var bd=$('.nb-body',dlg);if(bd)bd.scrollTop=0;
+  $('#nb-p').textContent=fmt(+d.sum)+' ₽ за сутки';var cb=$('#nb-cart');cb.textContent='В корзину';cb.disabled=false;
+  dlg.hidden=false;lock(true);$('.dx',dlg).focus({preventScroll:true});return}
+ if(e.target.closest('#nb-go')){dlg.hidden=true;openBk(cur,curSet);return}
+ if(e.target.closest('#nb-cart')){var cb2=$('#nb-cart'),its=[];
+  JSON.parse((cur&&cur.closest('.nb').dataset.items)||'[]').forEach(function(x){if(x[2])its.push({id:x[2],name:x[0],price:+x[3]||0,qty:+x[1]||1})});
+  if(window.ProkatShell&&its.length){ProkatShell.cart.add(its);cb2.textContent='Добавлено в корзину'}else cb2.textContent='Позиции уточнит менеджер';
+  return}
+ if(e.target===dlg||e.target===bk||(e.target.closest('.dx')&&e.target.closest('.dlg'))){shut(e.target.closest('.dlg')||e.target)}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(dlg&&!dlg.hidden)shut(dlg);if(bk&&!bk.hidden)shut(bk)}});
 /* ---------- карта ---------- */
 var maps=$$('.lmap');if(!maps.length)return;
 function loadL(cb){if(window.L)return cb();var s=document.createElement('script');s.src=document.querySelector('link[href*="leaflet.css"]').href.replace('leaflet.css','leaflet.js');s.onload=cb;document.head.appendChild(s)}
@@ -74,11 +87,11 @@ function init(el){loadL(function(){var pts=JSON.parse(el.dataset.pts||'[]');if(!
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© участники OpenStreetMap'}).addTo(m);
  el.addEventListener('click',function(){m.scrollWheelZoom.enable()});el.addEventListener('mouseleave',function(){m.scrollWheelZoom.disable()});
  var mk={},b=[];
- pts.forEach(function(p){var ic=L.divIcon({className:'',html:'<span class="pin2'+(p.main?' main':'')+'">'+(p.c>=1000?String(p.c).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'):p.c)+'</span>',iconSize:[64,38],iconAnchor:[32,38],popupAnchor:[0,-36]});
+ pts.forEach(function(p){var ic=L.divIcon({className:'',html:'<span class="pin2'+(p.main?' main':'')+'"></span>',iconSize:[64,38],iconAnchor:[32,38],popupAnchor:[0,-36]});
   var d=document.createElement('div');d.className='pp';var bb=document.createElement('b');bb.textContent=p.n;d.appendChild(bb);d.appendChild(document.createTextNode(p.t+', до '+p.c+' гостей'));
   if(!p.main){var a=document.createElement('a');a.href=p.u;a.textContent='Открыть площадку';d.appendChild(document.createElement('br'));d.appendChild(a)}
   mk[p.id]=L.marker([p.la,p.lo],{icon:ic,title:p.n,zIndexOffset:p.main?1000:0}).bindPopup(d).addTo(m);b.push([p.la,p.lo])});
- if(b.length===1)m.setView(b[0],12);else m.fitBounds(b,{padding:[40,40],maxZoom:13});
+ if(b.length===1)m.setView(b[0],15);else m.fitBounds(b,{padding:[40,40],maxZoom:13});
  if(el.id==='map-all')window.PLMAP=function(ids){var bb=[];Object.keys(mk).forEach(function(k){var on=ids.indexOf(k)>=0;if(on){mk[k].addTo(m);var ll=mk[k].getLatLng();bb.push([ll.lat,ll.lng])}else m.removeLayer(mk[k])});if(bb.length>1)m.fitBounds(bb,{padding:[40,40],maxZoom:13});else if(bb.length)m.setView(bb[0],12)};
 })}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){io.unobserve(x.target);init(x.target)}})},{rootMargin:'400px'});maps.forEach(function(el){io.observe(el)})}else maps.forEach(init);
