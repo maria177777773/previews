@@ -244,7 +244,7 @@ function build() {
   pn.setAttribute('aria-labelledby', 'n8-t' + tab);
   var h = [];
   var g = fmt(P.g) + ' ' + plural(P.g, 'гость', 'гостя', 'гостей');
-  var sub = g + (P.p ? ', ' + (LAB[P.p] || '').toLowerCase() : '') + (P.d ? ', ' + new Date(P.d + 'T12:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '');
+  var sub = g + (P.p ? ', ' + (LAB[P.p] || '') : '') + (P.d ? ', ' + new Date(P.d + 'T12:00').toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) : '');
   var heads = ['Наборы на ' + sub, 'Ведущий и персонал: ' + sub, 'Программы: ' + sub, 'Кейтеринг и бар: ' + sub];
   var notes = ['Цена за сутки. Состав открывается кнопкой «Подробнее».', 'Окончательную стоимость менеджер назовёт в смете: она зависит от времени и длительности.', 'Программы агентства «Каталист». Цена за всю программу на ваше число гостей.', 'Меню и бары по сезону и поводу. Итоговую стоимость менеджер назовёт в смете.'];
   $('#n8-h', root).textContent = heads[tab];
