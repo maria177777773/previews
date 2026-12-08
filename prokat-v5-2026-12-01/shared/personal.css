@@ -24,7 +24,7 @@
 .pgrid .kc-p b{font:700 20px/1.2 var(--body);color:var(--blue)}
 .pgrid .kc-p small{font:600 14px/1.2 var(--body);color:var(--mute)}
 .pgrid .kc-q b{color:var(--ink)}
-/* Кнопки одного размера и цвета по всей странице: «В смету» и «Узнать цену» */
+/* Кнопки одного размера и цвета по всей странице: «В корзину» и «Узнать цену» */
 .pgrid .kc-add,.pgrid .kc-ask-b{display:flex;align-self:stretch;width:auto;min-height:56px;margin:18px 18px 18px;padding:0 12px;font-size:17px;background:var(--red);color:#fff}
 .pgrid .kc-add:hover,.pgrid .kc-ask-b:hover{background:#b92f20}
 .pgrid .kc-add.done{background:#1f7a4d}

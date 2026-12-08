@@ -74,10 +74,10 @@ function getC(){var a=[];try{a=JSON.parse(localStorage.getItem(KEY)||'[]')}catch
 function setC(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(_){}drawCart();}
 function addC(items){var a=getC();items.forEach(function(it){var x=a.find(function(r){return r.id===it.id});if(x)x.qty+=it.qty;else a.push({id:it.id,name:it.name,price:it.price,qty:it.qty});});setC(a);}
 function drawCart(){if(!cart)return;var a=getC(),n=a.reduce(function(s,r){return s+r.qty},0);
- cart.hidden=a.length===0;$('.cart-n',cart).textContent=a.length;cart.setAttribute('aria-label','Смета: позиций '+a.length);
- if(!a.length){pan.hidden=true;cart.setAttribute('aria-expanded',false);}
+ cart.hidden=false;$('.cart-n',cart).textContent=a.length;cart.setAttribute('aria-label','Корзина: позиций '+a.length);
+ var e0=!a.length,cs=$('.cart-sum',pan),gs=$('[data-getsmeta]',pan),cf=$('.cart-f',pan),cn=$('.cart-note',pan);if(cs)cs.hidden=e0;if(gs)gs.hidden=e0||(cf&&!cf.hidden);if(cn)cn.hidden=e0;if(cf&&e0)cf.hidden=true;
  var sum=a.reduce(function(s,r){return s+r.qty*r.price},0);
- $('.cl',pan).innerHTML=a.map(function(r,i){return '<li><span>'+esc(r.name)+'<small>'+r.qty+' шт × '+fmt(r.price)+' ₽</small></span><b>'+fmt(r.qty*r.price)+' ₽</b><button class="rm" type="button" data-rm="'+i+'" aria-label="Убрать позицию">×</button></li>'}).join('');
+ $('.cl',pan).innerHTML=a.map(function(r,i){return '<li><span>'+esc(r.name)+'<small>'+r.qty+' шт × '+fmt(r.price)+' ₽</small></span><b>'+fmt(r.qty*r.price)+' ₽</b><button class="rm" type="button" data-rm="'+i+'" aria-label="Убрать позицию">×</button></li>'}).join('')||'<li class="cl-empty">Корзина пока пустая. Добавьте позиции из каталога или готовый набор.</li>';
  $('.cart-sum b',pan).textContent=fmt(sum)+' ₽';}
 if(cart){drawCart();
  cart.addEventListener('click',function(e){e.stopPropagation();var o=pan.hidden;pan.hidden=!o;cart.setAttribute('aria-expanded',o);});
@@ -111,14 +111,14 @@ if(bg){var w=$('.pw',bg),last=null,cur=null;
   $('#pWhat').textContent=cur.what;var sp=$('#pSpec');sp.hidden=!cur.spec;$('dd',sp).textContent=cur.spec||'';var pg=$('#pGrp');if(pg){pg.hidden=!cur.grp;$('dd',pg).textContent=cur.grp||'';}var pq=$('#pQty'),q=from&&from.dataset&&+from.dataset.q;if(pq){pq.hidden=!q;$('dd',pq).textContent=q?q+' шт, '+fmt(q*cur.price)+' ₽ за '+(uu||'сутки'):'';}
   $('.pt',bg).innerHTML=cur.photos.length>1?cur.photos.map(function(p,i){return '<button type="button" aria-label="Фото '+(i+1)+'"><img src="'+p+'" alt=""></button>'}).join(''):'';
   $$('.pt button',bg).forEach(function(b,i){b.onclick=function(){show(i)}});
-  $('#pAll').href=cur.sec||(ROOT+'katalog/');$('#pAdd').textContent='В смету';$('#pAdd').disabled=false;$('#pMsg').textContent='';
+  $('#pAll').href=cur.sec||(ROOT+'katalog/');$('#pAdd').textContent='В корзину';$('#pAdd').disabled=false;$('#pMsg').textContent='';
   show(0);bg.hidden=false;document.body.style.overflow='hidden';$('.px',bg).focus({preventScroll:true});};
  var close=function(){bg.hidden=true;document.body.style.overflow='';if(last)last.focus({preventScroll:true});};
  document.addEventListener('click',function(e){var b=e.target.closest('[data-item]');if(b){e.preventDefault();open(b.dataset.item,b);return;}if(e.target===bg||e.target.closest('.px'))close();});
  document.addEventListener('keydown',function(e){if(bg.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(ci+1);if(e.key==='ArrowLeft')show(ci-1);
   if(e.key==='Tab'){var f=$$('button,a[href]',w).filter(function(x){return !x.disabled&&x.offsetParent});var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
  var q0=new URLSearchParams(location.search);if(q0.get('nabor')==='1'){var c0=$('.sc,.nb');if(c0){var m0=$('.sc-more',c0);if(m0)m0.click();setTimeout(function(){var hd=$('header'),y=c0.getBoundingClientRect().top+scrollY-((hd?hd.getBoundingClientRect().height:70)+16);scrollTo(0,Math.max(0,y));},350);}}if(q0.get('item')){var b0=$('[data-item="'+q0.get('item')+'"]');setTimeout(function(){open(q0.get('item'),b0)},300);}
- $('#pAdd').onclick=function(){addC([{id:cur.id,name:cur.name,price:cur.price,qty:1}]);this.textContent='Добавлено';$('#pMsg').textContent='Позиция в смете. Смета сверху справа.';};}
+ $('#pAdd').onclick=function(){addC([{id:cur.id,name:cur.name,price:cur.price,qty:1}]);this.textContent='В корзине';$('#pMsg').textContent='Позиция в корзине. Корзина сверху справа.';};}
 /* ---------- подвал на мобильной: разделы свёрнуты ---------- */
 if(window.matchMedia('(max-width:760px)').matches)$$('.f-cols details').forEach(function(d){d.open=false});
 /* ---------- FAQ: открыт один вопрос ---------- */
@@ -171,3 +171,12 @@ document.addEventListener('click',function(e){var m=e.target.closest('.nb .sc-mo
 /* полоса акций убрана 01.12 по слову Маши */
 })();
 /* ===== P6 конец */
+/* n08k1:start */
+/* n08k1: «Связаться» в окне, номер копируется на компьютере */
+(function(){var PH='+7 991 150-10-01',fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+function note(box,txt){var n=box.nextElementSibling;if(!n||!n.classList.contains('max-note')){n=document.createElement('p');n.className='max-note';n.setAttribute('role','status');box.parentNode.insertBefore(n,box.nextSibling);}n.textContent=txt;}
+document.addEventListener('click',function(e){var s=e.target.closest('[data-svz]');if(s){var b=s.closest('.pb'),x=b&&b.parentNode.querySelector('.svz-box');if(x){x.hidden=!x.hidden;s.setAttribute('aria-expanded',!x.hidden);}return;}
+ var t=e.target.closest('[data-tel-copy]');if(t&&fine){e.preventDefault();try{navigator.clipboard.writeText(PH).catch(function(){})}catch(_){}note(t.closest('.msgs')||t.parentNode,'Номер '+PH+' скопирован. Позвоните с телефона, ответим сразу.');}});
+var bg=document.getElementById('pbg');if(bg){new MutationObserver(function(){if(!bg.hidden)return;var x=bg.querySelector('.svz-box');if(!x)return;x.hidden=true;var s=bg.querySelector('[data-svz]');if(s)s.setAttribute('aria-expanded','false');var n=x.nextElementSibling;if(n&&n.classList.contains('max-note'))n.remove();}).observe(bg,{attributes:true,attributeFilter:['hidden']});}
+})();
+/* n08k1:end */

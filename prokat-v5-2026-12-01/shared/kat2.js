@@ -1,6 +1,6 @@
 /* kat2.js: категория с пузырями, рядами «Топ-10» и фильтром без перезагрузки (n02-prokat-kategorii).
    Данные: window.K2 = {items:[{i,n,p,u,img,sub,pov:{korp:.8..},g:['s','m'],sk}], subs:[[k,name]], pov:[[k,name]], gosti:[[k,name]]}.
-   Попап и «В смету» обслуживает shared/katalog.js по data-item и .kc-add. */
+   Попап и «В корзину» обслуживает shared/katalog.js по data-item и .kc-add. */
 (function(){
 var K=window.K2;
 var PAGE=24,POV_MIN=.6;
@@ -41,7 +41,7 @@ function ok(r,skip,t){
  for(var j=0;j<t.length;j++){var x=t[j];if(!r.nw.some(function(w){return w.indexOf(x)===0||(x.length>=4&&w.indexOf(x)>0)}))return false;}
  return true;}
 function card(r){return '<li class="kc"><button class="kc-top" type="button" data-item="'+r.i+'"><span class="kc-i"><img src="'+r.img+'" alt="'+esc(r.a||r.n)+'" width="800" height="600" loading="lazy"></span><span class="kc-n">'+esc(r.n)+'</span><span class="kc-p">'+unit(r.p,r.u)+'</span></button>'+
- '<button class="btn btn-red kc-add" type="button" data-id="'+r.i+'" data-n="'+esc(r.n)+'" data-p="'+r.p+'">В смету</button></li>';}
+ '<div class="kc-bb"><button class="btn btn-red kc-add" type="button" data-id="'+r.i+'" data-n="'+esc(r.n)+'" data-p="'+r.p+'">В корзину</button><button class="btn btn-line kc-more" type="button" data-item="'+r.i+'">Подробнее</button></div></li>';}
 function apply(){
  var t=norm(S.q).split(/[^a-zа-я0-9]+/).filter(Boolean).map(stem);
  list=K.items.filter(function(r){return ok(r,null,t)});

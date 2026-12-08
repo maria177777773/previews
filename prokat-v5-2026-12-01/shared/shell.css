@@ -334,7 +334,7 @@ html.clean .vbar{display:none}
 .mbar{display:none}
 @media (max-width:760px){
  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 20px rgba(23,33,28,.14)}
- .mbar a,.mbar button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:0 2px;white-space:nowrap;overflow:hidden;border:0;border-radius:999px;font:700 15px/1 var(--head);text-decoration:none;background:var(--blue);color:#fff}
+ .mbar a,.mbar button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:0 12px;white-space:nowrap;overflow:hidden;border:0;border-radius:999px;font:700 15px/1 var(--head);text-decoration:none;background:var(--blue);color:#fff}
  .mbar button{background:#f3e8c9;color:var(--ink)}.mbar a.tg{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
  .mbar svg{flex:none;width:20px;height:20px}
  .mbar{transform:translateY(110%);transition:transform .25s}.mbar.on{transform:none} body{padding-bottom:72px}
@@ -527,3 +527,26 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 .svz-f .fmsg{min-height:22px;margin:4px 0 0;font:700 16px/1.35 var(--body);color:var(--ink)}
 @media (max-width:900px){.svz{padding:72px 0 48px}.svz-card{grid-template-columns:1fr;gap:28px;padding:36px 18px 20px;border-radius:0 24px 24px 24px}.svz-tab{padding:11px 20px 9px;font-size:16px}.svz-b{grid-template-columns:1fr}.svz-s{font-size:17px}.svz-f{padding:22px 16px 18px}}
 /* n03-prokat-podbor-futer2 конец */
+/* n08k1:start */
+/* n08k1: схема кнопок */
+.kc-bb{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:auto 18px 18px;padding-top:14px}
+.kc-bb .kc-add,.kc-bb .kc-more{width:100%;min-width:0;margin:0!important;min-height:48px;padding:0 10px;font-size:16px;white-space:nowrap;align-self:stretch}
+.kc-more{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.kc-more:hover{background:#f3e8c9}
+.pgrid .kc-bb{margin:auto 18px 18px}
+.kgrid-d .kc-bb{margin:auto 14px 14px}
+@media (max-width:760px){.kc-bb,.kgrid-d .kc-bb,.pgrid .kc-bb{margin:auto 12px 12px;padding-top:10px}.kc-bb .kc-add,.kc-bb .kc-more{min-height:44px;font-size:15px;padding:0 6px}}
+.pi .svz-box{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.pi .svz-box[hidden]{display:none}
+.pi .svz-box .btn{width:100%;min-height:50px;padding:0 12px;margin:0;font-size:17px;white-space:nowrap}
+@media (max-width:640px){.cart-pan{position:fixed;left:12px;right:12px;top:80px;width:auto;max-height:calc(100vh - 160px);overflow:auto}}
+.cart-pan [hidden]{display:none!important}
+.cart-pan .cl-empty{display:block;padding:10px 0;color:var(--mute);font-size:16px;line-height:1.4}
+.cart-note{margin-top:10px;color:var(--mute);font-size:14px;line-height:1.4}
+.cart-ok{margin-top:8px;color:var(--mute);font-size:13px;line-height:1.4}
+.cart-ok a{color:inherit}
+.f-soc-top{display:flex;gap:10px;margin:14px 0 4px}
+.f-soc-top .f-ci{width:52px;height:52px}
+@media (max-width:760px){.mbar a,.mbar button{padding:0 12px}}
+@media (max-width:420px){.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a,.mbar button{padding:0 10px;font-size:14px;gap:4px}.mbar svg{width:16px;height:16px}}
+/* n08k1:end */
