@@ -59,6 +59,9 @@ var tbf=$('#tbf'),tbg=$('#tb-grid');
 if(tbf&&tbg){
  var tcs=$$('.plc',tbg),tw=$('#tb-where'),tfound=$('#tb-found'),tnone=$('#tb-none');
  function tplural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'площадка':(a>=2&&a<=4&&(b<10||b>=20))?'площадки':'площадок'}
+ var TPAGE=12,tlim=TPAGE,tmore=$('#tb-more'),tpg=$('#tb-pg');
+ function tpaginate(n){var sh=0;tcs.forEach(function(c){if(c.hidden){c.classList.remove('pgx');return}c.classList.toggle('pgx',sh>=tlim);if(sh<tlim)sh++});if(tpg)tpg.hidden=n<=tlim}
+ if(tmore)tmore.addEventListener('click',function(){tlim+=TPAGE;tpaginate(tcs.filter(function(c){return !c.hidden}).length)});
  function tbRun(){var f=tbf.elements,g=+f.g.value||0,w=tw.dataset.v||'',km=+f.km.value||0,
    o=$('[data-k=open]',tbf).getAttribute('aria-pressed')==='true',h=$('[data-k=hall]',tbf).getAttribute('aria-pressed')==='true',n=0;
   tcs.forEach(function(c){var d=c.dataset,s=true;
@@ -71,6 +74,7 @@ if(tbf&&tbg){
   var arr=tcs.slice();
   arr.sort(function(a,b){return g?Math.abs(a.dataset.cap-g*1.3)-Math.abs(b.dataset.cap-g*1.3):a.dataset.i-b.dataset.i});
   arr.forEach(function(c){tbg.appendChild(c)});
+  tlim=TPAGE;tpaginate(n);
   tfound.textContent=n+' '+tplural(n)+(w==='Подмосковье'?' в Подмосковье':w==='Москва'?' в Москве':' в Москве и Подмосковье');
   tnone.hidden=n>0;
   if(window.PLMAP)window.PLMAP(tcs.filter(function(c){return !c.hidden}).map(function(c){return c.dataset.id}))}
