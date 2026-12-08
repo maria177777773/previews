@@ -19,10 +19,10 @@ a{color:inherit}
 .sw{position:sticky;top:0;z-index:50;background:#1b1f27;color:#fff;font-size:14px}
 .sw .w{display:flex;gap:12px;align-items:center;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .sw .lbl{opacity:.75;margin-right:4px}
-.sw .tabs{display:flex;gap:8px;flex:1;min-width:280px}
+.sw .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;flex:1}
 .sw button{flex:1;font:600 15px Inter,Arial;border:0;border-radius:10px;padding:11px 14px;cursor:pointer;background:#2d3340;color:#fff}
 .sw button.on{background:#fff;color:#1b1f27}
-.sw .what{font:600 15px Inter,Arial;border:1px solid #5b6375;border-radius:10px;padding:10px 14px;background:none;color:#fff;cursor:pointer;flex:0 0 auto}
+.sw .tabs button.what{background:none;box-shadow:inset 0 0 0 1px #5b6375}
 .notes{display:none;background:#fffbe8;border-bottom:1px solid #eadfa8;font-size:15px}
 .notes.on{display:block}
 .notes .w{padding-top:20px;padding-bottom:22px}
@@ -54,18 +54,18 @@ a{color:inherit}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:30px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--ink)}
 .chip.rec{background:var(--b);color:#fff}
-.chip.rec i{width:9px;height:9px;border-radius:50%;background:#ff5b5b;display:inline-block}
+.chip.rec i{width:0;height:0;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;display:inline-block}
 h1{font-size:44px;line-height:1.1;font-weight:800;color:var(--b);letter-spacing:-.5px}
 .sub{font-size:19px;font-weight:600;color:#3a3a3a;margin-top:16px}
 .buy{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
 .buy .pr{font-size:30px;font-weight:800;color:var(--ink);white-space:nowrap}
 .buy .pr small{display:block;font-size:14px;font-weight:500;color:#666}
-.hero .ph{position:relative;border-radius:22px;overflow:hidden}
-.hero .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
-.hero .cap{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:12px;padding:10px 14px;font-size:14px;color:#555}
+.hero .ph{position:relative}
+.hero .ph img{width:100%;height:auto;border-radius:22px}
+.hero .cap{margin-top:14px;font-size:15px;color:#555}
 .hero .cap b{display:block;color:var(--ink);font-size:16px}
-.anch{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.anch a{border:2px solid var(--b);color:var(--b);border-radius:10px;padding:8px 16px;font-weight:600;font-size:15px;text-decoration:none}
+.anch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.anch a{border:2px solid var(--b);color:var(--b);border-radius:10px;padding:11px 8px;font-weight:600;font-size:15px;text-decoration:none;text-align:center}
 
 /* что получаете */
 .sec{padding:64px 0}
@@ -98,13 +98,13 @@ h2 span{color:var(--b)}
 .all{margin-top:18px;background:none;border:0;color:var(--b);font:600 16px Inter,Arial;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 
 /* лектор */
-.lec{max-width:900px}
+.lec .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}.lec .cols p+p{margin-top:0}
 .lec img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
 .lec h3{font-size:26px;color:var(--ink);margin-bottom:12px}
 .lec p+p{margin-top:12px}
 
 /* стоимость */
-.price{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:stretch}
+.price{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
 .pc{background:var(--b);color:#fff;border-radius:22px;padding:36px;display:flex;flex-direction:column}
 .pc .t{font-size:22px;font-weight:700}
 .pc .sum{font-size:52px;font-weight:800;line-height:1.1;margin:10px 0 6px;white-space:nowrap}
@@ -153,6 +153,10 @@ h2 span{color:var(--b)}
 .ok{display:none;text-align:center;padding:20px 0}
 
 @media(max-width:900px){
+  .anch{grid-template-columns:1fr 1fr}
+  .sw .lbl{display:none}
+  .sw button{padding:11px 6px;font-size:14px}
+  .lec .cols{grid-template-columns:1fr;gap:12px}
   .hero{padding:28px 0 40px}
   .hero .w,.lec,.price{grid-template-columns:1fr}
   .hero .ph{order:-1}
@@ -176,10 +180,10 @@ h2 span{color:var(--b)}
 <div class="sw"><div class="w">
   <span class="lbl">Страница видеозаписи:</span>
   <div class="tabs">
-    <button data-v="sejchas">Как сейчас у Нины</button>
+    <button data-v="sejchas">Как сейчас</button>
     <button data-v="obrazec" class="on">Образец</button>
+    <button class="what" id="whatBtn">Что изменил</button>
   </div>
-  <button class="what" id="whatBtn">Что изменил</button>
 </div></div>
 
 <div class="notes" id="notes"><div class="w">
@@ -256,8 +260,8 @@ h2 span{color:var(--b)}
   <div class="lec">
     <div>
       <h3>Кузьминых Артем Евгеньевич</h3>
-      <p>Управляющий партнёр компании Кузьминых и партнёры™, консультант по налоговому планированию и построению холдинговых структур, аттестованный налоговый консультант (Ассоциация налоговых консультантов), преподаватель Национального исследовательского университета «Высшая школа экономики» (НИУ ВШЭ), магистр налогового права МГУ им. М.В. Ломоносова.</p>
-      <p>Обладает глубокими знаниями и большим опытом в области рационального построения интегрированных холдинговых структур, налогового планирования деятельности отдельных предприятий и групп компаний. Автор десятков статей по налоговому планированию для ведущих профессиональных изданий.</p>
+      <div class="cols"><p>Управляющий партнёр компании Кузьминых и партнёры™, консультант по налоговому планированию и построению холдинговых структур, аттестованный налоговый консультант (Ассоциация налоговых консультантов), преподаватель Национального исследовательского университета «Высшая школа экономики» (НИУ ВШЭ), магистр налогового права МГУ им. М.В. Ломоносова.</p>
+      <p>Обладает глубокими знаниями и большим опытом в области рационального построения интегрированных холдинговых структур, налогового планирования деятельности отдельных предприятий и групп компаний. Автор десятков статей по налоговому планированию для ведущих профессиональных изданий.</p></div>
     </div>
   </div>
 </div></section>
