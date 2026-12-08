@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Редактор первого экрана: тимбилдинг</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;font:500 16px/1.3 Roboto,Arial,sans-serif;color:#111;background:#e7e7e2}
+.top{background:#fff;border-bottom:1px solid #d8d8d2;padding:10px 16px 12px}
+.hint{margin:0 0 10px;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bar .go{grid-column:1/-1}
+.bar button{height:56px;border:2px solid #111;border-radius:14px;background:#fff;color:#111;font:700 17px/1.1 Roboto,Arial,sans-serif;cursor:pointer;padding:0 10px}
+.bar button:hover{background:#f1f1ec}
+.bar button.on{background:#111;color:#fff}
+.bar button.go{background:#0aba59;border-color:#0aba59;color:#fff}
+.bar button.go:hover{background:#09a64f}
+.bar button:disabled{opacity:.45;cursor:default}
+.bar button.warn{background:#ff3b30;border-color:#ff3b30;color:#fff}
+.stage{flex:1;min-height:0;overflow:hidden;position:relative}
+.wrap{margin:0 auto;height:100%;position:relative;overflow:hidden}
+iframe{border:0;background:#fff;display:block;transform-origin:0 0}
+.mob .wrap{padding:10px 0}
+.mob iframe{border-radius:18px;box-shadow:0 6px 30px rgba(0,0,0,.3);margin:0 auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.ov.show{display:flex}
+.card{background:#fff;border-radius:18px;padding:20px;width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;gap:12px}
+.card h2{margin:0;font:800 22px/1.2 Roboto,Arial,sans-serif}
+.card textarea{width:100%;height:min(46vh,360px);font:500 15px/1.5 Roboto,Arial,sans-serif;border:1px solid #c9c9c2;border-radius:12px;padding:12px;resize:vertical}
+.card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card button{height:56px;border:2px solid #111;border-radius:14px;background:#fff;font:700 17px/1 Roboto,Arial,sans-serif;cursor:pointer}
+.card button.go{background:#0aba59;border-color:#0aba59;color:#fff}
+@media(max-width:900px){.bar{grid-template-columns:repeat(2,1fr)}.bar .go{grid-column:1/-1}.bar button{height:52px;font-size:15px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <p class="hint" id="hint">Тяните элемент мышью, кнопка «Удалить» убирает его, в конце нажмите «Готово» и вставьте список в чат.</p>
+  <div class="bar">
+    <button type="button" id="bDesk" class="on">Компьютер 1440</button>
+    <button type="button" id="bMob">Телефон 390</button>
+    <button type="button" id="bUndo">Отменить шаг</button>
+    <button type="button" id="bRestore">Вернуть удалённое</button>
+    <button type="button" id="bReset">Сбросить всё</button>
+    <button type="button" id="bDone" class="go">Готово — скопировать изменения</button>
+  </div>
+</div>
+<div class="stage" id="stage"><div class="wrap" id="wrap"><iframe id="fr" src="kopiya.html" title="Копия первого экрана"></iframe></div></div>
+<div class="ov" id="ov"><div class="card"><h2 id="ovT">Скопировано</h2><textarea id="ovTx" readonly></textarea><div class="row"><button type="button" id="ovCopy">Скопировать ещё раз</button><button type="button" id="ovClose" class="go">Закрыть</button></div></div></div>
+<script>
+(function(){
+  var fr=document.getElementById('fr'),stage=document.getElementById('stage'),wrap=document.getElementById('wrap'),dev='desktop';
+  var $=function(i){return document.getElementById(i)};
+  function HR(){try{return fr.contentWindow.HR}catch(e){return null}}
+  function layout(){
+    var aw=stage.clientWidth,ah=stage.clientHeight;
+    document.body.classList.toggle('mob',dev==='mobile');
+    if(dev==='desktop'){
+      var sc=Math.min(1,aw/1440);
+      wrap.style.width=(1440*sc)+'px';
+      fr.style.width='1440px';fr.style.height=(ah/sc)+'px';fr.style.transform='scale('+sc+')';fr.style.margin='0';
+    }else{
+      wrap.style.width='100%';
+      fr.style.width='390px';fr.style.height=(ah-20)+'px';fr.style.transform='none';fr.style.margin='0 auto';
+    }
+  }
+  function refresh(){
+    var h=HR();if(!h)return;var c=h.counts();
+    $('bRestore').textContent='Вернуть удалённое'+(c.deleted?' ('+c.deleted+')':'');
+    $('bRestore').disabled=!c.deleted;$('bUndo').disabled=!c.undo;
+  }
+  window.hrChanged=refresh;
+  function setDev(d){
+    dev=d;$('bDesk').classList.toggle('on',d==='desktop');$('bMob').classList.toggle('on',d==='mobile');
+    layout();var h=HR();if(h){h.setDevice(d);}
+    setTimeout(function(){var h2=HR();if(h2)h2.setDevice(d);refresh();},400);
+    setTimeout(function(){var h2=HR();if(h2)h2.setDevice(d);refresh();},1400);
+  }
+  $('bDesk').onclick=function(){setDev('desktop')};
+  $('bMob').onclick=function(){setDev('mobile')};
+  $('bUndo').onclick=function(){var h=HR();if(h)h.undo();refresh()};
+  $('bRestore').onclick=function(){var h=HR();if(h)h.restoreDeleted();refresh()};
+  var armed=0;
+  $('bReset').onclick=function(){
+    var b=$('bReset');
+    if(!armed){armed=1;b.classList.add('warn');b.textContent='Точно сбросить?';setTimeout(function(){armed=0;b.classList.remove('warn');b.textContent='Сбросить всё'},3500);return}
+    armed=0;b.classList.remove('warn');b.textContent='Сбросить всё';var h=HR();if(h)h.resetAll();refresh();
+  };
+  function copyText(t){
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true},function(){return legacy(t)})}
+    return Promise.resolve(legacy(t));
+  }
+  function legacy(t){try{var ta=$('ovTx');ta.value=t;ta.removeAttribute('readonly');ta.select();var ok=document.execCommand('copy');ta.setAttribute('readonly','');return ok}catch(e){return false}}
+  function show(t,ok){$('ovT').textContent=ok?'Скопировано, вставьте в чат':'Выделите текст и скопируйте';$('ovTx').value=t;$('ov').classList.add('show');window.__lastCopy={text:t,ok:ok};}
+  $('bDone').onclick=function(){
+    var h=HR();var t=h?h.exportText():'Не удалось прочитать правки: обновите страницу.';
+    copyText(t).then(function(ok){show(t,ok)});
+  };
+  $('ovCopy').onclick=function(){copyText($('ovTx').value).then(function(ok){$('ovT').textContent=ok?'Скопировано, вставьте в чат':'Выделите текст и скопируйте'})};
+  $('ovClose').onclick=function(){$('ov').classList.remove('show')};
+  window.addEventListener('resize',layout);
+  fr.addEventListener('load',function(){layout();var h=HR();if(h)h.setDevice(dev);refresh();setTimeout(refresh,1500)});
+  layout();
+})();
+</script>
+</body>
+</html>
