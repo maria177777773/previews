@@ -1,0 +1,6 @@
+/* n08 personal (№30): цены персонала. Подключается на personal/, novyj-god/, novyj-god/personal/ */
+.pgrid .kc-p.kc-q{white-space:normal}
+.pgrid .kc-p.kc-q b{font-size:16px;line-height:1.3}
+.t10-p.t10-q{white-space:normal;font-size:14px;line-height:1.3}
+.nh-p.nh-q{font-size:15px;line-height:1.3}
+@media (max-width:760px){.pgrid .kc-p.kc-q b{font-size:13.5px}.t10-p.t10-q{font-size:13px}}

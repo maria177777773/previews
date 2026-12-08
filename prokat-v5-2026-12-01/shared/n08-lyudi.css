@@ -1,0 +1,21 @@
+/* n08-lyudi.css: блок «Люди на ваше мероприятие» на страницах поводов (шаг 32_timbilding_lyudi.py) */
+.ly-sec .sec-sub{margin-bottom:0}
+.ly-g{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.ly-i{display:flex;min-width:0}
+.ly-c{position:relative;display:flex;flex-direction:column;width:100%;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.ly-c:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(23,33,28,.1)}
+.ly-ph{display:block;aspect-ratio:4/3;overflow:hidden;background:#efe6d0}
+.ly-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.ly-b{display:flex;flex-direction:column;gap:6px;flex:1;padding:16px 18px 18px}
+.ly-n{font:700 20px/1.2 var(--head)}
+.ly-d{font-size:16px;line-height:1.4;color:var(--mute);min-height:2.8em}
+.ly-p{font:700 18px/1.2 var(--body);color:var(--blue);margin-top:2px}
+.ly-p small{font:600 14px/1 var(--body);color:var(--mute)}
+.ly-more{width:100%;margin-top:auto;min-height:48px;padding:0 10px;font-size:16px}
+.ly-b .ly-p{margin-bottom:10px}
+/* вся карточка кликабельна через «Подробнее» */
+.ly-more::after{content:"";position:absolute;inset:0;border-radius:22px}
+.ly-more:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ly-all{width:100%;margin-top:24px}
+@media(max-width:1000px){.ly-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.ly-g{gap:12px;margin-top:24px}.ly-b{padding:12px 12px 14px}.ly-n{font-size:clamp(14px,4.1vw,17px)}.ly-d{font-size:14px;min-height:0}.ly-p{font-size:16px}.ly-more{min-height:44px;font-size:15px}.ly-all{min-height:52px}}

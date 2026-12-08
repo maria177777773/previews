@@ -1,0 +1,116 @@
+/* Подборка «Брендинг v3»: места раздела и оформление блока «Оборудование под ваш повод». Только копия главной. */
+:root{--bh:'/previews/prokat-brending-v2-2026-12-02/'}
+/* пункт меню */
+.mn>li>a.br-mi{color:var(--blue);position:relative}
+.mn>li>a.br-mi::after{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:3px;border-radius:2px;background:var(--yel)}
+html.brm .mn>li>a,html.brm .mn>li>.dd-b{padding:0 8px;font-size:17px}
+html.brm .top .ph{font-size:0;gap:0}html.brm .top .ph svg{width:26px;height:26px}
+@media(max-width:1180px){html.brm .top .srch:not(.srch-m){display:none}}
+/* чип в ленте */
+.lenta li a.br-ch{box-shadow:inset 0 0 0 2px var(--yel);background:#fff7de}
+/* баннер-плитка */
+.brb{padding:0}
+.brb .box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:30px;overflow:hidden;background:var(--ink);color:#fff}
+.brb .tx{padding:48px 48px 44px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.brb h2{margin:0;font:700 clamp(30px,3.2vw,44px)/1.1 var(--head);color:#fff}
+.brb p{margin:0;font-size:19px;line-height:1.5;color:#e9e4d6}
+.brb .ph{min-height:320px;background-size:cover;background-position:center}
+.brb .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.brb .acts .btn{flex:1 1 220px;min-height:56px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:999px;font:700 18px/1 var(--head)}
+.brb .acts .btn-red{background:var(--red);color:#fff}
+.brb .acts .btn-w{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+/* витрина 5 подразделов */
+.brv .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;margin:0 0 28px;padding:0}
+.brv .grid a{display:flex;flex-direction:column;height:100%;border-radius:18px;overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 3px 14px rgba(23,33,28,.1);transition:transform .2s}
+.brv .grid a:hover{transform:translateY(-3px)}
+.brv .grid .im{aspect-ratio:4/3;background-size:cover;background-position:center}
+.brv .grid b{display:block;padding:14px 16px 16px;font:700 18px/1.2 var(--head);min-height:3.6em}
+.brv .more{display:flex}.brv .more a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--yel);color:var(--ink);font:700 18px/1 var(--head);text-decoration:none}
+/* полоса CTA */
+.brs{padding:0}
+.brs .lane{display:flex;align-items:center;gap:28px;padding:22px 32px;border-radius:24px;background:#fff7de;box-shadow:inset 0 0 0 2px var(--yel)}
+.brs .lane b{font:700 clamp(20px,2vw,26px)/1.2 var(--head);flex:1}
+.brs .lane .im{display:flex;gap:8px}.brs .lane .im i{width:64px;height:64px;border-radius:50%;background-size:cover;background-position:center;box-shadow:0 0 0 3px #fff}
+.brs .lane a{flex:0 0 260px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;border-radius:999px;background:var(--red);color:#fff;font:700 18px/1 var(--head);text-decoration:none}
+/* карточка в карусели повода */
+.vc.vc-br{background:var(--ink)}
+.vc.vc-br .vc-s b{color:var(--yel)}
+/* строка в первом экране */
+.brl{margin:16px auto 0;text-align:center;font-size:18px;color:var(--mute)}
+.brl a{color:var(--blue);font-weight:700}
+/* ===== оформление блока повода ===== */
+/* B: сетка 3x2, без карусели */
+html.pvB #povod .rail-nav{display:none}
+html.pvB #povod .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;overflow:visible;padding:4px 0}
+html.pvB #povod .rail>li{min-width:0;flex:none!important}
+html.pvB #povod .rail>li:nth-child(n+7){display:none}
+html.pvB #povod .vc-i{aspect-ratio:16/10}
+/* C: тёмная панель */
+html.pvC #povod .wrap{box-sizing:border-box;background:#17211c;color:#fff;border-radius:32px;padding:48px 48px 40px;max-width:1272px}
+html.pvC #povod .sec-h,html.pvC #povod .pv-l{color:#fff}
+html.pvC #povod .sec-sub,html.pvC #povod .pv-st{color:#c9c6bb}
+html.pvC #povod .pv-chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+html.pvC #povod .pv-chip:hover{border-color:var(--yel);color:var(--yel)}
+html.pvC #povod .rail-nav{background:var(--yel)}
+/* D: две колонки, справа мозаика */
+html.pvD #povod .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);column-gap:56px;align-content:start}
+html.pvD #povod .wrap>*{grid-column:1}
+html.pvD #povod .wrap>.rail-wrap{grid-column:2;grid-row:1/span 5}
+html.pvD #povod .rail-nav{display:none}
+html.pvD #povod .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;overflow:visible}
+html.pvD #povod .rail>li{min-width:0;flex:none!important}
+html.pvD #povod .rail>li:nth-child(n+7){display:none}
+html.pvD #povod .vc-i{aspect-ratio:1/1}
+html.pvD #povod .vc-b{min-height:0;padding:12px 14px}
+html.pvD #povod .vc-s{display:none}
+html.pvD #povod .vc-n{font-size:19px}
+/* E: фото во всю карточку, подпись поверх */
+html.pvE #povod .rail>li{flex:0 0 calc((100% - 44px)/3)!important}
+html.pvE #povod .vc{aspect-ratio:4/3;min-height:0;display:block;background:var(--ink)}
+html.pvE #povod .vc-i{position:absolute;inset:0;aspect-ratio:auto}
+html.pvE #povod .vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,30,0) 38%,rgba(10,16,30,.88) 100%)}
+html.pvE #povod .vc-b{position:absolute;left:0;right:0;bottom:0;z-index:2;min-height:0;padding:20px 22px;background:none;color:#fff}
+html.pvE #povod .vc-s b{color:var(--yel)}
+/* F: пилюли с круглым фото */
+html.pvF #povod .rail-nav{display:none}
+html.pvF #povod .rail{display:flex;flex-wrap:wrap;gap:12px;overflow:visible;padding:4px 0}
+html.pvF #povod .rail>li{flex:0 0 auto!important;min-width:0}
+html.pvF #povod .vc,html.pvF #povod .vc.vc1,html.pvF #povod .vc.vc2{width:auto;min-height:0;flex-direction:row;align-items:center;gap:12px;height:68px;padding:0 24px 0 9px;border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+html.pvF #povod .vc:hover{background:var(--yel)}
+html.pvF #povod .vc-i{width:50px;height:50px;border-radius:50%;aspect-ratio:1;flex:none}
+html.pvF #povod .vc-b,html.pvF #povod .vc-b{min-height:0;padding:0}
+html.pvF #povod .vc-s{display:none}
+html.pvF #povod .vc-n{font-size:20px;white-space:nowrap}
+/* G: строки с мини-фото, 2 колонки */
+html.pvG #povod .rail-nav{display:none}
+html.pvG #povod .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;overflow:visible;padding:4px 0}
+html.pvG #povod .rail>li{min-width:0;flex:none!important}
+html.pvG #povod .rail>li:nth-child(n+9){display:none}
+html.pvG #povod .vc,html.pvG #povod .vc.vc1,html.pvG #povod .vc.vc2{flex-direction:row;min-height:0;height:108px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+html.pvG #povod .vc-i{flex:0 0 150px;aspect-ratio:auto}
+html.pvG #povod .vc-b{min-height:0;padding:12px 18px}
+html.pvG #povod .vc-s b{color:var(--blue)!important}
+/* H: список строками */
+html.pvH #povod .rail-nav{display:none}
+html.pvH #povod .rail{display:flex;flex-direction:column;gap:0;overflow:visible;padding:0;max-width:880px}
+html.pvH #povod .rail>li{flex:none!important;min-width:0;display:block}
+html.pvH #povod .rail>li:nth-child(n+9){display:none}
+html.pvH #povod .vc,html.pvH #povod .vc.vc1,html.pvH #povod .vc.vc2{flex-direction:row;align-items:center;min-height:0;width:100%;background:transparent;color:var(--ink);box-shadow:none;border-radius:0;border-bottom:2px solid var(--line);padding:16px 6px}
+html.pvH #povod .vc:hover{transform:none;background:#fff7de}
+html.pvH #povod .vc-i{display:none}
+html.pvH #povod .vc-b{min-height:0;padding:0;flex-direction:row;align-items:baseline;justify-content:space-between;width:100%;gap:20px}
+html.pvH #povod .vc-n{font-size:26px;-webkit-line-clamp:1}
+html.pvH #povod .vc-s{font-size:17px;text-align:right;-webkit-line-clamp:1}
+html.pvH #povod .vc-s b{color:var(--blue)!important}
+html.pvH #povod .vc-b::after{content:"→";font:700 26px/1 var(--head);color:var(--red)}
+@media(max-width:900px){
+ .brb .box{grid-template-columns:1fr}.brb .tx{padding:28px 22px}.brb .ph{min-height:200px;order:-1}
+ .brv .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brs .lane{flex-direction:column;align-items:stretch;gap:14px;padding:20px}.brs .lane a{flex:0 0 auto}.brs .lane .im{display:none}
+ html.pvB #povod .rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ html.pvC #povod .wrap{padding:28px 16px;box-sizing:border-box;width:calc(100% - 24px)}
+ html.pvD #povod .wrap{display:block}html.pvD #povod .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html.pvE #povod .rail>li{flex-basis:78%!important}
+ html.pvG #povod .rail{grid-template-columns:1fr}html.pvG #povod .vc-i{flex-basis:120px}
+ html.pvH #povod .vc-b{flex-wrap:wrap}html.pvH #povod .vc-n{font-size:22px}html.pvH #povod .vc-s{text-align:left;flex-basis:100%}html.pvH #povod .vc-b::after{display:none}
+}

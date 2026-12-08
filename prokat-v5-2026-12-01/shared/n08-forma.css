@@ -1,0 +1,32 @@
+/* n08-forma: нижняя форма-шаблон «Созвонимся и подберём всё без хлопот» + акции, вариант 7 «Купон». Цвета: --blue #24529c, --yel #e9a51f */
+.fm{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px 56px;align-items:center;padding:48px 52px;border-radius:32px;background:var(--blue);color:#fff;box-shadow:0 20px 50px rgba(36,82,156,.22)}
+.fm-pl{display:inline-block;margin:0;padding:10px 18px;border-radius:22px;background:var(--yel);color:var(--ink);font:700 16px/1.2 var(--head)}
+.fm-pl b{font-weight:800;font-size:19px;margin-right:6px}
+.fm h2{margin:18px 0 0;font:700 clamp(30px,3.2vw,44px)/1.1 var(--head);letter-spacing:-.01em;color:#fff}
+.fm-s{margin-top:14px;font-size:19px;line-height:1.5;color:rgba(255,255,255,.9);max-width:32em}
+.fm-b{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+.fm-b .btn-msg{width:100%;min-height:56px;margin:0;padding:0 18px;background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75);font-size:18px}
+.fm-b .btn-msg:hover{background:rgba(255,255,255,.14)}
+.fm-b .btn-msg svg{width:22px;height:22px;margin-right:10px;flex:none}
+.fm .max-note{margin-top:12px;color:#fff;font-size:16px;line-height:1.4}
+.fm-r{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:24px;background:#fff;color:var(--ink)}
+.fm-r .fld{flex:none;height:56px}
+.fm-go{width:100%;min-height:60px;margin-top:2px;font-size:20px}
+.fm-ag{display:flex;align-items:flex-start;gap:12px;margin-top:6px;font-size:14px;line-height:1.4;color:var(--mute,#5b645f);cursor:pointer}
+.fm-ag input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--blue)}
+.fm-ag a{color:var(--ink);font-weight:700}
+.fm .fmsg{min-height:22px;margin:0;font-size:16px;font-weight:700;color:var(--blue)}
+.fm .fmsg:empty{min-height:0}
+@media (max-width:900px){.fm{grid-template-columns:minmax(0,1fr);padding:30px 18px 24px;gap:22px;border-radius:24px}.fm-r{padding:20px 16px}.fm-s{font-size:17px}.fm-b{max-width:none}}
+/* акции: вариант 7 «Купон» (выбор Маши 03.12.2026) */
+.ak-g .ak-c{position:relative;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line,#e6dcc2),0 10px 26px rgba(36,82,156,.07)}
+.ak-c .ac-m{position:relative;display:block;background:var(--blue);padding:26px 24px 24px}
+.ak-c .ac-n{display:block;font:800 44px/1 var(--head);letter-spacing:-.01em;color:var(--yel);font-variant-numeric:lining-nums}
+.ak-c .ac-n[data-w]{font-size:30px;height:44px;line-height:44px}
+.ak-c .ac-ic{display:block;position:absolute;right:22px;top:24px;width:36px;height:36px;color:rgba(255,255,255,.8)}
+.ak-c .ac-ic svg{width:100%;height:100%;display:block}
+.ak-c .ac-b{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:26px 24px 26px;background:radial-gradient(circle at 0 0,var(--bg) 11px,transparent 12px) 0 0/100% 24px no-repeat,radial-gradient(circle at 100% 0,var(--bg) 11px,transparent 12px) 0 0/100% 24px no-repeat}
+.ak-c .ac-b::before{content:"";position:absolute;left:18px;right:18px;top:0;border-top:2px dashed rgba(36,82,156,.35)}
+.ak-c .ac-b h2{margin:0;font:700 22px/1.22 var(--head);letter-spacing:-.01em;color:var(--ink)}
+.ak-c .ac-b p{flex:1;margin:0;font-size:17px;line-height:1.5;color:var(--mute)}
+@media (max-width:640px){.ak-c .ac-b h2{font-size:21px}}

@@ -547,6 +547,7 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 .cart-ok a{color:inherit}
 .f-soc-top{display:flex;gap:10px;margin:14px 0 4px}
 .f-soc-top .f-ci{width:52px;height:52px}
+@media (min-width:1401px){.mn>li>a,.mn>li>.dd-b{padding:0 6px}}
 @media (max-width:760px){.mbar a,.mbar button{padding:0 12px}}
 @media (max-width:420px){.mbar{gap:6px;padding-left:8px;padding-right:8px}.mbar a,.mbar button{padding:0 10px;font-size:14px;gap:4px}.mbar svg{width:16px;height:16px}}
 /* n08k1:end */
