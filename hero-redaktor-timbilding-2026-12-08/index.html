@@ -10,7 +10,7 @@
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;font:500 16px/1.3 Roboto,Arial,sans-serif;color:#111;background:#e7e7e2}
 .top{background:#fff;border-bottom:1px solid #d8d8d2;padding:10px 16px 12px}
-.hint{margin:0 0 10px;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{margin:0 0 10px;font-size:15px;line-height:1.3}
 .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .bar .go{grid-column:1/-1}
 .bar button{height:56px;border:2px solid #111;border-radius:14px;background:#fff;color:#111;font:700 17px/1.1 Roboto,Arial,sans-serif;cursor:pointer;padding:0 10px}
@@ -33,7 +33,7 @@ iframe{border:0;background:#fff;display:block;transform-origin:0 0}
 .card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .card button{height:56px;border:2px solid #111;border-radius:14px;background:#fff;font:700 17px/1 Roboto,Arial,sans-serif;cursor:pointer}
 .card button.go{background:#0aba59;border-color:#0aba59;color:#fff}
-@media(max-width:900px){.bar{grid-template-columns:repeat(2,1fr)}.bar .go{grid-column:1/-1}.bar button{height:52px;font-size:15px}}
+@media(max-width:900px){.top{padding:8px 10px 10px}.hint{font-size:13px;margin-bottom:8px}.bar{grid-template-columns:repeat(2,1fr);gap:8px}.bar .go{grid-column:1/-1}.bar button{height:44px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -104,6 +104,7 @@ iframe{border:0;background:#fff;display:block;transform-origin:0 0}
   window.addEventListener('resize',layout);
   fr.addEventListener('load',function(){layout();var h=HR();if(h)h.setDevice(dev);refresh();setTimeout(refresh,1500)});
   layout();
+  if(window.innerWidth<700){setDev('mobile')}
 })();
 </script>
 </body>
