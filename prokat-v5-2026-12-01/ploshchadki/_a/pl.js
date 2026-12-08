@@ -3,7 +3,8 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var fmt=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
 /* маска даты */
 document.addEventListener('input',function(e){var t=e.target;if(!t.matches||!t.matches('[data-dt]'))return;var d=t.value.replace(/\D/g,'').slice(0,8),o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,4);if(d.length>4)o+='.'+d.slice(4);t.value=o});
-function perG(c,g){var p=+c.dataset.price,u=c.dataset.unit;g=Math.max(g||60,1);if(u==='chel')return p;if(u==='chas')return p*5/g;return p/g}
+function np(c){return !+c.dataset.price}
+function perG(c,g){var p=+c.dataset.price,u=c.dataset.unit;g=Math.max(g||60,1);if(!p)return 1e12;if(u==='chel')return p;if(u==='chas')return p*5/g;return p/g}
 /* ---------- каталог: фильтры ---------- */
 var ff=$('#ff'),grid=$('#grid');
 if(ff&&grid){
@@ -13,6 +14,10 @@ if(ff&&grid){
  function showGroups(){var w=W();$$('[data-show]',ff).forEach(function(g){var k=g.dataset.show;g.hidden=!((k==='msk'&&(w==='Москва'||w==='Центр Москвы'))||(k==='mo'&&w==='Подмосковье'));
   if(g.hidden){var s=$('select',g);if(s)s.value=''}})}
  function plural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'площадка':(a>=2&&a<=4&&(b<10||b>=20))?'площадки':'площадок'}
+ var PAGE=24,lim=PAGE,more=$('#more'),pgm=$('#pg-more');
+ function paginate(n){var sh=0;$$('.plc',grid).forEach(function(c){if(c.hidden){c.classList.toggle('pgx',false);return}c.classList.toggle('pgx',sh>=lim);if(sh<lim)sh++});if(pgm)pgm.hidden=n<=lim;
+  var cta=$('.plc-cta',grid);if(cta)cta.classList.toggle('pgx',n>lim)}
+ if(more)more.addEventListener('click',function(){lim+=PAGE;paginate($$('.plc',grid).filter(function(c){return !c.hidden}).length)});
  function run(){var f=ff.elements,ev=f.ev.value,g=+f.g.value||0,w=W(),ok=f.okrug?f.okrug.value:'',m=f.metro?f.metro.value:'',sh=f.sh?f.sh.value:'',bud=+f.bud.value||0;
   var tp=$$('input[name=type]:checked',ff).map(function(i){return i.value});
   var need={open:f.open.checked,parking:f.parking.checked,kitchen:f.kitchen.checked,sound:f.sound.checked},n=0;
@@ -23,7 +28,7 @@ if(ff&&grid){
    if((w==='Центр Москвы'||w==='Подмосковье')&&d.w!==w)s=false;
    if(ok&&d.ok!==ok)s=false; if(m&&d.m!==m)s=false; if(sh&&d.sh!==sh)s=false;
    if(tp.length&&tp.indexOf(d.type)<0)s=false;
-   if(bud&&perG(c,g)>bud)s=false;
+   if(bud&&!np(c)&&perG(c,g)>bud)s=false;
    for(var k in need)if(need[k]&&d[k]!=='1')s=false;
    c.hidden=!s;if(s)n++});
   var v=sort.value,arr=cards.slice();
@@ -31,6 +36,7 @@ if(ff&&grid){
   else if(v==='big')arr.sort(function(a,b){return b.dataset.cap-a.dataset.cap});
   else arr.sort(function(a,b){var ga=g||60;return Math.abs(a.dataset.cap-ga*1.3)-Math.abs(b.dataset.cap-ga*1.3)});
   arr.forEach(function(c){grid.appendChild(c)});var cta=$('.plc-cta',grid);if(cta)grid.appendChild(cta);
+  lim=PAGE;paginate(n);
   found.textContent=n+' '+plural(n)+(w?(w==='Подмосковье'?' в Подмосковье':w==='Центр Москвы'?' в центре Москвы':' в Москве'):' в Москве и Подмосковье');
   none.hidden=n>0;
   if(window.PLMAP)window.PLMAP(cards.filter(function(c){return !c.hidden}).map(function(c){return c.dataset.id}))}
@@ -44,7 +50,7 @@ if(ff&&grid){
  /* подбор: три подходящие */
  var pf=$('#pf');if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var f=pf.elements,g=+f.g.value||60,ev=f.ev.value,w=f.w.value,bud=+f.bud.value||0;
   var c=cards.filter(function(c){var d=c.dataset;if(+d.cap<g)return false;if(ev&&d.ev.split(' ').indexOf(ev)<0)return false;if(w==='Подмосковье'&&d.w!==w)return false;if(w==='Центр Москвы'&&d.w!==w)return false;if(w==='Москва'&&d.w==='Подмосковье')return false;return true});
-  c.sort(function(a,b){var pa=perG(a,g),pb=perG(b,g),oa=bud&&pa>bud?1:0,ob=bud&&pb>bud?1:0;return oa-ob||Math.abs(a.dataset.cap-g*1.3)-Math.abs(b.dataset.cap-g*1.3)});
+  c.sort(function(a,b){var pa=perG(a,g),pb=perG(b,g),oa=bud&&!np(a)&&pa>bud?1:0,ob=bud&&!np(b)&&pb>bud?1:0;return oa-ob||Math.abs(a.dataset.cap-g*1.3)-Math.abs(b.dataset.cap-g*1.3)});
   var pr=$('#pr'),h=$('#pr-h');pr.innerHTML='';c.slice(0,3).forEach(function(x){var k=x.cloneNode(true);k.hidden=false;pr.appendChild(k)});
   h.textContent=c.length?'Подходят под '+g+' гостей. Скидка 5% при бронировании через нас.':'Под эти условия площадок пока нет, оставьте заявку: подберём вручную.';});
 }

@@ -336,3 +336,6 @@ html.lk-on{overflow:hidden}
 #usloviya .pb-usl-g{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1100px){#usloviya .pb-usl-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){#usloviya .pb-usl-g{grid-template-columns:1fr}}
+.st3 .st-np b{white-space:normal;font-size:15px;line-height:1.25}
+
+.pgx{display:none!important}.pg-more{margin-top:22px}.pg-more .btn{display:flex;width:100%;min-height:56px}
