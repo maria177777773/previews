@@ -2,7 +2,7 @@
 (function () {
   var Q = new URLSearchParams(location.search), N = +Q.get('v') || 0;
   if (N < 1 || N > 8) return;
-  var NOW = Q.get('now') === '1', KEEP = Q.get('keep') === '1';
+  var NOW = Q.get('now') !== '0', KEEP = Q.get('keep') === '1';
   var PODBOR = '/previews/prokat-ploshchadki-koncept-2026-12-02/#podbor';
   var SMETA = '/previews/prokat-v5-2026-12-01/smeta/';
   var PHOTO = location.pathname.replace(/[^\/]*$/, '') + 'img/ploshchadka.jpg';
@@ -28,8 +28,7 @@
       '<button class="pvx-x" type="button" aria-label="Закрыть">&times;</button>' +
       '<div class="pvx-ph"><img src="' + PHOTO + '" alt="Площадка для мероприятия" width="1000" height="667"></div>' +
       '<div class="pvx-b"><h2 id="pvx-t">' + o.title + '</h2><p>' + o.text + '</p>' +
-      '<div class="pvx-act"><a class="btn btn-red" href="' + PODBOR + '">Подобрать площадку</a>' +
-      '<a class="btn btn-line" href="' + SMETA + '">Площадка уже есть</a></div></div></div></div>');
+      '<div class="pvx-act"><a class="btn btn-bej" href="' + PODBOR + '">Подобрать площадку</a></div></div></div></div>');
     var sbw = window.innerWidth - H.clientWidth;
     bg.style.setProperty('--pvx-top', headBottom() + 'px');
     document.body.appendChild(bg);
@@ -56,7 +55,7 @@
     w.focus({ preventScroll: true });
   }
 
-  var T_BAIT = 'У вас уже есть площадка? Подберём за 3 минуты';
+  var T_BAIT = 'Подберём площадку за 3 минуты';
   var T_SUB = 'Укажите событие, число гостей, район и бюджет. Покажем подходящие площадки Москвы и области.';
   function showBait() { modal({ title: T_BAIT, text: T_SUB }); }
 
@@ -127,8 +126,7 @@
     if (hero) hero.insertAdjacentHTML('afterend', '<section class="sec pvx6"><div class="wrap"><div class="pvx6-c">' +
       '<div class="pvx6-ph"><img src="' + PHOTO + '" alt="Площадка для мероприятия" width="1000" height="667" loading="lazy"></div>' +
       '<div class="pvx6-b"><h2>' + T_BAIT + '</h2><p>' + T_SUB + '</p>' +
-      '<div class="pvx-act"><a class="btn btn-red" href="' + PODBOR + '">Подобрать площадку</a>' +
-      '<a class="btn btn-line" href="' + SMETA + '">Площадка уже есть</a></div></div></div></div></section>');
+      '<div class="pvx-act"><a class="btn btn-bej" href="' + PODBOR + '">Подобрать площадку</a></div></div></div></div></section>');
   };
 
   /* 7. Кнопка и подсказка в смете */
