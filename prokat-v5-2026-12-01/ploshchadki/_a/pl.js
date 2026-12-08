@@ -48,6 +48,31 @@ if(ff&&grid){
   var pr=$('#pr'),h=$('#pr-h');pr.innerHTML='';c.slice(0,3).forEach(function(x){var k=x.cloneNode(true);k.hidden=false;pr.appendChild(k)});
   h.textContent=c.length?'Подходят под '+g+' гостей. Скидка 5% при бронировании через нас.':'Под эти условия площадок пока нет, оставьте заявку: подберём вручную.';});
 }
+/* ---------- /timbilding/: подбор первым экраном ---------- */
+var tbf=$('#tbf'),tbg=$('#tb-grid');
+if(tbf&&tbg){
+ var tcs=$$('.plc',tbg),tw=$('#tb-where'),tfound=$('#tb-found'),tnone=$('#tb-none');
+ function tplural(n){var a=n%10,b=n%100;return (a===1&&b!==11)?'площадка':(a>=2&&a<=4&&(b<10||b>=20))?'площадки':'площадок'}
+ function tbRun(){var f=tbf.elements,g=+f.g.value||0,w=tw.dataset.v||'',km=+f.km.value||0,
+   o=$('[data-k=open]',tbf).getAttribute('aria-pressed')==='true',h=$('[data-k=hall]',tbf).getAttribute('aria-pressed')==='true',n=0;
+  tcs.forEach(function(c){var d=c.dataset,s=true;
+   if((o||h)&&!((o&&d.open==='1')||(h&&d.hall==='1')))s=false;
+   if(g&&+d.cap<g)s=false;
+   if(w==='Москва'&&d.w==='Подмосковье')s=false;
+   if(w==='Подмосковье'&&d.w!=='Подмосковье')s=false;
+   if(km&&(d.km===''||+d.km>km))s=false;
+   c.hidden=!s;if(s)n++});
+  var arr=tcs.slice();
+  arr.sort(function(a,b){return g?Math.abs(a.dataset.cap-g*1.3)-Math.abs(b.dataset.cap-g*1.3):a.dataset.i-b.dataset.i});
+  arr.forEach(function(c){tbg.appendChild(c)});
+  tfound.textContent=n+' '+tplural(n)+(w==='Подмосковье'?' в Подмосковье':w==='Москва'?' в Москве':' в Москве и Подмосковье');
+  tnone.hidden=n>0;
+  if(window.PLMAP)window.PLMAP(tcs.filter(function(c){return !c.hidden}).map(function(c){return c.dataset.id}))}
+ $$('.tgl',tbf).forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');tbRun()})});
+ tw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tw.dataset.v=b.dataset.w;$$('button',tw).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});tbRun()});
+ tbf.addEventListener('input',tbRun);tbf.addEventListener('change',tbRun);
+ tbRun();
+}
 /* ---------- галерея ---------- */
 var gm=$('#gal-m'),gt=$('#gal-t');
 if(gm&&gt)gt.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;gm.src=b.dataset.src;gm.alt=b.dataset.alt;$$('button',gt).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
