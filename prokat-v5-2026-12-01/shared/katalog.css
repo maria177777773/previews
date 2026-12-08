@@ -92,3 +92,6 @@ html,body,.kview,.kview *{overflow-anchor:none}
 .kg{display:flex;flex-direction:column}.kg .kgrid{flex:1}
 
 @media (max-width:700px){.kbar{display:grid;grid-template-columns:1fr 1fr}.kbar .kf-srch{grid-column:1/-1;max-width:none}.kf-open,.kf-sort,.kf-sort select{width:100%}.kf-sort select{padding:0 36px 0 14px;font-size:16px;background-position:calc(100% - 20px) 24px,calc(100% - 14px) 24px}}
+
+/* n08fin-kcp: цена карточки на телефоне не вылезает за рамку */
+@media (max-width:700px){.kc-p,.kgrid-d .kc-p{font-size:14px;white-space:normal;text-wrap:balance;overflow-wrap:anywhere}}
