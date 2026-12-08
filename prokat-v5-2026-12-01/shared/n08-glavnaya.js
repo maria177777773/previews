@@ -33,6 +33,7 @@ function arrows(sec){var l=$('.t10-l',sec),pv=$('.t10-ar[data-d="-1"]',sec),nx=$
  function st(){pv.disabled=l.scrollLeft<=4;nx.disabled=l.scrollLeft+l.clientWidth>=l.scrollWidth-4}
  [pv,nx].forEach(function(b){b.addEventListener('click',function(){l.scrollBy({left:+b.dataset.d*Math.max(l.clientWidth*.85,300),behavior:'smooth'})})});
  l.addEventListener('scroll',function(){clearTimeout(l._t);l._t=setTimeout(st,60)},{passive:true});addEventListener('resize',st);sec._st=st;st();}
+Array.prototype.forEach.call(document.querySelectorAll('#top10-vse .t10'),arrows); /* общий ряд «Топ-10 оборудования для мероприятий» (n08t10) */
 if(box){
  $$('template[data-k]',box).forEach(function(t){t.parentNode.replaceChild(t.content,t)}); /* скрытые ряды лежат в template, раскрываем в живую разметку */
  var rows={};$$('.t10[data-k]',box).forEach(function(r){rows[r.getAttribute('data-k')]=r});

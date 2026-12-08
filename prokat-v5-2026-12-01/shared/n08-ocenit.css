@@ -1,0 +1,13 @@
+/* n08-ocenit: строка «Что оценить» над страницей превью. Снимается вместе с маркерами n08o при выкладке на боевой сайт. */
+.n08o{background:#fff1c9;border-bottom:1px solid rgba(23,33,28,.14)}
+.n08o[hidden]{display:none}
+.n08o .wrap{display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px}
+.n08o-t{flex:1 1 38%;margin:0;font:600 16px/1.35 var(--body,'Nunito Sans',system-ui,sans-serif);color:var(--ink,#17211c)}
+.n08o-t b{font-family:var(--head,'Rubik',system-ui,sans-serif);font-weight:700}
+.n08o-b{display:flex;flex:1 1 62%;gap:10px}
+.n08o-go{display:inline-flex;flex:1 1 0;min-width:0;min-height:52px;align-items:center;justify-content:center;padding:0 14px;border:0;border-radius:999px;background:var(--ink,#17211c);color:#fff;font:600 16px/1.15 var(--head,'Rubik',system-ui,sans-serif);text-align:center;text-decoration:none;cursor:pointer;transition:background .18s}
+.n08o-go:hover,.n08o-go:focus-visible{background:var(--red,#d23a2a);color:#fff}
+.n08o-hl{outline:4px solid #e9a51f;outline-offset:8px;border-radius:18px;transition:outline-color .3s}
+@media (max-width:760px){.n08o .wrap{flex-direction:column;align-items:stretch;gap:10px}.n08o-b{flex-direction:column}.n08o-go{flex:none;width:100%}}
+/* панель вариантов обложек (только превью) не должна закрывать нижнюю панель связи на телефоне */
+@media (max-width:760px){body:has(.vbar) .mbar{bottom:48px}body:has(.vbar){padding-bottom:128px}}
