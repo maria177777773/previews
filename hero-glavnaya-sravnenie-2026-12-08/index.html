@@ -1,0 +1,39 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Первый экран главной: вариант и живая страница</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0f1411;color:#fff;font:16px/1.4 Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0f1411;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid #2a332d}
+header h1{font-size:16px;margin:0 12px 0 0;font-weight:600}
+button{font:inherit;color:#fff;background:#1d2620;border:1px solid #38453c;border-radius:10px;padding:9px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#0aba59;border-color:#0aba59;color:#fff}
+.sep{width:1px;height:26px;background:#38453c;margin:0 6px}
+main{padding:0}
+figure{margin:0;display:none}figure.on{display:block}
+figure img{display:block;width:100%;max-width:1920px;height:auto;margin:0 auto}
+figcaption{padding:8px 14px;color:#a9b8ad;font-size:14px}
+</style></head><body>
+<header><h1>Первый экран главной</h1>
+<button data-g="a" data-k="variant" aria-pressed="true">Вариант</button><button data-g="a" data-k="live">Живая сейчас</button><button data-g="a" data-k="old">Было до правки</button>
+<span class="sep"></span>
+<button data-g="s" data-k="live">Слайд 1</button><button data-g="s" data-k="l1">Слайд 2</button><button data-g="s" data-k="l2">Слайд 3</button><button data-g="s" data-k="l3">Слайд 4</button><button data-g="s" data-k="l4">Слайд 5</button><button data-g="s" data-k="l5">Слайд 6</button>
+<span class="sep"></span>
+<button data-g="w" data-k="w1280a">Экран 1280</button><button data-g="w" data-k="w1920a">Экран 1920</button>
+</header>
+<main>
+<figure id="variant" class="on"><img src="img/variant.jpg" alt="Вариант первого экрана"><figcaption>Вариант: экран 1440, слайд 1</figcaption></figure>
+<figure id="live"><img src="img/live.jpg" alt="Живая главная"><figcaption>Живая главная сейчас: экран 1440, слайд 1</figcaption></figure>
+<figure id="old"><img src="img/old.jpg" alt="Главная до правки"><figcaption>Было до правки: экран 1440, слайд 1</figcaption></figure>
+<figure id="l1"><img src="img/l1.jpg" alt="Слайд 2"><figcaption>Живая главная: слайд 2</figcaption></figure>
+<figure id="l2"><img src="img/l2.jpg" alt="Слайд 3"><figcaption>Живая главная: слайд 3</figcaption></figure>
+<figure id="l3"><img src="img/l3.jpg" alt="Слайд 4"><figcaption>Живая главная: слайд 4</figcaption></figure>
+<figure id="l4"><img src="img/l4.jpg" alt="Слайд 5"><figcaption>Живая главная: слайд 5</figcaption></figure>
+<figure id="l5"><img src="img/l5.jpg" alt="Слайд 6"><figcaption>Живая главная: слайд 6</figcaption></figure>
+<figure id="w1280a"><img src="img/w1280a.jpg" alt="Экран 1280"><figcaption>Живая главная: экран 1280, слайд 1</figcaption></figure>
+<figure id="w1920a"><img src="img/w1920a.jpg" alt="Экран 1920"><figcaption>Живая главная: экран 1920, слайд 1</figcaption></figure>
+</main>
+<script>
+function show(k){document.querySelectorAll('figure').forEach(f=>f.classList.toggle('on',f.id===k));document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false'));if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);scrollTo(0,0)}
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.k)));
+addEventListener('keydown',e=>{const ids=[...document.querySelectorAll('figure')].map(f=>f.id);const cur=document.querySelector('figure.on').id;let i=ids.indexOf(cur);if(e.key==='ArrowRight')show(ids[(i+1)%ids.length]);if(e.key==='ArrowLeft')show(ids[(i+ids.length-1)%ids.length])});
+if(location.hash&&document.getElementById(location.hash.slice(1)))show(location.hash.slice(1));
+</script></body></html>
