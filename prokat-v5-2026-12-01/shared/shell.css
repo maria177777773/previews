@@ -536,6 +536,8 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 .pgrid .kc-bb{margin:auto 18px 18px}
 .kgrid-d .kc-bb{margin:auto 14px 14px}
 @media (max-width:760px){.kc-bb,.kgrid-d .kc-bb,.pgrid .kc-bb{margin:auto 12px 12px;padding-top:10px}.kc-bb .kc-add,.kc-bb .kc-more{min-height:44px;font-size:15px;padding:0 6px}}
+.pgrid .kc-bb .kc-add,.pgrid .kc-bb .kc-more{min-height:56px}
+@media (max-width:760px){.pgrid .kc-bb .kc-add,.pgrid .kc-bb .kc-more{min-height:52px}}
 .pi .svz-box{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
 .pi .svz-box[hidden]{display:none}
 .pi .svz-box .btn{width:100%;min-height:50px;padding:0 12px;margin:0;font-size:17px;white-space:nowrap}

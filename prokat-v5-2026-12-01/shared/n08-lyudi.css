@@ -1,6 +1,7 @@
 /* n08-lyudi.css: блок «Люди на ваше мероприятие» на страницах поводов (шаг 32_timbilding_lyudi.py) */
 .ly-sec .sec-sub{margin-bottom:0}
 .ly-g{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(min-width:1001px){.ly-g.ly-g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ly-i{display:flex;min-width:0}
 .ly-c{position:relative;display:flex;flex-direction:column;width:100%;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
 .ly-c:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 14px 30px rgba(23,33,28,.1)}
