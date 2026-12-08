@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Образец страницы видеозаписи · ФКС-Центр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b:#426bbd;--bd:#2f55a4;--ink:#121619;--t:#292929;--bg:#f2f4f9;--red:#a80d3b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;color:var(--t);background:#fff;font-size:16px;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* переключатель образца */
+.sw{position:sticky;top:0;z-index:50;background:#1b1f27;color:#fff;font-size:14px}
+.sw .w{display:flex;gap:12px;align-items:center;min-height:56px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.sw .lbl{opacity:.75;margin-right:4px}
+.sw .tabs{display:flex;gap:8px;flex:1;min-width:280px}
+.sw button{flex:1;font:600 15px Inter,Arial;border:0;border-radius:10px;padding:11px 14px;cursor:pointer;background:#2d3340;color:#fff}
+.sw button.on{background:#fff;color:#1b1f27}
+.sw .what{font:600 15px Inter,Arial;border:1px solid #5b6375;border-radius:10px;padding:10px 14px;background:none;color:#fff;cursor:pointer;flex:0 0 auto}
+.notes{display:none;background:#fffbe8;border-bottom:1px solid #eadfa8;font-size:15px}
+.notes.on{display:block}
+.notes .w{padding-top:20px;padding-bottom:22px}
+.notes h3{font-size:17px;margin-bottom:8px;color:var(--ink)}
+.notes ol{padding-left:22px;display:grid;gap:6px}
+.notes .need{margin-top:14px}
+.notes .need li{color:#6a5400}
+.view{display:none}.view.on{display:block}
+.shot img{width:100%;max-width:1440px;margin:0 auto;display:block}
+.shot .m{display:none}
+@media(max-width:700px){.shot .d{display:none}.shot .m{display:block}}
+
+/* шапка сайта */
+.hd{border-bottom:1px solid #eceef3;background:#fff}
+.hd .w{display:flex;align-items:center;gap:28px;height:76px}
+.hd .logo img{height:46px}
+.hd nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+.hd .ph{margin-left:auto;text-align:right;font-size:12px;color:#666}
+.hd .ph b{display:block;font-size:18px;color:var(--ink);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px Inter,Arial;border:0;border-radius:12px;padding:16px 28px;cursor:pointer;text-decoration:none;background:var(--b);color:#fff;transition:background .15s}
+.btn:hover{background:var(--bd)}
+.btn.red{background:var(--red)}
+.btn.wh{background:#fff;color:var(--b)}
+@media(max-width:900px){.hd nav{display:none}.hd .btn{display:none}}
+
+/* первый экран */
+.hero{padding:56px 0 64px}
+.hero .w{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:30px;padding:8px 16px;font-weight:600;font-size:15px;color:var(--ink)}
+.chip.rec{background:var(--b);color:#fff}
+.chip.rec i{width:9px;height:9px;border-radius:50%;background:#ff5b5b;display:inline-block}
+h1{font-size:44px;line-height:1.1;font-weight:800;color:var(--b);letter-spacing:-.5px}
+.sub{font-size:19px;font-weight:600;color:#3a3a3a;margin-top:16px}
+.buy{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
+.buy .pr{font-size:30px;font-weight:800;color:var(--ink);white-space:nowrap}
+.buy .pr small{display:block;font-size:14px;font-weight:500;color:#666}
+.hero .ph{position:relative;border-radius:22px;overflow:hidden}
+.hero .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.hero .cap{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:12px;padding:10px 14px;font-size:14px;color:#555}
+.hero .cap b{display:block;color:var(--ink);font-size:16px}
+.anch{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.anch a{border:2px solid var(--b);color:var(--b);border-radius:10px;padding:8px 16px;font-weight:600;font-size:15px;text-decoration:none}
+
+/* что получаете */
+.sec{padding:64px 0}
+.sec.gray{background:var(--bg)}
+h2{font-size:38px;line-height:1.15;font-weight:800;color:var(--ink);margin-bottom:32px;letter-spacing:-.3px}
+h2 span{color:var(--b)}
+.get{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.get>div{background:#fff;border-radius:18px;padding:28px;border:1px solid #e6e9f1}
+.get .ic{width:52px;height:52px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.get h3{font-size:20px;color:var(--ink);margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s;margin-top:20px}
+.steps>div{background:#fff;border-radius:18px;padding:26px 28px;border:1px solid #e6e9f1;position:relative}
+.steps>div::before{counter-increment:s;content:counter(s);display:flex;width:40px;height:40px;border-radius:50%;background:var(--b);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:14px;font-size:18px}
+.steps h3{font-size:18px;color:var(--ink);margin-bottom:4px}
+
+/* программа */
+.prog{display:grid;gap:12px;max-width:900px}
+.mod{background:var(--bg);border-radius:16px}
+.mod summary{list-style:none;display:flex;gap:18px;align-items:flex-start;padding:22px 26px;cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);line-height:1.35}
+.mod summary::-webkit-details-marker{display:none}
+.mod .n{flex:0 0 36px;height:36px;border-radius:10px;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px}
+.mod .mt{flex:1;padding-top:5px}
+.mod .pl{flex:0 0 28px;height:28px;position:relative;margin-top:4px}
+.mod .pl::before,.mod .pl::after{content:"";position:absolute;left:6px;right:6px;top:13px;height:2px;background:var(--b);transition:transform .2s}
+.mod .pl::after{transform:rotate(90deg)}
+.mod[open] .pl::after{transform:rotate(0)}
+.mod ul{padding:0 30px 24px 80px;display:grid;gap:8px}
+.mod li{padding-left:2px}
+.mod li::marker{color:var(--b)}
+.all{margin-top:18px;background:none;border:0;color:var(--b);font:600 16px Inter,Arial;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+/* лектор */
+.lec{max-width:900px}
+.lec img{border-radius:20px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
+.lec h3{font-size:26px;color:var(--ink);margin-bottom:12px}
+.lec p+p{margin-top:12px}
+
+/* стоимость */
+.price{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:stretch}
+.pc{background:var(--b);color:#fff;border-radius:22px;padding:36px;display:flex;flex-direction:column}
+.pc .t{font-size:22px;font-weight:700}
+.pc .sum{font-size:52px;font-weight:800;line-height:1.1;margin:10px 0 6px;white-space:nowrap}
+.pc ul{list-style:none;display:grid;gap:10px;margin:18px 0 28px}
+.pc li{display:flex;gap:10px}
+.pc li::before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23426bbd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:1px}
+.pc .btn{margin-top:auto;width:100%}
+.disc{background:var(--bg);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.disc .big{font-size:26px;font-weight:800;color:var(--b)}
+
+/* логотипы и отзывы */
+.logos{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.lg{background:#fff;border-radius:14px;height:86px;display:flex;align-items:center;justify-content:center;padding:12px}
+.lg img{max-height:58px;object-fit:contain}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rv{background:#fff;border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px;font-size:15px}
+.rv b{color:var(--ink);margin-top:auto}
+
+/* вопросы */
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{border:1px solid #e2e6ef;border-radius:14px;padding:0 24px}
+.faq summary{list-style:none;cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);padding:20px 0;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--b);font-weight:500;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding-bottom:20px}
+
+/* подвал */
+.ft{background:var(--b);color:#fff;padding:28px 0;font-size:14px}
+
+/* окно заявки */
+.mdl{position:fixed;inset:0;background:rgba(18,22,25,.6);z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.mdl.on{display:flex}
+.box{background:#fff;border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:34px;position:relative}
+.box h3{font-size:26px;color:var(--ink);line-height:1.2}
+.box .s{color:#555;margin:8px 0 20px}
+.box .x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:30px;cursor:pointer;color:#888;width:44px;height:44px}
+.fx{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-weight:600;color:var(--ink)}
+.fx .chip{background:var(--b);color:#fff;padding:5px 12px;font-size:14px}
+.f{display:grid;gap:12px}
+.f input,.f select{width:100%;font:16px Inter,Arial;border:1px solid #d5dae5;border-radius:12px;padding:14px 16px}
+.f .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f .btn{width:100%;margin-top:6px}
+.f .pd{font-size:13px;color:#777}
+.telw{position:relative}.telw input{padding-left:52px}.fl{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:24px;height:16px;display:flex;flex-direction:column;border:1px solid #d5dae5;border-radius:2px;overflow:hidden}.fl i{flex:1}
+.ok{display:none;text-align:center;padding:20px 0}
+
+@media(max-width:900px){
+  .hero{padding:28px 0 40px}
+  .hero .w,.lec,.price{grid-template-columns:1fr}
+  .hero .ph{order:-1}
+  h1{font-size:32px}
+  h2{font-size:29px;margin-bottom:24px}
+  .get,.steps,.revs{grid-template-columns:1fr}
+  .logos{grid-template-columns:repeat(4,1fr)}
+  .sec{padding:44px 0}
+  .mod summary{padding:18px;font-size:16px;gap:12px}
+  .mod ul{padding:0 18px 20px 40px}
+  .pc{padding:28px}
+  .pc .sum{font-size:42px}
+  .buy .btn{width:100%}
+  .f .two{grid-template-columns:1fr}
+  .box{padding:26px 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="sw"><div class="w">
+  <span class="lbl">Страница видеозаписи:</span>
+  <div class="tabs">
+    <button data-v="sejchas">Как сейчас у Нины</button>
+    <button data-v="obrazec" class="on">Образец</button>
+  </div>
+  <button class="what" id="whatBtn">Что изменил</button>
+</div></div>
+
+<div class="notes" id="notes"><div class="w">
+  <h3>Что изменил по сравнению с center-fks.ru/zapisi-format</h3>
+  <ol>
+    <li>Первый экран про запись: плашки «Видеозапись» и «Доступ 30 дней» вместо «20 августа · Вебинар». Дата осталась в подзаголовке: «запись практикума 20 августа».</li>
+    <li>Цена и кнопка «Купить запись» сразу на первом экране, не в конце страницы.</li>
+    <li>Новый блок «Что входит» и «Как получить запись» в 3 шага: заявка, счёт, доступ.</li>
+    <li>Программа свёрнута по темам: страница короче в 3 раза, первая тема открыта, «Развернуть все» одной кнопкой. Текст программы тот же, слово в слово.</li>
+    <li>Стоимость: убрал устаревшую «Скидку 10% до 25 мая» и пустые «р. р.», оставил «Скидка 10% постоянным клиентам».</li>
+    <li>Форма заявки для записи: формат «Видеозапись» уже выбран, нет полей «Даты обучения» и «Проживание».</li>
+    <li>Вопросы о записи: как придёт доступ, сколько он действует, можно ли оплатить от организации.</li>
+    <li>Логотипы и 3 отзыва остались, блоки «О компании», дипломы и «Корпоративное обучение» убрал: на странице записи они уводят от покупки.</li>
+  </ol>
+  <ol class="need">
+    <li>Уточнить у Нины: как выдаётся доступ после оплаты (ссылка на почту, личный кабинет). В образце написал «пришлём ссылку на почту».</li>
+    <li>Если у Нины есть длительность записи или фрагмент на 1-2 минуты, добавим их на первый экран: с ними покупают охотнее.</li>
+  </ol>
+</div></div>
+
+<div class="view shot" id="v-sejchas">
+  <img class="d" src="img/s1440-01.jpg" alt=""><img class="d" src="img/s1440-02.jpg" alt=""><img class="d" src="img/s1440-03.jpg" alt=""><img class="d" src="img/s1440-04.jpg" alt=""><img class="d" src="img/s1440-05.jpg" alt=""><img class="d" src="img/s1440-06.jpg" alt="">
+  <img class="m" src="img/s390-01.jpg" alt=""><img class="m" src="img/s390-02.jpg" alt=""><img class="m" src="img/s390-03.jpg" alt=""><img class="m" src="img/s390-04.jpg" alt=""><img class="m" src="img/s390-05.jpg" alt=""><img class="m" src="img/s390-06.jpg" alt=""><img class="m" src="img/s390-07.jpg" alt=""><img class="m" src="img/s390-08.jpg" alt=""><img class="m" src="img/s390-09.jpg" alt=""><img class="m" src="img/s390-10.jpg" alt=""><img class="m" src="img/s390-11.jpg" alt=""><img class="m" src="img/s390-12.jpg" alt=""><img class="m" src="img/s390-13.jpg" alt=""><img class="m" src="img/s390-14.jpg" alt=""><img class="m" src="img/s390-15.jpg" alt=""><img class="m" src="img/s390-16.jpg" alt=""><img class="m" src="img/s390-17.jpg" alt=""><img class="m" src="img/s390-18.jpg" alt=""><img class="m" src="img/s390-19.jpg" alt=""><img class="m" src="img/s390-20.jpg" alt=""><img class="m" src="img/s390-21.jpg" alt=""><img class="m" src="img/s390-22.jpg" alt=""><img class="m" src="img/s390-23.jpg" alt=""><img class="m" src="img/s390-24.jpg" alt=""><img class="m" src="img/s390-25.jpg" alt=""><img class="m" src="img/s390-26.jpg" alt=""><img class="m" src="img/s390-27.jpg" alt=""><img class="m" src="img/s390-28.jpg" alt=""><img class="m" src="img/s390-29.jpg" alt=""><img class="m" src="img/s390-30.jpg" alt="">
+</div>
+
+<div class="view on" id="v-obrazec">
+<header class="hd"><div class="w">
+  <a class="logo" href="#"><img src="img/07.png" alt="ФКС-Центр"></a>
+  <nav><a href="#">Расписание</a><a href="#">Семинары в записи</a><a href="#">Лекторы</a><a href="#">Контакты</a></nav>
+  <div class="ph">Ответим на вопросы<b>+7 (495) 943-83-23</b></div>
+  <a class="btn red" href="#" data-open>Консультация</a>
+</div></header>
+
+<section class="hero"><div class="w">
+  <div>
+    <div class="chips"><span class="chip rec"><i></i>Видеозапись</span><span class="chip">Доступ 30 дней</span><span class="chip">Методические материалы</span></div>
+    <h1>Налоговое планирование без разрывов по НДС и дробления бизнеса в 2026 году</h1>
+    <p class="sub">Запись практикума 20 августа для руководителей и финансовых служб</p>
+    <div class="buy">
+      <div class="pr">16 900 ₽<small>скидка 10% постоянным клиентам</small></div>
+      <a class="btn" href="#" data-open>Купить запись</a>
+    </div>
+    <div class="anch"><a href="#programma">Программа</a><a href="#lektor">Лектор</a><a href="#stoimost">Стоимость</a><a href="#voprosy">Вопросы</a></div>
+  </div>
+  <div class="ph">
+    <img src="img/08.jpg" alt="Кузьминых Артем Евгеньевич">
+    <div class="cap"><b>Кузьминых Артем Евгеньевич</b>аттестованный налоговый консультант, преподаватель НИУ ВШЭ</div>
+  </div>
+</div></section>
+
+<section class="sec gray"><div class="w">
+  <h2>Что <span>входит</span></h2>
+  <div class="get">
+    <div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#426bbd" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#426bbd"/></svg></div><h3>Полная запись практикума</h3><p>Все 6 тем программы и ответы на вопросы участников.</p></div>
+    <div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#426bbd" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></div><h3>Методические материалы</h3><p>Материалы лектора к практикуму.</p></div>
+    <div><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#426bbd" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Доступ на 30 дней</h3><p>Смотрите в удобное время.</p></div>
+  </div>
+  <h2 style="margin-top:56px">Как <span>получить запись</span></h2>
+  <div class="steps">
+    <div><h3>Оставьте заявку</h3><p>Имя, организация и почта, 1 минута.</p></div>
+    <div><h3>Оплатите счёт</h3><p>Направим счёт на организацию.</p></div>
+    <div><h3>Смотрите запись</h3><p>После оплаты пришлём ссылку на запись и материалы на почту.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="programma"><div class="w">
+  <h2>Программа <span>практикума</span></h2>
+  <div class="prog" id="prog"><details class="mod" open><summary><span class="n">1</span><span class="mt">Компромиссная налоговая нагрузка на уровне «и не стыдно, и не жалко». Не схемы, а модели. Налоговая система в процессе «донастройки»: что изменилось и что сегодня находится в зоне максимального риска</span><span class="pl"></span></summary><ul><li>агрессивная «оптимизация НДС» (обналичка, «бумажный НДС», «площадки»). Исключения: реальные покупки реальных товаров / работ / услуг, отсрочка уплаты НДС, покупка безразрывного НДС</li><li>дробление бизнеса при наличии явных признаков дробления, которые выявляются автоматически (цифровые следы). Дробление 3.0 («до мышей»), в т.ч. на субъектов АУСН</li><li>франчайзинг — больше не «волшебная таблетка» (не даёт защиты от обвинений в дроблении, а приносит дополнительные риски)</li><li>будущая ИАС «Дробление», отделы по дроблению в ИНФС, активизация работы по дроблению в связи с амнистией</li><li>региональные льготы по УСН (где остались) — чем заканчивается «налоговый туризм»</li><li>самозанятые и ИП: удобная модель аутсорсинга или «подмена трудовых отношений»? Межведомственные комиссии по обелению рынка труда</li><li>экстерриториальность и функциональная модель налогового контроля</li></ul></details><details class="mod"><summary><span class="n">2</span><span class="mt">Вредные советы, или как сделать так, чтобы у нас всё было, а нам за это ничего не было</span><span class="pl"></span></summary><ul><li>(почти) 6 млрд безНДСного оборота в год на УСН</li><li>посреднические договоры и АУСН: платим налоги столько, сколько захотим, когда захотим (если вдруг захотим)</li><li>спасаем вычеты по НДС от маркетплейсов</li><li>нас ждут в Сколково</li><li>делькредере и обеспечительные механизмы как нетипологизированные альтернативы избитому ИП-Управляющему</li><li>платформы-агрегаторы услуг самозанятых и фрилансеров — инструмент снижения рисков «подмены трудовых отношений» и банковского финмониторинга</li></ul></details><details class="mod"><summary><span class="n">3</span><span class="mt">Безразрывный НДС: что это такое в практическом смысле и где его взять в новых условиях</span><span class="pl"></span></summary><ul><li>управление добавленной стоимостью (и прибылью) для оптимизации по НДС (и налогу на прибыль) в 2026 году — как выстраивать работу без токсичных контрагентов и без проблем с вычетами</li><li>как сейчас находить, мотивировать и «создавать» безНДСных покупателей / заказчиков. Оборот с 5% НДС как де факто новый безНДСный оборот в условиях 2026 года</li><li>перераспределение маржи, вычетов и безНДСных расходов между плательщиками НДС и (оставшимися) неплательщиками НДС (включая субъектов АУСН), освобожденными от НДС и «квазиНДСниками»</li><li>разовые крупные сделки с отрицательной маржинальностью и обоснованием цены</li><li>безНДСные доходы у плательщиков НДС для финансирования безНДСных расходов</li></ul></details><details class="mod"><summary><span class="n">4</span><span class="mt">Антидробление — противоположность дробления: как на практике строить устойчивую низконалоговую структуру бизнеса в 2026 году</span><span class="pl"></span></summary><ul><li>структурирование — построение рациональной структуры группы компаний (лиц): не дробление, а управляемая бизнес-модель</li><li>что сегодня закон, суды и налоговые органы (скорее — их искусственный интеллект) считают искусственным дроблением, как они его выявляют и доказывают</li><li>внешние и «внутренние» признаки дробления и его налоговые последствия</li><li>неизбитые (пока) альтернативы франчайзингу: «незарегистрированный франчайзинг» и дилерская / партнёрская сеть + бухгалтерский аутсорсинг</li><li>многоцелевой виртуальный холдинг как разделение оборотов, активов, капитала, персонала, отношений с контрагентами и ответственности: операционные компании, торговый дом, закупочная / снабженческая структура, сервисные центры, хранители активов и капитала, риск-структуры и их роли в достижении компромиссной налоговой нагрузки и минимизации рисков</li><li>как сочетать защиту активов и безналоговый пассивный доход собственника: правильно встраиваем хранитель активов и капитала в виде личного фонда (+ЗПИФ?) в структуру виртуального холдинга</li></ul></details><details class="mod"><summary><span class="n">5</span><span class="mt">Как организовать контроль над бизнесом не «по понятиям», а по закону, но без аффилированности</span><span class="pl"></span></summary><ul><li>реальные риски аффилированности и мифы о ней</li><li>«я не халявщик, я Партнёр»: не «зиц-председатели Фунты», а младшие партнёры с реальным функционалом, мотивацией и ответственностью</li><li>экономические, управленческие, корпоративные, юридические, психологические и прочие механизмы защиты интересов собственника бизнеса</li></ul></details><details class="mod"><summary><span class="n">6</span><span class="mt">Финальная сессия</span><span class="pl"></span></summary><ul><li>ответы на вопросы участников</li><li>разбор отдельных практических ситуаций</li><li>по желанию и возможности — индивидуальный экспресс-анализ и экспресс-моделирование решений по налоговому планированию бизнеса на 2027–2028 годы</li></ul></details></div>
+  <button class="all" id="allBtn">Развернуть все темы</button>
+</div></section>
+
+<section class="sec gray" id="lektor"><div class="w">
+  <h2>Ведёт <span>практикум</span></h2>
+  <div class="lec">
+    <div>
+      <h3>Кузьминых Артем Евгеньевич</h3>
+      <p>Управляющий партнёр компании Кузьминых и партнёры™, консультант по налоговому планированию и построению холдинговых структур, аттестованный налоговый консультант (Ассоциация налоговых консультантов), преподаватель Национального исследовательского университета «Высшая школа экономики» (НИУ ВШЭ), магистр налогового права МГУ им. М.В. Ломоносова.</p>
+      <p>Обладает глубокими знаниями и большим опытом в области рационального построения интегрированных холдинговых структур, налогового планирования деятельности отдельных предприятий и групп компаний. Автор десятков статей по налоговому планированию для ведущих профессиональных изданий.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="stoimost"><div class="w">
+  <h2>Стоимость <span>записи</span></h2>
+  <div class="price">
+    <div class="pc">
+      <div class="t">Видеозапись практикума</div>
+      <div class="sum">16 900 ₽</div>
+      <ul><li>Полная запись всех 6 тем</li><li>Методические материалы</li><li>Доступ к записи на 30 дней</li><li>Оплата по счёту на организацию</li></ul>
+      <a class="btn wh" href="#" data-open>Купить запись</a>
+    </div>
+    <div class="disc">
+      <div class="big">Скидка 10%</div>
+      <p>постоянным клиентам ФКС-Центра.</p>
+      <p>Нужна запись для нескольких сотрудников? Укажите их число в заявке.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec gray"><div class="w">
+  <h2>У нас обучаются <span>ведущие компании</span></h2>
+  <div class="logos"><div class="lg"><img src="img/14.jpg" alt=""></div><div class="lg"><img src="img/15.jpg" alt=""></div><div class="lg"><img src="img/13.jpg" alt=""></div><div class="lg"><img src="img/12.jpg" alt=""></div><div class="lg"><img src="img/18.jpg" alt=""></div><div class="lg"><img src="img/17.jpg" alt=""></div><div class="lg"><img src="img/19.jpg" alt=""></div><div class="lg"><img src="img/16.jpg" alt=""></div></div>
+  <h2 style="margin-top:56px">Отзывы <span>наших слушателей</span></h2>
+  <div class="revs"><div class="rv"><p>Наша организация сотрудничает с компанией ФКС-Центр с 2014 года и хотела бы выразить благодарность коллективу за плодотворную работу, качественное обслуживание и индивидуальный подход. Даже за время короткий семинаров мы получаем положительные результаты и ценные советы. Желаем вам успехов и дальнейшего процветания.</p><b>Представители Федеральной таможенной службы</b></div><div class="rv"><p>Благодарим коллектив компании ФКС-Центр за активную работу, комплексный подход ко всем потребностям, возникающим в процессе совместной работе и за предоставление только актуальной информации. Надеемся на дальнейшее взаимовыгодное сотрудничество. Еще раз огромное спасибо за профессиональную помощь.</p><b>Отдел внешних связей МВД России</b></div><div class="rv"><p>Активное сотрудничество с компанией ФКС-Центр позволило заключить не один госконтракт. Оперативность действий и компетентность сотрудников в обучении значительно облегчило нам участие в коммерческих и государственных торгах. Выражаем благодарность коллективу компании ФКС-Центр и надеемся на дальнейшее сотрудничество!</p><b>Отделение ФГУП Почта России</b></div></div>
+</div></section>
+
+<section class="sec" id="voprosy"><div class="w">
+  <h2>Вопросы <span>о записи</span></h2>
+  <div class="faq">
+    <details open><summary>Как я получу запись?</summary><p>Оставьте заявку, мы направим счёт. После оплаты пришлём ссылку на запись и методические материалы на почту из заявки.</p></details>
+    <details><summary>Сколько действует доступ?</summary><p>30 дней с момента, когда пришлём ссылку.</p></details>
+    <details><summary>Можно оплатить от организации?</summary><p>Да. Укажите в заявке название организации и ИНН, счёт придёт на почту.</p></details>
+    <details><summary>Есть скидка?</summary><p>Постоянным клиентам ФКС-Центра скидка 10%.</p></details>
+  </div>
+  <div style="margin-top:32px"><a class="btn" href="#" data-open>Купить запись за 16 900 ₽</a></div>
+</div></section>
+
+<footer class="ft"><div class="w">© ФКС-Центр 2009–2026 · +7 (495) 943-83-23 · info@center-fks.ru</div></footer>
+</div>
+
+<div class="mdl" id="mdl"><div class="box">
+  <button class="x" id="x" aria-label="Закрыть">×</button>
+  <div id="fwrap">
+    <h3>Заявка на видеозапись</h3>
+    <p class="s">Направим счёт на организацию. После оплаты пришлём ссылку на запись.</p>
+    <div class="fx"><span class="chip">Видеозапись</span>Налоговое планирование без разрывов по НДС, 16 900 ₽</div>
+    <form class="f" id="f">
+      <input placeholder="Ваше имя" required>
+      <div class="two"><input placeholder="Название организации"><input placeholder="ИНН" inputmode="numeric"></div>
+      <div class="two"><div class="telw"><span class="fl" aria-hidden="true"><i style="background:#fff"></i><i style="background:#1c57d6"></i><i style="background:#d52b1e"></i></span><input id="tel" type="tel" placeholder="+7 (___) ___-__-__" required></div><input type="email" placeholder="Email" required></div>
+      <select><option>1 сотрудник</option><option>2 сотрудника</option><option>3 сотрудника</option><option>4 и больше</option></select>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="pd">Это образец: заявка никуда не отправляется.</p>
+    </form>
+  </div>
+  <div class="ok" id="ok"><h3>Это образец</h3><p class="s">На сайте здесь будет «Спасибо, счёт придёт на почту».</p></div>
+</div></div>
+
+<script>
+const sw=document.querySelectorAll('.sw [data-v]');
+function show(v){sw.forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));history.replaceState(null,'','?v='+v+location.hash);}
+sw.forEach(b=>b.onclick=()=>{show(b.dataset.v);scrollTo(0,0)});
+const q=new URLSearchParams(location.search).get('v');if(q==='sejchas')show('sejchas');
+document.getElementById('whatBtn').onclick=()=>document.getElementById('notes').classList.toggle('on');
+const mdl=document.getElementById('mdl');
+document.querySelectorAll('[data-open]').forEach(a=>a.onclick=e=>{e.preventDefault();mdl.classList.add('on')});
+document.getElementById('x').onclick=()=>mdl.classList.remove('on');
+mdl.onclick=e=>{if(e.target===mdl)mdl.classList.remove('on')};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('fwrap').style.display='none';document.getElementById('ok').style.display='block'};
+const allBtn=document.getElementById('allBtn');let opened=false;
+allBtn.onclick=()=>{opened=!opened;document.querySelectorAll('#prog details').forEach(d=>d.open=opened);allBtn.textContent=opened?'Свернуть темы':'Развернуть все темы'};
+// маска телефона: весь шаблон сразу
+const tel=document.getElementById('tel');const T='+7 (___) ___-__-__';
+function fmt(v){let d=v.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);d=d.slice(0,10);let i=0;return T.replace(/_/g,()=>i<d.length?d[i++]:'_')}
+tel.addEventListener('focus',()=>{if(!tel.value)tel.value=T;});
+tel.addEventListener('input',()=>{const s=fmt(tel.value);tel.value=s;const p=s.indexOf('_');tel.setSelectionRange(p<0?s.length:p,p<0?s.length:p)});
+tel.value=T;
+</script>
+</body>
+</html>
