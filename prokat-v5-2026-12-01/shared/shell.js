@@ -11,7 +11,7 @@ var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'
  function apply(){['v3','v14','cov'].forEach(function(k){var ok=k==='cov'?'12345678':'abc',d=ok[0],v=(q.get(k)||d).toLowerCase();if(v.length!==1||ok.indexOf(v)<0)v=d;h.setAttribute('data-'+k,v);
   $$('.vbar [data-k="'+k+'"]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});});}
  apply();
- $$('.vbar [data-k]').forEach(function(b){b.addEventListener('click',function(){q.set(b.dataset.k,b.dataset.v);try{history.replaceState(null,'','?'+q.toString())}catch(e){}apply();});});
+ $$('.vbar [data-k]').forEach(function(b){b.addEventListener('click',function(){q.set(b.dataset.k,b.dataset.v);try{history.replaceState(null,'','?'+q.toString())}catch(e){}apply();var tg={cov:'#katalog'}[b.dataset.k],el=tg&&document.querySelector(tg);if(el){var o=0;$$('.vbar,header.top').forEach(function(x){var r=x.getBoundingClientRect();if(getComputedStyle(x).position.match(/fixed|sticky/))o+=r.height});window.scrollTo({top:el.getBoundingClientRect().top+scrollY-o-12,behavior:'smooth'});var H=document.documentElement;H.classList.add('vb-jump');setTimeout(function(){document.addEventListener('mousemove',function f(){H.classList.remove('vb-jump');document.removeEventListener('mousemove',f)})},900);el.style.transition='box-shadow .3s';el.style.boxShadow='0 0 0 4px #e9a51f';setTimeout(function(){el.style.boxShadow=''},1600);}});});
 })();
 /* ---------- меню ---------- */
 var nav=$('#nav'),burger=$('#burger');
@@ -180,3 +180,5 @@ document.addEventListener('click',function(e){var s=e.target.closest('[data-svz]
 var bg=document.getElementById('pbg');if(bg){new MutationObserver(function(){if(!bg.hidden)return;var x=bg.querySelector('.svz-box');if(!x)return;x.hidden=true;var s=bg.querySelector('[data-svz]');if(s)s.setAttribute('aria-expanded','false');var n=x.nextElementSibling;if(n&&n.classList.contains('max-note'))n.remove();}).observe(bg,{attributes:true,attributeFilter:['hidden']});}
 })();
 /* n08k1:end */
+
+(function(){var st=document.createElement('style');st.id='vb-jump-css';st.textContent='html.vb-jump .has-dd:hover>.dd{display:none!important}.vbar{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;z-index:200;box-shadow:0 -4px 16px rgba(0,0,0,.25)}body:has(.vbar){padding-bottom:72px}';document.head.appendChild(st)})();
