@@ -123,53 +123,9 @@ html[data-v3=c] .gd-c{display:block}
 .kc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,33,28,.16)}
 .kc-i{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#e9e3d6}
 .kc-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.kc-ic{position:absolute;inset:0;display:none;align-items:center;justify-content:center}
-.kc-ic .ico{width:46%;height:46%}
 .kc-b{display:flex;flex-direction:column;gap:3px;padding:10px 12px 12px;flex:1}
 .kc-n{font:700 15px/1.2 var(--head);min-height:2.4em}
 .kc-p{font-size:13px;color:var(--mute);margin-top:auto}
-/* 1: фото, подпись снизу (по умолчанию) */
-/* 2: синяя обложка, белая иконка */
-[data-cov="2"] .kc-i{background:var(--blue)}
-[data-cov="2"] .kc-i img{display:none}
-[data-cov="2"] .kc-ic{display:flex;color:#fff}
-/* 3: фирменные цвета по очереди */
-[data-cov="3"] .kc-i img{display:none}
-[data-cov="3"] .kc-ic{display:flex;color:#fff}
-[data-cov="3"] .kc0 .kc-i{background:var(--blue)}
-[data-cov="3"] .kc1 .kc-i{background:var(--red)}
-[data-cov="3"] .kc2 .kc-i{background:var(--yel)}
-[data-cov="3"] .kc2 .kc-ic{color:var(--ink)}
-/* 4: кремовая, иконка в цветном круге */
-[data-cov="4"] .kc{background:#fff6e3}
-[data-cov="4"] .kc-i{background:#fff6e3}
-[data-cov="4"] .kc-i img{display:none}
-[data-cov="4"] .kc-ic{display:flex;color:#fff}
-[data-cov="4"] .kc-ic::before{content:"";position:absolute;width:64%;height:64%;border-radius:50%;background:var(--blue)}
-[data-cov="4"] .kc1 .kc-ic::before{background:var(--red)}
-[data-cov="4"] .kc2 .kc-ic::before{background:var(--yel)}
-[data-cov="4"] .kc2 .kc-ic{color:var(--ink)}
-[data-cov="4"] .kc-ic .ico{position:relative;width:34%;height:34%}
-/* 5: фото + круглый значок с иконкой */
-[data-cov="5"] .kc-ic{display:flex;inset:auto 10px 10px auto;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-[data-cov="5"] .kc-ic .ico{width:22px;height:22px}
-/* 6: дуотон: фото под синим, белая иконка */
-[data-cov="6"] .kc-i img{filter:grayscale(1) contrast(1.1)}
-[data-cov="6"] .kc-i::after{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:multiply;opacity:.88}
-[data-cov="6"] .kc-ic{display:flex;z-index:2;color:#fff}
-[data-cov="6"] .kc-ic .ico{width:40%;height:40%}
-/* 7: белая карточка, синяя иконка на жёлтом пятне */
-[data-cov="7"] .kc-i{background:#fff}
-[data-cov="7"] .kc-i img{display:none}
-[data-cov="7"] .kc-ic{display:flex;color:var(--blue)}
-[data-cov="7"] .kc-ic::before{content:"";position:absolute;width:58%;height:52%;left:24%;top:26%;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;background:var(--yel);opacity:.55}
-[data-cov="7"] .kc-ic .ico{position:relative;width:44%;height:44%}
-/* 8: тёмная, жёлтая иконка, белый текст */
-[data-cov="8"] .kc{background:var(--ink);color:#fff}
-[data-cov="8"] .kc-i{background:var(--ink)}
-[data-cov="8"] .kc-i img{display:none}
-[data-cov="8"] .kc-ic{display:flex;color:var(--yel)}
-[data-cov="8"] .kc-p{color:rgba(255,255,255,.75)}
 /* подобрать под повод: поиск */
 .pv-f{margin:0 0 10px}
 .pv-l{display:block;font:700 17px/1.3 var(--head);margin:0 0 8px}
@@ -215,8 +171,6 @@ html[data-v3=c] .gd-c{display:block}
 .kc-b{padding:6px 4px 8px}
 .kc-n{font-size:10.5px;letter-spacing:-.05em;min-height:2.5em;hyphens:none;overflow-wrap:normal;word-break:keep-all}
 .kc-p{font-size:11px}
-[data-cov="5"] .kc-ic{width:30px;height:30px;right:6px;bottom:6px}
-[data-cov="5"] .kc-ic .ico{width:17px;height:17px}
 }
 .rail-wrap .rail[hidden]{display:none!important}
 .pv-st{line-height:1.5;height:1.5em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}

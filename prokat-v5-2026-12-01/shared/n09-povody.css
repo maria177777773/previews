@@ -1,0 +1,5 @@
+/* n09 s3_povody: SEO-текст страниц поводов */
+.seo-pov .seo-t{max-width:860px;margin-top:20px}
+.seo-pov .seo-t h3{font-family:Rubik,sans-serif;font-weight:700;font-size:22px;line-height:1.25;margin:28px 0 8px;color:var(--ink)}
+.seo-pov .seo-t p{font-size:17px;line-height:1.6;margin:0 0 12px;color:var(--ink)}
+@media (max-width:760px){.seo-pov .seo-t h3{font-size:19px;margin-top:22px}.seo-pov .seo-t p{font-size:16px}}

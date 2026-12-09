@@ -52,7 +52,7 @@ if(box){
 
 /* ---- «Готовые наборы»: повод + число гостей -> /gotovye-nabory/?povod=…&g=… ---- */
 var pk=$('.np-pick');
-if(pk){var go=$('a.btn',pk),sp=$('select[name=povod]',pk),sg=$('select[name=g]',pk),base=go.getAttribute('data-base');
+if(pk&&pk.querySelector('a.btn')){var go=$('a.btn',pk),sp=$('select[name=povod]',pk),sg=$('select[name=g]',pk),base=go.getAttribute('data-base');
  function upd(){var q=[];if(sp.value)q.push('povod='+encodeURIComponent(sp.value));if(sg.value)q.push('g='+encodeURIComponent(sg.value));go.href=base+(q.length?'?'+q.join('&'):'')}
  sp.addEventListener('change',upd);sg.addEventListener('change',upd);upd();}
 })();
