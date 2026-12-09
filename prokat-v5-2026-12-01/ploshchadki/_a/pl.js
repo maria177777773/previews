@@ -93,7 +93,7 @@ function shut(d){if(d)d.hidden=true;lock(false);if(cur){try{cur.focus({preventSc
 function openBk(b,setName){if(!bk)return;var h=$('#bk-h'),vn=b&&b.dataset.venue,nm=$('#bk-n'),nv=$('#bk-nv'),vv=$('#bk-v');
  if(vn){h.textContent=vn+', скидка 5%';vv.value=vn}
  nv.value=setName||'';nm.hidden=!setName;nm.textContent=setName?'Набор «'+setName+'»':'';
- var f=$('.pf-bk',bk),m=$('.fmsg',f);if(m)m.textContent='';
+ var f=$('.pf-bk',bk),m=$('.fmsg',f);if(m)m.textContent='';var gb=$('button[type=submit]',f);if(gb){gb.disabled=false;gb.textContent='Отправить заявку'}
  bk.hidden=false;lock(true);var x=$('.dx',bk);if(x)x.focus({preventScroll:true})}
 document.addEventListener('click',function(e){
  var k=e.target.closest('[data-bk]');if(k){e.preventDefault();cur=k;if(dlg)dlg.hidden=true;openBk(k,'');return}

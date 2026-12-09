@@ -1,0 +1,23 @@
+/* n09-svyaz: поле «Как удобнее связаться» и общий вид заявки */
+.svz-tel[hidden],.svz-nik[hidden]{display:none!important}
+.svz-sp{margin-top:0}
+.cart-pan .lead-f .p6-l,.lead-f .p6-l{margin-top:2px}
+.lead-f .p6-ag{margin-top:2px}
+.lead-f .fld{height:56px;flex:none}
+.cart-pan .lead-f .fld{background:#f6f1e3}
+.fm-r .p6-l{margin-top:2px}
+.fm-r .p6-ag{margin-top:2px;font-size:14px}
+.nb-hint{margin:6px 0 0}
+/* площадки: окно брони и подбор. Своя сетка вместо четырёх колонок под дату и гостей */
+.pf.pf-lead.n9s{display:flex!important;flex-direction:column;gap:10px;grid-template-columns:none!important;grid-template-areas:none!important;align-items:stretch}
+.pf.n9s .p6-l{margin:6px 0 0;font:700 15px/1.2 var(--head);color:var(--mute)}
+.pf.n9s .p6-l:first-of-type{margin-top:0}
+.pf.n9s .fld{flex:none;height:56px;padding:0 20px;background:#fff;box-shadow:inset 0 0 0 2px #d9d2c2;border-radius:999px}
+.pf.n9s .fld:focus-within{outline:4px solid var(--yel)}
+.pf.n9s .fld input{flex:1;min-width:0;width:auto;min-height:0;height:auto;border:0;border-radius:0;padding:0;background:none;font:700 18px/1 var(--body)}
+.pf.n9s .p6-sp input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;padding:0;border:0}
+.pf.n9s .p6-ag{margin:6px 0 0;font-size:15px;align-items:flex-start}
+.pf.n9s .p6-ag input{flex:none;width:22px;min-width:22px;height:22px;min-height:0;margin:0;padding:0;border:0}
+.pf.n9s .btn{grid-area:auto;width:100%;min-height:60px;margin-top:6px}
+.pf.n9s .fmsg{grid-column:auto;min-height:0}
+.pf.n9s .svz-tel .flag,.pf.n9s .fld .flag{position:static;flex:none}

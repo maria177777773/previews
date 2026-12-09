@@ -292,7 +292,7 @@ function setWindow() {
     '<div class="n8-sh"><div class="n8-sim"><img src="" alt="" width="800" height="600"></div><div class="n8-sti"><p class="n8-sk">Готовый набор</p><h2 id="n8-st"></h2><p class="n8-sm" id="n8-sm"></p><p class="n8-sc" id="n8-sc"></p></div></div>' +
     '<h3 class="n8-sl">Что входит</h3><ul class="n8-si" id="n8-si"></ul>' +
     '<p class="n8-ss">Хотите изменить набор? Менеджер соберёт под вас.</p>' +
-    '<div class="n8-sb"><button class="btn btn-red sc-order" type="button" id="n8-so" data-set="" data-sum="">Заказать набор</button><button class="btn btn-line" type="button" id="n8-sa">В корзину</button></div><p class="n8-sx" id="n8-sx" aria-live="polite"></p></div>';
+    '<div class="n8-sb"><button class="btn btn-red sc-order" type="button" id="n8-so" data-set="" data-sum="">Связаться</button><button class="btn btn-line" type="button" id="n8-sa">В корзину</button></div><p class="n8-sx" id="n8-sx" aria-live="polite"></p></div>';
   document.body.appendChild(sw);
   sw.addEventListener('click', function (e) { if (e.target === sw || e.target.closest('.n8-x')) closeSet(); });
   return sw;

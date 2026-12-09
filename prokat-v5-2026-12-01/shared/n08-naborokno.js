@@ -69,8 +69,7 @@
     if (t) { t.value = ''; t.dispatchEvent(new Event('input', { bubbles: true })); }
     $('.fmsg', form).textContent = '';
     var go = $('.o-go', form); go.disabled = false; go.textContent = 'Отправить заявку';
-    var dt = $('input[name=date]', form);
-    if (dt) { var d = new Date(); dt.min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    /* n09-svyaz: в окне набора даты нет */
   }
   function open(x, from) {
     x.povod = x.povod || PAGE_POVOD;
@@ -130,15 +129,18 @@
     var m = $('.fmsg', f), t = $('input[data-tel]', f), a = $('input[data-agree]', f), sb = $('.o-go', f);
     var bad = function (msg, el) { e.preventDefault(); e.stopImmediatePropagation(); m.textContent = msg; if (el) el.focus({ preventScroll: true }); };
     if (sb && sb.disabled) { e.preventDefault(); e.stopImmediatePropagation(); return; } /* заявка уже отправлена: второй раз не пишем */
-    if (t && t.digits && t.digits() < 10) return bad('Введите телефон полностью', t);
-    if (a && !a.checked) return bad('Отметьте согласие на обработку данных', a);
+    var svz = window.ProkatSvyaz && $('.svz-sp', f);
+    if (svz) { var se = ProkatSvyaz.err(f); if (se) return bad(se); }
+    else {
+      if (t && t.digits && t.digits() < 10) return bad('Введите телефон полностью', t);
+      if (a && !a.checked) return bad('Отметьте согласие на обработку данных', a);
+    }
     var nm = $('input[data-name]', f);
     f.dataset.ok = 'Спасибо, заявка на набор «' + (cur ? cur.name : '') + '» принята. Менеджер перезвонит в рабочее время.';
     var val = function (n) { var el = f.elements[n]; return el ? el.value.trim() : ''; };
-    window.P6LEADS.push({
-      name: nm ? nm.value.trim() : '', tel: t ? t.value : '', date: val('date'), guests: val('guests'), comment: val('comment'),
-      nabor: cur ? cur.name : '', slug: cur ? cur.slug : '', sum: cur ? cur.sum : 0, povod: cur ? cur.povod : PAGE_POVOD, agree: true
-    });
+    var ex = { nabor: cur ? cur.name : '', slug: cur ? cur.slug : '', sum: cur ? cur.sum : 0, povod: cur ? cur.povod : PAGE_POVOD };
+    if (svz) ProkatSvyaz.lead(f, ex);
+    else window.P6LEADS.push({ name: nm ? nm.value.trim() : '', tel: t ? t.value : '', nabor: ex.nabor, slug: ex.slug, sum: ex.sum, povod: ex.povod, agree: true });
   }, true);
 
   /* Esc: закрывает только верхнее окно (окно позиции и форма заказа закрываются своими обработчиками) */

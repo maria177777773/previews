@@ -1,4 +1,4 @@
-/* n09: готовые наборы на страницах персонала. Кнопка «Добавить набор в смету» кладёт весь состав в корзину;
+/* n09: готовые наборы на страницах персонала. Кнопка «Добавить набор в корзину» кладёт весь состав в корзину;
    в окне набора (#nbg, n08-naborokno.js) единицы людей вместо «шт» и цена без «за сутки». */
 (function () {
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
@@ -19,7 +19,7 @@
       return { id: l.dataset.id, name: l.dataset.n, price: +l.dataset.p, qty: +l.dataset.q || 1 };
     });
     if (window.ProkatShell && ProkatShell.cart) ProkatShell.cart.add(rows);
-    b.disabled = true; b.textContent = 'Набор в смете';
+    b.disabled = true; b.textContent = 'Набор в корзине';
   });
   var bg = document.getElementById('nbg');
   if (!bg) return;

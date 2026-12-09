@@ -45,8 +45,11 @@ $$('input[data-tel]').forEach(maskInit);
 /* ---------- формы заявок (в превью без отправки) ---------- */
 $$('form[data-lead]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();
  var t=$('input[data-tel]',f),m=$('.fmsg',f),n=$('input[data-name]',f);
- if(t&&t.digits()<10){t.focus({preventScroll:true});if(m)m.textContent='Введите телефон полностью';return;}
- if(m)m.textContent=f.dataset.ok||'Спасибо, заявка принята. Перезвоним в течение 15 минут.';
+ var sv=window.ProkatSvyaz&&$('.svz-sp',f);
+ if(sv){var se=ProkatSvyaz.err(f);if(se){if(m)m.textContent=se;return;}if(!f.classList.contains('nb-f'))ProkatSvyaz.lead(f);}
+ else if(t&&t.digits()<10){t.focus({preventScroll:true});if(m)m.textContent='Введите телефон полностью';return;}
+ var dk=f.dataset.ok||'Спасибо, заявка принята. Перезвоним в течение 15 минут.';
+ if(m)m.textContent=sv?ProkatSvyaz.ok(f,dk):dk;
  var b=$('button[type=submit]',f);if(b){b.textContent='Принято';b.disabled=true;}});});
 /* ---------- Max: копирует номер ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-max]');if(!b)return;
@@ -146,12 +149,13 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
 window.P6LEADS=window.P6LEADS||[];
 function check(f){var t=$('input[data-tel]',f),m=$('.fmsg',f),a=$('input[data-agree]',f);
+ if(window.ProkatSvyaz&&$('.svz-sp',f)){var se=ProkatSvyaz.err(f);if(se){m.textContent=se;return false;}return true;}
  if(t&&t.digits&&t.digits()<10){t.focus({preventScroll:true});m.textContent='Введите телефон полностью';return false;}
  if(a&&!a.checked){m.textContent='Отметьте согласие на обработку данных';return false;}return true;}
-function data(f){var o={};$$('input,select,textarea',f).forEach(function(i){if(i.type==='radio'){if(i.checked)o.sposob=i.value;}else if(i.type==='checkbox'){o.agree=i.checked}else if(i.dataset.tel!==undefined){o.tel=i.value}else if(i.dataset.name!==undefined){o.name=i.value}else if(i.name){o[i.name]=i.value}else if(i.type==='date'){o.date=i.value}});return o;}
+function data(f){if(window.ProkatSvyaz&&$('.svz-sp',f))return ProkatSvyaz.data(f);var o={};$$('input,select,textarea',f).forEach(function(i){if(i.type==='radio'){if(i.checked)o.sposob=i.value;}else if(i.type==='checkbox'){o.agree=i.checked}else if(i.dataset.tel!==undefined){o.tel=i.value}else if(i.dataset.name!==undefined){o.name=i.value}else if(i.name){o[i.name]=i.value}else if(i.type==='date'){o.date=i.value}});return o;}
 /* форма консультации v2 (в превью без отправки) */
 $$('form[data-lead2]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();if(!check(f))return;
- var o=data(f);window.P6LEADS.push(o);var m=$('.fmsg',f);m.textContent=f.dataset.ok+(o.akciya?' Акция: '+o.akciya+'.':'');
+ var o=data(f);window.P6LEADS.push(o);var m=$('.fmsg',f);m.textContent=(window.ProkatSvyaz&&$('.svz-sp',f)?ProkatSvyaz.ok(f,f.dataset.ok):f.dataset.ok)+(o.akciya?' Акция: '+o.akciya+'.':'');
  var b=$('button[type=submit]',f);b.textContent='Принято';b.disabled=true;});});
 /* акция в заявку (страница акций) */
 document.addEventListener('click',function(e){var a=e.target.closest('[data-akciya]');if(!a)return;var f=$('form[data-lead2]');if(!f)return;
@@ -161,13 +165,13 @@ var bg=$('#obg');
 if(bg){var last=null,fo=$('form[data-order]',bg);
  var open=function(b){last=b;var n=b.dataset.set,s=+b.dataset.sum||0;$('#oTitle').textContent=n;$('#oSum').textContent=s?fmt(s)+' ₽ за сутки, доставку и монтаж посчитает менеджер':'';
   $('input[name=nabor]',fo).value=n;$('.fmsg',fo).textContent='';var go=$('.o-go',fo);go.disabled=false;go.textContent='Отправить заявку';
-  try{var g=JSON.parse(localStorage.getItem('prokat-gd')||'{}');if(g.d&&!$('#oDate').value)$('#oDate').value=g.d}catch(_){}
+  /* n09-svyaz: в окне набора даты нет */
   bg.hidden=false;document.body.style.overflow='hidden';$('#oName').focus({preventScroll:true});};
  var close=function(){bg.hidden=true;document.body.style.overflow='';if(last)last.focus({preventScroll:true});};
  document.addEventListener('click',function(e){var b=e.target.closest('.sc-order');if(b){e.preventDefault();open(b);return;}if(e.target===bg||e.target.closest('#obg .px'))close();});
  document.addEventListener('keydown',function(e){if(!bg.hidden&&e.key==='Escape')close();});
  fo.addEventListener('submit',function(e){e.preventDefault();if(!check(fo))return;var o=data(fo);window.P6LEADS.push(o);
-  $('.fmsg',fo).textContent='Спасибо, заявка на набор «'+o.nabor+'» принята. Перезвоним в рабочее время.';var go=$('.o-go',fo);go.textContent='Принято';go.disabled=true;});}
+  var ms='Спасибо, заявка на набор «'+o.nabor+'» принята. Перезвоним в рабочее время.';$('.fmsg',fo).textContent=window.ProkatSvyaz?ProkatSvyaz.ok(fo,ms):ms;var go=$('.o-go',fo);go.textContent='Принято';go.disabled=true;});}
 /* главная: при «Подробнее» карточки ряда держат высоту, кнопки не прыгают */
 document.addEventListener('click',function(e){var m=e.target.closest('.nb .sc-more');if(!m)return;var c=m.closest('.nb'),g=c.closest('.nbg')||document;
  if(!c.classList.contains('open')){if(!$('.nb.open',g)){$$('.nb-a',g).forEach(function(x){x.style.minHeight=x.getBoundingClientRect().height+'px'});if(g.classList)g.classList.add('nb-pin');}}
