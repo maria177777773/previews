@@ -574,3 +574,6 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 .vp6-b p{font-size:16px}
 }
 /* n08p-a2:vhod:end */
+/* контакты: номера нет (shared/kontakty.js, tel_text пуст) -> кнопки и строки «Позвонить» скрыты, место номера в шапке держится */
+a[href="tel:"]{display:none!important}
+.top .ph[href="tel:"]{display:inline-flex!important;visibility:hidden}

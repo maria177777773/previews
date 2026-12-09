@@ -54,16 +54,26 @@
 
   /* ---------- окно ---------- */
   var cur = null, lastBtn = null;
-  var form = $('#nbF', bg), btnO = $('#nbO', bg), btnA = $('#nbA', bg), note = $('#nbX', bg);
+  var form = $('#nbF', bg), btnA = $('#nbA', bg), note = $('#nbX', bg);
+  /* код страницы-повода из адреса: /<повод>/ (на preview перед ним стоит папка prokat-v5-…) */
+  function povodOf(path) {
+    var p = String(path).replace(/index\.html$/, '').split('/').filter(Boolean), i = -1;
+    p.forEach(function (x, k) { if (i < 0 && /^prokat-v5-/.test(x)) i = k; });
+    if (i >= 0) p = p.slice(i + 1);
+    return p[0] || '';
+  }
+  var PAGE_POVOD = povodOf(location.pathname);
   function resetForm() {
-    form.reset(); form.hidden = true; form.dataset.ok = '';
+    form.reset(); form.dataset.ok = '';
     var t = $('input[data-tel]', form);
     if (t) { t.value = ''; t.dispatchEvent(new Event('input', { bubbles: true })); }
     $('.fmsg', form).textContent = '';
     var go = $('.o-go', form); go.disabled = false; go.textContent = 'Отправить заявку';
-    btnO.setAttribute('aria-expanded', 'false');
+    var dt = $('input[name=date]', form);
+    if (dt) { var d = new Date(); dt.min = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   }
   function open(x, from) {
+    x.povod = x.povod || PAGE_POVOD;
     cur = x; lastBtn = from || null;
     var im = $('.nb-im img', bg); im.src = x.img; im.alt = 'Набор «' + x.name + '»';
     $('#nbT', bg).textContent = x.name;
@@ -105,12 +115,6 @@
     if (hf) { e.preventDefault(); e.stopImmediatePropagation(); fromLink(hf); return; }
     if (bg.hidden) return;
     if (t === bg || t.closest('.nb-x')) { close(); return; }
-    if (t.closest('#nbO')) {
-      var show = form.hidden;
-      form.hidden = !show; btnO.setAttribute('aria-expanded', show);
-      if (show) { var nm = $('input[data-name]', form); if (nm) nm.focus({ preventScroll: true }); form.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-      return;
-    }
     if (t.closest('#nbA') && cur) {
       var rows = cur.items.map(function (i) { return { id: i.id, name: i.n, price: i.p, qty: i.q }; });
       if (window.ProkatShell && ProkatShell.cart) ProkatShell.cart.add(rows);
@@ -123,13 +127,18 @@
   document.addEventListener('submit', function (e) {
     var f = e.target;
     if (!f.classList || !f.classList.contains('nb-f')) return;
-    var m = $('.fmsg', f), t = $('input[data-tel]', f), a = $('input[data-agree]', f);
+    var m = $('.fmsg', f), t = $('input[data-tel]', f), a = $('input[data-agree]', f), sb = $('.o-go', f);
     var bad = function (msg, el) { e.preventDefault(); e.stopImmediatePropagation(); m.textContent = msg; if (el) el.focus({ preventScroll: true }); };
+    if (sb && sb.disabled) { e.preventDefault(); e.stopImmediatePropagation(); return; } /* заявка уже отправлена: второй раз не пишем */
     if (t && t.digits && t.digits() < 10) return bad('Введите телефон полностью', t);
     if (a && !a.checked) return bad('Отметьте согласие на обработку данных', a);
     var nm = $('input[data-name]', f);
     f.dataset.ok = 'Спасибо, заявка на набор «' + (cur ? cur.name : '') + '» принята. Менеджер перезвонит в рабочее время.';
-    window.P6LEADS.push({ name: nm ? nm.value : '', tel: t ? t.value : '', nabor: cur ? cur.name : '', sum: cur ? cur.sum : 0, agree: true });
+    var val = function (n) { var el = f.elements[n]; return el ? el.value.trim() : ''; };
+    window.P6LEADS.push({
+      name: nm ? nm.value.trim() : '', tel: t ? t.value : '', date: val('date'), guests: val('guests'), comment: val('comment'),
+      nabor: cur ? cur.name : '', slug: cur ? cur.slug : '', sum: cur ? cur.sum : 0, povod: cur ? cur.povod : PAGE_POVOD, agree: true
+    });
   }, true);
 
   /* Esc: закрывает только верхнее окно (окно позиции и форма заказа закрываются своими обработчиками) */
@@ -173,14 +182,40 @@
     page(u.pathname).then(function (d) {
       var a = d.querySelector('#nabor-' + (window.CSS && CSS.escape ? CSS.escape(slug) : slug) + ' article.sc');
       if (!a) return go();
-      open(read(a), link);
+      var x = read(a); x.povod = povodOf(u.pathname);
+      open(x, link);
     }, go);
   }
+
+  /* ---------- /<повод>/#nabor-<slug> открывает окно набора (карточка есть на странице); #nabory только прокручивает ---------- */
+  function openHash() {
+    var h = location.hash.match(/^#nabor-(.+)$/);
+    if (!h) return;
+    var slug = decodeURIComponent(h[1]);
+    if (!bg.hidden && cur && cur.slug === slug) return;
+    var a = $('#nabor-' + (window.CSS && CSS.escape ? CSS.escape(slug) : slug) + ' article.sc');
+    if (a) open(read(a), $('.sc-more', a));
+  }
+  window.addEventListener('hashchange', openHash);
 
   /* ---------- ?open=slug и ?nabor=1 ---------- */
   var q = new URLSearchParams(location.search), os = q.get('open'), first = q.get('nabor') === '1';
   if (os || first) {
     var a = os ? $('#nabor-' + (window.CSS && CSS.escape ? CSS.escape(os) : os) + ' article.sc') : $('article.sc');
     if (a) open(read(a), $('.sc-more', a));
+  }
+  openHash();
+
+  /* ---------- #nabory: картинки выше секции догружаются и сдвигают её; после загрузки довожу прокрутку, если пользователь сам не листал ---------- */
+  if (location.hash === '#nabory') {
+    var y0 = null, fix = function () {
+      var t = document.getElementById('nabory');
+      if (!t || location.hash !== '#nabory') return;
+      if (y0 !== null && Math.abs(window.pageYOffset - y0) > 40) return;
+      var top = t.getBoundingClientRect().top;
+      if (top > 160 || top < 0) t.scrollIntoView();
+      y0 = window.pageYOffset;
+    };
+    if (document.readyState === 'complete') setTimeout(fix, 50); else window.addEventListener('load', function () { fix(); setTimeout(fix, 400); });
   }
 })();

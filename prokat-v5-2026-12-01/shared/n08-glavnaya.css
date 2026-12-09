@@ -18,19 +18,29 @@
  #aktualnye .pz-n{font-size:21px}
  #aktualnye .pz-l.strip{display:flex}
 }
-/* ===== 5. Пастель ===== */
-#aktualnye .pz-l{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-#aktualnye .pz-i{aspect-ratio:1/1}
+/* ===== 5. Готовые наборы на ближайшие праздники ===== */
+#aktualnye .pz-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#aktualnye .pz-i{aspect-ratio:3/2}
 #aktualnye .pz-a{box-shadow:none}
 #aktualnye .pz:nth-child(3n+1) .pz-a{background:#e5ebf2}
 #aktualnye .pz:nth-child(3n+2) .pz-a{background:#f2e3dd}
 #aktualnye .pz:nth-child(3n) .pz-a{background:#f3ebd5}
 #aktualnye .pz-when{position:absolute;top:14px;left:14px;background:#fff}
-#aktualnye .pz-b{padding:18px 20px 22px}
+#aktualnye .pz-b{flex:1;justify-content:flex-start;padding:20px 22px 24px;gap:8px}
+#aktualnye .pz-date{display:block}
+#aktualnye .pz-s{list-style:none;margin:10px 0 0;padding:0;width:100%;display:grid;gap:0}
+#aktualnye .pz-s li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-top:1px solid rgba(23,33,28,.14);font:600 17px/1.25 var(--body)}
+#aktualnye .pz-sn{min-width:0;color:var(--ink)}
+#aktualnye .pz-sp{flex:none;font-weight:700;white-space:nowrap}
+#aktualnye .pz-go{display:inline-flex;align-items:center;justify-content:center;align-self:stretch;min-height:56px;margin-top:auto;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:700 18px/1 var(--head)}
+#aktualnye .pz-s{margin-bottom:16px}
+@media (max-width:1100px){#aktualnye .pz-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
+ #aktualnye .pz-n{font-size:21px}
  #aktualnye .pz-l{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;margin-left:-24px;margin-right:-24px;padding:4px 24px 8px;scrollbar-width:none}
  #aktualnye .pz-l::-webkit-scrollbar{display:none}
- #aktualnye .pz{flex:0 0 76%!important;scroll-snap-align:start}
+ #aktualnye .pz{flex:0 0 84%!important;scroll-snap-align:start}
+ #aktualnye .pz-s li{font-size:16px}
 }
 
 /* ряды «Топ-10»: горизонтальная лента с крупной цифрой места */
@@ -60,16 +70,8 @@
  .t10-i{width:262px;padding-left:66px}.t10-n{font-size:124px;bottom:66px;-webkit-text-stroke:2.5px var(--blue)}
  .t10-t{margin:12px 14px 0;font-size:16px}.t10-p{margin:auto 14px 14px;font-size:16px}}
 
-/* ряды «Топ-10» на главной: общий блок kat2.css (шаг подставляет) + правки главной */
-.t10s .t10:first-child{padding-top:84px}
-@media (max-width:760px){.t10s .t10:first-child{padding-top:56px}}
-.t10s .t10-hd .sec-h{font:700 clamp(28px,3.3vw,44px)/1.1 var(--head)}
 .t10-ph img{object-position:50% 12%}
 @media (max-width:760px){.t10-p{white-space:normal}}
-.t10s .t10[hidden]{display:none}
-.t10-more{display:flex;justify-content:center;margin-top:44px}
-.t10-more .btn{min-width:280px}
-.t10-more[hidden]{display:none}
 /* выбор повода и числа гостей в «Готовых наборах» */
 .np-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px 0 8px}
 .np-pick label{display:block;position:relative}

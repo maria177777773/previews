@@ -1,7 +1,10 @@
 (function(){var v=(new URLSearchParams(location.search).get('sost')||'b').toLowerCase();document.documentElement.setAttribute('data-sost','abc'.indexOf(v)<0?'b':v);})();
 /* shell.js: поведение оболочки проката v4 */
 (function(){
-var ROOT='/previews/prokat-v5-2026-12-01/',SITE='/previews/prokat-sajt/',PHONE='+7 991 150-10-01',KEY='prokat-smeta';
+var ROOT='/previews/prokat-v5-2026-12-01/',SITE='/previews/prokat-sajt/',KEY='prokat-smeta';
+/* Контакты берутся из shared/kontakty.js (window.PROKAT_KONTAKT, собирается шагом t_okno_kontakty.py из pr/tools/kontakty.json). Запасное значение только на случай, если файл не загрузился. */
+var KON=window.PROKAT_KONTAKT||{tel_text:'',tel_href:'',tg:'https://telegram.me/irek_stn'},PHONE=KON.tel_text;if(!PHONE)document.documentElement.classList.add('no-tel');
+window.PROKAT_KONTAKT=KON;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
@@ -27,6 +30,7 @@ function maskInit(inp){var prev='';
  function draw(d){var s='',k=0;for(var i=0;i<TPL.length;i++){var c=TPL[i];if(c==='_'){s+=k<d.length?d[k]:'_';k++;}else s+=c;}inp.value=s;
   var pos=s.indexOf('_');if(pos<0)pos=s.length;try{if(document.activeElement===inp)inp.setSelectionRange(pos,pos)}catch(_){}}
  function mask(e){var d=digs(inp.value);
+  if(!prev&&e&&e.inputType==='insertText'&&(d==='8'||d==='7')){draw('');return;}
   if(e&&e.inputType&&e.inputType.indexOf('delete')===0&&d===prev&&d.length)d=d.slice(0,-1);
   prev=d;draw(d);}
  inp.addEventListener('input',mask);
@@ -46,10 +50,10 @@ $$('form[data-lead]').forEach(function(f){f.addEventListener('submit',function(e
  var b=$('button[type=submit]',f);if(b){b.textContent='Принято';b.disabled=true;}});});
 /* ---------- Max: копирует номер ---------- */
 document.addEventListener('click',function(e){var b=e.target.closest('[data-max]');if(!b)return;
- try{navigator.clipboard.writeText(PHONE).catch(function(){})}catch(_){}
+ if(PHONE)try{navigator.clipboard.writeText(PHONE).catch(function(){})}catch(_){}
  var box=b.closest('.msgs')||b.parentNode,n=box.nextElementSibling;
  if(!n||!n.classList.contains('max-note')){n=document.createElement('p');n.className='max-note';n.setAttribute('role','status');box.parentNode.insertBefore(n,box.nextSibling);}
- n.textContent='Напишите в Max на номер '+PHONE+' (номер скопирован)';});
+ n.textContent=PHONE?'Напишите в Max на номер '+PHONE+' (номер скопирован)':'Напишите нам в Max';});
 /* ---------- поиск ---------- */
 var stem=function(w){w=w.toLowerCase().replace(/ё/g,'е');if(/ер$/.test(w)&&w.length>4)w=w.slice(0,-2)+'р';if(w.length>4)w=w.replace(/[аяыиеуюоьй]$/,'');return w;};
 var IDX=null,loading=null;
@@ -57,7 +61,7 @@ function load(){if(IDX)return Promise.resolve(IDX);return loading||(loading=fetc
 function find(q){var t=q.toLowerCase().split(/[^a-zа-яё0-9]+/).filter(Boolean).map(stem);if(!t.length)return[];var r=[];
  IDX.forEach(function(it){var s=0;for(var k=0;k<t.length;k++){var x=t[k],b=0;for(var i=0;i<it.w.length;i++){var w=it.w[i];if(w===x)b=Math.max(b,4);else if(w.indexOf(x)===0)b=Math.max(b,i===0?3:2);else if(x.length>=4&&w.indexOf(x)>0)b=Math.max(b,1);}if(!b){s=0;break;}s+=b;}if(s)r.push([s,it]);});
  r.sort(function(a,b){return b[0]-a[0]||a[1].p-b[1].p});return r.slice(0,8).map(function(x){return x[1]});}
-var NONE='<div class="sg-none"><b>Не нашли? Подберём за вас</b><p>Напишите или позвоните, менеджер найдёт нужное и назовёт цену.</p><div class="msgs"><a class="btn btn-msg" href="https://t.me/+79911501001" target="_blank" rel="noopener">Telegram</a><button class="btn btn-msg" type="button" data-max>Max</button><a class="btn btn-msg" href="tel:+79911501001">'+PHONE+'</a></div></div>';
+var NONE='<div class="sg-none"><b>Не нашли? Подберём за вас</b><p>'+(PHONE?'Напишите или позвоните':'Напишите')+', менеджер найдёт нужное и назовёт цену.</p><div class="msgs"><a class="btn btn-msg" href="'+KON.tg+'" target="_blank" rel="noopener">Telegram</a><button class="btn btn-msg" type="button" data-max>Max</button>'+(PHONE?'<a class="btn btn-msg" href="'+KON.tel_href+'">'+PHONE+'</a>':'')+'</div></div>';
 function bindSearch(f){var inp=$('input',f),box=$('.sug',f),cur=-1,list=[];
  function close(){box.hidden=true;cur=-1;}
  function render(){var q=inp.value.trim();if(q.length<2){close();return;}
@@ -173,10 +177,10 @@ document.addEventListener('click',function(e){var m=e.target.closest('.nb .sc-mo
 /* ===== P6 конец */
 /* n08k1:start */
 /* n08k1: «Связаться» в окне, номер копируется на компьютере */
-(function(){var PH='+7 991 150-10-01',fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+(function(){var PH=(window.PROKAT_KONTAKT||{}).tel_text,fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
 function note(box,txt){var n=box.nextElementSibling;if(!n||!n.classList.contains('max-note')){n=document.createElement('p');n.className='max-note';n.setAttribute('role','status');box.parentNode.insertBefore(n,box.nextSibling);}n.textContent=txt;}
 document.addEventListener('click',function(e){var s=e.target.closest('[data-svz]');if(s){var b=s.closest('.pb'),x=b&&b.parentNode.querySelector('.svz-box');if(x){x.hidden=!x.hidden;s.setAttribute('aria-expanded',!x.hidden);}return;}
- var t=e.target.closest('[data-tel-copy]');if(t&&fine){e.preventDefault();try{navigator.clipboard.writeText(PH).catch(function(){})}catch(_){}note(t.closest('.msgs')||t.parentNode,'Номер '+PH+' скопирован. Позвоните с телефона, ответим сразу.');}});
+ var t=e.target.closest('[data-tel-copy]');if(t&&fine&&PH){e.preventDefault();try{navigator.clipboard.writeText(PH).catch(function(){})}catch(_){}note(t.closest('.msgs')||t.parentNode,'Номер '+PH+' скопирован. Позвоните с телефона, ответим сразу.');}});
 var bg=document.getElementById('pbg');if(bg){new MutationObserver(function(){if(!bg.hidden)return;var x=bg.querySelector('.svz-box');if(!x)return;x.hidden=true;var s=bg.querySelector('[data-svz]');if(s)s.setAttribute('aria-expanded','false');var n=x.nextElementSibling;if(n&&n.classList.contains('max-note'))n.remove();}).observe(bg,{attributes:true,attributeFilter:['hidden']});}
 })();
 /* n08k1:end */

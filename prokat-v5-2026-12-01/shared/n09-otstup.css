@@ -20,9 +20,9 @@ main>.page-h+.month{padding-top:40px}
 main>.how{margin-top:100px}
 .k2kat .t10{padding-top:100px}
 .k2kat>.t10:first-of-type{padding-top:56px}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.chips-t{grid-column:1/-1;margin:0}
-.chip{padding:0 6px;font-size:16px;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips-t{flex:0 0 100%;margin:0}
+.chip{flex:1 1 0;min-width:0;padding:0 4px;font-size:15px;min-height:48px;white-space:nowrap}
 .fm-pl{display:block;white-space:nowrap;font-size:clamp(10px,3.4vw,15px);padding:10px 12px}
 .fm-pl b{font-size:1.15em;margin-right:3px}
 .mbar.n09-hold{transform:translateY(110%)}
