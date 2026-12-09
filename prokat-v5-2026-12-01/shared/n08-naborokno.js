@@ -84,7 +84,9 @@
       var o = ITEMS[i.id], ph = (o && o.photos && o.photos[0]) || i.th;
       return '<li><button class="nb-ib" type="button" data-item="' + esc(i.id) + '" data-q="' + i.q + '">' +
         (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy" width="160" height="120">' : '<span class="nb-ph"></span>') +
-        '<span class="nb-in">' + esc(i.n) + '</span><span class="nb-iq">' + i.q + ' шт</span></button></li>';
+        '<span class="nb-in">' + esc(i.n) + '</span><span class="nb-iq"' + (i.p && i.q > 1 ? ' data-u=" × ' + rub(i.p) + '"' : '') + '>' +
+        i.q + ' шт' + (i.p && i.q > 1 ? ' × ' + rub(i.p) : '') + '</span>' +
+        (i.p ? '<span class="nb-ip">' + rub(i.p * i.q) + '</span>' : '') + '</button></li>';
     }).join('');
     $('input[name=nabor]', form).value = x.name;
     resetForm();

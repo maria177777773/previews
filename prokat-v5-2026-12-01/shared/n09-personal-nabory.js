@@ -27,7 +27,7 @@
     if (bg.hidden || !document.querySelector('.n09-nab')) return;
     $$('#nbI [data-item]', bg).forEach(function (x) {
       var q = $$('.nb-iq', x)[0];
-      if (q) { var t = unit(x.dataset.item, +x.dataset.q || 1); if (q.textContent !== t) q.textContent = t; }
+      if (q) { var t = unit(x.dataset.item, +x.dataset.q || 1) + (q.dataset.u || ''); if (q.textContent !== t) q.textContent = t; }
     });
     var c = document.getElementById('nbC');
     if (c) { var s = c.querySelector('small'); var t = 'за набор. Доставку техники посчитает менеджер.'; if (s && s.textContent !== t) s.textContent = t;
