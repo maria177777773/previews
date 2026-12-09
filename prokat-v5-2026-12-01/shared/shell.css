@@ -335,7 +335,7 @@ html.clean .vbar{display:none}
 @media (max-width:760px){
  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -6px 20px rgba(23,33,28,.14)}
  .mbar a,.mbar button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:48px;padding:0 12px;white-space:nowrap;overflow:hidden;border:0;border-radius:999px;font:700 15px/1 var(--head);text-decoration:none;background:var(--blue);color:#fff}
- .mbar button{background:#f3e8c9;color:var(--ink)}.mbar a.tg{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+ .mbar button,.mbar a.tg{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
  .mbar svg{flex:none;width:20px;height:20px}
  .mbar{transform:translateY(110%);transition:transform .25s}.mbar.on{transform:none} body{padding-bottom:72px}
 }

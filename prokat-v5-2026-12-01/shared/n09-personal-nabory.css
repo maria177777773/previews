@@ -2,3 +2,20 @@
 .n09-nab article.sc .sc-acts2{grid-template-columns:minmax(0,1fr);gap:10px}
 .n09-nab article.sc .sc-acts2 .btn{width:100%;min-height:54px}
 .n09-nab .sc-add[disabled]{opacity:.75;cursor:default}
+/* ровный низ: название набора всегда в две строки, цена и кнопки на одной высоте в ряду */
+@media (min-width:761px){.n09-nab article.sc:not(.sc-cta) h3{min-height:calc(2 * 1.15em);line-height:1.15}}
+/* карточка-призыв в конце сетки: та же рамка, без фото, кнопка внизу */
+.n09-nab .n09-cta{align-self:stretch}
+.n09-nab article.sc-cta{height:100%;background:#faf6ec}
+.n09-nab article.sc-cta .sc-b{flex:1;justify-content:center;gap:14px;padding:32px 26px}
+.n09-nab article.sc-cta p{font-size:17px;line-height:1.45;color:var(--mute);margin:0}
+.n09-nab article.sc-cta .sc-acts2{margin-top:8px}
+/* «Что добавить»: цена и «за сутки» одной строкой (приёмщик 09.12, P2) */
+.ly-p{white-space:nowrap}
+.n09-nab article.sc-cta:has(.sc-img) .sc-b{justify-content:flex-start;gap:12px;padding:18px 22px 22px}
+.n09-nab article.sc-cta:has(.sc-img) .sc-acts2{margin-top:auto}
+#drugie .ribbon{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#drugie .ribbon a,#drugie .ribbon a.all{width:100%;justify-content:center;text-align:center;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+#drugie .ribbon a:hover{background:#f3e8c9}
+@media (max-width:560px){.ly-p{white-space:normal}.ly-p small{display:block}}
+@media (max-width:760px){.n09-nab ul.sets:not(:has(.sc.open)){align-items:stretch}.n09-nab ul.sets>li{display:flex}.n09-nab ul.sets>li>article.sc{flex:1;display:flex;flex-direction:column}.n09-nab ul.sets>li>article.sc>.sc-b{flex:1;display:flex;flex-direction:column}.n09-nab ul.sets>li>article.sc .sc-acts2{margin-top:auto}}
