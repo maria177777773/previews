@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Песочница плашек: коллаж 5</title>
+<link rel="icon" href="https://catalystrussia.ru/favicon.ico">
+<style>
+@font-face{font-family:Roboto;src:url("fonts/roboto-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Roboto;src:url("fonts/roboto-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#e9e9e4;font:400 15px/1.35 Roboto,Arial,sans-serif;color:#141414}
+.bar{position:relative;z-index:20;background:#141414;color:#fff;padding:10px 16px 10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ttl{font-weight:700;font-size:17px;margin-right:10px;white-space:nowrap}
+.grp{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.btn{height:40px;min-width:120px;padding:0 14px;border-radius:20px;border:1.5px solid #4a4a46;background:#232321;color:#fff;font:500 15px/1 Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#8d8d86}
+.btn[aria-pressed="true"]{background:#0aba59;border-color:#0aba59;color:#fff}
+.btn.main{background:#ffdf4a;border-color:#ffdf4a;color:#141414;font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.hint{margin:8px 0 0;color:#d6d6d0;font-size:14px;line-height:1.45;max-width:1200px}
+.hint b{color:#fff}
+.stagewrap{overflow:hidden;padding:0;position:relative}
+.stagewrap.m{justify-content:center;padding:18px 8px 40px}
+iframe{display:block;border:0;background:#fff;transform-origin:0 0}
+.stagewrap.m iframe{border-radius:28px;box-shadow:0 0 0 10px #141414,0 18px 50px rgba(0,0,0,.25)}
+.panel{position:fixed;right:18px;bottom:18px;z-index:30;width:330px;max-width:calc(100vw - 24px);max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 14px 44px rgba(0,0,0,.28);padding:14px 16px 16px}
+.panel h2{font-size:17px;margin:0 0 10px;padding-right:110px;font-weight:700}
+.panel .fold{position:absolute;right:12px;top:10px;height:32px;min-width:100px;border-radius:16px;border:1.5px solid #d7d7d0;background:#fff;font:500 14px/1 Roboto,Arial,sans-serif;cursor:pointer}
+.panel.folded{width:auto}
+.panel.folded .body{display:none}
+.panel.folded h2{margin:0}
+.muted{color:#5f5f5a;font-size:14px}
+.ctl{margin:12px 0 0}
+.ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500;margin-bottom:4px}
+.ctl output{font-variant-numeric:tabular-nums;color:#5f5f5a}
+.ctl input[type=range]{width:100%;accent-color:#0aba59;height:24px}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.pbtn{height:40px;border-radius:20px;border:1.5px solid #d7d7d0;background:#fff;font:500 14px/1 Roboto,Arial,sans-serif;cursor:pointer;color:#141414}
+.pbtn:hover{border-color:#141414}
+.pbtn.red{border-color:#f0b7b5;color:#b3261e}
+.gone{margin-top:14px;border-top:1px solid #ececE6;padding-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{height:34px;border-radius:17px;border:1.5px solid #d7d7d0;background:#f6f6f1;padding:0 12px;font:500 13px/1 Roboto,Arial,sans-serif;cursor:pointer}
+.note{font-size:13px;color:#5f5f5a;margin-top:6px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.card{background:#fff;border-radius:16px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card input,.card textarea{width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1.5px solid #d7d7d0;border-radius:10px;padding:10px}
+.card textarea{height:260px;resize:vertical}
+.card .pbtns{grid-template-columns:repeat(2,minmax(0,220px))}
+.toast{position:fixed;left:50%;top:120px;transform:translateX(-50%);background:#0aba59;color:#fff;padding:10px 18px;border-radius:20px;font-weight:500;z-index:60;display:none}
+.loading{position:absolute;left:0;right:0;top:0;padding:40px;text-align:center;color:#5f5f5a}
+@media (max-width:760px){
+ .bar{padding:8px 10px}
+ .ttl{width:100%;font-size:16px}
+ .btn{min-width:0;flex:1 1 calc(50% - 6px);height:38px;font-size:14px;padding:0 8px}
+ .grp{width:100%}
+ .hint{font-size:13px}
+ .stagewrap.m{padding:10px 0 120px}
+ .stagewrap.m iframe{border-radius:0;box-shadow:none}
+ .panel{left:8px;right:8px;bottom:8px;width:auto;max-height:55vh}
+
+}
+
+.panel.left{right:auto;left:18px}
+.slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.slides .pbtn{height:36px;font-size:13px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slides .pbtn[aria-pressed="true"]{background:#0aba59;border-color:#0aba59;color:#fff}
+.pbtn.main{background:#ffdf4a;border-color:#ffdf4a;font-weight:700}
+.psave{margin-top:12px}
+.layers{margin-top:14px;border-top:1px solid #ececE6;padding-top:12px}
+.layers ol{margin:6px 0 0;padding:0;list-style:none;font-size:14px}
+.layers li{display:flex;justify-content:space-between;padding:5px 8px;border-radius:8px}
+.layers li.cur{background:#141414;color:#fff;font-weight:500}
+.layers li span:last-child{color:#8d8d86;font-size:12px}
+.layers li.cur span:last-child{color:#d6d6d0}
+.pbtns.one{grid-template-columns:1fr}
+.scalenote{position:absolute;right:12px;top:8px;z-index:5;background:rgba(20,20,20,.8);color:#fff;font-size:13px;padding:6px 10px;border-radius:14px;pointer-events:none}
+@media (max-width:760px){.grp{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+
+.panel.idle{display:none}
+.r2{margin-top:8px}
+.lbl{color:#d6d6d0;font-size:14px;font-weight:500;margin-right:2px;white-space:nowrap}
+.bar .slides{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0;flex:0 1 780px}
+.bar .slides .pbtn{height:36px;border-radius:18px;border:1.5px solid #4a4a46;background:#232321;color:#fff;font:500 14px/1 Roboto,Arial,sans-serif;padding:0 8px}
+.bar .slides .pbtn:hover{border-color:#8d8d86}
+.bar .slides .pbtn[aria-pressed="true"]{background:#0aba59;border-color:#0aba59;color:#fff}
+.bar .gone{margin:0 0 0 10px;border:0;padding:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar .gone[hidden]{display:none}
+.bar .chips{margin:0}
+.bar .chip{height:36px;border-radius:18px;border:1.5px solid #ffdf4a;background:#232321;color:#fff;font:500 14px/1 Roboto,Arial,sans-serif;padding:0 14px}
+@media (max-width:760px){
+ .r2 .lbl{width:100%}
+ .bar .slides{grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 100%}
+ .bar .slides .pbtn{font-size:13px;padding:0 4px}
+ .bar .gone{margin:6px 0 0;width:100%}
+}
+
+</style>
+<style>a.klink{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}a.klink[aria-current=page],.bar .slides a.klink[aria-current=page]{background:#0aba59;border-color:#0aba59;color:#fff}</style></head>
+<body>
+<div class="bar" id="bar">
+ <div class="row">
+  <span class="ttl">Плашки: коллаж 5</span>
+  <span class="grp" role="group" aria-label="Ширина экрана">
+   <button class="btn" type="button" id="m-d" aria-pressed="true">Экран 1440</button>
+   <button class="btn" type="button" id="m-w" aria-pressed="false">Экран 1920</button>
+  </span>
+  <span class="grp">
+   <button class="btn" type="button" id="b-edit" aria-pressed="true">Режим правки</button>
+   <button class="btn" type="button" id="b-undo" disabled>Отменить шаг</button>
+   <button class="btn" type="button" id="b-reset">Всё как на сайте</button>
+   <button class="btn main" type="button" id="b-save">Скопировать настройки</button>
+  </span>
+ </div>
+ <div class="row r2">
+  <span class="lbl">Коллаж</span>
+  <div class="slides" role="group" aria-label="Коллаж">
+   <a class="pbtn klink" href="pesochnica-1.html">Коллаж 1</a>
+   <a class="pbtn klink" href="pesochnica-2.html">Коллаж 2</a>
+   <a class="pbtn klink" href="pesochnica-3.html">Коллаж 3</a>
+   <a class="pbtn klink" href="pesochnica-4.html">Коллаж 4</a>
+   <a class="pbtn klink" href="pesochnica-5.html" aria-current="page">Коллаж 5</a>
+  </div>
+  <div class="gone" id="p-gone" hidden><div class="lbl">Убрано, вернуть:</div><div class="chips" id="p-chips"></div></div>
+  <div class="gone" id="p-extra" hidden><div class="lbl">Добавить наклейку:</div><div class="chips" id="p-xchips"></div></div>
+ </div>
+ <p class="hint"><b>Тяните мышью</b> плашки и наклейки. <b>Жёлтый кружок</b> в углу выбранной картинки меняет размер. В окне выбора: ползунок размера и <b>слои</b>, что поверх, что под. Готово: «Скопировать настройки», пришлите их мне.</p>
+</div>
+<div class="stagewrap" id="wrap"><div class="loading" id="loading">Загружаю коллаж 5…</div><div class="scalenote" id="scalenote" hidden></div><iframe id="stage" title="Копия первого экрана с коллажем 5" src="about:blank"></iframe></div>
+
+<aside class="panel" id="panel" aria-live="polite">
+ <button class="fold" type="button" id="p-fold">Свернуть</button>
+ <h2 id="p-title">Выберите элемент</h2>
+ <div class="body" id="p-body">
+  <p class="muted" id="p-empty">Нажмите на картинку, плашку, наклейку или надпись на экране.</p>
+  <div id="p-ctls"></div>
+  <div class="psave"><button class="pbtn main" type="button" id="p-save" style="width:100%">Скопировать настройки</button></div>
+ </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+ <div class="card">
+  <h3 id="mt">Настройки скопированы</h3>
+  <p class="muted" id="m-copied">Ссылка и настройки скопированы. Пришлите их в чат.</p>
+  <p style="margin:12px 0 4px;font-weight:500">Ссылка на этот вариант</p>
+  <input id="m-link" readonly>
+  <p style="margin:14px 0 4px;font-weight:500">Настройки для переноса на сайт</p>
+  <textarea id="m-json" readonly></textarea>
+  <div class="pbtns"><button class="pbtn" type="button" id="m-copy">Скопировать ещё раз</button><button class="pbtn" type="button" id="m-close">Закрыть</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var frame=$('stage'),wrap=$('wrap');
+var SIZES={d:1440,w:1920},NAMES={d:'экран_1440',w:'экран_1920'};
+var state={d:{},w:{}},mode='d',edit=true,SB=null,hist={d:[],w:[]},committed={d:'{}',w:'{}'},current=null,loadToken=0,busy=false,slide0=0;
+function b64e(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+function readHash(){var m=location.hash.match(/[#&]v=([^&]+)/);if(!m)return null;try{return JSON.parse(b64d(m[1]))}catch(e){return null}}
+var LS='sb-korp-kollazh-5-2026-12-09';
+function lsGet(){try{var x=JSON.parse(localStorage.getItem(LS)||'null');return x&&(Object.keys(x.d||{}).length||Object.keys(x.w||{}).length)?x:null}catch(e){return null}}
+function lsPut(){try{localStorage.setItem(LS,JSON.stringify({v:2,mode:mode,d:strip(state.d),w:strip(state.w)}))}catch(e){}}
+var saved=readHash(),fromLS=false;if(!saved){saved=lsGet();fromLS=!!saved}
+if(saved){state.d=saved.d||{};state.w=saved.w||{};mode=saved.mode==='w'?'w':'d';slide0=+saved.s||0}
+committed.d=JSON.stringify(state.d);committed.w=JSON.stringify(state.w);
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2200)}
+function sizeFrame(){
+ var bar=$('bar').getBoundingClientRect().height,W=SIZES[mode],avail=document.documentElement.clientWidth,sc=Math.min(1,avail/W);
+ var h=Math.max(560,innerHeight);/* высота как у окна: первый экран раскладывается по высоте окна, как на сайте */
+ frame.style.width=W+'px';frame.style.height=Math.round(h/sc)+'px';frame.style.transform=sc<1?'scale('+sc+')':'none';
+ wrap.style.height=h+'px';
+ var n=$('scalenote');if(sc<0.999){n.hidden=false;n.textContent='Экран '+W+' px показан в '+Math.round(sc*100)+'%'}else n.hidden=true;
+}
+function load(){
+ var tok=++loadToken;SB=null;$('loading').style.display='block';renderPanel(null);
+ sizeFrame();frame.src='stage-5.html?w='+mode+'&t='+tok;
+ var t0=Date.now();
+ (function wait(){
+  if(tok!==loadToken)return;
+  var w=frame.contentWindow,d=w&&w.document;
+  var fresh=false;try{fresh=w&&new RegExp('[?&]t='+tok+'$').test(w.location.search)}catch(e){}
+  var ok=fresh&&w.SB&&d&&d.querySelector('.collage[data-layout-ready]');
+  if(ok||(fresh&&w.SB&&Date.now()-t0>12000)){
+   SB=w.SB;SB.init(mode,state,api);SB.setEdit(edit);
+   var go=slide0?SB.goSlide(slide0):Promise.resolve();slide0=0;
+   go.then(function(){setTimeout(function(){if(!SB||tok!==loadToken)return;SB.setState(state);$('loading').style.display='none';renderSlides();renderGone();updUndo();document.documentElement.setAttribute('data-sb-ready','1');if(fromLS){fromLS=false;toast('Вернул вашу прошлую раскладку. Начать заново: «Всё как на сайте»')}},400)});
+   return;
+  }
+  setTimeout(wait,120);
+ })();
+}
+var api={
+ onSelect:function(inf){current=inf;renderPanel(inf)},
+ onCommit:function(){commit()},
+ onUndoKey:function(){undo()},
+ onSlide:function(){renderSlides();renderGone();if(current&&SB){var i=SB.info(current.k);if(i&&SB.rect(current.k))renderPanel(i);else{SB.select(null)}}}
+};
+function snap(){return JSON.stringify(state[mode]||{})}
+function commit(){if(SB)state=SB.getState();var s=snap();if(s===committed[mode])return;hist[mode].push(committed[mode]);if(hist[mode].length>200)hist[mode].shift();committed[mode]=s;updUndo();renderGone();lsPut()}
+function undo(){if(!SB||!hist[mode].length)return;var prev=hist[mode].pop();state[mode]=JSON.parse(prev);committed[mode]=prev;SB.setState(state);updUndo();renderGone();lsPut();if(current&&SB.rect(current.k))renderPanel(SB.info(current.k));toast('Шаг отменён')}
+function updUndo(){$('b-undo').disabled=!hist[mode].length}
+function renderSlides(){var s=SB?SB.slide():'0';[].forEach.call(document.querySelectorAll('.slides .pbtn[data-s]'),function(b){b.setAttribute('aria-pressed',b.dataset.s===s)})}
+function renderGone(){
+ if(!SB)return;var list=SB.hidden(),box=$('p-chips');box.innerHTML='';
+ $('p-gone').hidden=!list.length;
+ list.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=h.name;b.onclick=function(){SB.show(h.k);commit()};box.appendChild(b)});
+ var xl=SB.extras(),xb=$('p-xchips');xb.innerHTML='';$('p-extra').hidden=!xl.length;
+ xl.forEach(function(h){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=h.name;b.onclick=function(){SB.add(h.k);commit();SB.select(h.k)};xb.appendChild(b)});
+}
+function slider(label,min,max,step,val,fmt,onInput){
+ var d=document.createElement('div');d.className='ctl';
+ var id='c'+Math.random().toString(36).slice(2,8);
+ d.innerHTML='<label for="'+id+'"><span>'+label+'</span><output></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'">';
+ var inp=d.querySelector('input'),out=d.querySelector('output');out.textContent=fmt(+val);
+ inp.addEventListener('input',function(){out.textContent=fmt(+inp.value);onInput(+inp.value)});
+ inp.addEventListener('change',function(){if(SB)SB.commit();commit();if(current)renderPanel(SB.info(current.k))});
+ return d;
+}
+function btn(text,cls,fn){var b=document.createElement('button');b.type='button';b.className='pbtn'+(cls?' '+cls:'');b.textContent=text;b.onclick=fn;return b}
+function dock(){/* окно выбора встаёт с той стороны, где нет выбранного элемента; без выбора слева, коллаж справа открыт */
+ var left=false;if(SB&&current){var r=SB.rect(current.k);if(r){var fr=frame.getBoundingClientRect(),sc=fr.width/frame.offsetWidth;left=fr.left+(r.x+r.w/2)*sc>innerWidth/2}}
+ $('panel').classList.toggle('left',left)}
+function renderPanel(inf){
+ var c=$('p-ctls');c.innerHTML='';dock();
+ $('panel').classList.toggle('idle',!inf);
+ if(!inf){$('p-title').textContent='Выберите элемент';$('p-empty').hidden=false;return}
+ if(innerWidth<760){$('panel').classList.remove('folded');$('p-fold').textContent='Свернуть'}
+ $('p-title').textContent=inf.name;$('p-empty').hidden=true;
+ var o=inf.o||{},b=inf.base||{},k=inf.k;
+ if(inf.text){
+  var fs=o.fs||b.fs,lo=Math.max(8,Math.round(b.fs*.4)),hi=Math.round(Math.max(b.fs*2.2,b.fs+20));
+  c.appendChild(slider('Кегль',lo,hi,0.5,fs,function(v){return Math.round(v)+' px'},function(v){SB.set(k,'fs',v)}));
+  var isTT=/TT/i.test(b.fam||'');var wmin=isTT?700:400,wmax=isTT?800:700,wstep=isTT?100:50;
+  var fw=Math.min(wmax,Math.max(wmin,o.fw||b.fw));
+  c.appendChild(slider('Толщина',wmin,wmax,wstep,fw,function(v){return v+(v<=400?' обычный':v>=700?' жирный':' средний')},function(v){SB.set(k,'fw',v)}));
+  var ls=o.ls!==undefined?o.ls:b.ls;
+  c.appendChild(slider('Интервал между буквами',-0.08,0.2,0.005,ls,function(v){return (Math.round(v*1000)/1000)+' em'},function(v){SB.set(k,'ls',v)}));
+ }
+ if(inf.img){
+  c.appendChild(slider('Размер',30,250,1,o.w||100,function(v){return v+'%'+(b.wpx?' · '+Math.round(b.wpx*v/100)+' px в ширину':'')},function(v){SB.set(k,'w',v)}));
+ }
+ if(inf.layers&&inf.layers.length>1){
+  var L=document.createElement('div');L.className='layers';
+  L.innerHTML='<div class="muted">Слои, сверху вниз:</div>';
+  var ol=document.createElement('ol');inf.layers.forEach(function(l){var li=document.createElement('li');if(l.k===k)li.className='cur';li.innerHTML='<span></span><span></span>';li.firstChild.textContent=l.name;li.lastChild.textContent=l.zNow!==l.zWas?'передвинут':'';ol.appendChild(li)});L.appendChild(ol);
+  var lb=document.createElement('div');lb.className='pbtns';
+  [['Выше на слой','up'],['Ниже на слой','down'],['Поверх всех','top'],['Под всеми','bottom']].forEach(function(p){lb.appendChild(btn(p[0],'',function(){if(SB.layer(k,p[1])){commit();renderPanel(SB.info(k))}else toast(p[1]==='up'||p[1]==='top'?'Уже сверху':'Уже снизу')}))});
+  L.appendChild(lb);c.appendChild(L);
+ }
+ var pb=document.createElement('div');pb.className='pbtns';
+ pb.appendChild(btn('На место','',function(){SB.unset(k,['x','y']);SB.commit();commit();renderPanel(SB.info(k))}));
+ pb.appendChild(btn('Как на сайте','',function(){SB.unset(k,['x','y','w','fs','fw','ls','h','on','b']);SB.commit();commit();renderPanel(SB.info(k))}));
+ if(false)pb.appendChild(btn('Размер на все слайды','',function(){if(busy)return;busy=true;toast('Ставлю размер на все слайды…');SB.sizeAll(k).then(function(n){busy=false;commit();toast('Размер на '+n+' слайдах');if(SB.rect(k)){SB.select(k)}})}));
+ pb.appendChild(btn('Убрать','red',function(){SB.hide(k)}));
+ pb.appendChild(btn('Снять выбор','',function(){SB.select(null)}));
+ if(pb.children.length%2)pb.lastChild.style.gridColumn='1/-1';
+ c.appendChild(pb);
+}
+function setMode(m){if(m===mode&&SB)return;if(SB){state=SB.getState();slide0=+SB.slide()}mode=m;$('m-d').setAttribute('aria-pressed',m==='d');$('m-w').setAttribute('aria-pressed',m==='w');current=null;load()}
+$('m-d').onclick=function(){setMode('d')};$('m-w').onclick=function(){setMode('w')};
+var pending=null;
+function goSlide(n){if(!SB)return;if(busy){pending=n;return}busy=true;SB.select(null);SB.goSlide(n).then(function(){busy=false;renderSlides();renderGone();if(pending!==null&&pending!==+SB.slide()){var q=pending;pending=null;goSlide(q)}else pending=null})}
+[].forEach.call(document.querySelectorAll('.slides .pbtn[data-s]'),function(b){b.onclick=function(){goSlide(+b.dataset.s)}});
+$('b-edit').onclick=function(){edit=!edit;this.setAttribute('aria-pressed',edit);this.textContent=edit?'Режим правки':'Включить правку';if(SB)SB.setEdit(edit);if(!edit)renderPanel(null)};
+$('b-undo').onclick=undo;
+$('b-reset').onclick=function(){if(!SB)return;state[mode]={};SB.setState(state);commit();SB.select(null);toast('Всё как было. Вернуть: «Отменить шаг»')};
+$('p-fold').onclick=function(){var p=$('panel');p.classList.toggle('folded');this.textContent=p.classList.contains('folded')?'Открыть':'Свернуть'};
+function strip(st){return JSON.parse(JSON.stringify(st||{}),function(key,v){return key==='m'&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).some(function(x){return x.indexOf(':')>0})?undefined:v})}
+function exportText(link){
+ var o={страница:'https://catalystrussia.ru/korporativ/ первый экран, коллаж 5',сохранено:new Date().toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК',ссылка:link,
+  как_читать:'сдвиг в px от места на сайте; рамки x, y, w, h в px от левого верхнего угла коллажа (для фото, плашек и наклеек) или первого экрана (для надписей и кнопок); слой: z-index; раскладка коллажа 5',
+  перенос_на_сайт:'css_для_сайта вставить после стилей первого экрана; в review-fixes.js функция layout() должна мерить куски коллажа без этих правил (в песочнице так и сделано), иначе сцена сдвинется на смене слайда'};
+ ['d','w'].forEach(function(m){var d=SB.describe(m);if(d.общие.length||Object.keys(d.слайды).length)o[NAMES[m]]=d});
+ o.css_для_сайта=SB.cssText();
+ o.настройки={d:state.d,w:state.w};
+ return JSON.stringify(o,null,2);
+}
+function copy(text){
+ if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallbackCopy(text)});
+ return Promise.resolve(fallbackCopy(text));
+}
+function fallbackCopy(text){var t=document.createElement('textarea');t.value=text;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok}
+function save(){
+ if(!SB)return;state=SB.getState();
+ var payload={v:2,mode:mode,s:+SB.slide(),d:strip(state.d),w:strip(state.w)};
+ var link=location.href.replace(/#.*$/,'')+'#v='+b64e(JSON.stringify(payload));
+ history.replaceState(null,'',link);
+ var json=exportText(link);
+ $('m-link').value=link;$('m-json').value=json;
+ copy(link+'\n\n'+json).then(function(ok){$('m-copied').textContent=ok?'Ссылка и настройки скопированы. Пришлите их в чат.':'Скопировать не вышло, выделите ссылку и настройки ниже.';$('modal').classList.add('on')});
+};
+$('b-save').onclick=save;$('p-save').onclick=save;
+$('m-copy').onclick=function(){copy($('m-link').value+'\n\n'+$('m-json').value).then(function(ok){toast(ok?'Скопировано':'Выделите текст вручную')})};
+$('m-close').onclick=function(){$('modal').classList.remove('on')};
+$('modal').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on')});
+addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.code==='KeyZ'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}if(e.key==='Escape')$('modal').classList.remove('on')});
+addEventListener('resize',sizeFrame);
+$('m-d').setAttribute('aria-pressed',mode==='d');$('m-w').setAttribute('aria-pressed',mode==='w');
+if(innerWidth<760)$('panel').classList.add('folded'),$('p-fold').textContent='Открыть';
+window.SBshell={get:function(){return {state:state,mode:mode,hist:hist[mode].length,sb:!!SB,busy:busy}},api:api,exportText:function(){return exportText(location.href)}};
+load();
+})();
+</script>
+</body>
+</html>
