@@ -181,7 +181,7 @@ function sizeFrame(){
  var n=$('scalenote');if(sc<0.999){n.hidden=false;n.textContent='Экран '+W+' px показан в '+Math.round(sc*100)+'%'}else n.hidden=true;
 }
 function load(){
- var tok=++loadToken;SB=null;$('loading').style.display='block';renderPanel(null);
+ var tok=++loadToken;SB=null;busy=false;$('loading').style.display='block';renderPanel(null);
  sizeFrame();frame.src='stage.html?w='+mode+'&t='+tok;
  var t0=Date.now();
  (function wait(){
@@ -191,7 +191,7 @@ function load(){
   var ok=fresh&&w.SB&&d&&d.querySelector('.collage[data-layout-ready]');
   if(ok||(fresh&&w.SB&&Date.now()-t0>12000)){
    SB=w.SB;SB.init(mode,state,api);SB.setEdit(edit);
-   var go=photo0?SB.photo(photo0):Promise.resolve();
+   var go=photo0?Promise.race([SB.photo(photo0),new Promise(function(r){setTimeout(r,8000)})]):Promise.resolve();
    go.then(function(){setTimeout(function(){if(!SB||tok!==loadToken)return;SB.setState(state);$('loading').style.display='none';renderSlides();renderGone();updUndo();document.documentElement.setAttribute('data-sb-ready','1');if(fromLS){fromLS=false;toast('Вернул вашу прошлую раскладку. Начать заново: «Всё как на сайте»')}},400)});
    return;
   }
@@ -205,7 +205,7 @@ var api={
  onSlide:function(){renderSlides();renderGone();if(current&&SB){var i=SB.info(current.k);if(i&&SB.rect(current.k))renderPanel(i);else{SB.select(null)}}}
 };
 function snap(){return JSON.stringify(state[mode]||{})}
-function commit(){if(SB)state=SB.getState();var s=snap();if(s===committed[mode])return;hist[mode].push(committed[mode]);if(hist[mode].length>200)hist[mode].shift();committed[mode]=s;updUndo();renderGone();lsPut()}
+function commit(){if(SB)state=SB.getState();var s=snap();if(s===committed[mode])return;hist[mode].push(committed[mode]);if(hist[mode].length>200)hist[mode].shift();committed[mode]=s;updUndo();renderGone();lsPut();if(/[#&]v=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}
 function undo(){if(!SB||!hist[mode].length)return;var prev=hist[mode].pop();state[mode]=JSON.parse(prev);committed[mode]=prev;SB.setState(state);updUndo();renderGone();lsPut();if(current&&SB.rect(current.k))renderPanel(SB.info(current.k));toast('Шаг отменён')}
 function updUndo(){$('b-undo').disabled=!hist[mode].length}
 function renderSlides(){var s=String(SB?SB.photoNow():photo0);[].forEach.call(document.querySelectorAll('.slides .pbtn'),function(b){b.setAttribute('aria-pressed',b.dataset.p===s)})}
@@ -269,16 +269,16 @@ function setMode(m){if(m===mode&&SB)return;if(SB){state=SB.getState();photo0=SB.
 $('m-d').onclick=function(){setMode('d')};$('m-w').onclick=function(){setMode('w')};
 var pending=null;
 function goSlide(n){if(!SB)return;if(busy){pending=n;return}busy=true;SB.select(null);SB.goSlide(n).then(function(){busy=false;renderSlides();renderGone();if(pending!==null&&pending!==+SB.slide()){var q=pending;pending=null;goSlide(q)}else pending=null})}
-[].forEach.call(document.querySelectorAll('.slides .pbtn'),function(b){b.onclick=function(){if(!SB||busy)return;busy=true;SB.photo(+b.dataset.p).then(function(){busy=false;photo0=SB.photoNow();renderSlides();if(current&&SB.rect(current.k))renderPanel(SB.info(current.k))})}});
+[].forEach.call(document.querySelectorAll('.slides .pbtn'),function(b){b.onclick=function(){if(!SB||busy)return;busy=true;var tk=loadToken;Promise.race([SB.photo(+b.dataset.p),new Promise(function(r){setTimeout(r,8000)})]).then(function(){if(tk!==loadToken||!SB)return;busy=false;photo0=SB.photoNow();renderSlides();if(current&&SB.rect(current.k))renderPanel(SB.info(current.k))})}});
 $('b-edit').onclick=function(){edit=!edit;this.setAttribute('aria-pressed',edit);this.textContent=edit?'Режим правки':'Включить правку';if(SB)SB.setEdit(edit);if(!edit)renderPanel(null)};
 $('b-undo').onclick=undo;
-$('b-reset').onclick=function(){if(!SB)return;state[mode]={};SB.setState(state);commit();SB.select(null);toast('Всё как на сайте. Вернуть: «Отменить шаг»')};
+$('b-reset').onclick=function(){if(!SB)return;state.d={};state.w={};var o=mode==='d'?'w':'d';if(committed[o]!=='{}'){hist[o].push(committed[o]);committed[o]='{}'}SB.setState(state);commit();SB.select(null);toast('Всё как на сайте. Вернуть: «Отменить шаг»')};
 $('p-fold').onclick=function(){var p=$('panel');p.classList.toggle('folded');this.textContent=p.classList.contains('folded')?'Открыть':'Свернуть'};
 function strip(st){return JSON.parse(JSON.stringify(st||{}),function(key,v){return key==='m'&&v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).some(function(x){return x.indexOf(':')>0})?undefined:v})}
 function exportText(link){
  var o={страница:'https://catalystrussia.ru/korporativ/ первый экран',сохранено:new Date().toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК',ссылка:link,
   как_читать:'сдвиг в px от места на сайте; рамки x, y, w, h в px от левого верхнего угла коллажа (для фото, плашек и наклеек) или первого экрана (для надписей и кнопок); слой: z-index; раскладка одна на все 5 фото',
-  перенос_на_сайт:'css_для_сайта вставить после стилей первого экрана; в review-fixes.js функция layout() должна мерить куски коллажа без этих правил (в песочнице так и сделано), иначе сцена сдвинется на смене слайда'};
+  перенос_на_сайт:'css_для_сайта вставить после стилей первого экрана; в review-fixes.js функция layout() должна мерить куски коллажа без этих правил (в песочнице так и сделано), иначе сцена сдвинется при смене фото'};
  ['d','w'].forEach(function(m){var d=SB.describe(m);if(d.общие.length||Object.keys(d.слайды).length)o[NAMES[m]]=d});
  o.css_для_сайта=SB.cssText();
  o.настройки={d:state.d,w:state.w};
