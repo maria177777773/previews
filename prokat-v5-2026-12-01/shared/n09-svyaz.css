@@ -21,3 +21,14 @@
 .pf.n9s .btn{grid-area:auto;width:100%;min-height:60px;margin-top:6px}
 .pf.n9s .fmsg{grid-column:auto;min-height:0}
 .pf.n9s .svz-tel .flag,.pf.n9s .fld .flag{position:static;flex:none}
+/* подвал: заявка вместо «Перезвоните мне», на синем фоне */
+.f-form.svz-ft{flex-direction:column;align-items:stretch;gap:10px;max-width:600px}
+.f-form.svz-ft .fld{flex:none;height:56px}
+.f-form.svz-ft .p6-l{color:#fff;margin:6px 0 0}
+.f-form.svz-ft .p6-l:first-child{margin-top:0}
+.f-form.svz-ft .p6-sp span{box-shadow:none}
+.f-form.svz-ft .p6-sp input:checked+span{background:#fff;box-shadow:inset 0 0 0 3px var(--yel);color:var(--blue)}
+.f-form.svz-ft .p6-ag,.f-form.svz-ft .p6-ag a{color:#fff}
+.f-form.svz-ft .p6-ag input{accent-color:var(--yel)}
+.f-form.svz-ft .btn{width:100%;min-height:60px;margin-top:4px}
+.f-form.svz-ft .fmsg{margin:0;color:#fff}
