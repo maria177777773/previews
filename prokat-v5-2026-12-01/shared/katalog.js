@@ -10,7 +10,7 @@ var pl=function(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&
 document.addEventListener('click',function(e){
  var a=e.target.closest('.kc-add');
  if(a){if(!(+a.dataset.p>0))return;if(window.ProkatShell)ProkatShell.cart.add([{id:a.dataset.id,name:a.dataset.n,price:+a.dataset.p,qty:1}]);
-  a.textContent='В корзине';a.classList.add('done');clearTimeout(a._t);a._t=setTimeout(function(){a.textContent='В корзину';a.classList.remove('done')},1600);return;}
+  if(a._t0==null)a._t0=a.textContent;a.textContent='В корзине';a.classList.add('done');clearTimeout(a._t);a._t=setTimeout(function(){a.textContent=a._t0;a.classList.remove('done')},1600);return;}
  var b=e.target.closest('[data-item]');if(!b)return;
  var it=(window.PROKAT_ITEMS||{})[b.dataset.item];if(!it||!it.u)return;
  var c=$('#pCost');if(c)c.innerHTML=(it.u==='час'?'':'от ')+fmt(it.price)+' ₽<small>'+(it.u==='час'?'в час':'за '+it.u)+(it.dlv?'':', без доставки и монтажа')+'</small>';

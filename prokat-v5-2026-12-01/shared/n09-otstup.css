@@ -1,0 +1,29 @@
+/* n09 t_l2_otstup: отступ между секциями 140 px от визуального низа контента (1440), 100 px (390) */
+main>.sec,main>.t10,main>.month,main>.sec-ritm,main>.kall{padding-top:140px}
+main>.sec.sec-ritm{padding-bottom:0}
+main>.ev-hero+.sec{padding-top:56px}
+main>.page-h+.month{padding-top:56px}
+.t10-l{margin-bottom:-14px}
+.seo-pov .seo-t>:last-child{margin-bottom:0}
+.t10s>.t10+.t10,#top10 .t10:first-child{padding-top:140px}
+main>.how{margin-top:140px}
+.k2kat .t10{padding-top:140px}
+.k2kat>.t10:first-of-type{padding-top:72px}
+/* последний набор в ряду на всю ширину: картинка слева, текст справа */
+@media(min-width:1101px){.ev-sets .sets>li:last-child:nth-child(3n+1){grid-column:1/-1}.ev-sets .sets>li:last-child:nth-child(3n+1)>.sc{display:grid;grid-template-columns:1fr 1fr}.ev-sets .sets>li:last-child:nth-child(3n+1)>.sc>.sc-img{aspect-ratio:auto;min-height:340px}.ev-sets .sets>li:last-child:nth-child(3n+1)>.sc>.sc-img img{position:absolute;inset:0}.ev-sets .sets>li:last-child:nth-child(3n+1)>.sc>.sc-b{justify-content:center;padding:28px 36px}}
+@media(min-width:761px) and (max-width:1100px){.ev-sets .sets>li:last-child:nth-child(2n+1){grid-column:1/-1}.ev-sets .sets>li:last-child:nth-child(2n+1)>.sc{display:grid;grid-template-columns:1fr 1fr}.ev-sets .sets>li:last-child:nth-child(2n+1)>.sc>.sc-img{aspect-ratio:auto;min-height:300px}.ev-sets .sets>li:last-child:nth-child(2n+1)>.sc>.sc-img img{position:absolute;inset:0}.ev-sets .sets>li:last-child:nth-child(2n+1)>.sc>.sc-b{justify-content:center}}
+@media (max-width:760px){
+main>.sec,main>.t10,main>.month,main>.sec-ritm,main>.kall{padding-top:100px}
+main>.ev-hero+.sec{padding-top:56px}
+main>.page-h+.month{padding-top:40px}
+.t10s>.t10+.t10,#top10 .t10:first-child{padding-top:100px}
+main>.how{margin-top:100px}
+.k2kat .t10{padding-top:100px}
+.k2kat>.t10:first-of-type{padding-top:56px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips-t{grid-column:1/-1;margin:0}
+.chip{padding:0 6px;font-size:16px;min-height:48px}
+.fm-pl{display:block;white-space:nowrap;font-size:clamp(10px,3.4vw,15px);padding:10px 12px}
+.fm-pl b{font-size:1.15em;margin-right:3px}
+.mbar.n09-hold{transform:translateY(110%)}
+}
