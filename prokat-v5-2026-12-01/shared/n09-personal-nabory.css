@@ -1,0 +1,4 @@
+/* n09: наборы на страницах персонала: две кнопки одна под другой, одного размера, на всю ширину */
+.n09-nab article.sc .sc-acts2{grid-template-columns:minmax(0,1fr);gap:10px}
+.n09-nab article.sc .sc-acts2 .btn{width:100%;min-height:54px}
+.n09-nab .sc-add[disabled]{opacity:.75;cursor:default}
