@@ -129,7 +129,7 @@ iframe{display:block;border:0;background:#fff;transform-origin:0 0}
   <div class="gone" id="p-gone" hidden><div class="lbl">Убрано, вернуть:</div><div class="chips" id="p-chips"></div></div>
   <div class="gone" id="p-extra" hidden><div class="lbl">Добавить наклейку:</div><div class="chips" id="p-xchips"></div></div>
  </div>
- <p class="hint"><b>Тяните мышью</b> плашки и наклейки. <b>Жёлтый кружок</b> в углу выбранной картинки меняет размер. В окне выбора: ползунок размера и <b>слои</b>, что поверх, что под. Готово: «Скопировать настройки», пришлите их мне.</p>
+ <p class="hint"><b>Тяните мышью</b> плашки и наклейки. <b>Жёлтый кружок</b> в углу выбранной картинки или кнопки меняет размер. В окне выбора: ползунок размера и <b>слои</b>, что поверх, что под. Готово: «Скопировать настройки», пришлите их мне.</p>
 </div>
 <div class="stagewrap" id="wrap"><div class="loading" id="loading">Загружаю коллаж 5…</div><div class="scalenote" id="scalenote" hidden></div><iframe id="stage" title="Копия первого экрана с коллажем 5" src="about:blank"></iframe></div>
 
@@ -248,6 +248,11 @@ function renderPanel(inf){
  if(inf.img){
   c.appendChild(slider('Размер',30,250,1,o.w||100,function(v){return v+'%'+(b.wpx?' · '+Math.round(b.wpx*v/100)+' px в ширину':'')},function(v){SB.set(k,'w',v)}));
  }
+ if(inf.btn){
+  var L=SB.btnLimits||{w:[120,640],h:[32,140]};
+  c.appendChild(slider('Ширина кнопки',L.w[0],L.w[1],1,o.bw||b.wpx,function(v){return Math.round(v)+' px'},function(v){SB.set(k,'bw',v)}));
+  c.appendChild(slider('Высота кнопки',L.h[0],L.h[1],1,o.bh||b.hpx,function(v){return Math.round(v)+' px'},function(v){SB.set(k,'bh',v)}));
+ }
  if(inf.layers&&inf.layers.length>1){
   var L=document.createElement('div');L.className='layers';
   L.innerHTML='<div class="muted">Слои, сверху вниз:</div>';
@@ -258,7 +263,8 @@ function renderPanel(inf){
  }
  var pb=document.createElement('div');pb.className='pbtns';
  pb.appendChild(btn('На место','',function(){SB.unset(k,['x','y']);SB.commit();commit();renderPanel(SB.info(k))}));
- pb.appendChild(btn('Как на сайте','',function(){SB.unset(k,['x','y','w','fs','fw','ls','h','on','b']);SB.commit();commit();renderPanel(SB.info(k))}));
+ pb.appendChild(btn('Как на сайте','',function(){SB.unset(k,['x','y','w','bw','bh','fs','fw','ls','h','on','b']);SB.commit();commit();renderPanel(SB.info(k))}));
+ if(inf.btn&&(o.bw||o.bh))pb.appendChild(btn('Размер как на сайте','',function(){SB.unset(k,['bw','bh']);SB.commit();commit();renderPanel(SB.info(k))}));
  if(false)pb.appendChild(btn('Размер на все слайды','',function(){if(busy)return;busy=true;toast('Ставлю размер на все слайды…');SB.sizeAll(k).then(function(n){busy=false;commit();toast('Размер на '+n+' слайдах');if(SB.rect(k)){SB.select(k)}})}));
  pb.appendChild(btn('Убрать','red',function(){SB.hide(k)}));
  pb.appendChild(btn('Снять выбор','',function(){SB.select(null)}));
