@@ -15,7 +15,7 @@ var _xo=XMLHttpRequest.prototype.open,_xs=XMLHttpRequest.prototype.send;XMLHttpR
 if(navigator.sendBeacon)navigator.sendBeacon=function(){return true};
 document.addEventListener('submit',function(e){e.preventDefault();e.stopImmediatePropagation()},true);
 try{var _fl=document.fonts.load.bind(document.fonts);document.fonts.load=function(){return _fl.apply(null,arguments).catch(function(){return []})}}catch(e){}
-var SB='https://catalystrussia.ru/home-release-20261104-v2/assets/';
+var SB=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'')+'fonts/';
 window.__SB_FONTS=SB;
 var R1='U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116',R2='U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 var css='';
