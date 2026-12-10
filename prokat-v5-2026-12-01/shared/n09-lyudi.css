@@ -8,3 +8,8 @@
 .ly-b .ly-p{margin-bottom:16px}
 .kc-bb.kc-bb{padding-top:18px}
 p.sc-p{margin-bottom:16px}
+/* роли без карточки в «Другой персонал»: кнопки-ссылки одного размера */
+.ly-also{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
+.ly-also a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border:1px solid #d6d6d6;border-radius:999px;font-size:16px;color:#111;text-decoration:none;background:#fff}
+.ly-also a:hover{border-color:#0aba59;color:#0aba59}
+@media(max-width:760px){.ly-also{grid-template-columns:1fr 1fr}.ly-also a{min-height:44px;font-size:15px}}
