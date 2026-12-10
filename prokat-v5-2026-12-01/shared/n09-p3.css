@@ -12,9 +12,15 @@ button.t10-all:focus-visible{outline:3px solid var(--blue);outline-offset:4px;bo
 main>#kall.kall{padding-top:28px}
 .kall-8:not(.kall-on)>li:nth-child(n+9){display:none}
 .kall-bt{margin-top:34px}
+/* над «Все разделы каталога» тот же шаг, что между рядами топ-10 (140, на 760 и уже 100) */
+.k2kat .k2kat-all{padding-top:142px}
+@media(max-width:760px){.k2kat .k2kat-all{padding-top:102px}}
 .kall-bt .btn{flex:1 1 100%;width:100%;min-height:64px;font-size:19px;border:0;cursor:pointer;gap:10px}
 .kall-bt .btn svg{width:22px;height:22px;transition:transform .3s}
 .kall-bt .btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+
+/* главная, блок Ирека #kontrol: карточка без своего верхнего отступа, шаг от «Весь персонал» 140 (на 760 и уже 100) */
+#kontrol .on-q{margin-top:0}
 
 /* (г) форма: белая карточка вровень с левой колонкой (верх = плашка, низ = кнопки) */
 @media(min-width:901px){
