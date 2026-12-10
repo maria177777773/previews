@@ -3254,7 +3254,7 @@ function base(k){var key=(BY[k].c?cur():'g')+':'+k;if(baseC[key])return baseC[ke
   return {tx:Math.round((tx-mx)*100)/100,ty:Math.round((ty-my)*100)/100,sc:sc,z:c.zIndex==='auto'?0:parseInt(c.zIndex,10),pos:c.position,origin:c.transformOrigin,disp:c.display,fs:parseFloat(c.fontSize),fw:parseInt(c.fontWeight,10),ls:c.letterSpacing==='normal'?0:Math.round(parseFloat(c.letterSpacing)/parseFloat(c.fontSize)*1000)/1000,fam:c.fontFamily.split(',')[0].replace(/["']/g,''),wpx:Math.round(r.width),hpx:Math.round(r.height)}});
  if(b.disp==='none'&&!BY[k].x)return b;/* невидимое не кешируем: на другом слайде появится */
  baseC[key]=b;return b}
-function selFor(k,sl,plain){var it=BY[k];var pre=plain?'.hero ':W+H;return pre+(it.c?'.collage[data-slide="'+sl+'"] ':'')+it.s}
+function selFor(k,sl,plain){var it=BY[k];var pre=plain?(it.r?'html body:not(#sb-r1):not(#sb-r2):not(#sb-r3) .hero ':'.hero '):W+H;return pre+(it.c?'.collage[data-slide="'+sl+'"] ':'')+it.s}
 function decl(k,o,sl){/* правило для одного элемента; sl только для коллажа */
  var r='',b=o.__b;if(!b)return '';
  if(o.h)return 'display:none!important;';
@@ -3272,9 +3272,10 @@ function r2(v,d){var p=Math.pow(10,d||2);return Math.round(v*p)/p}
 /* база для правила: на текущем слайде меряем, для остальных берём сохранённую при правке */
 function baseFor(k,sl,o){if(!BY[k].c||String(sl)===cur()){var b=base(k);if(b){o.__base={tx:b.tx,ty:b.ty,sc:b.sc};return b}}return o.__base||null}
 function zOf(k,sl){var m=M(),a=m.o[sl];if(!a)return null;var i=a.indexOf(k);return i<0?null:4+i}
+function dk(k,r,plain){return plain&&BY[k]&&BY[k].r?'@media (min-width:1101px){'+r+'}':r}
 function css(plain,noCollage){
  var out='',m=M();if(noCollage)m={g:m.g,s:{},o:{}};
- Object.keys(m.g).forEach(function(k){var o=m.g[k],b=baseFor(k,null,o);if(!b)return;var d=decl(k,Object.assign({__b:b},o));if(d)out+=selFor(k,null,plain)+'{'+d+'}';out+=inh(k,o,null,plain)});
+ Object.keys(m.g).forEach(function(k){var o=m.g[k],b=baseFor(k,null,o);if(!b)return;var d=decl(k,Object.assign({__b:b},o));if(d)out+=dk(k,selFor(k,null,plain)+'{'+d+'}',plain);out+=inh(k,o,null,plain)});
  Object.keys(m.s).forEach(function(sl){var s=m.s[sl];Object.keys(s).forEach(function(k){var o=s[k],b=baseFor(k,sl,o);if(!b)return;var d=decl(k,Object.assign({__b:b},o),sl);if(d)out+=selFor(k,sl,plain)+'{'+d+'}';out+=inh(k,o,sl,plain)})});
  Object.keys(m.o).forEach(function(sl){m.o[sl].forEach(function(k,i){out+=selFor(k,sl,plain)+'{z-index:'+(4+i)+'!important}'})});
  return out}
@@ -3381,7 +3382,7 @@ function describe(m0){/* настройки для переноса на сай�
   if(o.h)d.убрано=true;if(o.on)d.показано=true;
   if(o.x||o.y){d.сдвиг_px={x:o.x||0,y:o.y||0};d.translate_итог='calc(var(--motion-x,0px) + '+r2((b.tx||0)+(o.x||0))+'px) calc(var(--motion-y,0px) + '+r2((b.ty||0)+(o.y||0))+'px)'}
   if(o.w&&o.w!==100){d.размер_процентов=o.w;d.scale_итог=r2((b.sc||1)*o.w/100,4);d.transform_origin=meas.origin||'50% 50%'}
-  var bb=o.b||{};if(o.bw||o.bh){d.размер_кнопки_px={было:{ширина:bb.wpx,высота:bb.hpx},стало:{ширина:o.bw||bb.wpx,высота:o.bh||bb.hpx}};d.css_размера=(o.bw?'width:'+o.bw+'px;min-width:'+o.bw+'px;max-width:none;flex:none;':'')+(o.bh?'height:'+o.bh+'px;min-height:'+o.bh+'px;padding-top:0;padding-bottom:0;':'')}if(o.fs)d.кегль_px={было:bb.fs,стало:o.fs};if(o.fw)d.толщина={было:bb.fw,стало:o.fw};if(o.ls!==undefined)d.межбуквенный_em={было:bb.ls,стало:o.ls};
+  var bb=o.b||{};if(o.bw||o.bh){d.размер_кнопки_px={было:{ширина:bb.wpx,высота:bb.hpx},стало:{ширина:o.bw||bb.wpx,высота:o.bh||bb.hpx}};d.css_размера=(o.bw?'width:'+o.bw+'px;min-width:'+o.bw+'px;max-width:none;flex:none;padding-left:12px;padding-right:12px;white-space:nowrap;text-align:center;':'')+(o.bh?'height:'+o.bh+'px;min-height:'+o.bh+'px;padding-top:0;padding-bottom:0;':'')}if(o.fs)d.кегль_px={было:bb.fs,стало:o.fs};if(o.fw)d.толщина={было:bb.fw,стало:o.fw};if(o.ls!==undefined)d.межбуквенный_em={было:bb.ls,стало:o.ls};
   if(sl!=null&&(m.o||{})[sl]){var i=m.o[sl].indexOf(k);if(i>=0)d.слой={было_z:meas.zWas,стало_z:4+i}}
   if(meas.was||meas.now){d['рамка_относительно_'+(it.c?'коллажа':'первого_экрана')]={было:meas.was,стало:meas.now}}
   return d}
