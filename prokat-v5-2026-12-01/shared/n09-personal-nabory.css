@@ -19,3 +19,7 @@
 #drugie .ribbon a:hover{background:#f3e8c9}
 @media (max-width:560px){.ly-p{white-space:normal}.ly-p small{display:block}}
 @media (max-width:760px){.n09-nab ul.sets:not(:has(.sc.open)){align-items:stretch}.n09-nab ul.sets>li{display:flex}.n09-nab ul.sets>li>article.sc{flex:1;display:flex;flex-direction:column}.n09-nab ul.sets>li>article.sc>.sc-b{flex:1;display:flex;flex-direction:column}.n09-nab ul.sets>li>article.sc .sc-acts2{margin-top:auto}}
+/*n09-p7*/
+/* имя набора «Ведущий + диджей + звук»: плюс акцентом */
+.sc .sc-plus{color:var(--red,#d23a2a);font-weight:800;margin:0 .08em}
+/*/n09-p7*/
