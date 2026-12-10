@@ -30,3 +30,6 @@ main>#kall.kall{padding-top:28px}
   .fm>.fm-l>.fm-s{margin-bottom:24px}
   .fm>.fm-l>.fm-b{margin-top:auto}
 }
+
+/* n09 п.10: между ценой и «В корзину» не меньше 16 px (приёмщик, 10.12.2026) */
+.kc-bb.kc-bb{padding-top:16px}
