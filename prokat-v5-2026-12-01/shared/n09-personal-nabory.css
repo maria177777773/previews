@@ -22,4 +22,9 @@
 /*n09-p7*/
 /* имя набора «Ведущий + диджей + звук»: плюс акцентом */
 .sc .sc-plus{color:var(--red,#d23a2a);font-weight:800;margin:0 .08em}
+/* длинное имя в 3 строки не сдвигает цену и кнопки: они прижаты к низу карточки, ряд выровнен */
+.n09-nab ul.sets>li{display:flex}
+.n09-nab ul.sets>li>article.sc{flex:1}
+.n09-nab ul.sets>li>article.sc:not(.sc-cta)>.sc-b>.sc-p{margin-top:auto}
+.n09-nab ul.sets>li>article.sc:not(.sc-cta)>.sc-b>.sc-acts2{margin-top:8px}
 /*/n09-p7*/
