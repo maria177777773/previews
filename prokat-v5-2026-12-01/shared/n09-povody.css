@@ -16,7 +16,7 @@
 .seo-pov .seo-c{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--ink);min-width:0}
 .seo-pov .seo-c img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#f2f3f5;display:block;transition:transform .2s}
 .seo-pov .seo-c:hover img{transform:scale(1.04)}
-.seo-pov .seo-n{font-size:13px;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
+.seo-pov .seo-n{font-size:13px;line-height:1.3;overflow-wrap:break-word}
 .seo-pov .seo-p{font-size:13px;line-height:1.2;font-weight:700}
 .seo-pov .seo-c:hover .seo-n{text-decoration:underline}
 .seo-pov .seo-nl{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;color:var(--ink);text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08)}
