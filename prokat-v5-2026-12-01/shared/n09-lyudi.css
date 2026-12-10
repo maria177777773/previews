@@ -4,3 +4,7 @@
 .ly-bb .ly-add{position:relative;z-index:1}
 .ly-bb .ly-add.done{background:#1f7a4d}
 @media(max-width:760px){.ly-bb{grid-template-columns:1fr}.ly-bb .ly-more,.ly-bb .ly-add{min-height:44px;font-size:15px}}
+/* приёмщик 10.12: над кнопками карточек и наборов не меньше 16 px */
+.ly-b .ly-p{margin-bottom:16px}
+.kc-bb.kc-bb{padding-top:18px}
+p.sc-p{margin-bottom:16px}
