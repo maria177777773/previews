@@ -3,3 +3,22 @@
 .seo-pov .seo-t h3{font-family:Rubik,sans-serif;font-weight:700;font-size:22px;line-height:1.25;margin:28px 0 8px;color:var(--ink)}
 .seo-pov .seo-t p{font-size:17px;line-height:1.6;margin:0 0 12px;color:var(--ink)}
 @media (max-width:760px){.seo-pov .seo-t h3{font-size:19px;margin-top:22px}.seo-pov .seo-t p{font-size:16px}}
+/* п.8 (10.12.2026): подразделы с маленькими фото позиций и наборов справа */
+.seo-pov .seo-t.seo-g{max-width:1100px}
+.seo-pov .seo-r{display:grid;grid-template-columns:minmax(0,1fr) 212px;gap:12px 48px;align-items:start;padding:22px 0;border-top:1px solid rgba(0,0,0,.08)}
+.seo-pov .seo-r:first-child{border-top:0;padding-top:0}
+.seo-pov .seo-r.seo-r0{grid-template-columns:minmax(0,1fr)}
+.seo-pov .seo-r .seo-x{max-width:720px}
+.seo-pov .seo-r h3{margin-top:0}
+.seo-pov .seo-r .seo-x p:last-child{margin-bottom:0}
+.seo-pov .seo-f{display:grid;grid-template-columns:repeat(2,100px);gap:12px;align-content:start}
+.seo-pov .seo-fh{grid-column:1/-1;margin:0;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink)}
+.seo-pov .seo-c{display:flex;flex-direction:column;gap:5px;text-decoration:none;color:var(--ink);min-width:0}
+.seo-pov .seo-c img{width:96px;height:96px;object-fit:cover;border-radius:12px;background:#f2f3f5;display:block;transition:transform .2s}
+.seo-pov .seo-c:hover img{transform:scale(1.04)}
+.seo-pov .seo-n{font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seo-pov .seo-p{font-size:13px;line-height:1.2;font-weight:700}
+.seo-pov .seo-c:hover .seo-n{text-decoration:underline}
+.seo-pov .seo-all{grid-column:1/-1;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
+.seo-pov .seo-all:hover{background:var(--ink);color:#fff}
+@media (max-width:760px){.seo-pov .seo-r{grid-template-columns:minmax(0,1fr);padding:18px 0}.seo-pov .seo-f{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.seo-pov .seo-c img{width:100%;height:auto;aspect-ratio:1/1;max-width:96px}.seo-pov .seo-n{font-size:12px}.seo-pov .seo-p{font-size:12px}}
