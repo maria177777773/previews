@@ -7,6 +7,8 @@
 .cart-pan .lead-f .fld{background:#f6f1e3}
 .fm-r .p6-l{margin-top:2px}
 .fm-r .p6-ag{margin-top:2px;font-size:14px}
+/* n09 п.4: зазор «политика» -> «Отправить заявку» 12+6=18 px (приёмщик: нужно 16+) */
+.fm-r .fm-go{margin-top:6px}
 .nb-hint{margin:6px 0 0}
 /* площадки: окно брони и подбор. Своя сетка вместо четырёх колонок под дату и гостей */
 .pf.pf-lead.n9s{display:flex!important;flex-direction:column;gap:10px;grid-template-columns:none!important;grid-template-areas:none!important;align-items:stretch}
