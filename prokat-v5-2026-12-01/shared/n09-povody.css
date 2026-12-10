@@ -24,5 +24,5 @@
 .seo-pov .seo-nl:hover span{text-decoration:underline}
 .seo-pov .seo-all{grid-column:1/-1;margin-top:8px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;border:1.5px solid var(--ink);font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
 .seo-pov .seo-all:hover{background:var(--ink);color:#fff}
-@media (max-width:1100px){.seo-pov .seo-r{grid-template-columns:minmax(0,1fr) 380px;gap:12px 32px}}
+@media (max-width:1100px){.seo-pov .seo-r{grid-template-columns:minmax(0,1fr) 380px;gap:12px 32px}.seo-pov .seo-f{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.seo-pov .seo-r{grid-template-columns:minmax(0,1fr);padding:18px 0}.seo-pov .seo-f{gap:8px}.seo-pov .seo-all{margin-top:12px}.seo-pov .seo-n{font-size:12px}.seo-pov .seo-p{font-size:12px}}
