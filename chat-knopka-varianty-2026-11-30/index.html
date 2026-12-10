@@ -279,7 +279,11 @@ main{padding:32px;display:flex;flex-direction:column;gap:48px}
   // на телефоне панель по умолчанию свёрнута, чтобы не закрывать варианты
   var pref = null; try { pref = localStorage.getItem(KEY + ':min'); } catch(e){}
   if (pref === '1' || (pref === null && innerWidth < 700)) document.getElementById('vt').classList.add('min');
-  apply();
+  // шапка на телефоне переносится на несколько строк: отступ якоря = её реальная высота
+  function padTop(){ var t = document.querySelector('.top');
+    if (t) document.documentElement.style.scrollPaddingTop = (t.getBoundingClientRect().height + 12) + 'px'; }
+  padTop(); addEventListener('resize', padTop);
+  apply(); padTop();
   if (window.DragPanel) DragPanel.make(document.getElementById('vt'), { key: 'vt-' + "chat-knopka-varianty-2026-11-30:Кнопка связи: цвета и третья кнопка", handle: '.drag-handle', side: 'right', top: 110 });
 })();
 </script>
