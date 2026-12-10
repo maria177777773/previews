@@ -44,6 +44,7 @@ if(ff&&grid){
  ff.addEventListener('change',run);ff.addEventListener('input',function(e){if(e.target.name==='g')run()});sort.addEventListener('change',run);
  ff.addEventListener('reset',function(){setTimeout(function(){seg.dataset.v='';$$('button',seg).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.w===''?'true':'false')});showGroups();run()},0)});
  if(matchMedia('(max-width:900px)').matches)$('#flt').open=false;
+ /* n09-p5: ?gde=moskva|centr|podmoskove с чипы «Москва» */ var gq=(location.search.match(/[?&]gde=([a-z]+)/)||[])[1],GW={moskva:'Москва',centr:'Центр Москвы',podmoskove:'Подмосковье'}; if(gq&&GW[gq]){seg.dataset.v=GW[gq];$$('button',seg).forEach(function(x){x.setAttribute('aria-pressed',x.dataset.w===GW[gq]?'true':'false')});var gc=document.querySelector('.pl-fr a[data-gde="'+gq+'"]');if(gc)gc.setAttribute('aria-current','page')}
  showGroups();
  if(pre.okrug&&ff.elements.okrug)ff.elements.okrug.value=pre.okrug;
  run();
