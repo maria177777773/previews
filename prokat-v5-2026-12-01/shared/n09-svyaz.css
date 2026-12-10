@@ -34,3 +34,5 @@
 .f-form.svz-ft .p6-ag input{accent-color:var(--yel)}
 .f-form.svz-ft .btn{width:100%;min-height:60px;margin-top:4px}
 .f-form.svz-ft .fmsg{margin:0;color:#fff}
+/* n09 п.4: карточка набора, цена -> «Добавить в корзину» 10+8=18 px (приёмщик: нужно 16+; было 10+4=14) */
+article.sc .sc-p+.sc-acts2{margin-top:8px}
