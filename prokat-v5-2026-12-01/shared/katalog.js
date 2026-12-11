@@ -2,9 +2,9 @@
 (function(){
 var ROOT='/previews/prokat-v5-2026-12-01/',SITE='/previews/prokat-sajt/',PAGE=24;
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
+var fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var unit=function(p,u){return u==='час'?fmt(p)+' ₽ в час':'от '+fmt(p)+' ₽ за '+(u||'сутки')};
+var unit=function(p,u){return u==='час'?fmt(p)+' ₽ в час':'от\u00a0'+fmt(p)+'\u00a0₽ за\u00a0'+(u||'сутки')};
 var pl=function(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:(m>=2&&m<=4&&(h<12||h>14))?b:c};
 /* ---------- «В корзину» и попап (shell.js открывает попап раньше, поправки после него) ---------- */
 document.addEventListener('click',function(e){

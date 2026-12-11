@@ -578,3 +578,4 @@ input[data-tel],input[data-tel]::placeholder{font-family:'TelU',var(--body)!impo
 a[href="tel:"]{display:none!important}
 .top .ph[href="tel:"]{display:inline-flex!important;visibility:hidden}
 /* n11: официальный значок Max */.foot .f-ci[data-max]{background:transparent;box-shadow:none;overflow:hidden}.foot .f-ci[data-max] svg{width:100%;height:100%;display:block}.foot .f-ci[data-max]:hover{background:transparent;filter:brightness(1.12)}
+.vp6-act .btn-bej{background:var(--red);color:#fff}.vp6-act .btn-bej:hover{background:#b92f20}
