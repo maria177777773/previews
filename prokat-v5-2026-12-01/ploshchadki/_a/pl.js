@@ -37,7 +37,7 @@ if(ff&&grid){
   else arr.sort(function(a,b){var ga=g||60;return Math.abs(a.dataset.cap-ga*1.3)-Math.abs(b.dataset.cap-ga*1.3)});
   arr.forEach(function(c){grid.appendChild(c)});var cta=$('.plc-cta',grid);if(cta)grid.appendChild(cta);
   lim=PAGE;paginate(n);
-  found.textContent=n+' '+plural(n)+(w?(w==='Подмосковье'?' в Подмосковье':w==='Центр Москвы'?' в центре Москвы':' в Москве'):' в Москве и Подмосковье');
+  found.textContent=n+' '+plural(n)+(ok&&w!=='Подмосковье'?' в '+ok:w?(w==='Подмосковье'?' в Подмосковье':w==='Центр Москвы'?' в центре Москвы':' в Москве'):' в Москве и Подмосковье');
   none.hidden=n>0;
   if(window.PLMAP)window.PLMAP(cards.filter(function(c){return !c.hidden}).map(function(c){return c.dataset.id}))}
  seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seg.dataset.v=b.dataset.w;$$('button',seg).forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});showGroups();run()});
