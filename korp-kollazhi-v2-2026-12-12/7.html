@@ -2167,7 +2167,7 @@ html body>section.clients.clients{--lh:30px}
 </script>
 <style id="korp-launcher-yield-css">@media (max-width:700px){html.korp-launcher-yield body #chat-launcher{opacity:0!important;pointer-events:none!important;transition:opacity .15s}}</style><script id="korp-launcher-yield">(function(){var mq=window.matchMedia("(max-width:700px)"),root=document.documentElement,busy=false;function hit(a,b){return a.left<b.right+2&&a.right>b.left-2&&a.top<b.bottom+2&&a.bottom>b.top-2}function check(){busy=false;var L=document.getElementById("chat-launcher"),y=false;if(L&&mq.matches&&L.getAttribute("aria-expanded")!=="true"){var r=L.getBoundingClientRect();if(r.width){var b=document.querySelectorAll(".hero-actions .button");for(var i=0;i<b.length;i++){var q=b[i].getBoundingClientRect();if(q.width&&q.bottom>0&&q.top<innerHeight&&hit(r,q)){y=true;break}}}}root.classList.toggle("korp-launcher-yield",y)}function kick(){if(!busy){busy=true;requestAnimationFrame(check)}}["scroll","resize","orientationchange","load"].forEach(function(n){addEventListener(n,kick,{passive:true})});if(mq.addEventListener)mq.addEventListener("change",kick);[300,1000,2500,5000].forEach(function(t){setTimeout(kick,t)});kick()})();</script><style id="n09-korp-otzyvy-melche">section#otzyvy .rvp-sec .rv-wrap{padding-left:0!important;padding-right:0!important}section#otzyvy .rvp-sec .rvp-track{margin-left:calc(-1*var(--rv-l,0px))!important;margin-right:calc(-1*var(--rv-r,0px))!important;padding-left:calc(var(--rv-l,0px) + max(16px, 50% - 700px))!important;padding-right:calc(var(--rv-r,0px) + max(16px, 50% - 700px))!important;scroll-padding-left:calc(var(--rv-l,0px) + max(16px, 50% - 700px));scroll-padding-right:calc(var(--rv-r,0px) + max(16px, 50% - 700px))}</style><script id="n09-korp-otzyvy-melche-js">(function(){function f(){var s=document.getElementById('otzyvy');if(!s)return;var r=s.getBoundingClientRect(),w=document.documentElement.getBoundingClientRect().width;s.style.setProperty('--rv-l',Math.max(0,r.left)+'px');s.style.setProperty('--rv-r',Math.max(0,w-r.right)+'px')}f();addEventListener('resize',f);addEventListener('load',f)})();</script><style id="n09-korp-faq-otstup">/* n09-korp-pravki3 п.4: зазор 24px между «Смотреть ещё» и раскрытым списком, как над кнопкой */html body #s9 details:not(.question)[open]>.faq-columns{margin-top:24px}</style>
 <style>/* Редактор коллажа: стили (встраиваются в каждую страницу варианта) */
-.collage.kmode{height:auto!important;min-height:0!important;aspect-ratio:735/562;overflow:visible!important}
+.collage.kmode{height:auto!important;min-height:0!important;aspect-ratio:735/562;overflow:visible!important;position:relative;z-index:8}
 .collage.kmode>:not(#kstage){visibility:hidden!important;pointer-events:none!important}
 .collage.kmode>#kstage{visibility:visible}
 #kstage{position:relative;width:100%;aspect-ratio:735/562;container-type:inline-size;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;font-family:Roboto,Arial,sans-serif}
@@ -2353,6 +2353,13 @@ function placeSel(){
   b.classList.toggle('kcorner',it.t!=='photo'||it.st==='round'); b.classList.toggle('kcrop',crop&&it.t==='photo');
 }
 function select(id){sel=id; if(!id||IT[id].t!=='photo') crop=false; placeSel(); placePanel()}
+/* выбранный элемент не прячется под пультом: после отпускания мыши страница чуть прокручивается */
+function lift(){
+  if(!sel||!panel) return; var s=document.getElementById('ksel').getBoundingClientRect(), pt=panel.getBoundingClientRect();
+  if(!pt.height||s.bottom<=pt.top-12) return;
+  var d=Math.min(s.bottom-pt.top+24, s.top-8); if(d>1) window.scrollBy(0,d);
+}
+document.addEventListener('pointerup',function(){setTimeout(lift,30)});
 function setCrop(v){crop=!!v&&sel&&IT[sel].t==='photo'; placeSel(); placePanel()}
 /* ---------- история ---------- */
 function snap(){hist.push(JSON.stringify(S)); if(hist.length>120) hist.shift()}
