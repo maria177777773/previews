@@ -2352,7 +2352,7 @@ function placeSel(){
   b.style.display='block'; b.style.left=m.x+'cqw'; b.style.top=m.y+'cqw'; b.style.width=m.w+'cqw'; b.style.height=m.h+'cqw'; b.style.transform='rotate('+m.rot+'deg)';
   b.classList.toggle('kcorner',it.t!=='photo'||it.st==='round'); b.classList.toggle('kcrop',crop&&it.t==='photo');
 }
-function select(id){sel=id; if(id&&panel&&window.innerWidth<=700&&panel.classList.contains('fold')){panel.classList.remove('fold'); var fb=panel.querySelector('.kfold'); if(fb) fb.textContent='Свернуть'} if(!id||IT[id].t!=='photo') crop=false; placeSel(); placePanel()}
+function select(id){sel=id; if(!id||IT[id].t!=='photo') crop=false; placeSel(); placePanel()}
 function setCrop(v){crop=!!v&&sel&&IT[sel].t==='photo'; placeSel(); placePanel()}
 /* ---------- история ---------- */
 function snap(){hist.push(JSON.stringify(S)); if(hist.length>120) hist.shift()}
