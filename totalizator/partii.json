@@ -1,6 +1,6 @@
 {
  "api": "https://api.kp-catalyst.ru/zavod/tot",
- "sobrano": "2026-12-14T09:20:10Z",
+ "sobrano": "2026-12-14T17:20:06Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -825,7 +825,11 @@
     }
    ],
    "status": "idet",
-   "tek": null,
+   "tek": {
+    "obnovleno": "2026-12-14T17:20:02Z",
+    "fakt": [],
+    "uslovnyj": false
+   },
    "itog": null,
    "claude": null
   },
@@ -986,7 +990,11 @@
     }
    ],
    "status": "idet",
-   "tek": null,
+   "tek": {
+    "obnovleno": "2026-12-14T17:20:03Z",
+    "fakt": [],
+    "uslovnyj": false
+   },
    "itog": null,
    "claude": null
   },
