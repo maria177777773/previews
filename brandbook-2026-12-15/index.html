@@ -612,7 +612,7 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 .bb-table th,.bb-table td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid #e1e1e1;vertical-align:top}
 .bb-table tr:last-child td{border-bottom:0}
 .bb-table th{font:700 14px/1.4 Roboto,Arial,sans-serif;color:#5f6368}
-@media screen and (min-width:1001px){#logo .bb-two{align-items:stretch}#logo .bb-facts{grid-auto-rows:1fr}#logo .bb-fact{display:flex;flex-direction:column;justify-content:center}.bb-table{table-layout:fixed}.bb-table th:nth-child(1){width:24%}.bb-table th:nth-child(2){width:18%}.bb-table th:nth-child(3){width:26%}.bb-table th:nth-child(4){width:12%}.bb-table th:nth-child(5){width:20%}}
+@media screen and (min-width:1001px){#logo .bb-two{align-items:stretch}#logo .bb-two{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}#logo .bb-facts{grid-auto-rows:1fr}#logo .bb-fact{display:flex;flex-direction:column;justify-content:center}.bb-table{table-layout:fixed}.bb-table th:nth-child(1){width:24%}.bb-table th:nth-child(2){width:18%}.bb-table th:nth-child(3){width:26%}.bb-table th:nth-child(4){width:12%}.bb-table th:nth-child(5){width:20%}}
 /* элементы */
 .bb-demo-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .bb-demo-card{display:flex;flex-direction:column;gap:6px;border:1px solid #e1e1e1;border-radius:16px;padding:22px;margin-top:8px}
@@ -696,7 +696,7 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 .hero{min-height:0!important;height:auto!important;margin:0!important;background:#fff!important;overflow:visible!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"txt ph";gap:56px;align-items:center;max-width:1352px;width:calc(100% - 48px)!important;margin:0 auto!important;box-sizing:border-box}
 @media screen and (min-width:1201px){.hero{max-width:1400px;width:calc(100% - 32px)!important}}
 .hero-ss{grid-area:ph;position:relative!important;inset:auto!important;height:auto!important;width:100%!important;aspect-ratio:3/2;border-radius:20px;overflow:hidden;margin:0!important}
-.hero-ss img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;opacity:1!important;transform:none!important}
+.hero-ss img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 0;opacity:1!important;transform:none!important}
 .hero-grad{display:none!important}
 .hero-in{grid-area:txt;padding:0!important;width:auto!important;max-width:none!important;margin:0!important}
 .hero-in,.hero-btm{position:static!important;inset:auto!important;transform:none!important;background:none!important;box-shadow:none!important}
@@ -727,7 +727,7 @@ nav.crumbs-top+section.hero.hero{margin-top:24px!important}
 header,nav:not(.bb-keep),.cfooter,footer,.crumbs-top,#catalyst-chatbot,[class*="mMenu"],[id*="mMenu"],.bb-hero-btns,.bb-final .bb-btn,.hc-wrap,.rd-chat,#mvSS{display:none!important}
 .hero{min-height:0!important;height:auto!important;margin-top:0!important;display:block!important;background:#fff!important;break-after:page;page-break-after:always;overflow:visible!important}
 .hero-ss{position:relative!important;inset:auto!important;height:auto!important;aspect-ratio:16/9;border-radius:20px;overflow:hidden;margin:0 auto}
-.hero-ss img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;opacity:1!important;transform:none!important}
+.hero-ss img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 0;opacity:1!important;transform:none!important}
 .hero-grad{display:none!important}
 .hero-in,.hero-btm{position:static!important;inset:auto!important;transform:none!important}
 .hero-in{padding:48px 0 0!important}
@@ -758,11 +758,14 @@ html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body :is(h1,h1 *,h2.h,h2.h *,.bb-h
 .bb-bad-vert span{position:absolute;left:50%;top:8%;bottom:8%;aspect-ratio:9/16;transform:translateX(-50%);border-radius:12px;background-size:cover;background-position:36% center}
 .bb-bad-crop{background-size:170%;background-position:center 92%}
 html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body h2.h{font-weight:800!important}
-@media (min-width:1024px){html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body h2.h{font-size:44px!important;line-height:1.1!important}}
+@media (min-width:1024px){html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body h2.h{font-size:42px!important;line-height:1.1!important}}
+@media (max-width:640px){html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body h2.h{font-size:26px!important;line-height:1.15!important}}
 @media print{.bb-bad-dark,.bb-bad-vert,.bb-bad-crop,.bb-bad-vert span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media (max-width:1023px){.bb-ratio-w{display:none}}
 html body section.bb-sec>.wrap>.sec-in{padding-bottom:127px!important}
 @media (max-width:767px){html body section.bb-sec>.wrap>.sec-in{padding-top:79px!important;padding-bottom:79px!important}}
+/* PDF: секция = страница, нижний отступ экрана в печати не нужен; образцы цвета ниже, чтобы палитра влезла на один лист */
+@media print{html body section.bb-sec>.wrap>.sec-in{padding-bottom:0!important}.bb-sw-c{height:96px}.bb-sw-s .bb-sw-c{height:64px}#cveta .bb-sw-t{padding:14px 18px 16px}}
 
 </style>
 </head>
@@ -1069,7 +1072,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
 <nav class="crumbs-top"><div class="wrap"><a href="https://catalystrussia.ru/">Главная</a> <span class="bb-cr-sep">→</span> <a href="https://catalystrussia.ru/about/">О компании</a> <span class="bb-cr-sep">→</span> <span>Брендбук</span></div></nav>
 
 <section class="hero" id="v2-hero">
-  <div class="hero-ss"><img class="hero-slide" src="img/foto-sport-ploshchadka.webp" alt="Участники тимбилдинга агентства «Каталист» строят фигуру из зелёных кубов на спортивной площадке" width="1173" height="806" fetchpriority="high"></div>
+  <div class="hero-ss"><img class="hero-slide" src="img/foto-gonki-finish.webp" alt="Команда качает победительницу на финише гонок тимбилдинга агентства «Каталист»" width="1500" height="999" fetchpriority="high"></div>
   <div class="hero-grad"></div>
   <div class="hero-in">
     <div class="hero-btm">
@@ -1126,7 +1129,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
       <figcaption>Пунктир: граница охранного поля. Жёлтые круги: размер точки из логотипа.</figcaption>
     </figure>
     <div class="bb-facts">
-      <div class="bb-fact"><b>¼ стороны</b><span>Поле с каждой стороны равно диаметру точки, то есть четверти стороны логотипа.</span></div>
+      <div class="bb-fact"><b>1/4 стороны</b><span>Поле с каждой стороны равно диаметру точки, то есть четверти стороны логотипа.</span></div>
       <div class="bb-fact"><b>32 px</b><span>Минимальный размер на экране. Меньше буквы сливаются, логотип превращается в чёрный квадрат.</span></div>
       <div class="bb-fact"><b>10 мм</b><span>Минимальный размер в печати: бейджи, ручки, мелкая сувенирка.</span></div>
     </div>
@@ -1161,7 +1164,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   </div>
   <h3 class="bb-h3">Вспомогательные</h3>
   <div class="bb-grid4">
-    <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#f3f2ed"></div><div class="bb-sw-t"><b>Тёплый светлый</b><code>#F3F2ED</code><span>Фон чередующихся блоков, как на сайте.</span></div></div>
+    <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#f3f2ed;box-shadow:inset 0 0 0 1px #e1e1e1"></div><div class="bb-sw-t"><b>Тёплый светлый</b><code>#F3F2ED</code><span>Фон чередующихся блоков, как на сайте.</span></div></div>
     <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#5f6368"></div><div class="bb-sw-t"><b>Серый</b><code>#5F6368</code><span>Подзаголовки и подписи.</span></div></div>
     <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#e1e1e1"></div><div class="bb-sw-t"><b>Линии</b><code>#E1E1E1</code><span>Рамки карточек и разделители.</span></div></div>
     <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#ffdf4a"></div><div class="bb-sw-t"><b>Жёлтый</b><code>#FFDF4A</code><span>Акцент в иллюстрациях и схемах, как на сайте. Не для кнопок и фонов. Текст на нём чёрный.</span></div></div>
@@ -1181,8 +1184,8 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
     <table class="bb-table">
       <thead><tr><th>Элемент</th><th>Шрифт</th><th>Размер</th><th>Начертание</th><th>Цвет</th></tr></thead>
       <tbody>
-        <tr><td data-label="Элемент">Заголовок страницы H1</td><td data-label="Шрифт">TT Commons Pro</td><td data-label="Размер">40-60 px</td><td data-label="Начертание">800</td><td data-label="Цвет">#0A0A0A</td></tr>
-        <tr><td data-label="Элемент">Заголовок блока H2</td><td data-label="Шрифт">TT Commons Pro</td><td data-label="Размер">44 px</td><td data-label="Начертание">800</td><td data-label="Цвет">#0A0A0A, одно слово #0ABA59</td></tr>
+        <tr><td data-label="Элемент">Заголовок страницы H1</td><td data-label="Шрифт">TT Commons Pro</td><td data-label="Размер">54 px, на телефоне 32 px</td><td data-label="Начертание">800</td><td data-label="Цвет">#0A0A0A</td></tr>
+        <tr><td data-label="Элемент">Заголовок блока H2</td><td data-label="Шрифт">TT Commons Pro</td><td data-label="Размер">42 px, на телефоне 26 px</td><td data-label="Начертание">800</td><td data-label="Цвет">#0A0A0A, одно слово #0ABA59</td></tr>
         <tr><td data-label="Элемент">Подзаголовок</td><td data-label="Шрифт">Roboto</td><td data-label="Размер">20 px</td><td data-label="Начертание">400</td><td data-label="Цвет">#5F6368</td></tr>
         <tr><td data-label="Элемент">Текст</td><td data-label="Шрифт">Roboto</td><td data-label="Размер">16-18 px, межстрочный 1,4-1,5</td><td data-label="Начертание">400</td><td data-label="Цвет">#0A0A0A</td></tr>
         <tr><td data-label="Элемент">Кнопка</td><td data-label="Шрифт">TT Commons Pro</td><td data-label="Размер">16 px</td><td data-label="Начертание">700</td><td data-label="Цвет">белый на #0ABA59</td></tr>
