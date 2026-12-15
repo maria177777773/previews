@@ -612,6 +612,7 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 .bb-table th,.bb-table td{text-align:left;padding:14px 12px 14px 0;border-bottom:1px solid #e1e1e1;vertical-align:top}
 .bb-table tr:last-child td{border-bottom:0}
 .bb-table th{font:700 14px/1.4 Roboto,Arial,sans-serif;color:#5f6368}
+@media screen and (min-width:1001px){#logo .bb-two{align-items:stretch}#logo .bb-facts{grid-auto-rows:1fr}#logo .bb-fact{display:flex;flex-direction:column;justify-content:center}.bb-table{table-layout:fixed}.bb-table th:nth-child(1){width:24%}.bb-table th:nth-child(2){width:18%}.bb-table th:nth-child(3){width:26%}.bb-table th:nth-child(4){width:12%}.bb-table th:nth-child(5){width:20%}}
 /* элементы */
 .bb-demo-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
 .bb-demo-card{display:flex;flex-direction:column;gap:6px;border:1px solid #e1e1e1;border-radius:16px;padding:22px;margin-top:8px}
@@ -630,6 +631,16 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 /* ширина считается от рамки 3:2 (82% высоты × 9/16), без aspect-ratio: в печати он схлопывался */
 .bb-sch-vert{position:absolute;left:50%;top:9%;bottom:9%;width:30.75%;transform:translateX(-50%);border-radius:12px;background:#d9d8d3;overflow:hidden}
 .bb-sch-vert .bb-sch-hill{height:40%}
+.bb-sch-ppl{position:absolute;left:0;right:0;bottom:0;height:62%;display:flex;justify-content:center;align-items:flex-end;gap:7%}
+.bb-sch-ppl i{position:relative;display:block;width:16%;height:72%;border-radius:40% 40% 0 0;background:#0aba59}
+.bb-sch-ppl i:nth-child(2){background:#5f6368;height:82%}
+.bb-sch-ppl i:nth-child(3){background:#0a0a0a}
+.bb-sch-ppl i::before{content:"";position:absolute;left:50%;bottom:100%;margin-bottom:6%;width:78%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:inherit}
+.bb-sch-vert .bb-sch-ppl{height:42%;gap:10%}
+.bb-sch-vert .bb-sch-ppl i{width:26%}
+.bb-scheme-crop .bb-sch-ppl{height:auto;top:-9%;bottom:0;gap:6%}
+.bb-scheme-crop .bb-sch-ppl i{width:22%;height:78%}
+.bb-scheme-crop .bb-sch-ppl i::before{width:84%}
 .bb-sch-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;padding:4px 12px;border-radius:999px;background:#0a0a0a;color:#fff;font:700 17px/1.3 Roboto,sans-serif}
 /* тон */
 .bb-ratio{display:grid;grid-template-columns:7fr 3fr;border-radius:35px;overflow:hidden;margin:8px 0 16px}
@@ -682,7 +693,8 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 }
 /* первый экран без затемнения: фото без плашки, текст на белом */
 @media screen{
-.hero{min-height:0!important;height:auto!important;margin:0!important;background:#fff!important;overflow:visible!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"txt ph";gap:56px;align-items:center;max-width:1300px;width:calc(100% - 80px)!important;margin:0 auto!important;box-sizing:border-box}
+.hero{min-height:0!important;height:auto!important;margin:0!important;background:#fff!important;overflow:visible!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"txt ph";gap:56px;align-items:center;max-width:1352px;width:calc(100% - 48px)!important;margin:0 auto!important;box-sizing:border-box}
+@media screen and (min-width:1201px){.hero{max-width:1400px;width:calc(100% - 32px)!important}}
 .hero-ss{grid-area:ph;position:relative!important;inset:auto!important;height:auto!important;width:100%!important;aspect-ratio:3/2;border-radius:20px;overflow:hidden;margin:0!important}
 .hero-ss img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;opacity:1!important;transform:none!important}
 .hero-grad{display:none!important}
@@ -700,7 +712,7 @@ nav.crumbs-top+section.hero.hero{margin-top:64px!important}
 nav.crumbs-top+section.hero.hero{margin-top:40px!important}
 }
 @media screen and (max-width:700px){
-.hero{width:calc(100% - 32px)!important;gap:24px}
+.hero{width:calc(100% - 48px)!important;gap:24px}
 nav.crumbs-top+section.hero.hero{margin-top:24px!important}
 .hero-ss{border-radius:16px}
 .hero .hero-sub{font-size:17px!important}
@@ -1057,7 +1069,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
 <nav class="crumbs-top"><div class="wrap"><a href="https://catalystrussia.ru/">Главная</a> <span class="bb-cr-sep">→</span> <a href="https://catalystrussia.ru/about/">О компании</a> <span class="bb-cr-sep">→</span> <span>Брендбук</span></div></nav>
 
 <section class="hero" id="v2-hero">
-  <div class="hero-ss"><img class="hero-slide" src="img/foto-bashnya-final.webp" alt="Команда собирает арт-объект на тимбилдинге агентства «Каталист»" width="1600" height="896" fetchpriority="high"></div>
+  <div class="hero-ss"><img class="hero-slide" src="img/foto-sport-ploshchadka.webp" alt="Участники тимбилдинга агентства «Каталист» строят фигуру из зелёных кубов на спортивной площадке" width="1173" height="806" fetchpriority="high"></div>
   <div class="hero-grad"></div>
   <div class="hero-in">
     <div class="hero-btm">
@@ -1128,7 +1140,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   <div class="bb-grid3 bb-ex" data-ui-snimok>
     <figure class="bb-tile"><div class="bb-tile-v" style="background:#ffffff"><img src="img/logo-katalist-1024.png" alt="Логотип на белом фоне" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Белый фон</figcaption></figure>
     <figure class="bb-tile"><div class="bb-tile-v" style="background:#f3f2ed"><img src="img/logo-katalist-1024.png" alt="Логотип на тёплом светлом фоне" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Тёплый светлый #f3f2ed</figcaption></figure>
-    <figure class="bb-tile"><div class="bb-tile-v bb-tile-ph" style="background-image:url(img/fon-yarkoe-foto.webp);background-position:center 40%"><img class="bb-corner" src="img/logo-katalist-1024.png" alt="Логотип в углу яркого фото" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Яркое фото, логотип в углу с полем</figcaption></figure>
+    <figure class="bb-tile"><div class="bb-tile-v bb-tile-ph" style="background-image:url(img/foto-bashnya-final.webp);background-position:center 40%"><img class="bb-corner" src="img/logo-katalist-1024.png" alt="Логотип в углу яркого фото" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Яркое фото, логотип в углу с полем</figcaption></figure>
   </div>
   <div class="bb-grid4 bb-ex bb-mt" data-ui-snimok>
     <figure class="bb-tile"><div class="bb-tile-v" style="background:#ffffff"><img class="bb-bad-stretch" src="img/logo-katalist-1024.png" alt="Растянутый логотип, так нельзя" width="1024" height="1024"></div><figcaption><em class="bb-no">Не так</em>Растянут по ширине</figcaption></figure>
@@ -1149,10 +1161,10 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   </div>
   <h3 class="bb-h3">Вспомогательные</h3>
   <div class="bb-grid4">
-    <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#f3f2ed"></div><div class="bb-sw-t"><b>Тёплый светлый</b><code>#F3F2ED</code><span>Фон чередующихся блоков.</span></div></div>
+    <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#f3f2ed"></div><div class="bb-sw-t"><b>Тёплый светлый</b><code>#F3F2ED</code><span>Фон чередующихся блоков, как на сайте.</span></div></div>
     <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#5f6368"></div><div class="bb-sw-t"><b>Серый</b><code>#5F6368</code><span>Подзаголовки и подписи.</span></div></div>
     <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#e1e1e1"></div><div class="bb-sw-t"><b>Линии</b><code>#E1E1E1</code><span>Рамки карточек и разделители.</span></div></div>
-    <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#ffdf4a"></div><div class="bb-sw-t"><b>Жёлтый</b><code>#FFDF4A</code><span>Только выбранный фильтр или пометка. Текст на нём чёрный.</span></div></div>
+    <div class="bb-sw bb-sw-s"><div class="bb-sw-c" style="background:#ffdf4a"></div><div class="bb-sw-t"><b>Жёлтый</b><code>#FFDF4A</code><span>Акцент в иллюстрациях и схемах, как на сайте. Не для кнопок и фонов. Текст на нём чёрный.</span></div></div>
   </div>
   <p class="bb-note">Точка в логотипе светлее фирменного зелёного (#44D62C). Этот оттенок живёт только внутри логотипа, в интерфейсе и макетах берём #0ABA59.</p>
 </div></div></section>
@@ -1202,14 +1214,14 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   <h2 class="h">Фото: ярко и <span style="white-space:nowrap">по-настоящему</span></h2>
   <p class="sub">Только наши мероприятия и наши люди. Кадр горизонтальный или квадратный, светлый, с живыми лицами. Скругление фото на сайте 20 px.</p>
   <div class="bb-grid3 bb-ph">
-    <figure><img src="img/foto-bashnya-komanda.webp" alt="Команда на тимбилдинге «WOW Башня»" width="1600" height="1067" loading="lazy"><figcaption><em class="bb-yes">Так</em>Светло, видно лица и действие</figcaption></figure>
+    <figure><img src="img/fon-yarkoe-foto.webp" alt="Участники собирают деревянную повозку на летнем тимбилдинге" width="1200" height="800" loading="lazy"><figcaption><em class="bb-yes">Так</em>Светло, люди заняты делом</figcaption></figure>
     <figure><img src="img/foto-den-ploshchadka.webp" alt="Участники прыгают через скакалку на летней площадке с флажками" width="1200" height="800" loading="lazy"><figcaption><em class="bb-yes">Так</em>Горизонтальный кадр с воздухом над головами</figcaption></figure>
     <figure><img src="img/foto-wow-pizza.webp" alt="Тимбилдинг «WOW Пицца»" width="1000" height="666" loading="lazy"><figcaption><em class="bb-yes">Так</em>Процесс, а не постановка</figcaption></figure>
   </div>
   <div class="bb-grid3 bb-ph bb-mt" data-ui-snimok>
-    <figure><div class="bb-bad-dark" role="img" aria-label="Затемнённый кадр с заголовком поверх, так нельзя" style="background-image:url(img/foto-wow-pizza.webp)"><span class="bb-sch-txt">Заголовок поверх<br>затемнённого кадра</span></div><figcaption><em class="bb-no">Не так</em>Тёмный кадр или затемнение под текст</figcaption></figure>
-    <figure><div class="bb-bad-vert" role="img" aria-label="Вертикальный кадр на сайте, так нельзя"><span style="background-image:url(img/foto-den-ploshchadka.webp)"></span></div><figcaption><em class="bb-no">Не так</em>Вертикальный кадр на сайте</figcaption></figure>
-    <figure><div class="bb-bad-crop" role="img" aria-label="Головы упираются в край кадра, так нельзя" style="background-image:url(img/foto-bashnya-komanda.webp)"></div><figcaption><em class="bb-no">Не так</em>Головы упираются в край кадра</figcaption></figure>
+    <figure><div class="bb-scheme bb-scheme-dark" role="img" aria-label="Схема: затемнённый кадр с заголовком поверх, так нельзя"><span class="bb-sch-sun"></span><span class="bb-sch-hill"></span><span class="bb-sch-txt">Заголовок поверх<br>затемнённого кадра</span></div><figcaption><em class="bb-no">Не так</em>Тёмный кадр или затемнение под текст</figcaption></figure>
+    <figure><div class="bb-scheme" role="img" aria-label="Схема: вертикальный кадр на сайте, так нельзя"><span class="bb-sch-vert"><span class="bb-sch-sun"></span><span class="bb-sch-hill"></span><span class="bb-sch-ppl"><i></i><i></i></span></span></div><figcaption><em class="bb-no">Не так</em>Вертикальный кадр на сайте</figcaption></figure>
+    <figure><div class="bb-scheme bb-scheme-crop" role="img" aria-label="Схема: головы упираются в край кадра, так нельзя"><span class="bb-sch-ppl"><i></i><i></i><i></i></span></div><figcaption><em class="bb-no">Не так</em>Головы упираются в край кадра</figcaption></figure>
   </div>
   <div class="bb-grid3 bb-mt">
     <div class="bb-card"><b class="bb-card-t">Свет</b><span class="bb-card-p">Снимаем со светом на лицо. Тёмное видео не спасает даже хороший текст.</span></div>
