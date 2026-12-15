@@ -582,7 +582,7 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 .bb-tile{display:flex;flex-direction:column}
 .bb-tile-v{position:relative;aspect-ratio:3/2;border:1px solid #e1e1e1;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center}
 .bb-tile-v img{width:34%;height:auto;display:block}
-.bb-tile-ph img.bb-corner{position:absolute;right:8%;bottom:10%;width:24%}
+.bb-tile-ph img.bb-corner{position:absolute;right:8%;top:10%;width:24%}
 .bb-tile-dark{filter:none}
 .bb-tile-dark img{width:30%}
 .bb-bad-stretch{transform:scale(1.55,.75)}
@@ -766,6 +766,9 @@ html body section.bb-sec>.wrap>.sec-in{padding-bottom:127px!important}
 @media (max-width:767px){html body section.bb-sec>.wrap>.sec-in{padding-top:79px!important;padding-bottom:79px!important}}
 /* PDF: секция = страница, нижний отступ экрана в печати не нужен; образцы цвета ниже, чтобы палитра влезла на один лист */
 @media print{html body section.bb-sec>.wrap>.sec-in{padding-bottom:0!important}.bb-sw-c{height:96px}.bb-sw-s .bb-sw-c{height:64px}#cveta .bb-sw-t{padding:14px 18px 16px}}
+/* подпись с плашкой: плашка слева, текст переносится своим блоком, а не под плашку */
+.bb-sec figcaption:has(>.bb-yes,>.bb-no){display:flex;align-items:flex-start;gap:8px}
+.bb-sec figcaption>.bb-yes,.bb-sec figcaption>.bb-no{flex:0 0 auto;margin:-1px 0 0}
 
 </style>
 </head>
