@@ -582,7 +582,7 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 .bb-tile{display:flex;flex-direction:column}
 .bb-tile-v{position:relative;aspect-ratio:3/2;border:1px solid #e1e1e1;border-radius:20px;overflow:hidden;display:flex;align-items:center;justify-content:center;background-size:cover;background-position:center}
 .bb-tile-v img{width:34%;height:auto;display:block}
-.bb-tile-ph img.bb-corner{position:absolute;right:7%;bottom:9%;width:22%}
+.bb-tile-ph img.bb-corner{position:absolute;right:8%;bottom:10%;width:24%}
 .bb-tile-dark{filter:none}
 .bb-tile-dark img{width:30%}
 .bb-bad-stretch{transform:scale(1.55,.75)}
@@ -669,7 +669,7 @@ html:root:not(#rr1):not(#rr2):not(#rr3) body .rr-fin .cc-consent a{text-decorati
 .bb-logo-box{padding:24px}
 .bb-logo-box .bb-logo-img,.bb-logo-box .bb-logo-svg{inset:24px;width:calc(100% - 48px);height:calc(100% - 48px)}
 .bb-h3{font-size:20px;margin-top:36px}
-.bb-table-wrap{padding:4px 22px;overflow:visible}
+.bb-table-wrap{padding:6px 22px 14px;overflow:visible}
 .bb-table,.bb-table tbody,.bb-table tr,.bb-table td{display:block;width:auto}
 .bb-table thead{display:none}
 .bb-table tr{padding:16px 0;border-bottom:1px solid #e1e1e1}
@@ -739,6 +739,17 @@ p,.sub{orphans:3;widows:3}
 
 /* общий page-fixes.css сайта ставит Roboto всем заголовкам правилом html:root:not(#…):not(#…); брендбук показывает канон: заголовки TT Commons Pro */
 html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body :is(h1,h1 *,h2.h,h2.h *,.bb-h3,.bb-btn,.bb-card-t,.bb-demo-card b,.bb-dl-a,.bb-fact b,.bb-font b,.bb-ratio-a,.bb-ratio-b,.bb-sch-txt,.bb-sw-t b,.bb-tt){font-family:'TTCommonsPro',Roboto,Arial,sans-serif!important}
+
+/* «Не так» на настоящих кадрах */
+.bb-bad-dark,.bb-bad-vert,.bb-bad-crop{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background-size:cover;background-position:center}
+.bb-bad-dark::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.bb-bad-vert{background:#e1e1e1}
+.bb-bad-vert span{position:absolute;left:50%;top:8%;bottom:8%;aspect-ratio:9/16;transform:translateX(-50%);border-radius:12px;background-size:cover;background-position:36% center}
+.bb-bad-crop{background-size:150%;background-position:center 78%}
+html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body h2.h{font-weight:800!important}
+@media (min-width:1024px){html:root:not(#bb-tt):not(#bb-tt):not(#bb-tt) body h2.h{font-size:44px!important;line-height:1.1!important}}
+@media print{.bb-bad-dark,.bb-bad-vert,.bb-bad-crop,.bb-bad-vert span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media (max-width:1023px){.bb-ratio-w{display:none}}
 
 </style>
 </head>
@@ -1116,7 +1127,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   <div class="bb-grid3 bb-ex" data-ui-snimok>
     <figure class="bb-tile"><div class="bb-tile-v" style="background:#ffffff"><img src="img/logo-katalist-1024.png" alt="Логотип на белом фоне" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Белый фон</figcaption></figure>
     <figure class="bb-tile"><div class="bb-tile-v" style="background:#f3f2ed"><img src="img/logo-katalist-1024.png" alt="Логотип на тёплом светлом фоне" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Тёплый светлый #f3f2ed</figcaption></figure>
-    <figure class="bb-tile"><div class="bb-tile-v bb-tile-ph" style="background-image:url(img/fon-yarkoe-foto.webp)"><img class="bb-corner" src="img/logo-katalist-1024.png" alt="Логотип в углу яркого фото" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Яркое фото, логотип в углу с полем</figcaption></figure>
+    <figure class="bb-tile"><div class="bb-tile-v bb-tile-ph" style="background-image:url(img/fon-yarkoe-foto.webp);background-position:center 40%"><img class="bb-corner" src="img/logo-katalist-1024.png" alt="Логотип в углу яркого фото" width="1024" height="1024"></div><figcaption><em class="bb-yes">Так</em>Яркое фото, логотип в углу с полем</figcaption></figure>
   </div>
   <div class="bb-grid4 bb-ex bb-mt" data-ui-snimok>
     <figure class="bb-tile"><div class="bb-tile-v" style="background:#ffffff"><img class="bb-bad-stretch" src="img/logo-katalist-1024.png" alt="Растянутый логотип, так нельзя" width="1024" height="1024"></div><figcaption><em class="bb-no">Не так</em>Растянут по ширине</figcaption></figure>
@@ -1191,12 +1202,13 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   <p class="sub">Только наши мероприятия и наши люди. Кадр горизонтальный или квадратный, светлый, с живыми лицами. Скругление фото на сайте 20 px.</p>
   <div class="bb-grid3 bb-ph">
     <figure><img src="img/foto-bashnya-komanda.webp" alt="Команда на тимбилдинге «WOW Башня»" width="1600" height="1067" loading="lazy"><figcaption><em class="bb-yes">Так</em>Светло, видно лица и действие</figcaption></figure>
-    <figure><img src="img/foto-komanda-ploshchadka.webp" alt="Участники корпоратива на площадке" width="1280" height="853" loading="lazy"><figcaption><em class="bb-yes">Так</em>Горизонтальный кадр с площадки</figcaption></figure>
+    <figure><img src="img/foto-den-ploshchadka.webp" alt="Участники командной игры на открытой площадке днём" width="1173" height="806" loading="lazy"><figcaption><em class="bb-yes">Так</em>Горизонтальный кадр с воздухом над головами</figcaption></figure>
     <figure><img src="img/foto-wow-pizza.webp" alt="Тимбилдинг «WOW Пицца»" width="1000" height="666" loading="lazy"><figcaption><em class="bb-yes">Так</em>Процесс, а не постановка</figcaption></figure>
   </div>
-  <div class="bb-grid2 bb-ph bb-mt" data-ui-snimok>
-    <figure><div class="bb-scheme bb-scheme-dark" role="img" aria-label="Схема: затемнённый кадр с текстом поверх, так нельзя"><span class="bb-sch-sun"></span><span class="bb-sch-hill"></span><span class="bb-sch-txt">Заголовок поверх<br>затемнённого кадра</span></div><figcaption><em class="bb-no">Не так</em>Тёмный кадр или затемнение под текст: выглядит как брак</figcaption></figure>
-    <figure><div class="bb-scheme" role="img" aria-label="Схема: вертикальный кадр, так нельзя"><span class="bb-sch-vert"><span class="bb-sch-sun"></span><span class="bb-sch-hill"></span></span><span class="bb-sch-tag">9:16</span></div><figcaption><em class="bb-no">Не так</em>Вертикальный кадр и сток-фото на сайте не ставим</figcaption></figure>
+  <div class="bb-grid3 bb-ph bb-mt" data-ui-snimok>
+    <figure><div class="bb-bad-dark" role="img" aria-label="Затемнённый кадр с заголовком поверх, так нельзя" style="background-image:url(img/fon-temnoe-foto.webp)"><span class="bb-sch-txt">Заголовок поверх<br>затемнённого кадра</span></div><figcaption><em class="bb-no">Не так</em>Тёмный кадр или затемнение под текст</figcaption></figure>
+    <figure><div class="bb-bad-vert" role="img" aria-label="Вертикальный кадр на сайте, так нельзя"><span style="background-image:url(img/foto-gonki-vert.webp)"></span></div><figcaption><em class="bb-no">Не так</em>Вертикальный кадр на сайте</figcaption></figure>
+    <figure><div class="bb-bad-crop" role="img" aria-label="Головы упираются в край кадра, так нельзя" style="background-image:url(img/foto-komanda-ploshchadka.webp)"></div><figcaption><em class="bb-no">Не так</em>Головы упираются в край кадра</figcaption></figure>
   </div>
   <div class="bb-grid3 bb-mt">
     <div class="bb-card"><b class="bb-card-t">Свет</b><span class="bb-card-p">Снимаем со светом на лицо. Тёмное видео не спасает даже хороший текст.</span></div>
@@ -1206,7 +1218,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
 </div></div></section>
 
 <section class="sec alt bb-sec" id="ton"><div class="wrap"><div class="sec-in">
-  <div class="eyebrow">Tone of voice</div>
+  <div class="eyebrow">Тон и голос</div>
   <h2 class="h">Как мы <span>говорим</span></h2>
   <p class="sub">Пишем так, как разговариваем с клиентом на площадке: по делу, тепло и без канцелярита. Три посыла в каждом тексте и видео.</p>
   <div class="bb-grid3">
@@ -1216,7 +1228,7 @@ html body #catMenuV4.mv .mega-ab a.mv-ac:hover{border-color:var(--mv-g);backgrou
   </div>
   <div class="bb-card bb-mt bb-ratio-card">
     <b class="bb-card-t">Пропорция контента</b>
-    <div class="bb-ratio"><div class="bb-ratio-a">70% полезного</div><div class="bb-ratio-b">30%</div></div>
+    <div class="bb-ratio"><div class="bb-ratio-a">70% полезного</div><div class="bb-ratio-b">30%<span class="bb-ratio-w"> развлекательного</span></div></div>
     <div class="bb-ratio-l"><span><b>70% полезного и профессионального:</b> как выбрать программу, как всё устроено, детали, которые внутри команды очевидны, а снаружи нет.</span><span><b>30% развлекательного:</b> закулисье, истории с площадки, юмор.</span></div>
   </div>
   <h3 class="bb-h3">Живо, а не пластмассово</h3>

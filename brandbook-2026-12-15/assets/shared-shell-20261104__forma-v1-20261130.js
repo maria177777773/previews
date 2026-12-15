@@ -431,7 +431,7 @@
     }, 500);
   }
   function show(why) {
-    if (done) return false;
+    if (done || document.body.hasAttribute('data-cc-no-auto')) return false;
     if (seen()) { done = true; return false; }
     if (busy()) return false;
     /* n09-uhod-vezde (09.12.2026, слово Маши «всплывашка −5% на всех страницах»): при уходе на любой странице, кроме страницы
