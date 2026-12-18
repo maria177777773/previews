@@ -90,7 +90,7 @@
    "zagolovok": "Проведите новогодний тимбилдинг для команды",
    "tekst": "Сценарий, реквизит и ведущие наши. От 299 000 ₽, от 50 человек. Расчёт за 10 минут.",
    "kartinka": {
-    "src": "img/formaty/tg1.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/tg1.jpg",
     "w": 640,
     "h": 360
    },
@@ -105,7 +105,7 @@
    "zagolovok": "Проведите тимбилдинг WOW Башня на Новый год",
    "tekst": "Команда собирает арт-объект и запускает его в финале. От 30 до 1 000 человек.",
    "kartinka": {
-    "src": "img/formaty/tg2.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/tg2.jpg",
     "w": 640,
     "h": 360
    },
@@ -121,7 +121,7 @@
    "zagolovok": "Проведите новогодний корпоратив в Москве",
    "tekst": "Сценарий и смета на вашу дату. От 1 млн ₽, от 50 гостей.",
    "kartinka": {
-    "src": "img/formaty/tg3.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/tg3.jpg",
     "w": 640,
     "h": 360
    },
@@ -140,7 +140,7 @@
      "razmer": "300×250",
      "nazvanie": "Квадратный 300×250",
      "orient": "kv",
-     "src": "img/formaty/ban1-300x250.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban1-300x250.jpg",
      "w": 300,
      "h": 250
     },
@@ -148,7 +148,7 @@
      "razmer": "300×600",
      "nazvanie": "Высокий 300×600",
      "orient": "ver",
-     "src": "img/formaty/ban1-300x600.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban1-300x600.jpg",
      "w": 300,
      "h": 600
     },
@@ -156,7 +156,7 @@
      "razmer": "728×90",
      "nazvanie": "Лента 728×90",
      "orient": "gor",
-     "src": "img/formaty/ban1-728x90.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban1-728x90.jpg",
      "w": 640,
      "h": 79
     },
@@ -164,7 +164,7 @@
      "razmer": "240×400",
      "nazvanie": "Узкий 240×400",
      "orient": "ver",
-     "src": "img/formaty/ban1-240x400.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban1-240x400.jpg",
      "w": 240,
      "h": 400
     },
@@ -172,7 +172,7 @@
      "razmer": "1080×607",
      "nazvanie": "Широкий 16:9",
      "orient": "gor",
-     "src": "img/formaty/ban1-1080x607.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban1-1080x607.jpg",
      "w": 640,
      "h": 360
     },
@@ -180,7 +180,7 @@
      "razmer": "1080×1080",
      "nazvanie": "Квадрат 1:1",
      "orient": "kv",
-     "src": "img/formaty/ban1-1080x1080.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban1-1080x1080.jpg",
      "w": 640,
      "h": 640
     }
@@ -200,7 +200,7 @@
      "razmer": "300×250",
      "nazvanie": "Квадратный 300×250",
      "orient": "kv",
-     "src": "img/formaty/ban2-300x250.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban2-300x250.jpg",
      "w": 300,
      "h": 250
     },
@@ -208,7 +208,7 @@
      "razmer": "300×600",
      "nazvanie": "Высокий 300×600",
      "orient": "ver",
-     "src": "img/formaty/ban2-300x600.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban2-300x600.jpg",
      "w": 300,
      "h": 600
     },
@@ -216,7 +216,7 @@
      "razmer": "728×90",
      "nazvanie": "Лента 728×90",
      "orient": "gor",
-     "src": "img/formaty/ban2-728x90.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban2-728x90.jpg",
      "w": 640,
      "h": 79
     },
@@ -224,7 +224,7 @@
      "razmer": "240×400",
      "nazvanie": "Узкий 240×400",
      "orient": "ver",
-     "src": "img/formaty/ban2-240x400.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban2-240x400.jpg",
      "w": 240,
      "h": 400
     },
@@ -232,7 +232,7 @@
      "razmer": "1080×607",
      "nazvanie": "Широкий 16:9",
      "orient": "gor",
-     "src": "img/formaty/ban2-1080x607.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban2-1080x607.jpg",
      "w": 640,
      "h": 360
     },
@@ -240,7 +240,7 @@
      "razmer": "1080×1080",
      "nazvanie": "Квадрат 1:1",
      "orient": "kv",
-     "src": "img/formaty/ban2-1080x1080.jpg",
+     "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/ban2-1080x1080.jpg",
      "w": 640,
      "h": 640
     }
@@ -257,7 +257,7 @@
    "zagolovok": "Проведите тимбилдинг WOW Башня на Новый год",
    "tekst": "Команда собирает арт-объект и запускает его в финале.",
    "kartinka": {
-    "src": "img/formaty/video1.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/video1.jpg",
     "w": 640,
     "h": 360
    },
@@ -274,7 +274,7 @@
    "zagolovok": "Проведите тимбилдинг «WOW Пицца»",
    "tekst": "За 2 часа команда готовит пиццу в огромной печи. От 50 до 200 человек.",
    "kartinka": {
-    "src": "img/formaty/video2.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/video2.jpg",
     "w": 640,
     "h": 360
    },
@@ -291,7 +291,7 @@
    "zagolovok": "Проведите тимбилдинг «Мегаполис»",
    "tekst": "Каждый отдел строит квартал, вместе получается город.",
    "kartinka": {
-    "src": "img/formaty/video3.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/video3.jpg",
     "w": 640,
     "h": 360
    },
@@ -306,7 +306,7 @@
    ],
    "zagolovok": "Баннер 240×400 на странице поиска",
    "kartinka": {
-    "src": "img/formaty/poiskban1.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/poiskban1.jpg",
     "w": 240,
     "h": 400
    },
@@ -320,7 +320,7 @@
    ],
    "zagolovok": "Баннер 240×400 на странице поиска",
    "kartinka": {
-    "src": "img/formaty/poiskban2.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/poiskban2.jpg",
     "w": 240,
     "h": 400
    },
@@ -334,7 +334,7 @@
    ],
    "zagolovok": "Баннер 240×400 на странице поиска",
    "kartinka": {
-    "src": "img/formaty/poiskban3.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/poiskban3.jpg",
     "w": 240,
     "h": 400
    },
@@ -348,7 +348,7 @@
    ],
    "zagolovok": "Медийный баннер, оплата за 1000 показов",
    "kartinka": {
-    "src": "img/formaty/cpm1.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/cpm1.jpg",
     "w": 480,
     "h": 320
    },
@@ -363,7 +363,7 @@
    ],
    "zagolovok": "Медийный баннер, оплата за 1000 показов",
    "kartinka": {
-    "src": "img/formaty/cpm2.jpg",
+    "src": "https://cdn.kp-catalyst.ru/previews/totalizator-v6/img/formaty/cpm2.jpg",
     "w": 240,
     "h": 400
    },
