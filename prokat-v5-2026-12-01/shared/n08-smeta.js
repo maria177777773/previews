@@ -3,6 +3,7 @@
 (function () {
 'use strict';
 var ROOT = '/previews/prokat-v5-2026-12-01/';
+var IMGR = 'https://cdn.kp-catalyst.ru/previews/prokat-v5-2026-12-01/';
 var VER = 'n08s-7ca78a';
 var root = document.getElementById('n8');
 var F = document.querySelector('.sv-form');
@@ -80,7 +81,7 @@ function reg(key, o) {
   ITEMS[key] = o;
   return key;
 }
-function abs(p) { return /^(\/|https?:)/.test(p) ? p : ROOT + p; }
+function abs(p) { return /^(\/|https?:)/.test(p) ? p : IMGR + p; }
 
 /* ---------- карточки ---------- */
 function card(o) {
@@ -197,14 +198,14 @@ function cardsFor(k, P) {
       var pr = progPrice(x, P.g);
       var key = reg(x.id, {
         id: x.id + '-' + P.g, name: pr ? x.n + ', ' + fmt(P.g) + ' ' + plural(P.g, 'гость', 'гостя', 'гостей') : x.n, price: pr ? pr.v : 0, u: '', spec: x.sp || '',
-        photos: [ROOT + x.img], what: x.s, sec: x.url || '', grp: '',
+        photos: [IMGR + x.img], what: x.s, sec: x.url || '', grp: '',
         n8: {
           np: !pr, line: NOPRICE, specLabel: 'Длительность и команда', noAll: true,
           dl: ['Условия', pr ? 'Цена за всю программу на ' + fmt(P.g) + ' ' + plural(P.g, 'гостя', 'гостей', 'гостей') + '. Окончательную стоимость менеджер назовёт в смете.' : ''],
           cost: pr ? 'от ' + fmt(pr.v) + ' ₽<small>за программу, ' + fmt(P.g) + ' ' + plural(P.g, 'гость', 'гостя', 'гостей') + '</small>' : ''
         }
       });
-      out.push(card({ key: key, img: ROOT + x.img, name: x.n, desc: x.s, price: pr ? rub(pr.v, 'за программу') : '' }));
+      out.push(card({ key: key, img: IMGR + x.img, name: x.n, desc: x.s, price: pr ? rub(pr.v, 'за программу') : '' }));
     });
     return { html: out };
   }
@@ -214,14 +215,14 @@ function cardsFor(k, P) {
       var tot = x.pg * P.g;
       var key = reg(x.id, {
         id: x.id + '-' + P.g, name: x.pg ? x.n + ', ' + fmt(P.g) + ' ' + plural(P.g, 'гость', 'гостя', 'гостей') : x.n, price: tot, u: '', spec: '',
-        photos: [ROOT + x.img], what: x.w, sec: '', grp: '',
+        photos: [IMGR + x.img], what: x.w, sec: '', grp: '',
         n8: {
           np: !x.pg, line: NOPRICE2, noAll: true,
           dl: ['Условия', x.pg ? 'Цена за одного гостя ' + fmt(x.pg) + ' ₽. Итог зависит от меню и числа гостей, окончательную стоимость менеджер назовёт в смете.' : ''],
           cost: x.pg ? 'от ' + fmt(tot) + ' ₽<small>' + fmt(x.pg) + ' ₽ за гостя, ' + fmt(P.g) + ' ' + plural(P.g, 'гость', 'гостя', 'гостей') + '</small>' : ''
         }
       });
-      out.push(card({ key: key, img: ROOT + x.img, name: x.n, desc: x.s, price: x.pg ? rub(tot, fmt(x.pg) + ' ₽ за гостя') : '', line: NOPRICE2 }));
+      out.push(card({ key: key, img: IMGR + x.img, name: x.n, desc: x.s, price: x.pg ? rub(tot, fmt(x.pg) + ' ₽ за гостя') : '', line: NOPRICE2 }));
     } else {
       var kk = x.id;
       if (!ITEMS[kk]) reg(kk, { id: x.id, name: x.n, price: x.pr, u: 'сутки', spec: x.sp || '', photos: x.ph, what: x.sh || x.n, sec: ROOT + 'katalog/', grp: '' });
