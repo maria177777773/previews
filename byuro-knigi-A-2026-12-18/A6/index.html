@@ -285,7 +285,7 @@ a { color: inherit; }
     <div class="a6-cur" id="a6cur" role="slider" tabindex="0" aria-label="День работы над книгой" aria-valuemin="1" aria-valuemax="60" aria-valuenow="60"><span class="fl" id="a6fl">60</span></div>
   </div>
   <div class="a6-chips" id="a6chips" role="group" aria-label="Перейти к этапу"></div>
-  <p class="a6-note">Границы этапов показаны схематично: точные сроки зависят от книги.</p>
+  <p class="a6-note">Задержки в согласованиях сдвигают календарь, доставка и особая отделка могут занять больше времени.</p>
 </section>
 
 <section class="a6-s2" id="kniga" aria-labelledby="h2">
@@ -467,20 +467,20 @@ a { color: inherit; }
   function fit() { scale = Math.min(st.clientWidth / 640, st.clientHeight / 440); }
 
   var STAGES = [
-    { n: 'Встреча', a: 1, b: 5, o: 'лист' },
-    { n: 'Интервью', a: 6, b: 18, o: 'стопка листов' },
-    { n: 'Рукопись', a: 19, b: 32, o: 'стопка листов' },
-    { n: 'Правка автора', a: 33, b: 38, o: 'блок с пометками' },
-    { n: 'Макет', a: 39, b: 48, o: 'блок в вёрстке' },
-    { n: 'Печать', a: 49, b: 57, o: 'книга в обложке' },
-    { n: 'Тираж', a: 58, b: 60, o: 'коробка тиража' }
+    { n: 'Встреча', a: 1, b: 4, o: 'лист' },
+    { n: 'Интервью', a: 5, b: 10, o: 'стопка листов' },
+    { n: 'Рукопись', a: 11, b: 30, o: 'стопка листов' },
+    { n: 'Правка автора', a: 31, b: 35, o: 'блок с пометками' },
+    { n: 'Макет', a: 36, b: 40, o: 'блок в вёрстке' },
+    { n: 'Печать', a: 41, b: 55, o: 'книга в обложке' },
+    { n: 'Тираж', a: 56, b: 60, o: 'коробка тиража' }
   ];
   function stageOf(d) { for (var i = 0; i < STAGES.length; i++) if (d <= STAGES[i].b) return STAGES[i]; return STAGES[STAGES.length - 1]; }
 
   function apply(d) {
     var nf = d <= 4 ? 1 : Math.min(NS, 1 + (d - 4) / 26 * (NS - 1));
     var jit = d <= 30 ? 1 : 1 - ramp(d, 30, 42);
-    var b = ease(ramp(d, 48, 52)), x = ease(ramp(d, 56, 59));
+    var b = ease(ramp(d, 42, 46)), x = ease(ramp(d, 56, 59));
     var top = Math.min(NS - 1, Math.ceil(nf) - 1), tt = '';
     for (var i = 0; i < NS; i++) {
       var a = Math.max(0, Math.min(1, nf - i)), k = i === 0 ? 0 : jit;
@@ -490,8 +490,8 @@ a { color: inherit; }
     }
     ov.style.transform = tt;
     li.style.clipPath = 'inset(0 0 ' + ((1 - ramp(d, 3, 32)) * 100).toFixed(1) + '% 0)';
-    mk.style.opacity = (ramp(d, 33, 35) * (1 - ramp(d, 46, 49))).toFixed(3);
-    ly.style.opacity = (ramp(d, 39, 41) * (1 - ramp(d, 47, 50))).toFixed(3);
+    mk.style.opacity = (ramp(d, 31, 33) * (1 - ramp(d, 38, 40))).toFixed(3);
+    ly.style.opacity = (ramp(d, 36, 38) * (1 - ramp(d, 41, 44))).toFixed(3);
     gPl.style.opacity = (1 - b).toFixed(3); gPl.style.visibility = b >= 1 ? 'hidden' : 'visible';
     gB1.style.opacity = b.toFixed(3); gB1.style.visibility = b > 0 ? 'visible' : 'hidden'; gB1.style.setProperty('--lift', ((1 - b) * 60).toFixed(1) + 'px');
     gB2.style.opacity = x.toFixed(3); gB2.style.visibility = x > 0 ? 'visible' : 'hidden'; gB2.style.setProperty('--lift', ((1 - x) * 70).toFixed(1) + 'px');
@@ -551,9 +551,16 @@ a { color: inherit; }
     fit(); setD(D);
   }
   window.addEventListener('resize', layout);
+  /* день меняет только прокрутка ленты человеком; сброс прокрутки браузером при перерисовке день не трогает */
+  var userScroll = false;
+  function markUser() { userScroll = true; }
+  rw.addEventListener('pointerdown', markUser, { passive: true });
+  rw.addEventListener('touchstart', markUser, { passive: true });
+  rw.addEventListener('wheel', markUser, { passive: true });
   rs.addEventListener('scroll', function () {
     if (progFlag) { progFlag = false; place(); return; }
     if (!scrollMode) return;
+    if (!userScroll) { setD(D); return; }
     var d = (rs.scrollLeft + rs.clientWidth / 2 - px) / dw + 0.5;
     setD(d, true);
   }, { passive: true });
