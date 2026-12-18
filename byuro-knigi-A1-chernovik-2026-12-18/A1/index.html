@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги · концепция A1 «Стол редактора»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root {
+  --paper: #f7f2e7; --paper2: #efe7d6; --ink: #1f1b16; --ink2: #5a5148;
+  --red: #b0412c; --desk: #7a5636; --desk2: #5c3f26; --light: #f3dcb4;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; overflow-x: clip; font-family: "Golos Text", sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--desk2); }
+a { color: inherit; }
+.serif { font-family: "Literata", serif; }
+
+/* ---------- стол ---------- */
+.desk {
+  position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden;
+  background:
+    radial-gradient(1200px 760px at 30% 22%, rgba(255,226,170,.55), rgba(255,226,170,0) 70%),
+    radial-gradient(900px 600px at 90% 100%, rgba(20,10,0,.45), rgba(20,10,0,0) 70%),
+    repeating-linear-gradient(88deg, rgba(0,0,0,.05) 0 2px, rgba(0,0,0,0) 2px 9px, rgba(255,255,255,.04) 9px 10px, rgba(0,0,0,0) 10px 23px),
+    linear-gradient(180deg, var(--desk), var(--desk2));
+}
+.hdr { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1320px; margin: 0 auto; padding: 24px 40px 0; color: var(--paper); }
+.brand { font-family: "Literata", serif; font-size: 20px; font-weight: 600; letter-spacing: .01em; text-decoration: none; }
+.hdr-meet { font-size: 16px; color: #f1e4cc; text-decoration: none; border-bottom: 1px solid rgba(241,228,204,.5); }
+
+.scene { position: relative; max-width: 1320px; margin: 0 auto; padding: 24px 40px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+
+/* гранка */
+.sheet {
+  position: relative; z-index: 3; background: var(--paper); padding: 40px 72px 44px 72px;
+  transform: rotate(-1.1deg); transform-origin: 30% 10%;
+  box-shadow: 0 2px 0 rgba(0,0,0,.05), 0 30px 60px -20px rgba(30,15,0,.55), 0 8px 18px -6px rgba(30,15,0,.35);
+  background-image: linear-gradient(90deg, rgba(0,0,0,0) 0 calc(100% - 210px), rgba(176,65,44,.0) calc(100% - 210px));
+}
+.sheet-under { position: absolute; z-index: 2; inset: 18px -14px -16px 14px; background: var(--paper2); transform: rotate(1.6deg); box-shadow: 0 20px 40px -20px rgba(30,15,0,.5); }
+.galley-head { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--ink2); padding-bottom: 12px; margin-bottom: 28px; }
+.galley-rule { height: 1px; background: rgba(31,27,22,.25); margin-top: -28px; margin-bottom: 28px; }
+
+.sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 40px; }
+h1 { font-family: "Literata", serif; font-weight: 500; font-size: 66px; line-height: 1.03; letter-spacing: -.015em; margin: 0; }
+.h1-wrap { position: relative; }
+.fix { position: relative; display: inline-block; padding-top: 66px; }
+.strike { position: relative; display: inline-block; color: #6d655c; text-decoration: none; }
+.strike svg { position: absolute; left: -4%; top: 44%; width: 108%; height: 30%; overflow: visible; }
+.ins { position: absolute; left: 14px; top: 0; font-family: "Caveat", cursive; color: var(--red); font-size: 56px; line-height: 1; white-space: nowrap; text-decoration: none; transform: rotate(-4deg); transform-origin: 0 100%; }
+.caret { position: absolute; left: -10px; top: 58px; width: 24px; height: 22px; }
+.lede { font-family: "Literata", serif; font-size: 20px; line-height: 1.55; margin: 28px 0 0; max-width: 600px; text-wrap: pretty; }
+.lede b { font-weight: 600; white-space: nowrap; }
+.use { margin: 16px 0 0; max-width: 560px; font-size: 16px; color: var(--ink2); }
+.cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px;
+  font: inherit; font-size: 18px; font-weight: 500; text-decoration: none; cursor: pointer;
+  background: var(--ink); color: var(--paper); border: 0; border-radius: 2px;
+  transition: background .2s, transform .2s;
+}
+.btn:hover { background: #3a3027; }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* поля гранки: правка редактора */
+.margin { position: relative; padding-left: 24px; display: flex; flex-direction: column; gap: 28px; padding-top: 8px; }
+.margin-line { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: rgba(176,65,44,.45); }
+.mk { position: relative; }
+.mk-n { font-family: "Literata", serif; font-size: 44px; line-height: 1; font-weight: 500; white-space: nowrap; }
+.mk-n small { font-size: 24px; font-weight: 500; }
+.mk-t { font-size: 14px; line-height: 1.4; color: var(--ink2); margin-top: 12px; }
+.mk-p { font-size: 38px; }
+.mk-tick { position: absolute; left: -31px; top: 16px; width: 14px; height: 14px; }
+
+/* предметы на столе */
+.props { position: relative; height: 640px; }
+.flat-book { position: absolute; right: 10px; top: 10px; width: 300px; aspect-ratio: 1 / 1.414; transform: rotate(7deg); box-shadow: 18px 26px 40px -14px rgba(20,8,0,.65), 2px 3px 0 rgba(0,0,0,.25); border-radius: 2px 5px 5px 2px; }
+.flat-book .cv { position: absolute; inset: 0; border-radius: inherit; }
+.flat-book::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(0,0,0,0) 6%, rgba(255,255,255,.06) 7%, rgba(0,0,0,0) 12%), linear-gradient(160deg, rgba(255,240,210,.22), rgba(0,0,0,0) 45%); pointer-events: none; }
+.flat-book-edge { position: absolute; right: -6px; top: 4px; bottom: 4px; width: 7px; background: repeating-linear-gradient(90deg, #f1eadb 0 1px, #d8ceba 1px 2px); border-radius: 0 3px 3px 0; }
+.pencil { position: absolute; left: -10px; top: 500px; width: 360px; transform: rotate(-24deg); filter: drop-shadow(10px 14px 8px rgba(20,8,0,.45)); }
+.props-note { position: absolute; right: 20px; top: 470px; width: 250px; color: #f6e8cf; font-size: 14px; line-height: 1.45; transform: rotate(7deg); }
+
+/* ---------- экран 2: примерка ---------- */
+.fit { position: relative; background: #ebe3d3; background-image: radial-gradient(900px 500px at 70% 0%, rgba(255,236,200,.7), rgba(255,236,200,0) 70%); padding: 96px 40px 104px; }
+.fit-in { max-width: 1320px; margin: 0 auto; }
+.fit h2 { font-family: "Literata", serif; font-weight: 500; font-size: 48px; line-height: 1.1; margin: 0; max-width: 820px; letter-spacing: -.01em; }
+.fit-lede { margin: 20px 0 0; font-size: 18px; color: var(--ink2); max-width: 680px; }
+.fit-grid { margin-top: 56px; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: start; }
+
+.proof { background: var(--paper); padding: 32px 32px 36px; box-shadow: 0 24px 50px -30px rgba(30,15,0,.45), 0 2px 6px rgba(30,15,0,.08); position: sticky; top: 24px; }
+.proof-h { font-size: 14px; color: var(--ink2); margin: 0 0 20px; }
+.fld { display: block; margin-bottom: 20px; }
+.fld span { display: block; font-size: 14px; color: var(--ink2); margin-bottom: 6px; }
+.fld input { width: 100%; font: inherit; font-family: "Literata", serif; font-size: 20px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(31,27,22,.35); padding: 6px 0 8px; border-radius: 0; }
+.fld input:focus { outline: none; border-bottom: 2px solid var(--red); padding-bottom: 7px; }
+.fld input::placeholder { color: #9a8f82; }
+.proof-note { font-size: 14px; color: var(--ink2); margin: 8px 0 0; }
+
+.stage-col { min-width: 0; }
+.bookspot { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 40px; align-items: center; }
+.bookspot .bk-stage { --bk-w: 300px; }
+.book-side h3 { font-family: "Literata", serif; font-size: 24px; font-weight: 500; line-height: 1.25; margin: 0; }
+.book-side p { margin: 12px 0 0; color: var(--ink2); }
+.shelf-h { margin: 56px 0 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.shelf-h h3 { font-family: "Literata", serif; font-size: 24px; font-weight: 500; margin: 0; }
+.shelf-h span { font-size: 14px; color: var(--ink2); }
+.shelf { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 24px; }
+.shelf .by-thumb-n { font-size: 14px; }
+.shelf-plank { height: 14px; margin-top: 18px; background: linear-gradient(180deg, #8a6440, #5f4127); border-radius: 2px; box-shadow: 0 10px 18px -8px rgba(30,15,0,.5); }
+
+.foot { background: var(--desk2); color: #e9dcc4; padding: 40px; font-size: 14px; }
+.foot-in { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1180px) {
+  .scene { grid-template-columns: 1fr; }
+  .props { display: none; }
+  h1 { font-size: 64px; }
+  .fit-grid { grid-template-columns: 1fr; }
+  .proof { position: static; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 760px) {
+  .hdr { padding: 16px 16px 0; }
+  .brand { font-size: 18px; }
+  .hdr-meet { display: none; }
+  .scene { padding: 20px 12px 40px; }
+  .sheet { padding: 32px 22px 32px; transform: rotate(-.6deg); }
+  .sheet-under { inset: 10px -6px -10px 8px; }
+  .galley-head { font-size: 12px; margin-bottom: 52px; }
+  .gh-x { display: none; }
+  .galley-rule { margin-bottom: 52px; }
+  .sheet-body { grid-template-columns: 1fr; gap: 32px; }
+  h1 { font-size: 40px; line-height: 1.1; }
+  .ins { font-size: 36px; }
+  .fix { padding-top: 38px; }
+  .ins { left: 8px; }
+  .caret { top: 34px; left: -8px; width: 18px; height: 16px; }
+  .lede { font-size: 18px; margin-top: 28px; }
+  .cta-row .btn { width: 100%; }
+  .margin { flex-direction: row; flex-wrap: wrap; gap: 20px 24px; padding-left: 0; padding-top: 20px; }
+  .margin-line { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; }
+  .mk { flex: 1 1 40%; }
+  .mk-tick { display: none; }
+  .mk-n { font-size: 32px; }
+  .mk-n small { font-size: 18px; }
+
+  .fit { padding: 0 0 56px; }
+  .fit-in { display: flex; flex-direction: column; }
+  .fit-head { padding: 48px 16px 0; }
+  .fit h2 { font-size: 32px; }
+  .fit-lede { font-size: 16px; }
+  .fit-grid { margin-top: 24px; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .fit-grid > * { min-width: 0; }
+  /* на телефоне книга липнет сверху, поля и обложки под ней */
+  .stage-col { order: -1; position: sticky; top: 0; z-index: 4; background: #ebe3d3; padding: 8px 12px 4px; box-shadow: 0 10px 18px -14px rgba(30,15,0,.5); }
+  .bookspot { grid-template-columns: 1fr; gap: 0; }
+  .bookspot .bk-stage { --bk-w: 128px; }
+  .bookspot .bk-ctl { margin-top: 6px; }
+  .bookspot .bk-ctl button { min-height: 44px; font-size: 14px; }
+  .book-side { display: none; }
+  .proof { margin: 16px 12px 0; padding: 20px 18px 8px; }
+  .fld { margin-bottom: 14px; }
+  .fld input { font-size: 18px; }
+  .proof-note { display: none; }
+  .shelf-wrap { padding: 0 12px; }
+  .shelf-h { margin: 28px 0 14px; padding: 0 4px; }
+  .shelf-h h3 { font-size: 20px; }
+  .shelf { display: flex; overflow-x: auto; gap: 16px; padding: 4px 4px 12px; scroll-snap-type: x mandatory; }
+  .shelf .by-thumb { flex: 0 0 104px; scroll-snap-align: start; }
+  .shelf-plank { display: none; }
+  .foot { padding: 28px 16px; }
+}
+/* свой шаблон обложки A1 «Гранка» */
+.cv-a1granka { background: #f4efe4; color: #1f1b16; font-family: "Literata", serif; }
+.cv-a1granka .g-mg { position: absolute; top: 0; bottom: 0; right: 14cqw; width: .5cqw; background: #b3261e; opacity: .55; }
+.cv-a1granka .g-a { position: absolute; left: 9cqw; right: 20cqw; top: 9cqw; font-family: "IBM Plex Mono", monospace; font-size: 4.2cqw; letter-spacing: .02em; }
+.cv-a1granka .g-t { position: absolute; left: 9cqw; right: 20cqw; top: 30cqw; font-weight: 600; line-height: 1.08; }
+.cv-a1granka .g-s { position: absolute; left: 9cqw; right: 20cqw; bottom: 22cqw; font-style: italic; font-size: 4.6cqw; }
+.cv-a1granka .g-ok { position: absolute; right: 4cqw; bottom: 8cqw; font-family: "Caveat", cursive; font-weight: 700; color: #b3261e; font-size: 8cqw; transform: rotate(-8deg); }
+</style>
+</head>
+<body>
+
+<header class="desk" id="top">
+  <div class="hdr">
+    <a class="brand" href="#top">Бюро авторской книги</a>
+    <a class="hdr-meet" href="#kniga">Встреча-знакомство 90 минут · 5 490 ₽</a>
+  </div>
+
+  <div class="scene">
+    <div style="position:relative">
+      <div class="sheet-under" data-art aria-hidden="true"></div>
+      <article class="sheet">
+        <div class="galley-head"><span>Гранка 1<span class="gh-x"> · первая правка</span></span><span>Сдача в печать:&nbsp;день&nbsp;60</span></div>
+        <div class="galley-rule" data-art aria-hidden="true"></div>
+
+        <div class="sheet-body">
+          <div>
+            <div class="h1-wrap">
+              <h1>Книга, которую вы <span class="fix"><del class="strike" aria-hidden="true">напишете<svg viewBox="0 0 100 10" preserveAspectRatio="none" data-art><path d="M2 6 C 30 3, 60 8, 98 3" stroke="#b0412c" stroke-width="2.4" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></del><ins class="ins">расскажете</ins><svg class="caret" viewBox="0 0 28 26" aria-hidden="true" data-art><path d="M2 24 L14 4 L26 24" stroke="#b0412c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
+            </div>
+            <p class="lede">Бюро авторской книги расспрашивает вас до 10 часов, пишет, редактирует и печатает тираж. От первой встречи до коробки с книгами <b>60 дней</b>, пакет <b>от 399 000 ₽</b>.</p>
+            <p class="use">Например, после вашего выступления каждый гость уносит книгу с вашим именем.</p>
+            <div class="cta-row">
+              <a class="btn" href="#kniga">Увидеть свою книгу</a>
+            </div>
+          </div>
+
+          <aside class="margin" aria-label="Коротко о работе">
+            <div class="margin-line" data-art></div>
+            <div class="mk">
+              <svg class="mk-tick" viewBox="0 0 14 14" data-art aria-hidden="true"><path d="M1 7 L13 7 M7 1 L7 13" stroke="#b0412c" stroke-width="1.6"/></svg>
+              <div class="mk-n">60 <small>дней</small></div>
+              <div class="mk-t">от первой встречи до тиража</div>
+            </div>
+            <div class="mk">
+              <svg class="mk-tick" viewBox="0 0 14 14" data-art aria-hidden="true"><path d="M1 7 L13 7 M7 1 L7 13" stroke="#b0412c" stroke-width="1.6"/></svg>
+              <div class="mk-n">10 <small>часов</small></div>
+              <div class="mk-t">ваших рассказов, не больше</div>
+            </div>
+            <div class="mk">
+              <svg class="mk-tick" viewBox="0 0 14 14" data-art aria-hidden="true"><path d="M1 7 L13 7 M7 1 L7 13" stroke="#b0412c" stroke-width="1.6"/></svg>
+              <div class="mk-n mk-p"><small>от</small> 399&nbsp;000&nbsp;<small>₽</small></div>
+              <div class="mk-t">за книгу и тираж под ключ</div>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </div>
+
+    <div class="props" data-art aria-hidden="true">
+      <div class="flat-book"><div class="cv" id="flatCover"></div><div class="flat-book-edge"></div></div>
+      <svg class="pencil" viewBox="0 0 360 28">
+        <defs><linearGradient id="pw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6b54a"/><stop offset=".5" stop-color="#c9922c"/><stop offset="1" stop-color="#9c6c1c"/></linearGradient></defs>
+        <path d="M0 14 L34 4 L34 24 Z" fill="#e9cfa4"/><path d="M0 14 L11 10.8 L11 17.2 Z" fill="#3b3732"/>
+        <rect x="34" y="4" width="276" height="20" fill="url(#pw)"/>
+        <rect x="34" y="9" width="276" height="1" fill="rgba(0,0,0,.18)"/><rect x="34" y="17" width="276" height="1" fill="rgba(0,0,0,.18)"/>
+        <rect x="310" y="3" width="22" height="22" fill="#b9b4aa"/><rect x="314" y="3" width="2" height="22" fill="#8f8a80"/><rect x="324" y="3" width="2" height="22" fill="#8f8a80"/>
+        <rect x="332" y="4" width="26" height="20" rx="5" fill="#c86a5a"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main class="fit" id="kniga">
+  <div class="fit-in">
+    <div class="fit-head">
+      <h2>Ваша книга уже лежит на этом столе, осталось подписать её вашим именем</h2>
+      <p class="fit-lede">Наберите имя и название. Десять обложек, которые мы делаем для авторов, примерят их сразу, а выбранная ляжет на книгу.</p>
+    </div>
+
+    <div class="fit-grid">
+      <form class="proof" onsubmit="return false" aria-label="Имя и название">
+        <p class="proof-h">Правка титула</p>
+        <label class="fld"><span>Имя автора</span><input data-input="author" autocomplete="name" placeholder="Ваше имя"></label>
+        <label class="fld"><span>Название</span><input data-input="title" placeholder="Название книги"></label>
+        <label class="fld"><span>Подзаголовок</span><input data-input="subtitle" placeholder="Можно оставить пустым"></label>
+        <p class="proof-note">Книгу можно вращать мышью или пальцем. Нажатие раскрывает её на титуле.</p>
+      </form>
+
+      <div class="stage-col">
+        <div class="bookspot">
+          <div id="book"></div>
+          <div class="book-side">
+            <h3 data-bind="title"></h3>
+            <p><span data-bind="author"></span>. Твёрдый переплёт, шитый блок, тираж под вашу задачу.</p>
+            <p>Пример на книге: Мария Варламова, «Хочу увидеть, как это сделано».</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shelf-wrap" style="grid-column:1 / -1">
+        <div class="shelf-h"><h3>Какие обложки мы делаем</h3><span>Шесть смелых и четыре классические</span></div>
+        <div class="shelf" id="shelf"></div>
+        <div class="shelf-plank" data-art aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in"><span>Бюро авторской книги</span><span>Концепция A1 «Стол редактора»</span></div>
+</footer>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-a.js"></script>
+<script>
+(function () {
+  var B = window.Byuro;
+  var e = B.esc;
+  /* Свой шаблон концепции: гранка с правкой редактора. Регистрировать ДО B.init. */
+  B.registerCovers('a1', [{
+    id: 'a1granka', name: 'Гранка', kind: 'классика',
+    bg: '#f4efe4', ink: '#1f1b16', endpaper: '#b3261e', board: '#f4efe4',
+    spine: { bg: '#1f1b16', color: '#f4efe4', font: '"Literata", serif', weight: 600 },
+    fonts: ['600 {} "Literata"', '400 {} "IBM Plex Mono"', '700 {} "Caveat"'],
+    render: function (v) {
+      return '<div class="g-mg"></div><div class="g-a">' + e(v.author) + '</div>' +
+        '<div class="g-t" style="font-size:' + B.sz(v.title, 11, { chars: 18, font: '600 {} "Literata"', box: 74 }) + '">' + B.hyph(v.title) + '</div>' +
+        (v.subtitle ? '<div class="g-s">' + e(v.subtitle) + '</div>' : '') +
+        '<div class="g-ok">в печать</div>';
+    }
+  }].concat(B.covers('a')));
+  B.init({ key: 'byuro-a1', set: 'a1', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a1granka' } });
+  B.book(document.getElementById('book'), { tilt: true, rest: { ry: -26, rx: 10 } });
+  B.gallery(document.getElementById('shelf'), { set: 'a1' });
+  var flat = document.getElementById('flatCover');
+  B.on(function (v) { B.cover(flat, v.cover, v); });
+})();
+</script>
+</body>
+</html>
