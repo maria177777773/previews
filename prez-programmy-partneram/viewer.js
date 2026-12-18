@@ -5,7 +5,7 @@
   var stage = document.getElementById('stage'), frame = document.getElementById('frame');
   var thumbs = document.getElementById('thumbs').querySelectorAll('button');
   var i = 1;
-  function src(k) { return 's/' + (k < 10 ? '0' : '') + k + '.jpg'; }
+  function src(k) { return 'https://cdn.kp-catalyst.ru/previews/prez-programmy-partneram/s/' + (k < 10 ? '0' : '') + k + '.jpg'; }
   function pre(k) { if (k >= 1 && k <= N) { var p = new Image(); p.src = src(k); } }
   function go(k, noHash) {
     k = Math.max(1, Math.min(N, k)); if (k === i && img.getAttribute('src') === src(k)) return;

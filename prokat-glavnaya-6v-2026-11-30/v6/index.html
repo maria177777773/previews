@@ -462,7 +462,7 @@ const evl=$('#evList');
 if(evl){const sel=list.filter(e=>e.m).slice(0,6);
  evl.innerHTML=sel.map(e=>{const href=e.u||CATS[e.c[0]][1];
   const bot=e.set?'<p class="ec-set">Набор «'+e.set+'», '+e.g+'<b>от '+fmt(e.p)+' ₽</b></p>':'<p class="ec-set">Подборка: '+e.c.map(c=>CATS[c][0].toLowerCase()).join(', ')+(e.p?'<b>от '+fmt(e.p)+' ₽</b>':'')+'</p>';
-  return '<li><a class="ec" href="'+href+'"><span class="ec-top"><img src="'+ROOT+'shared/img/'+e.img+'.jpg" alt="'+e.n+'" width="1000" height="667" loading="lazy"><span class="ec-when">'+left(e.s,e.f)+'</span></span><span class="ec-body"><span class="ec-date'+(e.red?' off':'')+'">'+when(e)+'</span><span class="ec-name">'+e.n+'</span>'+bot+'</span></a></li>';}).join('');
+  return '<li><a class="ec" href="'+href+'"><span class="ec-top"><img src="'+'https://cdn.kp-catalyst.ru'+ROOT+'shared/img/'+e.img+'.jpg" alt="'+e.n+'" width="1000" height="667" loading="lazy"><span class="ec-when">'+left(e.s,e.f)+'</span></span><span class="ec-body"><span class="ec-date'+(e.red?' off':'')+'">'+when(e)+'</span><span class="ec-name">'+e.n+'</span>'+bot+'</span></a></li>';}).join('');
  const nx=sel.slice(0,3).map(e=>e.sn);const sub=$('#evSub');if(sub)sub.innerHTML='Впереди '+nx.join(', ')+' и другие поводы. Под каждый готов набор или подборка оборудования.';
  const by={};list.forEach(e=>{const k=e.s.getFullYear()*12+e.s.getMonth();(by[k]=by[k]||[]).push(e);});
  $('#calGrid').innerHTML=Object.keys(by).sort((a,b)=>a-b).map(k=>{const m=k%12,y=Math.floor(k/12);

@@ -4,7 +4,7 @@ var PS=window.PS||{};
 var nb=' ';
 PS.fmt=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,nb)+nb+'₽'};
 PS.item=function(id){for(var i=0;i<PS.items.length;i++)if(PS.items[i].id===id)return PS.items[i];return null};
-PS.src=function(id,l){return '../img/'+id+'-'+(l||'c')+'.webp'};
+PS.src=function(id,l){return 'https://cdn.kp-catalyst.ru/previews/prokat-glavnaya-varianty/img/'+id+'-'+(l||'c')+'.webp'};
 PS.qty=function(s){return s.replace(/ ×1$/,'').replace(/ ×(\d+)$/,', $1 шт.')};
 PS.price=function(it){
   if(!it||!it.price)return '<p class="card-n">Цену назовёт менеджер</p>';

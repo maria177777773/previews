@@ -27,7 +27,7 @@ function guests(s){return s.guests.split(',')[0];}
 // стиль картинок: a = студия, b = зал с гостями; переключатель запоминается в адресе (?img=a|b)
 const q=new URLSearchParams(location.search);
 let STYLE=q.get('img')||document.documentElement.dataset.img||'a';
-function img(key){return '../shared/img/'+STYLE+'-'+key+'.jpg';}
+function img(key){return 'https://cdn.kp-catalyst.ru/previews/prokat-prazdniki-koncepcii-2026-11-30/shared/img/'+STYLE+'-'+key+'.jpg';}
 function setStyle(s){STYLE=s;document.querySelectorAll('img[data-occ]').forEach(el=>el.src=img(el.dataset.occ));document.querySelectorAll('[data-imgsw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.imgsw===s));const u=new URL(location);u.searchParams.set('img',s);history.replaceState(null,'',u);}
 function imgSwitch(){return '<div class="imgsw" role="group" aria-label="Стиль картинок"><button type="button" data-imgsw="a" aria-pressed="'+(STYLE==='a')+'">Картинки: студия</button><button type="button" data-imgsw="b" aria-pressed="'+(STYLE==='b')+'">Картинки: зал с гостями</button></div>';}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-imgsw]');if(b)setStyle(b.dataset.imgsw);});
