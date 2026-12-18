@@ -402,7 +402,7 @@ function showVenue(id,scroll){var v=byId[id]||V[0];cur=v;var g=gGet();
  $('#vk-m').innerHTML=mz.map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'}).join('');
  $('#vk-fl').innerHTML=v.features.map(function(f){return '<li>'+f+'</li>'}).join('');
  $('#vk-d').textContent=v.desc;
- $('#vk-map').src=R+'img/'+v.id+'/karta.jpg';$('#vk-ad').textContent=v.address;
+ $('#vk-map').src='https://cdn.kp-catalyst.ru'+R+'img/'+v.id+'/karta.jpg';$('#vk-ad').textContent=v.address;
  shown=upsFor(v.ev[1]||v.ev[0],v).slice(0,3);$('#vk-up').innerHTML=shown.map(upCard).join('');shown=shown.map(function(u){return u.id});
  $('#vk-sim').innerHTML=similar(v,3).map(function(x){return card(x,{pi:1})}).join('');
  marks();if(scroll)$('#kartochka').scrollIntoView({behavior:'smooth'})}
