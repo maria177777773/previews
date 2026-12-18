@@ -1,0 +1,176 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Обложки деловых книг</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Montserrat:wght@500;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Literata:ital,opsz,wght@0,7..72,600;1,7..72,600&family=Oswald:wght@600&family=Unbounded:wght@800&family=Dela+Gothic+One&family=Rubik+Mono+One&family=Cormorant+Garamond:ital,wght@1,600&family=Oi&family=Playfair+Display+SC:wght@700&family=Yeseva+One&family=Ruslan+Display&family=Cormorant+SC:wght@700&family=Tenor+Sans&family=Russo+One&display=block&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1ec;color:#1d1d1d;font-family:Onest,system-ui,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:48px 32px 80px}
+h1{font:800 40px/1.1 Onest;margin:0 0 28px;letter-spacing:-.01em}
+h2{font:800 28px/1.15 Onest;margin:72px 0 8px}
+.lead{font:400 17px/1.45 Onest;color:#555;margin:0 0 24px;max-width:760px}
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:0 0 32px}
+.tabs button{font:600 16px/1.2 Onest;padding:16px 10px;border:1.5px solid #1d1d1d;background:transparent;color:#1d1d1d;border-radius:12px;cursor:pointer;min-height:56px}
+.tabs button[aria-selected=true]{background:#1d1d1d;color:#fff}
+.tabs button span{display:block;font-weight:400;font-size:13px;opacity:.65;margin-top:2px}
+.tool{display:none;margin:-8px 0 28px;gap:12px;align-items:center}
+.tool.on{display:flex}
+.tool label{font:600 16px Onest;padding:14px 22px;border-radius:12px;background:#1d33c9;color:#fff;cursor:pointer}
+.tool small{font:400 14px Onest;color:#666}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:40px 32px}
+.shelf.alb{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+figure{margin:0}
+figcaption{font:400 15px/1.4 Onest;color:#555;margin-top:14px}
+figcaption b{color:#1d1d1d;font-weight:600}
+.cv{position:relative;width:100%;aspect-ratio:1/1.414;background-size:cover;background-position:center;overflow:hidden;container-type:inline-size;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);border-radius:2px 4px 4px 2px}
+.cv.al{aspect-ratio:4/5}
+.cv .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.z{position:absolute;left:8%;right:8%;display:flex;flex-direction:column;gap:1.6cqw}
+.z p{margin:0;overflow-wrap:normal;word-break:normal;hyphens:none}
+.t{font-size:12cqw;line-height:1;text-wrap:balance}
+.s{font-size:4.4cqw;line-height:1.25;text-wrap:balance}
+.r{font-size:3.3cqw;line-height:1.3}
+.a{font-size:4.2cqw;line-height:1.15}
+.a+.r{margin-top:-.6cqw}
+.r+.t,.a+.t{margin-top:3.2cqw}
+.t+.s{margin-top:1.6cqw}
+.up{text-transform:uppercase;letter-spacing:.09em}
+.copper{background:linear-gradient(100deg,#8a4b22 0%,#f0b689 30%,#a4602f 55%,#f6c9a2 75%,#8d4f25 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foil{background:linear-gradient(100deg,#9c7424 0%,#f7dc8a 30%,#b8892e 55%,#fbe7a6 75%,#a77a27 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.silver{background:linear-gradient(100deg,#8d8f95,#f4f5f7 35%,#a5a7ad 60%,#eceef1 80%,#8a8c92);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* книги экспертов */
+.e1 .z1{top:6%;bottom:58%}.e1 .a{font:700 4cqw Onest;color:#fff}.e1 .r{font:500 3.3cqw/1.3 Onest;color:#5c0e12}.e1 .t{font:800 13.5cqw/.94 Onest;color:#fff;letter-spacing:-.025em}.e1 .s{font:500 4.6cqw/1.25 Onest;color:#3b0a0d}
+.e2 .z1{top:7%;bottom:60%;text-align:center;align-items:center}.e2 .z2{top:72%;bottom:6%;text-align:center;justify-content:flex-end}.e2 .t{font:800 11.5cqw/1 Montserrat;color:#fff;letter-spacing:-.02em}.e2 .s{font:500 4.4cqw/1.3 Montserrat;color:#d3d9ff}.e2 .a{font:700 4.2cqw Montserrat;color:#fff}.e2 .r{font:500 3.3cqw/1.3 Montserrat;color:#aeb8ff}
+.e3 .z1{top:6%;bottom:57%}.e3 .a{font:600 4cqw Onest;color:#f3ecdc}.e3 .r{font:400 3.3cqw/1.3 Onest;color:#9fd1b0}.e3 .t{font:900 12.5cqw/1 'Playfair Display';color:#f3ecdc}.e3 .s{font:400 4.5cqw/1.3 Onest;color:#cfe6d6}
+.e4 .z1{top:7%;bottom:48%}.e4 .a{font:700 4cqw Onest;color:#1b2fd1}.e4 .r{font:500 3.3cqw/1.3 Onest;color:#5a5f8c}.e4 .t{font:800 11cqw/1.02 Unbounded;color:#1b2fd1;letter-spacing:-.02em}.e4 .s{font:500 4.6cqw/1.28 Onest;color:#2a2e55}
+.e5 .z1{top:7%;bottom:57%;text-align:center;align-items:center}.e5 .a{font:600 4cqw Onest;color:#f0a860}.e5 .r{font:400 3.3cqw/1.3 Onest;color:#9fb8b4}.e5 .t{font:italic 600 12.5cqw/1 Literata;color:#f1e6d2}.e5 .s{font:400 4.4cqw/1.3 Onest;color:#c9d6d3}
+.e6 .ph{filter:grayscale(1) contrast(1.05)}.e6 .z1{top:6%;bottom:66%}.e6 .a{font:700 4cqw Onest;color:#111}.e6 .r{font:400 3.3cqw/1.3 Onest;color:#3a3a3a}.e6 .t{font:900 12.5cqw/1 'Playfair Display';color:#111}.e6 .s{font:500 4.4cqw/1.28 Onest;color:#222}
+/* деловые */
+.d1 .z1{top:7%;bottom:51%}.d1 .a{font:600 4cqw Onest;color:#e4e4e4}.d1 .r{font:400 3.3cqw/1.3 Onest;color:#a8a8a8}.d1 .t{font:600 15cqw/1 Oswald;text-transform:uppercase;letter-spacing:.01em}.d1 .s{font:400 4.5cqw/1.3 Onest;color:#c4c4c4}
+.d2 .z1{top:6%;bottom:60%}.d2 .a{font:700 4cqw Montserrat;color:#e8a477}.d2 .r{font:500 3.3cqw/1.3 Montserrat;color:#9aa6c8}.d2 .t{font:800 11cqw/1.02 Montserrat;color:#fff;letter-spacing:-.02em}.d2 .s{font:500 4.4cqw/1.3 Montserrat;color:#c0c9e2}
+.d3 .z1{top:9%;bottom:38%;text-align:center;align-items:center}.d3 .a{font:600 3.8cqw Onest;color:#efe6d2;letter-spacing:.2em}.d3 .r{font:400 3.3cqw/1.3 Onest;color:#a9bfa6}.d3 .t{font:900 17cqw/.98 'Playfair Display';color:#efe6d2}.d3 .s{font:400 4.5cqw/1.3 Onest;color:#c3d3c0}
+/* яркие */
+.y1 .z1{top:6%;bottom:57%}.y1 .a{font:700 4cqw Onest;color:#1f33d6}.y1 .r{font:500 3.3cqw/1.3 Onest;color:#1f33d6}.y1 .t{font:15.5cqw/.95 'Dela Gothic One';color:#1f33d6}.y1 .s{font:600 4.6cqw/1.25 Onest;color:#1f33d6}
+.y2 .z1{top:6%;bottom:57%}.y2 .a{font:700 4cqw Onest;color:#0b2a4a}.y2 .r{font:500 3.3cqw/1.3 Onest;color:#0b4a5a}.y2 .t{font:800 11.5cqw/1.02 Unbounded;color:#d4142a;letter-spacing:-.02em}.y2 .s{font:600 4.5cqw/1.28 Onest;color:#0b2a4a}
+.c03 .z1{top:5%;bottom:66%}.c03 .a{font:4cqw 'Rubik Mono One';color:#1d2fb8}.c03 .t{font:10.5cqw/1.02 'Rubik Mono One';color:#e8263b;word-spacing:-.45em}.c03 .s{font:600 4.4cqw/1.25 Onest;color:#1d2fb8}
+.c07 .z1{top:5%;bottom:50%}.c07 .z2{top:80%;bottom:5%;justify-content:flex-end}.c07 .t{font:17cqw/.92 'Dela Gothic One';color:#fff;text-shadow:0 2px 18px rgba(120,0,60,.35)}.c07 .s{font:600 4.6cqw/1.25 Onest;color:#fff}.c07 .a{font:5cqw 'Dela Gothic One';color:#fff}.c07 .r{font:600 3.4cqw Onest;color:#fff}
+/* с портретом */
+.p1{background:#1d33c9}.p1 .ph{top:auto;height:50%}.p1 .z1{top:6%;bottom:53%}.p1 .a{font:700 4cqw Onest;color:#fff}.p1 .r{font:400 3.3cqw/1.3 Onest;color:#b9c3ff}.p1 .t{font:800 10.5cqw/1.02 Unbounded;color:#fff;letter-spacing:-.02em}.p1 .s{font:500 4.5cqw/1.28 Onest;color:#d7ddff}
+.p2{background:#efe8dc}.p2 .ph{left:9%;width:82%;top:17%;height:50%}.p2 .z1{top:5%;bottom:84.5%}.p2 .z2{top:70%;bottom:5%}.p2 .a{font:700 8cqw/1 'Playfair Display';color:#1d1d1d}.p2 .r{font:500 3.3cqw/1.3 Onest;color:#6a6152}.p2 .t{font:800 9.5cqw/1.02 Onest;color:#1d1d1d;letter-spacing:-.02em}.p2 .s{font:400 4.4cqw/1.3 Onest;color:#5a5346}
+.p3{background:#ff5a3c}.p3 .ph{filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:multiply}.p3 .z1{top:5%;bottom:76%}.p3 .z2{top:60%;bottom:5%;justify-content:flex-end}.p3 .a{font:700 4cqw Onest;color:#fff}.p3 .r{font:500 3.3cqw/1.3 Onest;color:#fff}.p3 .t{font:800 11cqw/1 Onest;color:#fff;letter-spacing:-.02em}.p3 .s{font:500 4.5cqw/1.28 Onest;color:#fff}
+/* личная история и классика: стили из первой подборки */
+.c01 .z1{top:7%;bottom:60%}.c01 .t{font:800 11cqw/1 Unbounded;color:#fff;text-transform:uppercase}.c01 .a{font:800 4.2cqw Unbounded;color:#ff6a55;letter-spacing:.06em;text-transform:uppercase}
+.c02 .z1{top:6%;bottom:56%}.c02 .t{font:italic 600 15cqw/.92 'Cormorant Garamond';color:#fff;text-shadow:0 2px 14px rgba(90,20,60,.45)}.c02 .a{font:italic 600 6cqw 'Cormorant Garamond';color:#fff;text-shadow:0 1px 3px rgba(40,5,25,.95),0 2px 14px rgba(40,5,25,.85)}
+.c04 .z1{top:5%;bottom:60%}.c04 .z2{top:85%;bottom:4%;justify-content:flex-end}.c04 .t{font:13cqw/.95 Oi;color:#111}.c04 .a{align-self:flex-start;font:800 4cqw Unbounded;color:#fff;background:#111;padding:1.6cqw 3cqw;letter-spacing:.08em;text-transform:uppercase}
+.c05 .z1{top:33%;bottom:30%;left:22%;right:22%;justify-content:center;text-align:center;align-items:center}.c05 .t{font:700 10cqw/1.04 'Playfair Display SC';color:#f6c9d6}.c05 .a{font:700 3.8cqw 'Playfair Display SC';color:#f2a44b;letter-spacing:.08em;text-transform:uppercase}
+.c06 .z1{top:6%;bottom:56%;text-align:center;align-items:center}.c06 .t{font:14cqw/.98 'Yeseva One';color:#fff}.c06 .a{color:#ffd9e4;font:4.6cqw 'Yeseva One';letter-spacing:.12em;text-transform:uppercase}
+.c08 .z1{top:8%;bottom:56%;text-align:center;align-items:center}.c08 .t{font:15cqw/1.02 'Ruslan Display';color:#ff4fb0;text-shadow:0 0 6px #ff2f9e,0 0 22px rgba(255,47,158,.7)}.c08 .a{font:4.6cqw 'Russo One';color:#7ff3ec;letter-spacing:.22em;text-shadow:0 0 10px rgba(80,240,230,.7);text-transform:uppercase}
+.c09 .z1{top:28%;bottom:28%;left:17%;right:17%;justify-content:center;text-align:center;align-items:center;gap:6cqw}.c09 .t{font:700 11cqw/1.05 'Cormorant SC'}.c09 .a{font:700 4.6cqw 'Cormorant SC';letter-spacing:.12em}
+.c10 .z1{top:12%;bottom:12%;left:14%;right:14%;justify-content:space-between;text-align:center;align-items:center}.c10 .t{font:700 10cqw/1.05 'Playfair Display SC'}.c10 .a{font:700 4cqw 'Playfair Display SC';letter-spacing:.12em}
+.c11 .z1{top:30%;bottom:30%;left:14%;right:14%;justify-content:center;text-align:center;align-items:center;gap:7cqw}.c11 .t{font:12cqw/1.05 'Tenor Sans';letter-spacing:.06em;text-transform:uppercase}.c11 .a{font:4cqw 'Tenor Sans';letter-spacing:.3em;text-transform:uppercase}
+.c09 .a+.t,.c10 .a+.t,.c11 .a+.t{margin-top:0}
+/* книга Марии, альбом 4:5 */
+.m1 .z1{top:6%;bottom:52%;text-align:center;align-items:center}.m1 .z2{top:84%;bottom:4.5%;text-align:center;align-items:center;justify-content:flex-end}.m1 .t{font:900 15cqw/.95 'Playfair Display';color:#fff;letter-spacing:-.01em}.m1 .s{font:500 4.2cqw/1.3 Onest;color:#ffe3ef}.m1 .a{font:700 3.6cqw Onest;color:#fff}.m1 .r{font:500 2.9cqw/1.3 Onest;color:#ffd6e6;letter-spacing:.06em}
+.m2 .z1{top:5%;bottom:64%;left:7%;right:7%}.m2 .a{font:700 3.4cqw Onest;color:#14213d}.m2 .t{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4cqw;font:800 6.4cqw/1.08 Onest;color:#14213d;letter-spacing:-.015em}.m2 .t b{font:800 4em/.8 Onest;color:#ef5a4a;letter-spacing:-.05em}.m2 .s{font:500 3.6cqw/1.3 Onest;color:#4a5370}
+.m3 .z1{top:6%;bottom:65%;left:7%;right:7%}.m3 .a{font:700 3.6cqw Onest;color:#fff}.m3 .t{font:12.5cqw/.98 'Dela Gothic One';color:#fff}.m3 .s{font:600 4.2cqw/1.28 Onest;color:#ffc2dc}
+.panel{display:none}.panel.on{display:grid}
+@media (max-width:700px){.wrap{padding:28px 16px 60px}h1{font-size:30px}h2{font-size:24px;margin-top:56px}.tabs{grid-template-columns:repeat(2,1fr)}.tabs button{font-size:15px}.shelf,.shelf.alb{grid-template-columns:1fr}.tool{flex-direction:column;align-items:stretch}.tool label{text-align:center}}
+</style></head><body><div class="wrap">
+<h1>Обложки для деловых книг</h1>
+<p class="lead">Полка поделена на группы. Первая группа: книги экспертов, коучей и предпринимателей.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="tool" id="tool"><label for="up">Примерить своё фото</label><input type="file" id="up" accept="image/*" hidden><small>Фото встанет в окно на обложках с портретом</small></div>
+<div id="panels"></div>
+
+<h2>Книга Марии</h2>
+<p class="lead">Большой альбом для журнального столика, формат 4:5. Три подхода и три варианта названия.</p>
+<div class="shelf alb" id="maria"></div>
+
+<h2>Длинные имена и названия</h2>
+<p class="lead">Те же обложки с самым длинным текстом, который может прийти от автора.</p>
+<div class="shelf" id="stress"></div>
+</div>
+<script>
+const W='webp/';
+const G=[
+ ['eksperty','Книги экспертов','коучи, психологи, предприниматели'],
+ ['delovye','Деловые','строгие'],
+ ['yarkie','Яркие','смелый цвет'],
+ ['portret','С портретом','окно под фото автора'],
+ ['lichnye','Личная история','мемуары, семья'],
+ ['klassika','Классика','ткань и фольга'],
+];
+// id, группа, картинка, портрет, раскладка зон, автор, регалия, название, подзаголовок
+const C=[
+ {id:'e1',g:'eksperty',bg:'e1-manometr',z:['arts'],a:'Дмитрий Соколов',r:'Бизнес-тренер, 20 лет в продажах B2B',t:'Продажи без давления',s:'Как продавать дорого и не уговаривать клиента'},
+ {id:'e2',g:'eksperty',bg:'e2-stakany',z:['ts','ar'],a:'Ольга Ветрова',r:'Тренер по публичным выступлениям',t:'Говорить так, чтобы слышали',s:'Как объяснять сложное с первого раза'},
+ {id:'e3',g:'eksperty',bg:'e3-karandashi',z:['arts'],a:'Марина Лебедева',r:'HR-директор, 15 лет в найме',t:'Команда, которая не уходит',s:'Как нанимать, удерживать и растить людей'},
+ {id:'e4',g:'eksperty',bg:'e4-bumerang',z:['arts'],a:'Павел Гришин',r:'Маркетолог, основатель агентства',t:'Клиент возвращается',s:'Маркетинг, который работает без скидок'},
+ {id:'e5',g:'eksperty',bg:'e5-spichka',z:['arts'],a:'Елена Крылова',r:'Врач-психотерапевт',t:'Спокойно, без выгорания',s:'Как руководителю сохранять силы на длинной дистанции'},
+ {id:'e6',g:'eksperty',ph:'f1-psiholog',pos:'50% 50%',z:['arts'],a:'Ирина Ласточкина',r:'Семейный психолог, 18 лет практики',t:'Взрослый разговор',s:'Как договариваться с близкими без обид и манипуляций'},
+ {id:'d1',g:'delovye',bg:'d1-moneta',z:['arts'],a:'Сергей Орлов',r:'Основатель производственной группы',t:'Пять трудных решений',s:'Что я понял за 25 лет управления компанией',tc:'silver'},
+ {id:'d2',g:'delovye',bg:'d2-bolty',z:['arts'],a:'Алексей Тимофеев',r:'Директор по закупкам',t:'Как выбирать подрядчиков',s:'Проверка, договор и контроль без неприятных сюрпризов'},
+ {id:'d3',g:'delovye',bg:'d3-lastik',z:['arts'],a:'Николай Воронин',r:'Антикризисный управляющий',t:'Цена ошибки',s:'30 управленческих провалов и чему они учат',ac:'up'},
+ {id:'y1',g:'yarkie',bg:'y1-cennik',z:['arts'],a:'Кира Белова',r:'Консультант по ценообразованию',t:'Смелые цены',s:'Как поднять чек и не потерять клиентов'},
+ {id:'y2',g:'yarkie',bg:'y2-ognetushitel',z:['arts'],a:'Артём Савин',r:'Руководитель проектного офиса',t:'Работа без аврала',s:'Планирование для команд, которые устали тушить пожары'},
+ {id:'c03',g:'yarkie',bg:'c03c-plakat',z:['ats'],a:'Ирина Ёлкина',t:'Прыжок в своё дело',s:'Как уйти из найма и не пожалеть'},
+ {id:'c07',g:'yarkie',bg:'c07b-abstrakciya',z:['ts','ar'],a:'Дарья Щукина',r:'Сооснователь сервиса доставки',t:'Год большого роста',s:'Дневник компании, которая выросла втрое'},
+ {id:'p1',g:'portret',ph:'f3-kouch',pos:'50% 49%',z:['arts'],a:'Алина Морозова',r:'Бизнес-коуч, 12 лет в переговорах',t:'Переговоры без страха',s:'Как просить больше и слышать «да»'},
+ {id:'p2',g:'portret',ph:'f2-osnovatel',pos:'50% 59%',z:['ar','ts'],a:'Андрей Корнилов',r:'Основатель мебельной фабрики',t:'С нуля до 500 сотрудников',s:'Как я строил производство и что сделал бы иначе'},
+ {id:'p3',g:'portret',ph:'f4-konsultant',pos:'50% 50%',z:['ar','ts'],a:'Максим Егоров',r:'Консультант по стратегии',t:'Стратегия на одной странице',s:'Простой план для компании, которая выросла из хаоса'},
+ {id:'c01',g:'lichnye',bg:'c01-portret',z:['ta'],a:'Анна Жукова',t:'Жизнь в полный рост'},
+ {id:'c02',g:'lichnye',bg:'c02-maslo',z:['ta'],a:'Ольга Щербакова',t:'Лето, которое мы помним'},
+ {id:'c04',g:'lichnye',bg:'c04-kollazh',z:['t','a'],a:'Мария Зыкова',t:'Взгляд'},
+ {id:'c05',g:'lichnye',bg:'c05-botanika',z:['ta'],a:'Елена Шувалова',t:'Сад моей семьи'},
+ {id:'c06',g:'lichnye',bg:'c06-gorod',z:['ta'],a:'Наталья Быкова',t:'Город, где я выросла'},
+ {id:'c08',g:'lichnye',bg:'c08-neon',z:['ta'],a:'Сергей Жаров',t:'Ночной маршрут'},
+ {id:'c09',g:'klassika',bg:'c09-tkan-izumrud',z:['ta'],a:'Семейная летопись',t:'История рода Воробьёвых',tc:'copper',ac:'copper'},
+ {id:'c10',g:'klassika',bg:'c10-tkan-folga',z:['ta'],a:'Пётр Ковалёв',t:'Дело всей жизни',tc:'foil',ac:'foil'},
+ {id:'c11',g:'klassika',bg:'c11-tkan-bordo',z:['ta'],a:'Виктор Щеглов',t:'Мой путь',tc:'silver',ac:'silver'},
+];
+const M=[
+ {id:'m1',al:1,bg:'m1-scena',z:['ts','ar'],a:'Мария Варламова',r:'Coachella · Burning\u00a0Man · Каннские\u00a0львы · Китайский\u00a0Новый\u00a0год',t:'Мировая сцена',s:'50 мест, которые стоит увидеть ивент-менеджеру',cap:'<b>1. Журнальная обложка.</b> Сцена в пустыне в синий час, крупное название сверху, маршрут строкой внизу.'},
+ {id:'m2',al:1,bg:'m2-karta',z:['ats'],a:'Мария Варламова',t:'<b>50</b><span>мест, которые стоит увидеть ивент-менеджеру</span>',s:'Личный маршрут продюсера: от Coachella до Каннских львов',cap:'<b>2. Карта-маршрут.</b> Рабочее название, цифра 50 главным знаком, нить маршрута по карте мира.'},
+ {id:'m3',al:1,bg:'m3-bilety',z:['ats'],a:'Мария Варламова',t:'Билет на праздник',s:'50 событий мира, которые я хочу увидеть',cap:'<b>3. Коллаж из билетов и браслетов.</b> Самый тёплый и праздничный вариант.'},
+];
+const L={
+ e1:{a:'Константин Вышеславцев-Добронравов',r:'Бизнес-тренер, автор программ для отделов продаж федеральных сетей',t:'Продажи без давления и манипуляций',s:'Как продавать дорого в сложных сделках, не уговаривать клиента и не терять маржу'},
+ e3:{a:'Екатерина Щербакова-Вознесенская',t:'Команда, которая не уходит к конкурентам',s:'Как нанимать, удерживать и растить людей в компании на 300 сотрудников'},
+ e6:{a:'Александра Шереметьева-Воронцова',t:'Взрослый разговор с родителями и детьми',s:'Как договариваться с близкими без обид, манипуляций и чувства вины'},
+ d2:{a:'Владислав Колокольцев-Преображенский',t:'Как выбирать подрядчиков и не переплачивать',s:'Проверка, договор, приёмка работ и контроль без неприятных сюрпризов'},
+ y1:{a:'Анастасия Воскресенская',t:'Смелые цены для малого бизнеса',s:'Как поднять средний чек, объяснить цену и не потерять постоянных клиентов'},
+ p1:{a:'Валентина Преображенская-Оболенская',t:'Переговоры без страха и уступок',s:'Как просить больше, держать паузу и слышать «да» от сложных собеседников'},
+ p2:{a:'Константин Вышеславцев',r:'Основатель и председатель совета директоров мебельной группы',t:'С нуля до 500 сотрудников за десять лет',s:'Как я строил производство в регионе и что сделал бы иначе'},
+ p3:{a:'Максимилиан Егоров-Зарецкий',t:'Стратегия на одной странице для растущей компании',s:'Простой план для компании, которая выросла из хаоса ручного управления'},
+};
+const nb=s=>s.replace(/(^|[\s>])(без|для|под|над|при|про|как|что|или|из-за)\s/gi,'$1$2\u00a0').replace(/(^|[\s>])([а-яёА-ЯЁ0-9]{1,2})\s/g,'$1$2 ').replace(/(^|[\s>])([а-яёА-ЯЁ0-9]{1,2})\s/g,'$1$2 ').replace(/\s(—|·)/g,' $1');
+const P={a:'a',r:'r',t:'t',s:'s'};
+function card(c,o={}){c=Object.assign({},c,o);const d=document.createElement('div');d.className='cv '+c.id+(c.al?' al':'');
+ if(c.bg)d.style.backgroundImage=`url(${W}${c.bg}.webp)`;
+ let h='';if(c.ph)h+=`<img class="ph" src="${W}${c.ph}.webp" style="object-position:${c.pos}" alt="">`;
+ c.z.forEach((z,i)=>{h+=`<div class="z z${i+1}">`;[...z].forEach(k=>{if(!c[k])return;const cl=k=='t'?(c.tc||''):k=='a'?(c.ac||''):'';h+=`<p class="${k} ${cl}">${nb(c[k])}</p>`});h+='</div>'});
+ d.innerHTML=h;return d}
+function fig(c,o,cap){const f=document.createElement('figure');f.appendChild(card(c,o));if(cap){const x=document.createElement('figcaption');x.innerHTML=cap;f.appendChild(x)}return f}
+function fit(z){const ch=[...z.children];if(!ch.length)return;const t=z.querySelector('.t');
+ const wide=()=>ch.find(e=>e.scrollWidth>e.clientWidth+1);
+ const H=()=>{let a=1e9,b=0;ch.forEach(e=>{a=Math.min(a,e.offsetTop);b=Math.max(b,e.offsetTop+e.offsetHeight)});return b-a};
+ const tall=()=>H()>z.clientHeight+1;
+ const fs=e=>parseFloat(getComputedStyle(e).fontSize);const t0=t?fs(t):0;let n=0,e;
+ while(n++<80&&((e=wide())||tall())){if(e){e.style.fontSize=fs(e)*.95+'px';continue}
+  if(t&&fs(t)>t0*.72){t.style.fontSize=fs(t)*.95+'px'}else{ch.forEach(c=>c.style.fontSize=fs(c)*.95+'px')}}
+ z.dataset.fit=n-1}
+function fitAll(root=document){root.querySelectorAll('.z').forEach(z=>{z.querySelectorAll('p').forEach(p=>p.style.fontSize='');});root.querySelectorAll('.z').forEach(fit)}
+// полка
+G.forEach(([k,n,sub])=>{const b=document.createElement('button');b.role='tab';b.dataset.g=k;b.innerHTML=`${n}<span>${sub}</span>`;b.onclick=()=>show(k,1);tabs.appendChild(b);
+ const p=document.createElement('div');p.className='panel shelf';p.id='g-'+k;C.filter(c=>c.g==k).forEach(c=>p.appendChild(fig(c)));panels.appendChild(p)});
+function show(k,push){if(!G.find(g=>g[0]==k))k='eksperty';tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g==k));
+ panels.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id=='g-'+k));tool.classList.toggle('on',C.some(c=>c.g==k&&c.ph));
+ if(push)history.replaceState(null,'','#'+k);document.fonts.ready.then(()=>fitAll(document.getElementById('g-'+k)))}
+M.forEach(c=>maria.appendChild(fig(c,{},c.cap)));
+Object.keys(L).forEach(id=>stress.appendChild(fig(C.find(c=>c.id==id),L[id])));
+up.onchange=()=>{const f=up.files[0];if(!f)return;const u=URL.createObjectURL(f);document.querySelectorAll('.ph').forEach(i=>{i.src=u;i.style.objectPosition='50% 30%'})};
+show(location.hash.slice(1));
+document.fonts.ready.then(()=>{fitAll();document.body.dataset.done=1});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>fitAll(),150)});
+</script></body></html>

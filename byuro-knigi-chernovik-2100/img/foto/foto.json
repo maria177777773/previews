@@ -1,0 +1,384 @@
+{
+ "istochnik": "GPT Image через Codex CLI, 18.12.2026, 1536x1024",
+ "ogranichenie": "исходник 1536 px по ширине: на экране 1440 при плотности 2x фото будет мягче; растягивать на весь экран только с затемнением или на ширину до 1536 css px при 1x",
+ "foto": [
+  {
+   "fajl": "raw/f01c-hero-navy-a.png",
+   "rol": "hero",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f01c-hero-navy-a-1536.webp",
+    "1024": "webp/f01c-hero-navy-a-1024.webp",
+    "768": "webp/f01c-hero-navy-a-768.webp",
+    "480": "webp/f01c-hero-navy-a-480.webp",
+    "sq1024": "webp/f01c-hero-navy-a-sq1024.webp",
+    "sq640": "webp/f01c-hero-navy-a-sq640.webp"
+   },
+   "object_position": "68% 58%",
+   "status": "основной: ровно по ТЗ (стол, руки, мягкий дневной свет), эмблема и рамка как у ткани c10, обрез белый",
+   "kvadrat_x0": 512,
+   "svobodnaya_zona": "слева 0-40% ширины, светлый каменный стол и стена",
+   "cveta": [
+    {
+     "hex": "#cac8c9",
+     "dolya": 0.33
+    },
+    {
+     "hex": "#d5d5d7",
+     "dolya": 0.27
+    },
+    {
+     "hex": "#1c2535",
+     "dolya": 0.27
+    },
+    {
+     "hex": "#9f9591",
+     "dolya": 0.14
+    }
+   ],
+   "svet": "мягкий дневной свет слева",
+   "alt": "Руки на тёмно-синей тканевой обложке книги с золотой рамкой и веточкой"
+  },
+  {
+   "fajl": "raw/f07c-hero-cvet-a.png",
+   "rol": "hero",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f07c-hero-cvet-a-1536.webp",
+    "1024": "webp/f07c-hero-cvet-a-1024.webp",
+    "768": "webp/f07c-hero-cvet-a-768.webp",
+    "480": "webp/f07c-hero-cvet-a-480.webp",
+    "sq1024": "webp/f07c-hero-cvet-a-sq1024.webp",
+    "sq640": "webp/f07c-hero-cvet-a-sq640.webp"
+   },
+   "object_position": "74% 50%",
+   "status": "альтернатива смелая: самый сочный и современный, но читается как предметная съёмка без жизни",
+   "kvadrat_x0": 512,
+   "svobodnaya_zona": "слева 0-55% ширины, ровный голубой фон",
+   "cveta": [
+    {
+     "hex": "#04a2f9",
+     "dolya": 0.72
+    },
+    {
+     "hex": "#091b35",
+     "dolya": 0.25
+    },
+    {
+     "hex": "#148fd2",
+     "dolya": 0.03
+    },
+    {
+     "hex": "#0ca4f6",
+     "dolya": 0.0
+    }
+   ],
+   "svet": "жёсткое солнце слева сверху, тень уходит вправо вниз",
+   "alt": "Книга в тёмно-синем тканевом переплёте с золотой рамкой стоит на ярко-голубом фоне"
+  },
+  {
+   "fajl": "raw/f08c-ruki-zakryta-a.png",
+   "rol": "hero",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f08c-ruki-zakryta-a-1536.webp",
+    "1024": "webp/f08c-ruki-zakryta-a-1024.webp",
+    "768": "webp/f08c-ruki-zakryta-a-768.webp",
+    "480": "webp/f08c-ruki-zakryta-a-480.webp",
+    "sq1024": "webp/f08c-ruki-zakryta-a-sq1024.webp",
+    "sq640": "webp/f08c-ruki-zakryta-a-sq640.webp"
+   },
+   "object_position": "78% 50%",
+   "status": "альтернатива: человек с книгой, теплее по смыслу, свободная зона уже",
+   "kvadrat_x0": 512,
+   "svobodnaya_zona": "слева 0-40% ширины, светло-серая стена",
+   "cveta": [
+    {
+     "hex": "#cdcfd4",
+     "dolya": 0.46
+    },
+    {
+     "hex": "#26272e",
+     "dolya": 0.23
+    },
+    {
+     "hex": "#dcdee1",
+     "dolya": 0.19
+    },
+    {
+     "hex": "#c1b9b7",
+     "dolya": 0.12
+    }
+   ],
+   "svet": "мягкий свет из окна слева",
+   "alt": "Женщина в белом свитере держит у груди книгу в синем тканевом переплёте"
+  },
+  {
+   "fajl": "raw/f03b-vstrecha-a.png",
+   "rol": "primer",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f03b-vstrecha-a-1536.webp",
+    "1024": "webp/f03b-vstrecha-a-1024.webp",
+    "768": "webp/f03b-vstrecha-a-768.webp",
+    "480": "webp/f03b-vstrecha-a-480.webp",
+    "sq1024": "webp/f03b-vstrecha-a-sq1024.webp",
+    "sq640": "webp/f03b-vstrecha-a-sq640.webp"
+   },
+   "object_position": "66% 48%",
+   "status": "",
+   "kvadrat_x0": 501,
+   "svobodnaya_zona": "нет широкой пустой зоны; текст рядом с фото, не поверх",
+   "cveta": [
+    {
+     "hex": "#bbbdc1",
+     "dolya": 0.44
+    },
+    {
+     "hex": "#212833",
+     "dolya": 0.26
+    },
+    {
+     "hex": "#cacdd1",
+     "dolya": 0.19
+    },
+    {
+     "hex": "#9c9696",
+     "dolya": 0.11
+    }
+   ],
+   "svet": "мягкий свет слева сверху",
+   "alt": "На встрече книгу в синем переплёте передают через стол партнёру"
+  },
+  {
+   "fajl": "raw/f08d-ruki-razvorot-a.png",
+   "rol": "primer",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f08d-ruki-razvorot-a-1536.webp",
+    "1024": "webp/f08d-ruki-razvorot-a-1024.webp",
+    "768": "webp/f08d-ruki-razvorot-a-768.webp",
+    "480": "webp/f08d-ruki-razvorot-a-480.webp",
+    "sq1024": "webp/f08d-ruki-razvorot-a-sq1024.webp",
+    "sq640": "webp/f08d-ruki-razvorot-a-sq640.webp"
+   },
+   "object_position": "66% 44%",
+   "status": "",
+   "kvadrat_x0": 501,
+   "svobodnaya_zona": "слева 0-33% ширины, светлый пол у окна",
+   "cveta": [
+    {
+     "hex": "#cfd1d7",
+     "dolya": 0.36
+    },
+    {
+     "hex": "#b4b7be",
+     "dolya": 0.26
+    },
+    {
+     "hex": "#6e777f",
+     "dolya": 0.2
+    },
+    {
+     "hex": "#e0e2e6",
+     "dolya": 0.18
+    }
+   ],
+   "svet": "дневной свет из окна слева",
+   "alt": "Раскрытая книга на коленях: на развороте большой снимок горного озера"
+  },
+  {
+   "fajl": "raw/f06-makro-folga-a.png",
+   "rol": "detal",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f06-makro-folga-a-1536.webp",
+    "1024": "webp/f06-makro-folga-a-1024.webp",
+    "768": "webp/f06-makro-folga-a-768.webp",
+    "480": "webp/f06-makro-folga-a-480.webp",
+    "sq1024": "webp/f06-makro-folga-a-sq1024.webp",
+    "sq640": "webp/f06-makro-folga-a-sq640.webp"
+   },
+   "object_position": "50% 50%",
+   "status": "",
+   "kvadrat_x0": 256,
+   "svobodnaya_zona": "нет, кадр целиком фактура",
+   "cveta": [
+    {
+     "hex": "#0d1624",
+     "dolya": 0.34
+    },
+    {
+     "hex": "#141e2e",
+     "dolya": 0.3
+    },
+    {
+     "hex": "#8b6e56",
+     "dolya": 0.19
+    },
+    {
+     "hex": "#060e1a",
+     "dolya": 0.16
+    }
+   ],
+   "svet": "боковой свет, блик на фольге",
+   "alt": "Крупно: золотое тиснение фольгой на синей ткани переплёта"
+  },
+  {
+   "fajl": "raw/f05b-makro-koreshok-a.png",
+   "rol": "detal",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f05b-makro-koreshok-a-1536.webp",
+    "1024": "webp/f05b-makro-koreshok-a-1024.webp",
+    "768": "webp/f05b-makro-koreshok-a-768.webp",
+    "480": "webp/f05b-makro-koreshok-a-480.webp",
+    "sq1024": "webp/f05b-makro-koreshok-a-sq1024.webp",
+    "sq640": "webp/f05b-makro-koreshok-a-sq640.webp"
+   },
+   "object_position": "60% 57%",
+   "status": "",
+   "kvadrat_x0": 409,
+   "svobodnaya_zona": "слева сверху, серый камень",
+   "cveta": [
+    {
+     "hex": "#bbbec4",
+     "dolya": 0.33
+    },
+    {
+     "hex": "#2b3b5b",
+     "dolya": 0.24
+    },
+    {
+     "hex": "#c7cad0",
+     "dolya": 0.24
+    },
+    {
+     "hex": "#aaadb3",
+     "dolya": 0.19
+    }
+   ],
+   "svet": "мягкий свет сверху слева",
+   "alt": "Крупно: полосатый каптал, синяя лента-закладка и сшитый блок книги"
+  },
+  {
+   "fajl": "raw/f04b-futlyar-a.png",
+   "rol": "detal",
+   "razmer": [
+    1536,
+    1024
+   ],
+   "webp": {
+    "1536": "webp/f04b-futlyar-a-1536.webp",
+    "1024": "webp/f04b-futlyar-a-1024.webp",
+    "768": "webp/f04b-futlyar-a-768.webp",
+    "480": "webp/f04b-futlyar-a-480.webp",
+    "sq1024": "webp/f04b-futlyar-a-sq1024.webp",
+    "sq640": "webp/f04b-futlyar-a-sq640.webp"
+   },
+   "object_position": "70% 46%",
+   "status": "",
+   "kvadrat_x0": 512,
+   "svobodnaya_zona": "слева 0-40% ширины, белый фон",
+   "cveta": [
+    {
+     "hex": "#fefefe",
+     "dolya": 0.53
+    },
+    {
+     "hex": "#743a43",
+     "dolya": 0.37
+    },
+    {
+     "hex": "#fdfefd",
+     "dolya": 0.09
+    },
+    {
+     "hex": "#ffffff",
+     "dolya": 0.01
+    }
+   ],
+   "svet": "студийный свет слева, тень вправо",
+   "alt": "Книга в бордовом переплёте с серебряной рамкой выдвинута из футляра"
+  }
+ ],
+ "otbrakovano": [
+  {
+   "fajl": "f01-hero-navy-b.png",
+   "prichina": "сделан без образца: эмблема контурная без ягод, не совпадает с c10; обрез кремовый (в промпте было cream), заменён f01c-a"
+  },
+  {
+   "fajl": "f07-hero-cvet-a.png",
+   "prichina": "обрез блока жёлтый (R-B +80 по области блока, в промпте было cream), заменён f07c-a"
+  },
+  {
+   "fajl": "f01c-hero-navy-b.png",
+   "prichina": "руки срезаны правым краем, пустой зоны меньше"
+  },
+  {
+   "fajl": "f07c-hero-cvet-b.png",
+   "prichina": "дубль f07c-a, тень короче"
+  },
+  {
+   "fajl": "f01-hero-navy-a.png",
+   "prichina": "рука у самого края кадра, вид мокапа; заменён f01c-a"
+  },
+  {
+   "fajl": "f02-hero-emerald-a.png",
+   "prichina": "неестественная тень окна, вид мокапа"
+  },
+  {
+   "fajl": "f02-hero-emerald-b.png",
+   "prichina": "веер страниц неверной геометрии"
+  },
+  {
+   "fajl": "f03-vstrecha-a.png",
+   "prichina": "Кремль и Москва-Сити в окне (штамп), книга альбомной пропорции"
+  },
+  {
+   "fajl": "f03b-vstrecha-b.png",
+   "prichina": "дубль a, книга и ежедневник обрезаны краем"
+  },
+  {
+   "fajl": "f04-futlyar-a.png",
+   "prichina": "футляр похож на ленту, геометрия неясна"
+  },
+  {
+   "fajl": "f05-makro-koreshok-a.png",
+   "prichina": "блок как стопка карточек со щелями, признак ИИ"
+  },
+  {
+   "fajl": "f07-hero-cvet-b.png",
+   "prichina": "слабее f07-a: без длинной тени; заменён f07c-a"
+  },
+  {
+   "fajl": "f08-hero-ruki-a.png",
+   "prichina": "обложка видна справа у раскрытой книги, так не бывает"
+  },
+  {
+   "fajl": "f08-hero-ruki-b.png",
+   "prichina": "та же ошибка: лицевая крышка справа при перелистывании слева"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги</title>
+<meta name="description" content="Вы рассказываете, мы делаем из этого книгу. До 10 часов интервью, тираж через 60 дней, от 399 000 ₽.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Golos+Text:wght@400;500&display=swap&subset=cyrillic">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Cormorant+Garamond:ital,wght@1,600&family=Rubik+Mono+One&family=Oi&family=Playfair+Display+SC:wght@400;700&family=Yeseva+One&family=Dela+Gothic+One&family=Ruslan+Display&family=Cormorant+SC:wght@700&family=Tenor+Sans&family=Russo+One&display=swap&subset=cyrillic">
+<link rel="preload" as="image" href="img/foto/webp/f01c-hero-navy-a-1536.webp" imagesrcset="img/foto/webp/f01c-hero-navy-a-768.webp 768w, img/foto/webp/f01c-hero-navy-a-1024.webp 1024w, img/foto/webp/f01c-hero-navy-a-1536.webp 1536w" imagesizes="(max-width: 760px) 100vw, 64vw">
+<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<section class="s1" aria-labelledby="s1-h">
+  <div class="s1-photo">
+    <img src="img/foto/webp/f01c-hero-navy-a-1536.webp"
+         srcset="img/foto/webp/f01c-hero-navy-a-768.webp 768w, img/foto/webp/f01c-hero-navy-a-1024.webp 1024w, img/foto/webp/f01c-hero-navy-a-1536.webp 1536w"
+         sizes="(max-width: 760px) 100vw, 64vw"
+         width="1536" height="1024" alt="Руки держат книгу в синей тканевой обложке с золотым тиснением" fetchpriority="high">
+  </div>
+  <div class="s1-in">
+    <p class="mark">Бюро авторской книги</p>
+    <div class="s1-txt">
+      <h1 id="s1-h">Вы рассказываете, мы делаем из этого книгу</h1>
+      <p class="lead">До 10 часов интервью с литературным автором. Через 60 дней тираж готов к&nbsp;отправке: текст, редактура, обложка и печать на нас. От&nbsp;399&nbsp;000&nbsp;₽.</p>
+      <a class="btn" href="#primerka">Увидеть свою книгу</a>
+    </div>
+    <figure class="use">
+      <img src="img/foto/webp/f03b-vstrecha-a-480.webp" srcset="img/foto/webp/f03b-vstrecha-a-480.webp 480w, img/foto/webp/f03b-vstrecha-a-768.webp 768w" sizes="220px" width="480" height="320" alt="Книгу передают через стол на деловой встрече" loading="lazy">
+      <figcaption><b>Встреча.</b> Книгу передают партнёру через стол вместо буклета: в ней ваш метод и истории сделок, которые не помещаются в презентацию.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="s2" id="primerka" aria-labelledby="s2-h">
+  <div class="s2-head">
+    <h2 id="s2-h">Примерьте обложку на свою книгу</h2>
+    <p class="lead">Впишите имя и название. Обложка, корешок и титульный лист меняются сразу.</p>
+  </div>
+  <div class="s2-book">
+    <div id="book"></div>
+    <div class="s2-act">
+      <button type="button" class="btn btn-q" id="bk-open">Раскрыть книгу</button>
+      <p class="hint">Потяните книгу, чтобы повернуть. Нажмите на&nbsp;неё, чтобы раскрыть.</p>
+    </div>
+  </div>
+  <div class="fields">
+    <label class="f"><span>Автор</span><input data-input="author" maxlength="40" autocomplete="name" placeholder="Ваше имя"></label>
+    <label class="f"><span>Название</span><input data-input="title" maxlength="60" placeholder="Название книги"></label>
+    <label class="f"><span>Подзаголовок</span><input data-input="subtitle" maxlength="70" placeholder="Можно оставить пустым"></label>
+  </div>
+  <section class="shelf" aria-labelledby="shelf-h">
+    <div class="shelf-head">
+      <div>
+        <h3 id="shelf-h">Полка бюро</h3>
+        <p>Так могут выглядеть книги бюро. На каждой обложке уже ваше имя и название: нажмите, чтобы примерить.</p>
+      </div>
+      <div class="shelf-nav">
+        <button type="button" class="sq" data-dir="-1" aria-label="Листать полку назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="sq" data-dir="1" aria-label="Листать полку вперёд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="shelf-row" id="shelf"></div>
+    <p class="shelf-now" aria-live="polite">На книге: <span id="now"></span></p>
+  </section>
+</section>
+
+<script src="book.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

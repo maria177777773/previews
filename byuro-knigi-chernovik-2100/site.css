@@ -1,0 +1,179 @@
+/* Бюро авторской книги, v3. Палитра и сетка: ART.md */
+:root {
+  --stone: #d4d4d6;
+  --paper: #ffffff;
+  --ink: #14203a;
+  --quiet: #4a5168;
+  --plank: #e6e6e8;
+  --gold: #a8822c;
+  --serif: "Literata", "PT Serif", Georgia, serif;
+  --sans: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --pad: clamp(20px, 5.6vw, 80px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img { display: block; max-width: 100%; height: auto; }
+button, input { font: inherit; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* кнопка: прямоугольник, одна главная на экран */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: 0 32px; border: 0; border-radius: 3px;
+  background: var(--ink); color: #fff; font: 500 17px/1 var(--sans); text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.btn:hover { background: #22325a; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, .sq:focus-visible, .f input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.btn-q { background: transparent; color: var(--ink); padding: 0; min-height: 44px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.btn-q:hover { background: transparent; color: #22325a; text-decoration-thickness: 2px; }
+
+/* ЭКРАН 1: камень и настоящая книга */
+.s1 { position: relative; background: var(--stone); min-height: min(100svh, 940px); overflow: hidden; }
+.s1-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; }
+.s1-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 58%; }
+.s1-photo::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--stone) 0%, rgba(212,212,214,.6) 10%, rgba(212,212,214,0) 26%); pointer-events: none; z-index: 1; }
+.s1-in { position: relative; z-index: 2; min-height: inherit; padding: 32px var(--pad) 48px; display: flex; flex-direction: column; }
+.mark { font: 600 20px/1.2 var(--serif); letter-spacing: .01em; }
+.s1-txt { max-width: 560px; margin: auto 0; padding: 48px 0; }
+.s1 h1 { font-size: 64px; line-height: 1.06; letter-spacing: -.012em; }
+.s1 .lead { margin-top: 28px; font-size: 20px; line-height: 1.55; color: var(--quiet); max-width: 30em; }
+.s1 .btn { margin-top: 40px; }
+.use { margin: 0; display: grid; grid-template-columns: 200px minmax(0, 300px); gap: 20px; align-items: end; }
+.use img { width: 200px; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 2px; box-shadow: 0 14px 30px -16px rgba(20,32,58,.5); }
+.use figcaption { font-size: 15px; line-height: 1.5; color: var(--quiet); }
+.use b { color: var(--ink); font-weight: 500; }
+
+/* ЭКРАН 2: белое поле, книга оживает */
+.s2 {
+  --side: max(var(--pad), calc((100vw - 1360px) / 2));
+  background: var(--paper); padding-top: 88px;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px;
+  grid-template-areas: "book head" "book fields" "shelf shelf"; grid-template-rows: auto 1fr auto;
+}
+.s2-head { grid-area: head; padding-right: var(--side); align-self: end; }
+.s2-book { grid-area: book; padding-left: var(--side); display: flex; flex-direction: column; align-items: center; }
+.fields { grid-area: fields; padding-right: var(--side); }
+.shelf { grid-area: shelf; }
+#book { width: 100%; color: var(--ink); }
+#book .bk-stage { --bk-w: 310px; min-height: 520px; }
+.s2-act { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 12px; text-align: center; }
+.hint { font-size: 15px; color: var(--quiet); }
+.s2 h2 { font-size: 44px; line-height: 1.12; letter-spacing: -.008em; max-width: 14em; }
+.s2 .lead { margin-top: 18px; font-size: 20px; line-height: 1.55; color: var(--quiet); max-width: 28em; }
+.fields { margin-top: 40px; display: grid; gap: 28px; align-content: start; max-width: calc(460px + var(--side)); }
+.f { display: grid; gap: 6px; }
+.f span { font-size: 15px; color: var(--quiet); }
+.f input {
+  width: 100%; border: 0; border-bottom: 1px solid #9aa0ad; border-radius: 0; background: transparent;
+  padding: 8px 0 10px; font: 400 22px/1.3 var(--serif); color: var(--ink); transition: border-color .2s ease;
+}
+.f input::placeholder { color: #8a90a0; }
+.f input:hover { border-bottom-color: var(--ink); }
+.f input:focus { border-bottom-color: var(--ink); }
+.f input:focus-visible { outline-offset: 6px; }
+
+/* обложки внутри книги и на полке */
+.bk-out-f .cv { position: absolute; inset: 0; }
+.cvi { position: absolute; inset: 0; background-size: cover; background-position: center; overflow: hidden; container-type: inline-size; }
+.lab { position: absolute; left: 8%; right: 8%; display: flex; flex-direction: column; gap: 3.5cqw; }
+.t, .a { margin: 0; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.a { font-size: 4.6cqw; letter-spacing: .12em; text-transform: uppercase; line-height: 1.15; }
+.c01 .lab{top:7%}.c01 .t{font:800 11cqw/1 Unbounded;color:#fff;text-transform:uppercase}.c01 .a{font-family:Unbounded;font-weight:800;color:#ff6a55;font-size:4.2cqw;letter-spacing:.06em}
+.c02 .lab{top:6%}.c02 .t{font:italic 600 15cqw/.92 'Cormorant Garamond';color:#fff;text-shadow:0 2px 14px rgba(90,20,60,.45)}.c02 .a{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;color:#fff;font-size:6cqw;text-shadow:0 1px 3px rgba(40,5,25,.95),0 2px 14px rgba(40,5,25,.85)}
+.c03 .lab{top:6%}.c03 .t{font:12cqw/1.02 'Rubik Mono One';color:#e8263b}.c03 .a{font-family:'Rubik Mono One';color:#1d2fb8;font-size:4cqw}
+.c03 .cm{margin-left:-.34em;margin-right:-.3em}
+.c04 .lab{top:5%;bottom:4%;justify-content:space-between}.c04 .t{font:13cqw/.95 Oi;color:#111}.c04 .a{align-self:flex-start;font-family:Unbounded;font-weight:800;color:#fff;background:#111;padding:1.6cqw 3cqw;font-size:4cqw;letter-spacing:.08em}
+.c04.long .t{font:800 9cqw/1.04 Unbounded;text-transform:uppercase}
+/* потолок высоты названия по рисунку обложки */
+.cvi.c01{--tmax:.26}.cvi.c02{--tmax:.36}.cvi.c03{--tmax:.27}.cvi.c04{--tmax:.32}.cvi.c06{--tmax:.36}.cvi.c07{--tmax:.5}.cvi.c08{--tmax:.36}.cvi.c10{--tmax:.25}
+
+.c05 .lab{top:33%;bottom:30%;left:22%;right:22%;justify-content:center;text-align:center}.c05 .t{font:700 10cqw/1.04 'Playfair Display SC';color:#f6c9d6}.c05 .a{font-family:'Playfair Display SC';color:#f2a44b;font-size:3.8cqw;letter-spacing:.08em}
+.c06 .lab{top:6%;text-align:center}.c06 .t{font:14cqw/.98 'Yeseva One';color:#fff}.c06 .a{color:#ffd9e4;font-family:'Yeseva One';font-size:4.6cqw}
+.c07 .lab{top:5%;bottom:5%;justify-content:space-between}.c07 .t{font:19cqw/.9 'Dela Gothic One';color:#fff}.c07 .a{font-family:'Dela Gothic One';color:#fff;font-size:5cqw}
+.c08 .lab{top:8%;text-align:center}.c08 .t{font:15cqw/1.02 'Ruslan Display';color:#ff4fb0;text-shadow:0 0 6px #ff2f9e,0 0 22px rgba(255,47,158,.7)}.c08 .a{font-family:'Russo One';color:#7ff3ec;letter-spacing:.22em;text-shadow:0 0 10px rgba(80,240,230,.7)}
+.copper{background:linear-gradient(100deg,#8a4b22 0%,#f0b689 30%,#a4602f 55%,#f6c9a2 75%,#8d4f25 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c09 .lab{top:28%;bottom:28%;left:17%;right:17%;justify-content:center;text-align:center;gap:6cqw}.c09 .t{font:700 11cqw/1.05 'Cormorant SC'}.c09 .a{font-family:'Cormorant SC';font-weight:700;font-size:4.6cqw}
+.foil{background:linear-gradient(100deg,#9c7424 0%,#f7dc8a 30%,#b8892e 55%,#fbe7a6 75%,#a77a27 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c10 .lab{top:12%;bottom:12%;left:14%;right:14%;justify-content:space-between;text-align:center}.c10 .t{font:700 10cqw/1.05 'Playfair Display SC'}.c10 .a{font-family:'Playfair Display SC';font-size:4cqw}
+.silver{background:linear-gradient(100deg,#8d8f95,#f4f5f7 35%,#a5a7ad 60%,#eceef1 80%,#8a8c92);-webkit-background-clip:text;background-clip:text;color:transparent}
+.c11 .lab{top:30%;bottom:30%;left:14%;right:14%;justify-content:center;text-align:center;gap:7cqw}.c11 .t{font:12cqw/1.05 'Tenor Sans';letter-spacing:.06em;text-transform:uppercase}.c11 .a{font-family:'Tenor Sans';font-size:4cqw;letter-spacing:.3em}
+
+/* полка: один ряд на доске, выбранная книга приподнята */
+.shelf { margin-top: 72px; background: var(--plank); padding: 48px 0 32px; }
+.shelf-head { padding: 0 var(--side, var(--pad)); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.shelf h3 { font-size: 28px; line-height: 1.2; }
+.shelf-head p { margin-top: 8px; font-size: 17px; color: var(--quiet); max-width: 36em; }
+.shelf-nav { display: flex; gap: 8px; flex: none; }
+.sq { width: 48px; height: 48px; border: 0; border-radius: 2px; background: var(--stone); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .2s ease; }
+.sq:hover { background: #c4c4c8; }
+.sq:disabled { opacity: .4; cursor: default; }
+.sq svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shelf-row {
+  display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 40px var(--side, var(--pad)) 0; margin-top: 4px; scroll-padding: 0 var(--side, var(--pad));
+  background: linear-gradient(to bottom, transparent calc(100% - 18px), #cfcfd3 calc(100% - 18px));
+}
+.shelf-row::-webkit-scrollbar { display: none; }
+.by-thumb { flex: none; scroll-snap-align: start; border: 0; padding: 0 0 30px; margin: 0; background: none; cursor: pointer; position: relative; color: inherit; }
+.by-thumb-c { display: block; width: 140px; transition: transform .35s cubic-bezier(.3,.7,.2,1); }
+.by-thumb .cv { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.414; border-radius: 0 2px 2px 0; overflow: hidden; box-shadow: 0 16px 26px -14px rgba(20,32,58,.55); }
+.by-thumb:hover .by-thumb-c { transform: translateY(-6px); }
+.by-thumb[aria-pressed="true"] .by-thumb-c { transform: translateY(-14px); }
+.by-thumb::after { content: ""; position: absolute; left: 50%; bottom: 8px; width: 28px; height: 3px; margin-left: -14px; background: var(--gold); opacity: 0; transition: opacity .25s ease; }
+.by-thumb[aria-pressed="true"]::after { opacity: 1; }
+.by-thumb:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.by-thumb-n { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shelf-now { padding: 20px var(--side, var(--pad)) 0; font-size: 15px; color: var(--quiet); }
+.shelf-now span { color: var(--ink); font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  .by-thumb-c, .btn, .sq, .f input { transition: none; }
+}
+
+/* планшет */
+@media (max-width: 1100px) {
+  .s1 h1 { font-size: 52px; }
+  .s2 h2 { font-size: 36px; }
+  .use { grid-template-columns: 160px minmax(0, 260px); }
+  .use img { width: 160px; }
+}
+
+/* телефон: фото сверху, текст ниже; книга, полка, поля */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .s1 { min-height: 0; }
+  .s1-photo { position: relative; width: 100%; height: 64vw; }
+  .s1-photo::before { background: linear-gradient(0deg, var(--stone) 0%, rgba(212,212,214,0) 22%); }
+  .s1-in { position: static; padding: 0 20px 40px; }
+  .mark { position: absolute; z-index: 2; top: 18px; left: 20px; font-size: 17px; }
+  .s1-txt { margin: 0; padding: 8px 0 36px; }
+  .s1 h1 { font-size: 38px; line-height: 1.08; }
+  .s1 .lead { margin-top: 18px; font-size: 17px; }
+  .s1 .btn { margin-top: 28px; width: 100%; }
+  .use { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .use img { width: 120px; }
+  .use figcaption { font-size: 14px; }
+
+  .s2 { padding-top: 56px; display: flex; flex-direction: column; }
+  .s2-head { order: 1; padding: 0 20px; }
+  .s2 h2 { font-size: 30px; }
+  .s2 .lead { font-size: 17px; margin-top: 12px; }
+  .s2-book { order: 2; padding: 0 20px; margin-top: 8px; }
+  #book .bk-stage { --bk-w: 196px; min-height: 340px; }
+  .shelf { order: 3; }
+  .fields { order: 4; padding: 0 20px 48px; margin-top: 32px; gap: 22px; max-width: none; }
+  .f input { font-size: 20px; }
+  .hint { font-size: 14px; }
+  .shelf { margin-top: 8px; padding-top: 32px; }
+  .s2 { --side: 20px; }
+  .shelf h3 { font-size: 22px; }
+  .shelf-head p { font-size: 15px; }
+  .shelf-nav { display: none; }
+  .shelf-row { gap: 18px; padding-top: 30px; }
+  .by-thumb-c { width: 104px; }
+}
