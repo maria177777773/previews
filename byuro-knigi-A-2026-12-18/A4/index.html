@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги · концепция A4 «Коллекционный объект»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root {
+  --bg: #15110e; --bg2: #1d1712; --bg3: #251d16;
+  --tx: #ece0d0; --mu: #b9aa98; --ph: #a39482;
+  --cu: #d79f6e; --cu2: #b87a4a; --line: rgba(215,159,110,.32);
+  --serif: "Cormorant Garamond", Georgia, serif; --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .8 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --lh: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01 .7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .82 0 0 0 .10 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --lv: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .01' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .82 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body {
+  margin: 0; overflow-x: clip; color: var(--tx); font-family: var(--sans); font-size: 17px; line-height: 1.55;
+  background-color: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,235,210,.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(255,235,210,.022) 0 1px, transparent 1px 3px),
+    var(--noise);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--cu); outline-offset: 3px; }
+.a4-wrap { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+
+/* шапка */
+.a4-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; border-bottom: 1px solid var(--line); }
+.a4-brand { font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .01em; text-decoration: none; color: var(--tx); }
+.a4-toplink { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--cu); padding: 10px 0; border-bottom: 1px solid var(--cu2); }
+.a4-toplink:hover { color: var(--tx); }
+
+/* экран 1 */
+.a4-hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4.5vw, 76px); align-items: center; min-height: calc(100svh - 69px); padding-top: 28px; padding-bottom: 36px; }
+.a4-h1 { font-family: var(--serif); font-weight: 600; font-size: 56px; line-height: 1.04; letter-spacing: -.005em; margin: 0 0 24px; color: var(--tx); }
+.a4-h1 em { font-style: italic; font-weight: 500; color: var(--cu); }
+.a4-lede { font-size: 18px; line-height: 1.6; color: var(--tx); margin: 0 0 14px; max-width: 34em; }
+.a4-use { font-size: 16px; line-height: 1.55; color: var(--mu); margin: 0 0 30px; max-width: 34em; }
+.a4-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 34px; border-radius: 999px; background: var(--cu); color: #1a110b; font-family: var(--sans); font-size: 17px; font-weight: 500; letter-spacing: .02em; text-decoration: none; box-shadow: 0 10px 30px -12px rgba(215,159,110,.6); transition: background .2s, transform .2s; }
+.a4-cta:hover { background: #e4b184; transform: translateY(-1px); }
+.a4-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 36px; margin: 38px 0 0; padding: 0; }
+.a4-facts > div { border-top: 1px solid var(--cu2); padding-top: 10px; min-width: 0; }
+.a4-facts dt { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mu); margin: 0 0 2px; }
+.a4-facts dd { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 31px; line-height: 1.1; color: var(--tx); white-space: nowrap; }
+
+/* витрина */
+.a4-vit { --a4w: clamp(300px, 27vw, 396px); position: relative; border: 1px solid var(--line); border-radius: 3px; overflow: clip; background: linear-gradient(180deg, #0d0a08 0, #17110d 50%, #261d15 100%); }
+.a4-lamp { position: absolute; top: 0; left: 50%; width: 46%; height: 5px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, #f6dfbd 30%, #f6dfbd 70%, transparent); box-shadow: 0 0 36px 8px rgba(246,223,189,.4); pointer-events: none; }
+.a4-beam { position: absolute; top: 0; left: 14%; right: 14%; height: 86%; clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255,228,196,.30), rgba(255,228,196,.07) 62%, transparent); filter: blur(16px); pointer-events: none; }
+.a4-bookspot { position: relative; z-index: 1; padding-top: 34px; }
+.a4-bookspot .bk-stage { --bk-w: var(--a4w); min-height: calc(var(--bk-h) * 1.1); color: var(--tx); }
+.a4-pool { position: absolute; z-index: 0; left: 50%; top: calc(34px + var(--a4w) * .707 + var(--a4w) * .73); width: calc(var(--a4w) * 1.7); height: calc(var(--a4w) * .46); transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255,214,168,.30), rgba(255,214,168,.08) 60%, transparent); pointer-events: none; }
+.a4-bookspot .bk-shadow, .a4-fitbook .bk-shadow { background: radial-gradient(closest-side, rgba(0,0,0,.72), rgba(0,0,0,0)); }
+.a4-cap { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; padding: 14px 24px 16px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.4; color: var(--mu); }
+.a4-cap b { font-weight: 500; color: var(--tx); }
+.a4-hint { color: var(--cu); }
+.a4-hint[hidden] { display: none; }
+
+/* экран 2 */
+.a4-fit { padding: 76px 0 40px; border-top: 1px solid var(--line); }
+.a4-fitgrid { display: grid; grid-template-columns: 7fr 5fr; grid-template-areas: "head head" "book form" "shelf shelf"; gap: 22px clamp(28px, 5vw, 84px); align-items: start; }
+.a4-fithead { grid-area: head; max-width: 44em; }
+.a4-h2 { font-family: var(--serif); font-weight: 600; font-size: 48px; line-height: 1.06; margin: 0 0 12px; color: var(--tx); }
+.a4-fitlede { margin: 0; color: var(--mu); font-size: 17px; max-width: 36em; }
+.a4-fitbook { grid-area: book; min-width: 0; position: relative; padding: 18px 0 8px; background: radial-gradient(ellipse 60% 55% at 50% 62%, rgba(255,214,168,.16), transparent 70%); }
+.a4-fitbook .bk-stage { --bk-w: clamp(270px, 24vw, 330px); color: var(--tx); }
+.a4-fitbook .bk-ctl { max-width: 460px; }
+.a4-bookspot .bk-ctl button, .a4-fitbook .bk-ctl button { font-family: var(--sans); font-size: 15px; color: var(--tx); border-color: var(--cu2); }
+.a4-fitbook .bk-ctl button:hover { background: rgba(215,159,110,.14); }
+.a4-form { grid-area: form; min-width: 0; margin: 0; padding: 30px 30px 26px; border: 1px solid var(--line); border-top: 3px solid var(--cu2); background: linear-gradient(180deg, rgba(255,235,210,.05), rgba(255,235,210,.015)); }
+.a4-form legend { padding: 0; }
+.a4-field { display: block; margin: 0 0 22px; min-width: 0; }
+.a4-field span { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--mu); margin-bottom: 4px; }
+.a4-field input { display: block; width: 100%; min-width: 0; padding: 6px 0 8px; font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.25; color: var(--tx); background: transparent; border: 0; border-bottom: 1px solid var(--cu2); border-radius: 0; }
+.a4-field input::placeholder { color: var(--ph); opacity: 1; }
+.a4-field input:focus { outline: none; border-bottom-color: var(--cu); box-shadow: 0 2px 0 0 var(--cu); }
+.a4-label { margin: 6px 0 0; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; color: var(--mu); }
+.a4-label strong { display: block; font-family: var(--serif); font-weight: 500; font-size: 22px; line-height: 1.25; color: var(--tx); margin-top: 2px; overflow-wrap: anywhere; }
+.a4-shelfbox { grid-area: shelf; min-width: 0; margin-top: 30px; }
+.a4-h3 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0 0 6px; color: var(--tx); }
+.a4-shelfnote { margin: 0 0 22px; font-size: 15px; color: var(--mu); }
+.a4-shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px 26px; padding: 8px 4px 4px; min-width: 0; }
+.a4-shelf .by-thumb { flex: 0 0 calc((100% - 5 * 26px) / 6); color: var(--tx); }
+.a4-shelf .by-thumb-c { box-shadow: 0 0 0 1px rgba(215,159,110,.42), 0 14px 26px -12px rgba(0,0,0,.85); }
+.a4-shelf .by-thumb[aria-pressed="true"] { color: var(--cu); }
+.a4-shelf .by-thumb[aria-pressed="true"] .by-thumb-c { outline: 3px solid var(--cu); outline-offset: 5px; }
+.a4-shelf .by-thumb-n { font-family: var(--sans); font-size: 15px; letter-spacing: .01em; text-align: center; }
+.a4-foot { margin-top: 56px; padding: 26px 0 40px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; font-size: 14px; color: var(--mu); }
+.a4-foot b { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--tx); }
+
+@media (max-width: 1060px) {
+  .a4-h1 { font-size: 44px; }
+  .a4-h2 { font-size: 40px; }
+  .a4-hero { grid-template-columns: 1fr; min-height: 0; gap: 26px; }
+  .a4-shelf .by-thumb { flex-basis: calc((100% - 2 * 26px) / 3); }
+}
+
+/* телефон */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .a4-wrap { padding: 0 20px; }
+  .a4-top { min-height: 56px; }
+  .a4-brand { font-size: 21px; white-space: nowrap; }
+  .a4-wide, .a4-sample { display: none; }
+  .a4-toplink { font-size: 13px; }
+  .a4-hero { padding-top: 12px; padding-bottom: 28px; gap: 18px; }
+  .a4-vit { order: -1; --a4w: 150px; }
+  .a4-bookspot { padding-top: 24px; }
+  .a4-bookspot .bk-stage { min-height: calc(var(--bk-h) * 1.06); }
+  .a4-pool { top: calc(24px + var(--a4w) * .707 + var(--a4w) * .73); }
+  .a4-cap { padding: 10px 14px 12px; font-size: 13px; }
+  .a4-h1 { font-size: 36px; margin-bottom: 14px; }
+  .a4-h2 { font-size: 34px; }
+  .a4-lede { font-size: 16px; margin-bottom: 10px; }
+  .a4-use { font-size: 15px; margin-bottom: 18px; }
+  .a4-facts { grid-template-columns: repeat(3, 1fr); gap: 8px 14px; margin-top: 22px; }
+  .a4-facts dd { font-size: 20px; }
+  .a4-facts dt { font-size: 13px; letter-spacing: .08em; }
+  .a4-cta { width: 100%; min-height: 52px; }
+  .a4-fit { padding-top: 44px; }
+  .a4-fitgrid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "book" "form" "shelf"; gap: 16px; }
+  .a4-fitbook { position: sticky; top: 0; z-index: 4; padding: 10px 0 8px; margin: 0 -20px; background: var(--bg); background-image: radial-gradient(ellipse 70% 60% at 50% 60%, rgba(255,214,168,.16), transparent 70%), var(--noise); border-bottom: 1px solid var(--line); }
+  .a4-fitbook .bk-stage { --bk-w: 120px; }
+  .a4-fitbook .bk-ctl { gap: 8px; margin: 6px auto 0; padding: 0 20px; }
+  .a4-fitbook .bk-ctl button { min-height: 44px; font-size: 14px; padding: 0 4px; }
+  .a4-form { padding: 22px 18px 18px; }
+  .a4-field input { font-size: 22px; }
+  .a4-shelf { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 16px; padding: 8px 4px 14px; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .a4-shelf .by-thumb { flex: 0 0 112px; scroll-snap-align: start; }
+  .a4-shelfbox { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .a4-cta { transition: none; }
+}
+
+/* ====== собственные обложки ====== */
+.cv-a4len, .cv-a4blind, .cv-a4plate { font-family: "Cormorant Garamond", serif; }
+.cv-a4len .tx, .cv-a4blind .tx, .cv-a4plate .tx { position: absolute; inset: 0; pointer-events: none; }
+.cv-a4len { background: #1e3b35; color: #d79f6e; }
+.cv-a4len .tx { background-image: var(--lh), var(--lv), var(--noise); background-size: 70cqw, 70cqw, 50cqw; }
+.cv-a4len .fr { position: absolute; inset: 7cqw; border: .5cqw solid #d79f6e; }
+.cv-a4len .a { position: absolute; left: 12cqw; right: 12cqw; top: 15cqw; text-align: center; font-family: "Jost", sans-serif; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: #d79f6e; }
+.cv-a4len .t { position: absolute; left: 12cqw; right: 12cqw; top: 50%; transform: translateY(-50%); text-align: center; font-weight: 600; line-height: 1.06; color: #e0a97a; text-shadow: 0 .3cqw 0 rgba(0,0,0,.55), 0 -.12cqw 0 rgba(255,225,190,.28); }
+.cv-a4len .ru { position: absolute; left: 50%; bottom: 24cqw; width: 14cqw; height: .5cqw; transform: translateX(-50%); background: #d79f6e; }
+.cv-a4len .s { position: absolute; left: 12cqw; right: 12cqw; bottom: 13cqw; text-align: center; font-style: italic; font-weight: 500; font-size: 5cqw; line-height: 1.2; color: #ebc9a6; }
+
+.cv-a4blind { background: #675e54; color: #d79f6e; }
+.cv-a4blind .tx { background-image: var(--lh), var(--lv), var(--noise); background-size: 70cqw, 70cqw, 50cqw; }
+.cv-a4blind .a { position: absolute; left: 10cqw; right: 10cqw; top: 10cqw; font-family: "Jost", sans-serif; font-weight: 400; letter-spacing: .2em; text-transform: uppercase; color: #e2b184; }
+.cv-a4blind .hl { position: absolute; left: 10cqw; right: 10cqw; top: 17cqw; height: .45cqw; background: #d79f6e; }
+.cv-a4blind .t { position: absolute; left: 10cqw; right: 10cqw; bottom: 25cqw; font-weight: 700; line-height: 1.04; color: #675e54; text-shadow: 0 .45cqw 0 rgba(255,238,215,.34), 0 -.4cqw 0 rgba(0,0,0,.55); }
+.cv-a4blind .s { position: absolute; left: 10cqw; right: 10cqw; bottom: 12cqw; font-style: italic; font-weight: 500; font-size: 5cqw; line-height: 1.2; color: #ecd7bf; }
+
+.cv-a4plate { background: #4c1b25; color: #d79f6e; }
+.cv-a4plate .tx { background-image: var(--lv), linear-gradient(180deg, rgba(255,210,190,.10), transparent 40%, rgba(0,0,0,.2)), var(--noise); background-size: 40cqw, auto, 36cqw; }
+.cv-a4plate .a { position: absolute; left: 10cqw; right: 10cqw; top: 12cqw; text-align: center; font-family: "Jost", sans-serif; font-weight: 400; letter-spacing: .22em; text-transform: uppercase; color: #e2b184; }
+.cv-a4plate .pl { position: absolute; left: 13cqw; right: 13cqw; top: 53%; transform: translateY(-50%); padding: 9cqw 6cqw 8cqw; text-align: center; color: #2a150d; background: linear-gradient(135deg, #e6b88b, #c78d5b 42%, #e3b284 70%, #b87a4a); box-shadow: 0 1.2cqw 2.4cqw rgba(0,0,0,.5), inset 0 0 0 .4cqw rgba(255,235,210,.35); }
+.cv-a4plate .t { font-weight: 700; line-height: 1.05; }
+.cv-a4plate .s { margin-top: 4cqw; font-family: "Jost", sans-serif; font-weight: 500; font-size: 4cqw; line-height: 1.25; letter-spacing: .02em; }
+
+.a4-back{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--bk-w)*.035);text-align:center;padding:0 12%;font-family:"Cormorant Garamond",serif}
+.a4-back-t{font-size:calc(var(--bk-w)*.07);font-weight:600;line-height:1.15}
+.a4-back-r{width:18%;height:1px;background:currentColor;opacity:.8}
+.a4-back-a{font:400 calc(var(--bk-w)*.042) "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.a4-back-i{position:absolute;bottom:6%;left:0;right:0;font:400 calc(var(--bk-w)*.036) "Jost",sans-serif;letter-spacing:.08em;opacity:.85}
+
+.a4-bookspot .bk-stage { transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+.a4-bookspot .bk-stage.is-open { transform: scale(.8); }
+</style>
+</head>
+<body>
+
+<div class="a4-wrap">
+  <header class="a4-top">
+    <a class="a4-brand" href="#vitrina">Бюро авторской книги</a>
+    <a class="a4-toplink" href="#kniga">Примерить<span class="a4-wide"> обложку</span></a>
+  </header>
+
+  <main>
+    <section class="a4-hero" id="vitrina" aria-labelledby="a4h1">
+      <div class="a4-hero-txt">
+        <h1 class="a4-h1" id="a4h1">Ваш опыт станет <em>книгой</em>, которую берут в руки</h1>
+        <p class="a4-lede">Вы рассказываете, мы пишем, редактируем, верстаем и печатаем тираж. Получается изданная книга, в которой вы узнаёте себя, с вашим именем на обложке.</p>
+        <p class="a4-use">Её можно положить на стол партнёру при подписании договора.</p>
+        <a class="a4-cta" href="#kniga">Увидеть свою книгу</a>
+        <dl class="a4-facts">
+          <div><dt>Срок</dt><dd>60&nbsp;дней</dd></div>
+          <div><dt>Интервью</dt><dd>до&nbsp;10&nbsp;часов</dd></div>
+          <div><dt>Пакет</dt><dd>от&nbsp;399&nbsp;000&nbsp;₽</dd></div>
+        </dl>
+      </div>
+
+      <div class="a4-vit">
+        <div class="a4-lamp" data-art></div>
+        <div class="a4-beam" data-art></div>
+        <div class="a4-pool" data-art></div>
+        <div class="a4-bookspot"><div id="book1"></div></div>
+        <div class="a4-cap">
+          <span class="a4-sample">Образец: <b>Мария Варламова</b>, «Хочу увидеть, как это сделано»</span>
+          <span class="a4-hint" id="a4hint">Коснитесь книги, чтобы остановить вращение</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="a4-fit" id="kniga" aria-labelledby="a4h2">
+      <div class="a4-fitgrid">
+        <div class="a4-fithead">
+          <h2 class="a4-h2" id="a4h2">Положите своё имя на обложку</h2>
+          <p class="a4-fitlede">Впишите имя и название, и книга станет вашей. Потом выберите обложку на полке ниже.</p>
+        </div>
+
+        <div class="a4-fitbook"><div id="book2"></div></div>
+
+        <form class="a4-form" onsubmit="return false" autocomplete="off">
+          <label class="a4-field"><span>Имя автора</span><input type="text" data-input="author" placeholder="Мария Варламова" maxlength="60"></label>
+          <label class="a4-field"><span>Название</span><input type="text" data-input="title" placeholder="Хочу увидеть, как это сделано" maxlength="90"></label>
+          <label class="a4-field"><span>Подзаголовок</span><input type="text" data-input="subtitle" placeholder="50 событий мира" maxlength="80"></label>
+          <p class="a4-label">На корешке и обложке:<strong data-bind="author"></strong><strong data-bind-h="title"></strong></p>
+        </form>
+
+        <div class="a4-shelfbox">
+          <h3 class="a4-h3">Девять обложек</h3>
+          <p class="a4-shelfnote">Шесть смелых и три классические. Нажмите на любую, и она ляжет на книгу.</p>
+          <div class="a4-shelf" id="shelf"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="a4-foot">
+    <b>Бюро авторской книги</b>
+    <span>Концепция A4 «Коллекционный объект»</span>
+  </footer>
+</div>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-a.js"></script>
+<script>
+(function () {
+  var B = window.Byuro, e = B.esc;
+  function sub(v, cls) { return v.subtitle ? '<div class="' + cls + '">' + e(v.subtitle) + '</div>' : ''; }
+  var CG = '600 {} "Cormorant Garamond"', CG7 = '700 {} "Cormorant Garamond"', CGI = 'italic 500 {} "Cormorant Garamond"', JS = '400 {} "Jost"';
+
+  function back(v) {
+    return '<div class="a4-back"><div class="a4-back-t">' + B.hyph(v.title) + '</div><div class="a4-back-r"></div>' +
+      '<div class="a4-back-a">' + e(v.author) + '</div><div class="a4-back-i">Бюро авторской книги</div></div>';
+  }
+
+  var own = [
+    { id: 'a4len', name: 'Лён и медь', kind: 'классика',
+      bg: '#1e3b35', ink: '#d79f6e', endpaper: '#c9b79a', board: '#1e3b35', back: back, backInk: '#d79f6e',
+      spine: { bg: '#19322c', color: '#e0a97a', font: '"Cormorant Garamond", serif', weight: 600, upper: true },
+      fonts: [CG, CGI, JS],
+      render: function (v) {
+        return '<div class="tx"></div><div class="fr"></div>' +
+          '<div class="a" style="font-size:' + B.sz(v.author, 3.7, { chars: 30, upper: true, font: JS, box: 70 }) + '">' + e(v.author) + '</div>' +
+          '<div class="t" style="font-size:' + B.sz(v.title, 11, { chars: 18, font: CG, box: 70 }) + '">' + B.hyph(v.title) + '</div>' +
+          '<div class="ru"></div>' + sub(v, 's');
+      } },
+    { id: 'a4blind', name: 'Блинт', kind: 'классика',
+      bg: '#675e54', ink: '#d79f6e', endpaper: '#d9ccb6', board: '#675e54', back: back, backInk: '#e8c9a6',
+      spine: { bg: '#5a5249', color: '#e2b184', font: '"Cormorant Garamond", serif', weight: 700, upper: true },
+      fonts: [CG7, CGI, JS],
+      render: function (v) {
+        return '<div class="tx"></div>' +
+          '<div class="a" style="font-size:' + B.sz(v.author, 3.7, { chars: 32, upper: true, font: JS, box: 80 }) + '">' + e(v.author) + '</div><div class="hl"></div>' +
+          '<div class="t" style="font-size:' + B.sz(v.title, 12.5, { chars: 16, font: CG7, box: 80 }) + '">' + B.hyph(v.title) + '</div>' + sub(v, 's');
+      } },
+    { id: 'a4plate', name: 'Медная табличка', kind: 'классика',
+      bg: '#4c1b25', ink: '#d79f6e', endpaper: '#d9c6a8', board: '#4c1b25', back: back, backInk: '#d79f6e',
+      spine: { bg: '#3f1520', color: '#e2b184', font: '"Cormorant Garamond", serif', weight: 600, upper: true },
+      fonts: [CG7, JS],
+      render: function (v) {
+        return '<div class="tx"></div>' +
+          '<div class="a" style="font-size:' + B.sz(v.author, 3.7, { chars: 30, upper: true, font: JS, box: 80 }) + '">' + e(v.author) + '</div>' +
+          '<div class="pl"><div class="t" style="font-size:' + B.sz(v.title, 9, { chars: 15, font: CG7, box: 56 }) + '">' + B.hyph(v.title) + '</div>' + sub(v, 's') + '</div>';
+      } }
+  ];
+
+  var bold = B.covers('a').filter(function (t) { return t.kind === 'смелая'; });
+  B.registerCovers('a4', own.concat(bold));
+  B.init({ key: 'byuro-a4', set: 'a4', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a4len' } });
+
+  /* экран 1: витринная книга, медленное вращение до первого касания */
+  var hero = B.book(document.getElementById('book1'), { tilt: true, demo: false, controls: false, rest: { ry: -28, rx: 8 }, label: 'Образец книги в витрине. Нажмите, чтобы раскрыть, перетащите, чтобы повернуть.' });
+  var hint = document.getElementById('a4hint');
+  var spin = !B.reducedMotion, ry = hero.state().ry, last = 0, raf = 0;
+  if (!spin) hint.hidden = true;
+  function tick(t) {
+    if (!spin) return;
+    if (last) { ry += Math.min(t - last, 64) * 0.0085; hero.rotate(ry); }
+    last = t; raf = requestAnimationFrame(tick);
+  }
+  function stop() { if (!spin) return; spin = false; cancelAnimationFrame(raf); hint.hidden = true; }
+  ['pointerdown', 'touchstart', 'mousedown', 'keydown'].forEach(function (n) { hero.stage.addEventListener(n, stop, { capture: true, passive: true }); });
+  if (spin) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) {
+        if (!spin) return;
+        cancelAnimationFrame(raf); last = 0;
+        if (en[0].isIntersecting) raf = requestAnimationFrame(tick);
+      }, { threshold: 0.05 }).observe(hero.stage);
+    } else { raf = requestAnimationFrame(tick); }
+  }
+
+  /* экран 2: книга для примерки */
+  B.book(document.getElementById('book2'), { tilt: true, rest: { ry: -26, rx: 10 } });
+  B.gallery(document.getElementById('shelf'), { set: 'a4' });
+})();
+</script>
+</body>
+</html>

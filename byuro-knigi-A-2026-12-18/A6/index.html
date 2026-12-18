@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги · концепция A6 «60 дней»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root {
+  --paper: #f3f2ec; --paper2: #e8e6dd; --paper3: #dcdace;
+  --ink: #16181b; --ink2: #4b4f55; --rule: #bdbcb2;
+  --sig: #ff5a14; --sig-t: #b53a00;
+  --f-num: "Oswald", "Arial Narrow", sans-serif;
+  --f-txt: "Onest", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--f-txt); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.a6-rub { font-family: var(--f-num); font-weight: 500; }
+
+/* шапка */
+.a6-hdr { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1320px; margin: 0 auto; padding: 14px 32px; min-height: 64px; }
+.a6-brand { font-family: var(--f-num); font-weight: 600; font-size: 20px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.a6-hlink { font-size: 15px; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--sig); padding-bottom: 1px; }
+
+/* экран 1 */
+.a6-hero { max-width: 1320px; margin: 0 auto; padding: 4px 32px 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; }
+.a6-h1 { margin: 0; font-weight: 800; font-size: clamp(36px, 5vw, 70px); line-height: 1.02; letter-spacing: -.02em; }
+.a6-h1 .n { font-family: var(--f-num); font-weight: 700; color: var(--sig); font-size: 1.28em; letter-spacing: -.01em; line-height: .9; }
+.a6-lede { margin: 18px 0 0; font-size: 19px; line-height: 1.45; max-width: 34em; }
+.a6-use { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: var(--ink2); max-width: 34em; }
+.a6-ledger { margin: 20px 0 0; padding: 0; list-style: none; max-width: 30em; border-top: 2px solid var(--ink); }
+.a6-ledger li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.a6-ledger .k { font-size: 15px; color: var(--ink2); flex: 0 0 auto; }
+.a6-ledger .dots { flex: 1 1 auto; min-width: 12px; border-bottom: 2px dotted var(--rule); transform: translateY(-4px); }
+.a6-ledger .v { font-family: var(--f-num); font-weight: 600; font-size: 26px; line-height: 1.1; white-space: nowrap; }
+.a6-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; margin-top: 22px; background: var(--sig); color: var(--ink); font-family: var(--f-txt); font-size: 18px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.a6-btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+@media (prefers-reduced-motion: reduce) { .a6-btn { transition: none; } }
+
+/* сцена сборки */
+.a6-st { position: relative; height: 410px; min-width: 0; border: 2px solid var(--ink); border-radius: 4px; background-color: var(--paper2); background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 32px 32px; background-position: -1px -1px; overflow: hidden; touch-action: pan-y; }
+.a6-cam { position: absolute; left: 50%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.a6-wd, .a6-g { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.a6-sheet { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); background: #fbfaf6; box-shadow: 0 1px 0 rgba(22,24,27,.35), 1px 0 0 rgba(22,24,27,.18); }
+.a6-ov { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); pointer-events: none; }
+.a6-lines { position: absolute; inset: 20px 18px 24px 18px; background: repeating-linear-gradient(to bottom, rgba(22,24,27,.55) 0 2px, transparent 2px 9px); clip-path: inset(0 0 100% 0); }
+.a6-lines::before { content: ""; position: absolute; left: 0; top: 0; width: 55%; height: 12px; background: var(--ink); opacity: .8; }
+.a6-marks, .a6-lay { position: absolute; inset: 0; opacity: 0; }
+.a6-marks svg, .a6-lay svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#a6sh { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+.a6-shd { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); box-shadow: 0 0 22px 6px rgba(22,24,27,.28); transform: translateZ(-1px); }
+.a6-f { position: absolute; left: 0; top: 0; transform-origin: 0 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.a6-fr { width: var(--t); height: var(--h); transform: translate3d(var(--w), 0, var(--t)) rotateY(90deg); }
+.a6-fl { width: var(--t); height: var(--h); transform: rotateY(-90deg); }
+.a6-fb { width: var(--w); height: var(--t); transform: translate3d(0, var(--h), var(--t)) rotateX(-90deg); }
+.a6-fa { width: var(--w); height: var(--t); transform: rotateX(90deg); }
+.a6-ftop { width: var(--w); height: var(--h); transform: translateZ(calc(var(--t) + var(--lift, 0px))); }
+.a6-book .a6-fr, .a6-book .a6-fb, .a6-book .a6-fa {
+  background:
+    linear-gradient(var(--dir, 90deg), var(--board, #333) 0 4px, transparent 4px calc(100% - 4px), var(--board, #333) calc(100% - 4px)),
+    repeating-linear-gradient(var(--dir, 90deg), #fbfaf6 0 1.6px, #cfc8b6 1.6px 2.4px);
+}
+.a6-book .a6-fb { --dir: 180deg; }
+.a6-book .a6-fa { --dir: 180deg; }
+.a6-book .a6-fl { background: var(--sbg, #16181b); color: var(--sink, #fff); display: flex; align-items: center; justify-content: flex-start; overflow: hidden; }
+.a6-book .a6-fl span { writing-mode: vertical-rl; font-size: 13px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 100%; padding: 12px 0; }
+.a6-book .a6-ftop { overflow: hidden; border-radius: 0 2px 2px 0; background: var(--board, #333); }
+.a6-book .a6-ftop .cv { position: absolute; inset: 0; }
+.a6-book { opacity: 0; visibility: hidden; }
+.a6-bx { opacity: 0; visibility: hidden; }
+.a6-bx .a6-f { background: linear-gradient(180deg, #d2a468, #b98a4f); backface-visibility: visible; -webkit-backface-visibility: visible; }
+.a6-bx .a6-flr { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); background: #9a7442; transform: translateZ(-.5px); }
+.a6-bx .a6-fb { background: linear-gradient(180deg, #d9ae72, #c19457); display: flex; align-items: center; padding-left: 14px; }
+.a6-lab { background: #fbfaf6; color: var(--ink); border: 1px solid var(--ink); padding: 3px 8px; font-size: 13px; line-height: 1.15; font-weight: 700; max-width: 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.a6-stc { position: absolute; left: 12px; top: 10px; z-index: 2; display: flex; align-items: baseline; gap: 10px; pointer-events: none; }
+.a6-stc b { font-family: var(--f-num); font-weight: 700; font-size: 44px; line-height: 1; color: var(--ink); }
+.a6-stc span { font-size: 15px; font-weight: 600; background: var(--paper); border: 1px solid var(--ink); padding: 2px 8px; border-radius: 3px; }
+.a6-obj { position: absolute; left: 12px; bottom: 10px; right: 12px; z-index: 2; margin: 0; font-size: 14px; font-weight: 600; background: var(--paper); border: 1px solid var(--ink); padding: 4px 10px; border-radius: 3px; width: max-content; max-width: calc(100% - 24px); }
+
+/* лента */
+.a6-rib { max-width: 1320px; margin: 0 auto; padding: 20px 32px 28px; }
+.a6-rh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+.a6-rh .t { font-size: 16px; font-weight: 700; }
+.a6-rh .h { font-size: 14px; color: var(--ink2); }
+.a6-rw { position: relative; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--paper); user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.a6-rs { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.a6-rs::-webkit-scrollbar { display: none; }
+.a6-rw.is-fit .a6-rs { touch-action: pan-y; overflow-x: hidden; }
+.a6-trk { display: flex; width: max-content; }
+.a6-sp { flex: 0 0 var(--px); }
+.a6-in { position: relative; flex: 0 0 auto; width: calc(var(--dw) * 60); height: 104px; }
+.a6-seg { position: absolute; top: 0; height: 56px; left: calc(var(--dw) * (var(--a) - 1)); width: calc(var(--dw) * (var(--b) - var(--a) + 1)); padding: 5px 4px 0 5px; background: var(--paper2); border-right: 2px solid var(--ink); font-size: 14px; font-weight: 700; line-height: 1.12; overflow: hidden; }
+.a6-seg:nth-child(even) { background: var(--paper3); }
+.a6-seg i { display: block; font-style: normal; font-family: var(--f-num); font-weight: 500; font-size: 13px; color: var(--ink2); margin-top: 3px; }
+.a6-seg.on { background: var(--sig); }
+.a6-seg.on i { color: var(--ink); }
+.a6-prog { position: absolute; left: 0; top: 56px; height: 8px; width: 0; background: var(--ink); }
+.a6-tk { position: absolute; top: 64px; width: 1px; height: 8px; background: var(--ink2); left: calc(var(--dw) * (var(--d) - .5)); }
+.a6-tk.m { height: 14px; background: var(--ink); width: 2px; }
+.a6-tn { position: absolute; top: 80px; font-family: var(--f-num); font-weight: 500; font-size: 14px; line-height: 1; transform: translateX(-50%); left: calc(var(--dw) * (var(--d) - .5)); color: var(--ink); }
+.a6-cur { position: absolute; top: 52px; bottom: -2px; width: 0; z-index: 3; cursor: grab; touch-action: none; }
+.a6-cur::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 4px; background: var(--sig); box-shadow: 0 0 0 1px var(--ink); }
+.a6-cur .fl { position: absolute; left: 0; top: 8px; transform: translateX(-50%); min-width: 46px; height: 30px; padding: 0 8px; display: grid; place-items: center; background: var(--sig); color: var(--ink); border: 2px solid var(--ink); border-radius: 4px; font-family: var(--f-num); font-weight: 700; font-size: 18px; line-height: 1; }
+.a6-rw:not(.is-fit) .a6-cur { pointer-events: none; }
+.a6-cur:focus-visible { outline: none; }
+.a6-cur:focus-visible .fl { outline: 3px solid var(--ink); outline-offset: 2px; }
+.a6-chips { display: none; margin-top: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.a6-rib.is-scroll .a6-chips { display: grid; }
+.a6-chip { min-height: 48px; padding: 4px 2px; font: 700 12.5px/1.15 var(--f-txt); color: var(--ink); background: var(--paper2); border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; }
+.a6-chip.on { background: var(--sig); }
+.a6-note { margin: 8px 0 0; font-size: 13px; color: var(--ink2); }
+
+/* экран 2 */
+.a6-s2 { background: var(--paper2); border-top: 2px solid var(--ink); }
+.a6-s2w { max-width: 1320px; margin: 0 auto; padding: 56px 32px 72px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.a6-bookcol { position: sticky; top: 24px; min-width: 0; }
+.a6-leaf { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
+.a6-leaf-h { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px 10px; background: var(--sig); border-bottom: 2px dashed var(--ink); font-family: var(--f-num); font-weight: 700; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; }
+.a6-leaf-h .hole { width: 14px; height: 14px; border-radius: 50%; background: var(--paper2); border: 2px solid var(--ink); }
+.a6-leaf-b { position: relative; padding: 28px 20px 18px; }
+.a6-ghost { position: absolute; right: -6px; top: -30px; font-family: var(--f-num); font-weight: 700; font-size: 320px; line-height: 1; color: rgba(22,24,27,.07); pointer-events: none; }
+.a6-bookcol .bk-stage { --bk-w: 290px; position: relative; }
+.a6-bookcol .bk-ctl { position: relative; margin-top: 8px; }
+.a6-s2-eb { font-family: var(--f-num); font-weight: 700; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--sig-t); margin: 0 0 6px; }
+.a6-h2 { margin: 0; font-weight: 800; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -.01em; }
+.a6-p2 { margin: 12px 0 0; font-size: 17px; max-width: 36em; color: var(--ink2); }
+.a6-fields { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; }
+.a6-fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.a6-fld.wide { grid-column: 1 / -1; }
+.a6-fld span { font-size: 15px; font-weight: 700; }
+.a6-fld input { width: 100%; min-height: 52px; padding: 0 14px; font: 500 18px var(--f-txt); color: var(--ink); background: #fbfaf6; border: 2px solid var(--ink); border-radius: 4px; }
+.a6-fld input:focus-visible { outline: 3px solid var(--sig); outline-offset: 0; }
+.a6-shh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 32px 0 10px; }
+.a6-shh h3 { margin: 0; font-size: 20px; font-weight: 800; }
+.a6-shh p { margin: 0; font-size: 14px; color: var(--ink2); }
+.a6-shelf { counter-reset: c; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ink); border: 2px solid var(--ink); }
+.a6-shelf .by-thumb { counter-increment: c; position: relative; background: var(--paper); padding: 34px 12px 12px; gap: 8px; color: var(--ink); }
+.a6-shelf .by-thumb::before { content: counter(c, decimal-leading-zero); position: absolute; left: 10px; top: 6px; font-family: var(--f-num); font-weight: 600; font-size: 14px; color: var(--ink2); }
+.a6-shelf .by-thumb[aria-pressed="true"] { background: #ffd9c4; }
+.a6-shelf .by-thumb[aria-pressed="true"]::before { color: var(--ink); }
+.a6-shelf .by-thumb-n { font-size: 14px; font-weight: 600; }
+.a6-ftr { max-width: 1320px; margin: 0 auto; padding: 22px 32px 36px; font-size: 14px; color: var(--ink2); border-top: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 1100px) {
+  .a6-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .a6-st { height: 380px; }
+  .a6-s2w { display: block; padding: 0 0 48px; }
+  .a6-bookcol { position: sticky; top: 0; z-index: 6; background: var(--paper2); padding: 8px 20px 10px; border-bottom: 2px solid var(--ink); }
+  .a6-leaf { box-shadow: none; border-width: 0; background: transparent; }
+  .a6-leaf-h, .a6-ghost { display: none; }
+  .a6-leaf-b { padding: 0; }
+  .a6-bookcol .bk-stage { --bk-w: 112px; }
+  .a6-bookcol .bk-ctl { display: none; }
+  .a6-set { padding: 22px 20px 0; min-width: 0; }
+  .a6-shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1px; }
+  .a6-shelf .by-thumb { flex: 0 0 132px; scroll-snap-align: start; }
+}
+@media (max-width: 760px) {
+  .a6-hdr { padding: 10px 20px; }
+  .a6-hlink { display: none; }
+  .a6-hero { padding: 4px 20px 0; }
+  .a6-rib { padding: 18px 20px 24px; }
+  .a6-lede { font-size: 17px; }
+  .a6-st { height: 330px; }
+  .a6-stc b { font-size: 36px; }
+  .a6-ledger .v { font-size: 22px; }
+  .a6-btn { width: 100%; }
+  .a6-fields { grid-template-columns: minmax(0, 1fr); }
+  .a6-ftr { padding: 20px; }
+}
+
+/* свои обложки (размеры в cqw) */
+.cv-a6den { background: #ff5a14; color: #16181b; font-family: "Onest", sans-serif; }
+.cv-a6den .d-top > span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cv-a6den .d-top { position: absolute; left: 8cqw; right: 8cqw; top: 7cqw; display: flex; justify-content: space-between; align-items: center; gap: 3cqw; font-size: 4.4cqw; font-weight: 700; }
+.cv-a6den .d-st { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 4.2cqw; letter-spacing: .06em; text-transform: uppercase; border: .6cqw solid #16181b; padding: .6cqw 2cqw; white-space: nowrap; }
+.cv-a6den .d-g { position: absolute; left: 8cqw; top: 20cqw; width: 84cqw; height: 50.4cqw; }
+.cv-a6den .d-b { position: absolute; left: 8cqw; right: 8cqw; top: 76cqw; bottom: 22cqw; display: flex; flex-direction: column; gap: 3cqw; overflow: hidden; }
+.cv-a6den .d-t { font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; line-height: 1; }
+.cv-a6den .d-s { font-size: 4.4cqw; line-height: 1.25; font-weight: 500; }
+.cv-a6den .d-ft { position: absolute; left: 8cqw; right: 8cqw; bottom: 7cqw; height: .7cqw; background: #16181b; }
+
+.cv-a6shkala { background: #16181b; color: #f4f3ee; font-family: "Onest", sans-serif; }
+.cv-a6shkala .k-au { position: absolute; left: 8cqw; right: 8cqw; top: 7cqw; font-size: 4.4cqw; font-weight: 600; color: #ff5a14; letter-spacing: .02em; }
+.cv-a6shkala .k-b { position: absolute; left: 8cqw; right: 8cqw; top: 18cqw; bottom: 50cqw; display: flex; flex-direction: column; gap: 3cqw; overflow: hidden; }
+.cv-a6shkala .k-t { font-weight: 800; line-height: 1.02; letter-spacing: -.01em; }
+.cv-a6shkala .k-s { font-size: 4.4cqw; line-height: 1.25; color: #c9c8c2; }
+.cv-a6shkala .k-c { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; height: 40cqw; width: 84cqw; }
+
+.cv-a6shtamp { background-color: #f1efe8; background-image: linear-gradient(rgba(22,24,27,.09) .25cqw, transparent .25cqw), linear-gradient(90deg, rgba(22,24,27,.09) .25cqw, transparent .25cqw); background-size: 6cqw 6cqw; color: #16181b; font-family: "Literata", serif; }
+.cv-a6shtamp .p-au { position: absolute; left: 8cqw; right: 8cqw; top: 8cqw; font-size: 4.6cqw; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.cv-a6shtamp .p-b { position: absolute; left: 6cqw; right: 6cqw; top: 22cqw; padding: 6cqw 5cqw; background: #f1efe8; border: .6cqw solid #16181b; display: flex; flex-direction: column; gap: 3cqw; }
+.cv-a6shtamp .p-t { font-weight: 600; line-height: 1.08; }
+.cv-a6shtamp .p-s { font-size: 4.2cqw; line-height: 1.25; }
+.cv-a6shtamp .p-st { position: absolute; right: 9cqw; bottom: 9cqw; width: 30cqw; height: 30cqw; border-radius: 50%; border: 1cqw solid #c93a00; color: #c93a00; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .08em; line-height: 1.1; background: rgba(241,239,232,.85); }
+.cv-a6shtamp .p-st b { font-size: 9cqw; font-weight: 700; letter-spacing: 0; }
+.cv-a6shtamp .p-st span { font-size: 3.8cqw; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="a6-hdr" id="top">
+  <a class="a6-brand" href="#top">Бюро авторской книги</a>
+  <a class="a6-hlink" href="#kniga">Книга в день 60</a>
+</header>
+
+<main>
+<section class="a6-hero" aria-labelledby="h1">
+  <div class="a6-hcol">
+    <h1 class="a6-h1" id="h1"><span class="n">60&nbsp;дней</span> от&nbsp;разговора до&nbsp;тиража</h1>
+    <p class="a6-lede">Бюро авторской книги расспрашивает вас до&nbsp;10&nbsp;часов, пишет, редактирует, верстает и&nbsp;печатает тираж. На выходе книга, в&nbsp;которой вы узнаёте свои мысли.</p>
+    <p class="a6-use">Например, вы кладёте её на&nbsp;стол перед клиентом, и&nbsp;разговор о&nbsp;ваших решениях идёт уже по&nbsp;страницам.</p>
+    <ul class="a6-ledger" aria-label="Коротко">
+      <li><span class="k">Срок</span><span class="dots" data-art aria-hidden="true"></span><span class="v">60&nbsp;дней</span></li>
+      <li><span class="k">Интервью</span><span class="dots" data-art aria-hidden="true"></span><span class="v">до&nbsp;10&nbsp;часов</span></li>
+      <li><span class="k">Пакет</span><span class="dots" data-art aria-hidden="true"></span><span class="v">от&nbsp;399&nbsp;000&nbsp;<span class="a6-rub">₽</span></span></li>
+    </ul>
+    <a class="a6-btn" href="#kniga">Увидеть свою книгу</a>
+  </div>
+
+  <div class="a6-st" id="a6st" role="img" aria-label="Книга собирается по дням: лист, стопка листов, блок, книга в обложке, коробка тиража">
+    <div class="a6-stc"><b id="a6d2">60</b><span id="a6sn">Тираж</span></div>
+    <div class="a6-cam" id="a6cam" data-art><div class="a6-wd" id="a6wd"></div></div>
+    <p class="a6-obj" id="a6obj">Объект: коробка тиража</p>
+  </div>
+</section>
+
+<section class="a6-rib" aria-label="Лента 60 дней с этапами">
+  <div class="a6-rh">
+    <span class="t">Лента работы: 60 дней, 7 этапов</span>
+    <span class="h">Потяните ленту или маркер дня: книга собирается по дням</span>
+  </div>
+  <div class="a6-rw" id="a6rw">
+    <div class="a6-rs" id="a6rs"><div class="a6-trk" id="a6trk"><div class="a6-sp" data-art></div><div class="a6-in" id="a6in"></div><div class="a6-sp" data-art></div></div></div>
+    <div class="a6-cur" id="a6cur" role="slider" tabindex="0" aria-label="День работы над книгой" aria-valuemin="1" aria-valuemax="60" aria-valuenow="60"><span class="fl" id="a6fl">60</span></div>
+  </div>
+  <div class="a6-chips" id="a6chips" role="group" aria-label="Перейти к этапу"></div>
+  <p class="a6-note">Границы этапов показаны схематично: точные сроки зависят от книги.</p>
+</section>
+
+<section class="a6-s2" id="kniga" aria-labelledby="h2">
+  <div class="a6-s2w">
+    <div class="a6-bookcol">
+      <div class="a6-leaf">
+        <div class="a6-leaf-h" data-art aria-hidden="true"><span class="hole"></span><span>День 60</span><span class="hole"></span></div>
+        <div class="a6-leaf-b">
+          <div class="a6-ghost" data-art aria-hidden="true">60</div>
+          <div id="book"></div>
+        </div>
+      </div>
+    </div>
+    <div class="a6-set">
+      <p class="a6-s2-eb">День 60</p>
+      <h2 class="a6-h2" id="h2">Так выглядит ваша книга в&nbsp;последний день</h2>
+      <p class="a6-p2">Впишите имя и&nbsp;название: обложка и&nbsp;корешок меняются сразу. Потом выберите оформление на&nbsp;полке.</p>
+      <div class="a6-fields">
+        <label class="a6-fld"><span>Имя автора</span><input data-input="author" type="text" autocomplete="off" maxlength="60"></label>
+        <label class="a6-fld"><span>Название</span><input data-input="title" type="text" autocomplete="off" maxlength="80"></label>
+        <label class="a6-fld wide"><span>Подзаголовок</span><input data-input="subtitle" type="text" autocomplete="off" maxlength="80"></label>
+      </div>
+      <div class="a6-shh"><h3>Полка обложек</h3><p>Нажмите на обложку, и книга сверху сменит наряд</p></div>
+      <div class="a6-shelf" id="shelf"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="a6-ftr"><span>Бюро авторской книги</span><span>Концепция A6 «60 дней»</span></footer>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-a.js"></script>
+<script>
+(function () {
+  var B = window.Byuro, e = B.esc;
+
+  /* ---------- свои обложки ---------- */
+  var gridSvg = (function () {
+    var s = '<svg class="d-g" viewBox="0 0 100 60" data-art aria-hidden="true">';
+    for (var i = 0; i < 60; i++) {
+      var x = (i % 10) * 10 + 0.5, y = Math.floor(i / 10) * 10 + 0.5;
+      if (i === 59) s += '<rect x="' + x + '" y="' + y + '" width="9" height="9" fill="#16181b"/><text x="' + (x + 4.5) + '" y="' + (y + 6.3) + '" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="5" fill="#ff5a14">60</text>';
+      else s += '<rect x="' + x + '" y="' + y + '" width="9" height="9" fill="rgba(22,24,27,' + (0.05 + i / 60 * 0.22).toFixed(2) + ')" stroke="#16181b" stroke-width=".5"/>';
+    }
+    return s + '</svg>';
+  })();
+  var chartSvg = (function () {
+    var s = '<svg class="k-c" viewBox="0 0 100 40" data-art aria-hidden="true"><path d="M0 28 L10 26 L20 24 L30 22 L40 17 L50 15 L60 11 L70 9 L80 6 L90 4 L96 3 L96 30 L0 30 Z" fill="rgba(255,90,20,.18)"/>' +
+      '<path d="M0 28 L10 26 L20 24 L30 22 L40 17 L50 15 L60 11 L70 9 L80 6 L90 4 L96 3" fill="none" stroke="#ff5a14" stroke-width="1.2"/>' +
+      '<circle cx="96" cy="3" r="2.6" fill="#ff5a14"/><path d="M0 30 H100" stroke="#f4f3ee" stroke-width=".5"/>';
+    for (var i = 0; i < 60; i++) { var x = 0.8 + i * 1.66; s += '<path d="M' + x.toFixed(2) + ' 30 V' + (i % 5 === 4 ? 34 : 32) + '" stroke="#f4f3ee" stroke-width=".4"/>'; }
+    s += '<text x="0" y="39" font-family="Oswald" font-weight="500" font-size="4.6" fill="#f4f3ee">1</text><text x="100" y="39" text-anchor="end" font-family="Oswald" font-weight="500" font-size="4.6" fill="#ff5a14">60</text>';
+    return s + '</svg>';
+  })();
+
+  B.registerCovers('a6', [
+    { id: 'a6den', name: 'День 60', kind: 'броская', bg: '#ff5a14', ink: '#16181b', endpaper: '#16181b', board: '#ff5a14',
+      spine: { bg: '#16181b', color: '#ff5a14', font: '"Oswald", sans-serif', weight: 700, upper: true },
+      fonts: ['700 {} "Oswald"', '700 {} "Onest"', '500 {} "Onest"'],
+      render: function (v) {
+        return '<div class="d-top"><span>' + e(v.author) + '</span><span class="d-st">день 60</span></div>' + gridSvg +
+          '<div class="d-b"><div class="d-t" style="font-size:' + B.sz(v.title, 13, { chars: 18, font: '700 {} "Oswald"', box: 84, upper: true }) + '">' + B.hyph(v.title) + '</div>' +
+          (v.subtitle ? '<div class="d-s">' + e(v.subtitle) + '</div>' : '') + '</div><div class="d-ft"></div>';
+      } },
+    { id: 'a6shkala', name: 'Шкала', kind: 'броская', bg: '#16181b', ink: '#f4f3ee', endpaper: '#ff5a14', board: '#16181b',
+      spine: { bg: '#ff5a14', color: '#16181b', font: '"Onest", sans-serif', weight: 800 },
+      fonts: ['800 {} "Onest"', '600 {} "Onest"', '500 {} "Oswald"'],
+      render: function (v) {
+        return '<div class="k-au">' + e(v.author) + '</div><div class="k-b"><div class="k-t" style="font-size:' + B.sz(v.title, 12.5, { chars: 16, font: '800 {} "Onest"', box: 84 }) + '">' + B.hyph(v.title) + '</div>' +
+          (v.subtitle ? '<div class="k-s">' + e(v.subtitle) + '</div>' : '') + '</div>' + chartSvg;
+      } },
+    { id: 'a6shtamp', name: 'Штамп', kind: 'классика', bg: '#f1efe8', ink: '#16181b', endpaper: '#ff5a14', board: '#f1efe8',
+      spine: { bg: '#16181b', color: '#f1efe8', font: '"Literata", serif', weight: 600 },
+      fonts: ['600 {} "Literata"', '700 {} "Oswald"', '600 {} "Oswald"'],
+      render: function (v) {
+        return '<div class="p-au">' + e(v.author) + '</div><div class="p-b"><div class="p-t" style="font-size:' + B.sz(v.title, 10.5, { chars: 18, font: '600 {} "Literata"', box: 70 }) + '">' + B.hyph(v.title) + '</div>' +
+          (v.subtitle ? '<div class="p-s">' + e(v.subtitle) + '</div>' : '') + '</div><div class="p-st" data-art><span>выход</span><b>60</b><span>день</span></div>';
+      } }
+  ].concat(B.covers('a')));
+
+  B.init({ key: 'byuro-a6', set: 'a6', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a6den' } });
+  B.book(document.getElementById('book'), { tilt: true, rest: { ry: -26, rx: 10 } });
+  B.gallery(document.getElementById('shelf'), { set: 'a6' });
+
+  /* ---------- сцена сборки ---------- */
+  var W = 190, H = 269, G = 30, PAD = 10, STEP = 2, NS = 36, BT = 4, T = NS * STEP + 2 * BT, WH = T - 10;
+  var wd = document.getElementById('a6wd'), cam = document.getElementById('a6cam'), st = document.getElementById('a6st');
+  var SX = -(W + G / 2), SY = -H / 2;
+
+  function grp(cls, x, y, w, h, t, inner) {
+    return '<div class="a6-g ' + cls + '" style="transform:translate3d(' + x + 'px,' + y + 'px,0);--w:' + w + 'px;--h:' + h + 'px;--t:' + t + 'px">' + inner + '</div>';
+  }
+  function faces(inner) {
+    return '<div class="a6-f a6-fr"></div><div class="a6-f a6-fl">' + (inner && inner.left || '') + '</div><div class="a6-f a6-fb">' + (inner && inner.bottom || '') + '</div><div class="a6-f a6-fa"></div>';
+  }
+  var bw = 2 * (W + G / 2 + PAD), bh = H + 2 * PAD;
+  var html = '';
+  html += grp('a6-bx', -(W + G / 2 + PAD), -(H / 2 + PAD), bw, bh, WH, '<div class="a6-flr"></div>' + faces({ bottom: '<span class="a6-lab" id="a6lab"></span>' }));
+  html += grp('a6-pl', SX, SY, W, H, T, '<div class="a6-shd"></div><div id="a6sh"></div>' +
+    '<div class="a6-ov" id="a6ov"><div class="a6-lines" id="a6li"></div>' +
+    '<div class="a6-marks" id="a6mk"><svg viewBox="0 0 190 269" data-art aria-hidden="true" fill="none" stroke="#ff5a14" stroke-width="2" stroke-linecap="round"><path d="M18 52 q8 4 16 0 t16 0 t16 0 t16 0"/><ellipse cx="118" cy="82" rx="22" ry="9"/><path d="M18 110 h70 M96 108 l8 4"/><path d="M168 56 l6 6 m0 -6 l-6 6"/><path d="M178 120 q-10 8 -2 18"/><path d="M18 150 q10 -6 20 0 t20 0 t20 0"/><path d="M14 196 l8 -6 l-2 10"/></svg></div>' +
+    '<div class="a6-lay" id="a6ly"><svg viewBox="0 0 190 269" data-art aria-hidden="true" fill="none" stroke="#16181b" stroke-width=".8"><rect x="20" y="22" width="150" height="214" stroke="#ff5a14"/><path d="M95 22 V236" stroke-dasharray="3 3"/><path d="M20 38 H170"/><text x="95" y="256" text-anchor="middle" font-family="Oswald" font-size="11" fill="#16181b" stroke="none">12</text></svg></div></div>');
+  html += grp('a6-book a6-b1', SX, SY, W, H, T, faces({ left: '<span id="a6sp1"></span>' }) + '<div class="a6-f a6-ftop"><div class="cv" id="a6cv1"></div></div>');
+  html += grp('a6-book a6-b2', G / 2, SY, W, H, T, faces({ left: '<span id="a6sp2"></span>' }) + '<div class="a6-f a6-ftop"><div class="cv" id="a6cv2"></div></div>');
+  wd.innerHTML = html;
+
+  var sheets = [], shHost = document.getElementById('a6sh'), jx = [], jy = [], jr = [];
+  for (var i = 0; i < NS; i++) {
+    var s = document.createElement('div'); s.className = 'a6-sheet'; shHost.appendChild(s); sheets.push(s);
+    jx.push(Math.sin(i * 12.9898) * 6); jy.push(Math.cos(i * 7.233) * 6); jr.push(Math.sin(i * 4.1 + 1) * 3);
+  }
+  var gPl = wd.querySelector('.a6-pl'), gB1 = wd.querySelector('.a6-b1'), gB2 = wd.querySelector('.a6-b2'), gBx = wd.querySelector('.a6-bx');
+  [gPl, gB1, gB2, gBx].forEach(function (g) { g.style.setProperty('--w', (g === gBx ? bw : W) + 'px'); });
+  var ov = document.getElementById('a6ov'), li = document.getElementById('a6li'), mk = document.getElementById('a6mk'), ly = document.getElementById('a6ly');
+  sheets.forEach(function (s) { s.style.setProperty('--w', W + 'px'); s.style.setProperty('--h', H + 'px'); });
+  ov.style.setProperty('--w', W + 'px'); ov.style.setProperty('--h', H + 'px');
+
+  function ramp(d, a, b) { return Math.max(0, Math.min(1, (d - a) / (b - a))); }
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+  var scale = 1;
+  function fit() { scale = Math.min(st.clientWidth / 640, st.clientHeight / 440); }
+
+  var STAGES = [
+    { n: 'Встреча', a: 1, b: 5, o: 'лист' },
+    { n: 'Интервью', a: 6, b: 18, o: 'стопка листов' },
+    { n: 'Рукопись', a: 19, b: 32, o: 'стопка листов' },
+    { n: 'Правка автора', a: 33, b: 38, o: 'блок с пометками' },
+    { n: 'Макет', a: 39, b: 48, o: 'блок в вёрстке' },
+    { n: 'Печать', a: 49, b: 57, o: 'книга в обложке' },
+    { n: 'Тираж', a: 58, b: 60, o: 'коробка тиража' }
+  ];
+  function stageOf(d) { for (var i = 0; i < STAGES.length; i++) if (d <= STAGES[i].b) return STAGES[i]; return STAGES[STAGES.length - 1]; }
+
+  function apply(d) {
+    var nf = d <= 4 ? 1 : Math.min(NS, 1 + (d - 4) / 26 * (NS - 1));
+    var jit = d <= 30 ? 1 : 1 - ramp(d, 30, 42);
+    var b = ease(ramp(d, 48, 52)), x = ease(ramp(d, 56, 59));
+    var top = Math.min(NS - 1, Math.ceil(nf) - 1), tt = '';
+    for (var i = 0; i < NS; i++) {
+      var a = Math.max(0, Math.min(1, nf - i)), k = i === 0 ? 0 : jit;
+      var tr = 'translate3d(' + (jx[i] * k).toFixed(2) + 'px,' + (jy[i] * k).toFixed(2) + 'px,' + (i * STEP + (1 - a) * 46).toFixed(2) + 'px) rotateZ(' + (jr[i] * k).toFixed(2) + 'deg)';
+      sheets[i].style.transform = tr; sheets[i].style.opacity = a.toFixed(3);
+      if (i === top) tt = 'translate3d(' + (jx[i] * k).toFixed(2) + 'px,' + (jy[i] * k).toFixed(2) + 'px,' + (i * STEP + 0.8).toFixed(2) + 'px) rotateZ(' + (jr[i] * k).toFixed(2) + 'deg)';
+    }
+    ov.style.transform = tt;
+    li.style.clipPath = 'inset(0 0 ' + ((1 - ramp(d, 3, 32)) * 100).toFixed(1) + '% 0)';
+    mk.style.opacity = (ramp(d, 33, 35) * (1 - ramp(d, 46, 49))).toFixed(3);
+    ly.style.opacity = (ramp(d, 39, 41) * (1 - ramp(d, 47, 50))).toFixed(3);
+    gPl.style.opacity = (1 - b).toFixed(3); gPl.style.visibility = b >= 1 ? 'hidden' : 'visible';
+    gB1.style.opacity = b.toFixed(3); gB1.style.visibility = b > 0 ? 'visible' : 'hidden'; gB1.style.setProperty('--lift', ((1 - b) * 60).toFixed(1) + 'px');
+    gB2.style.opacity = x.toFixed(3); gB2.style.visibility = x > 0 ? 'visible' : 'hidden'; gB2.style.setProperty('--lift', ((1 - x) * 70).toFixed(1) + 'px');
+    gBx.style.opacity = x.toFixed(3); gBx.style.visibility = x > 0 ? 'visible' : 'hidden';
+    gBx.style.transform = 'translate3d(' + (-(W + G / 2 + PAD)) + 'px,' + (-(H / 2 + PAD)) + 'px,' + (-(1 - x) * 40).toFixed(1) + 'px)';
+    var k = scale * (1.5 - 0.5 * ease(ramp(d, 18, 58)));
+    wd.style.transform = 'translate3d(' + ((W / 2 + G / 2) * (1 - x)).toFixed(1) + 'px,0,0)';
+    cam.style.transform = 'scale(' + k.toFixed(3) + ') rotateX(50deg) rotateZ(-32deg)';
+  }
+
+  /* ---------- лента ---------- */
+  var rw = document.getElementById('a6rw'), rs = document.getElementById('a6rs'), trk = document.getElementById('a6trk'), inn = document.getElementById('a6in');
+  var cur = document.getElementById('a6cur'), fl = document.getElementById('a6fl');
+  var segEls = STAGES.map(function (s) {
+    var d = document.createElement('div'); d.className = 'a6-seg'; d.style.setProperty('--a', s.a); d.style.setProperty('--b', s.b);
+    d.textContent = s.n;
+    inn.appendChild(d); return d;
+  });
+  var chipHost = document.getElementById('a6chips');
+  var chipEls = STAGES.map(function (s) {
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'a6-chip'; c.textContent = s.n;
+    c.addEventListener('click', function () { stopDemo(); setD(s.a); });
+    chipHost.appendChild(c); return c;
+  });
+  var prog = document.createElement('div'); prog.className = 'a6-prog'; prog.setAttribute('data-art', ''); inn.appendChild(prog);
+  for (var q = 1; q <= 60; q++) {
+    var tk = document.createElement('i'); tk.className = 'a6-tk' + (q % 5 === 0 || q === 1 ? ' m' : ''); tk.style.setProperty('--d', q); tk.setAttribute('data-art', ''); inn.appendChild(tk);
+    if (q === 1 || q % 10 === 0) { var tn = document.createElement('span'); tn.className = 'a6-tn'; tn.style.setProperty('--d', q); tn.textContent = q; inn.appendChild(tn); }
+  }
+  var D = 60, dw = 16, px = 8, scrollMode = false, progFlag = false, demoOn = false;
+  var elD2 = document.getElementById('a6d2'), elSn = document.getElementById('a6sn'), elObj = document.getElementById('a6obj');
+
+  function place() { cur.style.left = (px + (D - 0.5) * dw - rs.scrollLeft).toFixed(1) + 'px'; }
+  function ui() {
+    var di = Math.round(D), s = stageOf(di);
+    elD2.textContent = di; fl.textContent = di; elSn.textContent = s.n; elObj.textContent = 'Объект: ' + (di <= 4 ? 'лист' : s.o);
+    cur.setAttribute('aria-valuenow', di); cur.setAttribute('aria-valuetext', 'День ' + di + ', ' + s.n);
+    segEls.forEach(function (el, i) { el.classList.toggle('on', STAGES[i] === s); });
+    chipEls.forEach(function (el, i) { el.classList.toggle('on', STAGES[i] === s); el.setAttribute('aria-pressed', STAGES[i] === s); });
+    prog.style.width = (D * dw) + 'px';
+    place();
+  }
+  function setD(d, fromScroll) {
+    D = Math.max(1, Math.min(60, d));
+    apply(D); ui();
+    if (scrollMode && !fromScroll) {
+      var target = Math.round(px + (D - 0.5) * dw - rs.clientWidth / 2);
+      if (Math.round(rs.scrollLeft) !== target) { progFlag = true; rs.scrollLeft = target; setTimeout(function () { progFlag = false; }, 80); }
+    }
+  }
+  function layout() {
+    var cw = rs.clientWidth, f = Math.floor((cw - 16) / 60);
+    if (f >= 18) { dw = Math.min(f, 24); px = Math.max(8, (cw - dw * 60) / 2); scrollMode = false; }
+    else { dw = 20; px = cw / 2; scrollMode = true; }
+    trk.style.setProperty('--dw', dw + 'px'); trk.style.setProperty('--px', px + 'px');
+    rw.classList.toggle('is-fit', !scrollMode); rw.parentNode.classList.toggle('is-scroll', scrollMode);
+    fit(); setD(D);
+  }
+  window.addEventListener('resize', layout);
+  rs.addEventListener('scroll', function () {
+    if (progFlag) { progFlag = false; place(); return; }
+    if (!scrollMode) return;
+    var d = (rs.scrollLeft + rs.clientWidth / 2 - px) / dw + 0.5;
+    setD(d, true);
+  }, { passive: true });
+
+  /* перетаскивание: маркер и лента мышью; пальцем лента едет сама */
+  var drag = null;
+  function dayAt(clientX) { var r = rs.getBoundingClientRect(); return (clientX - r.left - px + rs.scrollLeft) / dw + 0.5; }
+  rw.addEventListener('pointerdown', function (ev) {
+    stopDemo();
+    if (!scrollMode) { drag = { fit: true }; rw.setPointerCapture(ev.pointerId); setD(dayAt(ev.clientX)); ev.preventDefault(); }
+    else if (ev.pointerType === 'mouse') { drag = { x: ev.clientX, s: rs.scrollLeft }; rw.setPointerCapture(ev.pointerId); ev.preventDefault(); }
+  });
+  rw.addEventListener('pointermove', function (ev) {
+    if (!drag) return;
+    if (drag.fit) setD(dayAt(ev.clientX)); else rs.scrollLeft = drag.s - (ev.clientX - drag.x);
+  });
+  function endDrag() { drag = null; }
+  rw.addEventListener('pointerup', endDrag); rw.addEventListener('pointercancel', endDrag);
+  cur.addEventListener('keydown', function (ev) {
+    var m = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[ev.key];
+    stopDemo();
+    if (m) { setD(Math.round(D) + m); ev.preventDefault(); }
+    else if (ev.key === 'Home') { setD(1); ev.preventDefault(); }
+    else if (ev.key === 'End') { setD(60); ev.preventDefault(); }
+  });
+  st.addEventListener('pointerdown', stopDemo, { passive: true });
+  st.addEventListener('touchstart', stopDemo, { passive: true });
+  rw.addEventListener('wheel', stopDemo, { passive: true });
+
+  /* авто-показ: один раз, 1,8 секунды, любое касание ленты или сцены останавливает навсегда */
+  var raf = 0;
+  function stopDemo() { if (demoOn) { demoOn = false; cancelAnimationFrame(raf); } }
+  function demo() {
+    if (B.reducedMotion) return;
+    demoOn = true;
+    var t0 = 0, dur = 1800;
+    setD(1);
+    function step(ts) {
+      if (!demoOn) return;
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      setD(1 + 59 * ease(p));
+      if (p < 1) raf = requestAnimationFrame(step); else demoOn = false;
+    }
+    setTimeout(function () { if (demoOn) raf = requestAnimationFrame(step); }, 200);
+  }
+
+  /* подписи и содержимое, зависящее от книги */
+  var lab = document.getElementById('a6lab'), cv1 = document.getElementById('a6cv1'), cv2 = document.getElementById('a6cv2');
+  B.on(function (v) {
+    var t = B.cover(cv1, v.cover, v); B.cover(cv2, v.cover, v);
+    var sp = t.spine || {};
+    [gB1, gB2].forEach(function (g) {
+      g.style.setProperty('--board', t.board || t.bg || '#333');
+      g.style.setProperty('--sbg', sp.bg || t.bg || '#333');
+      g.style.setProperty('--sink', sp.color || t.ink || '#fff');
+    });
+    [document.getElementById('a6sp1'), document.getElementById('a6sp2')].forEach(function (s) {
+      s.style.fontFamily = sp.font || 'inherit'; s.style.fontWeight = sp.weight || 600; s.textContent = v.author + ' · ' + v.title;
+    });
+    lab.textContent = v.author + ': ' + v.title;
+  });
+
+  layout();
+  setD(60);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setD(D); });
+  demo();
+})();
+</script>
+</body>
+</html>

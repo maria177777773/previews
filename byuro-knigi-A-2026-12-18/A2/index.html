@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги · концепция A2 «Монограф»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root { --ink: #0a0a0a; --mute: #4d4d4d; --ac: #ff4d00; --rule: #0a0a0a; --gut: 20px; --pad: 40px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; overflow-x: clip; font-family: "Inter", sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); background: #fff; }
+a { color: inherit; }
+.a2-wrap { position: relative; max-width: 1440px; margin: 0 auto; padding: 0 var(--pad); }
+/* направляющие 12 колонок: только рисунок */
+.a2-cols { position: absolute; inset: 0 var(--pad); pointer-events: none; background-image: repeating-linear-gradient(90deg, rgba(10,10,10,.09) 0 1px, transparent 1px calc((100% + var(--gut)) / 12)); }
+
+/* ---------- шапка ---------- */
+.a2-hdr { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 22px 0 18px; border-bottom: 4px solid var(--ink); }
+.a2-brand { font-family: "Onest", sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.01em; text-decoration: none; }
+.a2-nav { font-size: 16px; font-weight: 500; text-decoration: none; border-bottom: 2px solid var(--ink); padding-bottom: 1px; }
+.a2-nav:hover { border-color: var(--ac); }
+
+/* ---------- экран 1 ---------- */
+.a2-hero { position: relative; padding-bottom: 56px; }
+.a2-h1 { position: relative; margin: 0; padding-top: 18px; font-family: "Onest", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; line-height: .86; }
+.a2-ln { display: block; padding-top: .04em; white-space: nowrap; }
+.a2-lt { display: inline-block; white-space: nowrap; font-size: clamp(44px, 13.4vw, 190px); line-height: .86; }
+.a2-ln:nth-child(2) { color: var(--ac); padding-top: .16em; }
+@keyframes a2set { from { clip-path: inset(-12% 100% -12% 0); } to { clip-path: inset(-12% -2% -12% 0); } }
+.a2-ln { animation: a2set .9s cubic-bezier(.7, 0, .2, 1) both; }
+.a2-ln:nth-child(2) { animation-delay: .35s; }
+@media (prefers-reduced-motion: reduce) { .a2-ln { animation: none; } }
+
+.a2-low { position: relative; margin-top: 28px; padding-top: 22px; border-top: 4px solid var(--ink); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; }
+.a2-lede-c { grid-column: 1 / span 4; }
+.a2-lede { margin: 0; font-size: 20px; line-height: 1.45; font-weight: 500; }
+.a2-use { margin: 14px 0 0; font-size: 16px; color: var(--mute); }
+.a2-cta { margin-top: 24px; }
+.a2-btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 64px; padding: 0 30px; font-family: "Onest", sans-serif; font-weight: 700; font-size: 19px; text-decoration: none; background: var(--ink); color: #fff; border: 0; border-radius: 0; cursor: pointer; transition: background .2s, color .2s; }
+.a2-btn svg { width: 22px; height: 22px; flex: none; }
+.a2-btn:hover { background: var(--ac); color: var(--ink); }
+.a2-btn:focus-visible { outline: 3px solid var(--ac); outline-offset: 3px; }
+
+.a2-facts { grid-column: 5 / span 5; margin: 0; padding: 0; }
+.a2-f { display: grid; grid-template-columns: 300px minmax(0, 1fr); align-items: baseline; column-gap: var(--gut); padding: 10px 0 12px; border-top: 1px solid var(--ink); }
+.a2-f:first-child { border-top: 0; padding-top: 0; }
+.a2-fn { font-family: "Onest", sans-serif; font-weight: 800; font-size: 52px; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.a2-fn small { font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.a2-ft { font-size: 16px; line-height: 1.35; color: var(--mute); }
+
+.a2-bookc { grid-column: 10 / span 3; justify-self: end; width: 100%; max-width: 260px; }
+.a2-box { position: relative; padding: 14px 22px 4px; }
+.a2-box .bk-stage { --bk-w: 170px; }
+.a2-cm { position: absolute; width: 16px; height: 16px; border-color: var(--ink); border-style: solid; border-width: 0; }
+.a2-cm.tl { left: 0; top: 0; border-left-width: 1px; border-top-width: 1px; }
+.a2-cm.tr { right: 0; top: 0; border-right-width: 1px; border-top-width: 1px; }
+.a2-cm.bl { left: 0; bottom: 0; border-left-width: 1px; border-bottom-width: 1px; }
+.a2-cm.br { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
+.a2-cap { margin: 10px 0 0; font-size: 13px; line-height: 1.35; color: var(--mute); }
+
+/* ---------- экран 2 ---------- */
+.a2-s2 { position: relative; padding: 0 0 96px; border-top: 4px solid var(--ink); background: #fff; }
+.a2-s2-top { position: relative; padding: 22px 0 28px; }
+.a2-kick { margin: 0 0 6px; font-family: "Onest", sans-serif; font-weight: 700; font-size: 16px; }
+.a2-giant { margin: 0; font-weight: 400; }
+.a2-gk { display: block; font-family: "Onest", sans-serif; font-weight: 700; font-size: 24px; line-height: 1.2; margin-bottom: 4px; }
+.a2-gnw { display: block; overflow: hidden; padding-top: .02em; }
+.a2-gn { display: inline-block; font-family: "Onest", sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: -.035em; line-height: .9; color: var(--ac); white-space: nowrap; font-size: 90px; }
+.a2-gn.is-wrap { white-space: normal; overflow-wrap: anywhere; }
+
+.a2-grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); align-items: start; border-top: 1px solid var(--ink); padding-top: 28px; }
+.a2-left { grid-column: 1 / span 5; min-width: 0; position: sticky; top: 20px; }
+.a2-left .bk-stage { --bk-w: 330px; }
+.a2-left .bk-ctl { max-width: 440px; margin-left: 0; margin-right: auto; }
+.a2-left .bk-ctl button { border-radius: 0; border-width: 2px; border-color: var(--ink); font-weight: 600; color: var(--ink); }
+.a2-left .bk-ctl button:hover { background: var(--ac); }
+.a2-right { grid-column: 6 / span 7; min-width: 0; }
+
+.a2-form { margin: 0; padding: 0; }
+.a2-fld { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: end; column-gap: 16px; padding: 12px 0 8px; border-top: 1px solid var(--ink); }
+.a2-fld:first-child { border-top: 0; padding-top: 0; }
+.a2-fno { font-family: "Onest", sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; padding-bottom: 8px; }
+.a2-fb { display: block; min-width: 0; }
+.a2-fl { display: block; font-size: 14px; font-weight: 600; color: var(--mute); margin-bottom: 2px; }
+.a2-fin { width: 100%; min-width: 0; font-family: "Onest", sans-serif; font-weight: 700; font-size: 26px; line-height: 1.2; letter-spacing: -.015em; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 4px 0 8px; }
+.a2-fin:focus { outline: none; border-bottom-color: var(--ac); box-shadow: 0 2px 0 var(--ac); }
+.a2-fin::placeholder { color: #8c8c8c; font-weight: 500; }
+
+.a2-shelf-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--gut); align-items: baseline; margin: 40px 0 18px; padding-top: 14px; border-top: 4px solid var(--ink); }
+.a2-shelf-h h3 { margin: 0; font-family: "Onest", sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; }
+.a2-shelf-h p { margin: 0; font-size: 16px; color: var(--mute); }
+.a2-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; }
+.a2-shelf .by-thumb-n { font-size: 14px; font-weight: 600; }
+.a2-shelf .by-thumb[aria-pressed="true"] .by-thumb-c { outline: 4px solid var(--ac); outline-offset: 3px; }
+.a2-shelf .by-thumb[aria-pressed="true"] .by-thumb-n { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--ac); text-underline-offset: 4px; }
+
+.a2-foot { border-top: 4px solid var(--ink); padding: 18px 0 28px; font-size: 14px; }
+.a2-foot-in { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.a2-foot b { font-family: "Onest", sans-serif; font-weight: 800; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1100px) {
+  :root { --pad: 28px; }
+  .a2-lede-c { grid-column: 1 / span 12; max-width: 640px; }
+  .a2-facts { grid-column: 1 / span 12; margin-top: 28px; }
+  .a2-bookc { grid-column: 1 / span 12; justify-self: start; max-width: 300px; margin-top: 28px; }
+  .a2-grid { display: block; }
+  .a2-left { position: static; margin-bottom: 36px; }
+  .a2-left .bk-stage { --bk-w: 280px; }
+  .a2-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 760px) {
+  :root { --pad: 16px; --gut: 12px; }
+  .a2-hdr { padding: 14px 0 12px; border-bottom-width: 3px; }
+  .a2-brand { font-size: 17px; white-space: nowrap; }
+  .a2-nav { font-size: 14px; white-space: nowrap; }
+  .a2-h1 { padding-top: 12px; }
+  .a2-lt { font-size: clamp(30px, 14vw, 90px); }
+  .a2-hero { padding-bottom: 28px; }
+  .a2-low { display: flex; flex-direction: column; gap: 18px; margin-top: 16px; padding-top: 14px; border-top-width: 3px; }
+  .a2-lede { font-size: 17px; }
+  .a2-use { margin-top: 8px; font-size: 14px; }
+  .a2-cta { margin-top: 14px; }
+  .a2-btn { width: 100%; min-height: 56px; }
+  .a2-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .a2-f { display: block; border-top: 1px solid var(--ink); padding: 8px 0 0; }
+  .a2-f:first-child { padding-top: 8px; border-top: 1px solid var(--ink); }
+  .a2-f:last-child { grid-column: 1 / -1; }
+  .a2-fn { font-size: 40px; }
+  .a2-fn small { font-size: 20px; }
+  .a2-ft { font-size: 13px; margin-top: 4px; }
+  .a2-bookc { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; max-width: none; margin-top: 0; justify-self: stretch; }
+  .a2-box { padding: 10px 12px 2px; }
+  .a2-box .bk-stage { --bk-w: 84px; }
+  .a2-cap { margin: 0; font-size: 13px; }
+  .a2-s2-top { padding: 14px 0 14px; }
+  .a2-gk { font-size: 17px; }
+  .a2-kick { font-size: 14px; }
+  .a2-grid { display: flex; flex-direction: column; padding-top: 0; border-top: 0; }
+  .a2-grid { align-items: stretch; }
+  .a2-grid > * { min-width: 0; }
+  .a2-left { order: -1; position: sticky; top: 0; z-index: 4; background: #fff; margin: 0 calc(var(--pad) * -1) 12px; padding: 6px var(--pad) 8px; border-bottom: 3px solid var(--ink); }
+  .a2-left .bk-stage { --bk-w: 122px; }
+  .a2-left .bk-ctl { margin-top: 6px; gap: 10px; max-width: none; }
+  .a2-left .bk-ctl button { min-height: 44px; font-size: 14px; }
+  .a2-fld { grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; padding: 8px 0 4px; }
+  .a2-fno { font-size: 20px; padding-bottom: 6px; }
+  .a2-fl { font-size: 13px; }
+  .a2-fin { font-size: 20px; padding: 2px 0 6px; }
+  .a2-shelf-h { display: block; margin: 22px 0 12px; }
+  .a2-shelf-h h3 { font-size: 22px; }
+  .a2-shelf-h p { font-size: 14px; margin-top: 4px; }
+  .a2-shelf { display: flex; overflow-x: auto; gap: 14px; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
+  .a2-shelf .by-thumb { flex: 0 0 108px; scroll-snap-align: start; }
+  .a2-s2 { padding-bottom: 40px; }
+  .a2-foot { padding: 14px 0 22px; }
+}
+
+/* ---------- свои шаблоны обложек (цвет: чёрный и #ff4d00) ---------- */
+/* 1. Модуль: бумага, акцентный квадрат, название строками во всю ширину */
+.cv-a2modul { background: #f4f2ee; color: #0a0a0a; font-family: "Onest", sans-serif; }
+.cv-a2modul .a2m-sq { position: absolute; right: 8cqw; top: 8cqw; width: 22cqw; height: 22cqw; background: #ff4d00; }
+.cv-a2modul .a2m-r { position: absolute; left: 8cqw; right: 8cqw; top: 36cqw; height: .8cqw; background: #0a0a0a; }
+.cv-a2modul .a { position: absolute; left: 8cqw; top: 8cqw; width: 56cqw; font-family: "Inter", sans-serif; font-size: 4.6cqw; font-weight: 600; line-height: 1.2; }
+.cv-a2modul .t { position: absolute; left: 8cqw; right: 8cqw; bottom: 19cqw; font-weight: 800; text-transform: uppercase; letter-spacing: -.025em; }
+.cv-a2modul .t span { display: block; line-height: .9; white-space: nowrap; }
+.cv-a2modul .s { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; font-family: "Inter", sans-serif; font-size: 4.4cqw; font-weight: 500; line-height: 1.25; }
+/* 2. Сетка: акцентный фон, видимая модульная сетка */
+.cv-a2setka { background: #ff4d00; color: #0a0a0a; font-family: "Onest", sans-serif; }
+.cv-a2setka .a2s-g { position: absolute; inset: 0; background-image: repeating-linear-gradient(90deg, rgba(10,10,10,.34) 0 .4cqw, transparent .4cqw 21cqw), repeating-linear-gradient(0deg, rgba(10,10,10,.34) 0 .4cqw, transparent .4cqw 21cqw); background-position: 8cqw 8cqw; }
+.cv-a2setka .a2s-b { position: absolute; left: 8cqw; top: 8cqw; width: 21cqw; height: 4cqw; background: #0a0a0a; }
+.cv-a2setka .t { position: absolute; left: 8cqw; right: 8cqw; top: 29cqw; font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .95; }
+.cv-a2setka .f { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; display: flex; flex-direction: column; gap: 2.4cqw; font-family: "Inter", sans-serif; line-height: 1.2; }
+.cv-a2setka .a { font-size: 4.8cqw; font-weight: 700; }
+.cv-a2setka .s { font-size: 4.4cqw; font-weight: 500; line-height: 1.25; }
+/* 3. Колонка: название стоит по вертикали, справа акцентная полоса */
+.cv-a2kolonka { background: #fff; color: #0a0a0a; font-family: "Onest", sans-serif; }
+.cv-a2kolonka .a2k-st { position: absolute; right: 0; top: 0; bottom: 0; width: 26cqw; background: #ff4d00; }
+.cv-a2kolonka .t { position: absolute; left: 8cqw; top: 8cqw; width: 62cqw; height: 125cqw; writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 800; text-transform: uppercase; letter-spacing: -.03em; line-height: .94; overflow: hidden; }
+.cv-a2kolonka .a, .cv-a2kolonka .s { position: absolute; bottom: 8cqw; max-height: 125cqw; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; font-family: "Inter", sans-serif; line-height: 1.1; }
+.cv-a2kolonka .a { left: 78cqw; font-size: 5.6cqw; font-weight: 700; }
+.cv-a2kolonka .s { left: 89cqw; font-size: 4.4cqw; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="a2-wrap">
+    <div class="a2-cols" data-art aria-hidden="true"></div>
+    <div class="a2-hdr">
+      <a class="a2-brand" href="#top">Бюро авторской книги</a>
+      <a class="a2-nav" href="#kniga">Примерка</a>
+    </div>
+
+    <div class="a2-hero">
+      <h1 class="a2-h1" aria-label="Вы говорите. Мы издаём."><span class="a2-ln" aria-hidden="true"><span class="a2-lt">Вы говорите.</span></span><span class="a2-ln" aria-hidden="true"><span class="a2-lt">Мы издаём.</span></span></h1>
+
+      <div class="a2-low">
+        <div class="a2-lede-c">
+          <p class="a2-lede">Вы рассказываете, мы пишем, редактируем и печатаем. В итоге у вас изданная книга, в которой вы узнаёте себя.</p>
+          <p class="a2-use">Например, на встрече с клиентом вы кладёте на стол свою книгу, а не презентацию.</p>
+          <div class="a2-cta"><a class="a2-btn" href="#kniga">Увидеть свою книгу<svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" data-art><path d="M11 2 V19 M4 12 L11 19 L18 12"/></svg></a></div>
+        </div>
+
+        <div class="a2-facts">
+          <div class="a2-f"><div class="a2-fn">60&nbsp;<small>дней</small></div><div class="a2-ft">от первой встречи до тиража</div></div>
+          <div class="a2-f"><div class="a2-fn">10&nbsp;<small>часов</small></div><div class="a2-ft">ваших интервью, не больше</div></div>
+          <div class="a2-f"><div class="a2-fn"><small>от</small>&nbsp;399&nbsp;000&nbsp;<small>₽</small></div><div class="a2-ft">книга и тираж под ключ</div></div>
+        </div>
+
+        <div class="a2-bookc">
+          <div class="a2-box">
+            <span class="a2-cm tl" data-art></span><span class="a2-cm tr" data-art></span><span class="a2-cm bl" data-art></span><span class="a2-cm br" data-art></span>
+            <div id="book1"></div>
+          </div>
+          <p class="a2-cap">Образец: Мария Варламова, «Хочу увидеть, как это сделано»</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="a2-s2" id="kniga">
+  <div class="a2-wrap">
+    <div class="a2-cols" data-art aria-hidden="true"></div>
+    <div class="a2-s2-top">
+      <p class="a2-kick">02 · Примерка</p>
+      <h2 class="a2-giant"><span class="a2-gk">Книга выходит под именем</span><span class="a2-gnw"><span class="a2-gn" data-bind="author"></span></span></h2>
+    </div>
+
+    <div class="a2-grid">
+      <div class="a2-left">
+        <div id="book2"></div>
+      </div>
+
+      <div class="a2-right">
+        <form class="a2-form" onsubmit="return false" aria-label="Имя и название">
+          <div class="a2-fld"><span class="a2-fno" data-art aria-hidden="true">2.1</span><label class="a2-fb"><span class="a2-fl">Имя автора</span><input class="a2-fin" data-input="author" autocomplete="name" placeholder="Ваше имя"></label></div>
+          <div class="a2-fld"><span class="a2-fno" data-art aria-hidden="true">2.2</span><label class="a2-fb"><span class="a2-fl">Название</span><input class="a2-fin" data-input="title" placeholder="Название книги"></label></div>
+          <div class="a2-fld"><span class="a2-fno" data-art aria-hidden="true">2.3</span><label class="a2-fb"><span class="a2-fl">Подзаголовок</span><input class="a2-fin" data-input="subtitle" placeholder="Можно оставить пустым"></label></div>
+        </form>
+
+        <div class="a2-shelf-h"><h3>Какие книги мы делаем</h3><p>Восемь обложек. Ваше имя и название уже стоят на каждой, нажмите на любую.</p></div>
+        <div class="a2-shelf" id="shelf"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="a2-foot">
+  <div class="a2-wrap a2-foot-in"><b>Бюро авторской книги</b><span>Концепция A2 «Монограф»</span></div>
+</footer>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-a.js"></script>
+<script>
+(function () {
+  var B = window.Byuro, e = B.esc, F = '800 {} "Onest"';
+  /* Свои шаблоны A2. Регистрировать строго ДО B.init. */
+  var mine = [
+    {
+      id: 'a2modul', name: 'Модуль', kind: 'смелая',
+      bg: '#f4f2ee', ink: '#0a0a0a', endpaper: '#ff4d00', board: '#f4f2ee',
+      spine: { bg: '#0a0a0a', color: '#ffffff', font: '"Onest", sans-serif', weight: 800, upper: true },
+      fonts: [F, '600 {} "Inter"', '500 {} "Inter"'],
+      render: function (v) {
+        var r = B.fitLines(B.lines(v.title.toUpperCase(), 6, 14), F, 82, 60, 0.9, 20);
+        return '<div class="a2m-sq"></div><div class="a2m-r"></div><div class="a">' + e(v.author) + '</div><div class="t">' +
+          r.map(function (x) { return '<span style="font-size:' + x.f.toFixed(2) + 'cqw">' + e(x.t) + '</span>'; }).join('') + '</div>' +
+          (v.subtitle ? '<div class="s">' + e(v.subtitle) + '</div>' : '');
+      }
+    },
+    {
+      id: 'a2setka', name: 'Сетка', kind: 'смелая',
+      bg: '#ff4d00', ink: '#0a0a0a', endpaper: '#0a0a0a', board: '#ff4d00',
+      spine: { bg: '#0a0a0a', color: '#ff4d00', font: '"Onest", sans-serif', weight: 800, upper: true },
+      fonts: [F, '700 {} "Inter"', '500 {} "Inter"'],
+      render: function (v) {
+        return '<div class="a2s-g"></div><div class="a2s-b"></div>' +
+          '<div class="t" style="font-size:' + B.sz(v.title, 14, { chars: 12, upper: true, font: F, box: 84 }) + '">' + B.hyph(v.title) + '</div>' +
+          '<div class="f">' + (v.subtitle ? '<div class="s">' + e(v.subtitle) + '</div>' : '') + '<div class="a">' + e(v.author) + '</div></div>';
+      }
+    },
+    {
+      id: 'a2kolonka', name: 'Колонка', kind: 'смелая',
+      bg: '#ffffff', ink: '#0a0a0a', endpaper: '#ff4d00', board: '#ffffff',
+      spine: { bg: '#ff4d00', color: '#0a0a0a', font: '"Onest", sans-serif', weight: 800, upper: true },
+      fonts: [F, '700 {} "Inter"', '500 {} "Inter"'],
+      render: function (v) {
+        return '<div class="a2k-st"></div>' +
+          '<div class="t" style="font-size:' + B.sz(v.title, 22, { chars: 13, upper: true, font: F, box: 118 }) + '">' + B.hyph(v.title) + '</div>' +
+          '<div class="a" style="font-size:' + B.sz(v.author, 5.6, { chars: 20, min: 3.4 }) + '">' + e(v.author) + '</div>' +
+          (v.subtitle ? '<div class="s">' + e(v.subtitle) + '</div>' : '');
+      }
+    }
+  ];
+  var keep = ['plakat', 'popolam', 'antikva', 'tkan', 'tisnenie'];
+  B.registerCovers('a2', mine.concat(B.covers('a').filter(function (t) { return keep.indexOf(t.id) > -1; })));
+  B.init({ key: 'byuro-a2', set: 'a2', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a2modul' } });
+
+  /* экран 1: маленькая книга, один точный поворот: сначала анфас, потом на место */
+  B.book(document.getElementById('book1'), { tilt: true, controls: false, rest: { ry: -26, rx: 10 }, demoSeq: [[500, 0, 0], [1700, -26, 10]], label: 'Книга-образец. Нажмите, чтобы раскрыть.' });
+  /* экран 2: живая книга */
+  B.book(document.getElementById('book2'), { tilt: true, rest: { ry: -24, rx: 9 } });
+  B.gallery(document.getElementById('shelf'), { set: 'a2' });
+
+  /* набор во всю ширину: кегль подгоняется под ширину контейнера */
+  function fitOne(el, box, minPx, maxPx) {
+    el.classList.remove('is-wrap');
+    el.style.fontSize = '100px';
+    var w = el.getBoundingClientRect().width || 1;
+    var s = 100 * box.clientWidth / w * 0.995;
+    if (s < minPx) { s = minPx; el.classList.add('is-wrap'); }
+    el.style.fontSize = Math.min(s, maxPx).toFixed(2) + 'px';
+  }
+  function fitAll() {
+    document.querySelectorAll('.a2-ln').forEach(function (ln) { fitOne(ln.firstChild, ln, 20, 400); });
+    var g = document.querySelector('.a2-gn');
+    fitOne(g, g.parentNode, window.innerWidth < 761 ? 26 : 40, 220);
+  }
+  B.on(function () { fitAll(); });
+  window.addEventListener('resize', fitAll);
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('800 100px "Onest"', 'ВЫГОВОРИТЕМЫИЗДАЁМ').then(function () { return document.fonts.ready; }).then(fitAll);
+  }
+})();
+</script>
+</body>
+</html>

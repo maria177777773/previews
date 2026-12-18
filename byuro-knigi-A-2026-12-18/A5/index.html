@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги · концепция A5 «Автограф на форзаце»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root {
+  --wine: #5a1a28; --wine2: #3b0f1a; --cream: #f3e6cf; --paper: #f6efdf; --paper2: #ebe1cc;
+  --ink: #241d19; --ink2: #5b4f45; --pen: #1f2d5c; --gold: #c9a24f; --desk: #1d1411;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; overflow-x: clip; font-family: "Golos Text", sans-serif; font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--desk); }
+a { color: inherit; }
+.a5-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- экран 1: раскрытый форзац ---------- */
+.a5-hero {
+  position: relative; overflow: hidden; padding-bottom: 84px;
+  background:
+    radial-gradient(1100px 620px at 50% 36%, rgba(255, 214, 150, .20), rgba(255, 214, 150, 0) 70%),
+    radial-gradient(800px 500px at 100% 100%, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 70%),
+    linear-gradient(180deg, #2a1c17, var(--desk));
+}
+.a5-top { position: relative; z-index: 5; max-width: 1320px; margin: 0 auto; padding: 22px 40px 0; }
+.a5-brand { font-family: "Alice", serif; font-size: 22px; color: var(--cream); text-decoration: none; letter-spacing: .01em; }
+.a5-stage { position: relative; max-width: 1320px; margin: 0 auto; padding: 22px 40px 0; }
+.a5-spread {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  perspective: 2200px; box-shadow: 0 50px 80px -30px rgba(0, 0, 0, .75), 0 14px 24px -10px rgba(0, 0, 0, .5);
+  border-radius: 6px;
+}
+.a5-spread::after { /* корешковая тень в развороте */
+  content: ""; position: absolute; z-index: 4; top: 0; bottom: 0; left: 50%; width: 90px; margin-left: -45px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.28) 46%, rgba(0,0,0,.34) 50%, rgba(0,0,0,.14) 56%, rgba(0,0,0,0));
+}
+
+/* левая сторона: цветной форзац */
+.a5-left {
+  position: relative; z-index: 1; color: var(--cream); padding: 52px 72px 52px 60px; border-radius: 6px 0 0 6px;
+  background-color: var(--wine);
+  background-image:
+    radial-gradient(900px 600px at 30% 20%, rgba(255, 170, 150, .16), rgba(255, 170, 150, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 2 L34 18 L18 34 L2 18Z' fill='none' stroke='%23f3e6cf' stroke-opacity='.13' stroke-width='1'/%3E%3Cpath d='M18 10 L26 18 L18 26 L10 18Z' fill='none' stroke='%23f3e6cf' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: auto, 36px 36px;
+}
+.a5-left::before { /* бумажная фактура */
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; mix-blend-mode: multiply; opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .3 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.a5-left > * { position: relative; }
+.a5-kicker { margin: 0 0 18px; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: #e7cfa6; }
+h1 { font-family: "Alice", serif; font-weight: 400; font-size: 58px; line-height: 1.06; letter-spacing: -.005em; margin: 0; text-wrap: balance; }
+.a5-lede { margin: 24px 0 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: #f6ead6; text-wrap: pretty; }
+.a5-lede b { font-weight: 600; white-space: nowrap; }
+.a5-facts { margin: 30px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 8px 40px; }
+.a5-facts li { padding-top: 12px; border-top: 1px solid rgba(243, 230, 207, .45); }
+.a5-fn { font-family: "Alice", serif; font-size: 34px; line-height: 1.1; white-space: nowrap; }
+.a5-fn small { font-size: 18px; }
+.a5-ft { margin-top: 4px; font-size: 14px; line-height: 1.35; color: #e7cfa6; }
+.a5-use { margin: 26px 0 0; max-width: 540px; font-size: 16px; line-height: 1.5; color: #f1e2c6; }
+.a5-use b { font-weight: 600; }
+.a5-cta { margin-top: 28px; }
+.a5-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 34px;
+  font: inherit; font-size: 18px; font-weight: 500; text-decoration: none; cursor: pointer;
+  background: var(--cream); color: var(--wine2); border: 0; border-radius: 2px; box-shadow: 0 6px 0 -2px rgba(0,0,0,.25);
+}
+.a5-btn:hover { background: #fff3da; }
+.a5-btn:focus-visible { outline: 3px solid #f3d58f; outline-offset: 3px; }
+
+/* правая сторона: титул с рукописью */
+.a5-right {
+  position: relative; z-index: 1; padding: 52px 64px 44px 84px; border-radius: 0 6px 6px 0; color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(90deg, rgba(60, 30, 10, .16), rgba(60, 30, 10, 0) 9%),
+    radial-gradient(700px 500px at 60% 40%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  transform-origin: left center;
+  animation: a5open 1.1s cubic-bezier(.2, .7, .2, 1) both;
+  display: flex; flex-direction: column; min-height: 100%;
+}
+.a5-edge { position: absolute; z-index: 2; top: 6px; bottom: 6px; right: -9px; width: 9px; border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(180deg, #efe6d2 0 2px, #cfc3a8 2px 3px); box-shadow: 2px 3px 6px rgba(0,0,0,.35); }
+.a5-tp-t { font-family: "Alice", serif; font-size: 26px; line-height: 1.2; text-align: center; margin: 4px 0 0; text-wrap: balance; overflow-wrap: anywhere; hyphens: manual; }
+.a5-tp-s { margin: 8px 0 0; text-align: center; font-size: 15px; color: var(--ink2); }
+.a5-orn { display: block; width: 120px; height: 14px; margin: 18px auto 0; }
+.a5-ink { color: var(--pen); font-family: "Caveat", cursive; font-weight: 600; text-shadow: 0 0 1px rgba(31, 45, 92, .35); }
+.a5-ded { margin: auto 0 0; padding-top: 28px; font-size: 50px; line-height: 1.12; text-align: center; transform: rotate(-2.2deg); overflow-wrap: anywhere; }
+.a5-sig { margin: 14px 0 0; text-align: right; }
+.a5-sig-n { display: inline-block; max-width: 100%; font-size: 52px; line-height: 1.05; transform: rotate(-3deg); transform-origin: right bottom; overflow-wrap: anywhere; }
+.a5-flo { display: block; width: 62%; margin: -2px 0 0 auto; height: 40px; overflow: visible; }
+.a5-flo path { fill: none; stroke: var(--pen); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: a5draw .8s ease-out 2.1s forwards; }
+.a5-cap { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid rgba(36, 29, 25, .22); font-size: 14px; line-height: 1.4; color: var(--ink2); text-align: center; }
+.a5-w { display: inline-block; white-space: nowrap; }
+.a5-c { display: inline-block; clip-path: inset(-30% 100% -30% -5%); animation: a5ch .16s linear calc(.5s + var(--i) * 26ms) both; }
+.a5-ink.a5-s .a5-c { animation-delay: calc(1.5s + var(--i) * 34ms); }
+.a5-pend .a5-c, .a5-pend .a5-flo path { animation-play-state: paused; }
+.a5-done .a5-c { animation: none; clip-path: none; }
+.a5-done .a5-flo path { animation: none; stroke-dashoffset: 0; }
+.a5-done .a5-right { animation: none; }
+@keyframes a5ch { from { clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -10% -30% -5%); } }
+@keyframes a5draw { to { stroke-dashoffset: 0; } }
+@keyframes a5open { from { transform: rotateY(-62deg); opacity: .2; } to { transform: none; opacity: 1; } }
+@keyframes a5fade { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* шёлковое ляссе */
+.a5-ribbon { position: absolute; z-index: 6; top: -6px; left: calc(50% + 34px); width: 24px; height: calc(100% + 54px);
+  background: linear-gradient(90deg, #8e1d2e, #c4364a 38%, #8e1d2e 62%, #6e1523);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 14px), 0 100%); filter: drop-shadow(3px 4px 3px rgba(0,0,0,.35)); }
+.a5-pen { position: absolute; z-index: 6; right: 40px; bottom: -50px; width: 300px; transform: rotate(-3deg); filter: drop-shadow(0 8px 6px rgba(0,0,0,.45)); }
+
+/* ---------- экран 2: книга и поля ---------- */
+.a5-fit { position: relative; background: var(--paper2); color: var(--ink); padding: 72px 0 80px;
+  background-image: radial-gradient(900px 500px at 15% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); }
+.a5-fit-in { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.a5-fit h2 { font-family: "Alice", serif; font-weight: 400; font-size: 42px; line-height: 1.12; margin: 0; max-width: 820px; text-wrap: balance; }
+.a5-fit-l { margin: 16px 0 0; max-width: 640px; font-size: 18px; color: var(--ink2); }
+.a5-grid { display: grid; grid-template-columns: 500px minmax(0, 1fr); grid-template-areas: "head book" "card book" "shelf shelf"; gap: 32px 56px; align-items: start; }
+.a5-head { grid-area: head; }
+.a5-stagecol { grid-area: book; align-self: center; }
+.a5-card { grid-area: card; }
+.a5-shelf-wrap { grid-area: shelf; }
+.a5-grid > * { min-width: 0; }
+.a5-stagecol { min-width: 0; color: var(--wine2); }
+.a5-stagecol .bk-stage { --bk-w: 370px; }
+.a5-card { position: relative; background: var(--paper); padding: 34px 34px 28px; box-shadow: 0 26px 46px -28px rgba(40, 20, 5, .55), 0 2px 5px rgba(40, 20, 5, .1); }
+.a5-card::before { content: ""; position: absolute; left: 34px; right: 34px; top: 0; height: 5px; background: var(--wine); }
+.a5-card-h { margin: 0 0 22px; font-family: "Alice", serif; font-size: 22px; }
+.a5-fld { display: block; margin-bottom: 20px; }
+.a5-fld span { display: block; font-size: 14px; color: var(--ink2); margin-bottom: 4px; }
+.a5-fld input { width: 100%; font: inherit; font-size: 19px; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(36, 29, 25, .4); padding: 6px 0 8px; border-radius: 0; }
+.a5-fld textarea { width: 100%; display: block; resize: none; font: inherit; font-size: 19px; line-height: 1.35; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid rgba(36, 29, 25, .4); padding: 6px 0 8px; border-radius: 0; }
+.a5-fld input:focus, .a5-fld textarea:focus { outline: none; border-bottom: 2px solid var(--wine); padding-bottom: 7px; }
+.a5-fld input::placeholder, .a5-fld textarea::placeholder { color: #9a8d7e; }
+.a5-note { margin: 6px 0 0; font-size: 14px; color: var(--ink2); }
+
+.a5-shelf-wrap { margin-top: 8px; }
+.a5-shelf-h { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin: 0 0 18px; }
+.a5-shelf-h h3 { font-family: "Alice", serif; font-weight: 400; font-size: 28px; margin: 0; }
+.a5-shelf-h span { font-size: 14px; color: var(--ink2); }
+.a5-mat { padding: 40px 36px 36px; background: #e2d6bb; border-radius: 4px; box-shadow: inset 0 2px 10px rgba(60, 40, 10, .18);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.a5-lay { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 40px; padding: 0 40px; }
+.a5-lay .by-thumb { color: var(--wine); transition: transform .25s; }
+.a5-lay .by-thumb:nth-child(4n+1) { transform: rotate(-2.2deg); }
+.a5-lay .by-thumb:nth-child(4n+2) { transform: rotate(1.6deg) translateY(6px); }
+.a5-lay .by-thumb:nth-child(4n+3) { transform: rotate(-1deg) translateY(-4px); }
+.a5-lay .by-thumb:nth-child(4n+4) { transform: rotate(2.4deg) translateY(4px); }
+.a5-lay .by-thumb:hover, .a5-lay .by-thumb:focus-visible, .a5-lay .by-thumb[aria-pressed="true"] { transform: none; }
+.a5-lay .by-thumb-n { font-size: 15px; color: var(--ink); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .a5-lay .by-thumb { transition: none; } }
+
+.a5-foot { background: var(--desk); color: #d9c7a6; padding: 30px 40px; font-size: 14px; }
+.a5-foot-in { max-width: 1320px; margin: 0 auto; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1100px) {
+  h1 { font-size: 46px; }
+  .a5-left { padding: 44px 56px 44px 40px; }
+  .a5-right { padding: 44px 40px 36px 60px; }
+  .a5-ded { font-size: 40px; }
+  .a5-sig-n { font-size: 44px; }
+  .a5-facts { grid-template-columns: 1fr 1fr 1.3fr; gap: 8px 14px; }
+  .a5-fn { font-size: 28px; }
+  .a5-fn small { font-size: 16px; }
+  .a5-grid { grid-template-columns: 400px minmax(0, 1fr); gap: 28px 36px; }
+  .a5-lay { gap: 30px 28px; padding: 0; }
+  .a5-pen { display: none; }
+}
+@media (max-width: 860px) {
+  .a5-spread { grid-template-columns: 1fr; perspective: none; }
+  .a5-spread::after { display: none; }
+  .a5-left { border-radius: 6px 6px 0 0; padding: 36px 24px 36px; }
+  .a5-right { border-radius: 0 0 6px 6px; padding: 32px 24px 28px; background-image: radial-gradient(500px 360px at 60% 40%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); animation: a5fade .9s ease-out both; }
+  .a5-edge, .a5-ribbon { display: none; }
+  .a5-fit-in { padding: 0 20px; }
+  .a5-grid { grid-template-columns: 1fr; grid-template-areas: "head" "book" "card" "shelf"; }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 760px) {
+  .a5-top { padding: 16px 16px 0; }
+  .a5-brand { font-size: 19px; }
+  .a5-stage { padding: 16px 12px 0; }
+  .a5-hero { padding-bottom: 32px; }
+  h1 { font-size: 36px; line-height: 1.1; }
+  .a5-kicker { font-size: 13px; margin-bottom: 12px; }
+  .a5-lede { font-size: 17px; margin-top: 16px; }
+  .a5-facts { grid-template-columns: 1fr 1fr 1.25fr; gap: 6px 14px; margin-top: 22px; }
+  .a5-fn { font-size: 24px; }
+  .a5-fn small { font-size: 15px; }
+  .a5-ft { font-size: 13px; }
+  .a5-use { font-size: 15px; }
+  .a5-btn { width: 100%; }
+  .a5-kicker { display: none; }
+  .a5-left { padding: 26px 22px 22px; }
+  .a5-lede { margin-top: 12px; }
+  .a5-facts { margin-top: 16px; }
+  .a5-use { margin-top: 16px; }
+  .a5-cta { margin-top: 18px; }
+  .a5-btn { min-height: 52px; }
+  .a5-right { padding: 20px 22px 18px; }
+  .a5-tp-t { font-size: 19px; margin: 0; }
+  .a5-tp-s, .a5-orn { display: none; }
+  .a5-ded { font-size: 36px; padding-top: 12px; margin-top: 0; }
+  .a5-sig { margin-top: 6px; }
+  .a5-sig-n { font-size: 40px; }
+  .a5-flo { width: 70%; height: 28px; }
+  .a5-cap { margin-top: 10px; padding-top: 8px; font-size: 13px; }
+  .a5-c { animation-delay: calc(.2s + var(--i) * 22ms); }
+  .a5-ink.a5-s .a5-c { animation-delay: calc(.8s + var(--i) * 30ms); }
+  .a5-flo path { animation-delay: 1.5s; }
+  .a5-fit { padding: 40px 0 48px; }
+  .a5-fit h2 { font-size: 30px; }
+  .a5-fit-l { font-size: 16px; }
+  .a5-grid { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+  .a5-head { order: -2; margin-bottom: 20px; }
+  .a5-stagecol { order: -1; position: sticky; top: 0; z-index: 4; background: var(--paper2); padding: 8px 12px 6px; box-shadow: 0 10px 16px -14px rgba(40, 20, 5, .6); }
+  .a5-stagecol .bk-stage { --bk-w: 118px; }
+  .a5-stagecol .bk-ctl { margin-top: 6px; gap: 10px; }
+  .a5-stagecol .bk-ctl button { min-height: 44px; font-size: 14px; }
+  .a5-card { margin: 16px 0 0; padding: 26px 20px 18px; }
+  .a5-card::before { left: 20px; right: 20px; }
+  .a5-fld { margin-bottom: 16px; }
+  .a5-fld input, .a5-fld textarea { font-size: 18px; }
+  .a5-note { display: none; }
+  .a5-shelf-wrap { margin-top: 28px; }
+  .a5-shelf-h { flex-direction: column; gap: 4px; }
+  .a5-shelf-h h3 { font-size: 24px; }
+  .a5-mat { padding: 22px 14px 18px; margin: 0 -4px; }
+  .a5-lay { display: flex; overflow-x: auto; gap: 18px; padding: 10px 12px 14px; scroll-padding: 0 12px; scroll-snap-type: x mandatory; }
+  .a5-lay .by-thumb { flex: 0 0 108px; scroll-snap-align: start; }
+  .a5-foot { padding: 26px 16px; }
+}
+
+/* ---------- свои обложки A5 ---------- */
+/* 1. Форзац: бордо с ромбами, кремовая табличка */
+.cv-a5forzats { background-color: #5a1a28; color: #3b0f1a; font-family: "Alice", serif;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 2 L34 18 L18 34 L2 18Z' fill='none' stroke='%23f3e6cf' stroke-opacity='.2' stroke-width='1'/%3E%3Cpath d='M18 10 L26 18 L18 26 L10 18Z' fill='none' stroke='%23f3e6cf' stroke-opacity='.1' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 8cqw 8cqw; }
+.cv-a5forzats .f-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 11cqw; }
+.cv-a5forzats .f-lab { width: 100%; background: #f3e6cf; padding: 7cqw 5cqw 6cqw; text-align: center; box-shadow: 0 1.2cqw 3cqw rgba(0,0,0,.35); outline: .5cqw solid rgba(243,230,207,.55); outline-offset: 1.4cqw; }
+.cv-a5forzats .f-a { font-size: 4.4cqw; letter-spacing: .12em; text-transform: uppercase; color: #5a1a28; }
+.cv-a5forzats .f-r { width: 14cqw; height: .5cqw; background: #5a1a28; margin: 3.6cqw auto; opacity: .7; }
+.cv-a5forzats .f-t { line-height: 1.1; color: #3b0f1a; hyphens: manual; overflow-wrap: break-word; }
+.cv-a5forzats .f-s { margin-top: 3.4cqw; font-size: 4.2cqw; color: #5a1a28; line-height: 1.25; }
+/* 2. Ляссе: тёмно-зелёная ткань и шёлковая лента */
+.cv-a5lyasse { background-color: #1f3d30; color: #ecd9a4; font-family: "Alice", serif;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 .35cqw, rgba(0,0,0,0) .35cqw .8cqw), repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 .35cqw, rgba(0,0,0,0) .35cqw .8cqw), radial-gradient(120cqw 90cqw at 30% 20%, rgba(255,255,255,.1), rgba(255,255,255,0) 70%); }
+.cv-a5lyasse .l-t-wrap { position: absolute; left: 10cqw; right: 26cqw; top: 22cqw; }
+.cv-a5lyasse .l-t { line-height: 1.1; color: #ecd9a4; hyphens: manual; overflow-wrap: break-word; }
+.cv-a5lyasse .l-r { width: 12cqw; height: .55cqw; background: #ecd9a4; margin: 4.4cqw 0; opacity: .8; }
+.cv-a5lyasse .l-s { font-size: 4.4cqw; line-height: 1.25; color: #d9c58e; }
+.cv-a5lyasse .l-a { position: absolute; left: 10cqw; right: 26cqw; bottom: 12cqw; font-size: 5cqw; letter-spacing: .1em; text-transform: uppercase; color: #ecd9a4; }
+.cv-a5lyasse .l-rb { position: absolute; top: 0; left: 80cqw; width: 8cqw; height: 118cqw;
+  background: linear-gradient(90deg, #8e1d2e, #cf4256 36%, #8e1d2e 64%, #6e1523);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 93%, 0 100%); filter: drop-shadow(.6cqw .8cqw .6cqw rgba(0,0,0,.4)); }
+/* 3. Экслибрис: синий переплёт, кремовая табличка с рамкой и монограммой */
+.cv-a5ekslibris { background-color: #1c3358; color: #1c2c4a; font-family: "Alice", serif;
+  background-image: radial-gradient(120cqw 90cqw at 30% 15%, rgba(255,255,255,.12), rgba(255,255,255,0) 70%); }
+.cv-a5ekslibris .e-pl { position: absolute; left: 11cqw; right: 11cqw; top: 13cqw; bottom: 13cqw; background: #f1e8d2; box-shadow: 0 1cqw 2.6cqw rgba(0,0,0,.4); display: flex; flex-direction: column; align-items: center; padding: 11cqw 8cqw 10cqw; }
+.cv-a5ekslibris .e-fr { position: absolute; inset: 2.4cqw; width: calc(100% - 4.8cqw); height: calc(100% - 4.8cqw); }
+.cv-a5ekslibris .e-mono { position: relative; width: 20cqw; height: 20cqw; border-radius: 50%; border: .6cqw solid #1c3358; display: flex; align-items: center; justify-content: center; font-size: 8cqw; letter-spacing: .04em; color: #1c3358; flex: none; }
+.cv-a5ekslibris .e-mid { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 3cqw 0; min-height: 0; }
+.cv-a5ekslibris .e-t { line-height: 1.1; color: #1c2c4a; hyphens: manual; overflow-wrap: break-word; }
+.cv-a5ekslibris .e-s { position: relative; font-size: 4cqw; line-height: 1.25; text-align: center; color: #3b4d73; margin-bottom: 2.4cqw; }
+.cv-a5ekslibris .e-a { position: relative; font-size: 4.4cqw; letter-spacing: .12em; text-transform: uppercase; color: #1c3358; text-align: center; }
+
+/* страницы 3D-книги (в cqw страницы) */
+.a5-bp { position: absolute; inset: 0; padding: 13cqw 11cqw; display: flex; flex-direction: column; text-align: center; font-family: "Alice", serif; color: #1f1b17; }
+.a5-bp-t { font-size: 7.4cqw; line-height: 1.15; overflow-wrap: break-word; hyphens: manual; }
+.a5-bp-s { margin-top: 2cqw; font-size: 4cqw; color: #5b4f45; }
+.a5-bp-ded { margin: auto 0 0; font-family: "Caveat", cursive; font-weight: 600; color: #1f2d5c; line-height: 1.1; transform: rotate(-2deg); overflow-wrap: anywhere; }
+.a5-bp-sig { margin-top: 5cqw; text-align: right; font-family: "Caveat", cursive; font-weight: 600; color: #1f2d5c; font-size: 9cqw; line-height: 1.05; transform: rotate(-3deg); transform-origin: right bottom; overflow-wrap: anywhere; }
+.a5-bp-fl { display: block; width: 52%; height: 8cqw; margin: 0 0 0 auto; }
+.a5-bp-x { position: absolute; inset: 9cqw 8cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: "Alice", serif; color: #3b0f1a; padding: 10cqw 7cqw; }
+.a5-bp-x svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.a5-bp-x small { position: relative; font-size: 4cqw; letter-spacing: .14em; text-transform: uppercase; }
+.a5-bp-x b { position: relative; font-weight: 400; font-size: 7.4cqw; line-height: 1.15; margin-top: 4cqw; overflow-wrap: anywhere; }
+.a5-bp-ch { position: absolute; inset: 0; padding: 16cqw 12cqw; font-family: "Alice", serif; color: #1f1b17; }
+.a5-bp-ch .n { font-size: 17cqw; line-height: 1; color: #5a1a28; }
+.a5-bp-ch .h { margin-top: 4cqw; font-size: 6cqw; }
+.a5-bp-ch i { display: block; height: 1.1cqw; background: #cfc5b3; margin-top: 3.4cqw; border-radius: 1cqw; }
+</style>
+</head>
+<body>
+
+<header class="a5-hero" id="top">
+  <div class="a5-top"><a class="a5-brand" href="#top">Бюро авторской книги</a></div>
+
+  <div class="a5-stage">
+    <div class="a5-spread">
+      <section class="a5-left" aria-labelledby="a5-h1">
+        <p class="a5-kicker">Авторская книга как подарок</p>
+        <h1 id="a5-h1">Откройте книгу на своём посвящении</h1>
+        <p class="a5-lede">Через <b>60&nbsp;дней</b> у вас в руках изданная книга, в которой вы узнаёте себя: ваш голос, ваши истории, ваше имя на обложке и на титуле.</p>
+        <ul class="a5-facts">
+          <li><div class="a5-fn">60&nbsp;<small>дней</small></div><div class="a5-ft">от первой встречи до книги</div></li>
+          <li><div class="a5-fn"><small>до</small>&nbsp;10&nbsp;<small>часов</small></div><div class="a5-ft">ваших рассказов, не больше</div></li>
+          <li><div class="a5-fn"><small>от</small>&nbsp;399&nbsp;000&nbsp;<small>₽</small></div><div class="a5-ft">за книгу под ключ</div></li>
+        </ul>
+        <p class="a5-use"><b>Например:</b> подарок партнёрам к концу года. На титуле ваше посвящение, под ним вы расписываетесь сами.</p>
+        <div class="a5-cta"><a class="a5-btn" href="#kniga">Увидеть свою книгу</a></div>
+      </section>
+
+      <section class="a5-right" aria-label="Пример титульной страницы с посвящением">
+        <div class="a5-edge" data-art aria-hidden="true"></div>
+        <div class="a5-tp-t" data-bind="title"></div>
+        <div class="a5-tp-s" data-bind="subtitle"></div>
+        <svg class="a5-orn" viewBox="0 0 120 14" data-art aria-hidden="true"><path d="M2 7 H46 M74 7 H118" stroke="#5b4f45" stroke-width="1" fill="none"/><path d="M60 1 L67 7 L60 13 L53 7Z" fill="none" stroke="#5a1a28" stroke-width="1.2"/></svg>
+        <div class="a5-ink a5-ded" id="a5-ded"></div>
+        <div class="a5-sig">
+          <div class="a5-ink a5-s a5-sig-n" id="a5-sig"></div>
+          <svg class="a5-flo" viewBox="0 0 360 40" preserveAspectRatio="none" data-art aria-hidden="true"><path pathLength="1" d="M4 30 C 50 8, 110 38, 170 18 S 290 10, 356 22"/></svg>
+        </div>
+        <p class="a5-cap">Так выглядит титул: посвящение вы пишете сами, а мы набираем и печатаем.</p>
+      </section>
+
+      <div class="a5-ribbon" data-art aria-hidden="true"></div>
+    </div>
+    <svg class="a5-pen" viewBox="0 0 300 34" data-art aria-hidden="true">
+      <defs><linearGradient id="a5pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a46"/><stop offset=".5" stop-color="#1b1b24"/><stop offset="1" stop-color="#08080c"/></linearGradient></defs>
+      <path d="M0 17 L30 9 L30 25 Z" fill="#cfae5c"/><path d="M0 17 L9 14.4 L9 19.6 Z" fill="#1b1b24"/>
+      <rect x="30" y="7" width="50" height="20" rx="3" fill="url(#a5pg)"/>
+      <rect x="80" y="5" width="6" height="24" fill="#cfae5c"/>
+      <rect x="86" y="5" width="190" height="24" rx="10" fill="url(#a5pg)"/>
+      <rect x="96" y="9" width="170" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/>
+      <rect x="236" y="3" width="4" height="28" fill="#cfae5c"/>
+    </svg>
+  </div>
+</header>
+
+<main class="a5-fit" id="kniga">
+  <div class="a5-fit-in">
+        <div class="a5-grid">
+      <div class="a5-head">
+        <h2>Впишите имя, и на титуле появится ваша подпись</h2>
+        <p class="a5-fit-l">Имя встанет на обложку, на корешок и под посвящение. Нажмите «Раскрыть» под книгой: внутри форзац и титул с посвящением.</p>
+      </div>
+      <div class="a5-stagecol"><div id="book"></div></div>
+
+      <form class="a5-card" onsubmit="return false" aria-label="Имя, название и посвящение">
+        <p class="a5-card-h">Что напечатать на титуле</p>
+        <label class="a5-fld"><span>Имя автора</span><input data-input="author" autocomplete="name" placeholder="Ваше имя"></label>
+        <label class="a5-fld"><span>Название</span><input data-input="title" placeholder="Название книги"></label>
+        <label class="a5-fld"><span>Подзаголовок</span><input data-input="subtitle" placeholder="Можно оставить пустым"></label>
+        <label class="a5-fld"><span>Посвящение</span><textarea id="a5-in-ded" rows="3" maxlength="90" placeholder="Кому и за что вы благодарны"></textarea></label>
+        <p class="a5-note">Книгу можно вращать мышью или пальцем.</p>
+      </form>
+
+      <div class="a5-shelf-wrap">
+        <div class="a5-shelf-h"><h3>Какие обложки мы делаем</h3><span>Пять смелых и три классические</span></div>
+        <div class="a5-mat" data-art-wrap>
+          <div class="a5-lay" id="shelf"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="a5-foot">
+  <div class="a5-foot-in"><span>Бюро авторской книги</span><span>Концепция A5 «Автограф на форзаце»</span></div>
+</footer>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-a.js"></script>
+<script>
+(function () {
+  var B = window.Byuro, e = B.esc;
+  var DED_DEFAULT = 'Партнёрам, с благодарностью за общее дело';
+  var DED_KEY = 'byuro-a5-ded';
+  var ded = DED_DEFAULT;
+  try { var sv = localStorage.getItem(DED_KEY); if (sv !== null) ded = sv; } catch (x) {}
+
+  function initials(a) {
+    var w = String(a || '').trim().split(/\s+/).filter(Boolean);
+    return (w.slice(0, 2).map(function (s) { return s.charAt(0).toUpperCase(); }).join('')) || 'А';
+  }
+  function dedSize(t, big, mid, small) { var n = t.length; return n <= 34 ? big : (n <= 60 ? mid : small); }
+
+  /* ---------- свои шаблоны обложек (регистрируем ДО init) ---------- */
+  var frameSvg = '<svg class="e-fr" viewBox="0 0 100 130" preserveAspectRatio="none" fill="none" stroke="#1c3358" aria-hidden="true">' +
+    '<rect x="1" y="1" width="98" height="128" stroke-width=".9" vector-effect="non-scaling-stroke"/>' +
+    '<rect x="3.6" y="3.4" width="92.8" height="123.2" stroke-width=".5" vector-effect="non-scaling-stroke"/>' +
+    '<path d="M1 12 Q12 12 12 1 M99 12 Q88 12 88 1 M1 118 Q12 118 12 129 M99 118 Q88 118 88 129" stroke-width=".7" vector-effect="non-scaling-stroke"/></svg>';
+  var own = [
+    { id: 'a5forzats', name: 'Форзац', kind: 'классика', bg: '#5a1a28', ink: '#f3e6cf', endpaper: '#5a1a28', board: '#5a1a28',
+      spine: { bg: '#5a1a28', color: '#f3e6cf', font: '"Alice", serif', weight: 400 },
+      fonts: ['400 {} "Alice"'],
+      render: function (v) {
+        return '<div class="f-in"><div class="f-lab"><div class="f-a">' + e(v.author) + '</div><div class="f-r"></div>' +
+          '<div class="f-t" style="font-size:' + B.sz(v.title, 10.5, { chars: 16, font: '400 {} "Alice"', box: 58 }) + '">' + B.hyph(v.title) + '</div>' +
+          (v.subtitle ? '<div class="f-s">' + e(v.subtitle) + '</div>' : '') + '</div></div>';
+      } },
+    { id: 'a5lyasse', name: 'Ляссе', kind: 'классика', bg: '#1f3d30', ink: '#ecd9a4', endpaper: '#8e1d2e', board: '#1f3d30',
+      spine: { bg: '#1f3d30', color: '#ecd9a4', font: '"Alice", serif', weight: 400 },
+      fonts: ['400 {} "Alice"'],
+      render: function (v) {
+        return '<div class="l-t-wrap"><div class="l-t" style="font-size:' + B.sz(v.title, 11, { chars: 14, font: '400 {} "Alice"', box: 60 }) + '">' + B.hyph(v.title) + '</div><div class="l-r"></div>' +
+          (v.subtitle ? '<div class="l-s">' + e(v.subtitle) + '</div>' : '') + '</div>' +
+          '<div class="l-a">' + e(v.author) + '</div><div class="l-rb"></div>';
+      } },
+    { id: 'a5ekslibris', name: 'Экслибрис', kind: 'классика', bg: '#1c3358', ink: '#1c2c4a', endpaper: '#f1e8d2', board: '#1c3358',
+      spine: { bg: '#1c3358', color: '#f1e8d2', font: '"Alice", serif', weight: 400 },
+      fonts: ['400 {} "Alice"'],
+      render: function (v) {
+        return '<div class="e-pl">' + frameSvg + '<div class="e-mono">' + e(initials(v.author)) + '</div>' +
+          '<div class="e-mid"><div class="e-t" style="font-size:' + B.sz(v.title, 9.6, { chars: 16, font: '400 {} "Alice"', box: 52 }) + '">' + B.hyph(v.title) + '</div></div>' +
+          (v.subtitle ? '<div class="e-s">' + e(v.subtitle) + '</div>' : '') +
+          '<div class="e-a">' + e(v.author) + '</div></div>';
+      } }
+  ];
+  var BOLD = { plakat: 1, znak: 1, bukvica: 1, ruka: 1, liniya: 1 };
+  var bold = B.covers('a').filter(function (t) { return t.kind === 'смелая' && BOLD[t.id]; });
+  B.registerCovers('a5', own.concat(bold));
+
+  B.init({ key: 'byuro-a5', set: 'a5', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a5forzats' } });
+
+  /* ---------- страницы 3D-книги ---------- */
+  var FLO = '<svg class="a5-bp-fl" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 C 50 8, 110 38, 170 18 S 290 10, 356 22" fill="none" stroke="#1f2d5c" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  var pages = {
+    title: function (v) {
+      return '<div class="a5-bp"><div class="a5-bp-t">' + B.hyph(v.title) + '</div>' + (v.subtitle ? '<div class="a5-bp-s">' + e(v.subtitle) + '</div>' : '') +
+        '<div class="a5-bp-ded" style="font-size:' + dedSize(ded, '10.5cqw', '9cqw', '7.4cqw') + '">' + e(ded) + '</div>' +
+        '<div class="a5-bp-sig" style="font-size:' + dedSize(v.author, '11cqw', '9cqw', '7.6cqw') + '">' + e(v.author) + '</div>' + FLO + '</div>';
+    },
+    left: function (v) {
+      var fr = '<svg viewBox="0 0 100 130" preserveAspectRatio="none" fill="none" stroke="#5a1a28" aria-hidden="true"><rect x="1" y="1" width="98" height="128" stroke-width=".9" vector-effect="non-scaling-stroke"/><rect x="3.4" y="3.4" width="93.2" height="123.2" stroke-width=".5" vector-effect="non-scaling-stroke"/></svg>';
+      return '<div class="a5-bp-x">' + fr + '<small>Эта книга принадлежит</small><b>' + e(v.author) + '</b></div>';
+    },
+    right: function () {
+      return '<div class="a5-bp-ch"><div class="n">1</div><div class="h">Первая глава</div>' +
+        '<i style="width:100%"></i><i style="width:94%"></i><i style="width:100%"></i><i style="width:88%"></i><i style="width:100%"></i><i style="width:97%"></i><i style="width:60%"></i>' +
+        '<i style="width:100%;margin-top:8cqw"></i><i style="width:92%"></i><i style="width:100%"></i><i style="width:78%"></i></div>';
+    }
+  };
+  B.book(document.getElementById('book'), { tilt: true, rest: { ry: -26, rx: 10 }, pages: pages });
+  B.gallery(document.getElementById('shelf'), { set: 'a5' });
+
+  /* ---------- рукописные надписи на главном экране ---------- */
+  var hero = document.getElementById('top');
+  var dedEl = document.getElementById('a5-ded'), sigEl = document.getElementById('a5-sig');
+  function inkInto(host, text) {
+    var n = 0, out = '';
+    String(text).split(/(\s+)/).forEach(function (part) {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { out += ' '; return; }
+      out += '<span class="a5-w">' + Array.from(part).map(function (ch) { return '<span class="a5-c" style="--i:' + (n++) + '">' + e(ch) + '</span>'; }).join('') + '</span>';
+    });
+    host.innerHTML = '<span class="a5-sr">' + e(text) + '</span><span aria-hidden="true">' + out + '</span>';
+  }
+  var phone = window.matchMedia('(max-width:760px)').matches;
+  function renderInk() {
+    var v = B.view();
+    inkInto(dedEl, ded);
+    dedEl.style.fontSize = dedSize(ded, phone ? '36px' : '50px', phone ? '32px' : '42px', phone ? '27px' : '34px');
+    inkInto(sigEl, v.author);
+    sigEl.style.fontSize = dedSize(v.author, phone ? '40px' : '52px', phone ? '34px' : '42px', phone ? '29px' : '34px');
+  }
+  function done() { hero.classList.add('a5-done'); }
+  var first = true;
+  B.on(function (v) {
+    if (first) { first = false; renderInk(); return; }
+    renderInk(); if (touched) done();
+  });
+  var touched = false;
+  ['input', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { touched = true; }, true); });
+  if (B.reducedMotion) done();
+  else if (phone && 'IntersectionObserver' in window) {
+    /* на телефоне титул ниже первого экрана: надпись начинает писаться, когда он появился в кадре */
+    hero.classList.add('a5-pend');
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      hero.classList.remove('a5-pend');
+      setTimeout(done, 4200);
+    }, { threshold: 0.1 });
+    io.observe(document.querySelector('.a5-right'));
+    /* страховка для снимков и медленных экранов: через 6 секунд надпись показана целиком */
+    setTimeout(done, 6000);
+  } else {
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (ev) { window.addEventListener(ev, done, { once: true, passive: true }); });
+    setTimeout(done, 4200);
+  }
+
+  /* ---------- поле «Посвящение» ---------- */
+  var inDed = document.getElementById('a5-in-ded');
+  inDed.value = ded;
+  var tmr = 0;
+  inDed.addEventListener('input', function () {
+    ded = inDed.value;
+    try { localStorage.setItem(DED_KEY, ded); } catch (x) {}
+    clearTimeout(tmr);
+    tmr = setTimeout(function () { B.refresh(); }, 120);
+  });
+})();
+</script>
+</body>
+</html>

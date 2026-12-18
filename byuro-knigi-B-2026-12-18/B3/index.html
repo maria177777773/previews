@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Бюро авторской книги · концепция B3 «Полоса в колонках»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root { --paper: #faf9f6; --ink: #141414; --ink2: #4b4944; --rule: rgba(20,20,20,.22); --accent: #1e5b45; --g: 24px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: "Inter", sans-serif; font-size: 18px; line-height: 1.5; }
+a { color: inherit; }
+.b3-wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+.b3-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--g); }
+.b3-grid > * { min-width: 0; }
+
+/* шапка-колонтитул */
+.b3-mast { padding-top: 22px; }
+.b3-mast-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 12px; }
+.b3-brand { font-family: "Playfair Display", serif; font-weight: 700; font-size: 24px; text-decoration: none; letter-spacing: -.005em; }
+.b3-mast nav { display: flex; gap: 28px; font-size: 14px; }
+.b3-mast nav a { text-decoration: none; padding: 6px 0; border-bottom: 1px solid transparent; }
+.b3-mast nav a:hover { border-bottom-color: var(--ink); }
+.b3-mast-rule { height: 5px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.b3-folio { display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--ink2); padding: 8px 0 0; letter-spacing: .02em; }
+
+/* экран 1 */
+.b3-hero { padding-bottom: 40px; }
+.b3-h1 { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(34px, 5.7vw, 84px); font-size: round(down, clamp(34px, 5.7vw, 84px), 1px); line-height: 1.04; letter-spacing: -.018em; margin: 18px 0 0; text-wrap: balance; }
+.b3-h1 em { font-style: italic; font-weight: 400; color: var(--accent); }
+.b3-hero-rule { height: 1px; background: var(--ink); margin: 20px 0 24px; }
+.b3-herogrid { grid-template-rows: auto 1fr; }
+.b3-lead { grid-column: 1 / 8; grid-row: 1; position: relative; }
+.b3-lead p { margin: 0; font-size: 24px; line-height: 1.5; text-wrap: pretty; }
+.b3-fn { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; color: var(--accent); vertical-align: super; line-height: 0; margin-left: 2px; }
+.b3-fn::after { content: "*" attr(data-n); }
+.b3-cta-row { margin-top: 28px; }
+.b3-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; font: inherit; font-size: 18px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--paper); border-radius: 2px; border: 0; cursor: pointer; transition: background .2s; }
+.b3-btn:hover { background: #154434; }
+.b3-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.b3-next { display: inline-block; margin: 20px 0 0 0; font-size: 15px; color: var(--ink2); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
+.b3-notes { grid-column: 1 / 8; grid-row: 2; border-top: 1px solid var(--ink); padding-top: 14px; margin-top: 36px; align-self: start; }
+.b3-notes h2 { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); margin: 0 0 14px; }
+.b3-notes ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--g); }
+.b3-notes li { font-size: 14px; line-height: 1.45; color: var(--ink2); }
+.b3-notes li b { display: block; color: var(--accent); font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.b3-bookcol { grid-column: 8 / 13; grid-row: 1 / span 2; position: relative; border-left: 1px solid var(--rule); padding: 52px 0 0 8px; }
+.b3-bookcol .bk-stage { --bk-w: 288px; min-height: calc(var(--bk-w) * 1.414 * 1.04); }
+/* задняя крышка: cqw в общем модуле дают микроскопический текст, считаем от ширины книги */
+.b3-bookcol .bk-bc { padding: calc(var(--bk-w) * .12) calc(var(--bk-w) * .11); gap: calc(var(--bk-w) * .04); }
+.b3-bookcol .bk-bc-t { font-size: max(15px, calc(var(--bk-w) * .085)); }
+.b3-bookcol .bk-bc-s { font-size: max(13px, calc(var(--bk-w) * .045)); }
+.b3-bookcol .bk-bc-p { font-size: max(13px, calc(var(--bk-w) * .042)); margin-top: calc(var(--bk-w) * .04); }
+.b3-bookcol .bk-bc-i { font-size: max(13px, calc(var(--bk-w) * .038)); }
+.b3-bookcol .bk-ctl { max-width: 440px; }
+.b3-bookcol .bk-ctl button { color: var(--ink); }
+.b3-call { position: absolute; z-index: 2; font-size: 14px; line-height: 1.35; color: var(--ink); max-width: 230px; pointer-events: none; }
+.b3-call svg { display: block; width: 46px; height: 18px; margin-bottom: 6px; overflow: visible; order: -1; }
+.b3-call-1 { top: 0; right: 0; text-align: right; }
+.b3-call-1 svg { margin-left: auto; }
+.b3-call-2 { top: 0; left: 24px; }
+.b3-caption { margin: 10px auto 0; max-width: 440px; font-size: 13px; line-height: 1.4; color: var(--ink2); text-align: center; }
+
+/* экран 2 */
+.b3-tasks { border-top: 3px solid var(--ink); padding: 18px 0 96px; position: relative; }
+.b3-tasks-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink2); letter-spacing: .02em; }
+.b3-tasks h2 { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -.015em; margin: 28px 0 0; grid-column: 1 / 9; text-wrap: balance; }
+.b3-tasks-lede { grid-column: 9 / 13; margin: 28px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink2); align-self: end; }
+.b3-board { margin-top: 48px; align-items: stretch; }
+.b3-colL { grid-column: 1 / 7; display: flex; flex-direction: column; gap: 40px; }
+.b3-colR { grid-column: 7 / 13; display: flex; flex-direction: column; gap: 40px; }
+.b3-sub { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--g); align-items: start; }
+.b3-t { position: relative; padding-top: 14px; border-top: 1px solid var(--ink); }
+.b3-t-n { font-family: "Playfair Display", serif; font-size: 15px; font-weight: 700; color: var(--accent); letter-spacing: .04em; }
+.b3-t h3 { font-family: "Playfair Display", serif; font-weight: 700; margin: 8px 0 0; line-height: 1.08; letter-spacing: -.01em; }
+.b3-t p { margin: 14px 0 0; }
+.b3-t .b3-k { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.b3-t .b3-m { margin-top: 6px; font-weight: 500; }
+.b3-t1 h3 { font-size: 64px; }
+.b3-t1 p { font-size: 22px; line-height: 1.5; }
+.b3-t1 .b3-m { font-family: "Playfair Display", serif; font-size: 28px; line-height: 1.2; font-weight: 400; font-style: italic; }
+.b3-t2 h3 { font-size: 40px; }
+.b3-t2 p { font-size: 19px; }
+.b3-t2 .b3-m { font-size: 18px; }
+.b3-t3 h3, .b3-t4 h3 { font-size: 30px; }
+.b3-t3 p, .b3-t4 p { font-size: 16px; }
+.b3-t3 .b3-m, .b3-t4 .b3-m { font-size: 16px; }
+.b3-foot-note { margin: 0; padding: 18px 0 20px; border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink); font-family: "Playfair Display", serif; font-size: 30px; line-height: 1.22; font-style: italic; color: var(--ink); }
+.b3-foot-note::before { content: "От редакции"; display: block; font-family: "Inter", sans-serif; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+
+/* разбор */
+.b3-razbor { border-top: 1px solid var(--ink); padding: 56px 0 72px; background: var(--paper); }
+.b3-razbor h2 { font-family: "Playfair Display", serif; font-size: 36px; line-height: 1.1; margin: 0; grid-column: 1 / 6; font-weight: 700; }
+.b3-razbor p { grid-column: 6 / 12; margin: 0; font-size: 21px; line-height: 1.5; }
+.b3-bottom { border-top: 3px solid var(--ink); padding: 16px 0 28px; font-size: 14px; color: var(--ink2); }
+.b3-bottom .b3-wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+/* страницы разворота внутри книги */
+.bk-pg, .bk-tp { font-family: "Playfair Display", serif; color: #141414; }
+.bk-pg .b3p-run { font-family: "Inter", sans-serif; font-size: 3.1cqw; letter-spacing: .06em; text-transform: uppercase; color: #1e5b45; font-weight: 600; }
+.bk-pg .b3p-h { font-size: 8cqw; line-height: 1.12; font-weight: 700; margin-top: 5cqw; }
+.bk-pg .b3p-p { font-family: "Inter", sans-serif; font-size: 3.9cqw; line-height: 1.5; margin-top: 5cqw; }
+.bk-pg .b3p-p + .b3p-p { margin-top: 3cqw; }
+.bk-pg .b3p-folio { position: absolute; left: 10cqw; right: 10cqw; bottom: 7cqw; display: flex; justify-content: space-between; font-family: "Inter", sans-serif; font-size: 3cqw; color: #6b6760; border-top: .3cqw solid #14141440; padding-top: 2cqw; }
+.bk-pg .b3p-q { font-size: 8.4cqw; line-height: 1.2; font-style: italic; font-weight: 400; margin-top: 6cqw; }
+.bk-pg .b3p-rule { height: .6cqw; width: 14cqw; background: #1e5b45; margin-top: 7cqw; }
+/* левая страница разворота: край у корешка перекрыт толщиной блока, отступ шире */
+.bk-page-b .bk-pg { padding-right: 20cqw; }
+.bk-page-b .bk-pg .b3p-folio { right: 20cqw; }
+.bk-tp { background: #fff; }
+.bk-tp .bk-tp-a { font-family: "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; font-size: 3.6cqw; }
+.bk-tp .bk-tp-t { font-weight: 700; }
+.bk-tp .bk-tp-s { font-family: "Inter", sans-serif; font-style: normal; font-size: 4cqw; }
+.bk-tp .bk-tp-i { font-family: "Inter", sans-serif; }
+
+/* планшет */
+@media (max-width: 1100px) {
+  .b3-lead { grid-column: 1 / 13; grid-row: auto; }
+  .b3-notes { grid-column: 1 / 13; grid-row: auto; }
+  .b3-bookcol { grid-column: 1 / 13; grid-row: auto; border-left: 0; padding-left: 0; margin-top: 56px; }
+  .b3-call-1 { right: 12%; }
+  .b3-call-2 { left: 12%; }
+  .b3-bookcol { padding-top: 80px; }
+  .b3-board { row-gap: 40px; }
+  .b3-colL, .b3-colR, .b3-sub { display: contents; }
+  .b3-t1, .b3-t2 { grid-column: 1 / 13; }
+  .b3-t3 { grid-column: 1 / 7; }
+  .b3-t4 { grid-column: 7 / 13; }
+  .b3-foot-note { grid-column: 1 / 13; order: 5; }
+  .b3-tasks h2 { grid-column: 1 / 13; }
+  .b3-tasks-lede { grid-column: 1 / 13; margin-top: 16px; }
+  .b3-razbor h2 { grid-column: 1 / 13; }
+  .b3-razbor p { grid-column: 1 / 13; margin-top: 16px; }
+}
+/* телефон */
+@media (max-width: 720px) {
+  :root { --g: 16px; }
+  body { font-size: 17px; }
+  .b3-wrap { padding: 0 20px; }
+  .b3-mast { padding-top: 14px; }
+  .b3-brand { font-size: 20px; }
+  .b3-mast nav { display: none; }
+  .b3-folio span:last-child { display: none; }
+  .b3-h1 { margin-top: 20px; font-size: 35px; }
+  .b3-hero-rule { margin: 22px 0 24px; }
+  .b3-hero { padding-bottom: 48px; }
+  .b3-lead, .b3-notes { grid-column: 1 / 13; }
+  .b3-lead p { font-size: 18px; }
+  .b3-btn { width: 100%; }
+  .b3-notes { margin-top: 40px; padding: 16px 0 0; }
+  .b3-notes ol { grid-template-columns: 1fr; row-gap: 18px; }
+  .b3-bookcol { margin-top: 40px; border-top: 1px solid var(--ink); padding: 16px 0 0; display: flex; flex-direction: column; }
+  .b3-bookcol { order: 2; }
+  .b3-notes { order: 3; }
+  .b3-bookcol .bk-stage { --bk-w: 240px; }
+  /* выноски на телефоне: короткие строки над книгой */
+  .b3-call { position: static; max-width: none; font-size: 13px; line-height: 1.35; text-align: left; margin: 0 0 6px; }
+  .b3-call svg { display: none; }
+  .b3-call-1 { order: 1; text-align: left; }
+  .b3-call-2 { order: 2; margin-bottom: 14px; }
+  #book { order: 3; width: 100%; }
+  .b3-caption { order: 4; }
+  .b3-bookcol .bk-ctl { gap: 8px; }
+  .b3-tasks { padding-bottom: 64px; }
+  .b3-tasks h2, .b3-tasks-lede { grid-column: 1 / 13; }
+  .b3-board { row-gap: 32px; margin-top: 32px; }
+  .b3-t1, .b3-t2, .b3-t3, .b3-t4, .b3-foot-note { grid-column: 1 / 13; }
+  .b3-foot-note { font-size: 24px; }
+  .b3-t1 h3 { font-size: 40px; }
+  .b3-t1 p { font-size: 19px; }
+  .b3-t1 .b3-m { font-size: 22px; }
+  .b3-t2 h3 { font-size: 32px; }
+  .b3-t2 p { font-size: 17px; }
+  .b3-t3 h3, .b3-t4 h3 { font-size: 26px; }
+  .b3-t3 p, .b3-t4 p { font-size: 16px; }
+  .b3-razbor { padding: 40px 0 48px; }
+  .b3-razbor h2 { font-size: 28px; }
+  .b3-razbor p { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="b3-mast b3-wrap" id="top">
+  <div class="b3-mast-row">
+    <a class="b3-brand" href="#top">Бюро авторской книги</a>
+    <nav aria-label="Разделы"><a href="#zadachi">Какую задачу решит книга</a><a href="#razbor">Бесплатный разбор</a></nav>
+  </div>
+  <div class="b3-mast-rule" data-art aria-hidden="true"></div>
+  <div class="b3-folio"><span>Полоса 1. Деловое издание</span><span>Для основателей, руководителей и экспертов</span></div>
+</header>
+
+<main>
+<section class="b3-hero b3-wrap" aria-labelledby="h1">
+  <h1 class="b3-h1" id="h1">Превратим ваш бизнес-опыт в изданную книгу <em>за 90 дней</em></h1>
+  <div class="b3-hero-rule" data-art aria-hidden="true"></div>
+
+  <div class="b3-grid b3-herogrid">
+    <div class="b3-lead">
+      <p>От вас — 15&nbsp;часов разговоров<sup class="b3-fn" data-n="1" aria-hidden="true"></sup> с редактором. Мы напишем и сверстаем книгу, напечатаем тираж и подготовим её к продаже на Литрес и Ozon<sup class="b3-fn" data-n="2" aria-hidden="true"></sup>. Для книжных сетей соберём предложение<sup class="b3-fn" data-n="3" aria-hidden="true"></sup></p>
+      <div class="b3-cta-row">
+        <a class="b3-btn" href="#razbor">Обсудить концепцию книги</a>
+        <br><a class="b3-next" href="#zadachi">Какую задачу решит книга</a>
+      </div>
+    </div>
+
+    <aside class="b3-notes" aria-label="Сноски">
+      <h2>Сноски</h2>
+      <ol>
+        <li id="fn1"><b>*1 Что такое 15 часов</b>Сумма встреч: два интервью, шесть разговоров и два разбора по 1,5 часа. На чтение и согласования потребуется отдельное время.</li>
+        <li id="fn2"><b>*2 Литрес и Ozon</b>Готовим карточки и файлы для Литрес, Ozon, Wildberries и Яндекс Книг. Подача зависит от формата и договоров с площадками.</li>
+        <li id="fn3"><b>*3 Для книжных сетей</b>Мы собираем предложение. Закупка сетями и выход публикаций зависят от партнёров.</li>
+      </ol>
+    </aside>
+
+    <div class="b3-bookcol">
+      <div class="b3-call b3-call-1" data-art><svg viewBox="0 0 46 18" fill="none" stroke="#141414" stroke-width="1.2" aria-hidden="true"><path d="M0 1 L28 1 L42 16"/><circle cx="42" cy="16" r="2" fill="#141414"/></svg>Нажмите на книгу: откроется разворот</div>
+      <div id="book"></div>
+      <div class="b3-call b3-call-2" data-art><svg viewBox="0 0 46 18" fill="none" stroke="#141414" stroke-width="1.2" aria-hidden="true"><path d="M46 1 L18 1 L4 16"/><circle cx="4" cy="16" r="2" fill="#141414"/></svg>Перетащите: видны корешок, обрез и оборот</div>
+      <p class="b3-caption">Демонстрационная книга «Пять трудных решений». Автор и название на ней условные.</p>
+    </div>
+  </div>
+</section>
+
+<section class="b3-tasks" id="zadachi" aria-labelledby="h2">
+  <div class="b3-wrap">
+    <div class="b3-tasks-top"><span>Полоса 2. Прикладные задачи</span><span>Четыре задачи разного масштаба</span></div>
+    <div class="b3-grid">
+      <h2 id="h2">Какую задачу решит книга</h2>
+      <p class="b3-tasks-lede">Книга работает как рабочий инструмент. Под каждую задачу мы заранее называем, что именно считать.</p>
+    </div>
+
+    <div class="b3-grid b3-board">
+      <div class="b3-colL">
+      <article class="b3-t b3-t1">
+        <div class="b3-t-n">01</div>
+        <h3>Переговоры</h3>
+        <p>Руководитель отдела продаж отправляет заказчику главу с разбором похожего проекта. Клиент читает, как вы думаете и работаете, ещё до первой встречи.</p>
+        <div class="b3-k">Что считать</div>
+        <p class="b3-m">Ответы, встречи и конверсию.</p>
+      </article>
+      <p class="b3-foot-note">Здесь только то, что можно измерить. Окупаемость, контракты и места в рейтингах мы не обещаем.</p>
+      </div>
+      <div class="b3-colR">
+      <article class="b3-t b3-t2">
+        <div class="b3-t-n">02</div>
+        <h3>Личный бренд</h3>
+        <p>Из авторского метода получаются темы колонок и докладов. Книга становится первоисточником, на который вы ссылаетесь.</p>
+        <div class="b3-k">Что считать</div>
+        <p class="b3-m">Запросы на выступления.</p>
+      </article>
+        <div class="b3-sub">
+      <article class="b3-t b3-t3">
+        <div class="b3-t-n">03</div>
+        <h3>Обучение</h3>
+        <p>Описанная методика становится общим стандартом для сотрудников.</p>
+        <div class="b3-k">Что оценивать</div>
+        <p class="b3-m">Время до первой самостоятельной сделки.</p>
+      </article>
+      <article class="b3-t b3-t4">
+        <div class="b3-t-n">04</div>
+        <h3>Новые читатели</h3>
+        <p>Печатный и электронный варианты приводят к полезному материалу по QR-коду. Читатель уходит с книгой и возвращается за продолжением.</p>
+        <div class="b3-k">Что считать</div>
+        <p class="b3-m">Переходы и целевые обращения.</p>
+      </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="b3-razbor" id="razbor" aria-labelledby="h3r">
+  <div class="b3-wrap b3-grid">
+    <h2 id="h3r">Бесплатный разбор</h2>
+    <p>За 30 минут с шеф-редактором наметим оглавление вашей книги и оценим её коммерческий потенциал. Бесплатно.</p>
+  </div>
+</section>
+</main>
+
+<footer class="b3-bottom"><div class="b3-wrap"><span>Бюро авторской книги</span><span>Концепция B3 «Полоса в колонках»</span></div></footer>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-b.js"></script>
+<script>
+(function () {
+  var B = window.Byuro;
+  B.init({ key: 'byuro-b3', set: 'b', defaults: { author: 'Мария Варламова', title: 'Пять трудных решений', subtitle: 'Разбор управленческих развилок', cover: 'bkolonka' } });
+  B.book(document.getElementById('book'), {
+    tilt: true, rest: { ry: -16, rx: 8 },
+    label: 'Пять трудных решений',
+    blurb: 'Пять управленческих развилок: что стояло на кону, какие варианты были и почему выбран один.',
+    pages: {
+      left: function () {
+        return '<div class="bk-pg"><div class="b3p-run">Глава 1</div>' +
+          '<div class="b3p-h">Решение первое: кого брать в команду, когда денег на всех не хватает</div>' +
+          '<div class="b3p-p">Любой найм начинается с вопроса: без чего бизнес не работает уже сегодня. Всё остальное можно отложить на квартал.</div>' +
+          '<div class="b3p-p">Сначала мы описываем задачу, потом человека, который её решит, и только в конце деньги.</div>' +
+          '<div class="b3p-folio"><span>Пять трудных решений</span><span>12</span></div></div>';
+      },
+      right: function () {
+        return '<div class="bk-pg"><div class="b3p-run">Из главы</div>' +
+          '<div class="b3p-q">Решение, которое нельзя отложить, обычно уже принято. Остаётся его назвать.</div>' +
+          '<div class="b3p-rule"></div>' +
+          '<div class="b3p-p">Поэтому разговор мы начинаем не с вариантов, а с цены ошибки: что случится, если выбрать неверно, и как быстро это станет видно.</div>' +
+          '<div class="b3p-folio"><span>Мария Варламова</span><span>13</span></div></div>';
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

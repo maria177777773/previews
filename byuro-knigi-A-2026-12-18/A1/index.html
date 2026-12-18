@@ -33,31 +33,31 @@ a { color: inherit; }
 .brand { font-family: "Literata", serif; font-size: 20px; font-weight: 600; letter-spacing: .01em; text-decoration: none; }
 .hdr-meet { font-size: 16px; color: #f1e4cc; text-decoration: none; border-bottom: 1px solid rgba(241,228,204,.5); }
 
-.scene { position: relative; max-width: 1320px; margin: 0 auto; padding: 32px 40px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.scene { position: relative; max-width: 1320px; margin: 0 auto; padding: 24px 40px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
 
 /* гранка */
 .sheet {
-  position: relative; z-index: 3; background: var(--paper); padding: 56px 72px 48px 72px;
+  position: relative; z-index: 3; background: var(--paper); padding: 40px 72px 44px 72px;
   transform: rotate(-1.1deg); transform-origin: 30% 10%;
   box-shadow: 0 2px 0 rgba(0,0,0,.05), 0 30px 60px -20px rgba(30,15,0,.55), 0 8px 18px -6px rgba(30,15,0,.35);
   background-image: linear-gradient(90deg, rgba(0,0,0,0) 0 calc(100% - 210px), rgba(176,65,44,.0) calc(100% - 210px));
 }
 .sheet-under { position: absolute; z-index: 2; inset: 18px -14px -16px 14px; background: var(--paper2); transform: rotate(1.6deg); box-shadow: 0 20px 40px -20px rgba(30,15,0,.5); }
-.galley-head { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--ink2); padding-bottom: 14px; margin-bottom: 36px; }
-.galley-rule { height: 1px; background: rgba(31,27,22,.25); margin-top: -36px; margin-bottom: 36px; }
+.galley-head { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--ink2); padding-bottom: 12px; margin-bottom: 28px; }
+.galley-rule { height: 1px; background: rgba(31,27,22,.25); margin-top: -28px; margin-bottom: 28px; }
 
 .sheet-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 40px; }
-h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-height: 1.04; letter-spacing: -.015em; margin: 0; }
+h1 { font-family: "Literata", serif; font-weight: 500; font-size: 66px; line-height: 1.03; letter-spacing: -.015em; margin: 0; }
 .h1-wrap { position: relative; }
 .fix { position: relative; display: inline-block; padding-top: 66px; }
 .strike { position: relative; display: inline-block; color: #6d655c; text-decoration: none; }
 .strike svg { position: absolute; left: -4%; top: 44%; width: 108%; height: 30%; overflow: visible; }
 .ins { position: absolute; left: 14px; top: 0; font-family: "Caveat", cursive; color: var(--red); font-size: 56px; line-height: 1; white-space: nowrap; text-decoration: none; transform: rotate(-4deg); transform-origin: 0 100%; }
 .caret { position: absolute; left: -10px; top: 58px; width: 24px; height: 22px; }
-.lede { font-family: "Literata", serif; font-size: 20px; line-height: 1.55; margin: 40px 0 0; max-width: 600px; text-wrap: pretty; }
+.lede { font-family: "Literata", serif; font-size: 20px; line-height: 1.55; margin: 28px 0 0; max-width: 600px; text-wrap: pretty; }
 .lede b { font-weight: 600; white-space: nowrap; }
-.use { margin: 24px 0 0; max-width: 560px; font-size: 16px; color: var(--ink2); }
-.cta-row { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.use { margin: 16px 0 0; max-width: 560px; font-size: 16px; color: var(--ink2); }
+.cta-row { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px;
   font: inherit; font-size: 18px; font-weight: 500; text-decoration: none; cursor: pointer;
@@ -73,7 +73,8 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
 .mk { position: relative; }
 .mk-n { font-family: "Literata", serif; font-size: 44px; line-height: 1; font-weight: 500; white-space: nowrap; }
 .mk-n small { font-size: 24px; font-weight: 500; }
-.mk-t { font-size: 14px; line-height: 1.4; color: var(--ink2); margin-top: 6px; }
+.mk-t { font-size: 14px; line-height: 1.4; color: var(--ink2); margin-top: 12px; }
+.mk-p { font-size: 38px; }
 .mk-tick { position: absolute; left: -31px; top: 16px; width: 14px; height: 14px; }
 
 /* предметы на столе */
@@ -130,18 +131,19 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
   .hdr { padding: 16px 16px 0; }
   .brand { font-size: 18px; }
   .hdr-meet { display: none; }
-  .scene { padding: 20px 12px 40px; }
+  .scene { padding: 12px 12px 40px; }
   .sheet { padding: 32px 22px 32px; transform: rotate(-.6deg); }
   .sheet-under { inset: 10px -6px -10px 8px; }
-  .galley-head { font-size: 12px; margin-bottom: 52px; }
-  .galley-rule { margin-bottom: 52px; }
-  .sheet-body { grid-template-columns: 1fr; gap: 32px; }
+  .galley-head { font-size: 12px; margin-bottom: 26px; }
+  .gh-x { display: none; }
+  .galley-rule { margin-bottom: 26px; }
+  .sheet-body { grid-template-columns: 1fr; gap: 22px; }
   h1 { font-size: 40px; line-height: 1.1; }
   .ins { font-size: 36px; }
   .fix { padding-top: 38px; }
   .ins { left: 8px; }
   .caret { top: 34px; left: -8px; width: 18px; height: 16px; }
-  .lede { font-size: 18px; margin-top: 28px; }
+  .lede { font-size: 17px; margin-top: 22px; }
   .cta-row .btn { width: 100%; }
   .margin { flex-direction: row; flex-wrap: wrap; gap: 20px 24px; padding-left: 0; padding-top: 20px; }
   .margin-line { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 1px; }
@@ -176,6 +178,13 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
   .shelf-plank { display: none; }
   .foot { padding: 28px 16px; }
 }
+/* свой шаблон обложки A1 «Гранка» */
+.cv-a1granka { background: #f4efe4; color: #1f1b16; font-family: "Literata", serif; }
+.cv-a1granka .g-mg { position: absolute; top: 0; bottom: 0; right: 14cqw; width: .5cqw; background: #b3261e; opacity: .55; }
+.cv-a1granka .g-a { position: absolute; left: 9cqw; right: 20cqw; top: 9cqw; font-family: "IBM Plex Mono", monospace; font-size: 4.2cqw; letter-spacing: .02em; }
+.cv-a1granka .g-t { position: absolute; left: 9cqw; right: 20cqw; top: 30cqw; font-weight: 600; line-height: 1.08; }
+.cv-a1granka .g-s { position: absolute; left: 9cqw; right: 20cqw; bottom: 22cqw; font-style: italic; font-size: 4.6cqw; }
+.cv-a1granka .g-ok { position: absolute; right: 4cqw; bottom: 8cqw; font-family: "Caveat", cursive; font-weight: 700; color: #b3261e; font-size: 8cqw; transform: rotate(-8deg); }
 </style>
 </head>
 <body>
@@ -190,7 +199,7 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
     <div style="position:relative">
       <div class="sheet-under" data-art aria-hidden="true"></div>
       <article class="sheet">
-        <div class="galley-head"><span>Гранка 1 · первая правка</span><span>Срок сдачи в печать: день 60</span></div>
+        <div class="galley-head"><span>Гранка 1<span class="gh-x"> · первая правка</span></span><span>Сдача в печать:&nbsp;день&nbsp;60</span></div>
         <div class="galley-rule" data-art aria-hidden="true"></div>
 
         <div class="sheet-body">
@@ -199,7 +208,7 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
               <h1>Книга, которую вы <span class="fix"><del class="strike" aria-hidden="true">напишете<svg viewBox="0 0 100 10" preserveAspectRatio="none" data-art><path d="M2 6 C 30 3, 60 8, 98 3" stroke="#b0412c" stroke-width="2.4" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></del><ins class="ins">расскажете</ins><svg class="caret" viewBox="0 0 28 26" aria-hidden="true" data-art><path d="M2 24 L14 4 L26 24" stroke="#b0412c" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></h1>
             </div>
             <p class="lede">Бюро авторской книги расспрашивает вас до 10 часов, пишет, редактирует и печатает тираж. От первой встречи до коробки с книгами <b>60 дней</b>, пакет <b>от 399 000 ₽</b>.</p>
-            <p class="use">Например, после выступления каждый участник уходит с вашей книгой, а через месяц пишет вам о главе про первую сделку.</p>
+            <p class="use">Например, после вашего выступления каждый гость уносит книгу с вашим именем.</p>
             <div class="cta-row">
               <a class="btn" href="#kniga">Увидеть свою книгу</a>
             </div>
@@ -219,8 +228,8 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
             </div>
             <div class="mk">
               <svg class="mk-tick" viewBox="0 0 14 14" data-art aria-hidden="true"><path d="M1 7 L13 7 M7 1 L7 13" stroke="#b0412c" stroke-width="1.6"/></svg>
-              <div class="mk-n">399 000 <small>₽</small></div>
-              <div class="mk-t">цена пакета для встреч и подарков</div>
+              <div class="mk-n mk-p"><small>от</small> 399&nbsp;000&nbsp;<small>₽</small></div>
+              <div class="mk-t">за книгу и тираж под ключ</div>
             </div>
           </aside>
         </div>
@@ -245,7 +254,7 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
   <div class="fit-in">
     <div class="fit-head">
       <h2>Ваша книга уже лежит на этом столе, осталось подписать её вашим именем</h2>
-      <p class="fit-lede">Наберите имя и название. Девять обложек, которые мы делаем для авторов, примерят их сразу, а выбранная ляжет на книгу.</p>
+      <p class="fit-lede">Наберите имя и название. Десять обложек, которые мы делаем для авторов, примерят их сразу, а выбранная ляжет на книгу.</p>
     </div>
 
     <div class="fit-grid">
@@ -269,7 +278,7 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
       </div>
 
       <div class="shelf-wrap" style="grid-column:1 / -1">
-        <div class="shelf-h"><h3>Какие обложки мы делаем</h3><span>Шесть смелых и три классические</span></div>
+        <div class="shelf-h"><h3>Какие обложки мы делаем</h3><span>Шесть смелых и четыре классические</span></div>
         <div class="shelf" id="shelf"></div>
         <div class="shelf-plank" data-art aria-hidden="true"></div>
       </div>
@@ -286,9 +295,23 @@ h1 { font-family: "Literata", serif; font-weight: 500; font-size: 72px; line-hei
 <script>
 (function () {
   var B = window.Byuro;
-  B.init({ key: 'byuro-a', set: 'a', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'antikva' } });
+  var e = B.esc;
+  /* Свой шаблон концепции: гранка с правкой редактора. Регистрировать ДО B.init. */
+  B.registerCovers('a1', [{
+    id: 'a1granka', name: 'Гранка', kind: 'классика',
+    bg: '#f4efe4', ink: '#1f1b16', endpaper: '#b3261e', board: '#f4efe4',
+    spine: { bg: '#1f1b16', color: '#f4efe4', font: '"Literata", serif', weight: 600 },
+    fonts: ['600 {} "Literata"', '400 {} "IBM Plex Mono"', '700 {} "Caveat"'],
+    render: function (v) {
+      return '<div class="g-mg"></div><div class="g-a">' + e(v.author) + '</div>' +
+        '<div class="g-t" style="font-size:' + B.sz(v.title, 11, { chars: 18, font: '600 {} "Literata"', box: 74 }) + '">' + B.hyph(v.title) + '</div>' +
+        (v.subtitle ? '<div class="g-s">' + e(v.subtitle) + '</div>' : '') +
+        '<div class="g-ok">в печать</div>';
+    }
+  }].concat(B.covers('a')));
+  B.init({ key: 'byuro-a1', set: 'a1', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a1granka' } });
   B.book(document.getElementById('book'), { tilt: true, rest: { ry: -26, rx: 10 } });
-  B.gallery(document.getElementById('shelf'), { set: 'a' });
+  B.gallery(document.getElementById('shelf'), { set: 'a1' });
   var flat = document.getElementById('flatCover');
   B.on(function (v) { B.cover(flat, v.cover, v); });
 })();

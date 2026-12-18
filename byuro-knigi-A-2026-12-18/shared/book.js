@@ -218,7 +218,7 @@
     stage.setAttribute('aria-label', label);
     stage.innerHTML =
       '<div class="bk-shadow"></div>' +
-      '<div class="bk-obj">' +
+      '<div class="bk-obj" data-art>' +
         '<div class="bk-grp bk-back"><div class="bk-face bk-out bk-out-b"></div><div class="bk-face bk-in"></div><div class="bk-face bk-kr"></div><div class="bk-face bk-kt"></div><div class="bk-face bk-kb"></div></div>' +
         '<div class="bk-face bk-spine"><div class="bk-spine-txt"></div></div>' +
         '<div class="bk-face bk-er"></div><div class="bk-face bk-et"></div><div class="bk-face bk-eb"></div>' +

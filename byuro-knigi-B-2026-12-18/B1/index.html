@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Бюро авторской книги · концепция B1 «Обложка номера»</title>
+<link rel="stylesheet" href="../shared/fonts.css">
+<link rel="stylesheet" href="../shared/book.css">
+<link rel="stylesheet" href="../shared/covers.css">
+<style>
+:root {
+  --paper: #faf9f6; --ink: #141414; --ink2: #4d4b46; --rule: rgba(20,20,20,.28);
+  --accent: #1f3fbf;
+  --serif: "Playfair Display", Georgia, serif; --sans: "Inter", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; overflow-x: clip; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--ink); background: var(--paper); }
+.b1-wrap, .b1-wrap h1, .b1-wrap h2, .b1-wrap h3 { font-variant-numeric: lining-nums; }
+a { color: inherit; }
+.b1-wrap { max-width: 1320px; margin: 0 auto; padding: 0 40px; }
+
+/* ---------- шапка номера ---------- */
+.b1-mast { padding-top: 22px; }
+.b1-mast-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+.b1-brand { font-family: var(--serif); font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -.01em; text-decoration: none; }
+.b1-kind { font-size: 14px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink2); text-align: right; }
+.b1-mast-sub { display: flex; justify-content: space-between; gap: 24px; padding: 8px 0 0; font-size: 14px; color: var(--ink2); border-top: 1px solid var(--ink); margin-top: 3px; }
+.b1-mast-sub b { font-weight: 600; color: var(--ink); }
+
+/* ---------- экран 1: обложка номера ---------- */
+.b1-hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; padding: 24px 0 28px; }
+.b1-lead { grid-column: 1 / span 7; min-width: 0; }
+.b1-rubric { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.b1-rubric i { display: block; width: 56px; height: 2px; background: var(--accent); }
+.b1-h1 { margin: 0; font-family: var(--serif); font-weight: 800; font-size: 68px; line-height: 1.04; letter-spacing: -.02em; text-wrap: balance; }
+.b1-sub { margin: 28px 0 0; max-width: 640px; font-size: 20px; line-height: 1.5; color: #2a2926; text-wrap: pretty; }
+.b1-cta { margin-top: 32px; }
+.b1-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 36px; font: inherit; font-size: 18px; font-weight: 600; letter-spacing: .01em; text-decoration: none; color: #fff; background: var(--accent); border: 2px solid var(--accent); border-radius: 0; cursor: pointer; transition: background .2s, color .2s; }
+.b1-btn:hover { background: var(--ink); border-color: var(--ink); }
+.b1-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.b1-cover-col { grid-column: 8 / span 5; min-width: 0; position: relative; }
+.b1-book .bk-stage { --bk-w: 380px; color: var(--ink); }
+.b1-book .bk-ctl { max-width: 440px; }
+.b1-book .bk-bc { padding: calc(var(--bk-w) * .12) calc(var(--bk-w) * .11); gap: calc(var(--bk-w) * .04); }
+.b1-book .bk-bc-t { font-size: calc(var(--bk-w) * .085); }
+.b1-book .bk-bc-s { font-size: calc(var(--bk-w) * .045); }
+.b1-book .bk-bc-p { font-size: calc(var(--bk-w) * .042); margin-top: calc(var(--bk-w) * .04); }
+.b1-book .bk-bc-i { font-size: calc(var(--bk-w) * .038); }
+.b1-book .bk-ctl button { border-radius: 0; border-color: var(--ink); }
+.b1-cap { margin: 4px 0 0; display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--ink2); }
+.b1-cap b { color: var(--ink); font-weight: 600; }
+
+.b1-imprint { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 14px 0 16px; border-top: 3px solid var(--ink); font-size: 14px; line-height: 1.45; color: var(--ink2); }
+.b1-imprint b { display: block; margin-bottom: 2px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: var(--ink); }
+
+/* ---------- экран 2: задачи ---------- */
+.b1-tasks { padding: 56px 0 64px; }
+.b1-tasks-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-bottom: 22px; border-bottom: 3px solid var(--ink); }
+.b1-sec-n { grid-column: 1 / span 1; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: var(--accent); }
+.b1-h2 { grid-column: 2 / span 7; margin: 0; font-family: var(--serif); font-weight: 800; font-size: 52px; line-height: 1.05; letter-spacing: -.015em; }
+.b1-lede { grid-column: 9 / span 4; margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink2); }
+
+.b1-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; margin-top: 0; }
+.b1-t { position: relative; min-width: 0; padding: 22px 0 28px; border-top: 1px solid var(--ink); margin-top: 24px; }
+.b1-t-n { display: block; font-family: var(--serif); font-weight: 400; line-height: .9; color: var(--ink2); }
+.b1-t-h { margin: 0; font-family: var(--serif); font-weight: 700; letter-spacing: -.01em; }
+.b1-t-p { margin: 0; }
+.b1-t-m { margin: 0; }
+.b1-t-m dt { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.b1-t-m dd { margin: 0; font-weight: 500; }
+
+/* главный материал */
+.b1-t-main { grid-column: 1 / span 6; grid-row: 1 / span 2; margin-top: 0; padding: 40px 40px 40px; background: var(--ink); color: var(--paper); border-top: 0; display: flex; flex-direction: column; }
+.b1-t-main .b1-t-n { font-size: 120px; color: #8f9fe0; }
+.b1-t-main .b1-t-h { font-size: 56px; line-height: 1.02; margin-top: 18px; }
+.b1-t-main .b1-t-p { font-family: var(--serif); font-size: 26px; line-height: 1.4; font-weight: 400; margin-top: 24px; max-width: 520px; }
+.b1-t-main .b1-t-m { margin-top: auto; padding-top: 28px; }
+.b1-t-main .b1-t-m dl, .b1-t-main .b1-t-m { border-top: 1px solid rgba(250,249,246,.4); }
+.b1-t-main .b1-t-m { margin-top: 36px; padding-top: 16px; }
+.b1-t-main .b1-t-m dt { color: #aebcf5; }
+.b1-t-main .b1-t-m dd { font-size: 20px; }
+.b1-pull { margin: auto 0 0; padding-top: 32px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.22; letter-spacing: -.005em; color: var(--paper); max-width: 520px; text-wrap: balance; }
+
+/* средние */
+.b1-t-a { grid-column: 7 / span 6; grid-row: 1; }
+.b1-t-b { grid-column: 7 / span 3; grid-row: 2; }
+.b1-t-a .b1-t-n, .b1-t-b .b1-t-n { font-size: 52px; }
+.b1-t-a .b1-t-h, .b1-t-b .b1-t-h { font-size: 32px; line-height: 1.08; margin-top: 12px; }
+.b1-t-a .b1-t-p, .b1-t-b .b1-t-p { font-size: 17px; margin-top: 14px; }
+.b1-t-a .b1-t-m, .b1-t-b .b1-t-m { margin-top: 18px; font-size: 16px; }
+.b1-t-a .b1-t-h { font-size: 40px; }
+.b1-t-a .b1-t-p { font-size: 21px; line-height: 1.4; max-width: 560px; }
+.b1-t-a .b1-t-m { margin-top: 22px; font-size: 17px; }
+
+/* узкая колонка */
+.b1-t-col { grid-column: 10 / span 3; grid-row: 2; background: #efede7; padding: 22px 20px 24px; border-top: 1px solid var(--ink); }
+.b1-t-col .b1-t-n { font-size: 40px; }
+.b1-t-col .b1-t-h { font-size: 28px; line-height: 1.1; margin-top: 12px; }
+.b1-t-col .b1-t-p { font-size: 17px; line-height: 1.45; margin-top: 12px; }
+.b1-t-col .b1-t-m { margin-top: 18px; font-size: 16px; line-height: 1.4; }
+.b1-t-col .b1-t-m dt { font-size: 13px; }
+
+.b1-note { margin: 28px 0 0; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--ink2); max-width: 760px; }
+
+/* ---------- разбор ---------- */
+.b1-razbor { padding: 44px 0 56px; border-top: 3px solid var(--ink); scroll-margin-top: 8px; }
+.b1-razbor-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
+.b1-razbor h2 { grid-column: 1 / span 4; margin: 0; font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.1; }
+.b1-razbor p { grid-column: 5 / span 8; margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.35; }
+
+.b1-foot { padding: 18px 0 28px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--ink2); }
+.b1-foot-in { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+/* ---------- страницы раскрытой книги ---------- */
+.b1-book .bk-page { font-family: var(--sans); color: #141414; background: #faf9f6; }
+.b1-pg { position: absolute; inset: 0; padding: 9cqw 9cqw 8cqw; display: flex; flex-direction: column; font-family: var(--sans); }
+.b1-pg-run { display: flex; justify-content: space-between; gap: 4cqw; font-size: 3.1cqw; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; padding-bottom: 2.4cqw; border-bottom: .4cqw solid #141414; color: #4d4b46; }
+.b1-pg-l { padding-right: 15cqw; }
+.b1-pg-l .b1-pg-lead { font-size: 4.4cqw; margin-top: 4cqw; }
+.b1-pg-n { font-family: "Playfair Display", serif; font-weight: 400; font-size: 26cqw; line-height: .9; margin-top: 5cqw; color: var(--accent); }
+.b1-pg-k { font-size: 3.4cqw; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-top: 4cqw; }
+.b1-pg-h { font-family: "Playfair Display", serif; font-weight: 700; font-size: 8.4cqw; line-height: 1.1; margin-top: 3cqw; letter-spacing: -.01em; }
+.b1-pg-lead { font-family: "Playfair Display", serif; font-style: italic; font-size: 5cqw; line-height: 1.35; margin-top: 5cqw; color: #2a2926; }
+.b1-pg-p { font-size: 4.2cqw; line-height: 1.5; margin: 0 0 3.2cqw; hyphens: auto; }
+.b1-pg-body { margin-top: 5cqw; }
+.b1-pg-q { margin-top: auto; padding: 4cqw 0; border-top: .6cqw solid var(--accent); border-bottom: .3cqw solid #141414; font-family: "Playfair Display", serif; font-weight: 700; font-size: 6cqw; line-height: 1.25; }
+.b1-pg-f { margin-top: auto; padding-top: 3cqw; font-size: 3.2cqw; display: flex; justify-content: space-between; color: #4d4b46; }
+.b1-tp { position: absolute; inset: 0; padding: 12cqw 10cqw 9cqw; display: flex; flex-direction: column; text-align: left; font-family: var(--sans); }
+.b1-tp-a { font-size: 4cqw; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding-bottom: 3cqw; border-bottom: .4cqw solid #141414; }
+.b1-tp-t { font-family: "Playfair Display", serif; font-weight: 700; font-size: 13cqw; line-height: 1.03; letter-spacing: -.015em; margin-top: 14cqw; overflow-wrap: break-word; hyphens: manual; }
+.b1-tp-s { font-family: "Playfair Display", serif; font-style: italic; font-size: 5.4cqw; line-height: 1.3; margin-top: 6cqw; color: #2a2926; }
+.b1-tp-i { margin-top: auto; padding-top: 3cqw; border-top: .4cqw solid #141414; font-size: 3.4cqw; letter-spacing: .04em; color: #4d4b46; }
+
+/* ---------- планшет ---------- */
+@media (max-width: 1180px) {
+  .b1-wrap { padding: 0 28px; }
+  .b1-h1 { font-size: 56px; }
+  .b1-sub { font-size: 18px; }
+  .b1-book .bk-stage { --bk-w: 300px; }
+  .b1-h2 { font-size: 42px; grid-column: 2 / span 11; }
+  .b1-lede { grid-column: 2 / span 9; margin-top: 14px; }
+  .b1-t-main { grid-column: 1 / span 7; }
+  .b1-t-main .b1-t-h { font-size: 46px; }
+  .b1-t-main .b1-t-p { font-size: 22px; }
+  .b1-t-a, .b1-t-b { grid-column: 8 / span 5; }
+  .b1-t-main { grid-row: 1 / span 2; }
+  .b1-t-col { grid-column: 1 / span 12; grid-row: 3; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 24px; align-items: start; }
+  .b1-t-col .b1-t-n { grid-column: 1 / -1; }
+  .b1-t-col .b1-t-h { grid-column: 1; margin-top: 0; }
+  .b1-t-col .b1-t-p { grid-column: 2; margin: 0; }
+  .b1-t-col .b1-t-m { grid-column: 3; margin: 0; }
+  .b1-razbor h2 { grid-column: 1 / span 12; margin-bottom: 14px; }
+  .b1-razbor p { grid-column: 1 / span 12; }
+}
+@media (max-width: 860px) {
+  .b1-hero { grid-template-columns: 1fr; padding: 28px 0 28px; row-gap: 28px; }
+  .b1-lead, .b1-cover-col { grid-column: 1; }
+  .b1-h1 { font-size: 46px; }
+  .b1-sub { max-width: none; }
+  .b1-book .bk-stage { --bk-w: 300px; }
+  .b1-imprint { grid-template-columns: 1fr; gap: 12px; }
+  .b1-tasks-head { display: block; }
+  .b1-sec-n { margin-bottom: 8px; }
+  .b1-h2 { font-size: 36px; }
+  .b1-lede { margin-top: 12px; }
+  .b1-grid { display: block; }
+  .b1-t-main, .b1-t-a, .b1-t-b, .b1-t-col { display: flex; flex-direction: column; }
+  .b1-t-a, .b1-t-b { margin-top: 24px; }
+  .b1-t-col { display: block; margin-top: 24px; }
+  .b1-t-col .b1-t-h, .b1-t-col .b1-t-p, .b1-t-col .b1-t-m { margin-top: 12px; }
+  .b1-t-col .b1-t-m { margin-top: 16px; }
+}
+@media (max-width: 560px) {
+  .b1-wrap { padding: 0 16px; }
+  .b1-mast { padding-top: 14px; }
+  .b1-brand { font-size: 26px; }
+  .b1-mast-top { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .b1-kind { text-align: left; font-size: 13px; }
+  .b1-mast-sub { display: none; }
+  .b1-hero { padding: 22px 0 24px; row-gap: 22px; }
+  .b1-rubric { margin-bottom: 14px; font-size: 13px; }
+  .b1-rubric i { width: 32px; }
+  .b1-h1 { font-size: 34px; line-height: 1.07; }
+  .b1-sub { font-size: 16px; margin-top: 18px; }
+  .b1-cta { margin-top: 22px; }
+  .b1-btn { width: 100%; min-height: 56px; padding: 0 20px; font-size: 17px; }
+  .b1-book .bk-stage { --bk-w: 230px; }
+  .b1-book .bk-ctl { gap: 8px; }
+  .b1-book .bk-ctl button { font-size: 14px; padding: 0 6px; }
+  .b1-cap { flex-direction: column; gap: 2px; }
+  .b1-tasks { padding: 48px 0 56px; }
+  .b1-h2 { font-size: 30px; }
+  .b1-t-main { padding: 24px 20px 26px; margin-top: 24px; }
+  .b1-t-main .b1-t-n { font-size: 80px; }
+  .b1-t-main .b1-t-h { font-size: 38px; }
+  .b1-t-main .b1-t-p { font-size: 20px; }
+  .b1-t-main .b1-t-m dd { font-size: 18px; }
+  .b1-pull { font-size: 26px; padding-top: 24px; }
+  .b1-razbor { padding: 36px 0 44px; }
+  .b1-razbor p { font-size: 22px; }
+  .b1-razbor h2 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+
+<div class="b1-wrap">
+  <header class="b1-mast">
+    <div class="b1-mast-top">
+      <a class="b1-brand" href="#top">Бюро авторской книги</a>
+      <div class="b1-kind">Издание для предпринимателей</div>
+    </div>
+    <div class="b1-mast-sub">
+      <span><b>Рубрика:</b> книга для бизнеса</span>
+      <span>Санкт-Петербург и Москва, работаем по всей России</span>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="b1-hero" aria-label="Первый экран">
+      <div class="b1-lead">
+        <p class="b1-rubric"><i data-art aria-hidden="true"></i>Главная тема</p>
+        <h1 class="b1-h1">Превратим ваш бизнес-опыт в изданную книгу за&nbsp;90&nbsp;дней</h1>
+        <p class="b1-sub">От вас — 15&nbsp;часов разговоров с редактором. Мы напишем и сверстаем книгу, напечатаем тираж и подготовим её к продаже на Литрес и Ozon. Для книжных сетей соберём предложение</p>
+        <div class="b1-cta"><a class="b1-btn" href="#razbor">Обсудить концепцию книги</a></div>
+      </div>
+
+      <div class="b1-cover-col">
+        <div class="b1-book" id="book"></div>
+        <p class="b1-cap"><span><b>Демо-книга</b> «<span data-bind="title"></span>»</span><span>Автор: <span data-bind="author"></span></span></p>
+      </div>
+    </section>
+
+    <div class="b1-imprint">
+      <div><b>Издание</b>Бюро авторской книги · Издание для предпринимателей</div>
+      <div><b>Как делаем</b>Литературный автор пишет, редактор проверяет логику и факты, дизайнер отвечает за обложку и вёрстку</div>
+      <div><b>Для кого</b>Основатель, коммерческий директор, руководитель отдела продаж, блогер, консультант</div>
+    </div>
+
+    <section class="b1-tasks" id="zadachi" aria-labelledby="b1-h2">
+      <div class="b1-tasks-head">
+        <div class="b1-sec-n" data-art aria-hidden="true">Тема</div>
+        <h2 class="b1-h2" id="b1-h2">Какую задачу решит книга</h2>
+        <p class="b1-lede">Четыре прикладные задачи. У каждой свой масштаб и своя метрика: что считать, чтобы понять результат.</p>
+      </div>
+
+      <div class="b1-grid">
+        <article class="b1-t b1-t-main">
+          <span class="b1-t-n" aria-hidden="true">01</span>
+          <h3 class="b1-t-h">Переговоры</h3>
+          <p class="b1-t-p">Руководитель отдела продаж отправляет заказчику главу с разбором похожего проекта.</p>
+          <dl class="b1-t-m"><dt>Что оценивать</dt><dd>Ответы, встречи и конверсию</dd></dl>
+          <p class="b1-pull">Клиент читает, как вы думаете и работаете, ещё до первой встречи.</p>
+        </article>
+
+        <article class="b1-t b1-t-a">
+          <span class="b1-t-n" aria-hidden="true">02</span>
+          <h3 class="b1-t-h">Личный бренд</h3>
+          <p class="b1-t-p">Из авторского метода получаются темы колонок и докладов.</p>
+          <dl class="b1-t-m"><dt>Что считать</dt><dd>Запросы на выступления</dd></dl>
+        </article>
+
+        <article class="b1-t b1-t-b">
+          <span class="b1-t-n" aria-hidden="true">03</span>
+          <h3 class="b1-t-h">Обучение</h3>
+          <p class="b1-t-p">Описанная методика становится общим стандартом для сотрудников.</p>
+          <dl class="b1-t-m"><dt>Что оценивать</dt><dd>Время до первой самостоятельной сделки</dd></dl>
+        </article>
+
+        <article class="b1-t b1-t-col">
+          <span class="b1-t-n" aria-hidden="true">04</span>
+          <h3 class="b1-t-h">Новые читатели</h3>
+          <p class="b1-t-p">Печатный и электронный варианты приводят к полезному материалу по&nbsp;QR-коду.</p>
+          <dl class="b1-t-m"><dt>Что считать</dt><dd>Переходы и целевые обращения</dd></dl>
+        </article>
+      </div>
+
+      <p class="b1-note">Это возможный эффект, а не обещание. Окупаемость, контракты и места в рейтингах мы не гарантируем.</p>
+    </section>
+
+    <section class="b1-razbor" id="razbor" aria-labelledby="b1-razbor-h">
+      <div class="b1-razbor-in">
+        <h2 id="b1-razbor-h">Бесплатный разбор</h2>
+        <p>За 30&nbsp;минут с шеф-редактором наметим оглавление вашей книги и оценим её коммерческий потенциал. Бесплатно.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="b1-foot">
+    <div class="b1-foot-in"><span>Бюро авторской книги · Издание для предпринимателей</span><span>Концепция B1 «Обложка номера»</span></div>
+  </footer>
+</div>
+
+<script src="../shared/book.js"></script>
+<script src="../shared/covers-b.js"></script>
+<script>
+(function () {
+  var B = window.Byuro, e = B.esc;
+  B.init({ key: 'byuro-b1', set: 'b', defaults: { author: 'Мария Варламова', title: 'Пять трудных решений', subtitle: 'О цене решений, которые нельзя отложить', cover: 'bugol' } });
+  function run(v) {
+    return '<div class="b1-pg-run"><span>' + e(v.title) + '</span><span>Бюро авторской книги</span></div>';
+  }
+  B.book(document.getElementById('book'), {
+    tilt: true, rest: { ry: -24, rx: 8 },
+    label: 'Пять трудных решений',
+    blurb: 'Книга о пяти решениях, которые руководитель принимает без гарантий, и о цене каждого из них.',
+    pages: {
+      title: function (v) {
+        return '<div class="b1-tp"><div class="b1-tp-a">' + e(v.author) + '</div>' +
+          '<div class="b1-tp-t">' + B.hyph(v.title) + '</div>' +
+          (v.subtitle ? '<div class="b1-tp-s">' + e(v.subtitle) + '</div>' : '') +
+          '<div class="b1-tp-i">Бюро авторской книги · Издание для предпринимателей</div></div>';
+      },
+      left: function (v) {
+        return '<div class="b1-pg b1-pg-l">' + run(v) +
+          '<div class="b1-pg-n">01</div>' +
+          '<div class="b1-pg-k">Решение первое</div>' +
+          '<div class="b1-pg-h">Кого брать в команду, когда денег на всех не хватает</div>' +
+          '<div class="b1-pg-lead">Любой выбор здесь означает отказ кому-то другому. Главное увидеть цену до того, как её придётся платить.</div>' +
+          '<div class="b1-pg-f"><span>12</span><span>Глава 1</span></div></div>';
+      },
+      right: function (v) {
+        return '<div class="b1-pg">' + run(v) +
+          '<div class="b1-pg-body">' +
+          '<p class="b1-pg-p">Решение о найме редко выглядит трудным в момент, когда его принимают. Трудным оно становится позже, когда видно, что получил бизнес и чего лишился.</p>' +
+          '<p class="b1-pg-p">В этой главе разбираем, из чего складывается выбор: что нужно бизнесу сейчас, что понадобится через год и кому из кандидатов придётся объяснять отказ.</p></div>' +
+          '<div class="b1-pg-q">У каждого решения есть цена. Лучше узнать её заранее.</div>' +
+          '<div class="b1-pg-f"><span>Бюро авторской книги</span><span>13</span></div></div>';
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

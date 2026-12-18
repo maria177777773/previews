@@ -1,0 +1,110 @@
+/* Шаблоны обложек. Все размеры в единицах контейнера (cqw/cqh): один шаблон
+   одинаково рисуется миниатюрой, на объёмной книге и на витрине.
+   data-art на .cv: это рисунок обложки, а не интерфейс. */
+.cv { position: absolute; inset: 0; container-type: size; overflow: hidden; hyphens: manual; overflow-wrap: break-word; line-height: 1; text-rendering: geometricPrecision; font-kerning: normal; }
+.cv * { box-sizing: border-box; }
+.cv svg { display: block; }
+
+/* 1. Плакат: название во всю ширину, строка за строкой */
+.cv-plakat { background: #e4472b; color: #fff3e4; font-family: "Oswald", sans-serif; }
+.cv-plakat .a { position: absolute; left: 7cqw; right: 7cqw; top: 6cqw; font-size: 5cqw; font-weight: 500; color: #1d120d; letter-spacing: .02em; }
+.cv-plakat .t { position: absolute; left: 7cqw; right: 7cqw; top: 50%; transform: translateY(-46%); font-weight: 700; text-transform: uppercase; }
+.cv-plakat .t span { display: block; line-height: .94; white-space: nowrap; }
+.cv-plakat .s { position: absolute; left: 7cqw; right: 7cqw; bottom: 6cqw; font-size: 4.6cqw; font-weight: 400; color: #1d120d; }
+
+/* 2. Знак: один символ на сильном цвете */
+.cv-znak { background: #f3c623; color: #121212; font-family: "Onest", sans-serif; }
+.cv-znak .a { position: absolute; left: 8cqw; top: 8cqw; right: 8cqw; font-size: 5cqw; font-weight: 500; }
+.cv-znak svg { position: absolute; left: 50%; top: 40%; width: 62cqw; transform: translate(-50%, -50%); }
+.cv-znak .t { position: absolute; left: 8cqw; right: 8cqw; bottom: 15cqw; font-size: 9.4cqw; font-weight: 800; line-height: 1.02; }
+.cv-znak .s { position: absolute; left: 8cqw; right: 8cqw; bottom: 7cqw; font-size: 4.4cqw; font-weight: 500; }
+
+/* 3. Буквица: первая буква на весь формат */
+.cv-bukvica { background: #0e3b3c; color: #eadcc0; font-family: "Playfair Display", serif; }
+.cv-bukvica .L { position: absolute; left: -4cqw; top: -14cqw; font-size: 128cqw; font-weight: 900; line-height: 1; color: #1d5a59; }
+.cv-bukvica .a { position: absolute; right: 8cqw; top: 8cqw; font-family: "Onest", sans-serif; font-size: 4.6cqw; font-weight: 500; text-align: right; }
+.cv-bukvica .t { position: absolute; left: 8cqw; right: 8cqw; bottom: 16cqw; font-size: 10.5cqw; font-weight: 700; font-style: italic; line-height: 1.04; }
+.cv-bukvica .s { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; font-family: "Onest", sans-serif; font-size: 4.4cqw; }
+
+/* 4. От руки: рукописное название на кобальте */
+.cv-ruka { background: #2443d0; color: #fff; font-family: "Onest", sans-serif; }
+.cv-ruka .t { position: absolute; left: 7cqw; right: 6cqw; top: 22cqw; font-family: "Caveat", cursive; font-weight: 700; font-size: 17cqw; line-height: .92; transform: rotate(-5deg); transform-origin: left top; }
+.cv-ruka .t svg { width: 62cqw; margin-top: 2cqw; }
+.cv-ruka .a { position: absolute; left: 8cqw; right: 8cqw; bottom: 15cqw; font-size: 5.4cqw; font-weight: 600; }
+.cv-ruka .s { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; font-size: 4.4cqw; opacity: .85; }
+
+/* 5. Две половины: название и его отражение */
+.cv-popolam { background: #f2ede4; color: #141414; font-family: "Unbounded", sans-serif; }
+.cv-popolam .cv-half { position: absolute; left: 0; right: 0; top: 0; height: 50%; background: #141414; }
+.cv-popolam .t { position: absolute; left: 7cqw; right: 7cqw; bottom: 50%; padding-bottom: 3cqw; font-size: 8.6cqw; font-weight: 700; line-height: 1.04; color: #f2ede4; }
+.cv-popolam .m { position: absolute; left: 7cqw; right: 7cqw; top: 50%; padding-bottom: 3cqw; font-size: 8.6cqw; font-weight: 700; line-height: 1.04; transform: scaleY(-1); transform-origin: 50% 50%; color: rgba(20,20,20,.16); }
+.cv-popolam .a { position: absolute; left: 7cqw; right: 7cqw; top: 7cqw; font-size: 4.4cqw; font-weight: 400; color: #f2ede4; }
+.cv-popolam .s { position: absolute; left: 7cqw; right: 7cqw; bottom: 7cqw; font-size: 4.2cqw; font-weight: 400; }
+
+/* 6. Одна линия: непрерывный рисунок одной линией */
+.cv-liniya { background: #0f2a1e; color: #c6f432; font-family: "Unbounded", sans-serif; }
+.cv-liniya svg { position: absolute; left: 0; right: 0; bottom: 14cqw; width: 100cqw; }
+.cv-liniya .t { position: absolute; left: 8cqw; right: 8cqw; top: 9cqw; font-size: 8.6cqw; font-weight: 500; line-height: 1.08; }
+.cv-liniya .a { position: absolute; left: 8cqw; right: 8cqw; bottom: 7cqw; font-family: "Onest", sans-serif; font-size: 4.8cqw; color: #f1f5e8; }
+.cv-liniya .s { display: none; }
+
+/* 7. Антиква: строгая классика */
+.cv-antikva { background: #efe8da; color: #2a241d; font-family: "Cormorant Garamond", serif; text-align: center; }
+.cv-antikva .fr { position: absolute; inset: 5cqw; border: .5cqw solid #2a241d; }
+.cv-antikva .fr::after { content: ""; position: absolute; inset: 1.4cqw; border: .25cqw solid #2a241d; }
+.cv-antikva .a { position: absolute; left: 12cqw; right: 12cqw; top: 17cqw; font-size: 4.8cqw; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.cv-antikva .t { position: absolute; left: 12cqw; right: 12cqw; top: 50%; transform: translateY(-55%); font-size: 11cqw; font-weight: 600; line-height: 1.05; }
+.cv-antikva svg { position: absolute; left: 50%; bottom: 25cqw; width: 12cqw; transform: translateX(-50%); }
+.cv-antikva .s { position: absolute; left: 12cqw; right: 12cqw; bottom: 15cqw; font-size: 5.6cqw; font-style: italic; }
+
+/* 8. Ткань и фольга */
+.cv-tkan { background-color: #5b1a24; color: #d8b76a; font-family: "Cormorant Garamond", serif; text-align: center;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 3px); }
+.cv-tkan .fr { position: absolute; inset: 9cqw 9cqw; border: .45cqw solid #c9a659; }
+.cv-tkan .a { position: absolute; left: 14cqw; right: 14cqw; top: 22cqw; font-size: 4.6cqw; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.cv-tkan .t { position: absolute; left: 14cqw; right: 14cqw; top: 50%; transform: translateY(-50%); font-size: 8.8cqw; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.12;
+  text-shadow: 0 .3cqw 0 rgba(0,0,0,.35); }
+.cv-tkan .s { position: absolute; left: 14cqw; right: 14cqw; bottom: 22cqw; font-size: 5.2cqw; font-style: italic; }
+
+/* 9. Слепое тиснение по льну */
+.cv-tisnenie { background-color: #38444f; color: #56697a; font-family: "Literata", serif;
+  background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px), repeating-linear-gradient(-45deg, rgba(0,0,0,.08) 0 1px, transparent 1px 4px); }
+.cv-tisnenie .t, .cv-tisnenie .a, .cv-tisnenie .s { position: absolute; left: 10cqw; right: 10cqw; text-shadow: -.25cqw -.25cqw 0 rgba(255,255,255,.26), .3cqw .3cqw .2cqw rgba(0,0,0,.7); }
+.cv-tisnenie .a { top: 10cqw; font-size: 5cqw; font-weight: 600; color: #cdb88a; text-shadow: 0 .2cqw .2cqw rgba(0,0,0,.4); }
+.cv-tisnenie .t { top: 30cqw; font-size: 11.5cqw; font-weight: 700; line-height: 1.06; }
+.cv-tisnenie .s { bottom: 10cqw; font-size: 5cqw; font-style: italic; color: #cdb88a; text-shadow: 0 .2cqw .2cqw rgba(0,0,0,.4); }
+
+/* ===== Вариант Б: деловые обложки, акцент берётся из --accent ===== */
+.cv-bdelo { background: #faf9f6; color: #141414; font-family: "Playfair Display", serif; }
+.cv-bdelo .band { position: absolute; left: 0; right: 0; top: 0; height: 20cqh; background: var(--accent, #1f45c6); }
+.cv-bdelo .a { position: absolute; left: 8cqw; right: 8cqw; top: calc(20cqh - 11cqw); font-family: "Inter", sans-serif; font-size: 4.6cqw; font-weight: 500; color: #faf9f6; }
+.cv-bdelo .t { position: absolute; left: 8cqw; right: 8cqw; top: calc(20cqh + 10cqw); font-size: 11.6cqw; font-weight: 700; line-height: 1.05; }
+.cv-bdelo .ft, .cv-bugol .ft { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; display: flex; flex-direction: column; gap: 3cqw; }
+.cv-bdelo .r { height: .5cqw; background: #141414; }
+.cv-bdelo .s { font-family: "Inter", sans-serif; font-size: 4.2cqw; line-height: 1.2; }
+
+.cv-bugol { background: #141414; color: #faf9f6; font-family: "Inter", sans-serif; }
+.cv-bugol .sq { position: absolute; left: 8cqw; top: 8cqw; width: 16cqw; height: 16cqw; background: var(--accent, #1f45c6); }
+.cv-bugol .t { position: absolute; left: 8cqw; right: 8cqw; top: 38cqw; font-size: 11cqw; font-weight: 700; line-height: 1.04; letter-spacing: -.01em; }
+.cv-bugol .a { font-size: 4.6cqw; font-weight: 500; color: #c8c6c0; line-height: 1.2; }
+.cv-bugol .s { font-size: 4.2cqw; color: #c8c6c0; line-height: 1.2; }
+
+.cv-baktsent { background: var(--accent, #1f45c6); color: #faf9f6; font-family: "Playfair Display", serif; }
+.cv-baktsent .t { position: absolute; left: 9cqw; right: 9cqw; top: 50%; transform: translateY(-50%); font-size: 12.6cqw; font-weight: 400; font-style: italic; line-height: 1.04; }
+.cv-baktsent .a { position: absolute; left: 9cqw; right: 9cqw; top: 9cqw; font-family: "Inter", sans-serif; font-size: 4.4cqw; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.cv-baktsent .s { position: absolute; left: 9cqw; right: 9cqw; bottom: 9cqw; font-family: "Inter", sans-serif; font-size: 4.2cqw; }
+
+.cv-bkolonka { background: #faf9f6; color: #141414; font-family: "Playfair Display", serif; }
+.cv-bkolonka .st { position: absolute; left: 0; top: 0; bottom: 0; width: 22cqw; background: var(--accent, #1f45c6); }
+.cv-bkolonka .a { position: absolute; left: 0; width: 22cqw; bottom: 8cqw; writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: flex-start; font-family: "Inter", sans-serif; font-size: 4.6cqw; font-weight: 600; color: #faf9f6; white-space: nowrap; overflow: hidden; max-height: 120cqw; }
+.cv-bkolonka .t { position: absolute; left: 30cqw; right: 7cqw; top: 14cqw; font-size: 10.4cqw; font-weight: 700; line-height: 1.06; }
+.cv-bkolonka .s { position: absolute; left: 30cqw; right: 7cqw; bottom: 9cqw; font-family: "Inter", sans-serif; font-size: 4.2cqw; line-height: 1.3; }
+
+/* миниатюры: кнопка-обложка */
+.by-thumb { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.by-thumb-c { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.414; border-radius: 2px 4px 4px 2px; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 8px 20px -8px rgba(0,0,0,.35); transition: transform .25s, box-shadow .25s; }
+.by-thumb:hover .by-thumb-c { transform: translateY(-4px); }
+.by-thumb[aria-pressed="true"] .by-thumb-c { outline: 3px solid currentColor; outline-offset: 4px; }
+.by-thumb:focus-visible .by-thumb-c { outline: 3px dashed currentColor; outline-offset: 4px; }
+.by-thumb-n { font-size: 16px; line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .by-thumb-c { transition: none; } .by-thumb:hover .by-thumb-c { transform: none; } }
