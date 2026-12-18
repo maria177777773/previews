@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Бюро авторской книги: концепции А</title>
+<link rel="stylesheet" href="shared/fonts.css">
+<style>
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; font-family: "Inter", "Golos Text", sans-serif; font-size: 16px; color: #141414; background: #e9e7e2; overflow-x: clip; }
+.bar { display: flex; align-items: center; gap: 16px; padding: 10px 16px; background: #141414; color: #f4f2ee; flex-wrap: wrap; }
+.bar h1 { font-size: 16px; font-weight: 600; margin: 0 8px 0 0; white-space: nowrap; }
+.sw { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 auto; }
+.sw a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; color: #f4f2ee; text-decoration: none; border: 1px solid rgba(244,242,238,.35); white-space: nowrap; }
+.sw a[aria-current="page"] { background: #f4f2ee; color: #141414; border-color: #f4f2ee; }
+.tools { display: flex; gap: 16px; align-items: center; }
+.tools button, .tools a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 176px; padding: 0 16px; border-radius: 22px; font: inherit; color: #141414; background: #f4f2ee; border: 0; cursor: pointer; text-decoration: none; }
+.tools button[aria-pressed="true"] { background: #f0c75e; }
+.view { flex: 1 1 auto; display: flex; justify-content: center; min-height: 0; }
+.view iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.view.phone { padding: 16px 0; }
+.view.phone iframe { width: 390px; height: min(844px, 100%); border-radius: 28px; box-shadow: 0 0 0 10px #141414, 0 30px 60px -20px rgba(0,0,0,.5); }
+.lead { margin: 0; font-size: 14px; opacity: .75; flex-basis: 100%; }
+@media (max-width: 760px) {
+  .bar { padding: 8px 12px; gap: 8px; }
+  .sw { flex-wrap: nowrap; overflow-x: auto; flex-basis: 100%; }
+  .tools { display: none; }
+  .lead { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Бюро авторской книги: концепции А</h1>
+  <nav class="sw" aria-label="Концепции"><a href="A1/" data-k="A1" aria-current="page">A1 Стол редактора</a></nav>
+  <div class="tools">
+    <button type="button" id="phone" aria-pressed="false">Вид телефона</button>
+    <a id="direct" href="A1/" target="_blank" rel="noopener">Открыть отдельно</a>
+  </div>
+  <p class="lead">Книга за 60 дней, от 399 000 ₽. Шесть концепций первых двух экранов.</p>
+</header>
+<main class="view" id="view"><iframe id="frame" src="A1/" title="Концепция"></iframe></main>
+<script>
+(function () {
+  var links = document.querySelectorAll('.sw a'), frame = document.getElementById('frame'),
+      direct = document.getElementById('direct'), view = document.getElementById('view'),
+      phone = document.getElementById('phone');
+  function show(id, push) {
+    links.forEach(function (a) { a.setAttribute('aria-current', a.dataset.k === id ? 'page' : 'false'); });
+    frame.src = id + '/'; direct.href = id + '/';
+    if (push) history.replaceState(null, '', '#' + id);
+  }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (window.innerWidth <= 760 || e.metaKey || e.ctrlKey) return; // на телефоне прямая ссылка
+      e.preventDefault(); show(a.dataset.k, true);
+    });
+  });
+  phone.addEventListener('click', function () {
+    var on = phone.getAttribute('aria-pressed') !== 'true';
+    phone.setAttribute('aria-pressed', on); view.classList.toggle('phone', on);
+  });
+  var h = location.hash.slice(1);
+  if (h && document.querySelector('.sw a[data-k="' + h + '"]')) show(h, false);
+})();
+</script>
+</body>
+</html>
