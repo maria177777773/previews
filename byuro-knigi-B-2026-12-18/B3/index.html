@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../shared/book.css">
 <link rel="stylesheet" href="../shared/covers.css">
 <style>
-:root { --paper: #faf9f6; --ink: #141414; --ink2: #4b4944; --rule: rgba(20,20,20,.22); --accent: #1e5b45; --g: 24px; }
+:root { --paper: #faf9f6; --ink: #141414; --ink2: #4b4944; --rule: rgba(20,20,20,.22); --accent: #23408e; --g: 24px; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -41,7 +41,7 @@ a { color: inherit; }
 .b3-fn::after { content: "*" attr(data-n); }
 .b3-cta-row { margin-top: 28px; }
 .b3-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; font: inherit; font-size: 18px; font-weight: 600; text-decoration: none; background: var(--accent); color: var(--paper); border-radius: 2px; border: 0; cursor: pointer; transition: background .2s; }
-.b3-btn:hover { background: #154434; }
+.b3-btn:hover { background: #182f6b; }
 .b3-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .b3-next { display: inline-block; margin: 20px 0 0 0; font-size: 15px; color: var(--ink2); text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; }
 .b3-notes { grid-column: 1 / 8; grid-row: 2; border-top: 1px solid var(--ink); padding-top: 14px; margin-top: 36px; align-self: start; }
@@ -104,13 +104,13 @@ a { color: inherit; }
 
 /* страницы разворота внутри книги */
 .bk-pg, .bk-tp { font-family: "Playfair Display", serif; color: #141414; }
-.bk-pg .b3p-run { font-family: "Inter", sans-serif; font-size: 3.1cqw; letter-spacing: .06em; text-transform: uppercase; color: #1e5b45; font-weight: 600; }
+.bk-pg .b3p-run { font-family: "Inter", sans-serif; font-size: 3.1cqw; letter-spacing: .06em; text-transform: uppercase; color: #23408e; font-weight: 600; }
 .bk-pg .b3p-h { font-size: 8cqw; line-height: 1.12; font-weight: 700; margin-top: 5cqw; }
 .bk-pg .b3p-p { font-family: "Inter", sans-serif; font-size: 3.9cqw; line-height: 1.5; margin-top: 5cqw; }
 .bk-pg .b3p-p + .b3p-p { margin-top: 3cqw; }
 .bk-pg .b3p-folio { position: absolute; left: 10cqw; right: 10cqw; bottom: 7cqw; display: flex; justify-content: space-between; font-family: "Inter", sans-serif; font-size: 3cqw; color: #6b6760; border-top: .3cqw solid #14141440; padding-top: 2cqw; }
 .bk-pg .b3p-q { font-size: 8.4cqw; line-height: 1.2; font-style: italic; font-weight: 400; margin-top: 6cqw; }
-.bk-pg .b3p-rule { height: .6cqw; width: 14cqw; background: #1e5b45; margin-top: 7cqw; }
+.bk-pg .b3p-rule { height: .6cqw; width: 14cqw; background: #23408e; margin-top: 7cqw; }
 /* левая страница разворота: край у корешка перекрыт толщиной блока, отступ шире */
 .bk-page-b .bk-pg { padding-right: 20cqw; }
 .bk-page-b .bk-pg .b3p-folio { right: 20cqw; }
