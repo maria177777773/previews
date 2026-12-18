@@ -114,6 +114,9 @@ a { color: inherit; }
 .a6-cur:focus-visible .fl { outline: 3px solid var(--ink); outline-offset: 2px; }
 .a6-chips { display: none; margin-top: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .a6-rib.is-scroll .a6-chips { display: grid; }
+.a6-rib.is-tight .a6-chips { display: grid; }
+.a6-rw.is-tight .a6-seg { font-size: 0; padding: 0; }
+.a6-rw.is-tight .a6-seg i { display: none; }
 .a6-chip { min-height: 48px; padding: 4px 2px; font: 700 13px/1.15 var(--f-txt); color: var(--ink); background: var(--paper2); border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; }
 .a6-chip.on { background: var(--sig); }
 .a6-note { margin: 8px 0 0; font-size: 13px; color: var(--ink2); }
@@ -544,8 +547,11 @@ a { color: inherit; }
   }
   function layout() {
     var cw = rs.clientWidth, f = Math.floor((cw - 16) / 60);
-    if (f >= 18) { dw = Math.min(f, 24); px = Math.max(8, (cw - dw * 60) / 2); scrollMode = false; }
-    else { dw = 20; px = cw / 2; scrollMode = true; }
+    /* все 60 дней всегда в ширину блока, без горизонтальной прокрутки; на узком экране подписи этапов уходят в кнопки под лентой */
+    if (f >= 18) { dw = Math.min(f, 24); px = Math.max(8, (cw - dw * 60) / 2); }
+    else { dw = (cw - 32) / 60; px = 16; }
+    scrollMode = false;
+    rw.classList.toggle('is-tight', f < 18); rw.parentNode.classList.toggle('is-tight', f < 18);
     trk.style.setProperty('--dw', dw + 'px'); trk.style.setProperty('--px', px + 'px');
     rw.classList.toggle('is-fit', !scrollMode); rw.parentNode.classList.toggle('is-scroll', scrollMode);
     fit(); setD(D);
