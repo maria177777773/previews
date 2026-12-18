@@ -58,7 +58,7 @@ a { color: inherit; }
 .b1-imprint b { display: block; margin-bottom: 2px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: var(--ink); }
 
 /* ---------- экран 2: задачи ---------- */
-.b1-tasks { padding: 56px 0 64px; }
+.b1-tasks { padding: 56px 0 96px; }
 .b1-tasks-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-bottom: 22px; border-bottom: 3px solid var(--ink); }
 .b1-sec-n { grid-column: 1 / span 1; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; color: var(--accent); }
 .b1-h2 { grid-column: 2 / span 7; margin: 0; font-family: var(--serif); font-weight: 800; font-size: 52px; line-height: 1.05; letter-spacing: -.015em; }
@@ -73,36 +73,14 @@ a { color: inherit; }
 .b1-t-m dt { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
 .b1-t-m dd { margin: 0; font-weight: 500; }
 
-/* главный материал */
-.b1-t-main { grid-column: 1 / span 6; grid-row: 1 / span 2; margin-top: 0; padding: 40px 40px 40px; background: var(--ink); color: var(--paper); border-top: 0; display: flex; flex-direction: column; }
-.b1-t-main .b1-t-n { font-size: 120px; color: #8f9fe0; }
-.b1-t-main .b1-t-h { font-size: 56px; line-height: 1.02; margin-top: 18px; }
-.b1-t-main .b1-t-p { font-family: var(--serif); font-size: 26px; line-height: 1.4; font-weight: 400; margin-top: 24px; max-width: 520px; }
-.b1-t-main .b1-t-m { margin-top: auto; padding-top: 28px; }
-.b1-t-main .b1-t-m dl, .b1-t-main .b1-t-m { border-top: 1px solid rgba(250,249,246,.4); }
-.b1-t-main .b1-t-m { margin-top: 36px; padding-top: 16px; }
-.b1-t-main .b1-t-m dt { color: #aebcf5; }
-.b1-t-main .b1-t-m dd { font-size: 20px; }
-.b1-pull { margin: auto 0 0; padding-top: 32px; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.22; letter-spacing: -.005em; color: var(--paper); max-width: 520px; text-wrap: balance; }
-
-/* средние */
-.b1-t-a { grid-column: 7 / span 6; grid-row: 1; }
-.b1-t-b { grid-column: 7 / span 3; grid-row: 2; }
-.b1-t-a .b1-t-n, .b1-t-b .b1-t-n { font-size: 52px; }
-.b1-t-a .b1-t-h, .b1-t-b .b1-t-h { font-size: 32px; line-height: 1.08; margin-top: 12px; }
-.b1-t-a .b1-t-p, .b1-t-b .b1-t-p { font-size: 17px; margin-top: 14px; }
-.b1-t-a .b1-t-m, .b1-t-b .b1-t-m { margin-top: 18px; font-size: 16px; }
-.b1-t-a .b1-t-h { font-size: 40px; }
-.b1-t-a .b1-t-p { font-size: 21px; line-height: 1.4; max-width: 560px; }
-.b1-t-a .b1-t-m { margin-top: 22px; font-size: 17px; }
-
-/* узкая колонка */
-.b1-t-col { grid-column: 10 / span 3; grid-row: 2; background: #efede7; padding: 22px 20px 24px; border-top: 1px solid var(--ink); }
-.b1-t-col .b1-t-n { font-size: 40px; }
-.b1-t-col .b1-t-h { font-size: 28px; line-height: 1.1; margin-top: 12px; }
-.b1-t-col .b1-t-p { font-size: 17px; line-height: 1.45; margin-top: 12px; }
-.b1-t-col .b1-t-m { margin-top: 18px; font-size: 16px; line-height: 1.4; }
-.b1-t-col .b1-t-m dt { font-size: 13px; }
+/* карточки задач: все четыре одного вида */
+.b1-t { grid-column: span 6; margin-top: 24px; padding: 24px 0 28px; border-top: 1px solid var(--ink); display: flex; flex-direction: column; }
+.b1-t:nth-child(odd) { padding-right: 24px; }
+.b1-t-n { font-size: 64px; color: var(--accent); }
+.b1-t-h { font-size: 36px; line-height: 1.08; margin-top: 14px; min-height: 1.08em; }
+.b1-t-p { font-size: 20px; line-height: 1.45; margin-top: 14px; max-width: 520px; }
+.b1-t-m { margin-top: auto; padding-top: 20px; font-size: 17px; }
+.b1-pull { margin: 36px 0 0; padding-top: 22px; border-top: 3px solid var(--ink); font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.22; letter-spacing: -.005em; max-width: 760px; text-wrap: balance; }
 
 .b1-note { margin: 28px 0 0; padding-top: 12px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--ink2); max-width: 760px; }
 
@@ -111,6 +89,7 @@ a { color: inherit; }
 .b1-razbor-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; }
 .b1-razbor h2 { grid-column: 1 / span 4; margin: 0; font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.1; }
 .b1-razbor p { grid-column: 5 / span 8; margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.35; }
+.b1-razbor .b1-cta { grid-column: 5 / span 8; margin-top: 28px; }
 
 .b1-foot { padding: 18px 0 28px; border-top: 1px solid var(--ink); font-size: 14px; color: var(--ink2); }
 .b1-foot-in { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
@@ -143,18 +122,10 @@ a { color: inherit; }
   .b1-book .bk-stage { --bk-w: 300px; }
   .b1-h2 { font-size: 42px; grid-column: 2 / span 11; }
   .b1-lede { grid-column: 2 / span 9; margin-top: 14px; }
-  .b1-t-main { grid-column: 1 / span 7; }
-  .b1-t-main .b1-t-h { font-size: 46px; }
-  .b1-t-main .b1-t-p { font-size: 22px; }
-  .b1-t-a, .b1-t-b { grid-column: 8 / span 5; }
-  .b1-t-main { grid-row: 1 / span 2; }
-  .b1-t-col { grid-column: 1 / span 12; grid-row: 3; margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 24px; align-items: start; }
-  .b1-t-col .b1-t-n { grid-column: 1 / -1; }
-  .b1-t-col .b1-t-h { grid-column: 1; margin-top: 0; }
-  .b1-t-col .b1-t-p { grid-column: 2; margin: 0; }
-  .b1-t-col .b1-t-m { grid-column: 3; margin: 0; }
+  .b1-t-h { font-size: 32px; }
+  .b1-t-p { font-size: 18px; }
   .b1-razbor h2 { grid-column: 1 / span 12; margin-bottom: 14px; }
-  .b1-razbor p { grid-column: 1 / span 12; }
+  .b1-razbor p, .b1-razbor .b1-cta { grid-column: 1 / span 12; }
 }
 @media (max-width: 860px) {
   .b1-hero { grid-template-columns: 1fr; padding: 28px 0 28px; row-gap: 28px; }
@@ -167,12 +138,7 @@ a { color: inherit; }
   .b1-sec-n { margin-bottom: 8px; }
   .b1-h2 { font-size: 36px; }
   .b1-lede { margin-top: 12px; }
-  .b1-grid { display: block; }
-  .b1-t-main, .b1-t-a, .b1-t-b, .b1-t-col { display: flex; flex-direction: column; }
-  .b1-t-a, .b1-t-b { margin-top: 24px; }
-  .b1-t-col { display: block; margin-top: 24px; }
-  .b1-t-col .b1-t-h, .b1-t-col .b1-t-p, .b1-t-col .b1-t-m { margin-top: 12px; }
-  .b1-t-col .b1-t-m { margin-top: 16px; }
+  .b1-t, .b1-t:nth-child(odd) { grid-column: 1 / -1; padding-right: 0; }
 }
 @media (max-width: 560px) {
   .b1-wrap { padding: 0 16px; }
@@ -194,12 +160,10 @@ a { color: inherit; }
   .b1-cap { flex-direction: column; gap: 2px; }
   .b1-tasks { padding: 48px 0 56px; }
   .b1-h2 { font-size: 30px; }
-  .b1-t-main { padding: 24px 20px 26px; margin-top: 24px; }
-  .b1-t-main .b1-t-n { font-size: 80px; }
-  .b1-t-main .b1-t-h { font-size: 38px; }
-  .b1-t-main .b1-t-p { font-size: 20px; }
-  .b1-t-main .b1-t-m dd { font-size: 18px; }
-  .b1-pull { font-size: 26px; padding-top: 24px; }
+  .b1-t-n { font-size: 56px; }
+  .b1-t-h { font-size: 30px; }
+  .b1-t-p { font-size: 18px; }
+  .b1-pull { font-size: 26px; padding-top: 18px; }
   .b1-razbor { padding: 36px 0 44px; }
   .b1-razbor p { font-size: 22px; }
   .b1-razbor h2 { font-size: 28px; }
@@ -225,7 +189,7 @@ a { color: inherit; }
       <div class="b1-lead">
         <p class="b1-rubric"><i data-art aria-hidden="true"></i>Главная тема</p>
         <h1 class="b1-h1">Превратим ваш бизнес-опыт в изданную книгу за&nbsp;90&nbsp;дней</h1>
-        <p class="b1-sub">От вас — 15&nbsp;часов разговоров с редактором. Мы напишем и сверстаем книгу, напечатаем тираж и подготовим её к продаже на Литрес и Ozon. Для книжных сетей соберём предложение</p>
+        <p class="b1-sub">От вас — 15&nbsp;часов разговоров с редактором. Мы напишем и сверстаем книгу, напечатаем тираж и подготовим её к продаже на Литрес и Ozon. Для книжных сетей соберём предложение.</p>
         <div class="b1-cta"><a class="b1-btn" href="#razbor">Обсудить концепцию книги</a></div>
       </div>
 
@@ -236,7 +200,7 @@ a { color: inherit; }
     </section>
 
     <div class="b1-imprint">
-      <div><b>Издание</b>Бюро авторской книги · Издание для предпринимателей</div>
+      <div><b>Что получаете</b>Написанную и сверстанную книгу, напечатанный тираж и электронную версию для Литрес и Ozon</div>
       <div><b>Как делаем</b>Литературный автор пишет, редактор проверяет логику и факты, дизайнер отвечает за обложку и вёрстку</div>
       <div><b>Для кого</b>Основатель, коммерческий директор, руководитель отдела продаж, блогер, консультант</div>
     </div>
@@ -249,29 +213,28 @@ a { color: inherit; }
       </div>
 
       <div class="b1-grid">
-        <article class="b1-t b1-t-main">
+        <article class="b1-t">
           <span class="b1-t-n" aria-hidden="true">01</span>
           <h3 class="b1-t-h">Переговоры</h3>
           <p class="b1-t-p">Руководитель отдела продаж отправляет заказчику главу с разбором похожего проекта.</p>
-          <dl class="b1-t-m"><dt>Что оценивать</dt><dd>Ответы, встречи и конверсию</dd></dl>
-          <p class="b1-pull">Клиент читает, как вы думаете и работаете, ещё до первой встречи.</p>
+          <dl class="b1-t-m"><dt>Что считать</dt><dd>Ответы, встречи и конверсию</dd></dl>
         </article>
 
-        <article class="b1-t b1-t-a">
+        <article class="b1-t">
           <span class="b1-t-n" aria-hidden="true">02</span>
           <h3 class="b1-t-h">Личный бренд</h3>
           <p class="b1-t-p">Из авторского метода получаются темы колонок и докладов.</p>
           <dl class="b1-t-m"><dt>Что считать</dt><dd>Запросы на выступления</dd></dl>
         </article>
 
-        <article class="b1-t b1-t-b">
+        <article class="b1-t">
           <span class="b1-t-n" aria-hidden="true">03</span>
           <h3 class="b1-t-h">Обучение</h3>
           <p class="b1-t-p">Описанная методика становится общим стандартом для сотрудников.</p>
-          <dl class="b1-t-m"><dt>Что оценивать</dt><dd>Время до первой самостоятельной сделки</dd></dl>
+          <dl class="b1-t-m"><dt>Что считать</dt><dd>Время до первой самостоятельной сделки</dd></dl>
         </article>
 
-        <article class="b1-t b1-t-col">
+        <article class="b1-t">
           <span class="b1-t-n" aria-hidden="true">04</span>
           <h3 class="b1-t-h">Новые читатели</h3>
           <p class="b1-t-p">Печатный и электронный варианты приводят к полезному материалу по&nbsp;QR-коду.</p>
@@ -279,13 +242,15 @@ a { color: inherit; }
         </article>
       </div>
 
+      <p class="b1-pull">Клиент читает, как вы думаете и работаете, ещё до первой встречи.</p>
       <p class="b1-note">Это возможный эффект, а не обещание. Окупаемость, контракты и места в рейтингах мы не гарантируем.</p>
     </section>
 
     <section class="b1-razbor" id="razbor" aria-labelledby="b1-razbor-h">
       <div class="b1-razbor-in">
         <h2 id="b1-razbor-h">Бесплатный разбор</h2>
-        <p>За 30&nbsp;минут с шеф-редактором наметим оглавление вашей книги и оценим её коммерческий потенциал. Бесплатно.</p>
+        <p>За 30&nbsp;минут с шеф-редактором наметим оглавление вашей книги и оценим её коммерческий потенциал.</p>
+        <div class="b1-cta"><a class="b1-btn" href="#razbor">Записаться на разбор</a></div>
       </div>
     </section>
   </main>

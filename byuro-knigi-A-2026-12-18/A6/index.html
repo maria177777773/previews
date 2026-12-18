@@ -79,14 +79,14 @@ a { color: inherit; }
 .a6-bx .a6-f { background: linear-gradient(180deg, #d2a468, #b98a4f); backface-visibility: visible; -webkit-backface-visibility: visible; }
 .a6-bx .a6-flr { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); background: #9a7442; transform: translateZ(-.5px); }
 .a6-bx .a6-fb { background: linear-gradient(180deg, #d9ae72, #c19457); display: flex; align-items: center; padding-left: 14px; }
-.a6-lab { background: #fbfaf6; color: var(--ink); border: 1px solid var(--ink); padding: 3px 8px; font-size: 13px; line-height: 1.15; font-weight: 700; max-width: 200px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.a6-lab { background: #fbfaf6; color: var(--ink); border: 1px solid var(--ink); padding: 3px 8px; font-size: 13px; line-height: 1.15; font-weight: 700; max-width: 200px; white-space: normal; overflow-wrap: anywhere; }
 .a6-stc { position: absolute; left: 12px; top: 10px; z-index: 2; display: flex; align-items: baseline; gap: 10px; pointer-events: none; }
 .a6-stc b { font-family: var(--f-num); font-weight: 700; font-size: 44px; line-height: 1; color: var(--ink); }
 .a6-stc span { font-size: 15px; font-weight: 600; background: var(--paper); border: 1px solid var(--ink); padding: 2px 8px; border-radius: 3px; }
 .a6-obj { position: absolute; left: 12px; bottom: 10px; right: 12px; z-index: 2; margin: 0; font-size: 14px; font-weight: 600; background: var(--paper); border: 1px solid var(--ink); padding: 4px 10px; border-radius: 3px; width: max-content; max-width: calc(100% - 24px); }
 
 /* лента */
-.a6-rib { max-width: 1320px; margin: 0 auto; padding: 20px 32px 28px; }
+.a6-rib { max-width: 1320px; margin: 0 auto; padding: 120px 32px 120px; }
 .a6-rh { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
 .a6-rh .t { font-size: 16px; font-weight: 700; }
 .a6-rh .h { font-size: 14px; color: var(--ink2); }
@@ -114,19 +114,19 @@ a { color: inherit; }
 .a6-cur:focus-visible .fl { outline: 3px solid var(--ink); outline-offset: 2px; }
 .a6-chips { display: none; margin-top: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .a6-rib.is-scroll .a6-chips { display: grid; }
-.a6-chip { min-height: 48px; padding: 4px 2px; font: 700 12.5px/1.15 var(--f-txt); color: var(--ink); background: var(--paper2); border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; }
+.a6-chip { min-height: 48px; padding: 4px 2px; font: 700 13px/1.15 var(--f-txt); color: var(--ink); background: var(--paper2); border: 2px solid var(--ink); border-radius: 4px; cursor: pointer; }
 .a6-chip.on { background: var(--sig); }
 .a6-note { margin: 8px 0 0; font-size: 13px; color: var(--ink2); }
 
 /* экран 2 */
 .a6-s2 { background: var(--paper2); border-top: 2px solid var(--ink); }
-.a6-s2w { max-width: 1320px; margin: 0 auto; padding: 56px 32px 72px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.a6-bookcol { position: sticky; top: 24px; min-width: 0; }
+.a6-s2w { max-width: 1320px; margin: 0 auto; padding: 120px 32px 120px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.a6-bookcol { position: sticky; top: 24px; align-self: start; min-width: 0; }
 .a6-leaf { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; }
 .a6-leaf-h { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px 10px; background: var(--sig); border-bottom: 2px dashed var(--ink); font-family: var(--f-num); font-weight: 700; font-size: 26px; letter-spacing: .08em; text-transform: uppercase; }
 .a6-leaf-h .hole { width: 14px; height: 14px; border-radius: 50%; background: var(--paper2); border: 2px solid var(--ink); }
 .a6-leaf-b { position: relative; padding: 28px 20px 18px; }
-.a6-ghost { position: absolute; right: -6px; top: -30px; font-family: var(--f-num); font-weight: 700; font-size: 320px; line-height: 1; color: rgba(22,24,27,.07); pointer-events: none; }
+.a6-ghost { position: absolute; right: 8px; top: 4px; font-family: var(--f-num); font-weight: 700; font-size: 280px; line-height: 1; color: rgba(22,24,27,.04); pointer-events: none; }
 .a6-bookcol .bk-stage { --bk-w: 290px; position: relative; }
 .a6-bookcol .bk-ctl { position: relative; margin-top: 8px; }
 .a6-s2-eb { font-family: var(--f-num); font-weight: 700; font-size: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--sig-t); margin: 0 0 6px; }
@@ -147,7 +147,7 @@ a { color: inherit; }
 .a6-shelf .by-thumb[aria-pressed="true"] { background: #ffd9c4; }
 .a6-shelf .by-thumb[aria-pressed="true"]::before { color: var(--ink); }
 .a6-shelf .by-thumb-n { font-size: 14px; font-weight: 600; }
-.a6-ftr { max-width: 1320px; margin: 0 auto; padding: 22px 32px 36px; font-size: 14px; color: var(--ink2); border-top: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.a6-ftr { width: min(1256px, calc(100% - 64px)); margin: 0 auto; padding: 22px 0 36px; font-size: 14px; color: var(--ink2); border-top: 2px solid var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 1100px) {
   .a6-hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
@@ -160,8 +160,6 @@ a { color: inherit; }
   .a6-bookcol .bk-stage { --bk-w: 112px; }
   .a6-bookcol .bk-ctl { display: none; }
   .a6-set { padding: 22px 20px 0; min-width: 0; }
-  .a6-shelf { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1px; }
-  .a6-shelf .by-thumb { flex: 0 0 132px; scroll-snap-align: start; }
 }
 @media (max-width: 760px) {
   .a6-hdr { padding: 10px 20px; }
@@ -173,8 +171,18 @@ a { color: inherit; }
   .a6-stc b { font-size: 36px; }
   .a6-ledger .v { font-size: 22px; }
   .a6-btn { width: 100%; }
+  .a6-rib { padding: 64px 20px 64px; }
+  .a6-s2w { padding: 0 0 64px; }
+  .a6-bookcol { padding: 8px 20px 10px; }
+  .a6-leaf { border-width: 2px; background: var(--paper); box-shadow: 3px 3px 0 var(--ink); }
+  .a6-leaf-h { display: flex; padding: 6px 16px 4px; font-size: 17px; }
+  .a6-leaf-h .hole { width: 10px; height: 10px; }
+  .a6-leaf-b { padding: 14px 10px 8px; }
+  .a6-bookcol .bk-stage { --bk-w: 244px; }
+  .a6-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a6-shelf .by-thumb { padding: 32px 10px 10px; }
   .a6-fields { grid-template-columns: minmax(0, 1fr); }
-  .a6-ftr { padding: 20px; }
+  .a6-ftr { width: calc(100% - 40px); padding: 20px 0 28px; }
 }
 
 /* свои обложки (размеры в cqw) */
@@ -203,6 +211,40 @@ a { color: inherit; }
 .cv-a6shtamp .p-st { position: absolute; right: 9cqw; bottom: 9cqw; width: 30cqw; height: 30cqw; border-radius: 50%; border: 1cqw solid #c93a00; color: #c93a00; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-14deg); font-family: "Oswald", sans-serif; text-transform: uppercase; letter-spacing: .08em; line-height: 1.1; background: rgba(241,239,232,.85); }
 .cv-a6shtamp .p-st b { font-size: 9cqw; font-weight: 700; letter-spacing: 0; }
 .cv-a6shtamp .p-st span { font-size: 3.8cqw; font-weight: 600; }
+
+/* ====== расчёт стоимости ====== */
+.a6-calcbtn { margin-top: 28px; cursor: pointer; font-family: var(--f-txt); }
+.a6-calc { background: var(--paper); border-top: 2px solid var(--ink); }
+.a6-calc[hidden] { display: none; }
+.a6-calc-in { max-width: 1320px; margin: 0 auto; padding: 96px 32px 120px; }
+.a6-calc-h { margin: 0 0 12px; font-weight: 800; font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -.01em; }
+.a6-calc-yours { margin: 0 0 28px; max-width: 46em; font-size: 19px; line-height: 1.4; color: var(--ink2); overflow-wrap: anywhere; }
+.a6-pk { display: grid; grid-auto-rows: 1fr; margin: 0; padding: 0; border: 0; border-top: 2px solid var(--ink); min-width: 0; }
+.a6-pk legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.a6-pk label { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.7fr) auto; column-gap: 28px; align-items: center; min-height: 116px; padding: 20px 14px; border-bottom: 2px solid var(--ink); cursor: pointer; transition: background .15s; }
+.a6-pk label::before { content: ""; width: 20px; height: 20px; border: 2px solid var(--ink); background: var(--paper); }
+.a6-pk label:has(input:checked)::before { background: var(--sig); box-shadow: inset 0 0 0 3px var(--paper); }
+.a6-pk label:has(input:checked) { background: #ffd9c4; }
+.a6-pk label:hover { background: var(--paper2); }
+.a6-pk label:has(input:checked):hover { background: #ffd9c4; }
+.a6-pk label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: -3px; }
+.a6-pk input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.a6-pk .n { font-family: var(--f-num); font-weight: 600; font-size: 28px; line-height: 1.1; text-transform: uppercase; letter-spacing: .02em; }
+.a6-pk .d { font-size: 15px; line-height: 1.5; color: var(--ink2); }
+.a6-pk .p { font-family: var(--f-num); font-weight: 700; font-size: 34px; line-height: 1; white-space: nowrap; }
+.a6-calc-all { margin: 22px 0 0; max-width: 46em; font-size: 16px; color: var(--ink2); }
+.a6-calc-sum { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 24px 0 0; padding: 16px 22px; background: var(--sig); border: 2px solid var(--ink); border-radius: 4px; box-shadow: 4px 4px 0 var(--ink); }
+.a6-calc-sum span { font-size: 17px; font-weight: 700; }
+.a6-calc-sum b { font-family: var(--f-num); font-weight: 700; font-size: 44px; line-height: 1; white-space: nowrap; }
+@media (max-width: 760px) {
+  .a6-calc-in { padding: 56px 20px 72px; }
+  .a6-calc-yours { font-size: 17px; }
+  .a6-pk label { grid-template-columns: 24px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 8px; min-height: 132px; padding: 16px 4px; align-content: center; }
+  .a6-pk .d { grid-column: 2 / -1; grid-row: 2; }
+  .a6-pk .n { font-size: 22px; }
+  .a6-pk .p { font-size: 26px; }
+  .a6-calc-sum b { font-size: 34px; }
+}
 </style>
 </head>
 <body>
@@ -266,12 +308,24 @@ a { color: inherit; }
         <label class="a6-fld"><span>Название</span><input data-input="title" type="text" autocomplete="off" maxlength="80"></label>
         <label class="a6-fld wide"><span>Подзаголовок</span><input data-input="subtitle" type="text" autocomplete="off" maxlength="80"></label>
       </div>
-      <div class="a6-shh"><h3>Полка обложек</h3><p>Нажмите на обложку, и книга сверху сменит наряд</p></div>
+      <div class="a6-shh"><h3>Полка обложек</h3><p>Восемь обложек: нажмите на любую, и книга сменит наряд</p></div>
       <div class="a6-shelf" id="shelf"></div>
+      <button type="button" class="a6-btn a6-calcbtn" id="a6go" aria-controls="a6calc" aria-expanded="false">Рассчитать стоимость</button>
     </div>
   </div>
 </section>
 </main>
+
+<section class="a6-calc" id="a6calc" aria-labelledby="a6-calc-h" hidden>
+  <div class="a6-calc-in">
+    <h2 class="a6-calc-h" id="a6-calc-h">Стоимость вашей книги</h2>
+    <p class="a6-calc-yours" id="a6sum"></p>
+    <fieldset class="a6-pk" id="a6pk"><legend>Пакет издания</legend></fieldset>
+    <p class="a6-calc-all">Во всех пакетах: интервью до 10&nbsp;часов, литературный автор, редактор, три раунда правок, корректура, дизайн, вёрстка, печать. Доставка отдельно.</p>
+    <p class="a6-calc-sum"><span>Итого:</span><b id="a6tot"></b></p>
+  </div>
+</section>
+
 
 <footer class="a6-ftr"><span>Бюро авторской книги</span><span>Концепция A6 «60 дней»</span></footer>
 
@@ -300,7 +354,7 @@ a { color: inherit; }
     return s + '</svg>';
   })();
 
-  B.registerCovers('a6', [
+  var own6 = [
     { id: 'a6den', name: 'День 60', kind: 'броская', bg: '#ff5a14', ink: '#16181b', endpaper: '#16181b', board: '#ff5a14',
       spine: { bg: '#16181b', color: '#ff5a14', font: '"Oswald", sans-serif', weight: 700, upper: true },
       fonts: ['700 {} "Oswald"', '700 {} "Onest"', '500 {} "Onest"'],
@@ -323,11 +377,55 @@ a { color: inherit; }
         return '<div class="p-au">' + e(v.author) + '</div><div class="p-b"><div class="p-t" style="font-size:' + B.sz(v.title, 10.5, { chars: 18, font: '600 {} "Literata"', box: 70 }) + '">' + B.hyph(v.title) + '</div>' +
           (v.subtitle ? '<div class="p-s">' + e(v.subtitle) + '</div>' : '') + '</div><div class="p-st" data-art><span>выход</span><b>60</b><span>день</span></div>';
       } }
-  ].concat(B.covers('a')));
+  ];
+  var base6 = B.covers('a');
+  function pick6(id) { return own6.filter(function (t) { return t.id === id; })[0] || base6.filter(function (t) { return t.id === id; })[0]; }
+  B.registerCovers('a6', ['a6den', 'a6shkala', 'a6shtamp', 'plakat', 'bukvica', 'antikva', 'liniya', 'tkan'].map(pick6));
 
   B.init({ key: 'byuro-a6', set: 'a6', defaults: { author: 'Мария Варламова', title: 'Хочу увидеть, как это сделано', subtitle: '50 событий мира', cover: 'a6den' } });
+  if (!B.covers('a6').some(function (c) { return c.id === B.get().cover; })) B.set({ cover: 'a6den' });
   B.book(document.getElementById('book'), { tilt: true, rest: { ry: -26, rx: 10 } });
   B.gallery(document.getElementById('shelf'), { set: 'a6' });
+
+  /* ---------- расчёт стоимости (ключ общий для всех концепций) ---------- */
+  var RK = 'byuro-raschet', rm0 = null;
+  try { rm0 = JSON.parse(localStorage.getItem(RK) || 'null'); } catch (x) {}
+  var armed = !!rm0;
+  if (rm0) {
+    var pp = {};
+    if (typeof rm0.author === 'string' && rm0.author) pp.author = rm0.author;
+    if (typeof rm0.title === 'string' && rm0.title) pp.title = rm0.title;
+    if (rm0.cover && B.covers('a6').some(function (c) { return c.id === rm0.cover; })) pp.cover = rm0.cover;
+    B.set(pp);
+  }
+  var PK = [
+    { id: 'ekspert', n: 'Экспертная книга', p: 399000, d: ['100 экз.', 'твёрдый переплёт А5', 'PDF'] },
+    { id: 'avtor', n: 'Авторское издание', p: 549000, d: ['200 экз.', 'фольга, закладка с QR-кодом', 'PDF и сайт книги'] },
+    { id: 'kollekc', n: 'Коллекционное издание', p: 789000, d: ['300 экз.', 'тканевый переплёт и 10 подарочных футляров', 'PDF, сайт, фотосессия, аудиокнига'] }
+  ];
+  function money(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
+  var pkEl = document.getElementById('a6pk'), totEl = document.getElementById('a6tot'), sumEl = document.getElementById('a6sum'),
+      calc = document.getElementById('a6calc'), go = document.getElementById('a6go');
+  PK.forEach(function (k, i) {
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="a6pk" value="' + k.id + '"' + (i === 0 ? ' checked' : '') + '><span class="n">' + B.esc(k.n) + '</span><span class="d">' + k.d.map(B.esc).join('<br>') + '</span><span class="p">' + money(k.p) + '</span>';
+    pkEl.appendChild(l);
+  });
+  if (rm0 && rm0.paket) { var rr = pkEl.querySelector('input[value="' + String(rm0.paket).replace(/[^a-z]/g, '') + '"]'); if (rr) rr.checked = true; }
+  function pkSel() { var c = pkEl.querySelector('input:checked'); return PK.filter(function (k) { return c && k.id === c.value; })[0] || PK[0]; }
+  function showTot() { totEl.textContent = money(pkSel().p); }
+  function snap() { var v = B.view(), t = B.tpl(v.cover); return { title: v.title, author: v.author, cover: t.id, coverName: t.name, paket: pkSel().id }; }
+  function save() { try { localStorage.setItem(RK, JSON.stringify(snap())); } catch (x) {} }
+  function showSum() { var s = snap(); sumEl.textContent = 'Ваша книга: «' + s.title + '», ' + s.author + ', обложка «' + s.coverName + '»'; }
+  pkEl.addEventListener('change', function () { showTot(); if (armed) save(); });
+  B.on(function () { if (armed) { save(); showSum(); } });
+  go.addEventListener('click', function () {
+    armed = true; save(); showSum(); showTot();
+    calc.hidden = false; go.setAttribute('aria-expanded', 'true');
+    var rmo = B.reducedMotion || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    calc.scrollIntoView({ behavior: rmo ? 'auto' : 'smooth', block: 'start' });
+  });
+  showTot();
 
   /* ---------- сцена сборки ---------- */
   var W = 190, H = 269, G = 30, PAD = 10, STEP = 2, NS = 36, BT = 4, T = NS * STEP + 2 * BT, WH = T - 10;
@@ -516,13 +614,17 @@ a { color: inherit; }
     [document.getElementById('a6sp1'), document.getElementById('a6sp2')].forEach(function (s) {
       s.style.fontFamily = sp.font || 'inherit'; s.style.fontWeight = sp.weight || 600; s.textContent = v.author + ' · ' + v.title;
     });
-    lab.textContent = v.author + ': ' + v.title;
+    var aw = String(v.author || '').trim().split(/\s+/);
+    var sh = aw.length > 1 ? aw[0].charAt(0) + '. ' + aw[aw.length - 1] : aw[0];
+    lab.textContent = (sh ? sh + ' \u00b7 ' : '') + '100\u00a0экз.';
   });
 
+  var narrow = !!(window.matchMedia && matchMedia('(max-width: 760px)').matches);
+  // на телефоне сразу день 60: готовая коробка тиража, лента прокручена в конец
   layout();
-  setD(60);
+  setD(D);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setD(D); });
-  demo();
+  if (!narrow) demo();
 })();
 </script>
 </body>

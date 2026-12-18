@@ -58,7 +58,7 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
 .a3-chn i{font-family:var(--a3-serif);font-style:normal;font-weight:300;font-size:54px;line-height:1;color:var(--a3-mark-t)}
 .a3-chn span{font-family:var(--a3-serif);font-style:italic;font-size:17px;color:var(--a3-mute)}
 .a3-dc{float:left;font-family:var(--a3-serif);font-weight:600;font-size:3.4em;line-height:.82;padding:.06em 0 0 0;margin-right:-.05em;color:var(--a3-mark-t)}
-.a3-demo-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.a3-demo-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 14px;margin-top:16px}
 .a3-legend{margin:0;font-size:15px;color:var(--a3-mute);max-width:34em}
 .a3-legend mark{background:linear-gradient(transparent 55%,rgba(200,83,31,.32) 55%);color:inherit;padding:0 2px}
 
@@ -99,8 +99,8 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
 .a3-shelf-col{grid-area:shelf;min-width:0}
 .a3-shelf-h{margin:0 0 6px;font-family:var(--a3-serif);font-weight:600;font-size:26px;line-height:1.2}
 .a3-shelf-p{margin:0 0 14px;color:#d9d6cb;font-size:17px}
-.a3-shelf{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 12px;padding:12px 12px 18px;margin:0 -12px;scrollbar-color:#868a93 transparent}
-.a3-shelf .by-thumb{flex:0 0 136px;scroll-snap-align:start;color:var(--a3-paper)}
+.a3-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,176px));justify-content:start;gap:26px 34px;padding:12px 12px 18px;margin:0 -12px}
+.a3-shelf .by-thumb{width:100%;min-width:0;color:var(--a3-paper)}
 .a3-shelf .by-thumb-n{color:#d9d6cb}
 
 /* ---------- свои обложки ---------- */
@@ -143,7 +143,7 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
   .a3-lab-left{display:contents}
   .a3-intro .a3-lab-p{margin-bottom:0}
   .a3-stage-col{position:sticky;top:0;z-index:4;background:var(--a3-night);padding:8px 0 10px;margin:0 -20px;padding-left:20px;padding-right:20px}
-  .a3-stage-col .bk-stage{--bk-w:124px}
+  .a3-stage-col .bk-stage{--bk-w:216px;min-height:calc(var(--bk-h) * 1.02)}
   .a3-stage-col .bk-ctl{margin-top:4px;gap:10px}
   .a3-stage-col .bk-ctl button{min-height:44px;font-size:14px}
 }
@@ -165,9 +165,44 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
   .a3-btn-s{width:auto;min-height:48px;padding:0 22px;font-size:15px}
   .a3-ledger dd{font-size:20px}
   .a3-lab-sec{padding:36px 0 48px}
-  .a3-shelf .by-thumb{flex-basis:112px}
+  .a3-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px}
 }
 .a3-btn[hidden]{display:none}
+/* ---------- расчёт стоимости ---------- */
+.a3-calc-go{margin-top:26px;display:flex}
+.a3-calc-go .a3-btn{background:var(--a3-paper);color:var(--a3-ink);border-color:var(--a3-paper)}
+.a3-calc-go .a3-btn:hover{background:var(--a3-mark-l);border-color:var(--a3-mark-l);color:var(--a3-ink)}
+.a3-calc{background:var(--a3-sheet);border-top:2px solid var(--a3-ink);padding:52px 0 64px}
+.a3-calc[hidden]{display:none}
+.a3-calc-h{margin:0 0 6px;font-family:var(--a3-serif);font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.1}
+.a3-calc-yours{margin:0 0 26px;font-family:var(--a3-mono);font-size:16px;line-height:1.5;color:var(--a3-mute);overflow-wrap:anywhere}
+.a3-pk{display:grid;grid-auto-rows:1fr;gap:0;margin:0;padding:0;border:0;max-width:980px}
+.a3-pk legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.a3-pk label{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;column-gap:28px;align-items:baseline;padding:20px 18px;min-height:96px;border-bottom:1px dotted rgba(35,37,42,.55);cursor:pointer;font-family:var(--a3-mono)}
+.a3-pk label:first-of-type{border-top:1px dotted rgba(35,37,42,.55)}
+.a3-pk input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.a3-pk .n{font-weight:600;font-size:18px;line-height:1.3}
+.a3-pk .n::before{content:"[ ] ";color:var(--a3-mute)}
+.a3-pk .d{font-size:15px;line-height:1.55;color:var(--a3-mute)}
+.a3-pk .d b{font-weight:600;color:var(--a3-ink)}
+.a3-pk .p{font-weight:600;font-size:22px;white-space:nowrap}
+.a3-pk label:hover{background:rgba(200,83,31,.08)}
+.a3-pk label:has(input:checked){background:linear-gradient(transparent 0,rgba(200,83,31,.18) 0)}
+.a3-pk label:has(input:checked) .n::before{content:"[x] ";color:var(--a3-mark-t)}
+.a3-pk label:has(input:focus-visible){outline:3px solid var(--a3-mark);outline-offset:-3px}
+.a3-calc-all{margin:22px 0 0;max-width:46em;font-size:17px;color:var(--a3-ink)}
+.a3-calc-sum{margin:22px 0 0;max-width:980px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:16px 18px;background:var(--a3-ink);color:var(--a3-paper);font-family:var(--a3-mono)}
+.a3-calc-sum span{font-size:16px}
+.a3-calc-sum b{font-size:26px;font-weight:600;white-space:nowrap}
+@media (max-width:760px){
+  .a3-calc{padding:36px 0 48px}
+  .a3-pk label{grid-template-columns:minmax(0,1fr) auto;row-gap:8px;padding:16px 4px;min-height:0}
+  .a3-pk .d{grid-column:1 / -1;grid-row:2}
+  .a3-pk .n{font-size:17px}
+  .a3-pk .p{font-size:20px}
+  .a3-calc-go .a3-btn{width:100%}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.a3-f,.a3-k,.a3-s,.a3-chn{transition:none}}
 </style>
 </head>
@@ -235,8 +270,18 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
         <h3 class="a3-shelf-h">Выберите обложку</h3>
         <p class="a3-shelf-p">Ваше имя уже стоит на каждой, нажмите на любую, и она ляжет на книгу.</p>
         <div class="a3-shelf" id="shelf"></div>
+        <div class="a3-calc-go"><button type="button" class="a3-btn" id="a3go" aria-controls="a3calc" aria-expanded="false">Рассчитать стоимость</button></div>
       </div>
     </div>
+  </div>
+</section>
+<section class="a3-calc" id="a3calc" aria-labelledby="a3-calc-h" hidden>
+  <div class="a3-wrap">
+    <h2 class="a3-calc-h" id="a3-calc-h">Стоимость вашей книги</h2>
+    <p class="a3-calc-yours" id="a3sum"></p>
+    <fieldset class="a3-pk" id="a3pk"><legend>Пакет издания</legend></fieldset>
+    <p class="a3-calc-all">Во всех пакетах: интервью до 10 часов, литературный автор, редактор, три раунда правок, корректура, дизайн, вёрстка, печать. Доставка отдельно.</p>
+    <p class="a3-calc-sum"><span>Итого:</span><b id="a3tot"></b></p>
   </div>
 </section>
 </main>
@@ -281,6 +326,17 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
   B.registerCovers('a3', own.concat(B.covers('a')));
   B.init({ key:'byuro-a3', set:'a3', defaults:{ author:'Мария Варламова', title:'Хочу увидеть, как это сделано', subtitle:'50 событий мира', cover:'a3rasshifr' } });
 
+  /* данные из расчёта (если пользователь уже нажимал «Рассчитать стоимость») */
+  var rm0 = null;
+  try { rm0 = JSON.parse(localStorage.getItem('byuro-raschet') || 'null'); } catch (x) {}
+  if (rm0) {
+    var pp = {};
+    if (typeof rm0.author === 'string' && rm0.author) pp.author = rm0.author;
+    if (typeof rm0.title === 'string' && rm0.title) pp.title = rm0.title;
+    if (rm0.cover && B.covers('a3').some(function(c){ return c.id === rm0.cover; })) pp.cover = rm0.cover;
+    B.set(pp);
+  }
+
   B.book(document.getElementById('book'), {
     tilt:true, rest:{ ry:-26, rx:10 },
     pages:{
@@ -302,6 +358,36 @@ body{margin:0;background:var(--a3-paper);color:var(--a3-ink);font-family:var(--a
   window.addEventListener('resize', fitAll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
   fitAll();
+
+
+  /* ---------- расчёт стоимости ---------- */
+  var RK = 'byuro-raschet', armed = !!rm0;
+  var PK = [
+    { id:'ekspert', n:'Экспертная книга', p:399000, d:['100 экз.','твёрдый переплёт А5','PDF'] },
+    { id:'avtor', n:'Авторское издание', p:549000, d:['200 экз.','фольга, закладка с QR-кодом','PDF и сайт книги'] },
+    { id:'kollekc', n:'Коллекционное издание', p:789000, d:['300 экз.','тканевый переплёт и 10 подарочных футляров','PDF, сайт, фотосессия, аудиокнига'] }
+  ];
+  function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
+  var pkEl = document.getElementById('a3pk'), totEl = document.getElementById('a3tot'), sumEl = document.getElementById('a3sum'), calc = document.getElementById('a3calc'), go = document.getElementById('a3go');
+  PK.forEach(function(k, i){
+    var l = document.createElement('label');
+    l.innerHTML = '<input type="radio" name="a3pk" value="' + k.id + '"' + (i === 0 ? ' checked' : '') + '><span class="n">' + e(k.n) + '</span><span class="d">' + k.d.map(e).join('<br>') + '</span><span class="p">' + money(k.p) + '</span>';
+    pkEl.appendChild(l);
+  });
+  if (rm0 && rm0.paket) { var rr = pkEl.querySelector('input[value="' + String(rm0.paket).replace(/[^a-z]/g, '') + '"]'); if (rr) rr.checked = true; }
+  function pkSel(){ var c = pkEl.querySelector('input:checked'); return PK.filter(function(k){ return c && k.id === c.value; })[0] || PK[0]; }
+  function showTot(){ totEl.textContent = money(pkSel().p); }
+  pkEl.addEventListener('change', function(){ showTot(); if (armed) save(); });
+  function snap(){ var v = B.view(), t = B.tpl(v.cover); return { title:v.title, author:v.author, cover:t.id, coverName:t.name, paket:pkSel().id }; }
+  function save(){ try { localStorage.setItem(RK, JSON.stringify(snap())); } catch (x) {} }
+  function showSum(){ var s = snap(); sumEl.textContent = 'Ваша книга: «' + s.title + '», ' + s.author + ', обложка «' + s.coverName + '»'; }
+  B.on(function(){ if (armed) { save(); showSum(); } });
+  go.addEventListener('click', function(){
+    armed = true; save(); showSum(); showTot();
+    calc.hidden = false; go.setAttribute('aria-expanded', 'true');
+    calc.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' });
+  });
+  showTot();
 
   /* переход «реплика -> абзац» */
   var demo = document.getElementById('a3demo'), again = document.getElementById('a3again'), t1, t2;
