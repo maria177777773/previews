@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Бюро авторской книги</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--pink:#ff4fb0;--cyan:#5ff2ff;--ink:#07060c}
+body{background:var(--ink);color:#fff;font:400 18px/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+ background:radial-gradient(60% 55% at 78% 58%,#ff4fb033,transparent 70%),radial-gradient(45% 45% at 92% 20%,#5ff2ff22,transparent 70%),radial-gradient(50% 60% at 0% 100%,#3b2cff26,transparent 70%)}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 40px}
+nav{display:flex;align-items:center;gap:40px;padding:28px 0}
+.logo{font:400 20px/1 'Dela Gothic One';letter-spacing:.01em;margin-right:auto}
+.logo span{color:var(--cyan)}
+nav .links{display:flex;gap:32px;font-size:16px;color:#ffffffc0}
+nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 30px;border-radius:999px;font:600 18px Onest;cursor:pointer;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn.main{background:var(--pink);color:#fff;box-shadow:0 0 0 1px #ff8fd0 inset,0 10px 40px -8px #ff4fb0aa}
+.btn.main:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #ffb3df inset,0 16px 50px -8px #ff4fb0}
+.btn.sec{border:1.5px solid #ffffff40;color:#fff}
+.btn.sec:hover{border-color:var(--cyan);color:var(--cyan)}
+nav .btn{height:48px;padding:0 22px;font-size:16px}
+.main-grid{flex:1;min-width:0;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;padding:24px 0 56px}
+.kicker{display:inline-flex;gap:10px;align-items:center;font:600 15px Onest;color:var(--cyan);letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+h1{font:400 clamp(44px,5.6vw,84px)/.98 'Dela Gothic One';letter-spacing:-.01em;margin-bottom:28px}
+h1 em{font-style:normal;background:linear-gradient(95deg,#ff4fb0,#c58bff 45%,#5ff2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:21px;line-height:1.5;color:#ffffffd0;max-width:34ch;margin-bottom:36px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 44px;margin-bottom:40px}
+.facts b{display:block;font:400 30px/1.1 'Dela Gothic One';margin-bottom:6px}
+.facts span{font-size:15px;color:#ffffffa0;line-height:1.35;display:block;max-width:15ch}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.cta .btn{min-width:270px}
+/* книга */
+.stage{position:relative;display:flex;justify-content:center;align-items:center;perspective:1600px;padding:20px 0}
+.book{position:relative;width:min(400px,80%);aspect-ratio:1/1.414;transform:rotateY(-18deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .6s ease}
+.book:hover{transform:rotateY(-8deg) rotateX(2deg)}
+.front{position:absolute;inset:0;border-radius:3px 8px 8px 3px;overflow:hidden;container-type:inline-size;background:#111;
+ box-shadow:0 50px 80px -30px #000,0 0 90px -20px #ff4fb066,30px 0 60px -30px #5ff2ff44}
+.front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.front::after{content:"";position:absolute;inset:0 auto 0 0;width:3.5%;background:linear-gradient(90deg,#0006,#fff2 60%,#0000)}
+.spine{position:absolute;top:0;bottom:0;left:0;width:34px;background:linear-gradient(90deg,#14101e,#24123a);transform:rotateY(-90deg);transform-origin:left;border-radius:3px 0 0 3px}
+.pages{position:absolute;top:1.2%;bottom:1.2%;right:-1px;width:28px;background:repeating-linear-gradient(90deg,#efe9f2 0 1px,#d9d1de 1px 2px);transform:rotateY(90deg) translateZ(0);transform-origin:right}
+.ct{position:absolute;left:8%;right:8%;top:7%}
+.ct .a{font:700 3.8cqw/1.2 Onest;margin-bottom:5cqw}
+.ct .t{font:400 11.5cqw/.98 'Dela Gothic One';color:#ff5fb4;text-shadow:0 0 18px #ff4fb099}
+.ct .s{font:600 4.3cqw/1.28 Onest;margin-top:4cqw;color:#7ef0ff}
+.glow{position:absolute;left:10%;right:10%;bottom:-6%;height:12%;background:radial-gradient(closest-side,#ff4fb066,transparent);filter:blur(18px);z-index:-1}
+.note{position:absolute;right:-10px;bottom:-2%;max-width:250px;padding:16px 18px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff22;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:15px;line-height:1.4;color:#ffffffd8}
+.note b{display:block;color:var(--cyan);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.scroll{text-align:center;font-size:14px;color:#ffffff80;padding-bottom:22px}
+.scroll::after{content:"";display:block;width:1px;height:28px;margin:10px auto 0;background:linear-gradient(#fff8,transparent)}
+@media (max-width:1100px){nav .links{display:none}}
+@media (max-width:960px){
+ .main-grid{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:8px}
+ .stage{order:-1;padding:8px 0 0}
+ .book{width:min(270px,62%)}
+ .note{display:none}
+}
+@media (max-width:560px){
+ .wrap{padding:0 20px}
+ .hero{overflow:hidden}
+ .main-grid>*{min-width:0}
+ nav{padding:18px 0;gap:12px}
+ nav .btn{height:44px;padding:0 16px;font-size:14px}
+ .logo{font-size:16px}
+ h1{font-size:34px;margin-bottom:18px}
+ .lead{font-size:18px;margin-bottom:26px}
+ .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;margin-bottom:28px}
+ .facts b{font-size:15px;white-space:nowrap}
+ .facts span{font-size:13px}
+ .cta{flex-direction:column}
+ .cta .btn{width:100%;min-width:0}
+ .scroll{display:none}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+ <div class="wrap">
+  <nav>
+   <a class="logo" href="#">Бюро <span>авторской</span> книги</a>
+   <div class="links"><a href="#">Как мы работаем</a><a href="#">Стоимость</a><a href="#">О нас</a></div>
+   <a class="btn sec" href="#">Первая встреча</a>
+  </nav>
+ </div>
+ <div class="wrap main-grid">
+  <div>
+   <div class="kicker">Книга по вашим рассказам</div>
+   <h1>Вы рассказываете. Мы&nbsp;издаём <em>вашу книгу</em></h1>
+   <p class="lead">Записываем до 10 часов интервью, пишем текст вашим голосом, делаем обложку и печатаем тираж. От вас только разговоры и ОК на главы.</p>
+   <div class="facts">
+    <div><b>60 дней</b><span>до готового тиража</span></div>
+    <div><b>10 часов</b><span>интервью, можно частями</span></div>
+    <div><b>от 399 000 ₽</b><span>текст, дизайн и печать</span></div>
+   </div>
+   <div class="cta">
+    <a class="btn main" href="#">Увидеть свою книгу</a>
+    <a class="btn sec" href="#">Встреча 90 минут · 5 490 ₽</a>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="book">
+    <div class="spine"></div><div class="pages"></div>
+    <div class="front"><img id="cv" src="img/n0.webp" alt="Обложка книги «Хочу увидеть, как это сделано»">
+     <div class="ct"><div class="a">Мария Варламова</div><div class="t">Хочу увидеть, как это сделано</div><div class="s">50 событий мира</div></div>
+    </div>
+    <div class="glow"></div>
+   </div>
+   <div class="note"><b>Пример</b>Альбом продюсера о 50 событиях мира. Его дарят клиентам после проекта.</div>
+  </div>
+ </div>
+ <div class="scroll">Ниже: полистать книгу</div>
+</section>
+</body>
+</html>
