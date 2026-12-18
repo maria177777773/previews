@@ -338,7 +338,7 @@ var P=window.PL,V=P.v,EV=P.ev,U=P.ups,R='/previews/prokat-ploshchadki-koncept-20
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var fmt=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')};
 var byId={};V.forEach(function(v){byId[v.id]=v});
-function img(v,i){return R+'img/'+v.id+'/'+(i==null?'k.jpg':v.foto[i])}
+function img(v,i){return 'https://cdn.kp-catalyst.ru'+R+'img/'+v.id+'/'+(i==null?'k.jpg':v.foto[i])}
 function est(v,g){if(v.unit==='chel')return v.price*g;if(v.unit==='chas')return v.price*5;return v.price}
 function perG(v,g){return est(v,g)/Math.max(g,1)}
 function priceLine(v){return 'от '+fmt(v.price)+' ₽'+(v.ulabel?' <small>'+v.ulabel+'</small>':'')}
