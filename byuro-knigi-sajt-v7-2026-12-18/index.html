@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Бюро авторской книги · ваша книга за 60 дней</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:wght@600&family=Oswald:wght@500;700&family=Unbounded:wght@600;800&family=Onest:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--iv:#f6f1e7;--iv2:#efe7d8;--ink:#1d1713;--mut:#6b5f55;--line:#ddd2c0;--bord:#7a1f2b;--bord2:#5e1520;--gold:#c9a46a}
+html{scroll-behavior:smooth}
+body{background:var(--iv);color:var(--ink);font:400 18px/1.6 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.w{width:100%;max-width:1200px;margin:0 auto;padding:0 40px}
+.serif{font-family:'Playfair Display',serif;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 32px;border-radius:4px;font:600 17px Onest;cursor:pointer;border:0;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn.b{background:var(--bord);color:#fff}.btn.b:hover{background:var(--bord2)}
+.btn.l{background:#f6f1e7;color:var(--ink)}.btn.l:hover{background:#fff}
+.btn.o{border:1px solid currentColor;background:transparent}
+section{padding:140px 0 0}
+.lbl{font:600 13px Onest;letter-spacing:.14em;text-transform:uppercase;color:var(--bord);margin-bottom:18px}
+h2{font:500 clamp(36px,4.2vw,56px)/1.08 'Playfair Display';max-width:18ch}
+h2 i{color:var(--bord)}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:56px}
+.intro p{color:var(--mut);max-width:44ch;font-size:19px}
+
+/* шапка и первый экран */
+.hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;display:flex;flex-direction:column;background:#1a120c}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120b07ee 0%,#120b07b0 38%,#120b0700 70%),linear-gradient(0deg,#120b07cc 0%,#120b0700 30%);z-index:1}
+.hero>*:not(img){position:relative;z-index:2}
+nav{display:flex;align-items:center;gap:36px;padding:28px 0}
+.logo{font:500 22px/1 'Playfair Display';margin-right:auto}
+.links{display:flex;gap:32px;font-size:16px;color:#ffffffc8}
+.links a:hover{color:#fff}
+nav .btn{height:46px;padding:0 22px;font-size:15px}
+.hero .main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:40px;padding-bottom:60px}
+.hero h1{font:500 clamp(52px,7vw,104px)/1 'Playfair Display';margin-bottom:24px;max-width:9ch}
+.hero .sl{font-size:22px;line-height:1.45;max-width:30ch;color:#ffffffe0;margin-bottom:44px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero .cta .btn{min-width:250px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff30;padding:26px 0 34px}
+.facts div{padding-right:20px}
+.facts b{display:block;font:500 30px/1.1 'Playfair Display';margin-bottom:4px}
+.facts span{font-size:15px;color:#ffffffb0}
+
+/* примерочная */
+.fit{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.stage{position:sticky;top:30px;background:var(--iv2);border-radius:6px;padding:56px 40px 32px;display:flex;flex-direction:column;align-items:center}
+.book3{width:min(330px,80%);perspective:1400px}
+.bk{position:relative;aspect-ratio:2/3;transform:rotateY(-14deg);transform-style:preserve-3d;transition:transform .6s}
+.bk:hover{transform:rotateY(-4deg)}
+.bk .spine{position:absolute;top:0;bottom:0;left:0;width:26px;background:#2b1a12;transform:rotateY(-90deg);transform-origin:left}
+.bk .pg{position:absolute;top:1%;bottom:1%;right:0;width:22px;background:repeating-linear-gradient(90deg,#f3ede2 0 1px,#ddd3c3 1px 2px);transform:rotateY(90deg);transform-origin:right}
+.cover{position:relative;aspect-ratio:2/3;overflow:hidden;container-type:inline-size;background:#ccc;border-radius:2px 5px 5px 2px}
+.bk .cover{position:absolute;inset:0;box-shadow:0 40px 60px -24px #2a180c88,0 8px 16px -8px #2a180c55}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0 auto 0 0;width:3%;background:linear-gradient(90deg,#0004,#fff3 60%,#0000)}
+.tx{position:absolute;left:8%;right:8%;top:7%}
+.tx.bot{top:auto;bottom:7%}.tx.c{text-align:center}
+.au,.ti{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+.osw .ti{font:700 15cqw/1.12 Oswald;text-transform:uppercase}
+.osw .au{font:500 6cqw/1 Oswald;text-transform:uppercase;letter-spacing:.04em;margin-top:4cqw}
+.unb .ti{font:800 10.5cqw/1.05 Unbounded;text-transform:uppercase}
+.unb .au{font:600 4.2cqw/1.2 Unbounded;margin-top:4cqw}
+.pf .ti{font:500 11cqw/1.05 'Playfair Display'}
+.pf .au{font:500 4.2cqw/1.2 Onest;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5cqw}
+.pfi .ti{font:italic 500 12cqw/1.05 'Playfair Display'}
+.pfi .au{font:500 4.2cqw/1.2 Onest;letter-spacing:.2em;text-transform:uppercase;margin-top:5cqw}
+.cg .ti{font:600 12.5cqw/1.02 'Cormorant Garamond';color:#e9c98a}
+.cg .au{font:600 4cqw/1.2 Onest;letter-spacing:.22em;text-transform:uppercase;color:#e9c98a;margin-bottom:5cqw}
+.cg .rule{width:18%;height:1px;background:#e9c98a;margin:5cqw auto 0}
+.shade::before{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,#000e 20%,#0000);z-index:0}
+.shade .tx{z-index:1}
+.stage .tools{display:flex;gap:28px;margin-top:40px;font-size:15px}
+.stage .tools button{background:none;border:0;font:500 15px Onest;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--line);padding-bottom:3px}
+.stage .tools button:hover{border-color:var(--bord);color:var(--bord)}
+.stage .tools button:disabled{opacity:.35;cursor:default}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.fld label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.fld input,.fld textarea{width:100%;font:400 18px Onest;color:var(--ink);padding:16px 18px;border:1px solid var(--line);border-radius:4px;background:#fffdf8;transition:border-color .2s}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--bord)}
+.tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.tabs button{height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font:500 15px Onest;color:var(--ink);cursor:pointer}
+.tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:32px}
+.thumbs .cover{cursor:pointer;box-shadow:0 10px 20px -12px #2a180c66;outline:2px solid transparent;outline-offset:4px;transition:outline-color .2s,transform .2s}
+.thumbs .cover:hover{transform:translateY(-3px)}
+.thumbs .cover.sel{outline-color:var(--bord)}
+.fit .go{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fit .go .btn{min-width:260px}
+.fit .go small{color:var(--mut);font-size:14px}
+
+/* зачем */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.why img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.why ol{list-style:none;counter-reset:w}
+.why li{counter-increment:w;display:grid;grid-template-columns:56px 1fr;padding:24px 0;border-top:1px solid var(--line)}
+.why li:last-child{border-bottom:1px solid var(--line)}
+.why li::before{content:"0" counter(w);font:500 20px 'Playfair Display';color:var(--bord)}
+.why b{display:block;font-weight:600;margin-bottom:4px}
+.why li p{color:var(--mut);font-size:17px}
+
+/* процесс */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--ink)}
+.st{padding:28px 24px 0 0;position:relative}
+.st::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bord)}
+.st .d{font-size:14px;font-weight:600;color:var(--bord);letter-spacing:.04em;margin-bottom:10px}
+.st h3{font:500 23px/1.2 'Playfair Display';margin-bottom:10px}
+.st p{font-size:16px;color:var(--mut)}
+.you{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--iv2);border-radius:6px;padding:32px 40px}
+.you b{font:500 44px/1 'Playfair Display';color:var(--bord)}
+.you p{font-size:18px;max-width:70ch}
+
+/* тарифы */
+.tri{width:100%;aspect-ratio:3/1.6;object-fit:cover;object-position:50% 85%;border-radius:6px;margin-bottom:0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:6px;background:#fffdf8;margin-top:-48px;position:relative;width:calc(100% - 80px);margin-left:40px}
+.pl{padding:36px 32px 32px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.pl:last-child{border-right:0}
+.pl.mid{background:#fff;box-shadow:inset 0 3px 0 var(--bord)}
+.pl h3{font:500 26px/1.15 'Playfair Display';margin-bottom:6px}
+.pl .who{color:var(--mut);font-size:15px;margin-bottom:20px}
+.pl .pr{font:500 38px/1 'Playfair Display';margin-bottom:24px}
+.pl ul{list-style:none;margin-bottom:28px;flex:1}
+.pl li{font-size:16px;padding:9px 0;border-top:1px solid var(--iv2);display:flex;justify-content:space-between;gap:12px}
+.pl li span{color:var(--mut)}
+.pl li em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}
+.pl li em.no{font-weight:400;color:#a0948a}
+.pl .btn{width:100%}
+.note{margin-top:24px;color:var(--mut);font-size:15px}
+
+/* первая глава */
+.ch{background:var(--bord);color:#fff;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.ch .t{padding:64px 56px}
+.ch .lbl{color:var(--gold)}
+.ch h2{color:#fff;margin-bottom:20px}
+.ch .pr{font:500 56px/1 'Playfair Display';margin:28px 0 8px}
+.ch .pr+p{color:#ffffffb8;font-size:16px;margin-bottom:36px}
+.ch ul{list-style:none;padding:64px 56px;background:var(--bord2);display:flex;flex-direction:column;justify-content:center}
+.ch li{padding:13px 0 13px 30px;border-bottom:1px solid #ffffff1f;position:relative;font-size:17px}
+.ch li::before{content:"";position:absolute;left:0;top:23px;width:14px;height:1px;background:var(--gold)}
+
+/* основательница */
+.fd{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.fd img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
+.fd blockquote{font:500 clamp(26px,2.6vw,34px)/1.35 'Playfair Display';margin-bottom:28px}
+.fd p{color:var(--mut);margin-bottom:16px;max-width:56ch}
+.sign{margin-top:28px;font:italic 500 30px 'Playfair Display';color:var(--bord)}
+.sign small{display:block;font:400 15px Onest;color:var(--mut);margin-top:4px;font-style:normal}
+
+/* форма */
+.form{display:grid;grid-template-columns:5fr 7fr;gap:72px;padding:72px 0 0;border-top:1px solid var(--line)}
+.form .fields{grid-template-columns:1fr 1fr}
+.form .full{grid-column:1/-1}
+.ph{position:relative}
+.ph .fl{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:24px;height:16px;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #0001}
+.ph .fl i{display:block;height:33.4%}
+.ph input{padding-left:52px}
+.form .btn{min-width:280px}
+.form small{display:block;margin-top:14px;color:var(--mut);font-size:14px}
+footer{margin-top:140px;background:#1a120c;color:#ffffffb0;padding:56px 0;font-size:15px}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer b{font:500 22px 'Playfair Display';color:#fff;display:block;margin-bottom:8px}
+
+@media (max-width:1100px){.links{display:none}.steps{grid-template-columns:1fr;border-top:0;border-left:2px solid var(--ink);margin-left:6px}.st{padding:0 0 32px 28px}.st::before{top:4px;left:-7px}}
+@media (max-width:960px){
+ section{padding-top:96px}
+ .intro,.fit,.why,.fd,.form,.ch{grid-template-columns:1fr}
+ .intro{gap:16px;margin-bottom:40px}
+ .stage{position:static}
+ .facts{grid-template-columns:1fr 1fr;gap:18px 0}
+ .plans{grid-template-columns:1fr;width:100%;margin:24px 0 0}
+ .pl{border-right:0;border-bottom:1px solid var(--line)}
+ .fd{gap:40px}.form{gap:32px}
+}
+@media (max-width:560px){
+ .w{padding:0 20px}
+ body{font-size:17px}
+ nav{padding:18px 0}
+ .logo{font-size:18px}
+ nav .btn{display:none}
+ .hero h1{font-size:50px}
+ .hero .sl{font-size:18px;margin-bottom:32px}
+ .hero .cta{flex-direction:column}.hero .cta .btn{width:100%;min-width:0}
+ .facts b{font-size:24px}
+ .fields,.form .fields{grid-template-columns:1fr}
+ .thumbs{grid-template-columns:repeat(3,1fr);gap:12px}
+ .stage{padding:36px 20px 24px}
+ .fit .go .btn,.form .btn{width:100%;min-width:0}
+ .you{grid-template-columns:1fr;gap:12px;padding:24px}
+ .ch .t,.ch ul{padding:40px 24px}
+ .pl{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <img src="img/hero.webp" alt="Старинная библиотека, на столе бордовая книга">
+ <div class="w"><nav>
+  <a class="logo" href="#">Бюро авторской книги</a>
+  <div class="links"><a href="#primerka">Примерочная</a><a href="#process">Как мы работаем</a><a href="#ceny">Стоимость</a><a href="#osnovatel">О нас</a></div>
+  <a class="btn l" href="#forma">Обсудить книгу</a>
+ </nav></div>
+ <div class="w main">
+  <h1>Ваша книга за 60&nbsp;дней</h1>
+  <p class="sl">Издаём книги, которые становятся главными визитными карточками экспертов</p>
+  <div class="cta"><a class="btn b" href="#primerka">Примерить обложку</a><a class="btn o" href="#ceny">Узнать стоимость</a></div>
+ </div>
+ <div class="w"><div class="facts">
+  <div><b>60 дней</b><span>от первой встречи до тиража</span></div>
+  <div><b>до 10 часов</b><span>разговоров с редактором</span></div>
+  <div><b>100 экземпляров</b><span>в твёрдом переплёте</span></div>
+  <div><b>от 399 000 ₽</b><span>текст, дизайн и печать</span></div>
+ </div></div>
+</header>
+
+<section id="primerka"><div class="w">
+ <div class="intro"><div><div class="lbl">Примерочная</div><h2>Как будет выглядеть <i>ваша книга?</i></h2></div>
+ <p>Впишите имя и название, выберите обложку. Без регистрации и телефона.</p></div>
+ <div class="fit">
+  <div class="stage">
+   <div class="book3"><div class="bk"><div class="spine"></div><div class="pg"></div><div id="big"></div></div></div>
+   <div class="tools"><button id="rnd" type="button">Случайная обложка</button><button id="back" type="button" disabled>Назад</button></div>
+  </div>
+  <div>
+   <div class="fields">
+    <div class="fld"><label for="ia">Автор</label><input id="ia" placeholder="Имя и фамилия" maxlength="40"></div>
+    <div class="fld"><label for="it">Название книги</label><input id="it" placeholder="Например, «Дело жизни»" maxlength="60"></div>
+   </div>
+   <div class="tabs" id="tabs"><button class="on" data-g="all">Все</button><button data-g="e">Экспертные</button><button data-g="r">Яркие</button><button data-g="b">Чёрно-белые</button></div>
+   <div class="thumbs" id="thumbs"></div>
+   <div class="go"><a class="btn b" href="#ceny">Рассчитать стоимость</a><small>Обложку дизайнер нарисует под вашу книгу.<br>Здесь примеры направлений.</small></div>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <div class="why">
+  <img src="img/ruki.webp" alt="Коробка с только что напечатанным тиражом">
+  <div>
+   <div class="lbl">Зачем эксперту книга</div>
+   <h2 style="margin-bottom:36px">Книга работает, когда вы уже ушли со встречи</h2>
+   <ol>
+    <li><div><b>Статус</b><p>Своя книга отличает вас от коллег по цеху и подтверждает опыт лучше любого резюме.</p></div></li>
+    <li><div><b>Доверие</b><p>Её дарят после переговоров, подписывают партнёрам и инвесторам.</p></div></li>
+    <li><div><b>Система</b><p>Разрозненные кейсы и методики собираются в ваш авторский метод.</p></div></li>
+    <li><div><b>Мечта</b><p>Открыть коробку с тиражом и подписать первый экземпляр.</p></div></li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section id="process"><div class="w">
+ <div class="intro"><div><div class="lbl">Как мы работаем</div><h2>Вы рассказываете. <i>Остальное делаем мы</i></h2></div>
+ <p>Писать самому не нужно. Достаточно уметь рассказывать о своём деле.</p></div>
+ <div class="steps">
+  <div class="st"><div class="d">Дни 1–10</div><h3>Концепция</h3><p>Изучаем ваши выступления и материалы. Находим главную идею, название и оглавление.</p></div>
+  <div class="st"><div class="d">Дни 1–30</div><h3>Интервью и текст</h3><p>Литературный автор расспрашивает и пишет вашим голосом. Первую главу согласуем до всей рукописи.</p></div>
+  <div class="st"><div class="d">Дни 31–40</div><h3>Дизайн и вёрстка</h3><p>Обложка, шрифты, развороты, схемы. Редактура, проверка фактов, корректура.</p></div>
+  <div class="st"><div class="d">Дни 41–50</div><h3>Материалы и проба</h3><p>Бумага, переплёт, отделка. Вы держите сигнальный экземпляр до печати тиража.</p></div>
+  <div class="st"><div class="d">Дни 51–60</div><h3>Тираж</h3><p>Печать в проверенной типографии, контроль качества, упаковка и доставка.</p></div>
+ </div>
+ <div class="you"><b>~10 часов</b><p>Столько времени книга займёт у вас: интервью за два рабочих дня или короткими встречами. Плюс чтение глав и три раунда правок.</p></div>
+</div></section>
+
+<section id="ceny"><div class="w">
+ <div class="intro"><div><div class="lbl">Стоимость</div><h2>Три издания, <i>открытые цены</i></h2></div>
+ <p>В каждом тарифе 100 экземпляров, твёрдый переплёт, своя обложка и корректура. Отличаются объём, команда и отделка.</p></div>
+ <img class="tri" src="img/tri.webp" alt="Три книги: бордовая, зелёная с золотом и чёрная кожаная в футляре">
+ <div class="plans">
+  <div class="pl"><h3>Экспертная книга</h3><div class="who">Пишет литературный автор</div><div class="pr">399 000 ₽</div>
+   <ul><li><span>Объём</span><em>до 120 тыс. знаков</em></li><li><span>Иллюстрации и схемы</span><em>до 10</em></li><li><span>Тиснение</span><em class="no">за доплату</em></li><li><span>Сайт книги</span><em class="no">за доплату</em></li><li><span>Фотосессия, аудиокнига</span><em class="no">за доплату</em></li></ul>
+   <a class="btn o" href="#forma">Выбрать</a></div>
+  <div class="pl mid"><h3>Авторское издание</h3><div class="who">Автор деловой литературы, ведущий редактор</div><div class="pr">499 000 ₽</div>
+   <ul><li><span>Объём</span><em>до 160 тыс. знаков</em></li><li><span>Иллюстрации и схемы</span><em>до 20</em></li><li><span>Тиснение</span><em>входит</em></li><li><span>Сайт книги</span><em>входит</em></li><li><span>Фотосессия, аудиокнига</span><em class="no">за доплату</em></li></ul>
+   <a class="btn b" href="#forma">Выбрать</a></div>
+  <div class="pl"><h3>Коллекционное издание</h3><div class="who">Пишет лично шеф-редактор</div><div class="pr">699 000 ₽</div>
+   <ul><li><span>Объём</span><em>до 180 тыс. знаков</em></li><li><span>Иллюстрации и схемы</span><em>до 20</em></li><li><span>Тиснение и сайт книги</span><em>входят</em></li><li><span>Фотосессия, аудиокнига</span><em>входят</em></li><li><span>Подарочные футляры</span><em>10 шт.</em></li></ul>
+   <a class="btn o" href="#forma">Выбрать</a></div>
+ </div>
+ <p class="note">Дополнительно: перевод, электронная версия, допечатка, кожаный переплёт, окрашенный обрез, номерные экземпляры.</p>
+</div></section>
+
+<section><div class="w">
+ <div class="ch">
+  <div class="t"><div class="lbl">Начать с малого</div><h2>Начнём с&nbsp;одной главы?</h2>
+   <p style="color:#ffffffd0;max-width:40ch">Полтора часа с редактором, и у вас на руках первая глава вашей книги.</p>
+   <div class="pr">5 490 ₽</div><p>Засчитываем в стоимость, если продолжим</p>
+   <a class="btn l" href="#forma">Записаться на встречу</a></div>
+  <ul><li>Встреча с редактором в Zoom, 90 минут</li><li>Варианты названия, концепция и оглавление</li><li>Первая глава до 5 000 знаков</li><li>Два варианта обложки</li><li>Расчёт стоимости и сроков</li><li>Советы, как продвигать книгу</li></ul>
+ </div>
+</div></section>
+
+<section id="osnovatel"><div class="w">
+ <div class="fd">
+  <img src="img/razvorot.webp" alt="Открытая книга и перьевая ручка на столе">
+  <div>
+   <div class="lbl">Слово основательницы</div>
+   <blockquote>«Я хотела издать свою книгу и поняла, что для этого нужна целая команда, которую придётся собирать самой»</blockquote>
+   <p>Я предприниматель. У меня были опыт, истории, фотографии и бюджет. Не было только времени искать автора, редактора, дизайнера и типографию и управлять ими.</p>
+   <p>Так появилось бюро: вы приходите с идеей и опытом, а уходите с коробкой готовых книг.</p>
+   <div class="sign">Мария Варламова<small>основательница бюро</small></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="forma"><div class="w">
+ <div class="form">
+  <div><div class="lbl">Обсудить книгу</div><h2>Расскажите, о&nbsp;чём ваша книга</h2>
+   <p style="color:var(--mut);margin-top:20px;max-width:36ch">Ответим в течение дня и предложим время для встречи.</p></div>
+  <form onsubmit="event.preventDefault();this.querySelector('small').textContent='Это макет: отправка заявок пока не подключена.'">
+   <div class="fields">
+    <div class="fld"><label for="fn">Имя</label><input id="fn" autocomplete="name" placeholder="Как к вам обращаться"></div>
+    <div class="fld ph"><label for="fp">Телефон</label><div class="ph"><span class="fl"><i style="background:#fff"></i><i style="background:#1c3fa8"></i><i style="background:#d52b1e"></i></span><input id="fp" type="tel" inputmode="tel" autocomplete="tel" value="+7 (___) ___-__-__"></div></div>
+    <div class="fld full"><label for="fm">О чём книга <span style="font-weight:400;color:var(--mut)">(можно пропустить)</span></label><textarea id="fm" rows="3" placeholder="Например, 20 лет в продажах и свой метод переговоров"></textarea></div>
+   </div>
+   <button class="btn b" type="submit">Отправить</button>
+   <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+  </form>
+ </div>
+</div></section>
+
+<footer><div class="w">
+ <div><b>Бюро авторской книги</b>Москва и Санкт-Петербург, работаем по всей России</div>
+ <div>Примерочная · Как мы работаем · Стоимость · О нас</div>
+</div></footer>
+
+<script>
+const C=[
+['e','e1','cg c','Андрей Соколов','Ход конём'],
+['e','e2','cg c','Ольга Миронова','Ключ к переговорам'],
+['e','e3','pf c','Елена Белова','Сердце пациента',{tc:'#7a1f2b',ac:'#7a1f2b'}],
+['e','e4','pf','Игорь Лебедев','Дом, в котором хочется жить',{tc:'#fff',ac:'#cfe0ff'}],
+['r','r1','osw','Мария Варламова','Туда, где тепло',{tc:'#fff',ac:'#ffe6c7'}],
+['r','r2','unb','Нина Орлова','Райский сад',{tc:'#ffb36b',ac:'#fff'}],
+['r','r3','osw','Павел Ветров','Не отводи глаз',{tc:'#ff8a3d',ac:'#fff'}],
+['r','r4','osw','Мария Варламова','Дорога на юг',{tc:'#1b3f8f',ac:'#1b3f8f'}],
+['b','b1','pfi c','Мария Варламова','Город под дождём',{tc:'#111',ac:'#111'}],
+['b','b2','pf','Ольга Миронова','Профиль',{tc:'#111',ac:'#222'}],
+['b','b3','unb c bot shade','Андрей Соколов','Вверх',{tc:'#fff',ac:'#fff'}],
+['b','b4','pf c','Игорь Лебедев','Своей рукой',{tc:'#fff',ac:'#ddd'}],
+];
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let sel=0,hist=[],grp='all';
+function cov(c,big){const [g,img,st,a,t,o={}]=c,cl=st.split(' '),fam=cl[0],shade=cl.includes('shade')?' shade':'',pos=cl.slice(1).filter(x=>x!=='shade').join(' ');
+ const A=$('ia').value.trim()||a,T=$('it').value.trim()||t;
+ const au=`<div class="au" style="color:${o.ac||''}">${esc(A)}</div>`,ti=`<div class="ti" style="color:${o.tc||''}">${esc(T)}</div>`;
+ const body=(fam==='pf'||fam==='cg')?au+ti+(fam==='cg'?'<div class="rule"></div>':''):ti+au;
+ return `<div class="cover ${fam}${shade}"><img src="img/${img}.webp" alt=""><div class="tx ${pos}">${body}</div></div>`}
+function draw(){$('big').innerHTML=cov(C[sel],1);
+ $('thumbs').innerHTML=C.map((c,i)=>grp!=='all'&&c[0]!==grp?'':cov(c).replace('class="cover','data-i="'+i+'" class="cover'+(i===sel?' sel':''))).join('');
+ $('back').disabled=!hist.length;fit()}
+function pick(i){if(i===sel)return;hist.push(sel);sel=i;draw()}
+$('thumbs').onclick=e=>{const c=e.target.closest('.cover');if(c)pick(+c.dataset.i)};
+$('rnd').onclick=()=>{let i;do{i=Math.floor(Math.random()*C.length)}while(i===sel);pick(i)};
+$('back').onclick=()=>{if(hist.length){sel=hist.pop();draw()}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;grp=b.dataset.g;[...$('tabs').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('ia').oninput=$('it').oninput=draw;
+function fit(){document.querySelectorAll('.cover').forEach(cv=>{const tt=cv.querySelector('.ti'),tx=cv.querySelector('.tx');if(!tt)return;tt.style.fontSize='';
+ let fs=parseFloat(getComputedStyle(tt).fontSize),lim=cv.clientHeight*.36;
+ const wide=()=>tt.textContent.split(/\s+/).some(w=>{const r=document.createElement('span');r.style.cssText='font:inherit;white-space:nowrap;position:absolute;visibility:hidden';r.textContent=w;tt.appendChild(r);const o=r.offsetWidth>tt.clientWidth;r.remove();return o});
+ while(fs>6&&(tx.offsetHeight>lim||wide())){fs-=1;tt.style.fontSize=fs+'px'}})}
+document.fonts.ready.then(fit);addEventListener('resize',fit);draw();
+// маска телефона
+const ph=$('fp'),M='+7 (___) ___-__-__';
+function mask(v){let d=v.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);d=d.slice(0,10);let i=0;return M.replace(/_/g,()=>i<d.length?d[i++]:'_')}
+function caret(){const p=ph.value.indexOf('_');const n=p<0?ph.value.length:p;ph.setSelectionRange(n,n)}
+ph.addEventListener('input',()=>{ph.value=mask(ph.value);caret()});
+ph.addEventListener('focus',()=>setTimeout(caret,0));
+ph.addEventListener('keydown',e=>{if(e.key==='Backspace'){e.preventDefault();let d=ph.value.slice(3).replace(/\D/g,'');ph.value=mask('7'+d.slice(0,-1));caret()}});
+ph.addEventListener('paste',e=>{e.preventDefault();ph.value=mask((e.clipboardData||window.clipboardData).getData('text'));caret()});
+</script>
+</body>
+</html>
