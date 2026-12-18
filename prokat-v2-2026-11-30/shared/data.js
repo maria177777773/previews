@@ -8,11 +8,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/21863626-1.jpg",
-   "../shared/img/i/21863626-2.jpg",
-   "../shared/img/i/21863626-3.jpg",
-   "../shared/img/i/21863626-4.jpg",
-   "../shared/img/i/21863626-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/21863626-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/21863626-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/21863626-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/21863626-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/21863626-5.jpg"
   ],
   "hidden": false
  },
@@ -25,11 +25,11 @@ window.PS_ITEMS = [
   "spec": "44 x 40 x 91 см",
   "opis": "Для банкета, конференции и выездной регистрации.",
   "foto": [
-   "../shared/img/i/817ecafe-1.jpg",
-   "../shared/img/i/817ecafe-2.jpg",
-   "../shared/img/i/817ecafe-3.jpg",
-   "../shared/img/i/817ecafe-4.jpg",
-   "../shared/img/i/817ecafe-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/817ecafe-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/817ecafe-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/817ecafe-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/817ecafe-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/817ecafe-5.jpg"
   ],
   "hidden": false
  },
@@ -42,7 +42,7 @@ window.PS_ITEMS = [
   "spec": "длина 60 см, ширина 1,2 м, высота 75 см",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/8e6c4d68-1.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8e6c4d68-1.jpg"
   ],
   "hidden": false
  },
@@ -55,11 +55,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/c0f1753a-2.jpg",
-   "../shared/img/i/c0f1753a-5.jpg",
-   "../shared/img/i/c0f1753a-1.jpg",
-   "../shared/img/i/c0f1753a-3.jpg",
-   "../shared/img/i/c0f1753a-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c0f1753a-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c0f1753a-5.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c0f1753a-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c0f1753a-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c0f1753a-4.jpg"
   ],
   "hidden": false
  },
@@ -72,9 +72,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/8771031c-2.jpg",
-   "../shared/img/i/8771031c-1.jpg",
-   "../shared/img/i/8771031c-3.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8771031c-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8771031c-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8771031c-3.jpg"
   ],
   "hidden": false
  },
@@ -87,8 +87,8 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/ae27cd18-1.jpg",
-   "../shared/img/i/ae27cd18-2.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/ae27cd18-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/ae27cd18-2.jpg"
   ],
   "hidden": false
  },
@@ -101,10 +101,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/f753d299-1.jpg",
-   "../shared/img/i/f753d299-2.jpg",
-   "../shared/img/i/f753d299-3.jpg",
-   "../shared/img/i/f753d299-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f753d299-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f753d299-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f753d299-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f753d299-4.jpg"
   ],
   "hidden": false
  },
@@ -117,11 +117,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/3459582e-2.jpg",
-   "../shared/img/i/3459582e-1.jpg",
-   "../shared/img/i/3459582e-3.jpg",
-   "../shared/img/i/3459582e-4.jpg",
-   "../shared/img/i/3459582e-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3459582e-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3459582e-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3459582e-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3459582e-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3459582e-5.jpg"
   ],
   "hidden": false
  },
@@ -134,9 +134,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/8d34879d-1.jpg",
-   "../shared/img/i/8d34879d-2.jpg",
-   "../shared/img/i/8d34879d-3.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d34879d-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d34879d-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d34879d-3.jpg"
   ],
   "hidden": false
  },
@@ -149,11 +149,11 @@ window.PS_ITEMS = [
   "spec": "48 x 54 x 92 см",
   "opis": "Для банкета, конференции и выездной регистрации.",
   "foto": [
-   "../shared/img/i/780419d7-1.jpg",
-   "../shared/img/i/780419d7-2.jpg",
-   "../shared/img/i/780419d7-3.jpg",
-   "../shared/img/i/780419d7-4.jpg",
-   "../shared/img/i/780419d7-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/780419d7-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/780419d7-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/780419d7-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/780419d7-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/780419d7-5.jpg"
   ],
   "hidden": false
  },
@@ -166,11 +166,11 @@ window.PS_ITEMS = [
   "spec": "80 x 80 x 75 см",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/62c76949-1.jpg",
-   "../shared/img/i/62c76949-2.jpg",
-   "../shared/img/i/62c76949-3.jpg",
-   "../shared/img/i/62c76949-4.jpg",
-   "../shared/img/i/62c76949-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62c76949-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62c76949-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62c76949-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62c76949-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62c76949-5.jpg"
   ],
   "hidden": false
  },
@@ -183,11 +183,11 @@ window.PS_ITEMS = [
   "spec": "1,2 x 0,4 x 2,3 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/6df1488e-1.jpg",
-   "../shared/img/i/6df1488e-2.jpg",
-   "../shared/img/i/6df1488e-3.jpg",
-   "../shared/img/i/6df1488e-4.jpg",
-   "../shared/img/i/6df1488e-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6df1488e-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6df1488e-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6df1488e-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6df1488e-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6df1488e-5.jpg"
   ],
   "hidden": false
  },
@@ -200,11 +200,11 @@ window.PS_ITEMS = [
   "spec": "42 x 44 x 92 см",
   "opis": "Для банкета, конференции и выездной регистрации.",
   "foto": [
-   "../shared/img/i/fd09376a-1.jpg",
-   "../shared/img/i/fd09376a-2.jpg",
-   "../shared/img/i/fd09376a-3.jpg",
-   "../shared/img/i/fd09376a-4.jpg",
-   "../shared/img/i/fd09376a-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/fd09376a-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/fd09376a-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/fd09376a-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/fd09376a-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/fd09376a-5.jpg"
   ],
   "hidden": false
  },
@@ -217,8 +217,8 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/421e4b80-2.jpg",
-   "../shared/img/i/421e4b80-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/421e4b80-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/421e4b80-4.jpg"
   ],
   "hidden": false
  },
@@ -231,7 +231,7 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/a0490385-2.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a0490385-2.jpg"
   ],
   "hidden": false
  },
@@ -244,8 +244,8 @@ window.PS_ITEMS = [
   "spec": "70 x 70 x 75 см",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/4a47e378-1.jpg",
-   "../shared/img/i/4a47e378-2.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/4a47e378-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/4a47e378-2.jpg"
   ],
   "hidden": false
  },
@@ -258,11 +258,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/e071a2bf-1.jpg",
-   "../shared/img/i/e071a2bf-2.jpg",
-   "../shared/img/i/e071a2bf-3.jpg",
-   "../shared/img/i/e071a2bf-4.jpg",
-   "../shared/img/i/e071a2bf-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e071a2bf-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e071a2bf-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e071a2bf-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e071a2bf-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e071a2bf-5.jpg"
   ],
   "hidden": false
  },
@@ -275,11 +275,11 @@ window.PS_ITEMS = [
   "spec": "длина 75 см, ширина 95 см, высота 1,95 м",
   "opis": "Для лаунж-зоны, фотозоны и зоны отдыха гостей.",
   "foto": [
-   "../shared/img/i/26dbf442-1.jpg",
-   "../shared/img/i/26dbf442-2.jpg",
-   "../shared/img/i/26dbf442-3.jpg",
-   "../shared/img/i/26dbf442-4.jpg",
-   "../shared/img/i/26dbf442-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/26dbf442-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/26dbf442-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/26dbf442-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/26dbf442-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/26dbf442-5.jpg"
   ],
   "hidden": false
  },
@@ -292,11 +292,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/6736569e-1.jpg",
-   "../shared/img/i/6736569e-2.jpg",
-   "../shared/img/i/6736569e-3.jpg",
-   "../shared/img/i/6736569e-4.jpg",
-   "../shared/img/i/6736569e-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6736569e-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6736569e-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6736569e-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6736569e-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6736569e-5.jpg"
   ],
   "hidden": false
  },
@@ -309,10 +309,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/7d845b9f-1.jpg",
-   "../shared/img/i/7d845b9f-2.jpg",
-   "../shared/img/i/7d845b9f-3.jpg",
-   "../shared/img/i/7d845b9f-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7d845b9f-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7d845b9f-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7d845b9f-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7d845b9f-4.jpg"
   ],
   "hidden": false
  },
@@ -325,9 +325,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/40b8f201-1.jpg",
-   "../shared/img/i/40b8f201-2.jpg",
-   "../shared/img/i/40b8f201-3.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/40b8f201-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/40b8f201-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/40b8f201-3.jpg"
   ],
   "hidden": false
  },
@@ -340,10 +340,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/62fba895-1.jpg",
-   "../shared/img/i/62fba895-2.jpg",
-   "../shared/img/i/62fba895-3.jpg",
-   "../shared/img/i/62fba895-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62fba895-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62fba895-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62fba895-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/62fba895-4.jpg"
   ],
   "hidden": false
  },
@@ -356,11 +356,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/6ffea2b1-1.jpg",
-   "../shared/img/i/6ffea2b1-2.jpg",
-   "../shared/img/i/6ffea2b1-3.jpg",
-   "../shared/img/i/6ffea2b1-4.jpg",
-   "../shared/img/i/6ffea2b1-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6ffea2b1-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6ffea2b1-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6ffea2b1-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6ffea2b1-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/6ffea2b1-5.jpg"
   ],
   "hidden": false
  },
@@ -373,11 +373,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/8e537e27-1.jpg",
-   "../shared/img/i/8e537e27-2.jpg",
-   "../shared/img/i/8e537e27-3.jpg",
-   "../shared/img/i/8e537e27-4.jpg",
-   "../shared/img/i/8e537e27-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8e537e27-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8e537e27-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8e537e27-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8e537e27-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8e537e27-5.jpg"
   ],
   "hidden": false
  },
@@ -390,9 +390,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/553683ba-2.jpg",
-   "../shared/img/i/553683ba-3.jpg",
-   "../shared/img/i/553683ba-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/553683ba-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/553683ba-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/553683ba-4.jpg"
   ],
   "hidden": false
  },
@@ -405,10 +405,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/a7dd900d-1.jpg",
-   "../shared/img/i/a7dd900d-2.jpg",
-   "../shared/img/i/a7dd900d-3.jpg",
-   "../shared/img/i/a7dd900d-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a7dd900d-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a7dd900d-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a7dd900d-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a7dd900d-4.jpg"
   ],
   "hidden": false
  },
@@ -421,9 +421,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/98b1453f-1.jpg",
-   "../shared/img/i/98b1453f-2.jpg",
-   "../shared/img/i/98b1453f-3.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/98b1453f-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/98b1453f-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/98b1453f-3.jpg"
   ],
   "hidden": false
  },
@@ -436,9 +436,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/b01f0c42-1.jpg",
-   "../shared/img/i/b01f0c42-2.jpg",
-   "../shared/img/i/b01f0c42-3.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/b01f0c42-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/b01f0c42-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/b01f0c42-3.jpg"
   ],
   "hidden": false
  },
@@ -451,11 +451,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/64323873-1.jpg",
-   "../shared/img/i/64323873-2.jpg",
-   "../shared/img/i/64323873-3.jpg",
-   "../shared/img/i/64323873-4.jpg",
-   "../shared/img/i/64323873-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/64323873-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/64323873-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/64323873-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/64323873-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/64323873-5.jpg"
   ],
   "hidden": false
  },
@@ -468,11 +468,11 @@ window.PS_ITEMS = [
   "spec": "6 x 6 м",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/f8c28c54-1.jpg",
-   "../shared/img/i/f8c28c54-2.jpg",
-   "../shared/img/i/f8c28c54-3.jpg",
-   "../shared/img/i/f8c28c54-4.jpg",
-   "../shared/img/i/f8c28c54-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f8c28c54-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f8c28c54-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f8c28c54-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f8c28c54-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f8c28c54-5.jpg"
   ],
   "hidden": false
  },
@@ -485,10 +485,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/61256dce-1.jpg",
-   "../shared/img/i/61256dce-2.jpg",
-   "../shared/img/i/61256dce-3.jpg",
-   "../shared/img/i/61256dce-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/61256dce-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/61256dce-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/61256dce-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/61256dce-4.jpg"
   ],
   "hidden": false
  },
@@ -501,11 +501,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для свадьбы, корпоратива и праздника на открытой площадке. Монтаж и демонтаж делает наша бригада.",
   "foto": [
-   "../shared/img/i/5f3431bd-1.jpg",
-   "../shared/img/i/5f3431bd-2.jpg",
-   "../shared/img/i/5f3431bd-3.jpg",
-   "../shared/img/i/5f3431bd-4.jpg",
-   "../shared/img/i/5f3431bd-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/5f3431bd-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/5f3431bd-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/5f3431bd-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/5f3431bd-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/5f3431bd-5.jpg"
   ],
   "hidden": false
  },
@@ -518,11 +518,11 @@ window.PS_ITEMS = [
   "spec": "0,82 x 0,82 м",
   "opis": "Оборудование для кейтеринга и уличной площадки.",
   "foto": [
-   "../shared/img/i/46206ced-1.jpg",
-   "../shared/img/i/46206ced-2.jpg",
-   "../shared/img/i/46206ced-3.jpg",
-   "../shared/img/i/46206ced-4.jpg",
-   "../shared/img/i/46206ced-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/46206ced-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/46206ced-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/46206ced-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/46206ced-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/46206ced-5.jpg"
   ],
   "hidden": false
  },
@@ -535,11 +535,11 @@ window.PS_ITEMS = [
   "spec": "46 x 45 x 83 см",
   "opis": "Для банкета, конференции и выездной регистрации.",
   "foto": [
-   "../shared/img/i/2d958888-1.jpg",
-   "../shared/img/i/2d958888-2.jpg",
-   "../shared/img/i/2d958888-3.jpg",
-   "../shared/img/i/2d958888-4.jpg",
-   "../shared/img/i/2d958888-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2d958888-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2d958888-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2d958888-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2d958888-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2d958888-5.jpg"
   ],
   "hidden": false
  },
@@ -552,11 +552,11 @@ window.PS_ITEMS = [
   "spec": "48 x 54 x 92 см",
   "opis": "Для банкета, конференции и выездной регистрации.",
   "foto": [
-   "../shared/img/i/3c8cff42-1.jpg",
-   "../shared/img/i/3c8cff42-2.jpg",
-   "../shared/img/i/3c8cff42-3.jpg",
-   "../shared/img/i/3c8cff42-4.jpg",
-   "../shared/img/i/3c8cff42-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3c8cff42-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3c8cff42-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3c8cff42-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3c8cff42-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3c8cff42-5.jpg"
   ],
   "hidden": false
  },
@@ -569,7 +569,7 @@ window.PS_ITEMS = [
   "spec": "70 x 70 x 75 см",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/a5f3f947-1.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a5f3f947-1.jpg"
   ],
   "hidden": false
  },
@@ -582,11 +582,11 @@ window.PS_ITEMS = [
   "spec": "длина 60 см, ширина 60 см, высота 1,13 м",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/0aa046b0-1.jpg",
-   "../shared/img/i/0aa046b0-2.jpg",
-   "../shared/img/i/0aa046b0-3.jpg",
-   "../shared/img/i/0aa046b0-4.jpg",
-   "../shared/img/i/0aa046b0-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0aa046b0-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0aa046b0-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0aa046b0-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0aa046b0-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0aa046b0-5.jpg"
   ],
   "hidden": false
  },
@@ -599,11 +599,11 @@ window.PS_ITEMS = [
   "spec": "70 x 70 x 110 см",
   "opis": "Аксессуар к мебели из нашего каталога: заказывайте вместе со столами и стульями.",
   "foto": [
-   "../shared/img/i/d65da534-1.jpg",
-   "../shared/img/i/d65da534-2.jpg",
-   "../shared/img/i/d65da534-3.jpg",
-   "../shared/img/i/d65da534-4.jpg",
-   "../shared/img/i/d65da534-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d65da534-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d65da534-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d65da534-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d65da534-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d65da534-5.jpg"
   ],
   "hidden": false
  },
@@ -616,11 +616,11 @@ window.PS_ITEMS = [
   "spec": "43 x 40 x 98 см",
   "opis": "Для банкета, конференции и выездной регистрации.",
   "foto": [
-   "../shared/img/i/dd6ae888-1.jpg",
-   "../shared/img/i/dd6ae888-2.jpg",
-   "../shared/img/i/dd6ae888-3.jpg",
-   "../shared/img/i/dd6ae888-4.jpg",
-   "../shared/img/i/dd6ae888-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd6ae888-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd6ae888-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd6ae888-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd6ae888-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd6ae888-5.jpg"
   ],
   "hidden": false
  },
@@ -633,11 +633,11 @@ window.PS_ITEMS = [
   "spec": "длина 80 см, ширина 1,4 м, высота 70 см",
   "opis": "Для лаунж-зоны, фотозоны и зоны отдыха гостей.",
   "foto": [
-   "../shared/img/i/dc8e7a64-1.jpg",
-   "../shared/img/i/dc8e7a64-2.jpg",
-   "../shared/img/i/dc8e7a64-3.jpg",
-   "../shared/img/i/dc8e7a64-4.jpg",
-   "../shared/img/i/dc8e7a64-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dc8e7a64-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dc8e7a64-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dc8e7a64-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dc8e7a64-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dc8e7a64-5.jpg"
   ],
   "hidden": false
  },
@@ -650,11 +650,11 @@ window.PS_ITEMS = [
   "spec": "длина 87 см, ширина 1,2 м, высота 80 см",
   "opis": "Аксессуар к мебели из нашего каталога: заказывайте вместе со столами и стульями.",
   "foto": [
-   "../shared/img/i/3fe63ec9-1.jpg",
-   "../shared/img/i/3fe63ec9-2.jpg",
-   "../shared/img/i/3fe63ec9-3.jpg",
-   "../shared/img/i/3fe63ec9-4.jpg",
-   "../shared/img/i/3fe63ec9-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3fe63ec9-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3fe63ec9-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3fe63ec9-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3fe63ec9-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3fe63ec9-5.jpg"
   ],
   "hidden": false
  },
@@ -667,11 +667,11 @@ window.PS_ITEMS = [
   "spec": "длина 60 см, ширина 1,13 м, высота 77 см",
   "opis": "Для лаунж-зоны, фотозоны и зоны отдыха гостей.",
   "foto": [
-   "../shared/img/i/459b519a-1.jpg",
-   "../shared/img/i/459b519a-2.jpg",
-   "../shared/img/i/459b519a-3.jpg",
-   "../shared/img/i/459b519a-4.jpg",
-   "../shared/img/i/459b519a-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/459b519a-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/459b519a-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/459b519a-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/459b519a-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/459b519a-5.jpg"
   ],
   "hidden": false
  },
@@ -684,11 +684,11 @@ window.PS_ITEMS = [
   "spec": "длина 80 см, ширина 1,5 м, высота 86 см",
   "opis": "Для лаунж-зоны, фотозоны и зоны отдыха гостей.",
   "foto": [
-   "../shared/img/i/e436c774-1.jpg",
-   "../shared/img/i/e436c774-2.jpg",
-   "../shared/img/i/e436c774-3.jpg",
-   "../shared/img/i/e436c774-4.jpg",
-   "../shared/img/i/e436c774-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e436c774-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e436c774-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e436c774-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e436c774-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e436c774-5.jpg"
   ],
   "hidden": false
  },
@@ -701,10 +701,10 @@ window.PS_ITEMS = [
   "spec": "длина 70 см, ширина 70 см, высота 1 м",
   "opis": "Для банкета, фуршета и кофе-брейка. Скатерти и чехлы можно добавить в смету.",
   "foto": [
-   "../shared/img/i/d457a6a0-1.jpg",
-   "../shared/img/i/d457a6a0-2.jpg",
-   "../shared/img/i/d457a6a0-3.jpg",
-   "../shared/img/i/d457a6a0-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d457a6a0-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d457a6a0-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d457a6a0-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d457a6a0-4.jpg"
   ],
   "hidden": false
  },
@@ -717,10 +717,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/82ca0945-1.jpg",
-   "../shared/img/i/82ca0945-2.jpg",
-   "../shared/img/i/82ca0945-3.jpg",
-   "../shared/img/i/82ca0945-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/82ca0945-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/82ca0945-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/82ca0945-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/82ca0945-4.jpg"
   ],
   "hidden": false
  },
@@ -733,11 +733,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/2ca4f6b9-1.jpg",
-   "../shared/img/i/2ca4f6b9-2.jpg",
-   "../shared/img/i/2ca4f6b9-3.jpg",
-   "../shared/img/i/2ca4f6b9-4.jpg",
-   "../shared/img/i/2ca4f6b9-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2ca4f6b9-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2ca4f6b9-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2ca4f6b9-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2ca4f6b9-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2ca4f6b9-5.jpg"
   ],
   "hidden": false
  },
@@ -750,10 +750,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/520baaed-1.jpg",
-   "../shared/img/i/520baaed-2.jpg",
-   "../shared/img/i/520baaed-3.jpg",
-   "../shared/img/i/520baaed-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/520baaed-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/520baaed-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/520baaed-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/520baaed-4.jpg"
   ],
   "hidden": false
  },
@@ -766,11 +766,11 @@ window.PS_ITEMS = [
   "spec": "0,28 x 0,07 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/d284849d-1.jpg",
-   "../shared/img/i/d284849d-2.jpg",
-   "../shared/img/i/d284849d-3.jpg",
-   "../shared/img/i/d284849d-4.jpg",
-   "../shared/img/i/d284849d-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d284849d-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d284849d-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d284849d-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d284849d-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d284849d-5.jpg"
   ],
   "hidden": false
  },
@@ -783,10 +783,10 @@ window.PS_ITEMS = [
   "spec": "2,77 x 1,8 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/20ae61ab-1.jpg",
-   "../shared/img/i/20ae61ab-2.jpg",
-   "../shared/img/i/20ae61ab-3.jpg",
-   "../shared/img/i/20ae61ab-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/20ae61ab-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/20ae61ab-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/20ae61ab-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/20ae61ab-4.jpg"
   ],
   "hidden": false
  },
@@ -799,11 +799,11 @@ window.PS_ITEMS = [
   "spec": "0,28 x 0,50 x 1,25 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/75c53e9b-1.jpg",
-   "../shared/img/i/75c53e9b-2.jpg",
-   "../shared/img/i/75c53e9b-3.jpg",
-   "../shared/img/i/75c53e9b-4.jpg",
-   "../shared/img/i/75c53e9b-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/75c53e9b-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/75c53e9b-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/75c53e9b-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/75c53e9b-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/75c53e9b-5.jpg"
   ],
   "hidden": false
  },
@@ -816,11 +816,11 @@ window.PS_ITEMS = [
   "spec": "2,6 x 1,6 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/9b444468-1.jpg",
-   "../shared/img/i/9b444468-2.jpg",
-   "../shared/img/i/9b444468-3.jpg",
-   "../shared/img/i/9b444468-4.jpg",
-   "../shared/img/i/9b444468-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/9b444468-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/9b444468-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/9b444468-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/9b444468-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/9b444468-5.jpg"
   ],
   "hidden": false
  },
@@ -833,11 +833,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/036113d6-1.jpg",
-   "../shared/img/i/036113d6-2.jpg",
-   "../shared/img/i/036113d6-3.jpg",
-   "../shared/img/i/036113d6-4.jpg",
-   "../shared/img/i/036113d6-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/036113d6-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/036113d6-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/036113d6-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/036113d6-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/036113d6-5.jpg"
   ],
   "hidden": false
  },
@@ -850,11 +850,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/547e57f5-1.jpg",
-   "../shared/img/i/547e57f5-2.jpg",
-   "../shared/img/i/547e57f5-3.jpg",
-   "../shared/img/i/547e57f5-4.jpg",
-   "../shared/img/i/547e57f5-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/547e57f5-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/547e57f5-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/547e57f5-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/547e57f5-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/547e57f5-5.jpg"
   ],
   "hidden": false
  },
@@ -867,10 +867,10 @@ window.PS_ITEMS = [
   "spec": "47 x 47 x 84 см",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/49a9cab7-1.jpg",
-   "../shared/img/i/49a9cab7-2.jpg",
-   "../shared/img/i/49a9cab7-3.jpg",
-   "../shared/img/i/49a9cab7-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/49a9cab7-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/49a9cab7-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/49a9cab7-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/49a9cab7-4.jpg"
   ],
   "hidden": false
  },
@@ -883,10 +883,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/d60ad855-1.jpg",
-   "../shared/img/i/d60ad855-2.jpg",
-   "../shared/img/i/d60ad855-3.jpg",
-   "../shared/img/i/d60ad855-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d60ad855-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d60ad855-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d60ad855-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d60ad855-4.jpg"
   ],
   "hidden": false
  },
@@ -899,11 +899,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/7067bc23-1.jpg",
-   "../shared/img/i/7067bc23-2.jpg",
-   "../shared/img/i/7067bc23-3.jpg",
-   "../shared/img/i/7067bc23-4.jpg",
-   "../shared/img/i/7067bc23-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7067bc23-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7067bc23-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7067bc23-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7067bc23-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7067bc23-5.jpg"
   ],
   "hidden": false
  },
@@ -916,11 +916,11 @@ window.PS_ITEMS = [
   "spec": "2,4 x 2,26 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/15346657-1.jpg",
-   "../shared/img/i/15346657-2.jpg",
-   "../shared/img/i/15346657-3.jpg",
-   "../shared/img/i/15346657-4.jpg",
-   "../shared/img/i/15346657-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/15346657-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/15346657-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/15346657-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/15346657-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/15346657-5.jpg"
   ],
   "hidden": false
  },
@@ -933,11 +933,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/f575f004-1.jpg",
-   "../shared/img/i/f575f004-2.jpg",
-   "../shared/img/i/f575f004-3.jpg",
-   "../shared/img/i/f575f004-4.jpg",
-   "../shared/img/i/f575f004-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f575f004-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f575f004-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f575f004-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f575f004-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f575f004-5.jpg"
   ],
   "hidden": false
  },
@@ -950,11 +950,11 @@ window.PS_ITEMS = [
   "spec": "2,4 x 3 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/310e7bfe-1.jpg",
-   "../shared/img/i/310e7bfe-2.jpg",
-   "../shared/img/i/310e7bfe-3.jpg",
-   "../shared/img/i/310e7bfe-4.jpg",
-   "../shared/img/i/310e7bfe-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/310e7bfe-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/310e7bfe-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/310e7bfe-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/310e7bfe-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/310e7bfe-5.jpg"
   ],
   "hidden": false
  },
@@ -967,11 +967,11 @@ window.PS_ITEMS = [
   "spec": "2,4 x 4,3 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/1631e080-1.jpg",
-   "../shared/img/i/1631e080-2.jpg",
-   "../shared/img/i/1631e080-3.jpg",
-   "../shared/img/i/1631e080-4.jpg",
-   "../shared/img/i/1631e080-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1631e080-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1631e080-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1631e080-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1631e080-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1631e080-5.jpg"
   ],
   "hidden": false
  },
@@ -984,11 +984,11 @@ window.PS_ITEMS = [
   "spec": "0,6 x 0,6 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/24021d94-1.jpg",
-   "../shared/img/i/24021d94-2.jpg",
-   "../shared/img/i/24021d94-3.jpg",
-   "../shared/img/i/24021d94-4.jpg",
-   "../shared/img/i/24021d94-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/24021d94-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/24021d94-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/24021d94-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/24021d94-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/24021d94-5.jpg"
   ],
   "hidden": false
  },
@@ -1001,11 +1001,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/3d5cb6ef-1.jpg",
-   "../shared/img/i/3d5cb6ef-2.jpg",
-   "../shared/img/i/3d5cb6ef-3.jpg",
-   "../shared/img/i/3d5cb6ef-4.jpg",
-   "../shared/img/i/3d5cb6ef-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3d5cb6ef-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3d5cb6ef-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3d5cb6ef-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3d5cb6ef-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3d5cb6ef-5.jpg"
   ],
   "hidden": false
  },
@@ -1018,11 +1018,11 @@ window.PS_ITEMS = [
   "spec": "0,18 x 0,18 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/512fe856-1.jpg",
-   "../shared/img/i/512fe856-2.jpg",
-   "../shared/img/i/512fe856-3.jpg",
-   "../shared/img/i/512fe856-4.jpg",
-   "../shared/img/i/512fe856-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/512fe856-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/512fe856-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/512fe856-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/512fe856-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/512fe856-5.jpg"
   ],
   "hidden": false
  },
@@ -1035,11 +1035,11 @@ window.PS_ITEMS = [
   "spec": "2 x 1 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/09b23b4f-1.jpg",
-   "../shared/img/i/09b23b4f-2.jpg",
-   "../shared/img/i/09b23b4f-3.jpg",
-   "../shared/img/i/09b23b4f-4.jpg",
-   "../shared/img/i/09b23b4f-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/09b23b4f-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/09b23b4f-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/09b23b4f-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/09b23b4f-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/09b23b4f-5.jpg"
   ],
   "hidden": false
  },
@@ -1052,11 +1052,11 @@ window.PS_ITEMS = [
   "spec": "0,5 x 0,5 м",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/0b810730-1.jpg",
-   "../shared/img/i/0b810730-2.jpg",
-   "../shared/img/i/0b810730-3.jpg",
-   "../shared/img/i/0b810730-4.jpg",
-   "../shared/img/i/0b810730-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0b810730-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0b810730-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0b810730-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0b810730-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0b810730-5.jpg"
   ],
   "hidden": false
  },
@@ -1069,10 +1069,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/cc1ebbcc-1.jpg",
-   "../shared/img/i/cc1ebbcc-2.jpg",
-   "../shared/img/i/cc1ebbcc-3.jpg",
-   "../shared/img/i/cc1ebbcc-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/cc1ebbcc-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/cc1ebbcc-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/cc1ebbcc-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/cc1ebbcc-4.jpg"
   ],
   "hidden": false
  },
@@ -1085,7 +1085,7 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Аксессуар к мебели из нашего каталога: заказывайте вместе со столами и стульями.",
   "foto": [
-   "../shared/img/i/a9dd4d04-1.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/a9dd4d04-1.jpg"
   ],
   "hidden": false
  },
@@ -1098,11 +1098,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для оформления площадки, регистрации и зоны отдыха.",
   "foto": [
-   "../shared/img/i/f4b9cf31-1.jpg",
-   "../shared/img/i/f4b9cf31-2.jpg",
-   "../shared/img/i/f4b9cf31-3.jpg",
-   "../shared/img/i/f4b9cf31-4.jpg",
-   "../shared/img/i/f4b9cf31-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f4b9cf31-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f4b9cf31-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f4b9cf31-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f4b9cf31-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f4b9cf31-5.jpg"
   ],
   "hidden": false
  },
@@ -1115,10 +1115,10 @@ window.PS_ITEMS = [
   "spec": "2,4 x 2,4 м",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/f6e643d5-1.jpg",
-   "../shared/img/i/f6e643d5-2.jpg",
-   "../shared/img/i/f6e643d5-3.jpg",
-   "../shared/img/i/f6e643d5-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f6e643d5-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f6e643d5-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f6e643d5-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/f6e643d5-4.jpg"
   ],
   "hidden": false
  },
@@ -1131,11 +1131,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/1a48bb02-1.jpg",
-   "../shared/img/i/1a48bb02-2.jpg",
-   "../shared/img/i/1a48bb02-3.jpg",
-   "../shared/img/i/1a48bb02-4.jpg",
-   "../shared/img/i/1a48bb02-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1a48bb02-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1a48bb02-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1a48bb02-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1a48bb02-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1a48bb02-5.jpg"
   ],
   "hidden": false
  },
@@ -1148,11 +1148,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/42ff1a21-1.jpg",
-   "../shared/img/i/42ff1a21-2.jpg",
-   "../shared/img/i/42ff1a21-3.jpg",
-   "../shared/img/i/42ff1a21-4.jpg",
-   "../shared/img/i/42ff1a21-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ff1a21-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ff1a21-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ff1a21-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ff1a21-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ff1a21-5.jpg"
   ],
   "hidden": false
  },
@@ -1165,11 +1165,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/c7c70f5c-1.jpg",
-   "../shared/img/i/c7c70f5c-2.jpg",
-   "../shared/img/i/c7c70f5c-3.jpg",
-   "../shared/img/i/c7c70f5c-4.jpg",
-   "../shared/img/i/c7c70f5c-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c7c70f5c-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c7c70f5c-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c7c70f5c-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c7c70f5c-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c7c70f5c-5.jpg"
   ],
   "hidden": false
  },
@@ -1182,11 +1182,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/878f7645-1.jpg",
-   "../shared/img/i/878f7645-2.jpg",
-   "../shared/img/i/878f7645-3.jpg",
-   "../shared/img/i/878f7645-4.jpg",
-   "../shared/img/i/878f7645-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/878f7645-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/878f7645-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/878f7645-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/878f7645-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/878f7645-5.jpg"
   ],
   "hidden": false
  },
@@ -1199,9 +1199,9 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/695b8670-1.jpg",
-   "../shared/img/i/695b8670-2.jpg",
-   "../shared/img/i/695b8670-3.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/695b8670-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/695b8670-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/695b8670-3.jpg"
   ],
   "hidden": false
  },
@@ -1214,11 +1214,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/27a8098e-1.jpg",
-   "../shared/img/i/27a8098e-2.jpg",
-   "../shared/img/i/27a8098e-3.jpg",
-   "../shared/img/i/27a8098e-4.jpg",
-   "../shared/img/i/27a8098e-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/27a8098e-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/27a8098e-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/27a8098e-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/27a8098e-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/27a8098e-5.jpg"
   ],
   "hidden": false
  },
@@ -1231,11 +1231,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/185a771a-1.jpg",
-   "../shared/img/i/185a771a-2.jpg",
-   "../shared/img/i/185a771a-3.jpg",
-   "../shared/img/i/185a771a-4.jpg",
-   "../shared/img/i/185a771a-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/185a771a-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/185a771a-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/185a771a-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/185a771a-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/185a771a-5.jpg"
   ],
   "hidden": false
  },
@@ -1248,11 +1248,11 @@ window.PS_ITEMS = [
   "spec": "3 x 3 x 3 м, 1,5 кВт",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/3f06d473-1.jpg",
-   "../shared/img/i/3f06d473-2.jpg",
-   "../shared/img/i/3f06d473-3.jpg",
-   "../shared/img/i/3f06d473-4.jpg",
-   "../shared/img/i/3f06d473-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3f06d473-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3f06d473-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3f06d473-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3f06d473-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3f06d473-5.jpg"
   ],
   "hidden": false
  },
@@ -1265,11 +1265,11 @@ window.PS_ITEMS = [
   "spec": "1,5 x 2 x 2 м, 1,5 кВт",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/8d27360f-1.jpg",
-   "../shared/img/i/8d27360f-2.jpg",
-   "../shared/img/i/8d27360f-3.jpg",
-   "../shared/img/i/8d27360f-4.jpg",
-   "../shared/img/i/8d27360f-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d27360f-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d27360f-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d27360f-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d27360f-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d27360f-5.jpg"
   ],
   "hidden": false
  },
@@ -1282,8 +1282,8 @@ window.PS_ITEMS = [
   "spec": "2 x 2 x 2 м, 1 кВт",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/caeb175c-1.jpg",
-   "../shared/img/i/caeb175c-2.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/caeb175c-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/caeb175c-2.jpg"
   ],
   "hidden": false
  },
@@ -1296,11 +1296,11 @@ window.PS_ITEMS = [
   "spec": "2,5 x 2,5 x 2,5 м, 1 кВт",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/452a8a03-1.jpg",
-   "../shared/img/i/452a8a03-2.jpg",
-   "../shared/img/i/452a8a03-3.jpg",
-   "../shared/img/i/452a8a03-4.jpg",
-   "../shared/img/i/452a8a03-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/452a8a03-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/452a8a03-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/452a8a03-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/452a8a03-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/452a8a03-5.jpg"
   ],
   "hidden": false
  },
@@ -1313,11 +1313,11 @@ window.PS_ITEMS = [
   "spec": "3 x 3 x 2 м, 2 кВт",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/2da32fa3-1.jpg",
-   "../shared/img/i/2da32fa3-2.jpg",
-   "../shared/img/i/2da32fa3-3.jpg",
-   "../shared/img/i/2da32fa3-4.jpg",
-   "../shared/img/i/2da32fa3-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2da32fa3-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2da32fa3-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2da32fa3-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2da32fa3-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2da32fa3-5.jpg"
   ],
   "hidden": false
  },
@@ -1330,11 +1330,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Ставим на корпоратив, выпускной, свадьбу, день рождения и презентацию.",
   "foto": [
-   "../shared/img/i/76039872-1.jpg",
-   "../shared/img/i/76039872-2.jpg",
-   "../shared/img/i/76039872-3.jpg",
-   "../shared/img/i/76039872-4.jpg",
-   "../shared/img/i/76039872-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/76039872-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/76039872-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/76039872-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/76039872-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/76039872-5.jpg"
   ],
   "hidden": false
  },
@@ -1347,11 +1347,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного.",
   "foto": [
-   "../shared/img/i/66e69ba2-1.jpg",
-   "../shared/img/i/66e69ba2-2.jpg",
-   "../shared/img/i/66e69ba2-3.jpg",
-   "../shared/img/i/66e69ba2-4.jpg",
-   "../shared/img/i/66e69ba2-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/66e69ba2-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/66e69ba2-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/66e69ba2-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/66e69ba2-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/66e69ba2-5.jpg"
   ],
   "hidden": false
  },
@@ -1364,8 +1364,8 @@ window.PS_ITEMS = [
   "spec": "1 кВт",
   "opis": "Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного.",
   "foto": [
-   "../shared/img/i/b2a49c62-2.jpg",
-   "../shared/img/i/b2a49c62-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/b2a49c62-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/b2a49c62-4.jpg"
   ],
   "hidden": false
  },
@@ -1378,11 +1378,11 @@ window.PS_ITEMS = [
   "spec": "4 x 4 x 3 м, 1 кВт",
   "opis": "Гости фотографируются и сразу получают снимки. Подходит для корпоратива, свадьбы и выпускного.",
   "foto": [
-   "../shared/img/i/e57cc94e-1.jpg",
-   "../shared/img/i/e57cc94e-2.jpg",
-   "../shared/img/i/e57cc94e-3.jpg",
-   "../shared/img/i/e57cc94e-4.jpg",
-   "../shared/img/i/e57cc94e-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e57cc94e-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e57cc94e-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e57cc94e-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e57cc94e-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/e57cc94e-5.jpg"
   ],
   "hidden": false
  },
@@ -1395,11 +1395,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для сцены, танцпола и шоу-программы.",
   "foto": [
-   "../shared/img/i/198f47ec-1.jpg",
-   "../shared/img/i/198f47ec-2.jpg",
-   "../shared/img/i/198f47ec-3.jpg",
-   "../shared/img/i/198f47ec-4.jpg",
-   "../shared/img/i/198f47ec-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/198f47ec-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/198f47ec-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/198f47ec-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/198f47ec-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/198f47ec-5.jpg"
   ],
   "hidden": false
  },
@@ -1412,7 +1412,7 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/3366e800-1.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3366e800-1.jpg"
   ],
   "hidden": false
  },
@@ -1425,11 +1425,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/d5d4ae68-1.jpg",
-   "../shared/img/i/d5d4ae68-2.jpg",
-   "../shared/img/i/d5d4ae68-3.jpg",
-   "../shared/img/i/d5d4ae68-4.jpg",
-   "../shared/img/i/d5d4ae68-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d5d4ae68-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d5d4ae68-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d5d4ae68-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d5d4ae68-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/d5d4ae68-5.jpg"
   ],
   "hidden": false
  },
@@ -1442,10 +1442,10 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для сцены, танцпола и шоу-программы.",
   "foto": [
-   "../shared/img/i/7b6ff1cc-1.jpg",
-   "../shared/img/i/7b6ff1cc-2.jpg",
-   "../shared/img/i/7b6ff1cc-3.jpg",
-   "../shared/img/i/7b6ff1cc-4.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7b6ff1cc-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7b6ff1cc-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7b6ff1cc-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/7b6ff1cc-4.jpg"
   ],
   "hidden": false
  },
@@ -1458,7 +1458,7 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/b88a9ec1-1.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/b88a9ec1-1.jpg"
   ],
   "hidden": false
  },
@@ -1471,11 +1471,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для сцены, танцпола и шоу-программы.",
   "foto": [
-   "../shared/img/i/3216193c-1.jpg",
-   "../shared/img/i/3216193c-2.jpg",
-   "../shared/img/i/3216193c-3.jpg",
-   "../shared/img/i/3216193c-4.jpg",
-   "../shared/img/i/3216193c-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3216193c-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3216193c-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3216193c-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3216193c-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/3216193c-5.jpg"
   ],
   "hidden": false
  },
@@ -1488,7 +1488,7 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/ea004d94-1.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/ea004d94-1.jpg"
   ],
   "hidden": false
  },
@@ -1501,11 +1501,11 @@ window.PS_ITEMS = [
   "spec": "0,012 кВт",
   "opis": "Оформление зала, сцены и фотозоны.",
   "foto": [
-   "../shared/img/i/dd921b56-1.jpg",
-   "../shared/img/i/dd921b56-2.jpg",
-   "../shared/img/i/dd921b56-3.jpg",
-   "../shared/img/i/dd921b56-4.jpg",
-   "../shared/img/i/dd921b56-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd921b56-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd921b56-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd921b56-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd921b56-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/dd921b56-5.jpg"
   ],
   "hidden": false
  },
@@ -1518,8 +1518,8 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Для корпоратива, конференции, выпускного и уличного праздника. Подключаем и проверяем перед началом.",
   "foto": [
-   "../shared/img/i/42ef0f19-1.jpg",
-   "../shared/img/i/42ef0f19-2.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ef0f19-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/42ef0f19-2.jpg"
   ],
   "hidden": false
  },
@@ -1532,11 +1532,11 @@ window.PS_ITEMS = [
   "spec": "",
   "opis": "Аксессуар к мебели из нашего каталога: заказывайте вместе со столами и стульями.",
   "foto": [
-   "../shared/img/i/1cf96cdf-1.jpg",
-   "../shared/img/i/1cf96cdf-2.jpg",
-   "../shared/img/i/1cf96cdf-3.jpg",
-   "../shared/img/i/1cf96cdf-4.jpg",
-   "../shared/img/i/1cf96cdf-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1cf96cdf-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1cf96cdf-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1cf96cdf-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1cf96cdf-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1cf96cdf-5.jpg"
   ],
   "hidden": false
  },
@@ -1549,11 +1549,11 @@ window.PS_ITEMS = [
   "spec": "диаметр 2,2 м",
   "opis": "Аксессуар к мебели из нашего каталога: заказывайте вместе со столами и стульями.",
   "foto": [
-   "../shared/img/i/0be89cae-1.jpg",
-   "../shared/img/i/0be89cae-2.jpg",
-   "../shared/img/i/0be89cae-3.jpg",
-   "../shared/img/i/0be89cae-4.jpg",
-   "../shared/img/i/0be89cae-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0be89cae-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0be89cae-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0be89cae-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0be89cae-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/0be89cae-5.jpg"
   ],
   "hidden": false
  },
@@ -1566,11 +1566,11 @@ window.PS_ITEMS = [
   "spec": "3 x 0,75 м",
   "opis": "Аксессуар к мебели из нашего каталога: заказывайте вместе со столами и стульями.",
   "foto": [
-   "../shared/img/i/c1e5ff17-1.jpg",
-   "../shared/img/i/c1e5ff17-2.jpg",
-   "../shared/img/i/c1e5ff17-3.jpg",
-   "../shared/img/i/c1e5ff17-4.jpg",
-   "../shared/img/i/c1e5ff17-5.jpg"
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c1e5ff17-1.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c1e5ff17-2.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c1e5ff17-3.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c1e5ff17-4.jpg",
+   "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/c1e5ff17-5.jpg"
   ],
   "hidden": false
  }
@@ -1580,36 +1580,36 @@ window.PS_RAZDELY = [
   "key": "shatry",
   "name": "Шатры",
   "ot": 2800,
-  "foto": "../shared/img/i/21863626-3.jpg"
+  "foto": "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/21863626-3.jpg"
  },
  {
   "key": "mebel",
   "name": "Мебель",
   "ot": 250,
-  "foto": "../shared/img/i/817ecafe-3.jpg"
+  "foto": "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/817ecafe-3.jpg"
  },
  {
   "key": "dekor",
   "name": "Арки и декор",
   "ot": 370,
-  "foto": "../shared/img/i/2ca4f6b9-2.jpg"
+  "foto": "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/2ca4f6b9-2.jpg"
  },
  {
   "key": "fotozony",
   "name": "Фотозоны",
   "ot": 10000,
-  "foto": "../shared/img/i/185a771a-2.jpg"
+  "foto": "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/185a771a-2.jpg"
  },
  {
   "key": "svet",
   "name": "Свет и звук",
   "ot": 750,
-  "foto": "../shared/img/i/8d34879d-3.jpg"
+  "foto": "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/8d34879d-3.jpg"
  },
  {
   "key": "tekstil",
   "name": "Текстиль",
   "ot": 750,
-  "foto": "../shared/img/i/1cf96cdf-2.jpg"
+  "foto": "https://cdn.kp-catalyst.ru/previews/prokat-v2-2026-11-30/shared/img/i/1cf96cdf-2.jpg"
  }
 ];
