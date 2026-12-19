@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Бюро авторской книги · обложки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0910;color:#fff;font:400 17px/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1400px;margin:0 auto;padding:56px 40px 120px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.logo{font:400 22px 'Dela Gothic One';letter-spacing:.01em}
+h1{font:400 clamp(40px,6vw,88px)/.98 'Dela Gothic One';margin:0 0 20px;max-width:14ch}
+.lead{font-size:20px;max-width:46ch;color:#ffffffc0}
+.site{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 72px;padding:28px 32px;border-radius:18px;background:linear-gradient(100deg,#ff4fb022,#5ff2ff18);border:1px solid #ffffff22}
+.site b{font:400 26px/1.15 'Dela Gothic One';display:block;margin-bottom:6px}
+.site a{display:inline-flex;align-items:center;height:60px;padding:0 32px;border-radius:999px;background:#ff4fb0;color:#fff;font:600 18px Onest;text-decoration:none;box-shadow:0 10px 40px -8px #ff4fb0aa}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:40px 0 72px}
+.try label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.try input{width:100%;font:500 18px Onest;color:#151515;padding:14px 16px;border:0;border-radius:10px;background:#fff;box-shadow:0 1px 0 #0001,0 0 0 1px #0000000f}
+.try input:focus{outline:2px solid #ff4fb0}
+h2{font:400 32px/1.1 'Dela Gothic One';margin:0 0 8px}
+.sub{color:#ffffffa0;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px;margin-bottom:96px}
+#g1{grid-template-columns:repeat(3,1fr);gap:64px 40px}
+figure{margin:0}
+.cover{position:relative;aspect-ratio:1/1.414;border-radius:3px 8px 8px 3px;overflow:hidden;container-type:inline-size;
+  box-shadow:0 30px 60px -20px #000,0 0 60px -24px #ff4fb066;transition:transform .35s ease,box-shadow .35s ease;background:#ccc}
+.cover:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 44px 60px -24px #0006,0 10px 20px -8px #0004}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.cover::after{content:"";position:absolute;inset:0 auto 0 0;width:3.2%;background:linear-gradient(90deg,#0003,#fff2 60%,#0000)}
+.txt{position:absolute;left:8%;right:8%;top:7%;color:#fff}
+.a{font:700 3.8cqw/1.2 Onest;margin-bottom:5.5cqw}
+.t{font:400 12cqw/.98 'Dela Gothic One';hyphens:none;overflow-wrap:normal;word-break:keep-all}
+.s{font:600 4.3cqw/1.28 Onest;margin-top:4cqw;max-width:92%}
+.r{font:400 3.2cqw/1.3 Onest;margin-top:2.4cqw;opacity:.85}
+figcaption{margin-top:18px;font-size:16px;color:#ffffffb0}
+figcaption b{color:#fff}
+.demo{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#777;margin-top:4px}
+footer{color:#777;font-size:14px}
+@media (max-width:900px){#g1,.grid{grid-template-columns:repeat(2,1fr);gap:40px 20px}}
+@media (max-width:560px){.wrap{padding:32px 18px 80px}.try{grid-template-columns:1fr}#g1,.grid{grid-template-columns:1fr;gap:40px}figcaption{font-size:14px}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Бюро авторской книги</div><div>Твоя книга · 19 декабря</div></header>
+
+<h1>Название для твоей книги</h1>
+<p class="lead">Обложка «Голография», шесть названий. Номер под каждым. Своё название можно вписать в поле.</p>
+
+<div class="try">
+ <div><label for="ia">Автор</label><input id="ia" placeholder="Ваше имя и фамилия" maxlength="40"></div>
+ <div><label for="it">Название</label><input id="it" placeholder="Своё название" maxlength="60"></div>
+</div>
+
+
+<div class="grid" id="g1"></div>
+
+
+
+<footer>Фото предметов созданы для макета.</footer>
+</div>
+<script>
+const C=[
+{g:1,img:'n1',a:'Мария Варламова',t:'All Access',s:'50 событий мира, куда стоит попасть ивент-менеджеру',sc:'#ffffff',tc:'#ffffff',cap:'<b>1. All Access.</b> Пропуск «везде» на фестивалях. Голография на обложке = голографический бейдж. Идея книги: каждая глава оформлена как пропуск на событие.'},
+{g:1,img:'n1',a:'Мария Варламова',t:'Откуда берётся вау',s:'50 событий мира глазами ивент-менеджера',sc:'#ffffff',tc:'#ffffff',cap:'<b>2. Откуда берётся вау.</b> Про главный вопрос профессии: как сделано то, от чего у людей мурашки.'},
+{g:1,img:'n1',a:'Мария Варламова',t:'За кулисами мира',s:'50 событий, которые стоит увидеть своими глазами',sc:'#ffffff',tc:'#ffffff',cap:'<b>3. За кулисами мира.</b> Взгляд не гостя, а того, кто делает: бэкстейдж Coachella, Burning Man, Каннских львов.'},
+{g:1,img:'n1',a:'Мария Варламова',t:'Насмотренность',s:'50 событий мира, ради которых стоит купить билет',sc:'#ffffff',tc:'#ffffff',cap:'<b>4. Насмотренность.</b> Одно сильное слово, понятное каждому креативщику. Минус: слово модное, им уже называют курсы.'},
+{g:1,img:'n1',a:'Мария Варламова',t:'Билет на 50 событий',s:'Путеводитель ивент-менеджера по миру',sc:'#ffffff',tc:'#ffffff',cap:'<b>5. Билет на 50 событий.</b> Самое понятное: сразу видно, о чём книга. Минус: звучит проще остальных.'},
+{g:1,img:'n1',a:'Мария Варламова',t:'Пока не увидишь сам',s:'50 событий мира для тех, кто делает праздники',sc:'#ffffff',tc:'#ffffff',cap:'<b>6. Пока не увидишь сам.</b> Про то, что ивент нельзя понять по видео. Эмоциональнее, но тема не считывается без подзаголовка.'}
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+var draw=function(){
+ const A=document.getElementById('ia').value.trim(), T=document.getElementById('it').value.trim();
+ for(const k of [1]){
+  document.getElementById('g'+k).innerHTML=C.filter(c=>c.g===k).map(c=>{
+   const a=A||c.a, t=T||c.t, own=!!A;
+   const fs=12;
+   return `<figure><div class="cover"><img src="img/${c.img}.webp" alt="">
+   <div class="txt"><div class="a" style="color:${c.ac||'#fff'}">${esc(a)}${c.r&&!own?' · '+c.r:''}</div>
+   <div class="t" style="font-size:${fs}cqw;color:${c.tc||'#fff'}">${esc(t)}</div>
+   <div class="s" style="color:${c.sc}">${esc(c.s)}</div>
+   </div></div>
+   <figcaption>${c.cap}${k===2?'<br><span class="demo">Демонстрационная обложка</span>':''}</figcaption></figure>`}).join('');
+ }
+}
+function fit(){
+ document.querySelectorAll('.cover').forEach(cv=>{
+  const tx=cv.querySelector('.txt'), tt=cv.querySelector('.t'), lim=cv.clientHeight*0.31;
+  let fs=12;
+  const tooWide=()=>[...tt.textContent.split(/\s+/)].some(w=>{const r=document.createElement('span');r.style.cssText='font:inherit;white-space:nowrap;position:absolute;visibility:hidden';r.textContent=w;tt.appendChild(r);const o=r.offsetWidth>tt.clientWidth;r.remove();return o});
+  while(fs>5&&(tx.offsetHeight>lim||tooWide())){fs-=.4;tt.style.fontSize=fs+'cqw'}
+ });
+}
+const _draw=draw; draw=function(){_draw();fit()};
+document.fonts.ready.then(fit); window.addEventListener('resize',fit);
+document.getElementById('ia').addEventListener('input',draw);
+document.getElementById('it').addEventListener('input',draw);
+draw();
+</script>
+</body>
+</html>
