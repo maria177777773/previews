@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Бюро авторской книги · новый стиль</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Unbounded:wght@500;700;800&family=Manrope:wght@500;700;800&family=Onest:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 17px/1.55 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.w{width:100%;max-width:1320px;margin:0 auto;padding:0 40px}
+.grain{position:relative}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.34;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* переключатель вариантов (служебный, для выбора) */
+.sw{position:fixed;z-index:60;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px;background:#111d;backdrop-filter:blur(14px);box-shadow:0 10px 30px -10px #0008}
+.sw button{font:600 14px Onest;color:#fff;background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.sw button.on{background:#fff;color:#111}
+
+/* шапка */
+.top{position:absolute;inset:0 0 auto;z-index:10}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:92px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;line-height:1.05}
+.logo .mk{width:46px;height:34px;flex:none;background:center/contain no-repeat}
+.logo .lt{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.nav{display:flex;gap:4px;padding:6px;border-radius:999px}
+.nav a{padding:10px 18px;border-radius:999px;font:500 15px Onest;transition:background .2s}
+.cta-top{font:600 15px Onest;padding:13px 22px;border-radius:999px;white-space:nowrap;transition:transform .2s}
+.cta-top:hover{transform:translateY(-2px)}
+
+/* первый экран */
+.hero{min-height:max(760px,100vh);display:flex;align-items:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:right center/cover no-repeat}
+.hero .w{position:relative;z-index:2;padding-top:120px;padding-bottom:90px}
+.hero .copy{max-width:640px}
+.h1{letter-spacing:-.035em;line-height:.95}
+.lead{font-size:20px;line-height:1.5;max-width:31ch;margin-top:26px}
+.offer{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:28px}
+.price{font-weight:700;font-size:34px;letter-spacing:-.02em}
+.offer span{font-size:16px;opacity:.75}
+.btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:64px;padding:0 34px;border-radius:999px;font:600 18px Onest;transition:transform .25s,box-shadow .25s;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}
+.btn .ar{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%}
+.geo{margin-top:34px;font-size:15px;opacity:.8}
+.geo b{font-weight:600}
+.mphoto{display:none}
+
+/* сцена «книга за 60 дней» */
+.tl{height:520vh}
+.tl .pin{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.tl .w{position:relative;z-index:2}
+.tl .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.tl h2{letter-spacing:-.035em;line-height:.98}
+.tl .sub{font-size:18px;margin-top:16px;opacity:.75;max-width:34ch}
+.stxt{margin-top:40px;min-height:230px}
+.stxt h3{font-weight:800;font-size:32px;line-height:1.08;letter-spacing:-.03em}
+.stxt p{font-size:18px;margin-top:14px;max-width:38ch}
+.stxt .you{margin-top:18px;font-size:16px;opacity:.85;max-width:38ch}
+.stxt .you b{font-weight:700}
+.fade{animation:fd .55s both}
+@keyframes fd{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.frame{position:relative;aspect-ratio:3/2;border-radius:36px;overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 2s cubic-bezier(.2,.8,.2,1)}
+.frame img.on{opacity:1;transform:scale(1)}
+.frame .badge{position:absolute;left:24px;bottom:24px;z-index:2;padding:14px 20px;border-radius:20px;font:700 16px Onest;backdrop-filter:blur(14px);opacity:0;transform:translateY(10px);transition:.5s}
+.frame .badge.on{opacity:1;transform:none}
+.ruler{margin-top:48px}
+.rtop{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.daynum{white-space:nowrap;font-weight:800;letter-spacing:-.04em;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.daynum small{font-size:20px;font-weight:600;letter-spacing:0;opacity:.55;margin-left:8px}
+.hint{font-size:15px;opacity:.6;white-space:nowrap}
+.rail{position:relative;height:6px;border-radius:6px;margin-top:20px}
+.rail i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px}
+.rail .tick{position:absolute;top:-5px;width:2px;height:16px;border-radius:2px;opacity:.35}
+.labels{position:relative;height:56px;margin-top:12px}
+.labels button{position:absolute;top:0;font:600 15px/1.25 Onest;color:inherit;background:none;border:0;cursor:pointer;text-align:left;opacity:.45;transition:opacity .3s;max-width:12%;padding:0;white-space:nowrap}
+.labels button.on{opacity:1}
+.labels button small{display:block;font-weight:500;font-size:13px;opacity:.7}
+
+/* ===== 1: Светлый ===== */
+body.a{background:#f6f1ea;color:#1a1416}
+.a .h1{font:800 clamp(50px,6vw,92px)/.93 'Inter Tight';letter-spacing:-.04em}
+.a .logo .mk{background-image:url(img/logo1.png)}
+.a .logo .lt{font-family:'Inter Tight'}
+.a .nav{background:#ffffffb0;backdrop-filter:blur(10px);box-shadow:0 10px 30px -18px #0003}
+.a .nav a:hover{background:#fff}
+.a .cta-top{background:#1a1416;color:#fff}
+.a .hero{background:#f3e3dc}
+.a .hero .bg{background-position:right 0 top 0}
+.a .btn.p{background:#1a1416;color:#fff;box-shadow:0 18px 36px -16px #1a1416}
+.a .btn.p .ar{background:#ff6a5b}
+.a .btn.s{background:#fff;color:#1a1416;box-shadow:0 10px 30px -18px #0005}
+.a .btn.s .ar{background:#f3e3dc;color:#b0124a}
+.a .price{color:#9d1043}
+.a .tl .pin{background:linear-gradient(180deg,#f3e3dc 0%,#f6f1ea 30%,#f6f1ea 100%)}
+.a .tl h2{font:800 clamp(44px,4.8vw,74px)/.98 'Inter Tight';letter-spacing:-.04em}
+.a .daynum{font-family:'Inter Tight'}
+.a .stxt h3{font-family:'Inter Tight'}
+.a .rail{background:#e9dfd5}
+.a .rail i{background:linear-gradient(90deg,#ff8a6b,#b0124a)}
+.a .rail .tick{background:#1a1416}
+.a .frame{box-shadow:0 50px 90px -40px #8e124066}
+.a .frame .badge{background:#ffffffcc;color:#1a1416}
+.a .blob{position:absolute;width:700px;height:700px;right:-200px;top:10%;border-radius:50%;background:radial-gradient(circle,#ffb39c88,#e8476a33 45%,#0000 70%);filter:blur(40px);z-index:0}
+
+/* ===== 2: Ночь ===== */
+body.b{background:#0b0a10;color:#f5f2ff}
+.b .h1{font:700 clamp(42px,4.8vw,74px)/1.02 Unbounded;letter-spacing:-.045em}
+.b .hero .copy{max-width:600px}
+.b .logo .mk{background:conic-gradient(from 200deg,#7ef0ff,#b28cff,#ff5fb4,#ffd36e,#7ef0ff);-webkit-mask:url(img/logo1.png) center/contain no-repeat;mask:url(img/logo1.png) center/contain no-repeat}
+.b .logo .lt{font:700 15px/1.1 Unbounded;letter-spacing:-.03em}
+.b .nav{background:#ffffff10;border:1px solid #ffffff14;backdrop-filter:blur(14px)}
+.b .nav a:hover{background:#ffffff14}
+.b .cta-top{background:#fff;color:#0b0a10}
+.b .hero{background:#08070c}
+.b .btn.p{background:linear-gradient(100deg,#ff5fb4,#b28cff 50%,#7ef0ff);color:#0b0a10;box-shadow:0 0 50px -10px #b28cffaa}
+.b .btn.p .ar{background:#0b0a10;color:#fff}
+.b .btn.s{background:#ffffff12;color:#fff;border:1px solid #ffffff26;backdrop-filter:blur(10px)}
+.b .btn.s .ar{background:#ffffff18}
+.b .price{background:linear-gradient(90deg,#7ef0ff,#ff5fb4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .tl .pin{background:radial-gradient(900px 600px at 85% 50%,#2a1650 0%,#0b0a10 65%)}
+.b .tl h2{font:700 clamp(36px,3.8vw,60px)/1.04 Unbounded;letter-spacing:-.045em}
+.b .daynum{font-family:Unbounded;font-weight:700;letter-spacing:-.05em}
+.b .stxt h3{font-family:Unbounded;font-weight:700;font-size:26px;letter-spacing:-.04em}
+.b .rail{background:#ffffff14}
+.b .rail i{background:linear-gradient(90deg,#7ef0ff,#b28cff,#ff5fb4);box-shadow:0 0 18px #b28cff}
+.b .rail .tick{background:#fff}
+.b .frame{box-shadow:0 0 90px -30px #b28cff}
+.b .frame .badge{background:#0b0a10aa;color:#fff;border:1px solid #ffffff26}
+
+/* ===== 3: Библиотека ===== */
+body.c{background:#f3eee6;color:#1d1512}
+.c .h1{font:800 clamp(48px,5.4vw,84px)/.95 Manrope;letter-spacing:-.045em}
+.c .top{color:#fff}
+.c .logo .mk{width:44px;height:44px;background-image:url(img/logo3.png)}
+.c .logo .lt{font-family:Manrope}
+.c .nav{background:#ffffff18;border:1px solid #ffffff26;backdrop-filter:blur(14px)}
+.c .nav a:hover{background:#ffffff22}
+.c .cta-top{background:#fff;color:#1d1512}
+.c .hero{color:#fff;background:#120b08}
+.c .hero .bg{left:30%;background:url(img/bureau.jpg) 50% 55%/cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.c .hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#120b08 0%,#120b08 30%,#120b08cc 40%,#120b0800 58%)}
+.c .lead{color:#ffffffd8}
+.c .btn.p{background:#fff;color:#1d1512;box-shadow:0 18px 36px -16px #000}
+.c .btn.p .ar{background:#7a1f2b;color:#fff}
+.c .btn.s{background:#ffffff14;color:#fff;border:1px solid #ffffff30}
+.c .btn.s .ar{background:#ffffff1c}
+.c .price{color:#f0cf8f}
+.c .tl{color:#f3e7d6}
+.c .tl .pin{background:radial-gradient(900px 640px at 80% 55%,#4a2414 0%,#1a0f0a 55%,#0e0806 100%)}
+.c .tl h2{font:800 clamp(44px,4.8vw,74px)/.98 Manrope;letter-spacing:-.045em}
+.c .daynum,.c .stxt h3{font-family:Manrope}
+.c .rail{background:#ffffff1a}
+.c .rail i{background:linear-gradient(90deg,#f0cf8f,#b8323f);box-shadow:0 0 16px #f0cf8f66}
+.c .rail .tick{background:#f3e7d6}
+.c .frame{box-shadow:0 0 90px -30px #f0a85a88}
+.c .frame .badge{background:#1a0f0acc;color:#f3e7d6;border:1px solid #f0cf8f44}
+
+.only-a,.only-b,.only-c{display:none}
+.a .only-a,.b .only-b,.c .only-c{display:block}
+
+@media (max-width:980px){
+ .w{padding:0 20px}
+ .nav{display:none}
+ .top .w{height:76px}
+ .cta-top{padding:11px 16px;font-size:14px}
+ .logo .lt{font-size:14px!important}
+ .hero{min-height:0;display:block}
+ .hero .bg,.c .hero .shade{display:none!important}
+ .mphoto{display:block;height:340px;background:76% 50%/cover no-repeat;margin-top:76px}
+ .c .mphoto{background-position:50% 45%}
+ .hero .w{padding-top:26px;padding-bottom:70px}
+ .lead{font-size:18px}
+ .price{font-size:30px}
+ .btns{flex-direction:column}
+ .btn{width:100%}
+ .tl{height:560vh}
+ .tl .grid{grid-template-columns:1fr;gap:18px}
+ .tl .pin{justify-content:flex-start;padding-top:56px}
+ .tl h2{font-size:34px!important}
+ .tl .sub{display:none}
+ .frame{order:-1;border-radius:24px;aspect-ratio:16/10}
+ .stxt{margin-top:16px;min-height:200px}
+ .stxt h3{font-size:24px!important}
+ .stxt p{font-size:16px;margin-top:8px}
+ .stxt .you{font-size:14px;margin-top:10px}
+ .ruler{margin-top:18px}
+ .daynum{font-size:40px}
+ .b .daynum{font-size:32px}
+ .labels{display:none}
+ .hint{font-size:13px}
+ .sw{bottom:10px}.sw button{padding:9px 12px;font-size:13px}
+}
+</style>
+</head>
+<body class="a">
+
+<header class="top">
+ <div class="w">
+  <a class="logo" href="#"><span class="mk"></span><span class="lt">Бюро авторской<br>книги</span></a>
+  <nav class="nav"><a href="#tl">Как мы работаем</a><a href="#">Стоимость</a><a href="#">Примерочная</a><a href="#">О нас</a></nav>
+  <a class="cta-top" href="#">Обсудить книгу</a>
+ </div>
+</header>
+
+<section class="hero grain">
+ <div class="bg" id="bg"></div><div class="shade only-c"></div>
+ <div class="mphoto" id="mphoto"></div>
+ <div class="w">
+  <div class="copy">
+   <h1 class="h1">100 экземпляров вашей книги через 2&nbsp;месяца</h1>
+   <p class="lead">Вы рассказываете о своём деле. Мы пишем книгу вашим голосом, оформляем и печатаем тираж.</p>
+   <div class="offer"><div class="price">от 399 000 ₽</div><span>твёрдый переплёт, своя обложка</span></div>
+   <div class="btns">
+    <a class="btn p" href="#">Посмотреть тарифы <span class="ar"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="btn s" href="#">Примерить обложку <span class="ar"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l1.8 6.2L16 8l-6.2 1.8L8 16l-1.8-6.2L0 8l6.2-1.8z"/></svg></span></a>
+   </div>
+   <p class="geo"><b>Санкт-Петербург</b> · работаем по всей России · в Москву доставка бесплатно</p>
+  </div>
+ </div>
+</section>
+
+<section class="tl" id="tl">
+ <div class="pin grain">
+  <div class="blob only-a"></div>
+  <div class="w">
+   <div class="grid">
+    <div>
+     <h2>Как мы сделаем вашу книгу</h2>
+     <p class="sub">Два месяца от первой беседы до тиража. Главы читаете в своём ритме.</p>
+     <div class="stxt" id="stxt"></div>
+    </div>
+    <div class="frame" id="frame"><div class="badge" id="badge">Тираж готов: 100 книг</div></div>
+   </div>
+   <div class="ruler">
+    <div class="rtop"><div class="daynum" id="day">День 1<small>из 60</small></div><div class="hint" id="hint">Листайте вниз</div></div>
+    <div class="rail" id="rail"><i id="bar"></i></div>
+    <div class="labels" id="labels"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<nav class="sw" id="sw">
+ <button data-v="a">1 · Светлый</button><button data-v="b">2 · Ночь</button><button data-v="c">3 · Библиотека</button>
+</nav>
+
+<script>
+const S=[
+ {t:'Концепция и&nbsp;структура',k:'Концепция',d:'дни 1–7',from:1,to:7,p:'На интервью разбираем ваши проекты. Определяем, кому пригодится ваш опыт, и собираем оглавление.',y:'первые встречи и ответ на вопрос «о чём книга».'},
+ {t:'Текст и&nbsp;редактура',k:'Текст',d:'дни 8–30',from:8,to:30,p:'Автор пишет первую главу по записям бесед. Вы читаете её и отмечаете, где сказали бы иначе. Редактор сверяет факты и логику.',y:'интервью и чтение глав в своём ритме.'},
+ {t:'Дизайн и&nbsp;вёрстка',k:'Дизайн',d:'дни 31–42',from:31,to:42,p:'Арт-директор подбирает шрифты. Дизайнер показывает обложку и развороты с вашими схемами и иллюстрациями.',y:'выбрать обложку и согласовать развороты.'},
+ {t:'Бумага и&nbsp;переплёт',k:'Переплёт',d:'дни 43–50',from:43,to:50,p:'По образцам выбираем бумагу, материал крышки и отделку. Проверяем, как выглядит тиснение при дневном свете.',y:'подержать в руках пробный экземпляр.'},
+ {t:'Печать тиража',k:'Печать',d:'дни 51–60',from:51,to:60,p:'После вашего согласования печатаем 100 книг. Проверяем переплёт и обложки, договариваемся о доставке.',y:'открыть коробку и подписать первый экземпляр.'}
+];
+const IMG={a:[1,2,3,4,5].map(k=>`img/a${k}.webp`),b:[1,2,3,4,5].map(k=>`img/b${k}.webp`),
+ c:[1,2,3,4,5].map(k=>`img/c${k}.webp`)};
+const BOOK={a:'img/book-a.webp',b:'img/book-b.webp',c:'img/bureau.jpg'};
+const $=id=>document.getElementById(id);
+$('labels').innerHTML=S.map((s,i)=>`<button data-i="${i}" style="left:${(s.from-1)/60*100}%">${s.k}<small>${s.d}</small></button>`).join('');
+$('rail').insertAdjacentHTML('beforeend',S.map(s=>`<span class="tick" style="left:${(s.from-1)/60*100}%"></span>`).join(''));
+let cur=-1,V='a';
+function frames(){
+ $('frame').querySelectorAll('img').forEach(e=>e.remove());
+ $('frame').insertAdjacentHTML('afterbegin',IMG[V].map(u=>`<img src="${u}" alt="">`).join(''));
+ cur=-1;upd();
+}
+function upd(){
+ const tl=$('tl'),r=tl.getBoundingClientRect(),span=tl.offsetHeight-innerHeight;
+ const p=Math.min(1,Math.max(0,-r.top/span));
+ const day=Math.max(1,Math.min(60,Math.round(1+p*59)));
+ const i=S.findIndex(s=>day>=s.from&&day<=s.to);
+ $('day').innerHTML=`День ${day}<small>из 60</small>`;
+ $('bar').style.width=(day/60*100)+'%';
+ $('badge').classList.toggle('on',day===60);
+ $('hint').textContent=day===60?'Готово':'Листайте вниз';
+ if(i!==cur){
+  cur=i;const s=S[i];
+  $('frame').querySelectorAll('img').forEach((im,k)=>im.classList.toggle('on',k===i));
+  $('labels').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));
+  $('stxt').innerHTML=`<div class="fade"><h3>${s.t}</h3><p>${s.p}</p><p class="you"><b>Ваша часть:</b> ${s.y}</p></div>`;
+ }
+}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
+$('labels').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ const s=S[+b.dataset.i],tl=$('tl'),span=tl.offsetHeight-innerHeight;
+ scrollTo({top:tl.offsetTop+((s.from-1)/59)*span+2,behavior:'smooth'});
+});
+function setV(v){
+ V=v;document.body.className=v;
+ document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ $('bg').style.backgroundImage=v==='c'?'':`url(${BOOK[v]})`;
+ $('mphoto').style.backgroundImage=`url(${BOOK[v]})`;
+ frames();
+ history.replaceState(null,'','?v='+v+location.hash);
+}
+document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>setV(b.dataset.v));
+setV(new URLSearchParams(location.search).get('v')||'a');
+</script>
+</body>
+</html>
