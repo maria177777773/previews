@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Откуда берётся WOW · обложка, вариант 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0a0910;color:#fff;font:400 17px/1.5 Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px;background:#0a0910e6;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+.grp{display:flex;gap:4px;padding:4px;border-radius:999px;background:#ffffff10;border:1px solid #ffffff1c}
+.grp a{color:#fff;text-decoration:none;font:600 14px Onest;padding:9px 15px;border-radius:999px;white-space:nowrap;cursor:pointer}
+.grp a.on{background:#fff;color:#0a0910}
+.stage{display:flex;gap:56px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:48px 20px 18px}
+.note{text-align:center;color:#ffffff99;font-size:14px;padding:0 20px 8px}
+.cap{max-width:760px;margin:0 auto;padding:14px 20px 40px;color:#ffffffc0;font-size:16px;text-align:center}
+.cap b{color:#fff}
+figure{margin:0;text-align:center}
+figure figcaption{margin-top:12px;color:#ffffff80;font-size:13px}
+
+/* обложка в миллиметрах: на обычном мониторе примерно натуральная величина */
+.cover{position:relative;width:var(--w,170mm);aspect-ratio:var(--ar,170/240);background:#050408;border-radius:2px 6px 6px 2px;overflow:hidden;container-type:inline-size;
+ box-shadow:0 40px 80px -30px #000,0 0 80px -30px #ff4fb066}
+.cover::after{content:"";position:absolute;inset:0 auto 0 0;width:2.6%;background:linear-gradient(90deg,#0004,#fff2 60%,#0000);z-index:3}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.a4{--w:210mm;--ar:210/297}
+.txt{position:absolute;inset:0;padding:7cqw 8cqw;display:flex;flex-direction:column;align-items:flex-start;text-align:left;z-index:2}
+.k1 .txt{align-items:center;text-align:center}
+/* реальные кегли: автор ~11 pt, подзаголовок ~13 pt на 170 мм */
+.au{font:600 2.3cqw/1.2 Onest;letter-spacing:.04em;text-transform:uppercase;opacity:.92}
+.pre{font:400 5.4cqw/1 'Dela Gothic One';letter-spacing:.01em}
+.wow{font:400 30cqw/.82 'Dela Gothic One';letter-spacing:-.03em;margin-left:-1.4cqw;white-space:nowrap}
+.sub{font:500 2.9cqw/1.35 Onest;max-width:62%;opacity:.95}
+.holo{background:linear-gradient(100deg,#7ef0ff 0%,#b28cff 38%,#ff5fb4 72%,#ffd36e 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.q{display:var(--q,inline)}
+body.noq{--q:none}
+
+/* 1. Афиша: WOW во всю ширину сверху */
+.k1 .pre{margin-top:9cqw}
+.k1 .wow{margin-top:1.5cqw;margin-left:0}
+.k1 .sub{margin-top:4cqw}
+/* 2. WOW в две строки, на половину обложки */
+.k2 .wow{font-size:33cqw;line-height:.78;margin-top:4cqw}
+.k2 .wow>span{display:block}
+.k2 .pre{margin-top:3cqw}
+.k2 .sub{margin-top:2.4cqw}
+/* 3. Тихий верх, WOW поверх предметов внизу */
+.k3 .pre{margin-top:10cqw;font-size:6.4cqw}
+.k3 .sub{margin-top:3cqw}
+.k3 .wow{margin-top:auto;margin-bottom:-2cqw;font-size:33cqw;filter:drop-shadow(0 0 3cqw #000c)}
+/* 4. Вертикальный WOW по корешку */
+.k4 .wow{position:absolute;left:4cqw;bottom:46%;transform-origin:left bottom;transform:rotate(-90deg) translateY(100%);font-size:18cqw}
+.k4 .au,.k4 .pre,.k4 .sub{margin-left:30cqw}
+.k4 .pre{margin-top:9cqw;font-size:6.2cqw;line-height:1.02}
+.k4 .sub{margin-top:3.4cqw;max-width:56cqw}
+
+/* развёртка */
+.spread{display:flex;box-shadow:0 40px 90px -30px #000;border-radius:4px;overflow:hidden}
+.spread .cover{border-radius:0;box-shadow:none}
+.spread .cover::after{display:none}
+.spine{position:relative;width:16mm;background:#07060b;display:grid;place-items:center;overflow:hidden}
+.spine::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ff5fb440,#b28cff2a 45%,#7ef0ff38)}
+.spine span{position:relative;transform:rotate(90deg);white-space:nowrap;font:400 13px/1 'Dela Gothic One'}
+.spine span i{font:600 10px Onest;font-style:normal;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-right:16px}
+.back>img{transform:scaleX(-1);filter:brightness(.45) saturate(.9)}
+.back::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#050408 0%,#050408f5 66%,#05040800 92%)}
+.bt{position:absolute;z-index:2;left:10cqw;right:12cqw;top:9cqw;font:400 2.85cqw/1.5 Onest;color:#ffffffe6}
+.bt p+p{margin-top:2.6cqw}
+.bt .lead{font:500 3.5cqw/1.38 Onest;color:#fff}
+.bt .sig{margin-top:4cqw;font:600 2.4cqw/1.3 Onest;letter-spacing:.04em;text-transform:uppercase;color:#ffffffa8}
+.sec{max-width:1100px;margin:0 auto;padding:40px 20px 0}
+.sec h2{font:400 28px/1.1 'Dela Gothic One';text-align:center}
+@media (max-width:760px){.cover{--w:86vw}.a4{--w:86vw}.spread{flex-direction:column;gap:16px;box-shadow:none}.spread .spine{display:none}.stage{gap:28px}.grp{flex-wrap:wrap;justify-content:center;border-radius:22px}.grp a{padding:8px 12px;font-size:13px}}
+</style>
+</head>
+<body class="">
+<div class="bar">
+ <div class="grp" id="gk"><a data-k="1">1 · Афиша</a><a data-k="2">2 · WOW на полобложки</a><a data-k="3">3 · WOW внизу</a><a data-k="4">4 · WOW по корешку</a></div>
+ <div class="grp" id="gp"><a data-p="w1">Фото 1</a><a data-p="w2">Фото 2</a><a data-p="w3">Фото 3</a></div>
+ <div class="grp" id="gq"><a data-q="1">WOW?</a><a data-q="0">WOW</a></div>
+</div>
+
+<div class="stage">
+ <figure><div class="cover" id="c170"></div><figcaption>Формат 170 × 240 мм</figcaption></figure>
+</div>
+<p class="note">Размер задан в миллиметрах: на обычном мониторе при масштабе 100% обложка близка к настоящей.</p>
+<p class="cap" id="cap"></p>
+
+<div class="sec"><h2>Развёртка: задняя сторона, корешок, лицо</h2></div>
+<div class="stage" style="padding-bottom:80px">
+ <div class="spread">
+  <div class="cover back" id="cb"><img alt="">
+   <div class="bt">
+    <p class="lead">На пятом курсе я взяла все деньги, заработанные на первой работе, и полетела в Нью-Йорк. Я никогда там не была и не знала, что буду делать. Меня просто туда тянуло, и я не ошиблась.</p>
+    <p>Я вышла на Таймс-сквер: светящиеся здания, витрины, экраны во всю стену. Стояла посреди этого света и поняла: вот он, центр мира.</p>
+    <p>В тот вечер я навсегда и безоговорочно влюбилась в индустрию событий. Захотела быть её частью и искать по миру места, которые дают такое же чувство.</p>
+    <p>В этой книге 50 таких событий: от Coachella и Burning Man до Каннских львов и Нового года в Китае. Про каждое рассказываю, как оно устроено изнутри и откуда в нём берётся WOW.</p>
+    <p>Если вы делаете события, одно из них может стать вашей Таймс-сквер.</p>
+    <p class="sig">Мария Варламова, event-продюсер</p>
+   </div>
+  </div>
+  <div class="spine"><span><i>Мария Варламова</i>Откуда берётся WOW<span class="q">?</span></span></div>
+  <div class="cover" id="cf"></div>
+ </div>
+</div>
+
+<script>
+const P=new URLSearchParams(location.search);
+let k=+(P.get('k')||1), p=P.get('p')||'w3', q=P.get('q')!=='0';
+const CAP={
+1:'<b>1. Афиша.</b> «Откуда берётся» строкой, ниже WOW во всю ширину. Читается первым, как афиша фестиваля.',
+2:'<b>2. WOW на полобложки.</b> WO и W в две строки, буквы занимают верх книги. Самый громкий вариант, видно с другого конца стола.',
+3:'<b>3. WOW внизу.</b> Сверху спокойное название, WOW лежит на предметах как неоновая вывеска. Сначала видно фото, потом слово.',
+4:'<b>4. WOW по корешку.</b> WOW идёт вертикально вдоль левого края, текст справа. Непривычно, запоминается, хорошо смотрится в стопке.'};
+function front(){
+ const Q='<span class="q">?</span>';
+ const wow=k===2?`<div class="wow holo"><span>WO</span><span>W${Q}</span></div>`:`<div class="wow holo">WOW${Q}</div>`;
+ const au='<div class="au">Мария Варламова</div>', pre='<div class="pre">Откуда берётся</div>', sub='<div class="sub">50 главных событий мира глазами event-продюсера</div>';
+ const order=k===1?au+pre+wow+sub:k===2?au+wow+pre+sub:k===3?au+pre+sub+wow:au+pre+sub+wow;
+ return `<img src="img/${p}.webp" alt=""><div class="txt">${order}</div>`;
+}
+function draw(){
+ for(const id of ['c170','cf']){const e=document.getElementById(id);e.className='cover k'+k+(id==='ca4'?' a4':'');e.innerHTML=front();}
+ document.querySelector('#cb img').src=`img/${p}.webp`;
+ document.body.classList.toggle('noq',!q);
+ document.getElementById('cap').innerHTML=CAP[k];
+ document.querySelectorAll('#gk a').forEach(a=>a.classList.toggle('on',+a.dataset.k===k));
+ document.querySelectorAll('#gp a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+ document.querySelectorAll('#gq a').forEach(a=>a.classList.toggle('on',(a.dataset.q==='1')===q));
+ history.replaceState(null,'',`?k=${k}&p=${p}&q=${q?1:0}`);
+}
+document.querySelectorAll('#gk a').forEach(a=>a.onclick=()=>{k=+a.dataset.k;draw()});
+document.querySelectorAll('#gp a').forEach(a=>a.onclick=()=>{p=a.dataset.p;draw()});
+document.querySelectorAll('#gq a').forEach(a=>a.onclick=()=>{q=a.dataset.q==='1';draw()});
+draw();
+/* WOW подгоняется под ширину обложки, с «?» и без */
+function fit(){document.querySelectorAll('.cover:not(.k4) .wow').forEach(w=>{
+ w.style.fontSize='';const t=w.parentElement,cs=getComputedStyle(t),avail=t.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ const cw=w.closest('.cover').clientWidth,fs=parseFloat(getComputedStyle(w).fontSize);
+ const r=Math.min(1,avail/w.scrollWidth*.99);w.style.fontSize=(fs*r/cw*100).toFixed(2)+'cqw';});}
+const _d=draw;draw=function(){_d();fit()};
+document.fonts.ready.then(fit);
+</script>
+</body>
+</html>
