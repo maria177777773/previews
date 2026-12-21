@@ -36,6 +36,7 @@ for r in R:
         txt=open(f,encoding='utf-8').read() if os.path.exists(f) else ''
         has=('да' if re.search('генератор' if r[1]==G else 'караоке',re.sub('<[^>]+>',' ',txt),re.I) else 'нет') if txt else 'новая страница'
         r=list(r)
+        if r[0]=='katalog/svet/' and r[1]==G: has='нет: в разделе только генераторы снега, пены и пузырей'
         if has=='нет' and r[4]=='повод': r[3]='в списке оборудования повода вместе с одной строкой о караоке (сейчас слова нет на странице)'
         out.append((D+r[0],)+tuple(r[1:])+(has,))
     else: miss.append(r[0])
