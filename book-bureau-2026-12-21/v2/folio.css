@@ -1,0 +1,321 @@
+/* Издательский разворот */
+:root{--forest:#0d2b24;--cream:#f8f5ed;--copper:#995435;--black:#181819;--butter:#ffcf35}
+#head .topCTA{font-weight:600}
+.rubric{font:600 clamp(12px,.88vw,16px)/1.4 'Golos Text';letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+#making{display:grid;grid-template-columns:46% 1fr;gap:3.6vw 6%;align-items:center;color:var(--forest);padding-block:7vw}
+.voyage{position:relative;align-self:stretch;overflow:hidden;background:var(--forest);min-height:44vw}
+.voyage img{height:100%;position:absolute;inset:0;object-position:49% 53%}
+.motes{position:absolute;inset:5% 0;overflow:hidden;pointer-events:none}
+#salon .motes{left:49%}
+.motes span{position:absolute;width:3px;height:3px;background:#ffe8b6;box-shadow:0 0 7px 2px #ffc26799;border-radius:50%;opacity:0;animation:drift 9s infinite linear}
+@keyframes drift{0%{transform:translate(0,40px)}30%{opacity:.7}65%{opacity:.25}100%{transform:translate(38px,-130px)}}
+#making h2,.letter h2,#request h2{margin:.35em 0;letter-spacing:-.043em;line-height:1.04;text-wrap:balance}
+#making .introText{margin:1em 0 1.6em}
+#making .timeline{display:block;margin:0 0 1.5rem}
+#making .timeline article{border-top:1px solid #163b302d;padding:1.15em 0;display:grid;grid-template-columns:3em 1fr}
+#making .timeline small{margin:0;padding:0;border:0;grid-row:span 2;color:var(--copper);font:italic 500 1.5em/1 'Brygada 1918'}
+#making .timeline small:before{display:none}
+#making .timeline h3{margin:0;font:600 1.18em/1.26 var(--headline)}
+#making .timeline p{font-size:.92em;line-height:1.45;margin-top:.5em;color:#435249}
+#making .yourTime{margin:0;grid-column:1/-1;display:grid;justify-items:center;justify-content:center;text-align:center;gap:0}
+#making .pill,#request #orderButton{background:var(--forest);color:white;border-radius:3px}
+#making .pill:hover,#request #orderButton:hover{background:#904026}
+.stories.block{background:#09261e;padding:6.5vw 0 7.5vw}
+.stories .three{margin-top:3.5vw}
+.stories article{border-top:1px solid #fff4}
+.stories svg{width:63%;margin:2em auto;transition:transform .35s}
+.stories article:hover svg{transform:translateY(-7px) rotate(-3deg)}
+.stories .three h3{font-size:clamp(23px,2vw,40px)}
+.stories .three p{font-size:.94em}
+.letter.shell{grid-template-columns:49% 1fr;gap:7%;color:var(--forest);padding:8vw 0;border-bottom:1px solid #dad4c9}
+.letter .paris{position:relative;padding:0 11% 14% 0}
+.letter .paris>img{aspect-ratio:4/4.5;object-position:38% 50%}
+.paris figure{position:absolute;right:2%;bottom:3%;width:51%;transform:rotate(6deg);padding:2%;background:#fffcf5;box-shadow:0 8px 27px #30251133}
+.paris figure img{aspect-ratio:1.55;object-position:78% center}
+.paris figcaption{font:italic 500 clamp(14px,1.3vw,24px)/1.1 'Brygada 1918';text-align:center;color:#362a21;margin:.5em 0 .1em}
+.letter p{margin:1em 0}
+.letter p:first-of-type{font:500 clamp(25px,2.2vw,42px)/1.13 'Brygada 1918'}
+.letter a{border:0;text-decoration:underline;text-underline-offset:.13em;text-decoration-thickness:1px}
+.letter strong{margin-top:.65em}
+[data-route=about] .letter{padding-top:4vw}
+#consultation{padding:0;background:var(--cream);color:var(--forest)}
+#consultation .orderWrap{width:min(100%,2000px);display:grid;grid-template-columns:45% 55%;align-items:stretch;gap:0}
+#consultation .ticket{position:relative;background:radial-gradient(ellipse,#4a4b3b,#11211a)}
+#consultation figure{position:absolute;inset:0;display:grid!important;place-items:center}
+#consultation figure img:first-child{width:100%;height:100%;max-height:none;position:absolute;inset:0;object-position:center 65%}
+#consultation #proofImg{max-height:80%;width:55%;object-fit:contain}
+#consultation #request{align-self:center;min-width:0;background:none;color:inherit;border:0;box-shadow:none;padding:clamp(42px,5vw,110px) 6vw;width:100%;border-radius:0}
+#request h2{font-size:clamp(37px,3.8vw,78px)}
+#request .formHeading p{margin-bottom:2em;max-width:37em}
+#request label{font-size:.88em;font-weight:600}
+#request input,#request textarea{background:transparent;color:inherit;border:0;border-bottom:1px solid #8a9185;font:400 max(16px,1rem)/1.4 'Golos Text';padding:.6em 0}
+#request input:focus,#request textarea:focus{outline:none;border-color:#ac4322;box-shadow:0 2px #ac4322}
+#request label span{font-weight:400;color:#5e675f;margin-left:6px}
+#request .extra{font-size:.93em;margin-bottom:1.6em}
+.extra summary{list-style:none;text-decoration:underline;text-underline-offset:4px}
+.extra summary:after{content:' ↓'}
+.extra[open] summary:after{content:' ↑'}
+.extra label{margin-top:1em}
+#request #orderButton{font-size:1em;padding:1em}
+#request #draft{min-height:245px}
+#request #chosen{font-weight:600;overflow-wrap:anywhere}
+@media(min-width:1001px) and (max-width:1320px){
+ #head .bar{font-size:13px}#head .logo{font-size:16px}#head #links{gap:1.1vw}
+}
+@media(max-width:760px){
+ #head .topCTA{font-size:12px}
+ #head .logo{font-size:14px;gap:6px}
+ #head .logo span{max-width:8.5em}
+ #head #menu{padding:6px}
+ #making,.letter.shell,.voiceGuide .shell,#consultation .orderWrap,#mine .paperDesk{grid-template-columns:100%;gap:26px}
+ #making,.letter.shell,.stories.block,.voiceGuide{padding:64px 0}
+ .voyage{min-height:0;aspect-ratio:1.14}
+ #making .timeline article{grid-template-columns:2.3em 1fr}
+ .stories .three{margin-top:32px;gap:26px}
+ .stories svg{margin:1em auto;width:48%}
+ .letter .paris>img{aspect-ratio:1.2}
+ .letter .paris{padding-bottom:18%}
+ .letter .paris figure{width:49%}
+ #consultation .ticket{height:clamp(185px,54vw,340px)}
+ #consultation .orderWrap{gap:0}
+ #consultation #request{padding:36px 5% 68px}
+ #consultation #proofImg{height:80%;max-width:50%}
+}
+/* Меню и переходы */
+html{scroll-padding-top:96px;scrollbar-gutter:stable}
+body #head,body[data-route] #head{position:sticky;top:0;width:100%;background:#fffef9;color:#142d26;z-index:20;view-transition-name:masthead;box-shadow:0 1px #232b2517}
+body[data-route=home] #head{position:fixed;color:white;background:linear-gradient(#07100cb3,transparent);transition:background-color .2s}
+body[data-route=home] #head.scrolled{background:#0b251ff7}
+#head .bar{border-bottom:0}
+#head a[aria-current=page]:not(.logo){text-decoration:underline;text-underline-offset:.45em;color:inherit}
+#head #links.open{top:100%}
+main :is(h1,h2)[tabindex="-1"]:focus{outline:none}
+::view-transition-old(root){animation:depart .22s ease-out both}
+::view-transition-new(root){animation:arrive .37s ease-out both}
+::view-transition-group(masthead){animation-duration:.25s}
+@keyframes depart{to{opacity:0}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#calc aside,[data-route=home] #demo .desk{top:98px}
+#salon h1{font-size:calc(min(6.6vw,max(50px,11svh))*var(--headingSize));font-weight:600;letter-spacing:-.05em}
+#salon .opening p{max-width:23em;line-height:1.35}
+.startDraft{display:block;width:fit-content;margin-top:1.2em}
+#making .makeCopy h2{font-size:calc(clamp(28px,2.85vw,51px)*var(--headingSize));margin:0 0 .85em}
+#salon .light img{height:min(51vw,calc(92% - 85px))}
+#salon .light{overflow:hidden}
+#tuner{z-index:40}
+#tuner #controls{position:fixed;inset:auto;max-height:min(74dvh,650px);width:min(282px,94vw);padding:0 16px 14px;overscroll-behavior:contain}
+#controls #grip{display:flex;align-items:center;justify-content:space-between;background:#153b32;color:white;position:sticky;top:0;z-index:1;margin:0 -16px 14px;padding:0 14px}
+#controls #grip button{margin:0;text-decoration:none;color:inherit;min-height:44px}
+#controls #dragGrip{flex:1;cursor:grab;text-align:left;touch-action:none;user-select:none}
+#controls #dragGrip:active{cursor:grabbing}
+#controls #closePanel{font-size:24px;width:32px}
+#controls #copyChanges{background:#153b32;color:white;text-decoration:none;padding:10px;width:100%}
+#controls label{margin-bottom:9px}
+#controls #manualCopy{font-size:13px;min-height:90px}
+#clipResult{color:#145534}
+#tuner:has(#controls:not([hidden])) #controls{right:auto;bottom:auto}
+/* Курс */
+#mine{padding:3vw 0 5vw;background:#f2efe7}
+#mine .shell{max-width:1420px}
+.mineTop{display:grid;grid-template-columns:1fr 1.15fr auto;gap:4%}
+.mineTop h2,.voiceGuide h3{font:italic 500 clamp(54px,6.6vw,112px)/1 'Brygada 1918',serif;letter-spacing:-.045em}
+.mineTop p{max-width:35em}
+.locker{text-align:right;max-width:280px}
+#mine #saveNote{font-size:.76em;min-height:2.8em}
+#bookSteps{display:grid;grid-template-columns:repeat(5,1fr);margin:2em 0;gap:0;border-bottom:1px solid #c8c3b6}
+#mine #bookSteps button{display:flex;align-items:center;justify-content:center;gap:.7em;border:0;border-bottom:3px solid transparent;white-space:normal;font-size:clamp(14px,1.12vw,21px)}
+#mine #bookSteps button[aria-current=step]{background:none;color:#98391d;border-color:#98391d;font-weight:600}
+#bookSteps svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#mine .paperDesk{grid-template-columns:42% 58%;gap:0;align-items:stretch;box-shadow:0 15px 40px #46372412}
+#mine .paperDesk aside{background:linear-gradient(90deg,#fffcf5 92%,#eae4d7);padding:3vw}
+#mine .sheet{background:linear-gradient(90deg,#efe8db,#fffef9 5%);padding:3vw 4vw;border:0;box-shadow:none;transform-origin:left center}
+.lessonPhoto img{aspect-ratio:1.26;object-position:62% 55%}
+.lessonPhoto figcaption{font:italic 500 clamp(26px,2.5vw,47px) 'Brygada 1918';color:var(--forest);margin-top:.55em}
+.progressCaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:.95em}
+.byline label{margin-top:12px}
+#questions h3{font:500 clamp(30px,3vw,54px)/1.08 var(--display)}
+#questions details{background:#f6f3eb}
+#mine #answer{min-height:108px;padding:10px;background:transparent;border:0;background-image:repeating-linear-gradient(transparent 0 calc(1.7em - 1px),#dcd7ca calc(1.7em - 1px) 1.7em);background-origin:content-box;line-height:1.7}
+#mine #clips{margin:.5em 0}
+#mine .notice{font-size:.8em}
+.voiceGuide{display:block;margin:0;padding:0;background:#102e24;color:#fffaf0}
+.voiceGuide .shell{display:grid;grid-template-columns:49% 1fr;gap:6%;align-items:center}
+.voiceGuide .shell>img{height:100%;min-height:360px;object-position:65% center}
+.voiceGuide .shell>div{padding:4vw 0}
+.voiceGuide .rubric{color:#debe90}
+body[data-route=home] .voiceGuide h3{font:italic 500 clamp(52px,6vw,100px)/1 'Brygada 1918';margin:.25em 0}
+.voiceGuide .pill{background:#fffaf0;color:var(--forest);margin-right:1em}
+@media(max-width:760px){
+ html{scroll-padding-top:76px}
+ #salon h1{font-size:calc(min(12vw,68px)*var(--headingSize))}
+ #salon .light img{height:min(92%,106vw)}
+ #salon .motes{left:0;top:50%}
+ #salon .opening p{font-size:calc(clamp(16px,4.2vw,20px)*var(--copySize))}
+ #mine .mineTop{grid-template-columns:1fr auto;gap:10px}
+ #mine .mineTop p{grid-row:2;grid-column:span 2;font-size:15px}
+ #mine .locker{max-width:144px}
+ #mine #exportBook{font-size:13px;padding:10px}
+ #mine #saveNote{font-size:11px}
+ #mine .mineTop h2{font-size:43px}
+ #mine .mineTop small{font-size:11px}
+ #mine #bookSteps button{font-size:0;flex-direction:column;gap:6px;padding:8px 0}
+ #mine #bookSteps button:after{content:attr(data-short);font-size:clamp(10px,2.65vw,14px)}
+ #mine #bookSteps button span{display:none}
+ #mine #bookSteps{margin:1em 0}
+ #mine .paperDesk,.voiceGuide .shell{grid-template-columns:100%}
+ #mine .paperDesk aside,#mine .sheet{background:#fffdf6;padding:20px}
+ .lessonPhoto img{aspect-ratio:3.1}
+ .lessonPhoto figcaption{display:none}
+ #mine .byline{font-size:14px}
+ #mine .sheet{border-top:1px solid #ddd}
+ .voiceGuide .shell>img{min-height:0;aspect-ratio:2}
+ .voiceGuide .shell{gap:0;padding:2em 0}
+ .voiceGuide .shell>div{padding:1.5em 0}
+ #calc aside{position:static}
+}
+@media(prefers-reduced-motion:reduce){.motes{display:none}}
+
+/* Правка 1 (21.12.2026): первый экран ровно на высоту окна, без полосы следующего блока */
+body #salon{height:100vh;height:100svh;min-height:0;max-height:none;box-sizing:border-box}
+body #salon .opening{max-height:100%}
+html{scrollbar-gutter:auto}
+/* Второй экран (пункт 3, 21.12.2026): сильный заголовок без картинки + таймлайн «3 месяца» линейкой 90 дней */
+#making.mk{--mk-ink:#17201c;--mk-paper:#f3f2ee;--mk-mark:#6c2331;--mk-soft:color-mix(in srgb,var(--mk-ink) 64%,transparent);--mk-rule:color-mix(in srgb,var(--mk-ink) 20%,transparent);
+ display:block;background:var(--mk-paper);color:var(--mk-ink);padding:clamp(96px,9.5vw,160px) 0 clamp(88px,8.5vw,140px);font-family:'Golos Text',Arial,sans-serif;letter-spacing:0}
+.mk-in{width:min(91%,1400px);margin:auto}
+#making.mk h2.mk-title{font:500 clamp(46px,6.4vw,112px)/.98 'Brygada 1918',Georgia,serif;letter-spacing:-.025em;margin:0;text-wrap:balance;color:inherit}
+#making.mk .mk-title span{color:var(--mk-mark)}
+.mk-lead{max-width:36em;margin:40px 0 0;font-size:clamp(17px,1.3vw,21px);line-height:1.55;color:color-mix(in srgb,var(--mk-ink) 78%,transparent)}
+.mk-scale{margin-top:clamp(72px,7vw,120px);position:relative;height:25px;font:500 13px/1 'Golos Text',sans-serif;color:var(--mk-soft)}
+.mk-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.mk-scale span:nth-child(1){left:0;transform:none}.mk-scale span:nth-child(2){left:33.333%}.mk-scale span:nth-child(3){left:66.667%}.mk-scale span:nth-child(4){left:auto;right:0;transform:none}
+.mk-line{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;border-top:1px solid var(--mk-ink)}
+.mk-line li{position:relative;padding:40px clamp(24px,3vw,56px) 0 0;
+ background:repeating-linear-gradient(90deg,var(--mk-rule) 0 1px,transparent 1px calc(100%/10)) 0 0/100% 9px no-repeat}
+.mk-line li+li{padding-left:clamp(24px,3vw,56px)}
+.mk-line li:before{content:"";position:absolute;left:0;top:-1px;width:1px;height:22px;background:var(--mk-ink)}
+.mk-line li:first-child:before{width:3px}
+.mk-line:after{content:"";position:absolute;right:0;top:-1px;width:1px;height:22px;background:var(--mk-ink)}
+.mk-month{display:block;font:500 15px/1.2 'Golos Text',sans-serif;color:var(--mk-mark);margin-bottom:14px}
+#making.mk h3{font:500 clamp(34px,3vw,50px)/1.05 'Brygada 1918',Georgia,serif;letter-spacing:-.015em;margin:0 0 18px;color:inherit}
+.mk-line p{margin:0;font-size:clamp(16px,1.08vw,18px);line-height:1.55;color:color-mix(in srgb,var(--mk-ink) 80%,transparent)}
+.mk-line .mk-out{margin-top:24px;padding-top:18px;border-top:1px solid var(--mk-rule);font:italic 500 clamp(21px,1.6vw,25px)/1.3 'Brygada 1918',Georgia,serif;color:var(--mk-ink)}
+.mk-foot{margin-top:clamp(64px,5.5vw,96px);display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px}
+#making.mk .pill{background:var(--mk-ink);color:var(--mk-paper);border-radius:2px;min-height:58px;padding:0 32px;font:500 17px/1 'Golos Text',sans-serif;gap:16px}
+#making.mk .pill:hover{background:var(--mk-mark);color:var(--mk-paper)}
+.mk-foot .under{font-size:17px;color:var(--mk-ink)}
+.mk-foot small{flex-basis:100%;font-size:14px;color:var(--mk-soft)}
+@media(max-width:900px){
+ .mk-scale,.mk-line:after{display:none}
+ .mk-line{grid-template-columns:100%;margin-top:56px;border-top:0}
+ .mk-line li,.mk-line li+li{padding:28px 0 36px;border-top:1px solid var(--mk-ink);background:none}
+ .mk-line li:before{display:none}
+ .mk-lead{margin-top:26px}
+ #making.mk h2.mk-title{font-size:clamp(44px,12.5vw,64px)}
+ .mk-foot{flex-direction:column;align-items:stretch;text-align:center}
+ .mk-foot .under{align-self:center}
+ #making.mk .pill{justify-content:center}
+}
+
+/* Пункт 4: «Как мы работаем» внутри второго экрана (#making), шесть этапов по дням */
+.mk-how{margin-top:clamp(96px,9vw,150px);padding-top:clamp(48px,4.5vw,72px);border-top:1px solid var(--mk-ink);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 clamp(40px,6vw,110px);align-items:start}
+.mk-side{position:sticky;top:112px}
+#making.mk h3.mk-howTitle{font:500 clamp(40px,4vw,64px)/1 'Brygada 1918',Georgia,serif;letter-spacing:-.02em;margin:0}
+.mk-howLead{margin:24px 0 0;font-size:clamp(16px,1.12vw,18px);line-height:1.55;color:color-mix(in srgb,var(--mk-ink) 78%,transparent);max-width:30em}
+.mk-clock{margin-top:clamp(40px,4vw,64px);display:flex;align-items:baseline;gap:14px;font:400 17px/1 'Golos Text',sans-serif;color:var(--mk-soft)}
+.mk-clock strong{font:400 clamp(64px,6vw,96px)/.9 'Golos Text',sans-serif;letter-spacing:-.04em;color:var(--mk-mark);font-variant-numeric:tabular-nums;min-width:2.1ch}
+.mk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mk-range{display:block;margin-top:20px}
+.mk-range input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;background:linear-gradient(var(--mk-mark),var(--mk-mark)) 0 50%/var(--p,0%) 3px no-repeat,linear-gradient(var(--mk-rule),var(--mk-rule)) 0 50%/100% 1px no-repeat;cursor:pointer}
+.mk-range input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--mk-paper);border:2px solid var(--mk-mark)}
+.mk-range input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--mk-paper);border:2px solid var(--mk-mark)}
+.mk-range input:focus-visible{outline:2px solid var(--mk-mark);outline-offset:4px}
+.mk-turns{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--mk-ink)}
+.mk-turns button{height:54px;padding:0 10px;font:500 15px/1 'Golos Text',sans-serif;color:var(--mk-ink);background:transparent;border:0;border-radius:0;white-space:nowrap;cursor:pointer}
+.mk-turns button+button{border-left:1px solid var(--mk-ink)}
+.mk-turns button:hover:not(:disabled){background:var(--mk-ink);color:var(--mk-paper)}
+.mk-turns button:disabled{color:color-mix(in srgb,var(--mk-ink) 32%,transparent);cursor:default}
+.mk-steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--mk-rule)}
+.mk-steps li{border-bottom:1px solid var(--mk-rule)}
+.mk-steps button{width:100%;white-space:normal;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 28px;padding:26px 0;text-align:left;background:none;border:0;border-radius:0;color:var(--mk-ink);font:inherit;cursor:pointer;transition:color .2s}
+.mk-when{grid-row:1;font:500 14px/1.9 'Golos Text',sans-serif;color:var(--mk-soft);white-space:nowrap}
+.mk-name{font:500 clamp(28px,2.2vw,36px)/1.1 'Brygada 1918',Georgia,serif;letter-spacing:-.01em}
+.mk-what{grid-column:2;font-size:clamp(15px,1.05vw,17px);line-height:1.55;color:color-mix(in srgb,var(--mk-ink) 76%,transparent);display:grid;gap:10px;max-width:38em}
+.mk-you{display:none}
+.mk-you b{font-weight:500;color:var(--mk-ink)}
+.mk-steps button.done .mk-name{color:color-mix(in srgb,var(--mk-ink) 55%,transparent)}
+.mk-steps button[aria-pressed=true] .mk-name,.mk-steps button[aria-pressed=true] .mk-when{color:var(--mk-mark)}
+.mk-steps button[aria-pressed=true] .mk-you{display:block}
+.mk-steps button:hover .mk-name{color:var(--mk-mark)}
+.mk-steps button:focus-visible{outline:2px solid var(--mk-mark);outline-offset:-2px}
+.mk-fine{grid-column:2;margin:24px 0 0;font-size:14px;line-height:1.5;color:var(--mk-soft);max-width:44em}
+@media (max-width:900px){
+ .mk-how{grid-template-columns:100%;margin-top:72px;padding-top:40px}
+ .mk-side{position:static;margin-bottom:36px}
+ .mk-steps button{grid-template-columns:100%;padding:22px 0}
+ .mk-when{line-height:1.3}
+ .mk-what{grid-column:1}
+ .mk-fine{grid-column:1}
+ .mk-turns button{font-size:14px;padding:0 6px}
+}
+#phases.mk-steps{display:block;margin:0;gap:0}
+#phases.mk-steps button{font-size:inherit;align-self:auto;box-shadow:none}
+
+/* п5 21.12.2026: золотая пыль поверх фото убрана (паспорт: без свечения). Вернуть: удалить строку */
+.motes{display:none!important}
+/* Пункт 6: «Книга работает, когда вас нет рядом» (бывш. «Зачем эксперту своя книга?»). Цвета переменными --wb-* для v1/v2 */
+#zachem.wb{--wb-ink:#17201c;--wb-paper:#f3f2ee;--wb-mark:#6c2331;--wb-soft:color-mix(in srgb,var(--wb-paper) 72%,transparent);
+ background:var(--wb-ink);color:var(--wb-paper);padding:clamp(96px,9.5vw,160px) 0;font-family:'Golos Text',Arial,sans-serif;letter-spacing:0}
+.wb-in{width:min(91%,1400px);margin:auto;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);gap:clamp(48px,6vw,112px);align-items:start}
+.wb-photo{margin:0;position:sticky;top:110px}
+.wb-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:42% 50%}
+#zachem.wb h2{font:500 clamp(44px,4.6vw,80px)/1 'Brygada 1918',Georgia,serif;letter-spacing:-.02em;margin:0;color:inherit;text-wrap:balance}
+.wb-lead{margin:32px 0 0;max-width:30em;font-size:clamp(17px,1.3vw,21px);line-height:1.55;color:var(--wb-soft)}
+#zachem.wb .three.wb-list{display:block;margin:clamp(56px,5vw,88px) 0 0;gap:0}
+.wb-list article{border:0;padding:0;margin:0}
+.wb-list article+article{margin-top:clamp(40px,3.4vw,56px)}
+#zachem.wb .wb-list h3{font:500 clamp(28px,2.3vw,38px)/1.1 'Brygada 1918',Georgia,serif;margin:0 0 14px;color:var(--wb-paper);letter-spacing:-.01em}
+#zachem.wb .wb-list p{margin:0;max-width:34em;font-size:clamp(16px,1.15vw,18px);line-height:1.6;color:var(--wb-soft)}
+#zachem.wb svg{display:none}
+@media (max-width:900px){
+ #zachem.wb{padding:72px 0 80px}
+ .wb-in{grid-template-columns:100%;gap:40px}
+ .wb-photo{position:static;order:2}
+ .wb-photo img{aspect-ratio:3/2}
+ .wb-text{display:contents}
+ #zachem.wb h2{order:1}
+ .wb-lead{order:1;margin-top:-16px}
+ #zachem.wb .three.wb-list{order:3;margin-top:8px}
+ #zachem.wb .wb-list h3{font-size:24px}
+}
+
+/* Пункт 7: «Письмо основательницы» как настоящее письмо. Цвета переменными --lt-* для v1/v2.
+   Старые правила .letter в studio.css:326-330,359,365 и folio.css:30-40,70-78 перебиты здесь (мёртвые). */
+#pismo.letter{--lt-ink:#17201c;--lt-paper:#f3f2ee;--lt-sheet:#fbfaf6;--lt-mark:#6c2331;--lt-soft:color-mix(in srgb,var(--lt-ink) 62%,transparent);
+ display:block;background:var(--lt-paper);color:var(--lt-ink);padding:clamp(96px,9.5vw,160px) 0;border:0;font-family:'Golos Text',Arial,sans-serif;letter-spacing:0}
+#pismo .lt-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,110px);align-items:start;max-width:1320px}
+#pismo .lt-sheet{background:var(--lt-sheet);padding:clamp(48px,5.5vw,88px) clamp(40px,6vw,104px);max-width:none}
+#pismo .lt-from{margin:0 0 40px;font:500 15px/1.4 'Golos Text',Arial,sans-serif;color:var(--lt-soft);padding-bottom:18px;border-bottom:1px solid color-mix(in srgb,var(--lt-ink) 16%,transparent)}
+body #pismo.letter .lt-sheet h2{font:italic 500 clamp(40px,3.6vw,60px)/1.05 'Brygada 1918',Georgia,serif;letter-spacing:-.01em;margin:0 0 .5em;color:inherit;text-wrap:balance}
+#pismo.letter .lt-sheet p:not(.lt-ps){font:500 clamp(21px,1.6vw,25px)/1.5 'Brygada 1918',Georgia,serif;margin:0 0 .85em;max-width:31em;letter-spacing:0}
+#pismo.letter a{color:inherit;border:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.15em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent)}
+#pismo.letter a:hover{text-decoration-color:var(--lt-mark);color:var(--lt-mark)}
+#pismo .lt-sign{margin:44px 0 0;display:flex;flex-direction:column;gap:4px}
+#pismo .lt-bye{font:italic 500 clamp(21px,1.6vw,25px)/1.4 'Brygada 1918',Georgia,serif}
+#pismo.letter .lt-sign strong{display:block;margin:6px 0 0;font:italic 500 clamp(34px,2.8vw,46px)/1.1 'Brygada 1918',Georgia,serif;color:var(--lt-mark)}
+#pismo .lt-role{font:400 15px/1.4 'Golos Text',Arial,sans-serif;color:var(--lt-soft)}
+#pismo.letter .lt-ps{margin:48px 0 0;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--lt-ink) 16%,transparent);font:400 clamp(16px,1.15vw,18px)/1.55 'Golos Text',Arial,sans-serif;max-width:34em}
+#pismo.letter .lt-ps a{white-space:nowrap;font-weight:500}
+#pismo .lt-photo{margin:0;position:sticky;top:120px;padding:0}
+#pismo .lt-photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:38% 50%}
+#pismo .lt-photo figcaption{margin-top:14px;font:400 14px/1.4 'Golos Text',Arial,sans-serif;color:var(--lt-soft);transform:none;position:static;background:none;padding:0;box-shadow:none}
+[data-route=about] #pismo.letter{padding-top:clamp(96px,9.5vw,160px)}
+@media (max-width:900px){
+ #pismo.letter{padding:64px 0}
+ #pismo .lt-wrap{grid-template-columns:100%;gap:28px}
+ #pismo .lt-sheet{padding:36px 22px 32px}
+ #pismo .lt-from{margin-bottom:28px}
+ #pismo.letter .lt-sheet p:not(.lt-ps){font-size:21px;line-height:1.48}
+ #pismo .lt-photo{position:static}
+ #pismo .lt-photo img{aspect-ratio:3/2}
+}

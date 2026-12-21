@@ -1,0 +1,67 @@
+/* Концепция v1 «Издательский дом»: Cormorant + Onest, бумага / чернила / бордо. */
+html{--c-paper:#f3f1ec;--c-sheet:#fbfaf7;--c-ink:#1d1b19;--c-mark:#6b2230;
+ --ink:var(--c-ink);--red:var(--c-mark);--gray:var(--c-paper);--rule:color-mix(in srgb,var(--c-ink) 18%,transparent);
+ --cream:var(--c-paper);--forest:var(--c-ink);--copper:var(--c-mark);
+ --serif:Cormorant,Georgia,serif;--grot:Onest,Arial,sans-serif}
+html body{--headline:Cormorant,Georgia,serif;--bodyFont:Onest,Arial,sans-serif;background:var(--c-paper);color:var(--c-ink)}
+#tuner,.motes{display:none!important}
+html body .mh{--mh-paper:var(--c-paper);--mh-ink:var(--c-ink);--mh-deep:var(--c-ink);--mh-mark:var(--c-mark)}
+html body #making.mk{--mk-ink:var(--c-ink);--mk-mark:var(--c-mark);--mk-paper:var(--c-paper)}
+html body #zachem.wb{--wb-ink:var(--c-ink);--wb-mark:var(--c-mark);--wb-paper:var(--c-paper)}
+html body #pismo.letter{--lt-ink:var(--c-ink);--lt-mark:var(--c-mark);--lt-paper:var(--c-paper);--lt-sheet:var(--c-sheet)}
+html body #demo{--kc-ink:var(--c-ink);--kc-paper:var(--c-paper);--kc-sheet:var(--c-sheet);--kc-mark:var(--c-mark)}
+
+/* Первый экран: фото на всю ширину, заголовок антиквой прямым начертанием */
+html body #salon{background:var(--c-ink)}
+html body #salon:before{filter:blur(35px) brightness(.38)}
+html body #salon h1{font-family:var(--serif);font-weight:500;letter-spacing:-.03em;line-height:.95;font-size:calc(min(7.4vw,max(56px,12.4svh))*var(--headingSize))}
+html body #salon h1 i{font-style:normal}
+html body #salon .opening p{font-family:var(--grot)}
+html body :is(#salon .try,#packageGo,#orderButton){background:var(--c-mark)!important;color:var(--c-sheet)!important;border:0;border-radius:0;font:500 17px/1 var(--grot);letter-spacing:0;min-height:58px;padding:0 30px;display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+html body :is(#salon .try,#packageGo,#orderButton):hover{background:color-mix(in srgb,var(--c-mark) 86%,black);color:var(--c-sheet)}
+
+/* Заголовки всех разделов одной антиквой */
+html body :is(.paper h2,#priceHead,#consultation h2,.voiceGuide h3,#offers h3,.finalLink h2,.company h2,.company h3,#mine h2){font-family:var(--serif)!important;font-weight:500;letter-spacing:-.025em;font-style:normal}
+html body :is(.paper h2,#priceHead,#consultation h2){font-size:clamp(44px,4.9vw,88px);line-height:1}
+html body #offers h3{font-size:clamp(30px,2.3vw,40px);line-height:1.05}
+html body :is(.rubric){font:italic 500 clamp(19px,1.35vw,24px)/1.2 var(--serif);letter-spacing:0;text-transform:none;color:inherit;opacity:.8}
+
+/* Серые подложки становятся бумагой */
+html body :is(.paper,#pricing,section.paper){background:var(--c-paper);color:var(--c-ink)}
+html body #offers article{background:var(--c-sheet);border:1px solid var(--rule);box-shadow:none;border-radius:0}
+html body #offers article :is(img,figure){border-radius:0}
+html body #offers .offer{background:var(--c-ink);color:var(--c-sheet);border-radius:0;min-height:54px;font:500 16px/1 var(--grot)}
+html body #offers .offer:hover{background:var(--c-mark)}
+html body #pricing .under,html body .moreOptions{color:var(--c-ink)}
+
+/* Курс: бордовая полоса вместо зелёной */
+html body .voiceGuide{background:var(--c-mark);color:var(--c-sheet)}
+html body .voiceGuide .rubric{color:var(--c-sheet)}
+html body[data-route] .voiceGuide h3{font:500 clamp(52px,5.6vw,96px)/1 var(--serif);letter-spacing:-.035em}
+html body .voiceGuide .pill{background:var(--c-sheet);color:var(--c-mark);border-radius:0;min-height:54px}
+
+/* Заявка */
+html body #consultation{background:var(--c-sheet);color:var(--c-ink)}
+html body #consultation .ticket{background:var(--c-ink)}
+html body #consultation :is(input,textarea,select){color:var(--c-ink);border-radius:0}
+html body #orderButton{width:100%}
+
+/* Тёмные разделы на тёплых чернилах, без зелени */
+html body #zachem{background:var(--c-ink)}
+html body footer{background:var(--c-ink);color:var(--c-paper)}
+html body footer :is(a,p){color:var(--c-paper)}
+html body footer .logo{font:500 24px/1 var(--serif);letter-spacing:0}
+html body footer .logo svg{display:none}
+html body .finalLink .pill{background:var(--c-mark);color:var(--c-sheet);border-radius:0}
+html body .pill{border-radius:0}
+
+/* Мобильный размер заголовка первого экрана */
+@media (max-width:900px){html body #salon h1{font-size:calc(min(13vw,64px)*var(--headingSize));line-height:1.02}}
+
+/* Внутренние страницы: без полосы слева, заголовки антиквой, итог расчёта в палитре */
+html body :is(#chosen,.cap,.spec){border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:12px}
+html body :is(.trialLine h2,.fullOptions h3,.bonus h3,#making h3){font-family:var(--serif)!important;font-weight:500;letter-spacing:-.025em}
+html body .trialLine h2{font-size:clamp(36px,3.4vw,60px);line-height:1.05}
+html body .fullOptions aside{background:var(--c-ink);color:var(--c-sheet);border-radius:0}
+html body .fullOptions aside #save{color:var(--c-sheet);border-bottom-color:var(--c-sheet)}
+html body .fullOptions aside .pill{background:var(--c-sheet)!important;color:var(--c-ink)!important}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Бюро авторской книги: издадим вашу книгу за 3 месяца</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#190f0c">
+<meta name="description" content="От интервью с автором до тиража в твёрдом переплёте. Создайте свою книгу в 3D и рассчитайте стоимость издания.">
+<link rel="preload" as="font" href="golos.woff2" crossorigin>
+<link rel="stylesheet" href="book.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="folio.css"><link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="konstruktor.css"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="koncepciya.css"></head><body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+<symbol id="mark" viewBox="0 0 46 64"><path fill="#d93a2a" d="M7 51h5v12l-2.5-2.5L7 63z"/><path fill="currentColor" d="M3 9Q3 6 7 5L35 0q1.6-.3 1.8 1.4L8 7c-5 1-3 3.2 1.5 2.7L43 3c0 8-7 12-6 16l4.8 9q.6 1.6-2 2.3l-1.6.4c-.9 1.6 2 3.2-.5 4.1-.1 1.4 1 1.6-.8 2.8-2 1.9 1.5 8-4 9.5L7 53Q3 54 3 50z"/></symbol>
+
+<symbol id="leaf" viewBox="0 0 40 40"><path d="M20 33V10C16 6 12 5 5 5v23q10 0 15 5 5-5 15-5V5c-7 0-11 1-15 5M9 12l6 2m-6 4 6 2m10-6 6-2m-6 8 6-2"/></symbol>
+<symbol id="growth" viewBox="0 0 40 40"><path d="M5 33h30M8 28v-5m8 5V18m8 10V13m8 15V6M4 16q13-2 17-11"/></symbol>
+<symbol id="present" viewBox="0 0 40 40"><path d="M4 14h32v7H4zm3 7v14h26V21M20 14v21m0-21C7 14 7 5 12 5q6 0 8 9 2-9 8-9c5 0 5 9-8 9Z"/></symbol>
+</defs></svg>
+<header id="masthead" class="mh">
+<div class="mh-row">
+<a class="mh-brand" href="#home" aria-label="Бюро авторской книги, на главную">Бюро <em>авторской</em> книги</a>
+<nav id="navList" class="mh-nav" aria-label="Разделы">
+<p class="mh-label">Содержание</p>
+<a href="#process"><span>Как мы работаем</span><small>01</small></a>
+<a href="#about"><span>Об основательнице</span><small>02</small></a>
+<a href="#price"><span>Форматы и цены</span><small>03</small></a>
+<a href="#demo"><span>Конструктор обложек</span><small>04</small></a>
+<div class="mh-sheetFoot"><a class="mh-btn mh-btn--solid" href="#start">Заказать книгу</a><a class="mh-btn" href="#mine">Курс «Моя книга»</a><p>Москва · Санкт-Петербург · Вся Россия</p></div>
+</nav>
+<a class="mh-btn mh-cta" href="#mine">Курс «Моя книга»</a>
+<button id="navToggle" class="mh-toggle" type="button" aria-controls="navList" aria-expanded="false"><span class="mh-toggleText" data-open="Меню" data-close="Закрыть"></span><span class="mh-burger" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+</header>
+<main>
+<section data-page="mine" id="mine" hidden>
+<div class="shell">
+<div class="mineTop"><div><small>Бесплатный курс в пяти главах</small><h2>Моя книга</h2></div>
+<p>От первой заметки до оглавления и первой главы. Отвечайте письменно или голосом.</p>
+<div class="locker"><button id="exportBook">Скачать книгу ↓</button><small id="saveNote" role="status">Текст и записи хранятся в этом браузере</small></div></div>
+<div id="bookSteps" role="group" aria-label="Уроки курса"></div>
+<div class="paperDesk">
+<aside>
+<figure class="lessonPhoto"><img id="lessonImage" src="plan.jpg" alt=""><figcaption id="lessonCaption"></figcaption></figure>
+<div class="progressCaption"><span id="done"></span><button id="viewOutline" class="under">Вся рукопись ↗</button></div><progress id="draftProgress" aria-label="Уроки с ответами" max="5" value="0"></progress>
+<details class="byline"><summary>Указать название и автора</summary><label>Рабочее название<input id="draftTitle" maxlength="100" placeholder="Например, Дело жизни"></label>
+<label>Имя автора<input id="draftName" maxlength="80" placeholder="Имя и фамилия"></label></details>
+</aside>
+<div class="sheet">
+<div id="questions"></div>
+<div id="clips"><label class="clipButton">Прикрепить аудио<input type="file" id="recordings" multiple accept="audio/*,.ogg,.opus,.m4a,.mp3,.wav,.webm,.oga"></label>
+<small>До 25 МБ на запись, всего до 100 МБ. Записи хранятся по урокам. Расшифровка зависит от браузера.</small>
+<div id="clipList"></div></div>
+<div class="sheetFoot"><button id="backPage">← Назад</button><button id="nextPage">Дальше →</button></div>
+</div></div>
+<p class="notice">Без регистрации. Скачайте ZIP с текстом и записями перед очисткой браузера. Бюро не получает материалы автоматически.</p><div class="mineEnd"><div><h3>Продолжим вместе?</h3><p>Редактор поможет выстроить главы, автор подготовит текст по записям, а иллюстратор и дизайнер оформят книгу. На бесплатной встрече решим, с чего начать.</p></div><div><a href="#start" id="fromMine" class="pill">Обсудить книгу бесплатно</a><a href="#price" class="under">Заказать издание от 449 000 ₽</a></div></div>
+</div></section>
+<div data-page="home">
+<section id="salon">
+<div class="light"><img src="salon.jpg" alt="Бордовая книга в льняном переплёте рядом с гранками и карандашом" fetchpriority="high"></div>
+<div class="motes" aria-hidden="true"></div><div class="opening"><h1><span>Ваша книга</span> <i>за 3 месяца</i></h1>
+<p>Возьмём на себя все хлопоты по изданию вашей книги, чтобы через 3 месяца вы получили готовый результат</p>
+<div class="entry"><a class="try" href="#start">Заказать книгу от 449 000 ₽</a></div><a class="startDraft" href="#mine">Бесплатный курс</a></div>
+<div class="colophon"><button id="down" aria-label="Как создаём книгу">↓</button></div>
+</section>
+
+<section id="making" class="mk" aria-labelledby="mkHead">
+<div class="mk-in">
+<header class="mk-head"><h2 id="mkHead" class="mk-title">Вы рассказываете.<br><span>Мы издаём книгу.</span></h2>
+<p class="mk-lead">Книга становится главной визитной карточкой эксперта. От первого интервью до тиража проходит три месяца: всё это время с вами работают редактор, автор, дизайнер и корректор.</p></header>
+<div class="mk-scale" aria-hidden="true"><span>день 1</span><span>день 30</span><span>день 60</span><span>день 90</span></div>
+<ol class="mk-line" aria-label="Три месяца работы над книгой">
+<li><span class="mk-month">Первый месяц</span><h3>Пробная глава</h3><p>Интервью лично или по видеосвязи из любой страны, можно голосовыми. Выбираем читателя, составляем оглавление.</p><p class="mk-out">Вы читаете первую главу и узнаёте в ней себя.</p></li>
+<li><span class="mk-month">Второй месяц</span><h3>Рукопись</h3><p>Автор разбирает ваш метод на примерах. Редактор сверяет факты и цифры. У вас три раунда правок.</p><p class="mk-out">Текст книги готов и согласован.</p></li>
+<li><span class="mk-month">Третий месяц</span><h3>Тираж</h3><p>Дизайнер готовит обложку и развороты, корректор вычитывает макет. Вы держите в руках пробный экземпляр.</p><p class="mk-out">Сто книг в переплёте у вас на столе.</p></li>
+</ol>
+<div class="mk-how" id="kak" role="region" aria-labelledby="howHead">
+<div class="mk-side">
+<h3 id="howHead" class="mk-howTitle">Как мы работаем</h3>
+<p class="mk-howLead">Вы можете жить в любой стране. Интервью проводим по видеосвязи или приезжаем к вам. Между встречами присылайте голосовые сообщения.</p>
+<div class="mk-clock" aria-live="polite"><span>день</span><strong id="day">1</strong><span>из <span id="duration">90</span></span></div>
+<label class="mk-range"><span class="mk-sr">День работы</span><input id="days" type="range" min="1" max="90" value="1"></label>
+<div class="mk-turns"><button type="button" id="prev">← Назад</button><button type="button" id="play">Весь путь</button><button type="button" id="next">Дальше →</button></div>
+</div>
+<ol id="phases" class="mk-steps" aria-label="Шесть этапов работы над книгой"></ol>
+<p class="mk-fine">Если меняется объём или задерживаются интервью и правки, согласуем новый срок. Доставка, сложная отделка и звук идут по отдельному графику.</p>
+</div>
+<div class="mk-foot"><a class="pill" href="#price">Всё под ключ, включая 100 книг ↗</a><small>Тираж по желанию можно увеличить</small></div>
+</div>
+</section>
+<section id="zachem" class="stories block wb" aria-labelledby="wbTitle"><div class="wb-in">
+<figure class="wb-photo"><img src="vstrecha.jpg" loading="lazy" width="1600" height="1067" alt="Книга в льняном переплёте с закладкой на столе после встречи"></figure>
+<div class="wb-text"><h2 id="wbTitle">Книга работает, когда вас нет рядом</h2>
+<p class="wb-lead">Вы объясняете свой подход на встречах, в переписке и на планёрках. Книга делает это за вас, слово в слово, столько раз, сколько её откроют.</p>
+<div class="three wb-list">
+<article><h3>Клиенту до первой встречи</h3><p>Как вы поняли, что сделка слишком рискованна? Читатель проходит этот путь вместе с вами: от первой цифры, которая насторожила, до решения отказаться от контракта. На встречу он приходит, уже зная ваш метод.</p></article>
+<article><h3>Партнёру после переговоров</h3><p>Подарите книгу с закладкой на главе о похожей задаче. У партнёра останется пример, который он покажет коллегам, и разговор продолжится без вас.</p></article>
+<article><h3>Новичку в команде</h3><p>Истории, которые вы пересказываете каждому новому сотруднику, будут записаны один раз. Перед первыми переговорами он откроет главу о том, как вы отвечаете на просьбу о скидке.</p></article>
+</div></div></div></section>
+</div><section id="pismo" class="letter" data-page="home about"><div class="shell lt-wrap">
+<article class="lt-sheet"><div class="lt-from">Письмо основательницы</div>
+<h2>Здравствуйте!</h2>
+<p>Бюро началось с&nbsp;одного книжного магазина. В Париже есть <a href="https://www.shakespeareandcompany.com/history" target="_blank" rel="noopener">Shakespeare and Company</a>, и&nbsp;я&nbsp;часто думаю, сколько книг начиналось там с&nbsp;обычного разговора у&nbsp;полок.</p>
+<p>Когда я&nbsp;решила издать свою книгу, оказалось, что автора, дизайнера и&nbsp;типографию придётся искать самой. А мне хотелось другого: сесть за&nbsp;стол с&nbsp;редактором, рассказать, что у&nbsp;меня есть, и&nbsp;услышать, с&nbsp;чего начать.</p>
+<p>Так появилось бюро. Ко мне можно прийти без&nbsp;рукописи и&nbsp;без&nbsp;плана. На первой встрече я&nbsp;спрошу, какое решение в&nbsp;вашей работе далось вам труднее всего. Возможно, с&nbsp;него и&nbsp;начнётся ваша первая глава.</p>
+<div class="lt-sign"><span class="lt-bye">До встречи,</span><strong>Мария Варламова</strong><span class="lt-role">основательница Бюро авторской книги</span></div>
+<p class="lt-ps">P.S. Напишите в&nbsp;двух словах, о&nbsp;чём ваша книга, и&nbsp;мы договоримся о&nbsp;встрече. <a href="#start">Записаться на&nbsp;консультацию ↗</a></p>
+</article>
+<figure class="lt-photo"><img src="quai.jpg" loading="lazy" alt="Книжная лавка на&nbsp;набережной в&nbsp;Париже, пасмурный день"><figcaption>Книжная лавка на&nbsp;набережной, Париж</figcaption></figure>
+</div></section>
+<div data-page="demo home"><section id="demo"></section></div>
+<aside class="voiceGuide" data-page="home"><div class="shell"><img src="window.jpg" loading="lazy" alt="Блокнот и диктофон на столе у окна"><div><span class="rubric">Бесплатный курс · 5 уроков</span><h3>Моя книга</h3><p>Начните с одной истории. За пять уроков вы наметите оглавление и напишете начало главы. Можно отвечать голосом.</p>
+<a class="pill" href="#mine">Начать курс ↗</a> <a class="under" href="first-chapter.pdf" download="first-chapter.pdf">Чек-лист в PDF ↓</a></div></div></aside>
+<div data-page="home">
+<section class="paper"><div class="shell block pair"><h2>А если это<br>не мой голос?</h2><div class="bigText"><p>Книгу пишет человек. Нейросети помогают расшифровать интервью и подготовить эскизы.</p><p>Первую главу вы увидите до того, как мы напишем всю рукопись. Обсудим слова и фразы, которые звучат чужими. При необходимости подберём другого автора.</p><p>Можно остановиться после первой главы. Сверим выполненную работу и согласованные расходы, вернём неиспользованный остаток аванса. В полном проекте предусмотрены три раунда правок.</p></div></div></section>
+</div>
+<div data-page="about" hidden class="company"><section class="shell spread binding"><figure><img loading="lazy" src="press.jpg" alt="Проверка печатного листа"><img loading="lazy" src="atelier.jpg" alt="Переплётчик фальцует лист косточкой"><figcaption>Типография и переплётная мастерская</figcaption></figure>
+<article><h2>Первый экземпляр</h2><p class="lead">Сначала мы покажем вам одну книгу. Если всё устроит, напечатаем сто.</p><p>Вместе выберем бумагу и переплёт. На пробном экземпляре посмотрим, удобно ли читать текст у корешка, различимы ли детали на фотографиях и как ложится фольга на ткань.</p><p>После вашего согласования партнёрская типография печатает тираж. Мы проверяем переплёт, сверяем обложку с образцом и готовим книги к отправке.</p><aside class="spec">Пример оформления<br>Твёрдый переплёт, бумага Munken, тиснение фольгой цвета матовой бронзы. Тираж 100 экземпляров. Наличие материалов и стоимость уточняем в типографии.</aside><a class="under" href="#process">Все этапы работы ↗</a></article></section></div>
+<div data-page="price home" class="paper" id="pricing">
+<div class="shell block">
+<h2 id="priceHead">Сколько будет стоить ваша книга?</h2>
+<p class="introText" id="fromDemo"></p>
+<button id="compare" class="under" aria-pressed="false">Сравнить в таблице</button>
+<div id="offers" role="group" aria-label="Выберите издание"></div><p class="terms">Оплата поэтапная. Каждый этап согласуем с вами. Цены предварительные. Итоговую смету согласуем после знакомства с материалами.</p><div class="packageNext"><a href="#start" id="packageGo">Обсудить книгу ↗</a><a href="#price" class="under moreOptions">Дополнительные услуги и расчёт ↗</a></div>
+<div class="fullOptions">
+<div class="bonus"><div>В подарок</div><div><h3>Электронное издание</h3><p>Подготовим электронную версию текстовой книги для чтения с телефона, оформим карточку и по вашему желанию подадим её через Rideró в Яндекс Книги и Литрес. После модерации пришлём ссылки на вышедшие издания.</p><small>Площадки решают, принять ли книгу и когда её разместить. Для фотоальбомов нужна отдельная адаптация.</small></div></div>
+<div id="calc">
+<div><h3>Что ещё можно добавить</h3><div id="options"></div>
+<label class="pitch"><input type="checkbox" id="pitch"><div><b>Переговоры с издательствами и сетями</b><small>Подготовим презентацию и фрагмент, предложим книгу редакциям или закупщикам. Передадим ответы. Решение о публикации и закупке принимают партнёры.</small></div><span>По смете</span></label>
+<details class="other"><summary>Увеличить тираж или добавить упаковку</summary><p>Посчитаем допечатку, индивидуальные футляры, суперобложку, стикеры и другие варианты отделки.</p></details></div>
+<aside><span id="summaryName"></span><strong id="total" aria-live="polite"></strong><p id="online"></p>
+<a class="pill ink" href="#start">Получить консультацию бесплатно ↗</a><button class="under" id="save">Скачать расчёт</button></aside>
+</div>
+<p class="muted fine">Предварительные цены для первых проектов. Фиксируем объём, календарь и смету в договоре. Транспортные расходы и права на сторонние материалы считаем отдельно.</p>
+</div></div></div>
+<div class="trialLine" data-page="price"><div class="shell"><h2>Остались вопросы?</h2><a href="#start" class="pill">Получить консультацию бесплатно ↗</a></div></div>
+<section data-page="start home" hidden id="consultation"><div class="orderWrap">
+<div class="ticket"><figure><img src="correspondence.jpg" alt="Рукопись с пометками редактора, очки и чашка чая"><img id="proofImg" alt="Ваша обложка" hidden></figure></div>
+<form id="request"><div class="formHeading"><span class="rubric">Бесплатная консультация</span><h2>О чём ваша книга?</h2><p>Расскажите о замысле в двух словах. На встрече с редактором обсудим первую главу, сроки и стоимость.</p></div><div id="fields"><div id="chosen" hidden></div><div class="write">
+    <label>Имя<input id="person" required maxlength="70" autocomplete="given-name" placeholder="Ваше имя" pattern=".*\S.*"></label>
+    <label>Как с вами связаться?<input id="contact" required maxlength="100" placeholder="Почта, телефон или Telegram" pattern=".*\S.*"></label>
+   </div><label class="subject">Идея книги <span>по желанию</span><textarea id="idea" rows="2" maxlength="800" placeholder="Хочу поделиться опытом…"></textarea></label>
+<details class="extra"><summary>Формат издания и способ интервью</summary><label>Издание<select id="format"><option value="">Помогите выбрать</option></select></label><label>Интервью<select id="interview"><option value="">Решу на консультации</option><option>Голосовыми сообщениями</option><option>По видеосвязи</option><option>Лично, с выездом ко мне</option></select></label></details><button type="submit" id="orderButton">Составить письмо редактору ↗</button><small>Сохраните письмо или скопируйте его. Автоматической отправки нет.</small></div>
+   <div id="ready" hidden><textarea readonly id="draft" rows="6" aria-label="Заявка"></textarea><div class="inline"><button type="button" class="under" id="copy">Скопировать</button><button type="button" class="under" id="dl">Скачать</button><button type="button" class="under" id="edit">Изменить</button></div><small id="status" role="status"></small></div>
+   </form>
+ </div>
+</section>
+<section class="finalLink" data-page="about"><h2>Обсудим вашу книгу?</h2><a href="#start" class="pill bright">Получить консультацию бесплатно ↗</a></section>
+</main>
+<footer><div class="shell bar"><a class="logo" href="#home"><svg><use href="#mark"/></svg>Бюро авторской книги</a><p>Москва · Санкт-Петербург · Вся Россия</p><a href="#about">Об основательнице</a><a href="#start">Получить консультацию бесплатно ↗</a></div></footer>
+<script src="book.js"></script><script src="edition.js"></script><script src="buro.js"></script><script src="fflate.js"></script><script src="mine.js"></script><script src="folio.js"></script></body></html>
