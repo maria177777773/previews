@@ -1,0 +1,286 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Аудит «Прокат Столица», 21.12.2026</title><style>body{font:17px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1d29;margin:0;background:#f6f7fa}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+h2{font-size:26px;margin:0 0 14px}section{background:#fff;border-radius:18px;padding:26px 28px;margin:0 0 28px}
+.verdict{background:#1b1d29;color:#fff}.verdict p{font-size:20px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-top:1px solid #e3e5ec;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f2f6}code{background:#f1f2f6;padding:1px 5px;border-radius:5px;font-size:14px}
+.pair{margin:0 0 30px}.pair figcaption{font-weight:600;margin:0 0 8px}.row{display:flex;gap:14px;align-items:flex-start}
+.row a{flex:1}.row a.m{flex:0 0 26%}.row img{width:100%;border:1px solid #dfe1e8;border-radius:10px;display:block}
+.meta{color:#5b6070;font-size:15px}blockquote{margin:0 0 14px;padding:12px 16px;background:#f1f2f6;border-radius:12px}
+@media(max-width:700px){.row{flex-direction:column}.row a.m{flex:auto;width:60%}section{padding:18px}h1{font-size:26px}table{display:block;overflow-x:auto}}</style></head><body><main><h1>Аудит сайта «Прокат Столица»</h1><p class="meta">prokat-stolitsa.ru · 21.12.2026 · 56 URL, путь до заявки на 1440 и 390, фид, Метрика, SEO, GEO, конкуренты</p>
+<section class="verdict"><h2>Вердикт</h2><p>Сайт быстрый, каталог и разметка сильные. Но заявка не доходит до компании: кнопка «Получить скидку 5%» только собирает текст для мессенджера, сервер ничего не получает. Метрики нет, фид для Директа мёртв. До 11.01 чинить эти три пункта, иначе реклама сольёт бюджет.</p></section>
+<section><h2>Что уже хорошо</h2><ul>
+<li>Скорость: главная 2,4-2,5 с до networkidle на 1440 и 390, раздел 1,3-2,1 с. Lighthouse на телефоне 99/98/100 (ZADACHI-OT-CLAUDE.md, Б10).</li>
+<li>Мобильная версия без горизонтальной прокрутки на 5 из 5 страниц (замер <code>scrollWidth = 390</code>).</li>
+<li>Маска телефона по правилу 61.3: флажок РФ, шаблон «+7 (__<em>) <em><strong>-</strong>-</em></em>» виден сразу, после «916» поле «+7 (916) <em><strong>-</strong>-</em>_», вставка «+7 916 123-45-67» встаёт верно. PNG <code>07-oformit-390.png</code>, <code>07-oformit-1440.png</code>.</li>
+<li>SEO-база: на 55 страницах один H1, canonical на себя, title 32-76 знаков, текст отдаётся без JS, JSON-LD (Organization, LocalBusiness, Service, Offer, FAQPage, BreadcrumbList), og:image на 55 из 56.</li>
+<li>GEO: <code>llms.txt</code> 200 (5 335 байт), robots открыт всем ботам, 251 вопрос в разметке FAQPage на 56 страницах, страница <code>/ceny/</code>.</li>
+<li>Корзина: цена, «Итого от», калькулятор доставки, порог «Аренда от 350 000 ₽» = бесплатная доставка (interactions.js).</li>
+<li>Кнопка помощника на 390 (322,774 58×58) не перекрывает «В корзину» (36,836 253×56).</li>
+</ul></section>
+<section><h2>Блокеры P0</h2><p><strong>П0-1. Заявка не уходит в компанию (линзы А, Б, Д).</strong>
+- <code>work/js/interactions.js:106</code>: <code>form.onsubmit=e=&gt;{e.preventDefault();const txt=create(true);if(txt)draftPreview(txt)}</code>. Сетевого запроса нет.
+- <code>interactions.js:85-90</code>: окно «Отправить заявку» с текстом и кнопками Telegram, Max, «Скопировать заявку».
+- Telegram получает текст через <code>?text=</code>, Max открывается голой ссылкой без текста (<code>interactions.js:66-80</code>, <code>revision.js:426</code>).
+- Замер: после нажатия «Получить скидку 5%» на 390 и 1440 сетевых запросов 0 (<code>full.py</code>, <code>network_after_submit =&gt; []</code>). PNG <code>11-posle-otpravki-390.png</code>.
+- Это все 6 вызовов <code>wireForm</code> (<code>#order .quickForm</code>, <code>dialog .quickForm</code>, форма наборов <code>sets43.js</code>). Все 4 <code>fetch</code> в JS только читают данные (venues.json, photos.json, seats). Путь через корзину и «Оформить заказ» тоже дал 0 запросов.
+- Последствие: клиент оставил телефон, закрыл окно, заявки нет нигде. С Max даже текст теряется. Ж1 в ZADACHI-OT-CLAUDE.md:322 до сих пор <code>[ ]</code>.</p>
+<p><strong>П0-2. Нет Метрики и целей (линза Б).</strong>
+- <code>mc.yandex</code> и <code>ym(</code> на 0 из 55 страниц и в 0 из 11 JS. За весь путь клиента ни одного запроса к mc.yandex.
+- UTM и yclid не сохраняются: <code>utm_</code>/<code>yclid</code> в JS 0. Директ не сможет учиться на конверсиях, источник заявки не узнать.
+- У 4 из 5 конкурентов Метрика стоит (prokat.club ym 106985934, ideas4rent, art-active24, tent.ru).</p>
+<p><strong>П0-3. YML-фид мёртв (линза Б). Блокер, если старт с товарной кампании.</strong>
+- 1 445 offer со старыми URL <code>/nabory/…</code>, <code>/fotozony/…</code> без <code>/katalog/</code>. Совпадений с sitemap 0, по слагу 0.
+- Выборка: 39 из 40 URL 404, 20 из 20 картинок 404.
+- На домене нет фида: <code>feed.yml</code>, <code>feed.xml</code>, <code>yml.xml</code>, <code>yandex.yml</code>, <code>market.yml</code>, <code>catalog.yml</code> дают 404.
+- В sitemap 2 294 карточки каталога: фид надо собрать из них заново.</p>
+<p><strong>П0-4. Коммерческие факторы (линзы В, Д). Контакты и реквизиты до старта, отзывы и кейсы после (P1).</strong>
+- <code>/kontakty/</code>: телефон, почта, Telegram, Max, форма. Адреса, часов, карты, реквизитов нет (<code>work/pages/5.html</code>).
+- Реквизиты ИП только на <code>/politika/</code>: ИП Мансуров И. Н., ИНН 024504599129, ОГРНИП 321774600534737.
+- LocalBusiness без <code>address</code> и <code>openingHours</code>, <code>sameAs</code> только домен.
+- Отзывов 0 из 56 страниц, <code>/otzyvy/</code> 404, кейсов нет (<code>/keysy/</code> 404), AggregateRating 0.
+- Профиль Яндекс Услуг есть (uslugi.yandex.ru/profile/ProkatStolica-3481432, карточка проекта, строка 41), ссылки на него с сайта нет.</p></section>
+<section><h2>Риски P1</h2><ul>
+<li><strong>Согласие на обработку данных отмечено заранее</strong> (<code>checked=true</code>, PNG <code>07-oformit-390.png</code>). Гипотеза: Роскомнадзор считает предзаполненную галку несознательным согласием (152-ФЗ, ст. 9). Снять отметку по умолчанию.</li>
+<li><strong>«Больше 3 000 позиций» и «гарантия лучшей цены» на сайте нет</strong>: 0 на всех 56 страницах и в JS, в превью astra-1212/prokat тоже 0. Это утверждённые офферы (01.12). Формулировки не меняю, нужно поставить. Тихо сверить: в каталоге 2 294 карточки, в llms.txt сумма разделов 2 412.</li>
+<li><strong>«Больше 10 лет» на /o-kompanii/ при ОГРНИП 2021.</strong> Гипотеза: имеется в виду опыт команды. Уточнить формулировку, иначе проверка ИНН клиентом ломает доверие.</li>
+<li><strong>Домен уже в индексе</strong> (robots <code>Allow: /</code>, 2 359 URL в sitemap, <code>index,follow</code>), а блок Д «переезд» помечен отложенным. Решил: оставить открытым, возраст в индексе полезен. Но тогда П0-1 закрыть до любого трафика.</li>
+<li><strong>Смешанный поиск</strong>: «шатёр» выдаёт товары, раздел, брендинг и площадки «Шатер-Тент, склад» (PNG <code>02-search-1440.png</code>).</li>
+<li><strong>Тяжёлые разделы</strong>: <code>/katalog/attrakciony/</code> 1,996 МБ HTML, fotozony 1,03 МБ, kejtering 885 КБ.</li>
+<li><strong>Sitemap без lastmod.</strong></li>
+<li><strong>Приём заявок за рубежом.</strong> Если №1 сделать на Hetzner (Германия), телефоны клиентов первично собираются вне РФ: риск по 152-ФЗ, ст. 18 ч. 5 (гипотеза Fable, подтверждаю логикой закона). Приём ставить на сервер в РФ (Timeweb).</li>
+</ul></section>
+<section><h2>Слепые пятна</h2><ol>
+<li>Никто не получает заявку: ни сервер, ни почта zakaz@ (MX Timeweb есть), ни CRM. Ирек увидит только тех, кто дошёл до мессенджера.</li>
+<li>Max без текста заявки: клиент открывает пустой чат.</li>
+<li>Нет атрибуции: даже дошедшая заявка без источника и UTM.</li>
+<li>Офферы-магниты «больше 3 000» и «гарантия лучшей цены» утверждены, но на сайт не доехали.</li>
+<li>Опоры не доехали (агент по опорам, 24 решения: да 5, частично 8, нет 11): смета <code>/smeta/</code> 404, Топ-10 на главной нет, страницы <code>/tehnicheskoe-obespechenie/</code>, <code>/personal/vedushchie/</code>, <code>/personal/vedushchie/na-korporativ/</code> 404, страницы площадок 2 URL вместо 354.</li>
+<li>Нет отзывов и кейсов, а это главный довод для заказа оборудования на праздник.</li>
+<li>Профиль Яндекс Услуг не связан с сайтом.</li>
+<li>Локальный ~/most-codex/previews-lite повреждён («pack has 16 unresolved deltas»). Аудит шёл по свежему клону ~/tmp/pl-audit.</li>
+</ol></section>
+<section><h2>Топ-15 улучшений по отдаче</h2><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Что</th>
+<th>Польза</th>
+<th>Труд</th>
+<th>Кто</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Все 6 форм (<code>wireForm</code>: корзина, окно, наборы) шлют заявку POST на сервер в РФ (Timeweb) → Telegram Иреку + zakaz@, потом «Спасибо» и мессенджер по желанию; защита от дублей</td>
+<td>заявки перестают теряться</td>
+<td>0,5 дня</td>
+<td>Claude сервер, ChatGPT фронт</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Галка согласия без отметки по умолчанию</td>
+<td>снимает риск 152-ФЗ</td>
+<td>15 мин</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Метрика сразу, не дожидаясь формы: цели «заявка принята сервером» (главная для Директа), клики Telegram/Max, «В корзину», «Оформить заказ», звонок</td>
+<td>Директ учится на настоящих заявках</td>
+<td>2 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>4</td>
+<td>UTM и yclid в localStorage и в текст заявки (вместе с №3)</td>
+<td>видно, какая реклама даёт заявки</td>
+<td>1 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Контакты: адрес склада, часы, карта, реквизиты ИП; LocalBusiness address, openingHours, sameAs. Данные у Ирека запросить сразу</td>
+<td>коммерческие факторы Яндекса</td>
+<td>2 ч + данные Ирека</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Контрольная заявка с 390 и 1440 после починки + кто разбирает заявки с 11.01</td>
+<td>улика, что путь работает</td>
+<td>30 мин</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Новый YML-фид из 2 294 карточек, URL из sitemap, живые фото. Обязателен, если старт с товарной кампании</td>
+<td>товарная кампания и Товары Яндекса</td>
+<td>0,5 дня</td>
+<td>Claude</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Страница <code>/dostavka/</code> с факторами цены</td>
+<td>ответ на вопрос №1 до звонка</td>
+<td>3 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Цены «от» по разделам на главной, как prokat.club</td>
+<td>меньше отказов с рекламы</td>
+<td>2 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Блок отзывов и 3-5 кейсов с фото, ссылка на Яндекс Услуги</td>
+<td>доверие перед заказом</td>
+<td>1 день</td>
+<td>Claude сбор, ChatGPT вёрстка</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Max: текст заявки в буфер + подсказка «вставьте» (после №1 не срочно)</td>
+<td>заявки из Max не пустые</td>
+<td>1 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Поиск: товары первыми, площадки отдельной вкладкой</td>
+<td>меньше путаницы</td>
+<td>2 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Топ-10 на главной выше праздников (n08-prokat-top10)</td>
+<td>быстрее к товару</td>
+<td>3 ч</td>
+<td>ChatGPT</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Три входа трафика: техобеспечение, ведущие, ведущие на корпоратив</td>
+<td>новые запросы в выдаче</td>
+<td>1 день</td>
+<td>ChatGPT по SEO-скелету n02</td>
+</tr>
+<tr>
+<td>15</td>
+<td>«Больше 3 000 позиций» и «гарантия лучшей цены» на первый экран. Перед этим сверить счёт: на сайте 2 294 карточки, в llms.txt 2 412; формулировки не меняем</td>
+<td>сильнее оффер</td>
+<td>1 ч + сверка с Иреком</td>
+<td>ChatGPT</td>
+</tr>
+</tbody>
+</table>
+<p>Вне топа: разделы легче (подгрузка партиями), lastmod в sitemap, пустые alt, мелкие ссылки 23 px на /ceny/.</p>
+<p><strong>До 11.01 обязательно:</strong> 1, 2, 3+4, 5, 6, плюс 7 при товарной кампании. <strong>После старта:</strong> 8-15.</p><p><a href="zadachi.html">Задачи для ChatGPT с критериями</a></p></section>
+<section><h2>Снимки: 1440 и 390 рядом</h2><figure class="pair"><figcaption>Главная</figcaption><div class="row"><a href="img/01-glavnaya-1440.jpg"><img src="img/01-glavnaya-1440.jpg" alt="Главная, 1440"></a><a href="img/01-glavnaya-390.jpg" class="m"><img src="img/01-glavnaya-390.jpg" alt="Главная, 390"></a></div></figure><figure class="pair"><figcaption>Карточка товара</figcaption><div class="row"><a href="img/04-kartochka-1440.jpg"><img src="img/04-kartochka-1440.jpg" alt="Карточка товара, 1440"></a><a href="img/04-kartochka-390.jpg" class="m"><img src="img/04-kartochka-390.jpg" alt="Карточка товара, 390"></a></div></figure><figure class="pair"><figcaption>Корзина</figcaption><div class="row"><a href="img/06-korzina-1440.jpg"><img src="img/06-korzina-1440.jpg" alt="Корзина, 1440"></a><a href="img/06-korzina-390.jpg" class="m"><img src="img/06-korzina-390.jpg" alt="Корзина, 390"></a></div></figure><figure class="pair"><figcaption>«Оформить заказ»: галка согласия уже отмечена</figcaption><div class="row"><a href="img/07-oformit-1440.jpg"><img src="img/07-oformit-1440.jpg" alt="«Оформить заказ»: галка согласия уже отмечена, 1440"></a><a href="img/07-oformit-390.jpg" class="m"><img src="img/07-oformit-390.jpg" alt="«Оформить заказ»: галка согласия уже отмечена, 390"></a></div></figure><figure class="pair"><figcaption>После «Получить скидку 5%»: окно мессенджеров, запросов на сервер 0</figcaption><div class="row"><a href="img/11-posle-otpravki-1440.jpg"><img src="img/11-posle-otpravki-1440.jpg" alt="После «Получить скидку 5%»: окно мессенджеров, запросов на сервер 0, 1440"></a><a href="img/11-posle-otpravki-390.jpg" class="m"><img src="img/11-posle-otpravki-390.jpg" alt="После «Получить скидку 5%»: окно мессенджеров, запросов на сервер 0, 390"></a></div></figure><figure class="pair"><figcaption>Контакты: нет адреса, часов, карты</figcaption><div class="row"><a href="img/09-kontakty-1440.jpg"><img src="img/09-kontakty-1440.jpg" alt="Контакты: нет адреса, часов, карты, 1440"></a><a href="img/09-kontakty-390.jpg" class="m"><img src="img/09-kontakty-390.jpg" alt="Контакты: нет адреса, часов, карты, 390"></a></div></figure><figure class="pair"><figcaption>Цены</figcaption><div class="row"><a href="img/10-ceny-1440.jpg"><img src="img/10-ceny-1440.jpg" alt="Цены, 1440"></a><a href="img/10-ceny-390.jpg" class="m"><img src="img/10-ceny-390.jpg" alt="Цены, 390"></a></div></figure><figure class="pair"><figcaption>Каталог</figcaption><div class="row"><a href="img/02-katalog-1440.jpg"><img src="img/02-katalog-1440.jpg" alt="Каталог, 1440"></a><a href="img/02-katalog-390.jpg" class="m"><img src="img/02-katalog-390.jpg" alt="Каталог, 390"></a></div></figure></section>
+<section><h2>Опора → где учтено</h2><table>
+<thead>
+<tr>
+<th>Опора</th>
+<th>Решение</th>
+<th>Учтено</th>
+<th>Улика</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maska-telefona (61.3)</td>
+<td>флажок и весь шаблон</td>
+<td>да</td>
+<td><code>07-oformit-390.png</code>, <code>mask.py</code></td>
+</tr>
+<tr>
+<td>prokat-3000-pozicij</td>
+<td>«больше 3 000», «гарантия лучшей цены»</td>
+<td>нет</td>
+<td>0 на 56 страницах → пункт 15</td>
+</tr>
+<tr>
+<td>n08-prokat-ux № 24, 85</td>
+<td>«В корзину», «Подробнее»</td>
+<td>да</td>
+<td>pages/1.html</td>
+</tr>
+<tr>
+<td>n08-prokat-ux № 8, n08-prokat-top10</td>
+<td>Топ-10 выше праздников</td>
+<td>нет</td>
+<td>pages/1.html:19,30 (H1, затем «Самое актуальное», Топ-10 нет) → пункт 13</td>
+</tr>
+<tr>
+<td>n03-prokat-smeta-logika</td>
+<td>смета в 5 шагов</td>
+<td>нет</td>
+<td><code>/smeta/</code> 404 → слепое пятно 5</td>
+</tr>
+<tr>
+<td>n02-prokat-seo-skelet</td>
+<td>title, canonical, JSON-LD</td>
+<td>да</td>
+<td>seo_table.tsv</td>
+</tr>
+<tr>
+<td>n02 / карточка:79-81</td>
+<td>3 страницы-входа</td>
+<td>нет</td>
+<td>404 → пункт 14</td>
+</tr>
+<tr>
+<td>n08-ploshchadki-stranicy</td>
+<td>354 страницы площадок</td>
+<td>нет</td>
+<td>2 URL в sitemap; ждёт ОК Маши</td>
+</tr>
+<tr>
+<td>n01-prokat-fid-stil</td>
+<td>фид, вариант A</td>
+<td>нет</td>
+<td>фид мёртв → пункт 7</td>
+</tr>
+<tr>
+<td>n01-prokat-reklama-stil</td>
+<td>баннеры</td>
+<td>ждёт выбора Маши</td>
+<td>вне сайта</td>
+</tr>
+<tr>
+<td>ZADACHI Ж1</td>
+<td>заявка на сервер, цели</td>
+<td>нет</td>
+<td>interactions.js:106 → пункты 1, 3, 4</td>
+</tr>
+<tr>
+<td>ZADACHI 181</td>
+<td>LocalBusiness</td>
+<td>частично</td>
+<td>нет address → пункт 5</td>
+</tr>
+<tr>
+<td>конкуренты</td>
+<td>цены «от», доставка, реквизиты, квиз</td>
+<td>частично</td>
+<td>пункты 9, 8, 5</td>
+</tr>
+</tbody>
+</table></section>
+<section><h2>Конкуренты</h2><p>prokat.club, ideas4rent.ru, art-active24.ru, tent.ru, fotozony.ru. Метрика у 4 из 5. Адрес или реквизиты на виду у 3 из 5. Форма с сервером у 2 из 5 (art-active24 <code>fetch('/_order.php')</code>, ideas4rent CF7). llms.txt ни у кого: тут мы впереди. Директ конкурентов фактически не найден (выдачу Яндекса не парсил из-за капчи).</p></section>
+<section><h2>Советы моделей</h2><p><strong>GPT-6.3 Astra (sovetnik.sh, 21.12.2026):</strong> «Первые три приоритета верны. Остальной топ требует перестановки. Фид относится к P0 только для кампаний с фидом. Отзывы, кейсы и карта относятся к P1. «3 000 позиций» и гарантия цены требуют доказательств. Проверить: локализацию персональных данных, согласие, доставку заявок, защиту от дублей, учёт реальных звонков. Цель Директа должна фиксировать принятую заявку. Новый порядок: 1 → 8 → 2 → 3 → 4 (если нужен) → 5 → 11 → 10 → 7 → 9 → 14 → 13 → 12 → 15 → 6.»</p>
+<p><strong>Fable (агент fable·medium, 21.12.2026):</strong> «Метрику ставить сегодня, не дожидаясь формы. П0-3 блокер, только если стартовая кампания товарная. П0-4 разбил бы: контакты и реквизиты до старта, отзывы и кейсы после. Пункт 1 шлёт заявку на Hetzner, то есть телефоны уходят за рубеж: риск по 152-ФЗ, приём лучше на Timeweb. Сетевой замер сделан только для «Получить скидку 5%», нет контрольной заявки после починки и ответа, кто разбирает заявки с 11.01. Галку поднять к №1, №7 выше №5 и №6, Max опустить, №3 слить с №2. До 11.01: 1, 8, 2+3, 7, контрольная заявка, плюс 4, если кампания товарная.»</p>
+<p><strong>Что учёл:</strong> порядок обоих (галка вторым пунктом, Метрика сразу, контакты до старта, фид при товарной кампании, отзывы после старта, «3 000» последним с проверкой числа), сервер в РФ, защита от дублей, цель «заявка принята», контрольная заявка.
+<strong>Проверил возражение Fable:</strong> все 6 форм идут через <code>wireForm</code> с <code>preventDefault</code>, путь через корзину тоже дал 0 запросов. Улика есть для всех форм.
+<strong>Отклонил:</strong> у Astra Max (№5 старый) выше отзывов. Оставил Max ниже: после №1 заявка дойдёт без мессенджера.</p></section>
+<section><h2>Что проверено</h2><ul>
+<li>56 URL домена: 55 отвечают 200. Таблица <code>n21-prokat-audit/work/seo_table.tsv</code>, HTML в <code>work/pages/1..56.html</code>.</li>
+<li>Путь клиента прокликан на 1440 и 390: главная, поиск, раздел, карточка, «В корзину», корзина, «Оформить заказ», телефон, «Получить скидку 5%». Скрипт <code>work/full.py</code>, снимки <code>png/*-1440.png</code>, <code>png/*-390.png</code>.</li>
+<li>Фид <code>data/feed.yml</code> (29.11): 1 445 offer против sitemap 2 359 URL.</li>
+<li>JS сайта: 11 файлов в <code>work/js/</code>, около 994 КБ.</li>
+<li>Опоры: n01, n02, n03, n08 (агент sonnet·medium). Конкуренты: 5 сайтов (агент sonnet·medium).</li>
+</ul></section></main></body></html>

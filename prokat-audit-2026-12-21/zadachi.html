@@ -1,0 +1,36 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Задачи для ChatGPT · «Прокат Столица»</title><style>body{font:17px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;color:#1b1d29;margin:0;background:#f6f7fa}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}h1{font-size:34px;line-height:1.2;margin:0 0 12px}
+h2{font-size:26px;margin:0 0 14px}section{background:#fff;border-radius:18px;padding:26px 28px;margin:0 0 28px}
+.verdict{background:#1b1d29;color:#fff}.verdict p{font-size:20px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-top:1px solid #e3e5ec;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f2f6}code{background:#f1f2f6;padding:1px 5px;border-radius:5px;font-size:14px}
+.pair{margin:0 0 30px}.pair figcaption{font-weight:600;margin:0 0 8px}.row{display:flex;gap:14px;align-items:flex-start}
+.row a{flex:1}.row a.m{flex:0 0 26%}.row img{width:100%;border:1px solid #dfe1e8;border-radius:10px;display:block}
+.meta{color:#5b6070;font-size:15px}blockquote{margin:0 0 14px;padding:12px 16px;background:#f1f2f6;border-radius:12px}
+@media(max-width:700px){.row{flex-direction:column}.row a.m{flex:auto;width:60%}section{padding:18px}h1{font-size:26px}table{display:block;overflow-x:auto}}</style></head><body><main><p><a href="./">← к аудиту</a></p><section><h1>Предложение задач для ChatGPT по prokat-stolitsa.ru (аудит 21.12.2026)</h1>
+<p>Статус: предложение. В previews-lite не коммитить, пока Маша не даст ОК.
+Источник: ~/noch-28/n21-prokat-audit.itog.md.</p>
+<h2>До 11.01.2027</h2>
+<p><strong>Ч1. Заявка уходит на сервер.</strong> Все 6 вызовов <code>wireForm</code> в <code>interactions.js</code> и <code>sets43.js</code>: вместо <code>draftPreview</code> отправить POST JSON (имя, телефон, состав корзины, сумма, страница, utm, yclid) на адрес приёма, который даст Claude (сервер в РФ). Успех: окно «Спасибо, перезвоним за 15 минут» и ниже кнопки Telegram и Max. Ошибка сети: текущее окно с мессенджерами как запасной путь.
+Критерий: на 390 и 1440 после отправки один POST с кодом 200, заявка пришла в Telegram Ирека.</p>
+<p><strong>Ч2. Галка согласия не отмечена по умолчанию.</strong> Убрать <code>checked</code> у поля <code>consent</code> во всех формах.
+Критерий: на свежей странице галка пустая, отправка без неё блокируется подсказкой.</p>
+<p><strong>Ч3. Метрика и цели.</strong> Счётчик на все страницы (номер даст Маша или Claude после создания). Цели: <code>lead_ok</code> (сервер принял заявку, главная), <code>tg_click</code>, <code>max_click</code>, <code>cart_add</code>, <code>order_open</code>, <code>phone_click</code>.
+Критерий: в отладке <code>?_ym_debug=1</code> видно все 6 целей.</p>
+<p><strong>Ч4. UTM и yclid.</strong> При заходе сохранить <code>utm_*</code> и <code>yclid</code> в localStorage на 30 дней, добавлять в POST и в текст для мессенджеров.
+Критерий: заход с <code>?utm_source=yandex&amp;yclid=1</code> → заявка содержит оба поля.</p>
+<p><strong>Ч5. Контакты и LocalBusiness.</strong> На <code>/kontakty/</code> и в подвал: адрес склада, часы, карта Яндекса, реквизиты ИП (уже есть на <code>/politika/</code>). В JSON-LD LocalBusiness: <code>address</code>, <code>openingHours</code>, <code>sameAs</code> (Яндекс Услуги, Авито). Данные адреса и часов даёт Ирек.
+Критерий: валидатор Яндекса видит адрес и часы.</p>
+<h2>После старта</h2>
+<ul>
+<li>Ч6. Страница <code>/dostavka/</code>: факторы цены, зоны, порог «аренда от 350 000 ₽ = доставка бесплатно».</li>
+<li>Ч7. Цены «от» по разделам на главной.</li>
+<li>Ч8. Блок отзывов и кейсов (материалы соберёт Claude), ссылка на Яндекс Услуги.</li>
+<li>Ч9. Max: при клике текст заявки копируется в буфер, подсказка «вставьте в чат».</li>
+<li>Ч10. Поиск: товары первыми, площадки отдельной вкладкой.</li>
+<li>Ч11. Топ-10 на главной выше блока «Самое актуальное».</li>
+<li>Ч12. Страницы <code>/tehnicheskoe-obespechenie/</code>, <code>/personal/vedushchie/</code>, <code>/personal/vedushchie/na-korporativ/</code> по SEO-скелету n02.</li>
+<li>Ч13. «Больше 3 000 позиций» и «гарантия лучшей цены» на первый экран после сверки числа с Иреком.</li>
+<li>Ч14. Разделы легче: карточки партиями (attrakciony 1,996 МБ HTML), <code>lastmod</code> в sitemap, пустые alt.</li>
+</ul>
+<p>Общие запреты: без длинных тире, «ивент», без внутренних пометок в видимом тексте, маску телефона «+7 (__<em>) <em><strong>-</strong>-</em></em>» не ломать.</p></section></main></body></html>
