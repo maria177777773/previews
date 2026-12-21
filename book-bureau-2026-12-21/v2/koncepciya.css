@@ -92,3 +92,18 @@ html body .fullOptions aside{background:var(--c-ink);color:var(--c-sheet);border
 html body .fullOptions aside #save{color:var(--c-sheet);border-bottom-color:var(--c-sheet)}
 html body .fullOptions aside .pill{background:var(--c-mark)!important;color:#fff!important}
 html body .fullOptions aside{border-radius:3px}
+
+/* Цены: три колонки одинаковые, у всех один внутренний отступ */
+html body #offers article:first-child{border-left-color:transparent;padding-left:clamp(18px,1.8vw,32px)}
+@media (max-width:900px){html body #offers article,html body #offers article:first-child{padding:28px 0 0!important}}
+
+/* Фото на десктопе в горизонтальной рамке, не выше ширины */
+@media (min-width:901px){
+ html body :is(img[src="vstrecha.jpg"],img[src="quai.jpg"],img[src="correspondence.jpg"]){aspect-ratio:3/2!important;height:auto!important;width:100%!important;object-fit:cover;align-self:start}
+}
+/* Стрелка не уходит на отдельную строку */
+html body .pill,html body .offer{text-wrap:balance}
+
+/* Первый экран: фото горизонтальное 4:3 */
+@media (min-width:901px){html body #salon .light img{width:44%;height:auto!important;aspect-ratio:4/3;top:calc(var(--mh-h,76px) + 9vh);object-position:50% 55%}}
+@media (max-width:900px){html body #salon .light{height:auto!important;aspect-ratio:4/3;min-height:0!important}}

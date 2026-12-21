@@ -65,3 +65,10 @@ html body .trialLine h2{font-size:clamp(36px,3.4vw,60px);line-height:1.05}
 html body .fullOptions aside{background:var(--c-ink);color:var(--c-sheet);border-radius:0}
 html body .fullOptions aside #save{color:var(--c-sheet);border-bottom-color:var(--c-sheet)}
 html body .fullOptions aside .pill{background:var(--c-sheet)!important;color:var(--c-ink)!important}
+
+/* Фото на десктопе в горизонтальной рамке, не выше ширины */
+@media (min-width:901px){
+ html body :is(img[src="vstrecha.jpg"],img[src="quai.jpg"],img[src="correspondence.jpg"]){aspect-ratio:3/2!important;height:auto!important;width:100%!important;object-fit:cover;align-self:start}
+}
+/* Стрелка не уходит на отдельную строку */
+html body .pill,html body .offer{text-wrap:balance}
