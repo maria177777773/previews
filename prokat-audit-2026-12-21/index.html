@@ -8,7 +8,7 @@ th{background:#f1f2f6}code{background:#f1f2f6;padding:1px 5px;border-radius:5px;
 code,li,p,td{overflow-wrap:anywhere}
 .meta{color:#5b6070;font-size:15px}blockquote{margin:0 0 14px;padding:12px 16px;background:#f1f2f6;border-radius:12px}
 @media(max-width:700px){section{padding:18px}h1{font-size:26px}table,tbody,tr,td{display:block;width:auto}thead{display:none}tr{border-top:2px solid #e3e5ec;padding:8px 0}td{border:0;padding:3px 0}td[data-l]:not([data-l=""])::before{content:attr(data-l)": ";font-weight:600;color:#5b6070}}</style></head><body><main><h1>Аудит сайта «Прокат Столица»</h1><p class="meta">prokat-stolitsa.ru · 21.12.2026 · 56 URL, путь до заявки на 1440 и 390, фид, Метрика, SEO, GEO, конкуренты</p>
-<section class="verdict"><h2>Вердикт</h2><p>Сайт быстрый, каталог и разметка сильные. Но заявка не доходит до компании: кнопка «Получить скидку 5%» только собирает текст для мессенджера, сервер ничего не получает. Метрики нет, фид для Директа мёртв. До 11.01 чинить эти три пункта, иначе реклама сольёт бюджет.</p></section>
+<section class="verdict"><h2>Вердикт</h2><p>Сайт быстрый, каталог и разметка сильные. Но заявка не доходит до компании: кнопка «Получить скидку 5%» только собирает текст для мессенджера, сервер ничего не получает. Метрики нет, фид для Директа мёртв. До 11.01: заявка на сервер, галка согласия, Метрика с UTM, контакты и реквизиты, контрольная заявка; фид только при товарной кампании. Иначе реклама сольёт бюджет.</p></section>
 <section><h2>Что уже хорошо</h2><ul>
 <li>Скорость: главная 2,4-2,5 с до networkidle на 1440 и 390, раздел 1,3-2,1 с. Lighthouse на телефоне 99/98/100 (ZADACHI-OT-CLAUDE.md, Б10).</li>
 <li>Мобильная версия без горизонтальной прокрутки на 5 из 5 страниц (замер <code>scrollWidth = 390</code>).</li>
@@ -17,32 +17,36 @@ code,li,p,td{overflow-wrap:anywhere}
 <li>GEO: <code>llms.txt</code> 200 (5 335 байт), robots открыт всем ботам, 251 вопрос в разметке FAQPage на 56 страницах, страница <code>/ceny/</code>.</li>
 <li>Корзина: цена, «Итого от», калькулятор доставки, порог «Аренда от 350 000 ₽» = бесплатная доставка (interactions.js).</li>
 </ul></section>
-<section><h2>Блокеры P0</h2><p><strong>П0-1. Заявка не уходит в компанию (линзы А, Б, Д).</strong></p>
+<section><h2>Блокеры P0</h2><p><strong>П0-1. Заявка не уходит в компанию (линзы А, Б, Д).</strong>
+Клиент оставил телефон и закрыл окно, а заявка не пришла никому. Улики:</p>
 <ul>
 <li><code>work/js/interactions.js:106</code>: <code>form.onsubmit=e=&gt;{e.preventDefault();const txt=create(true);if(txt)draftPreview(txt)}</code>. Сетевого запроса нет.</li>
 <li><code>interactions.js:85-90</code>: окно «Отправить заявку» с текстом и кнопками Telegram, Max, «Скопировать заявку».</li>
 <li>Telegram получает текст через <code>?text=</code>, Max открывается голой ссылкой без текста (<code>interactions.js:66-80</code>, <code>revision.js:426</code>).</li>
 <li>Замер: после нажатия «Получить скидку 5%» на 390 и 1440 сетевых запросов 0 (<code>full.py</code>, <code>network_after_submit =&gt; []</code>). PNG <code>11-posle-otpravki-390.png</code>.</li>
 <li>Это все 6 вызовов <code>wireForm</code> (<code>#order .quickForm</code>, <code>dialog .quickForm</code>, форма наборов <code>sets43.js</code>). Все 4 <code>fetch</code> в JS только читают данные (venues.json, photos.json, seats). Путь через корзину и «Оформить заказ» тоже дал 0 запросов.</li>
-<li>Последствие: клиент оставил телефон, закрыл окно, заявки нет нигде. С Max даже текст теряется. Ж1 в ZADACHI-OT-CLAUDE.md:322 до сих пор <code>[ ]</code>.</li>
+<li>С Max даже текст теряется. Ж1 в ZADACHI-OT-CLAUDE.md:322 до сих пор <code>[ ]</code>.</li>
 </ul>
-<p><strong>П0-2. Нет Метрики и целей (линза Б).</strong></p>
+<p><strong>П0-2. Нет Метрики и целей (линза Б).</strong>
+Реклама будет тратить деньги вслепую: не видно, какое объявление дало заявку. Улики:</p>
 <ul>
 <li><code>mc.yandex</code> и <code>ym(</code> на 0 из 55 страниц и в 0 из 11 JS. За весь путь клиента ни одного запроса к mc.yandex.</li>
 <li>UTM и yclid не сохраняются: <code>utm_</code>/<code>yclid</code> в JS 0. Директ не сможет учиться на конверсиях, источник заявки не узнать.</li>
 <li>У 4 из 5 конкурентов Метрика стоит (prokat.club ym 106985934, ideas4rent, art-active24, tent.ru).</li>
 </ul>
-<p><strong>П0-3. YML-фид мёртв (линза Б). Блокер, если старт с товарной кампании.</strong></p>
+<p><strong>П0-3. YML-фид мёртв (линза Б). Блокер, если старт с товарной кампании.</strong>
+Товарные объявления поведут на страницы 404. Улики:</p>
 <ul>
 <li>1 445 offer со старыми URL <code>/nabory/…</code>, <code>/fotozony/…</code> без <code>/katalog/</code>. Совпадений с sitemap 0, по слагу 0.</li>
 <li>Выборка: 39 из 40 URL 404, 20 из 20 картинок 404.</li>
 <li>На домене нет фида: <code>feed.yml</code>, <code>feed.xml</code>, <code>yml.xml</code>, <code>yandex.yml</code>, <code>market.yml</code>, <code>catalog.yml</code> дают 404.</li>
 <li>В sitemap 2 294 карточки каталога: фид надо собрать из них заново.</li>
 </ul>
-<p><strong>П0-4. Коммерческие факторы (линзы В, Д). Контакты и реквизиты до старта, отзывы и кейсы после (P1).</strong></p>
+<p><strong>П0-4. Коммерческие факторы (линзы В, Д). Контакты и реквизиты до старта, отзывы и кейсы после (P1).</strong>
+Клиент не видит адреса, реквизитов и отзывов, Яндекс ранжирует такой сайт ниже. Улики:</p>
 <ul>
 <li><code>/kontakty/</code>: телефон, почта, Telegram, Max, форма. Адреса, часов, карты, реквизитов нет (<code>work/pages/5.html</code>).</li>
-<li>Реквизиты ИП только на <code>/politika/</code>: ИП Мансуров И. Н., ИНН 024504599129, ОГРНИП 321774600534737.</li>
+<li>Реквизиты ИП только на <code>/politika/</code>: ИП, ИНН и ОГРНИП (2021).</li>
 <li>LocalBusiness без <code>address</code> и <code>openingHours</code>, <code>sameAs</code> только домен.</li>
 <li>Отзывов 0 из 56 страниц, <code>/otzyvy/</code> 404, кейсов нет (<code>/keysy/</code> 404), AggregateRating 0.</li>
 <li>Профиль Яндекс Услуг есть (uslugi.yandex.ru/profile/ProkatStolica-3481432, карточка проекта, строка 41), ссылки на него с сайта нет.</li>
