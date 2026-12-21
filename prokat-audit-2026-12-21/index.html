@@ -17,24 +17,23 @@ code,li,p,td{overflow-wrap:anywhere}
 <li>GEO: <code>llms.txt</code> 200 (5 335 байт), robots открыт всем ботам, 251 вопрос в разметке FAQPage на 56 страницах, страница <code>/ceny/</code>.</li>
 <li>Корзина: цена, «Итого от», калькулятор доставки, порог «Аренда от 350 000 ₽» = бесплатная доставка (interactions.js).</li>
 </ul></section>
-<section><h2>Блокеры P0</h2><p><strong>П0-1. Заявка не уходит в компанию (линзы А, Б, Д).</strong>
+<section><h2>Блокеры P0</h2><p><strong>P0-1. Заявка не уходит в компанию (линзы А, Б, Д).</strong>
 Клиент оставил телефон и закрыл окно, а заявка не пришла никому. Улики:</p>
 <ul>
-<li><code>work/js/interactions.js:106</code>: <code>form.onsubmit=e=&gt;{e.preventDefault();const txt=create(true);if(txt)draftPreview(txt)}</code>. Сетевого запроса нет.</li>
-<li><code>interactions.js:85-90</code>: окно «Отправить заявку» с текстом и кнопками Telegram, Max, «Скопировать заявку».</li>
-<li>Telegram получает текст через <code>?text=</code>, Max открывается голой ссылкой без текста (<code>interactions.js:66-80</code>, <code>revision.js:426</code>).</li>
-<li>Замер: после нажатия «Получить скидку 5%» на 390 и 1440 сетевых запросов 0 (<code>full.py</code>, <code>network_after_submit =&gt; []</code>). PNG <code>11-posle-otpravki-390.png</code>.</li>
-<li>Это все 6 вызовов <code>wireForm</code> (<code>#order .quickForm</code>, <code>dialog .quickForm</code>, форма наборов <code>sets43.js</code>). Все 4 <code>fetch</code> в JS только читают данные (venues.json, photos.json, seats). Путь через корзину и «Оформить заказ» тоже дал 0 запросов.</li>
-<li>С Max даже текст теряется. Ж1 в ZADACHI-OT-CLAUDE.md:322 до сих пор <code>[ ]</code>.</li>
+<li>Нажали «Получить скидку 5%» на 390 и 1440: на сервер не ушло ничего, сайт только открыл окно с текстом и кнопками Telegram, Max и «Скопировать заявку» (PNG <code>11-posle-otpravki-390.png</code>).</li>
+<li>Так устроены все 6 форм сайта: корзина, «Оформить заказ», всплывающее окно, наборы. Ни одна не отправляет данные.</li>
+<li>Telegram получает текст заявки, Max открывается пустым: клиенту надо самому вставить текст.</li>
+<li>Ж1 в ZADACHI-OT-CLAUDE.md:322 до сих пор не закрыт.</li>
+<li>Технически: <code>work/js/interactions.js:106</code> (обработчик формы отменяет отправку), окно в <code>interactions.js:85-90</code>, Max в <code>interactions.js:66-80</code>.</li>
 </ul>
-<p><strong>П0-2. Нет Метрики и целей (линза Б).</strong>
+<p><strong>P0-2. Нет Метрики и целей (линза Б).</strong>
 Реклама будет тратить деньги вслепую: не видно, какое объявление дало заявку. Улики:</p>
 <ul>
 <li><code>mc.yandex</code> и <code>ym(</code> на 0 из 55 страниц и в 0 из 11 JS. За весь путь клиента ни одного запроса к mc.yandex.</li>
 <li>UTM и yclid не сохраняются: <code>utm_</code>/<code>yclid</code> в JS 0. Директ не сможет учиться на конверсиях, источник заявки не узнать.</li>
 <li>У 4 из 5 конкурентов Метрика стоит (prokat.club ym 106985934, ideas4rent, art-active24, tent.ru).</li>
 </ul>
-<p><strong>П0-3. YML-фид мёртв (линза Б). Блокер, если старт с товарной кампании.</strong>
+<p><strong>P0-3. YML-фид мёртв (линза Б). Блокер, если старт с товарной кампании.</strong>
 Товарные объявления поведут на страницы 404. Улики:</p>
 <ul>
 <li>1 445 offer со старыми URL <code>/nabory/…</code>, <code>/fotozony/…</code> без <code>/katalog/</code>. Совпадений с sitemap 0, по слагу 0.</li>
@@ -42,7 +41,7 @@ code,li,p,td{overflow-wrap:anywhere}
 <li>На домене нет фида: <code>feed.yml</code>, <code>feed.xml</code>, <code>yml.xml</code>, <code>yandex.yml</code>, <code>market.yml</code>, <code>catalog.yml</code> дают 404.</li>
 <li>В sitemap 2 294 карточки каталога: фид надо собрать из них заново.</li>
 </ul>
-<p><strong>П0-4. Коммерческие факторы (линзы В, Д). Контакты и реквизиты до старта, отзывы и кейсы после (P1).</strong>
+<p><strong>P0-4. Коммерческие факторы (линзы В, Д). Контакты и реквизиты до старта, отзывы и кейсы после (P1).</strong>
 Клиент не видит адреса, реквизитов и отзывов, Яндекс ранжирует такой сайт ниже. Улики:</p>
 <ul>
 <li><code>/kontakty/</code>: телефон, почта, Telegram, Max, форма. Адреса, часов, карты, реквизитов нет (<code>work/pages/5.html</code>).</li>
@@ -55,14 +54,11 @@ code,li,p,td{overflow-wrap:anywhere}
 <li><strong>Согласие на обработку данных отмечено заранее</strong> (<code>checked=true</code>, PNG <code>07-oformit-390.png</code>). Гипотеза: Роскомнадзор считает предзаполненную галку несознательным согласием (152-ФЗ, ст. 9). Снять отметку по умолчанию.</li>
 <li><strong>«Больше 3 000 позиций» и «гарантия лучшей цены» на сайте нет</strong>: 0 на всех 56 страницах и в JS, в превью astra-1212/prokat тоже 0. Это утверждённые офферы (01.12). Формулировки не меняю, нужно поставить. Сначала сверить счёт: в каталоге 2 294 карточки, в llms.txt сумма разделов 2 412.</li>
 <li><strong>«Больше 10 лет» на /o-kompanii/ при ОГРНИП 2021.</strong> Гипотеза: имеется в виду опыт команды. Уточнить формулировку, иначе проверка ИНН клиентом ломает доверие.</li>
-<li><strong>Домен уже в индексе</strong> (robots <code>Allow: /</code>, 2 359 URL в sitemap, <code>index,follow</code>), а блок Д «переезд» помечен отложенным. Решил: оставить открытым, возраст в индексе полезен. Но тогда П0-1 закрыть до любого трафика.</li>
+<li><strong>Домен уже в индексе</strong> (robots <code>Allow: /</code>, 2 359 URL в sitemap, <code>index,follow</code>), а блок Д «переезд» помечен отложенным. Решил: оставить открытым, возраст в индексе полезен. Но тогда P0-1 закрыть до любого трафика.</li>
 <li><strong>Смешанный поиск</strong>: «шатёр» выдаёт товары, раздел, брендинг и площадки «Шатер-Тент, склад» (PNG <code>02-search-1440.png</code>).</li>
 <li><strong>Кнопка чата на 390 закрывает цену в карточке</strong>: в «Фотозона «Звезда»» видно «Итого от 27 00», последний ноль под кнопкой (PNG <code>04-kartochka-390.png</code>). На <code>/ceny/</code> кнопка налезает на карточку раздела рядом с «от 624 000 ₽» (PNG <code>10-ceny-390.png</code>). Нужен нижний отступ под кнопку или сдвиг кнопки над ценой на всех страницах.</li>
 <li><strong>Сломан первый экран <code>/kontakty/</code> на 1440</strong>: заголовок «Контакты «Прокат Столица»» висит на верхней кромке голубой плашки, левая половина плашки пустая (PNG <code>09-kontakty-1440.png</code>).</li>
 <li><strong>Фото не совпадает с товаром</strong>: «Фотозона «Звезда»» показана фото сухого бассейна с шариками, звезды нет (PNG <code>04-kartochka-1440.png</code>). Для Директа это риск жалобы «привезли не то». Сверить фото и названия выборочно по 20 карточкам каждого раздела.</li>
-<li><strong>Хлебные крошки на 390</strong>: на <code>/ceny/</code> видна только «Главная», текущей страницы нет (PNG <code>10-ceny-390.png</code>). Мелочь.</li>
-<li><strong>Тяжёлые разделы</strong>: <code>/katalog/attrakciony/</code> около 2 МБ HTML, fotozony около 1 МБ, kejtering около 0,9 МБ.</li>
-<li><strong>Sitemap без lastmod.</strong></li>
 <li><strong>Приём заявок за рубежом.</strong> Если №1 сделать на Hetzner (Германия), телефоны клиентов первично собираются вне РФ: риск по 152-ФЗ, ст. 18 ч. 5 (гипотеза Fable, подтверждаю логикой закона). Приём ставить на сервер в РФ (Timeweb).</li>
 </ul></section>
 <section><h2>Слепые пятна</h2><ol>
@@ -193,7 +189,7 @@ code,li,p,td{overflow-wrap:anywhere}
 </tbody>
 </table>
 <p>Быстро до 11.01: отступ под кнопку чата на 390, первый экран <code>/kontakty/</code> на 1440, крошки на 390 (1 ч, ChatGPT); сверка фото с названиями товаров (0,5 дня, Claude выборка, ChatGPT замена).</p>
-<p>Вне топа: разделы легче (подгрузка партиями), lastmod в sitemap, пустые alt, мелкие ссылки 23 px на /ceny/.</p>
+<p>Вне топа (P2): разделы легче, подгрузка партиями (<code>/katalog/attrakciony/</code> около 2 МБ HTML, fotozony около 1 МБ, kejtering около 0,9 МБ); lastmod в sitemap; пустые alt; мелкие ссылки 23 px на /ceny/; хлебные крошки на 390 на <code>/ceny/</code> показывают только «Главная» (PNG <code>10-ceny-390.png</code>).</p>
 <p><strong>До 11.01 обязательно:</strong> 1, 2, 3+4, 5, 6, плюс 7 при товарной кампании. <strong>После старта:</strong> 8-15.</p><p><a href="zadachi.html">Задачи для ChatGPT с критериями</a></p></section>
 <section><h2>Снимки: 1440 и 390 рядом</h2><figure class="pair"><figcaption>Главная</figcaption><a href="img/01-glavnaya-para.jpg"><img src="img/01-glavnaya-para.jpg" alt="Главная: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/01-glavnaya-1440.jpg">1440</a> · <a href="img/01-glavnaya-390.jpg">390</a></p></figure><figure class="pair"><figcaption>Карточка товара</figcaption><a href="img/04-kartochka-para.jpg"><img src="img/04-kartochka-para.jpg" alt="Карточка товара: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/04-kartochka-1440.jpg">1440</a> · <a href="img/04-kartochka-390.jpg">390</a></p></figure><figure class="pair"><figcaption>Корзина</figcaption><a href="img/06-korzina-para.jpg"><img src="img/06-korzina-para.jpg" alt="Корзина: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/06-korzina-1440.jpg">1440</a> · <a href="img/06-korzina-390.jpg">390</a></p></figure><figure class="pair"><figcaption>«Оформить заказ»: галка согласия уже отмечена</figcaption><a href="img/07-oformit-para.jpg"><img src="img/07-oformit-para.jpg" alt="«Оформить заказ»: галка согласия уже отмечена: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/07-oformit-1440.jpg">1440</a> · <a href="img/07-oformit-390.jpg">390</a></p></figure><figure class="pair"><figcaption>После «Получить скидку 5%»: окно мессенджеров, запросов на сервер 0</figcaption><a href="img/11-posle-otpravki-para.jpg"><img src="img/11-posle-otpravki-para.jpg" alt="После «Получить скидку 5%»: окно мессенджеров, запросов на сервер 0: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/11-posle-otpravki-1440.jpg">1440</a> · <a href="img/11-posle-otpravki-390.jpg">390</a></p></figure><figure class="pair"><figcaption>Контакты: нет адреса, часов, карты</figcaption><a href="img/09-kontakty-para.jpg"><img src="img/09-kontakty-para.jpg" alt="Контакты: нет адреса, часов, карты: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/09-kontakty-1440.jpg">1440</a> · <a href="img/09-kontakty-390.jpg">390</a></p></figure><figure class="pair"><figcaption>Цены</figcaption><a href="img/10-ceny-para.jpg"><img src="img/10-ceny-para.jpg" alt="Цены: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/10-ceny-1440.jpg">1440</a> · <a href="img/10-ceny-390.jpg">390</a></p></figure><figure class="pair"><figcaption>Каталог</figcaption><a href="img/02-katalog-para.jpg"><img src="img/02-katalog-para.jpg" alt="Каталог: слева 1440, справа 390"></a><p class="meta">Отдельно: <a href="img/02-katalog-1440.jpg">1440</a> · <a href="img/02-katalog-390.jpg">390</a></p></figure></section>
 <section><h2>Опора → где учтено</h2><table>
@@ -295,7 +291,7 @@ code,li,p,td{overflow-wrap:anywhere}
 </ul>
 <p>Вывод: в объявлениях конкуренты продают опыт числом, наличие и скорость КП. Наш оффер «больше 3 000 позиций» и «гарантия лучшей цены» сильнее их текстов, но он должен стоять и на посадочной (пункт 15). arenda-attrakcionov.ru стоит в 3 фразах из 5: главный конкурент в Директе. Объявления Google не снимал. Сырые данные: <code>scratchpad/vyd/data/ads.csv</code> (временные).</p></section>
 <section><h2>Советы моделей</h2><p><strong>GPT-6.3 Astra (sovetnik.sh, 21.12.2026):</strong> «Первые три приоритета верны. Остальной топ требует перестановки. Фид относится к P0 только для кампаний с фидом. Отзывы, кейсы и карта относятся к P1. «3 000 позиций» и гарантия цены требуют доказательств. Проверить: локализацию персональных данных, согласие, доставку заявок, защиту от дублей, учёт реальных звонков. Цель Директа должна фиксировать принятую заявку. Новый порядок: 1 → 8 → 2 → 3 → 4 (если нужен) → 5 → 11 → 10 → 7 → 9 → 14 → 13 → 12 → 15 → 6.»</p>
-<p><strong>Fable (агент fable·medium, 21.12.2026):</strong> «Метрику ставить сегодня, не дожидаясь формы. П0-3 блокер, только если стартовая кампания товарная. П0-4 разбил бы: контакты и реквизиты до старта, отзывы и кейсы после. Пункт 1 шлёт заявку на Hetzner, то есть телефоны уходят за рубеж: риск по 152-ФЗ, приём лучше на Timeweb. Сетевой замер сделан только для «Получить скидку 5%», нет контрольной заявки после починки и ответа, кто разбирает заявки с 11.01. Галку поднять к №1, №7 выше №5 и №6, Max опустить, №3 слить с №2. До 11.01: 1, 8, 2+3, 7, контрольная заявка, плюс 4, если кампания товарная.»</p>
+<p><strong>Fable (агент fable·medium, 21.12.2026):</strong> «Метрику ставить сегодня, не дожидаясь формы. P0-3 блокер, только если стартовая кампания товарная. P0-4 разбил бы: контакты и реквизиты до старта, отзывы и кейсы после. Пункт 1 шлёт заявку на Hetzner, то есть телефоны уходят за рубеж: риск по 152-ФЗ, приём лучше на Timeweb. Сетевой замер сделан только для «Получить скидку 5%», нет контрольной заявки после починки и ответа, кто разбирает заявки с 11.01. Галку поднять к №1, №7 выше №5 и №6, Max опустить, №3 слить с №2. До 11.01: 1, 8, 2+3, 7, контрольная заявка, плюс 4, если кампания товарная.»</p>
 <p><strong>Что учёл:</strong> порядок обоих (галка вторым пунктом, Метрика сразу, контакты до старта, фид при товарной кампании, отзывы после старта, «3 000» последним с проверкой числа), сервер в РФ, защита от дублей, цель «заявка принята», контрольная заявка.
 <strong>Проверил возражение Fable:</strong> все 6 форм идут через <code>wireForm</code> с <code>preventDefault</code>, путь через корзину тоже дал 0 запросов. Улика есть для всех форм.
 <strong>Отклонил:</strong> у Astra Max (№5 старый) выше отзывов. Оставил Max ниже: после №1 заявка дойдёт без мессенджера.</p></section>
