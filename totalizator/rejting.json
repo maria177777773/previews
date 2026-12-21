@@ -1,5 +1,5 @@
 {
- "obnovleno": "2026-12-20T21:20:23Z",
+ "obnovleno": "2026-12-21T09:20:38Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -250,7 +250,9 @@
   "2026-W51-NY": [],
   "2026-W51-OB": [],
   "2026-W52-NY": [],
-  "2026-W52-OB": []
+  "2026-W52-OB": [],
+  "2026-W53-NY": [],
+  "2026-W53-OB": []
  },
  "nedeli": [
   {
@@ -345,10 +347,30 @@
    "id": "2026-W51",
    "mon": "2026-12-14",
    "sun": "2026-12-20",
-   "status": "idet",
+   "status": "bez_dannyh",
    "turi": [
     "2026-W51-NY",
     "2026-W51-OB"
+   ],
+   "tablica": [],
+   "pobediteli": [],
+   "podium": [
+    [],
+    [],
+    []
+   ],
+   "bez_pobeditelya": true,
+   "uslovnyj": false,
+   "promezhutochnyj": false
+  },
+  {
+   "id": "2026-W52",
+   "mon": "2026-12-21",
+   "sun": "2026-12-27",
+   "status": "idet",
+   "turi": [
+    "2026-W52-NY",
+    "2026-W52-OB"
    ],
    "tablica": [],
    "pobediteli": [],
@@ -362,13 +384,13 @@
    "promezhutochnyj": false
   },
   {
-   "id": "2026-W52",
-   "mon": "2026-12-21",
-   "sun": "2026-12-27",
+   "id": "2026-W53",
+   "mon": "2026-12-28",
+   "sun": "2027-01-03",
    "status": "idet",
    "turi": [
-    "2026-W52-NY",
-    "2026-W52-OB"
+    "2026-W53-NY",
+    "2026-W53-OB"
    ],
    "tablica": [],
    "pobediteli": [],
@@ -674,7 +696,7 @@
  },
  "zayavki": [],
  "chislo_stavok": {
-  "2026-W52-NY": 0,
-  "2026-W52-OB": 0
+  "2026-W53-NY": 0,
+  "2026-W53-OB": 0
  }
 }
