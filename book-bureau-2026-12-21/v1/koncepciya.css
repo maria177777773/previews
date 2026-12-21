@@ -68,7 +68,9 @@ html body .fullOptions aside .pill{background:var(--c-sheet)!important;color:var
 
 /* Фото на десктопе в горизонтальной рамке, не выше ширины */
 @media (min-width:901px){
- html body :is(img[src="vstrecha.jpg"],img[src="quai.jpg"],img[src="correspondence.jpg"]){aspect-ratio:3/2!important;height:auto!important;width:100%!important;object-fit:cover;align-self:start}
+ html body :is(img[src="expert.jpg"],img[src="quai.jpg"],img[src="hands.jpg"]){aspect-ratio:3/2!important;height:auto!important;width:100%!important;object-fit:cover;align-self:start}
 }
 /* Стрелка не уходит на отдельную строку */
 html body .pill,html body .offer{text-wrap:balance}
+
+html body #orderButton + small{display:block;margin-top:20px}
