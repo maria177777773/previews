@@ -85,7 +85,7 @@ h1:focus,h2:focus,main:focus{outline:0}
 #top nav a:hover,#top nav button:hover{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
 .narrow{display:none!important}
 .over #top .wide,.menu-on #top .wide,.over #top .narrow,.menu-on #top .narrow{display:none!important}
-.over.scrolled #top{background:linear-gradient(180deg,hsl(var(--h) var(--s) 4%/.96) 62%,transparent)}
+.over.scrolled #top{background:linear-gradient(180deg,hsl(var(--h) var(--s) 4%) 74%,transparent)}
 html{scroll-padding-top:96px}
 main{transition:opacity .25s}
 .menu-on main{opacity:0;visibility:hidden}
@@ -270,12 +270,12 @@ form{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
   .films li{grid-template-columns:1fr auto;padding-block:14px}.films li b{grid-column:1/-1;font-size:24px}
   .lost h1{font-size:15vw}
   #menu{grid-template-columns:1fr;align-content:start;padding-top:92px}
-  #menu .places a{grid-template-columns:1fr auto;width:100%}#menu .places .big{font-size:min(10.6vw,7svh)}
+  #menu .places a{grid-template-columns:3.1em auto;gap:14px}#menu .places .big{font-size:min(10.6vw,7svh)}
   #menu .more{font-size:24px;gap:2px}
 }
 @media (max-width:899px) and (max-height:700px){#sub{display:none}}
 @media (min-width:900px) and (max-height:720px){#sub{display:none}#here{bottom:190px}#line{margin-top:10px}#open{margin-top:14px;min-height:48px}.now{margin-top:14px}}
-@media (max-width:480px){form{grid-template-columns:1fr}.pair{max-width:none}.btn{padding:0 18px}.send .btn{width:100%}}
+@media (max-width:480px){form{grid-template-columns:1fr}.pair{max-width:none}.btn{padding:0 18px}.send .btn,.t-cta .btn,.thanks .btn,.lost .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
