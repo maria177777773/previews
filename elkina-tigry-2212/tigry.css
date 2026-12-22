@@ -60,9 +60,10 @@
 .tgr .tgr-kn:active{box-shadow:none;transform:translateY(3px)}
 .tgr .tgr-kr{background:var(--tgr-kr);box-shadow:inset 0 -7px 0 rgba(0,0,0,.28)}
 .tgr .tgr-kr:hover{background:#b71f13}
-.tgr-start>span{color:var(--tgr-zh);animation:tgr-mig 1.1s steps(1) infinite}
+.tgr-start>span{color:var(--tgr-zh);animation:tgr-puls 1.1s steps(1) infinite}
 .tgr-start:hover>span,.tgr-start:focus-visible>span{animation:none}
 @keyframes tgr-mig{0%,62%{opacity:1}63%,100%{opacity:.25}}
+@keyframes tgr-puls{0%,62%{opacity:1}63%,100%{opacity:.8}}
 .tgr-vitr{position:relative;align-self:stretch;min-height:560px}
 .tgr-tel{position:absolute;top:50%;width:min(50%,292px);height:auto;border:8px solid var(--tgr-ch);border-radius:34px;display:block}
 .tgr-tel1{left:0;transform:translateY(-54%) rotate(-7deg)}
@@ -157,7 +158,7 @@
   .tgr-tel1{transform:rotate(-6deg);left:5%}.tgr-tel2{transform:rotate(6deg);right:5%}
   .tgr-zt{--r:160px;bottom:-4px}
   .tgr-tx{order:3;font-size:17px;line-height:1.4}
-  .tgr-zast .tgr-kns{order:2;width:100%}.tgr .tgr-zast .tgr-kns{margin:6px 0 20px}
+  .tgr-zast .tgr-kns{order:2;width:100%}.tgr .tgr-zast .tgr-kns{margin:10px 0 20px}
   .tgr-kns{gap:10px;width:100%}
   .tgr .tgr-kn{min-height:92px;font-size:18px;padding:8px 6px;gap:7px}.tgr .tgr-kn small{font-size:15px}
   .tgr-pole{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
