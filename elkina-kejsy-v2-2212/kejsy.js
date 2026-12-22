@@ -8,12 +8,15 @@ const sten=$('.kj-sten');
 new IntersectionObserver(e=>sten.classList.toggle('kj-mimo',!e[0].isIntersecting)).observe(sten);
 
 // «Человеки»: нажали роль, человек вышел на сцену
-{const kn=$$('.kj-roli button'),lyudi=$$('.kj-lyudi img'),st=$('.kj-status');
+{const kn=$$('.kj-roli button'),scena=$('.kj-lyudi'),lyudi=$$('img',scena),st=$('.kj-status');
 const ris=()=>{const n=kn.filter(b=>b.getAttribute('aria-pressed')==='true').length;
-  kn.forEach((b,i)=>lyudi[i].classList.toggle('kj-tut',b.getAttribute('aria-pressed')==='true'));
+  lyudi.forEach(m=>m.classList.toggle('kj-tut',kn[m.dataset.r].getAttribute('aria-pressed')==='true'));
   st.textContent=n===6?'Вся команда собрана одной заявкой':n?`В заявке ${n} из 6, позовите остальных`:'Заявка пустая, выберите, кто нужен';};
 const nazh=i=>{kn[i].setAttribute('aria-pressed',String(kn[i].getAttribute('aria-pressed')!=='true'));ris();};
-kn.forEach((b,i)=>b.onclick=()=>nazh(i));lyudi.forEach((m,i)=>m.onclick=()=>nazh(i));ris();}
+kn.forEach((b,i)=>b.onclick=()=>nazh(i));
+// рамки вырезок перекрываются, поэтому человека ищем по месту нажатия: x в точках исходного снимка
+scena.onclick=e=>{const m=e.target.closest('img');if(!m)return;const r=m.getBoundingClientRect(),c=getComputedStyle(m),x=+c.getPropertyValue('--x')+(e.clientX-r.left)/r.width*c.getPropertyValue('--w');
+  nazh([285,470,650,835,1010].filter(g=>x>g).length);};ris();}
 
 // «Тендер-Печь»: 44 секунды проходят за три, черновик вылетает из печи
 {const p=$('.kj-pech'),b=$('.kj-ispech'),tik=$('.kj-tik'),st=$('.kj-pst');

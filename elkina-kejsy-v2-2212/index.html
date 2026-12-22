@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="raboty.css">
-<link rel="stylesheet" href="kejsy.css?v=5">
+<link rel="stylesheet" href="kejsy.css?v=9">
 </head>
 <body>
 <canvas id="fon" aria-hidden="true"></canvas>
@@ -36,7 +36,7 @@
   <div class="kj-scena">
     <div class="kj-shapka"><h2 id="kj-z2"><img src="img/logo-cheloveki.svg" width="1030" height="230" alt="Человеки"></h2>
     <p class="kj-vv">Хостес, промоутеры и&nbsp;ведущие одной заявкой.&nbsp;Соберите свою команду.</p></div>
-    <div class="kj-lyudi" aria-hidden="true"><img src="img/p1.webp" width="200" height="343" alt="" draggable="false"><img src="img/p2.webp" width="185" height="343" alt="" draggable="false"><img src="img/p3.webp" width="175" height="343" alt="" draggable="false"><img src="img/p4.webp" width="210" height="343" alt="" draggable="false"><img src="img/p5.webp" width="190" height="343" alt="" draggable="false"><img src="img/p6.webp" width="238" height="343" alt="" draggable="false"></div>
+    <div class="kj-lyudi" aria-hidden="true"><div class="kj-ryad"><img src="img/p1.webp" width="440" height="628" alt="" draggable="false" data-r="0" style="--x:65;--w:220.0"><img src="img/p2.webp" width="478" height="582" alt="" draggable="false" data-r="1" style="--x:233.5;--w:239.0"><img src="img/p3.webp" width="691" height="609" alt="" draggable="false" data-r="2" style="--x:410.5;--w:345.5"></div><div class="kj-ryad kj-ryad2"><img src="img/p3.webp" width="691" height="609" alt="" draggable="false" data-r="2" style="--x:410.5;--w:345.5" class="kj-dub"><img src="img/p4.webp" width="418" height="625" alt="" draggable="false" data-r="3" style="--x:623.5;--w:209.0"><img src="img/p5.webp" width="589" height="606" alt="" draggable="false" data-r="4" style="--x:783.5;--w:294.5"><img src="img/p6.webp" width="816" height="625" alt="" draggable="false" data-r="5" style="--x:846.5;--w:408.0"></div></div>
     <p class="kj-status" role="status"></p>
     <div class="kj-roli" role="group" aria-label="Кого позвать"><button type="button" aria-pressed="true">Хостес</button><button type="button" aria-pressed="false">Промоутер</button><button type="button" aria-pressed="false">Хелпер</button><button type="button" aria-pressed="true">Аниматор</button><button type="button" aria-pressed="false">Фотограф</button><button type="button" aria-pressed="true">Ведущий</button></div>
   </div>
@@ -67,14 +67,14 @@
     <h3 class="kj-zp">Презентация</h3>
     <div class="kj-prez kj-stopka" id="prez-chel">
 <div class="kj-koloda" data-ui-snimok tabindex="0" role="group" aria-roledescription="презентация" aria-label="Презентация «Человеки». Листается стрелками, мышью или пальцем">
-<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="1 из 8" data-t="Обложка: Дед Мороз, промо и официант"><img src="img/ch-oblozhka.webp" width="1500" height="870" alt="Обложка презентации «Человеки»: вырезанные фигуры Деда Мороза, промоутера и официанта" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Обложка: Дед Мороз, промо и официант</p></div>
+<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="1 из 8" data-t="Вся команда одной заявкой"><img src="img/ch-oblozhka.webp" width="1500" height="825" alt="Обложка презентации «Человеки»: вырезанные фигуры Деда Мороза, промоутера и официанта" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Вся команда одной заявкой</p></div>
 <div class="kj-sl kj-t kj-t4" role="group" aria-roledescription="слайд" aria-label="2 из 8" data-t="Четыре шага одной заявки"><ol><li><b>Заявка</b><span>дата, место и&nbsp;роли</span></li><li><b>Запрос</b><span>уходит исполнителям</span></li><li><b>Подтверждение</b><span>человек выходит на&nbsp;смену</span></li><li><b>Оценка</b><span>менеджер ставит после смены</span></li></ol></div>
-<div class="kj-sl kj-t kj-t1" role="group" aria-roledescription="слайд" aria-label="3 из 8" data-t="Подтверждение за сутки до смены"><p class="kj-ogr">24&nbsp;часа</p><p class="kj-slv">За сутки до смены человек подтверждает, что&nbsp;выйдет.</p><img src="img/p1.webp" width="200" height="343" alt="" draggable="false" loading="lazy" decoding="async"></div>
-<div class="kj-sl kj-t kj-t2" role="group" aria-roledescription="слайд" aria-label="4 из 8" data-t="Резерв и замены"><p class="kj-ogr">Один отказался, другой уже готов</p><p class="kj-slv">На&nbsp;случай отказа есть запасные люди.</p><div class="kj-troe"><img src="img/p1.webp" width="200" height="343" alt="" draggable="false" loading="lazy" decoding="async"><img src="img/p6.webp" width="238" height="343" alt="" draggable="false" loading="lazy" decoding="async"></div></div>
-<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="5 из 8" data-t="Чек смены: кто заказан и сколько человек"><img src="img/ch-chek.webp" width="1500" height="840" alt="Плакат «Человеки» в виде чека смены" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Чек смены: кто заказан и сколько человек</p></div>
-<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="6 из 8" data-t="Пропуска: имя, роль и оценка"><img src="img/ch-propuska.webp" width="1500" height="840" alt="Пропуска на розовых шнурках: Денис, Лиза, Макс и Ира" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Пропуска: имя, роль и оценка</p></div>
-<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="7 из 8" data-t="Стиль: дуотон на чёрном"><img src="img/ch-duoton.webp" width="1500" height="840" alt="Плакат «Человеки»: розовые фигуры на чёрном" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Стиль: дуотон на чёрном</p></div>
-<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="8 из 8" data-t="Стиль: стикеры с репликами"><img src="img/ch-stikery.webp" width="1500" height="840" alt="Плакат «Человеки»: фигуры-стикеры с репликами" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Стиль: стикеры с репликами</p></div>
+<div class="kj-sl kj-t kj-t1" role="group" aria-roledescription="слайд" aria-label="3 из 8" data-t="Подтверждение за сутки до смены"><p class="kj-ogr">24&nbsp;часа</p><p class="kj-slv">За сутки до смены человек подтверждает, что&nbsp;выйдет.</p><img src="img/para-1.webp" width="807" height="628" alt="" draggable="false" loading="lazy" decoding="async"></div>
+<div class="kj-sl kj-t kj-t2" role="group" aria-roledescription="слайд" aria-label="4 из 8" data-t="Резерв и замены"><p class="kj-ogr">Один отказался, другой уже готов</p><p class="kj-slv">На&nbsp;случай отказа есть запасные люди.</p><div class="kj-troe"><img src="img/p5.webp" width="589" height="606" alt="" draggable="false" loading="lazy" decoding="async"><img src="img/p6.webp" width="816" height="625" alt="" draggable="false" loading="lazy" decoding="async"></div></div>
+<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="5 из 8" data-t="Чек смены: кто заказан и&nbsp;сколько человек"><img src="img/ch-chek.webp" width="1500" height="840" alt="Плакат «Человеки» в виде чека смены" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Чек смены: кто заказан и&nbsp;сколько человек</p></div>
+<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="6 из 8" data-t="На&nbsp;пропуске имя, роль и&nbsp;оценка"><img src="img/ch-propuska.webp" width="1500" height="840" alt="Пропуска на розовых шнурках: Денис, Лиза, Макс и Ира" draggable="false" loading="lazy" decoding="async"><p class="kj-na">На&nbsp;пропуске имя, роль и&nbsp;оценка</p></div>
+<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="7 из 8" data-t="Фирменный плакат: розовое на&nbsp;чёрном"><img src="img/ch-duoton.webp" width="1500" height="840" alt="Плакат «Человеки»: розовые фигуры на чёрном" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Фирменный плакат: розовое на&nbsp;чёрном</p></div>
+<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="8 из 8" data-t="Фигуры-стикеры с&nbsp;репликами"><img src="img/ch-stikery.webp" width="1500" height="840" alt="Плакат «Человеки»: фигуры-стикеры с репликами" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Фигуры-стикеры с&nbsp;репликами</p></div>
 </div>
 <div class="kj-nizk"><p class="kj-podp" aria-live="polite"></p><div class="kj-listat"><span class="kj-nom"></span><button type="button" data-l="-1" aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button type="button" data-l="1" aria-label="Следующий слайд"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div></div>
 </div>
@@ -84,17 +84,17 @@
 <section class="kj-sc kj-tend" id="tender" aria-labelledby="kj-z3">
   <div class="kj-tv"><h2 id="kj-z3">«Тендер-Печь»</h2><p class="kj-vv">Программа читает тендерное задание и&nbsp;собирает черновик сметы. Менеджер проверяет и&nbsp;дополняет.</p></div>
   <div class="kj-pech" data-s="0">
-    <div class="kj-pechka"><img src="img/pech.webp" width="500" height="720" alt="Белая изразцовая печь с огнём" draggable="false"></div>
+    <div class="kj-pechka"><img src="img/pech.webp" width="1264" height="848" alt="Изразцовая печь с огнём, вокруг неё царевна и менеджеры" draggable="false"></div>
     <div class="kj-stol">
       <div class="kj-do"><p class="kj-ogr">1-7&nbsp;дней</p><p class="kj-slv">ждали смету от&nbsp;менеджеров</p></div>
       <p class="kj-tik" aria-hidden="true">0:00</p>
-      <div class="kj-list"><picture><source media="(max-width:900px)" srcset="img/t-list-m.webp"><img src="img/t-ekran.webp" width="1600" height="1000" alt="Черновик сметы в программе, учебные данные" draggable="false" loading="lazy" decoding="async"></picture></div>
+      <div class="kj-list"><picture><source media="(max-width:900px)" srcset="img/t-list-m.webp"><img src="img/t-list.webp" width="1300" height="1066" alt="Черновик сметы «Праздник в парке»: позиции, количество и цены" draggable="false" loading="lazy" decoding="async"></picture></div>
       <img class="kj-kot kj-kot1" src="img/kot-spit.webp" width="586" height="285" alt=""><img class="kj-kot kj-kot2" src="img/kot-sidit.webp" width="386" height="455" alt="">
     </div>
     <div class="kj-pk2"><button type="button" class="kj-kn kj-ispech">Испечь смету</button><p role="status" class="kj-pst">Нажмите, и&nbsp;печь соберёт черновик.</p></div>
   </div>
   <div class="kj-dva">
-    <div><h3>Было</h3><p>Менеджеры отдавали смету через 1-7&nbsp;дней.</p></div>
+    <div><h3>Было</h3><p>Тендерный отдел ждал смету от&nbsp;менеджеров.</p></div>
     <div><h3>Стало</h3><p>Смета для тендера готова за&nbsp;15&nbsp;минут.</p></div>
   </div>
   <div class="rb kj-rb"><div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/multik-tender-pech.mp4" data-dl="139.8">
@@ -113,16 +113,16 @@
   <div class="kj-pk"><h3>Мультик «Тендер-Печь»</h3><p>О&nbsp;том, как печь помогла тендерному отделу.</p></div>
   <div class="kj-krup" data-ui-snimok>
     <figure><img src="img/t-krup1.webp" width="978" height="978" alt="Обсуждение рядом со сметой" draggable="false" loading="lazy" decoding="async"><figcaption><h4>Обсуждение в&nbsp;смете</h4><p>У&nbsp;комментария видно, кто его оставил.</p></figcaption></figure>
-    <figure><img src="img/t-krup2.webp" width="834" height="834" alt="Подсвеченная новая цена" draggable="false" loading="lazy" decoding="async"><figcaption><h4>Изменённые цены видны</h4><p>Новая цена подсвечена, прежнюю можно вернуть.</p></figcaption></figure>
+    <figure><img src="img/t-krup2.webp" width="1000" height="1000" alt="Подсвеченная новая цена, под ней прежняя" draggable="false" loading="lazy" decoding="async"><figcaption><h4>Изменённые цены видны</h4><p>Новая цена подсвечена, прежнюю можно вернуть.</p></figcaption></figure>
   </div>
   <ul class="kj-spis"><li><h4>До 80% сметы</h4><p>Собрано ещё до&nbsp;менеджера.</p></li><li><h4>Откат версии</h4><p>К&nbsp;любой прошлой версии сметы можно вернуться.</p></li><li><h4>Личные кабинеты</h4><p>У&nbsp;каждого сотрудника свой вход.</p></li></ul>
   <h3 class="kj-zp">Презентация</h3>
   <div class="kj-prez kj-lenta" id="prez-tend">
 <div class="kj-koloda" data-ui-snimok tabindex="0" role="group" aria-roledescription="презентация" aria-label="Презентация «Тендер-Печь». Листается стрелками, мышью или пальцем">
-<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="1 из 6" data-t="Обложка: печь летит над городом"><img src="img/t-oblozhka.webp" width="1440" height="900" alt="Обложка презентации «Тендер-Печь»: царевна и кот летят на печи" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Обложка: печь летит над городом</p></div>
+<div class="kj-sl kj-foto" role="group" aria-roledescription="слайд" aria-label="1 из 6" data-t="Печь собирает смету"><img src="img/t-oblozhka.webp" width="1440" height="900" alt="Обложка презентации «Тендер-Печь»: царевна и кот летят на печи" draggable="false" loading="lazy" decoding="async"><p class="kj-na">Печь собирает смету</p></div>
 <div class="kj-sl kj-t kj-kadr" role="group" aria-roledescription="слайд" aria-label="2 из 6" data-t="Как было"><img src="img/t-bylo.webp" width="1280" height="720" alt="Кадр мультика: царевна в отделе, где все ждут смету" draggable="false" loading="lazy" decoding="async"><div><p class="kj-ogr">1-7&nbsp;дней</p><p class="kj-slv">столько ждали смету от&nbsp;менеджеров</p></div></div>
 <div class="kj-sl kj-t kj-t3" role="group" aria-roledescription="слайд" aria-label="3 из 6" data-t="Черновик собирает печь"><p class="kj-ogr">44&nbsp;секунды</p><p class="kj-slv">и&nbsp;черновик сметы готов. Это медиана по&nbsp;26&nbsp;тендерам.</p><img src="img/kot-sidit.webp" width="386" height="455" alt="" draggable="false" loading="lazy" decoding="async"></div>
-<div class="kj-sl kj-foto kj-sv" role="group" aria-roledescription="слайд" aria-label="4 из 6" data-t="Экран программы на учебных данных"><picture><source media="(max-width:900px)" srcset="img/t-list-m.webp"><img src="img/t-ekran.webp" width="1600" height="1000" alt="Экран «Тендер-Печи»: смета на учебных данных" draggable="false" loading="lazy" decoding="async"></picture><p class="kj-na">Экран программы на учебных данных</p></div>
+<div class="kj-sl kj-foto kj-sv" role="group" aria-roledescription="слайд" aria-label="4 из 6" data-t="Пример сметы в программе"><picture><source media="(max-width:900px)" srcset="img/t-slide-m.webp"><img src="img/t-ekran.webp" width="1600" height="1000" alt="Экран «Тендер-Печи»: смета «Праздник в парке»" draggable="false" loading="lazy" decoding="async"></picture><p class="kj-na">Пример сметы в программе</p></div>
 <div class="kj-sl kj-t kj-t3 kj-t5" role="group" aria-roledescription="слайд" aria-label="5 из 6" data-t="До 80% сметы готово до менеджера"><p class="kj-ogr">до&nbsp;80%</p><p class="kj-slv">сметы собрано ещё до&nbsp;менеджера</p><img src="img/kot-spit.webp" width="586" height="285" alt="" draggable="false" loading="lazy" decoding="async"></div>
 <div class="kj-sl kj-t kj-kadr" role="group" aria-roledescription="слайд" aria-label="6 из 6" data-t="Как стало"><img src="img/t-final.webp" width="1280" height="720" alt="Кадр мультика: печь с гирляндой, вокруг танцуют" draggable="false" loading="lazy" decoding="async"><div><p class="kj-ogr">15&nbsp;минут</p><p class="kj-slv">и&nbsp;смета для тендера готова</p></div></div>
 </div>
@@ -134,7 +134,7 @@
   <div class="kj-hrt"><h2 id="kj-z4">HR-панель</h2><p class="kj-vv">Вакансия, отклики и&nbsp;расписание встреч в&nbsp;одной панели поверх hh.ru. ИИ&nbsp;готовит вакансию и&nbsp;оценивает отклики, кандидат сам выбирает время встречи.</p>
   <a class="kj-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/">Открыть демо</a></div>
   <div class="kj-vkl" role="group" aria-label="Экраны панели"><button type="button" aria-pressed="true">Вакансия</button><button type="button" aria-pressed="false">Отклики</button><button type="button" aria-pressed="false">Встречи</button></div>
-  <div class="kj-ekr" data-ui-snimok><picture><source media="(max-width:700px)" srcset="img/hr-1-m.webp"><img src="img/hr-1.webp" width="1440" height="900" alt="Экран «Кого ищем?»: новая вакансия" draggable="false" loading="lazy" decoding="async"></picture><picture hidden><source media="(max-width:700px)" srcset="img/hr-2-m.webp"><img src="img/hr-2.webp" width="1440" height="900" alt="Экран откликов на учебных данных" draggable="false" loading="lazy" decoding="async"></picture><picture hidden><source media="(max-width:700px)" srcset="img/hr-3-m.webp"><img src="img/hr-3.webp" width="1440" height="900" alt="Расписание встреч на учебных данных" draggable="false" loading="lazy" decoding="async"></picture></div>
+  <div class="kj-ekr" data-ui-snimok><picture><source media="(max-width:700px)" srcset="img/hr-1-m.webp"><img src="img/hr-1.webp" width="1440" height="900" alt="Экран «Кого ищем?»: новая вакансия" draggable="false" loading="lazy" decoding="async"></picture><picture hidden><source media="(max-width:700px)" srcset="img/hr-2-m.webp"><img src="img/hr-2.webp" width="1440" height="900" alt="Экран «Отклики»: кандидаты и их статусы" draggable="false" loading="lazy" decoding="async"></picture><picture hidden><source media="(max-width:700px)" srcset="img/hr-3-m.webp"><img src="img/hr-3.webp" width="1440" height="900" alt="Экран «Расписание»: встречи с кандидатами" draggable="false" loading="lazy" decoding="async"></picture></div>
 </section>
 
 <section class="kj-sc kj-tigr" id="tigry" aria-labelledby="kj-z5">
@@ -144,12 +144,12 @@
 </section>
 
 <section class="kj-sc kj-bot" id="boty" aria-labelledby="kj-z6">
-  <h2 id="kj-z6">Боты</h2><p class="kj-vv">Собирают документы и&nbsp;принимают заявки прямо в&nbsp;мессенджере. На&nbsp;экранах учебные данные.</p>
-  <ul class="kj-chaty" data-ui-snimok tabindex="0" aria-label="Четыре бота"><li><img src="img/bot-kp.webp" width="780" height="1688" alt="Диалог с ботом предложений" draggable="false" loading="lazy" decoding="async"><h3>Предложения</h3><p>Заявка одной фразой, на&nbsp;выходе PDF.</p></li><li><img src="img/bot-dogovor.webp" width="780" height="1688" alt="Диалог с ботом договоров" draggable="false" loading="lazy" decoding="async"><h3>Договоры и&nbsp;счета</h3><p>Готовы за&nbsp;3-5&nbsp;минут диалога.</p></li><li><img src="img/bot-smeta.webp" width="780" height="1688" alt="Диалог с ботом смет" draggable="false" loading="lazy" decoding="async"><h3>Сметы корпоративов</h3><p>Услуги галочками, на&nbsp;выходе PDF и&nbsp;Excel.</p></li><li><img src="img/bot-zayavki.webp" width="780" height="1688" alt="Диалог с ботом заявок" draggable="false" loading="lazy" decoding="async"><h3>Заявки</h3><p>Из&nbsp;Telegram, Max и&nbsp;Авито приходят одинаковой карточкой.</p></li></ul>
+  <h2 id="kj-z6">Боты</h2><p class="kj-vv">Собирают документы и&nbsp;принимают заявки прямо в&nbsp;мессенджере.</p>
+  <ul class="kj-chaty" data-ui-snimok tabindex="0" aria-label="Четыре бота"><li><img src="img/bot-kp.webp" width="600" height="1340" alt="Диалог с ботом предложений" draggable="false" loading="lazy" decoding="async"><h3>Предложения</h3><p>Заявка одной фразой, на&nbsp;выходе PDF.</p></li><li><img src="img/bot-dogovor.webp" width="600" height="1340" alt="Диалог с ботом договоров" draggable="false" loading="lazy" decoding="async"><h3>Договоры и&nbsp;счета</h3><p>Готовы за&nbsp;3-5&nbsp;минут диалога.</p></li><li><img src="img/bot-smeta.webp" width="600" height="1340" alt="Диалог с ботом смет" draggable="false" loading="lazy" decoding="async"><h3>Сметы корпоративов</h3><p>Услуги галочками, на&nbsp;выходе PDF и&nbsp;Excel.</p></li><li><img src="img/bot-zayavki.webp" width="600" height="1340" alt="Диалог с ботом заявок" draggable="false" loading="lazy" decoding="async"><h3>Заявки</h3><p>Из&nbsp;Telegram, Max и&nbsp;Авито приходят одинаковой карточкой.</p></li></ul>
 </section>
 </main>
 <script src="fon.js" defer></script>
 <script src="raboty.js" defer></script>
-<script src="kejsy.js?v=5" defer></script>
+<script src="kejsy.js?v=6" defer></script>
 </body>
 </html>
