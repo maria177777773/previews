@@ -69,7 +69,7 @@
 .dlg-zag{font-size:clamp(38px,4.4vw,72px)}
 .dlg-foto{position:relative;flex:1;min-height:0;perspective:1200px;container-type:size}
 .dlg .dlg-foto{margin-top:clamp(20px,3svh,40px)}
-.dlg-foto i{position:absolute;inset:23cqh 0 0;border-radius:36px;background:radial-gradient(90% 80% at 80% 10%,#58b7ff,transparent 70%),radial-gradient(90% 90% at 10% 100%,#8a3cf5,transparent 70%),#2f49f5;box-shadow:0 34px 80px rgba(8,4,60,.42);transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg));transition:transform .5s ease-out}
+.dlg-foto i{position:absolute;inset:auto 0 0;height:calc(min(90cqh,112cqw)*.84);border-radius:36px;background:radial-gradient(90% 80% at 80% 10%,#58b7ff,transparent 70%),radial-gradient(90% 90% at 10% 100%,#8a3cf5,transparent 70%),#2f49f5;box-shadow:0 34px 80px rgba(8,4,60,.42);transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg));transition:transform .5s ease-out}
 .dlg-foto span{position:absolute;inset:0;clip-path:inset(-20% 0 0 0 round 0 0 36px 36px);transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg));transition:transform .5s ease-out}
 .dlg-foto img{position:absolute;left:50%;bottom:0;width:min(90cqh,112cqw);max-width:none;height:auto;aspect-ratio:1;transform:translateX(calc(-50% + var(--dlg-mx,0)*10px));transition:transform .5s ease-out}
 .dlg-p{display:flex;flex-direction:column;min-height:0;gap:22px}
@@ -119,7 +119,7 @@
   .dlg-l{flex:none;flex-direction:row;align-items:center;gap:16px}
   .dlg-zag{order:2;font-size:clamp(30px,8.6vw,54px);flex:1}
   .dlg .dlg-foto{flex:none;width:136px;height:156px;margin:0}
-  .dlg-foto i{border-radius:24px;inset:26cqh 0 0;box-shadow:0 14px 30px rgba(8,4,60,.42)}.dlg-foto img{width:88cqh}.dlg-foto span{clip-path:inset(-20% 0 0 0 round 0 0 24px 24px)}
+  .dlg-foto i{border-radius:24px;inset:26cqh 0 0;height:auto;box-shadow:0 14px 30px rgba(8,4,60,.42)}.dlg-foto img{width:88cqh}.dlg-foto span{clip-path:inset(-20% 0 0 0 round 0 0 24px 24px)}
   .dlg-p{gap:16px}
   .dlg-log{flex:none;max-height:var(--dlg-lh,none)}
   .dlg-lenta{gap:12px}.dlg-lenta p{font-size:clamp(20px,5.5vw,28px)}.dlg .dlg-lenta .dlg-primer{font-size:17px}

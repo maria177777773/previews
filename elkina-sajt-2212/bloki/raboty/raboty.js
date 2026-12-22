@@ -54,7 +54,7 @@ document.querySelectorAll('.rb-tri,.rb-ekrany').forEach(l=>{
 // HR-панель, живой первый экран. Рисунок лент, движение и шесть цветов перенесены дословно
 // из ai-ceh-hr/Demo.html, строки 98-150 и 244-273. Наше только: размеры от блока, остановка за экраном.
 document.querySelectorAll('.rb-hr').forEach(form=>{
- const q=n=>form.querySelector('[data-h='+n+']'),canvas=form.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+ const q=n=>form.querySelector('[data-h='+n+']'),canvas=form.querySelector('canvas'),ctx=canvas.getContext('2d');
  const query=q('pole'),box=query.parentNode,sozdat=q('sozdat'),dalshe=q('dalshe'),nad=q('nad'),zag=q('zag'),cveta=form.querySelector('.rb-hr-cveta');
  const pokoj=matchMedia('(prefers-reduced-motion: reduce)');
  let busy=0,boost=0,mouse=0,last=0,prev=0,buffer,W,H,L,R,cy,phase=0,raf=0,vidno=false,timer=0;

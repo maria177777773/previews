@@ -15,7 +15,7 @@ const KAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 17 .8-3.8L13.
 const pauza=ms=>O.zhdu(tiho.matches?0:ms),uzk=()=>innerWidth<=900;
 let shag=0,prav=null,zanyat=true,otv=[],repl=[],pan=[],chto=null,nom,sv,sg,stoit=true;
 const dvig=(...a)=>stoit?Promise.resolve():O.dvig(...a);
-const snimok=n=>{const g=new Image(560,315);g.alt='';g.src=`${BAZA}img/${n}.webp`;return g;};
+const snimok=n=>{const g=new Image(560,315);g.alt='';g.dataset.uiSnimok='';g.src=`${BAZA}img/${n}.webp`;return g;};
 
 /* четыре пульта собираются один раз и хранят введённое */
 function sobrat(){

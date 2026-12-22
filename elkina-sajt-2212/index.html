@@ -13,13 +13,16 @@
 <link rel="stylesheet" href="bloki/ekran/ekran.css?v=bcbb7d">
 <link rel="stylesheet" href="bloki/che/che.css?v=5ab789">
 <link rel="stylesheet" href="bloki/raboty/raboty.css?v=de7110">
-<link rel="stylesheet" href="bloki/dialog/dialog.css?v=52722b">
+<link rel="stylesheet" href="bloki/dialog/dialog.css?v=ba4805">
 <link rel="stylesheet" href="bloki/polet/polet.css?v=f85dce">
 <link rel="stylesheet" href="bloki/brending/brending.css?v=5113b6">
 <link rel="stylesheet" href="bloki/tigry/tigry.css?v=21c635">
 <link rel="stylesheet" href="bloki/obo-mne/obo-mne.css?v=278c0b">
 <link rel="stylesheet" href="bloki/papka/papka.css?v=e800ba">
-<style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */</style>
+<style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */
+/* стыки: воздух между соседними блоками, как у остальных */
+#klub-che{margin-top:clamp(48px,6vw,96px)}#dialog{margin-top:clamp(40px,5vw,84px)}
+#polet{margin-top:clamp(72px,6vw,96px)}</style>
 </head>
 <body>
 <canvas id="fon" aria-hidden="true"></canvas>
@@ -209,7 +212,7 @@
   </div>
 </section>
 
-<section class="br" id="brending" data-img="bloki/brending/img/" aria-labelledby="br-z">
+<section class="br" id="brending" data-ui-snimok data-img="bloki/brending/img/" aria-labelledby="br-z">
   <div class="br-zag">
     <h2 id="br-z">Примерьте свой бренд</h2>
     <p>Пишите прямо поверх больших букв или загрузите логотип. Цвет, узор и&nbsp;изделие меняются сразу.</p>
@@ -400,12 +403,12 @@
 <script src="bloki/polet/fon-obshchij.js?v=ce643f" defer></script>
 <script src="bloki/formy-obshee.js?v=93e4eb" defer></script>
 <script src="bloki/che/che.js?v=3d16a3" defer></script>
-<script src="bloki/raboty/raboty.js?v=4c88b0" defer></script>
-<script src="bloki/dialog/dialog.js?v=dd5649" defer></script>
+<script src="bloki/raboty/raboty.js?v=5275ca" defer></script>
+<script src="bloki/dialog/dialog.js?v=ffc18a" defer></script>
 <script src="bloki/polet/polet.js?v=279c38" defer></script>
 <script src="bloki/brending/brending.js?v=cd7872" defer></script>
 <script src="bloki/tigry/tigry.js?v=dc2da8" defer></script>
 <script src="bloki/obo-mne/obo-mne.js?v=262f9e" defer></script>
-<script src="bloki/papka/papka.js?v=9448a5" defer></script>
+<script src="bloki/papka/papka.js?v=69d946" defer></script>
 </body>
 </html>

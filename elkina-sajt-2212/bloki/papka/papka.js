@@ -16,7 +16,7 @@ const ZAP=8,shirok=()=>innerWidth>1100,vidna=()=>{const r=S.getBoundingClientRec
 function karta(r,i){
   const l=el('label','karta'+(i===ZAP?' zapiska':'')),inp=el('input'),lico=el('span','lico');
   inp.type='checkbox';inp.name='chto';inp.value=r.s;
-  if(r.img){const im=new Image(720,405);im.alt='';im.draggable=false;im.onerror=()=>{im.remove();l.classList.add('pap-bezfoto');zamer();pusk();};im.src=r.gost?r.img:`${BAZA}img/${r.img}.webp`;lico.append(im);}
+  if(r.img){const im=new Image(720,405);im.alt='';im.dataset.uiSnimok='';im.draggable=false;im.onerror=()=>{im.remove();l.classList.add('pap-bezfoto');zamer();pusk();};im.src=r.gost?r.img:`${BAZA}img/${r.img}.webp`;lico.append(im);}
   else if(r.gost)l.classList.add('pap-bezfoto');
   lico.append(el('b','',r.n));l.append(inp,lico);stol.append(l);
   const k={i,r,l,inp,cur:{x:0,y:0,rx:0,ry:0,rz:0,s:1,o:1},an:null,tyanu:false,w:0,h:0};slushat(k);return k;
