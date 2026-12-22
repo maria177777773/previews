@@ -51,7 +51,7 @@ mir.append(kn);sc.append(mir);
 const schet=$('.che-schet'),chtec=$('.che-chtec');
 let W=0,H=0,s=0,hod=null,intro=null,otkryta=false;
 const mer=()=>{W=stL.offsetParent?parseFloat(getComputedStyle(tP).width):0;H=kn.offsetHeight;};
-const podpis=govorit=>{const n=KN.length;schet.textContent=(s+1)+' / '+n;
+const podpis=govorit=>{const n=KN.length;schet.textContent=(intro?1:s+1)+' / '+n;
  kn.style.setProperty('--che-op',(3+7*(1-s/n)).toFixed(1)+'px');kn.style.setProperty('--che-ol',(3+7*s/n).toFixed(1)+'px');
  if(govorit){const k=KN[s];chtec.textContent=(odna.matches?'Страница ':'Разворот ')+(s+1)+' из '+n+'. '+[...new Set([imya(k.l),imya(k.r)])].filter(Boolean).join('. ');}};
 // страницу, которая уже лежит на месте, не пересоздаём: иначе слой мигает пустым
@@ -65,7 +65,7 @@ let staryj=[];const ubrat=()=>{staryj.forEach(e=>e.remove());staryj=[];},pozzhe=
 // ---- лист, который гнётся ----
 const naklon=(u,p)=>Math.PI*gl(p*1.42-.42*(1-u));// край листа идёт первым, корешок догоняет
 const sdelat=(sa,sb)=>{const N=odna.matches?12:16,w=W/N,L=el('div','che-list'),pl=[];L.setAttribute('aria-hidden','true');
- for(let i=0;i<N;i++){const zap=i<N-1?.7:0,q=el('div','che-pl'),f=el('div','che-gr'),z=el('div','che-gr che-gr-z'),fu=el('u'),zu=el('u');
+ for(let i=0;i<N;i++){const zap=i<N-1?1.6:0,q=el('div','che-pl'),f=el('div','che-gr'),z=el('div','che-gr che-gr-z'),fu=el('u'),zu=el('u');
   q.style.width=w+zap+'px';
   const a=list(KN[sa].r,'prav'),b=list(KN[sb].l,'lev');a.style.left=-i*w+'px';b.style.left=-(W-(i+1)*w-zap)+'px';
   f.append(a,fu);z.append(b,zu);q.append(f,z);L.append(q);pl.push({q,fu,zu});}
@@ -112,8 +112,9 @@ const prervat=()=>{const i=intro;if(!i)return;intro=null;cancelAnimationFrame(i.
 const srazu=plavno=>{const z=S.querySelectorAll('.che-krysh,.che-tolsh');plavno?pozzhe(...z):z.forEach(e=>e.remove());for(const e of[doskL,doskP,obL,obP,stL,stP])e.classList.remove('che-net');
  otkryta=true;doskL.style.opacity='';polozh(...POKOJ);S.classList.add('che-gotov','che-mesto');pokaz();podpis();zaranee(s);};
 const vylet=async()=>{const ya=intro={anim:0};
- s=mod(-2);zaranee(s);zaranee(0);
- await Promise.race([Promise.all([gruz('b1'),...['l','r'].flatMap(k=>fajly(KN[s][k]).map(gruz)),...STENA.map(x=>gruz(x[0]))]),zhdu(3500)]);
+ // для полёта нужна только обложка, остальное догружается, пока книга летит
+ s=mod(-2);const obl=gruz('b1'),nutro=Promise.all([...['l','r'].flatMap(k=>fajly(KN[s][k]).map(gruz)),...STENA.map(x=>gruz(x[0]))]);zaranee(s);zaranee(0);
+ await Promise.race([obl,zhdu(3500)]);
  if(intro!==ya)return;mer();pokaz();
  const{kr,to}=sobratZakrytuyu();kn.append(to,kr);for(const e of[doskL,doskP,obL,obP,stL])e.classList.add('che-net');stP.classList.remove('che-net');
  const kadry=(ms,f)=>new Promise(r=>{const t0=performance.now(),g=t=>{if(intro!==ya)return;const q=ogr((t-t0)/ms,0,1);f(q);if(q<1)ya.anim=requestAnimationFrame(g);else r();};ya.anim=requestAnimationFrame(g);});
@@ -123,8 +124,10 @@ const vylet=async()=>{const ya=intro={anim:0};
  await kadry(odna.matches?1300:1500,q=>{const e=1-(1-q)**3,k=Math.sin(Math.PI*gl((q-.35)/.65));
   kn.style.opacity=ogr(q*8,0,1);polozh((1-e)*vv*.42,(1-e)*H*.75-k*H*.03,-2600*(1-e)+k*(odna.matches?60:190),5+(1-e)*52,-400*(1-e)-14*k,(1-e)*-34,1);});
  if(intro!==ya)return;
+ await Promise.race([nutro,zhdu(2500)]);if(intro!==ya)return;
  // 2. обложка открывается, из книги разлетаются плакаты
- S.classList.add('che-vylet');doskL.classList.remove('che-net');doskL.style.opacity=0;
+ S.classList.add('che-vylet');setTimeout(()=>S.classList.remove('che-vylet'),2800);// иначе поворот экрана запустит разлёт заново
+ doskL.classList.remove('che-net');doskL.style.opacity=0;
  await kadry(odna.matches?850:1000,q=>{const e=q<.5?4*q**3:1-(2-2*q)**3/2;polozh(0,0,70*Math.sin(Math.PI*q),5+9*Math.sin(Math.PI*q),0,0,1-e);
   kr.style.transform=`translateZ(3px) rotateY(${-180*e}deg)`;});
  if(intro!==ya)return;
@@ -164,7 +167,7 @@ sc.addEventListener('pointerleave',()=>{if(tyan)return;mx=my=0;if(!mid)mid=reque
 // ---- запуск ----
 KN=sobrat();mer();for(const e of[doskL,doskP,obL,obP,stL,stP])e.classList.add('che-net');podpis();
 const plak=()=>mir.querySelectorAll('.che-plakat').forEach((e,i)=>{if(!e.firstChild)e.append(kart(e.dataset.i));e.style.setProperty('--d',(.18+i*.09)+'s');});
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();plak();gruz('b1');zaranee(0);zaranee(mod(-2));}},{rootMargin:'900px 0px'}).observe(sc);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();gruz('b1');plak();zaranee(0);zaranee(mod(-2));}},{rootMargin:'900px 0px'}).observe(sc);
 new IntersectionObserver(e=>{vidno=e[0].isIntersecting&&e[0].intersectionRatio>=.45;if(vidno&&!otkryta&&!intro){if(tiho.matches)srazu();else vylet();}},{threshold:[0,.45,.6]}).observe(sc);
 odna.addEventListener('change',()=>{if(intro)prervat();dosrochno();KN=sobrat();s=0;if(otkryta){pokaz();zaranee(0);polozh(...POKOJ);}podpis();});
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=W;mer();if(Math.abs(w-W)>.5){if(intro)prervat();dosrochno();}},120);});
