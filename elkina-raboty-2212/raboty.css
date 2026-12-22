@@ -171,6 +171,7 @@
   .rb-chasy{min-width:0;font-size:14px}
 }
 @media (max-width:600px){
+  .rb-shiroko{display:none}
   .rb-tender figure .rb-ten>picture>img{aspect-ratio:5/6}
   .rb-hr{height:600px}.rb-hr-pole{width:65%;height:64px}.rb-hr .rb-hr-pole input{font-size:20px;padding:0 16px}
   .rb-hr-titul{top:10%}.rb-hr-dela{top:62%;gap:15px}.rb .rb-hr-kn{min-height:52px}
