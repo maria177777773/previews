@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: сайты, боты и ИИ-инструменты</title>
+<meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты: от разбора задачи до запуска.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<main>
+<section class="hero" id="hero" aria-label="Мария Элькина">
+  <div class="scena" id="scena" aria-hidden="true">
+    <div class="fr fr-sajt" style="--g:.45"><div class="kart sajt">
+      <img class="s-menu" src="img/s-menu.webp" width="645" height="62" alt="">
+      <img class="s-zag" src="img/s-zag.webp" width="613" height="220" alt="">
+      <img class="s-kn" src="img/s-kn.webp" width="558" height="67" alt="">
+      <img class="s-pr s-bolid" src="img/s-bolid.webp" width="620" height="355" alt="">
+      <img class="s-pr s-fud" src="img/s-fud.webp" width="620" height="464" alt="" loading="lazy">
+    </div></div>
+    <div class="fr fr-klub" style="--g:.3"><div class="kart"><img src="img/s-plakat.webp" width="900" height="382" alt=""></div></div>
+  </div>
+  <div class="portret">
+    <picture><source media="(max-width:900px)" srcset="img/maria-m.webp"><img src="img/maria.webp" width="1200" height="1200" alt="Мария Элькина" fetchpriority="high"></picture>
+    <i class="svet" aria-hidden="true"></i>
+  </div>
+  <div class="scena" aria-hidden="true">
+    <div class="fr fr-vor" style="--g:1.25"><div class="kart vor">
+      <p>Воронка кандидатов</p>
+      <ul id="vor">
+        <li style="--d:1;--c:#5b7bd5"><span>Откликнулись</span><b>655</b></li>
+        <li style="--d:.476;--c:#f3cf5b"><span>Позвали</span><b>312</b></li>
+        <li style="--d:.226;--c:#fbcf0a"><span>Записались</span><b>148</b></li>
+        <li style="--d:.154;--c:#e0b400"><span>Пришли на встречу</span><b>101</b></li>
+      </ul>
+    </div></div>
+    <div class="fr fr-chat" style="--g:1.1"><div class="kart chat">
+      <header><b>Бот КП</b><small id="stat">бот</small></header>
+      <div class="chat-o"><div class="chat-l" id="chat">
+        <p class="ya">КП на Кулинарный баттл, 100 чел</p>
+        <p class="b">Логистика 20К, ок?</p>
+        <p class="ya">ок</p>
+        <p class="b">Персональная скидка?</p>
+        <p class="ya">Пропустить</p>
+        <p class="b fajl"><i>PDF</i><span>КП Кулинарный баттл.pdf</span><strong>ИТОГО: 352 000 руб.</strong></p>
+      </div></div>
+    </div></div>
+  </div>
+  <div class="slova">
+    <h1>Мария <span>Элькина</span></h1>
+    <p>Разрабатываю сайты, ботов и&nbsp;<span class="nb">ИИ-инструменты</span></p>
+    <div class="knopki">
+      <a class="kn kn-svet" href="#raboty">Смотреть работы</a>
+      <a class="kn kn-steklo" href="#napisat">Написать</a>
+    </div>
+  </div>
+</section>
+
+<section class="stroka" id="raboty" aria-labelledby="h-raboty">
+  <h2 class="tolko-chtec" id="h-raboty">Направления и работы</h2>
+  <div class="lenta lenta-slova" data-skorost="-38"><ul>
+    <li>Сайты</li><li>Боты</li><li>ИИ-инструменты</li><li>Сметы и документы</li><li>Игры</li><li>Панели</li><li>Автоматизация</li>
+  </ul></div>
+  <div class="lenta lenta-raboty" data-skorost="34" tabindex="0" role="group" aria-label="Снимки работ"><ul id="snimki"></ul></div>
+  <button class="pauza" id="pauza" type="button" aria-pressed="false">Остановить ленту</button>
+</section>
+
+<section class="obo" id="obo-mne" aria-labelledby="h-obo">
+  <div class="obo-verh">
+    <h2 id="h-obo">Обо мне</h2>
+    <div class="obo-tekst">
+      <p class="krupno">Больше 10&nbsp;лет автоматизирую бизнес-процессы. Сама веду задачу от&nbsp;разбора до&nbsp;запуска: дизайн, код, размещение и&nbsp;правки.</p>
+      <p>Начинаю с&nbsp;задачи: кто будет пользоваться, что&nbsp;сейчас делается руками и&nbsp;какой результат нужен. Потом показываю рабочий вариант по&nbsp;ссылке: вы смотрите его с&nbsp;телефона и&nbsp;компьютера и&nbsp;говорите, что&nbsp;поправить.</p>
+    </div>
+  </div>
+
+  <article class="umeyu">
+    <div class="umeyu-t"><h3>Сайты</h3><p>Сайты компаний, каталоги с&nbsp;заявкой, страницы экспертов. Делаю структуру, дизайн и&nbsp;код, потом размещаю.</p></div>
+    <figure><img data-ui-snimok src="img/k-katalist.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Первый экран сайта агентства «Каталист»"><figcaption><b>«Каталист»</b>Сайт ивент-агентства: каталог программ с&nbsp;ценами и&nbsp;чат-помощник на&nbsp;150&nbsp;страницах</figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-cheloveki.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Обложка в стиле «Человеки»"><figcaption><b>«Человеки»</b>Стиль и&nbsp;платформа для подбора персонала на&nbsp;мероприятия</figcaption></figure>
+  </article>
+
+  <article class="umeyu umeyu-shir">
+    <figure><picture><source media="(max-width:900px)" srcset="img/l-plakat.webp" width="880" height="495"><img data-ui-snimok src="img/k-klub.webp" width="1760" height="700" loading="lazy" decoding="async" alt="Плакат «Читай как Чегевара» и экраны приложения книжного клуба"></picture></figure>
+    <div class="umeyu-t"><h3>Книжный клуб Че</h3><p>Приложение, в&nbsp;котором команда читает деловые книги: голосование за&nbsp;книгу, вызовы недели, награды и&nbsp;свой стиль из&nbsp;плакатов. <a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener">Открыть приложение</a></p></div>
+  </article>
+
+  <article class="umeyu">
+    <div class="umeyu-t"><h3>Боты</h3><p>Принимают заявки, считают сметы, собирают договоры и&nbsp;счета. Менеджер отвечает на&nbsp;вопросы бота и&nbsp;получает готовый файл.</p></div>
+    <figure><img data-ui-snimok src="img/k-kp-bot.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Диалог с ботом: скидка, готовый PDF и итог"><figcaption><b>Коммерческие предложения</b>Короткий диалог, расчёт по&nbsp;прайсу и&nbsp;PDF для клиента</figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-dogovor-bot.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Бот распознал реквизиты и просит проверить"><figcaption><b>Договоры и&nbsp;счета</b>Бот читает реквизиты, договор и&nbsp;счёт готовы за&nbsp;3-5 минут диалога</figcaption></figure>
+  </article>
+
+  <article class="umeyu">
+    <div class="umeyu-t"><h3>ИИ и&nbsp;автоматизация</h3><p>ИИ разбирает документы, отклики и&nbsp;звонки и&nbsp;готовит первый вариант. Последнее слово за&nbsp;вами.</p></div>
+    <figure><img data-ui-snimok src="img/k-hr-panel.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Воронка кандидатов в панели подбора"><figcaption><b>Панель подбора</b>Воронка кандидатов, оценка откликов и&nbsp;запись на&nbsp;интервью <a href="https://maria177777773.github.io/previews/elkina-hr-demo-2212/" target="_blank" rel="noopener">Открыть демо</a></figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-smeta.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Готовое предложение со сметой корпоратива"><figcaption><b>Сметы корпоративов</b>Правки голосом, на&nbsp;выходе PDF для клиента и&nbsp;таблица Excel с&nbsp;формулами</figcaption></figure>
+  </article>
+
+  <article class="umeyu">
+    <div class="umeyu-t"><h3>Игры и <span class="nb">микро-инструменты</span></h3><p>Игры для команд, тесты, калькуляторы и&nbsp;дневники. Открываются по&nbsp;ссылке в&nbsp;браузере, ставить ничего не&nbsp;нужно.</p></div>
+    <figure><img data-ui-snimok src="img/k-golodnye-tigry-3.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Экран игрового дневника питания"><figcaption><b>Голодные тигры</b>Игровой дневник питания: фразу о&nbsp;еде разбирает ИИ <a href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener">Открыть игру</a></figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-kognitivnyy-profil-2.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Список заданий когнитивного теста"><figcaption><b>Когнитивный профиль</b>Онлайн-тест из&nbsp;10 разделов, результат сразу в&nbsp;браузере <a href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Открыть тест</a></figcaption></figure>
+  </article>
+</section>
+
+<section class="napisat" id="napisat" aria-labelledby="h-nap">
+  <h2 id="h-nap">Расскажите, что сейчас делается руками</h2>
+  <p>Техническое задание не&nbsp;нужно. Напишите мне в&nbsp;чат площадки, где открыли эту страницу: пары предложений хватит, чтобы начать.</p>
+</section>
+</main>
+<script src="raboty.js" defer></script>
+<script src="fon.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
