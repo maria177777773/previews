@@ -18,6 +18,9 @@
 .v4 .k4:hover .lico{transform:scale(1.035)}
 .v4 .k4 img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
 .v4 .k4 b{flex:1;display:flex;align-items:center;padding:0 22px;font-weight:520;font-size:clamp(20px,1.75vw,27px);line-height:1.1;letter-spacing:-.02em;text-align:left}
+/* переписка с ботом: крупнее и от верхней строки, чтобы строки не резались пополам */
+.v4 .k4 img[src*=dogovor]{flex:none;width:112%;max-width:none;margin-bottom:-6.75%;object-position:0 0}
+.v4 .k4 img[src*=dogovor]+b{position:relative;background:#fff}
 .v4 .k4.zap .lico{background:#ffe27a}
 .v4 .k4.zap b{font-size:calc(var(--w,400px)*.145);line-height:1;letter-spacing:-.045em;padding:0 0 0 16%}
 .v4 .k4:focus-visible{outline:none}.v4 .k4:focus-visible .lico{outline:4px solid #fff;outline-offset:5px}

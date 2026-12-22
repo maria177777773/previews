@@ -14,17 +14,21 @@ const K=RAB.map((r,i)=>{
 });
 
 /* где что лежит: координаты считаем от стола */
-const SHIR=[[.15,.23,-5],[.49,.19,4],[.84,.25,-3],[.14,.75,4],[.435,.70,-4],[.72,.76,3],[.935,.70,7]];
+// широкий стол: доля ширины, ряд (0 верхний, 1 нижний, 2 записка между ними), сдвиг в px, поворот
+const SHIR=[[.16,0,12,-4],[.5,0,2,3],[.84,0,16,-3],[.16,1,4,3],[.5,1,14,-3],[.84,1,2,3],[.36,2,0,-5]];
 const UZK=[[.25,0,-3],[.75,0,2.5],[.25,1,2.5],[.75,1,-3],[.25,2,-2],[.75,2,3],[.5,3,-2]];
 let G={};
 function zamer(){
   if(faza==='stol'&&innerWidth>1100)F.style.setProperty('--st',($('.v3-t',F).offsetHeight+22)+'px');
   const W=stol.clientWidth,uzk=innerWidth<=640,shir=innerWidth>1100;
   if(faza==='stol'){
-    let kw=uzk?W*.485:Math.min(W*.325,340);
+    let kw=uzk?W*.47:Math.min(W*.305,340);
     if(shir)kw=Math.min(kw,(stol.clientHeight/2-40)*16/9);
-    F.style.setProperty('--kw',Math.round(kw)+'px');F.style.setProperty('--zw',Math.round(uzk?W*.52:kw*.66)+'px');
-    if(!shir){const h=K[0].l.offsetHeight;F.style.setProperty('--sh',Math.round(uzk?h*3+82:h*2+70)+'px');}
+    F.style.setProperty('--kw',Math.round(kw)+'px');
+    if(!shir){const h=K[0].l.offsetHeight;F.style.setProperty('--sh',Math.round(uzk?h*3+118:h*2+130)+'px');}
+    // записка квадратная, если между рядами хватает места, иначе в одну строку
+    const mesto=stol.clientHeight-K[0].l.offsetHeight*2-56,kv=!uzk&&mesto>=125;
+    K[6].l.classList.toggle('plosk',!kv);F.style.setProperty('--zw',Math.round(uzk?W*.52:kv?Math.min(kw*.66,mesto/.92):190)+'px');
   }
   for(const k of K){k.w=k.l.offsetWidth;k.h=k.l.offsetHeight;}
   const s=stol.getBoundingClientRect(),p=papka.getBoundingClientRect();
@@ -33,8 +37,8 @@ function zamer(){
 const vPapke=()=>K.filter(k=>k.inp.checked);
 function cel(k){
   if(faza==='stol'&&!k.inp.checked){
-    const[a,b,r]=(G.uzk?UZK:SHIR)[k.i],h0=K[0].h;
-    const x=a*G.W-k.w/2,y=G.uzk?(b<3?b*(h0+4)+(k.i%2?9:0):3*(h0+4)+9):b*G.H-k.h/2;
+    const h0=K[0].h;let a,b,r,d=0;if(G.uzk)[a,b,r]=UZK[k.i];else[a,b,d,r]=SHIR[k.i];
+    const x=a*G.W-k.w/2,y=G.uzk?(b<3?b*(h0+18)+(k.i%2?7:0):3*(h0+18)+10):b===0?d:b===1?G.H-k.h-d:(G.H-k.h)/2;
     return{x:Math.max(-6,Math.min(x,G.W-k.w+6)),y,rx:0,ry:0,rz:r,s:1,o:1};
   }
   const v=vPapke(),n=v.length,j=v.indexOf(k),c=j-(n-1)/2;

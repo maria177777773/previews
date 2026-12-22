@@ -13,11 +13,16 @@
 .v3 .karta .lico{display:block;border-radius:inherit;overflow:hidden;background:#fff;color:#140c56;box-shadow:0 24px 44px rgba(8,4,60,.4),0 3px 9px rgba(8,4,60,.25);transition:box-shadow .3s}
 .v3 .karta:hover .lico{box-shadow:0 34px 60px rgba(8,4,60,.52),0 4px 10px rgba(8,4,60,.28)}
 .v3 .karta img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
+/* переписка с ботом: крупнее и от верхней строки, чтобы строки не резались пополам */
+.v3 .karta img[src*=dogovor]{width:112%;max-width:none;margin-bottom:-6.75%;object-position:0 0}
+.v3 .karta img[src*=dogovor]+b{position:relative;background:#fff}
 .v3 .karta b{display:block;font-weight:520;font-size:19px;line-height:1.2;padding:11px 15px 13px;letter-spacing:-.01em;white-space:nowrap}
 .v3 .karta:has(input:focus-visible) .lico{outline:4px solid #fff;outline-offset:4px}
 .v3 .zapiska{width:var(--zw,150px)}
 .v3 .zapiska .lico{background:#ffe27a;aspect-ratio:1/.92;display:grid;align-content:center;border-radius:6px 6px 26px 6px}
 .v3 .zapiska b{white-space:normal;font-size:23px;line-height:1.1;padding:14px 16px}
+.v3 .zapiska.plosk .lico{aspect-ratio:auto;height:64px;border-radius:5px 5px 20px 5px}
+.v3 .zapiska.plosk b{white-space:nowrap}
 
 .v3 .papka{position:absolute;right:0;bottom:0;width:var(--pw)}
 .v3 .zad{position:absolute;inset:-64px 0 0;z-index:1;border-radius:0 26px 30px 30px;background:var(--kont);color:#140c56;box-shadow:0 40px 80px rgba(8,4,60,.45)}
@@ -30,6 +35,7 @@
 .v3 .sv .osh,.v3 .sg .osh{padding-top:6px}
 .v3 .pole,.v3 .sv-p{height:60px}
 .v3 .kn{width:100%}
+.v3 .pered .kn{margin-top:8px}
 
 /* успех: папка перевернулась, на обороте ответ */
 .v3 .papka.krut{transform-style:preserve-3d;z-index:2}
@@ -61,7 +67,8 @@
   .v3 .vvod{margin-top:10px}
   .v3 .karta{border-radius:14px}
   .v3 .karta img{aspect-ratio:2/1}
-  .v3 .karta b{font-size:16.5px;padding:8px 12px 9px}
+  .v3 .karta img[src*=dogovor]{width:100%;margin-bottom:0}
+  .v3 .karta b{font-size:16px;padding:8px 12px 9px}
   .v3 .zapiska .lico{aspect-ratio:auto;height:64px;border-radius:5px 5px 20px 5px}
   .v3 .zapiska b{font-size:20px;padding:8px 18px;white-space:nowrap}
   .v3 .papka{margin-inline:-6px}
