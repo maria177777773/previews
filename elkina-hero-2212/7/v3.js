@@ -12,7 +12,9 @@ const stvorka=c=>{const n=el('div','v3-st '+c),f=el('div','f'),s=el('i','svet');
 const znaki=fetch('img/v3-znaki.svg').then(r=>r.text()).then(t=>{const d=el('div');d.hidden=true;d.style.display='none';d.innerHTML=t;scena.prepend(d);}).catch(()=>{});
 
 // Че
-const che=stvorka('che'),lico=sloj('lico',znak('che','0 0 1092 1400')),z1=sloj('z1',znak('che1','0 0 4726 1031')),z2=sloj('z2',znak('che2','0 0 4206 810'));
+// исходный снимок обрезан по плечу: продолжаю силуэт до низа створки
+const plecho=znak('che','0 0 1092 1400'),pl=document.createElementNS(NS,'path');pl.setAttribute('d','M3 928C-80 950-170 1000-215 1110-250 1200-268 1300-276 1400L3 1400Z');pl.setAttribute('fill','#111');plecho.prepend(pl);
+const che=stvorka('che'),lico=sloj('lico',plecho),z1=sloj('z1',znak('che1','0 0 4726 1031')),z2=sloj('z2',znak('che2','0 0 4206 810'));
 che.n.append(z1,z2,lico);
 // фон, круг, блик на лице
 const CVET=[['#d4ff3a','#ff2e88'],['#ffe600','#ff3b1f'],['#38e1ff','#ffe600'],['#ffffff','#ff2a1a']];
@@ -35,12 +37,12 @@ const ryad=(st,znak0)=>{const n=el('div','v3-ryad'),t=el('i','v3-ten'),sh=el('di
 
 const razmer=(W,H,m)=>{
   const R=hero.getBoundingClientRect();mob=m;scena.querySelectorAll('.v3-ryad').forEach(x=>x.remove());akt=-1;
-  if(!m){const u=Math.min(W/100,H/62.5);P=u;VYS=31.4;ryady=[ryad(ST,-1)];const r=ryady[0];r.sum=91;r.dol=[21.6,22.6,25,21.8];r.d=17;
-    Object.assign(r.n.style,{left:(W-91*u)/2+'px',top:Math.max(27.6*u,H-(VYS+3.4)*u)+'px',width:91*u+'px',height:VYS*u+'px'});
+  if(!m){const u=Math.min(W/100,H/62.5);P=u;VYS=31.4;ryady=[ryad(ST,-1)];const r=ryady[0];r.sum=88.5;r.dol=[21,22,24.3,21.2];r.d=17;
+    Object.assign(r.n.style,{left:(W-88.5*u)/2+'px',top:Math.max(27.4*u,H-(VYS+3.4)*u)+'px',width:88.5*u+'px',height:VYS*u+'px'});
   }else{const y=document.querySelector('.knopki').getBoundingClientRect().bottom-R.top,zaz=Math.max(12,W*.035);
-    const sum=26.2;P=W/2/sum*1.055;const h=Math.min((H-y-zaz*2.6-14)/2,31*P);VYS=h/P;
+    const sum=26.2;P=W/2/sum*1.055;const h=Math.min((H-y-zaz*3.2-14)/2,31*P);VYS=h/P;
     ryady=[ryad([che,chel],1),ryad([hr,boty],1)];ryady.forEach((r,i)=>{r.sum=2*sum;r.dol=i?[27.4,25]:[25.6,26.8];r.d=11;
-      Object.assign(r.n.style,{left:(W-2*sum*P)/2+'px',top:y+zaz*1.3+i*(h+zaz)+'px',width:2*sum*P+'px',height:h+'px'});});}
+      Object.assign(r.n.style,{left:(W-2*sum*P)/2+'px',top:y+zaz*1.9+i*(h+zaz)+'px',width:2*sum*P+'px',height:h+'px'});});}
   ql=m?Math.min(1,(VYS-12.6)/15.7):1;qp=m?Math.min(1,(VYS-9.4)/17.5):1; // низкий экран: фигуры меньше, чтобы не заходили на надписи
   scena.style.setProperty('--p',P+'px');
   for(const r of ryady){r.X=r.dol.slice();r.D=r.d;r.sh.parentNode.style.perspective=(mob?62:100)*P+'px';
@@ -74,7 +76,7 @@ const IM=['АС','ДВ','МК','ЕЛ','ИТ','ОН','ПР','СГ','ЛБ','ВЖ',
 const lyudi=(t,rost)=>{const g=x2=c2.getContext('2d'),w=c2.width,h=c2.height,niz=h*(1-(mob?3:4)/VYS),e=w/30;g.clearRect(0,0,w,h);g.textAlign='center';g.textBaseline='middle';
   const n=mob?9:14;for(let i=0;i<n;i++){const kr=(t*.00011+i/n)%1,s=.2+kr*.8,do_=[.45,.66,1.2,.5,.42,.8,.62][i%7];if(s>rost*1.02)continue;
     const f=ugol(i%3,s,t)+.12,z=Math.sin(f),uh=Math.max(0,(s-do_)/.13);if(uh>=1||s>.97)continue;
-    const x=(os(s)+rad(s)*Math.cos(f))*w+uh*uh*w*.2,y=s*niz,r=e*mix(1.5,.85,s)*mix(.82,1.08,(z+1)/2)*(1-uh*.3),a=Math.min(1,(s-.2)/.06)*(1-uh)*Math.min(1,(.97-s)/.06)*mix(.55,1,(z+1)/2)*Math.max(0,Math.min(1,(x-r-mix(17.8,10.6,s)*w/hr.w)/e));if(a<=0)continue;
+    const x=(os(s)+rad(s)*Math.cos(f))*w+uh*uh*w*.2,y=s*niz,r=e*mix(1.5,.85,s)*mix(.82,1.08,(z+1)/2)*(1-uh*.3),a=Math.min(1,(s-.2)/.06)*(1-uh)*Math.min(1,(.97-s)/.06)*mix(.55,1,(z+1)/2)*Math.min(1,Math.max(0,(y-r-6.6*e)/e))*Math.min(1,Math.max(0,(x-r-mix(20.5,11.5,s)*w/hr.w)/e));if(a<=0)continue;
     g.globalAlpha=a;g.shadowColor='rgba(50,40,120,.3)';g.shadowBlur=e*.9;g.shadowOffsetY=e*.3;g.fillStyle='#fff';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.shadowColor='transparent';
     g.fillStyle='#1c2440';g.font=`600 ${r*.86}px Geologica,sans-serif`;g.fillText(IM[i],x,y+r*.05);}
   g.globalAlpha=1;};
@@ -99,6 +101,8 @@ const kadr=(t,d,k)=>{
     const zs=T.map(p=>p[1]),zc=(Math.min(...zs)+Math.max(...zs))/2+(mob?1.5:0),pers=mob?62:100,oy=.36,ox=.5+k.x*.13;
     r.n.style.perspectiveOrigin=`${ox*100}% ${(oy+k.y*.16)*100}%`;
     r.kraya=T.map(([x,z])=>(ox*r.sum+(x-ox*r.sum)/(1-(z-zc)/pers))*P);
+    // раскрытая ширма всегда с равными полями слева и справа
+    r.n.style.transform=`translateX(${(r.sum*P-r.kraya[0]-r.kraya[r.st.length])/2*vyh(otr(t,1300,2100))}px)`;
     r.st.forEach((s,i)=>{const[x,z]=T[i],ug=-s.zn*s.a;s.n.style.width=s.w*P+'px';s.n.style.transform=`translate3d(${x*P}px,0,${(z-zc)*P}px) rotateY(${ug}rad)`;
       s.s.style.opacity=(s.zn>0?.5:.16)*Math.min(1,Math.sin(s.a)*1.35)*(s.zn>0?1-k.x*.5:1+k.x*.35);s.n.classList.toggle('vn',s.zn>0);});
     r.t.style.transform=`scaleX(${Math.max(.04,x/r.sum)})`;r.t.style.transformOrigin='0 50%';
@@ -109,17 +113,17 @@ const kadr=(t,d,k)=>{
   // Че: лицо поднимается, цвета плаката сменяются кругом
   {const e=poyav(620,1500),n=naz[0];srez(lico,(1-e)*24,0);Z(lico,.9+n*1.6,`translate(${k.x*.5*P}px,${(1-e)*24*P}px) scale(${ql*(1+n*.1)})`);const uz=Math.min(1,(che.w-2.2)/22.4);Z(z1,.5+n*.8,`scale(${uz})`);Z(z2,.8+n*1.2,`rotate(${-1.6*vyh(otr(t,1300,1900))}deg) scale(${uz})`);
    const per=3600,tt=Math.max(0,t-3000),c=Math.floor(tt/per)%4,q=t<3000?0:vhvyh(otr(tt%per,per-900,per)),A=CVET[c],B=CVET[(c+1)%4],w=che.w*P,cx=w-(mob?7.6:9.9)*P,cy=(VYS-(mob?7.6*ql:10))*P,r0=(mob?7.8*ql:10.4)*P*e*(1+n*.12),R=r0+(Math.hypot(w,VYS*P)*1.05-r0)*q,rn=r0*otr(q,.55,1);
-   const kr=`circle at ${cx}px ${cy}px`;che.f.style.background=q>0?`radial-gradient(${kr},${B[1]} ${rn}px,${B[0]} ${rn+1}px,${B[0]} ${R}px,${A[0]} ${R+1}px)`:`radial-gradient(${kr},${A[1]} ${r0}px,${A[0]} ${r0+1}px)`;
+   const kr=`circle at ${cx}px ${cy}px`;che.f.style.background=e<.02?A[0]:q>0?`radial-gradient(${kr},${B[1]} ${rn}px,${B[0]} ${rn+1}px,${B[0]} ${R}px,${A[0]} ${R+1}px)`:`radial-gradient(${kr},${A[1]} ${r0}px,${A[0]} ${r0+1}px)`;
    // пока новый фон растёт от круга, внутри него уже новая схема
    const S=q>.5?B:A;lico.style.cssText+=`;--mid:#111;--ink:#111;--hi:${S[0]}`;z2.style.fill=S[0];}
   // «Человеки»: выезжают по одному, под курсором расступаются
   {const n=naz[1],a=poyav(700,1500),b=poyav(860,1660),c=poyav(1000,1800);srez(l1,(1-a)*26,4);srez(l3,(1-b)*22,3.6);srez(l2,(1-c)*22,3.6);
-   Z(l1,.4+n*.6,`translate(${k.x*.4*P}px,${(1-a)*26*P}px) scale(${qp*(1+n*.08)})`);Z(l3,1+n*1.2,`translate(${k.x*.8*P}px,${(1-b)*22*P}px) rotate(${-2-n*3}deg) scale(${qp})`);Z(l2,1.3+n*1.6,`translate(${k.x*1*P}px,${(1-c)*22*P}px) rotate(${1.5+n*3+Math.sin(t/420)*1.2*c}deg) scale(${qp})`);Z(podp,1.8+n*1.4);Z(slovo,.6+n);}
+   Z(l1,.4+n*.6,`translate(${k.x*.4*P}px,${(1-a)*26*P}px) scale(${qp*(1+n*.08)})`);Z(l3,.55+n*.7,`translate(${k.x*.8*P}px,${(1-b)*22*P}px) rotate(${-2-n*3}deg) scale(${qp})`);Z(l2,.7+n*.9,`translate(${k.x*1*P}px,${(1-c)*22*P}px) rotate(${1.5+n*3+Math.sin(t/420)*1.2*c}deg) scale(${qp})`);Z(podp,.8+n);Z(slovo,.6+n);}
   // HR
   {const rost=vhvyh(otr(t,700,2300)),n=naz[2];lenty(t*(1)+0,rost,k);lyudi(t,rost);Z(zg,.5+n,`scale(${Math.min(1,(hr.w-2.8)/24.7)})`);Z(pole,1+n*1.6);
    ETAPY.forEach((x,i)=>{const q=otr(t,900+i*230,1650+i*230+100);x.b.textContent=Math.round(x.n*vyh(q));x.e.style.opacity=Math.min(1,otr(t,500,900));Z(x.e,.6+n*1.2);});}
   // боты
-  {const n=naz[3];chatF(t);zb.style.opacity=okno.style.opacity=otr(t,560,820);Z(zb,.6+n*.8);Z(okno,1.1+n*1.8);}
+  {const n=naz[3];chatF(t);zb.style.opacity=okno.style.opacity=otr(t,560,820);Z(zb,.6+n*.8);Z(okno,.7+n*1.5);}
 };
 HERO.start({zhdat:[l1,l2,l3,{decode:()=>znaki}],razmer,kadr});
 })();
