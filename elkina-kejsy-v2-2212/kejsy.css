@@ -188,6 +188,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 }
 @media(max-width:900px){
 .kj .kj-obl{flex-direction:column}
+.kj .kj-obl picture{display:contents}
 .kj-obl-t{order:-1;padding:7cqw 7cqw 6cqw}
 .kj .kj-obl-h{font-weight:600;font-size:6cqw}
 .kj .kj-obl-m{margin-top:3cqw;font-weight:600;font-size:8.6cqw;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
@@ -204,7 +205,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-shapka{grid-template-columns:1fr;gap:18px;padding-inline:4px}
 /* на телефоне команда стоит в два ряда: каждый ряд это окно в 640 точек снимка во всю ширину блока, срезы только по его краю */
 .kj-lyudi{width:calc(100% + 32px);margin-inline:-16px;max-width:none;aspect-ratio:auto}
-.kj-ryad{display:block;position:relative;overflow:hidden;overflow:clip;aspect-ratio:640/326;--o:40}.kj-ryad2{--o:618;aspect-ratio:640/336;background:#ff78b8}
+.kj-ryad{display:block;position:relative;overflow:hidden;overflow:clip;aspect-ratio:640/326;--o:40}.kj-ryad2{--o:618;aspect-ratio:640/336}
 .kj .kj-lyudi img{left:calc((var(--x) - var(--o))/640*100%);width:calc(var(--w)/640*100%)}.kj .kj-dub{display:block}
 .kj-roli{grid-template-columns:repeat(3,1fr);gap:8px}
 .kj-dva,.kj-komplekt,.kj-tv,.kj-krup,.kj-hrt{grid-template-columns:minmax(0,1fr);gap:28px}
@@ -213,6 +214,9 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-spis{grid-template-columns:1fr;gap:24px}
 .kj-telo{padding-inline:20px}
 .kj .rb-kino{border-radius:18px}
+/* на телефоне от кнопки остаётся круг 48px с треугольником, кадр открыт; подпись читает экранный диктор */
+.kj .rb-kino .rb-pusk{width:48px;height:48px;min-height:48px;padding:0;gap:0;justify-content:center;left:10px;bottom:10px}
+.kj .rb-kino .rb-pusk i{width:40px;height:40px}.kj .rb-kino .rb-pusk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* слайд на телефоне: сверху крупно мысль, под ней картинка во всю ширину */
 .kj .kj-koloda{width:100%;aspect-ratio:4/5;max-height:none}
 .kj .kj-lenta .kj-koloda{width:92%}
