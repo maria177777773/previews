@@ -67,7 +67,7 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .kin{display:block;width:100%;background:none;border:0;color:var(--tem);font:700 20px/1.2 Golos;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .kin i{display:block;width:100%;aspect-ratio:1.25;background:center/contain no-repeat;transition:transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .kin:hover i{transform:translateY(-8px) rotate(-5deg)}
-.kin span{display:inline-block;margin-left:.4em;font-weight:500}
+.kin span{display:block;font-weight:500}
 .kin:disabled{cursor:default}.kin:disabled i{opacity:.35;transform:none}
 .von{background:none;border:0;color:var(--tem);font:600 18px/1 Golos;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 12px;cursor:pointer}
 .live .von{position:absolute;left:50%;top:100%;transform:translateX(-50%);min-height:36px}
@@ -103,7 +103,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .pol{display:block}
  .live #fraza{left:20px;right:20px;width:auto;bottom:calc(2.4vh + 84px);font-size:25px}
  .live #kverhu{left:20px;right:20px;bottom:2.4vh}
- .live #sloi li{width:36vw}
+ .live #sloi li{width:34vw}
  .live #sloi b{font-size:calc(4.6*var(--e))}
  .live #sloi span{font-size:15px;margin-top:5px;line-height:1.2}
  .live .tekst{left:20px!important;right:20px!important;max-width:none!important}
