@@ -1,0 +1,35 @@
+/* Концепция 2 «Комната»: стены, пол и предметы стоят в одной перспективе, размеры считает v2.js */
+[data-v="2"] #scena{overflow:hidden}
+.k2-mir{position:absolute;inset:0}
+.k2{position:absolute;width:0;height:0}
+.k2>*,.k2-stena>*{position:absolute}
+.k2 svg{display:block;width:100%;height:100%;overflow:visible}
+.k2-stena{top:0;backface-visibility:hidden}
+.k2-l{transform-origin:100% 50%;background:linear-gradient(270deg,rgba(120,0,70,.34),rgba(120,0,70,0) 46%),#ff2e93}
+.k2-p{transform-origin:0 50%;background:linear-gradient(90deg,rgba(90,130,0,.36),rgba(90,130,0,0) 46%),#d4ff3a}
+.k2-pol{transform-origin:50% 0;background:radial-gradient(60% 34% at 50% 0,#fff,rgba(255,255,255,0)),linear-gradient(90deg,#ffb3d8,rgba(255,214,234,0) 30%,rgba(238,255,190,0) 70%,#dcf58c),#f3f3fd}
+.k2-chg{background:#111}
+.k2-krug{border-radius:50%;background:#ff2e88}
+.k2-lyud{transform-origin:50% 100%}
+.k2-lyud>img{width:100%;height:100%;max-width:none}
+.k2-ten{border-radius:50%;background:radial-gradient(closest-side,rgba(30,18,90,.5),rgba(30,18,90,0))}
+.k2-hr{border-radius:22px;overflow:hidden;background:#fff;transform-origin:50% 100%}
+.k2-hr img{width:100%;height:100%;max-width:none}
+.k2-hr,.k2 .chat{box-shadow:0 18px 40px rgba(25,12,90,.26),0 2px 6px rgba(25,12,90,.16)}
+.k2 .chat{transform-origin:50% 100%}
+.k2-lenty{position:absolute;inset:0;width:100%;height:100%}
+.k2-et{white-space:nowrap;color:#171242;transform-origin:0 100%}
+.k2-et b{font-weight:600;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.k2-et span{margin-left:.4em;font-weight:450;line-height:1.15}
+.k2-kand{display:flex;align-items:center;gap:8px;background:#fff;color:#171c26;border-radius:12px;padding:6px 13px 6px 6px;font-weight:500;font-size:19px;line-height:1;box-shadow:0 8px 18px rgba(25,12,90,.24);transform-origin:50% 100%}
+.k2-kand i{font-style:normal;font-weight:600;font-size:17px;width:32px;height:32px;border-radius:8px;display:grid;place-items:center}
+.k2-kand .A{background:#d3f5e6;color:#0b6a49}.k2-kand .B{background:#e3e8ef;color:#2c3a4c}.k2-kand .C{background:#ffe0c8;color:#94380a}
+.k2-uzel{border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(110,120,255,.35),0 4px 14px rgba(40,40,160,.45)}
+@media not all and ((max-width:900px) or (max-aspect-ratio:1/1)){
+  [data-v="2"] .slova{bottom:auto;width:auto}
+  [data-v="2"] .knopki{width:100%;min-width:0}
+  [data-v="2"] h1{font-size:var(--k2h)}
+  [data-v="2"] .slova>p{font-size:max(19px,calc(1.8*var(--u)));margin-top:calc(1.5*var(--u))}
+  [data-v="2"] .knopki{margin-top:calc(2*var(--u))}
+}
+@media (max-width:900px),(max-aspect-ratio:1/1){.k2 .chat header{padding:.5em 1em .4em}.k2 .chat .chat-l{padding:.6em}}
