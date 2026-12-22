@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noonward. Six places, following the sun</title>
+<meta name="description" content="A concept travel studio site. Six places on real footage, each at its own local time.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0c0d">
+<meta property="og:title" content="Noonward. Six places, following the sun">
+<meta property="og:description" content="A concept travel studio site. Six places on real footage, each at its own local time.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maria177777773.github.io/previews/elkina-travel-2212/og-v1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon-v1.png">
+<link rel="apple-touch-icon" href="icon-v1.png">
+<link rel="preconnect" href="https://cdn.kp-catalyst.ru" crossorigin>
+<link rel="preload" href="commissioner-latin-v1.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Commissioner;src:url(commissioner-latin-v1.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --t-s:14px; --t-m:16px; --t-l:20px; --t-xl:28px; --t-2xl:clamp(30px,3.4vw,60px); --t-3xl:clamp(42px,5.4vw,104px);
+  --t-name:min(11vw,21svh); --t-km:min(15vw,30svh);
+  --edge:clamp(20px,3.4vw,72px); --ink:#fff; --soft:rgba(255,255,255,.82); --h:210; --s:20%;
+  --night:hsl(var(--h) var(--s) 5%); --field:hsl(var(--h) var(--s) 12%);
+  --ease:cubic-bezier(.2,.7,.1,1)
+}
+@media (min-width:1000px){:root{--t-m:18px;--t-l:22px}}
+@media (min-width:2200px){:root{--t-s:18px;--t-m:24px;--t-l:32px;--t-xl:42px}}
+*{box-sizing:border-box}
+html{background:#0b0c0d;color:var(--ink);-webkit-text-size-adjust:100%;color-scheme:dark}
+body{margin:0;font:400 var(--t-m)/1.5 Commissioner,system-ui,sans-serif;font-variant-numeric:tabular-nums;min-height:100svh;overflow-x:clip}
+body[data-view=film],body.menu-on{overflow:hidden;overscroll-behavior:none}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3,.big,.brand,#air-km{font-weight:500;font-variation-settings:"FLAR" 100,"VOLM" 100;letter-spacing:-.028em;line-height:.95;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+h1:focus,h2:focus,main:focus{outline:0}
+.skip{position:fixed;left:var(--edge);top:-80px;z-index:50;background:#fff;color:#0b0c0d;padding:12px 18px}
+.skip:focus{top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:#fff;color:#0b0c0d;text-decoration:none;font-weight:600;font-size:var(--t-m);transition:background .2s;white-space:nowrap}
+.btn:hover{background:#dfe5e8}
+.btn.quiet{background:rgba(255,255,255,.16);color:#fff}
+.btn.quiet:hover{background:rgba(255,255,255,.28)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:460px}
+.link{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.3em;text-decoration:underline;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+
+/* кадр */
+#stage{position:fixed;inset:0;height:100lvh;overflow:hidden;background:#0b0c0d;z-index:0}
+#shift{position:absolute;inset:0;transform:scale(1.03)}
+.layer,#clouds,.still,.layer video,#clouds video,#peek,#shade,#dim{position:absolute;inset:0;width:100%;height:100%}
+.layer,#clouds{opacity:0;will-change:transform,opacity;overflow:hidden}
+.layer.on{opacity:1}
+.layer video,#clouds video{object-fit:cover}
+.still{background-size:cover;background-position:50% 50%;background-repeat:no-repeat}
+#clouds{transform-origin:50% 100%;z-index:3}
+.still{transition:opacity .5s}
+#clouds::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(20,32,44,.62),rgba(20,32,44,.34) 75%)}
+#clouds video,#clouds .still{object-position:50% 100%;background-position:50% 100%}
+#peek{background-size:cover;background-position:center;opacity:0;transition:opacity .45s}
+#shade{--c:hsl(var(--h) var(--s) 5%/.74);transition:opacity .5s;background:
+  linear-gradient(0deg,hsl(var(--h) var(--s) 4%/.82),hsl(var(--h) var(--s) 4%/.42) 20%,transparent 42%),
+  linear-gradient(180deg,hsl(var(--h) var(--s) 4%/.55),transparent 18%),
+  linear-gradient(90deg,var(--c),hsl(var(--h) var(--s) 5%/.4) 34%,transparent 62%)}
+[data-side=right] #shade{background:
+  linear-gradient(0deg,hsl(var(--h) var(--s) 4%/.82),hsl(var(--h) var(--s) 4%/.42) 20%,transparent 42%),
+  linear-gradient(180deg,hsl(var(--h) var(--s) 4%/.55),transparent 18%),
+  linear-gradient(270deg,var(--c),hsl(var(--h) var(--s) 5%/.4) 34%,transparent 62%)}
+[data-side=centre] #shade{background:
+  linear-gradient(0deg,hsl(var(--h) var(--s) 4%/.82),hsl(var(--h) var(--s) 4%/.5) 30%,transparent 80%),
+  linear-gradient(180deg,hsl(var(--h) var(--s) 4%/.55),transparent 18%)}
+#dim{background:hsl(var(--h) var(--s) 4%);opacity:0;transition:opacity .4s}
+
+/* шапка */
+#top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:20px var(--edge);pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{font-size:26px;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+@media (min-width:2200px){.brand{font-size:40px}}
+#top nav{display:flex;gap:36px;align-items:center}
+#top nav a,#top nav button{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;font-size:var(--t-m)}
+#top nav a:hover,#top nav button:hover{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px}
+.narrow{display:none!important}
+.over #top .wide,.menu-on #top .wide,.over #top .narrow,.menu-on #top .narrow{display:none!important}
+.over.scrolled #top{background:linear-gradient(180deg,hsl(var(--h) var(--s) 4%/.96) 62%,transparent)}
+html{scroll-padding-top:96px}
+main{transition:opacity .25s}
+.menu-on main{opacity:0;visibility:hidden}
+.menu-on #top{background:none!important}
+
+main{position:relative;z-index:10}
+#film{position:relative;height:100svh;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+#here{position:absolute;left:var(--edge);bottom:calc(208px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 2*var(--edge))}
+[data-side=right] #here{left:auto;right:var(--edge)}
+[data-side=centre] #here{left:50%;translate:-50% 0;text-align:center}
+[data-side=centre] .now{justify-content:center;text-align:left}
+#name{font-size:var(--t-name);line-height:.84;margin-left:-.04em;transform-origin:30% 60%;white-space:nowrap;text-wrap:initial;will-change:transform}
+#name span{display:block}
+.now{display:flex;align-items:center;gap:22px;margin-top:26px}
+#clock{font-size:var(--t-2xl);line-height:1;font-weight:400;letter-spacing:-.02em;min-width:4.05em}
+.now p{font-size:var(--t-m);line-height:1.35}
+.now span{display:block}
+#where{font-weight:600}
+#line{max-width:min(46vw,34em);font-size:var(--t-l);line-height:1.35;margin-top:18px;text-wrap:pretty}
+#sub{max-width:30em;margin-top:6px;color:var(--soft);line-height:1.45}
+[data-side=centre] #sub,[data-side=centre] #line{margin-inline:auto}
+#open{margin-top:24px}
+
+#air{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;padding:0 var(--edge) 90px;visibility:hidden}
+#air-to,#air-sun{font-size:var(--t-l);font-weight:500}
+#air-km{font-size:var(--t-km);margin:.06em 0 .1em;white-space:nowrap}
+#air-clock{font-size:var(--t-2xl);line-height:1.2;margin-top:10px}
+
+/* путь солнца */
+#low{position:absolute;inset:auto 0 0;padding:0 var(--edge) calc(12px + env(safe-area-inset-bottom))}
+#hint{position:absolute;right:var(--edge);top:-34px;font-size:var(--t-s);color:#fff;text-shadow:0 0 12px rgb(0 0 0/.7)}
+[data-side=right] #hint{right:auto;left:var(--edge)}
+#path{position:relative;height:128px;touch-action:none;cursor:grab}
+#path.drag{cursor:grabbing}
+#path svg{position:absolute;left:0;top:36px;width:100%;height:56px;overflow:visible}
+#path path,#path line{fill:none;stroke:#fff;vector-effect:non-scaling-stroke}
+#path .p-day{stroke-width:2}
+#path .p-night{stroke-width:1.5;opacity:.34}
+#path .p-hor{stroke-width:1;opacity:.16}
+#noon{position:absolute;left:50%;top:44px;translate:-50% 0;font-size:var(--t-s);line-height:1;color:var(--soft);pointer-events:none}
+.pt{position:absolute;left:0;top:36px;width:0;height:0}
+.pt i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff}
+.pt button{position:absolute;bottom:-8px;left:0;translate:-50% 0;min-width:44px;height:44px;padding:0 6px;display:flex;align-items:flex-start;justify-content:center;white-space:nowrap;font-size:var(--t-s);line-height:1.2;color:var(--soft)}
+.pt.down button{bottom:auto;top:-8px;align-items:flex-end}
+.pt button:hover{color:#fff;text-decoration:underline;text-underline-offset:.25em}
+.pt[aria-current] button,.pt.here button{color:#fff;font-weight:700;font-size:var(--t-m)}
+#orb{position:absolute;left:0;top:36px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;pointer-events:none}
+#foot{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;min-height:48px}
+#notes{font-size:var(--t-s);line-height:1.45;color:var(--soft)}
+#notes a{color:#fff;text-underline-offset:.25em;text-decoration-thickness:1px;padding:6px 0;margin:0 10px}
+#state{font-size:var(--t-s);display:flex;align-items:center;gap:16px}
+#retry{min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:.3em}
+#controls{display:flex;gap:4px;margin-right:-12px}
+#controls button{width:48px;height:48px;display:grid;place-items:center}
+#controls svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.8;transition:transform .25s var(--ease)}
+#controls #prev:hover svg{transform:translateX(-4px)}
+#controls #next:hover svg{transform:translateX(4px)}
+.i-play{fill:#fff;stroke:none;display:none}
+.stopped .i-play{display:block}.stopped .i-pause{display:none}
+
+/* листы */
+.over #film{display:none}
+#sheet{position:relative}
+.rise{animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(48px)}}
+.wrap{padding-inline:var(--edge);max-width:1840px;margin-inline:auto}
+.t-head{min-height:86svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:120px 40px}
+.t-head h1{font-size:var(--t-name);line-height:.84;margin-left:-.04em}
+.t-head p{font-size:var(--t-l);margin-top:22px}
+.t-body{background:linear-gradient(180deg,transparent,var(--night) 220px);padding-top:120px}
+.t-body>.fill{background:var(--night)}
+.t-intro{display:grid;grid-template-columns:7fr 5fr;gap:48px 8vw;padding-bottom:clamp(72px,9vw,160px)}
+.t-intro .lead{font-size:var(--t-2xl);line-height:1.22;letter-spacing:-.012em;text-wrap:pretty}
+.t-intro h2,.t-inc h2{font-size:var(--t-xl);line-height:1.1;margin-bottom:14px}
+.t-intro .best{font-weight:600;font-size:var(--t-l);line-height:1.35;margin-bottom:12px}
+.t-intro div p,.t-inc li{color:var(--soft);max-width:34em}
+.t-days h2{font-size:var(--t-3xl)}
+.t-days ol{margin-top:clamp(36px,4vw,72px)}
+.t-days li{display:grid;grid-template-columns:1fr 6fr 5fr;gap:12px 4vw;align-items:baseline;padding-block:clamp(18px,1.7vw,34px)}
+.t-days h3{font-size:var(--t-3xl);line-height:1}
+.t-days .d{font-size:var(--t-m);font-weight:600;white-space:nowrap}
+.t-days li p{max-width:30em;color:var(--soft)}
+.t-inc{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px 5vw;padding-block:clamp(72px,9vw,160px) clamp(48px,5vw,80px)}
+.t-inc li{padding-block:7px;line-height:1.45}
+.t-cta{padding-bottom:clamp(80px,9vw,160px)}
+.t-next{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:72svh;text-decoration:none;background-size:cover;background-position:center;padding-block:120px 44px;padding-inline:max(var(--edge),calc((100vw - 1840px)/2 + var(--edge)));isolation:isolate}
+.t-next::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--night),transparent 40%),linear-gradient(0deg,hsl(var(--h) var(--s) 4%/.86),transparent 70%)}
+.t-next span{font-size:var(--t-l);font-weight:500}
+.t-next strong{font-size:var(--t-name);line-height:.9;margin-top:10px;transition:transform .5s var(--ease);transform-origin:0 100%}
+.t-next:hover strong{transform:translateX(18px)}
+footer{background:var(--night);padding-block:34px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 36px;align-items:center;justify-content:space-between;font-size:var(--t-s);line-height:1.5}
+footer p{color:var(--soft)}
+.full{min-height:calc(100svh - 112px);display:flex;flex-direction:column;justify-content:center;padding-block:112px 64px}
+
+.q h1{font-size:var(--t-3xl)}
+.q .step{font-size:var(--t-m);margin-bottom:16px;color:var(--soft)}
+.q ul{margin-top:clamp(28px,3.4vw,64px)}
+.q li button{font-size:var(--t-3xl);line-height:1.28;text-align:left;opacity:.72;transition:opacity .2s,transform .35s var(--ease);transform-origin:0 50%;min-height:56px}
+.q li button:hover,.q li button:focus-visible{opacity:1;transform:translateX(16px)}
+.q ul.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 3vw}
+.q ul.months button{font-size:var(--t-2xl);min-height:64px;width:100%}
+.q .tools{margin-top:36px;display:flex;gap:28px;min-height:44px}
+.res h1{font-size:var(--t-name);line-height:.88;max-width:9em;margin-left:-.03em}
+.res .why{font-size:var(--t-xl);line-height:1.3;margin-top:28px;max-width:26em}
+.res .how{margin-top:14px;max-width:38em;color:var(--soft)}
+.res .pair{margin-top:32px}
+.res .also{margin-top:36px;font-size:var(--t-l)}
+.res .also a{font-weight:600}
+
+.plan{display:grid;grid-template-columns:1fr minmax(440px,1fr);min-height:100svh}
+.plan .side{display:flex;flex-direction:column;justify-content:flex-end;padding:120px var(--edge) 56px}
+.plan .side strong{font-size:min(9vw,20svh);line-height:.86}
+.plan .side strong.long{font-size:min(5.4vw,12svh);line-height:.98;max-width:9em}
+.plan .side span{font-size:var(--t-l);margin-top:16px}
+.plan .pane{background:var(--night);padding:112px clamp(20px,6vw,140px) 64px;display:flex;flex-direction:column;justify-content:center}
+.plan h1{font-size:var(--t-3xl)}
+.plan .lead{font-size:var(--t-l);margin-top:14px;color:var(--soft)}
+form{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
+.f{display:flex;flex-direction:column;gap:10px;min-width:0}
+.f.all{grid-column:1/-1}
+.f label{font-weight:600}
+.f input,.f select,.f textarea{width:100%;min-height:56px;padding:14px 16px;background-color:var(--field);border:0;border-radius:0;font-size:max(16px,var(--t-m))}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px;padding-right:44px;text-overflow:ellipsis}
+.f textarea{resize:vertical;min-height:104px;display:block}
+.f [aria-invalid=true]{box-shadow:inset 0 -2px #ffb3a3}
+.err{color:#ffb3a3;font-size:var(--t-m);line-height:1.4}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.send p{flex:1 1 220px}
+.thanks h1{font-size:var(--t-3xl);overflow-wrap:anywhere}
+.thanks .sum{font-size:var(--t-2xl);line-height:1.2;margin-top:28px}
+.thanks p{font-size:var(--t-l);margin-top:14px}
+.thanks .btn{margin-top:36px;align-self:flex-start}
+
+.films h1{font-size:var(--t-3xl)}
+.films>p{font-size:var(--t-l);margin-top:18px;max-width:34em}
+.films ul{margin-top:48px}
+.films li{display:grid;grid-template-columns:5fr 4fr 2fr;gap:4px 3vw;align-items:baseline;padding-block:10px}
+.films li b{font-size:var(--t-xl);font-weight:500;line-height:1.2}
+.lost h1{font-size:var(--t-name);line-height:.9;max-width:8em;font-size:min(9vw,17svh)}
+.lost p{font-size:var(--t-l);margin-top:26px}
+.lost .btn{margin-top:32px;align-self:flex-start}
+
+/* меню */
+#menu{position:fixed;inset:0;z-index:15;overflow:auto;padding:104px var(--edge) 40px;display:grid;grid-template-columns:1fr auto;gap:32px 6vw;align-content:space-between;align-items:end;animation:rise .45s var(--ease) both}
+#menu .places a{display:grid;grid-template-columns:4.2em auto;align-items:baseline;gap:20px;text-decoration:none;min-height:52px;width:fit-content}
+#menu .places .big{font-size:min(6.6vw,12.4svh);line-height:1.08;transition:transform .35s var(--ease);transform-origin:0 60%}
+#menu .places time{font-size:var(--t-l)}
+#menu .places:hover a{opacity:.6}
+#menu .places a{transition:opacity .2s}
+#menu .places a:hover,#menu .places a:focus-visible{opacity:1}
+#menu .places a:hover .big{transform:translateX(14px)}
+#menu .more{display:flex;flex-direction:column;gap:10px;font-size:var(--t-xl);align-items:flex-start}
+#menu .more a{min-height:48px;display:flex;align-items:center;text-decoration:none}
+#menu .more a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+#menu .end{grid-column:1/-1;font-size:var(--t-s);color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+.noscript{position:relative;z-index:30;max-width:40em;margin:20vh auto;padding:0 24px;font-size:var(--t-l)}
+
+@media (max-width:899px){
+  :root{--t-name:min(18.6vw,17svh);--t-km:21vw}
+  .wide{display:none!important}.narrow{display:inline-flex!important}
+  #here,[data-side=right] #here,[data-side=centre] #here{left:var(--edge);right:var(--edge);translate:none;text-align:left;width:auto;max-width:none;bottom:calc(184px + env(safe-area-inset-bottom))}
+  [data-side=centre] .now{justify-content:flex-start}
+  #shade,[data-side=right] #shade,[data-side=centre] #shade{background:linear-gradient(0deg,hsl(var(--h) var(--s) 4%/.9),hsl(var(--h) var(--s) 4%/.62) 45%,transparent 78%),linear-gradient(180deg,hsl(var(--h) var(--s) 4%/.5),transparent 16%)}
+  .now{margin-top:18px;gap:16px}#clock{font-size:30px}.now p{font-size:var(--t-s)}
+  #line{max-width:none;margin-top:14px}#sun{text-wrap:balance}#sub{font-size:var(--t-m)}#open{margin-top:18px;width:100%}
+  #hint,[data-side=right] #hint{position:static;height:0;overflow:visible;text-align:center;left:auto;right:auto;translate:0 -8px}
+  #path{height:88px}#path svg,.pt,#orb{top:34px}#path svg{height:36px}#noon{top:43px}
+  .pt button,.pt.down button{bottom:auto;top:-8px;align-items:flex-end;pointer-events:none;color:transparent}.pt.here button,.pt.down.here button{font-size:var(--t-s);color:#fff}
+  #foot{grid-template-columns:1fr auto;gap:0 12px;min-height:72px}
+  #state{grid-column:1/-1;grid-row:1}#state:not(.on){display:none}
+  #notes{font-size:12px;line-height:1.4}#notes a{margin:0}#byline{display:none}
+  .t-head{min-height:74svh}
+  .t-intro,.t-inc{grid-template-columns:1fr}
+  .t-days li{grid-template-columns:1fr;gap:8px;padding-block:20px}
+  .t-next{min-height:60svh}
+  .q li button{font-size:36px;min-height:64px}
+  .q ul.months{grid-template-columns:1fr 1fr;gap:2px 20px}.q ul.months button{font-size:26px;min-height:56px}
+  .res h1{font-size:19vw}.res .why{font-size:22px}
+  .plan{grid-template-columns:1fr}.plan .side{padding:104px var(--edge) 44px;min-height:42svh;background:linear-gradient(0deg,var(--night),hsl(var(--h) var(--s) 4%/.62) 45%,transparent)}.plan .side strong{font-size:18vw}.plan .side strong.long{font-size:11vw}
+  .plan .pane{padding-top:24px;scroll-margin-top:72px}
+  .films li{grid-template-columns:1fr auto;padding-block:14px}.films li b{grid-column:1/-1;font-size:24px}
+  .lost h1{font-size:15vw}
+  #menu{grid-template-columns:1fr;align-content:start;padding-top:92px}
+  #menu .places a{grid-template-columns:1fr auto;width:100%}#menu .places .big{font-size:min(10.6vw,7svh)}
+  #menu .more{font-size:24px;gap:2px}
+}
+@media (max-width:899px) and (max-height:700px){#sub{display:none}}
+@media (min-width:900px) and (max-height:720px){#sub{display:none}#here{bottom:190px}#line{margin-top:10px}#open{margin-top:14px;min-height:48px}.now{margin-top:14px}}
+@media (max-width:480px){form{grid-template-columns:1fr}.pair{max-width:none}.btn{padding:0 18px}.send .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body data-view="film">
+<a class="skip" href="#content" data-skip>Skip to content</a>
+<div id="stage" aria-hidden="true">
+  <div id="shift">
+    <div class="layer"><video muted playsinline loop preload="none" tabindex="-1"></video><div class="still"></div></div>
+    <div class="layer"><video muted playsinline loop preload="none" tabindex="-1"></video><div class="still"></div></div>
+    <div id="clouds"><div class="still"></div><video muted playsinline preload="none" tabindex="-1"></video></div>
+  </div>
+  <div id="peek"></div>
+  <div id="shade"></div>
+  <div id="dim"></div>
+</div>
+<header id="top">
+  <a class="brand" href="#" data-home>Noonward</a>
+  <nav aria-label="Main">
+    <button type="button" class="wide" data-menu aria-expanded="false" aria-controls="menu">Places</button>
+    <a class="wide" href="#match">Find my trip</a>
+    <a class="wide" href="#plan">Plan a trip</a>
+    <button type="button" class="narrow" data-menu aria-expanded="false" aria-controls="menu">Menu</button>
+    <button type="button" class="shut" data-shut hidden>Close</button>
+  </nav>
+</header>
+<main id="content" tabindex="-1">
+  <section id="film">
+    <div id="here">
+      <h1 id="name" tabindex="-1"></h1>
+      <div id="facts">
+        <div class="now"><time id="clock"></time><p><span id="where"></span><span id="sun"></span></p></div>
+        <p id="line"></p>
+        <p id="sub"></p>
+        <a id="open" class="btn" href="#"></a>
+      </div>
+    </div>
+    <div id="air" aria-live="polite">
+      <p id="air-to"></p>
+      <p id="air-km"></p>
+      <p id="air-sun"></p>
+      <p id="air-clock" aria-hidden="true"></p>
+    </div>
+    <div id="low">
+      <p id="hint"></p>
+      <div id="path" role="group"></div>
+      <div id="foot">
+        <p id="notes"><span id="honest"></span> <a id="credit" target="_blank" rel="noopener"></a> <span id="byline"></span></p>
+        <p id="state" role="status"><span></span><button type="button" id="retry" hidden></button></p>
+        <div id="controls">
+          <button type="button" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 5l-7 7 7 7"/></svg></button>
+          <button type="button" id="pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 4.5v15L20 12z"/></svg></button>
+          <button type="button" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="sheet" hidden></section>
+</main>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden></div>
+<noscript><p class="noscript">Noonward plans trips to six places. Follow the sun west, from the Serengeti side of Tanzania to New York. Noonward is a fictional agency. Itineraries are samples.</p></noscript>
+<script>
+{
+const D={"text":{"brand":{"name":"Noonward","title":"Noonward. Six places, following the sun"},"nav":{"places":"Places","match":"Find my trip","request":"Plan a trip","menu":"Menu","close":"Close","skip":"Skip to content"},"intro":{"line":"Somewhere it is noon.","sub":"Noonward plans trips to six places. Follow the sun west, from the Serengeti side of Tanzania to New York.","hint":{"mouse":"Drag the sun line, scroll, or press an arrow key","touch":"Swipe or drag the sun line"}},"clock":{"label":"Local time in {place}","sun":{"noon":"Close to solar noon","morning":"Morning. Noon in {h} h {m} min","afternoon":"Afternoon. Noon was {h} h {m} min ago","low":"Low sun","night":"Night. Sunrise in {h} h {m} min"},"honest":"The clock is live. The footage is recorded.","credit":"Filmed by {author}, {source}"},"flight":{"to":"Flying to {place}","distance":"{km} km","sunTakes":"The sun covers this in {h} h {m} min","sunTakesMin":"The sun covers this in {m} min"},"controls":{"pause":"Pause film","play":"Play film","next":"Next place","prev":"Previous place","open":"See the trip","back":"Back to the film","sunLine":"Sun line. Choose a place"},"tripLabels":{"sample":"Sample itinerary","best":"Best months","included":"What is included","notIncluded":"Not included","days":"{n} days","day":"Day {n}","plan":"Plan this trip","facts":"Good to know"},"included":["Places to stay for every night of the trip","Transfers between the stops","A local guide on guided days","Entry tickets and park fees named in the itinerary"],"notIncluded":["International flights","Visas","Travel insurance"],"places":{"africa":{"name":"Africa","where":"Tanzania","line":"Fly low, right behind the herd.","text":"More than a million wildebeest walk a yearly circle through the Serengeti, with zebra moving alongside. The route follows the rain and the grass, so the best place to stand changes with the month.","best":"June to October, January to March","season":"In February the herds are usually in the south, near Ndutu, and thousands of calves are born every day. From July to October they are usually in the north, crossing the Mara River. April and November are the wettest months around Lake Victoria, just west of the plains.","days":[["Arusha","Arrive and rest. Meet your guide and look over the route."],["Into the highlands","Drive up to the Ngorongoro highlands and stay near the crater rim."],["Ngorongoro Crater","Go down into a vast, unbroken volcanic caldera and spend the day on its floor."],["Olduvai Gorge, then Serengeti","Stop at the gorge where early human fossils were found, then drive on to the plains."],["Serengeti","A full day with the herds. South or north depends on the month."],["Serengeti","Out at first light, a slow afternoon, and one more drive before dark."],["Back to Arusha","Return to Arusha and depart."]],"facts":["The Serengeti plains cover 1.5 million hectares.","The yearly migration circle is about 1,000 km long."]},"zimbabwe":{"name":"Zimbabwe","where":"Victoria Falls","line":"You hear it before you see it.","text":"The falls are 1,708 metres wide, and UNESCO calls them the largest curtain of falling water in the world. The spray keeps a small rainforest alive beside the gorge.","best":"April to September","season":"The river is usually highest in March and April, when spray can hide the view. From June to September the days are dry and the falls are easier to see. By November the water is at its lowest.","days":[["The river first","Arrive in Victoria Falls town. Watch the light go down over the Zambezi."],["The falls","Walk the viewpoints and the rainforest path. Bring a raincoat, even under a blue sky."],["The bridge","Cross the Victoria Falls Bridge on foot and look down into the gorge."],["One more morning","Go back to the falls in early light, then depart."]],"facts":["The falls drop up to 108 metres.","The bridge joins Zimbabwe and Zambia."]},"london":{"name":"London","where":"Tower Bridge","line":"Let the river do the planning.","text":"The Thames ties this trip together. You start at Tower Bridge, go down the river to the prime meridian and finish among the trees at Kew.","best":"May to September","season":"July is the warmest month, with an average high of 23 °C and about six days of rain. May and September are a little cooler. Winter days are short.","days":[["Along the Thames","Arrive and walk the south bank to Tower Bridge at dusk."],["Above the road","Stand on the glass floor of the bridge walkways, 42 metres over the river. Then lunch at Borough Market."],["Greenwich by boat","Take the river boat east, climb the hill and put a foot on each side of the prime meridian."],["Kew Gardens","A slow morning in the gardens, then depart."]],"facts":["Tower Bridge was completed in 1894.","It still opens for ships more than 500 times a year."]},"rio":{"name":"Rio de Janeiro","where":"Corcovado","line":"A city between the mountain and the sea.","text":"UNESCO protects this landscape as a whole: the forested peaks, the gardens and the long curve of the bay. The best way to understand it is to go up twice, once to Corcovado and once to Sugarloaf.","best":"May to September","season":"June to August is the mild season: highs near 25 °C and the least rain. December to March is hot, busy and wetter.","days":[["Copacabana","Arrive and walk the four kilometres of the beach at your own pace."],["Corcovado","Ride the cog train through Tijuca forest to Christ the Redeemer."],["The Botanical Garden","Spend the morning in a garden founded in 1808."],["Sugarloaf","Take the cable car in two stages and stay for the last light."],["The beach again","One more swim, then depart."]],"facts":["The Sugarloaf cable car was the first in Brazil.","Rio reaches solar noon about 14 minutes before São Paulo, on the same clock."]},"saopaulo":{"name":"São Paulo","where":"Avenida Paulista","line":"Come on a Friday, stay through Sunday.","text":"This is a trip built around the city's own week. Museums stay open late on Friday, the park fills up on Saturday, and on Sunday the main avenue is closed to cars.","best":"April to September","season":"June to August is dry and mild, with highs of about 22 to 23 °C. January is the wettest month, with rain on about 18 days.","days":[["Friday: MASP","Arrive and go straight to the red museum on Avenida Paulista. Friday evening entry is free."],["Saturday: art and trees","Pinacoteca in the morning, Ibirapuera Park in the afternoon."],["Sunday: the open avenue","Walk Avenida Paulista with no cars, from 9 am to 4 pm."],["Monday: the cable bridge","See the X-shaped tower of Ponte Estaiada over the Pinheiros river, then depart."]],"facts":["Ibirapuera Park opened in 1954 and covers 158 hectares.","The tower of Ponte Estaiada is 138 metres high."]},"newyork":{"name":"New York","where":"Brooklyn Bridge","line":"Arrive on foot, across the bridge.","text":"Most of this trip is walking: over the East River, along an old railway line and through the park. The one boat you need is free.","best":"May, June, September, October","season":"September and October are clear and mild, with highs from 24 °C down to 18 °C. July is hot, near 29 °C. In January it drops below zero.","days":[["The Brooklyn side","Arrive and watch the skyline light up from Brooklyn Bridge Park."],["The bridge","Walk over Brooklyn Bridge to Manhattan. The footpath is always open."],["The High Line","Follow the park built on a raised railway, above the traffic."],["Central Park","A full day in 843 acres, with no plan."],["The free ferry","Ride the Staten Island Ferry across the harbour and back, then depart."]],"facts":["Brooklyn Bridge opened in 1883 as the longest suspension bridge in the world.","The Staten Island Ferry runs every day and costs nothing."]}},"match":{"title":"Four questions, one place","questions":{"view":{"q":"What do you want to see first?","a":{"wild":"Wild country","water":"Water","city":"A big city"}},"move":{"q":"How do you like to move?","a":{"foot":"On foot","boat":"By boat","high":"From high up"}},"month":{"q":"When can you go?","a":["January","February","March","April","May","June","July","August","September","October","November","December"]},"days":{"q":"How long do you have?","a":{"short":"3 to 4 days","mid":"5 to 6 days","long":"A week or more"}}},"back":"Back","again":"Start again","resultTitle":"Go to {place}","also":"Also worth a look","fly":"Fly there","plan":"Plan this trip","reason":{"africa":"Open plains, great herds, and a route that follows them.","zimbabwe":"Wild country and falling water in one short trip.","london":"A city you can cross by river boat, with little time lost on the road.","rio":"The sea at your feet and two peaks to see it from.","saopaulo":"A big city made for a long weekend on foot.","newyork":"Height, water and long city walks in one place."},"season":{"0":"{month} is not the best month here. The best time is {best}.","1":"{month} works well here, though it is not the peak season.","2":"{month} is one of the best months here."},"length":"Our sample itinerary takes {n} days. It can be made shorter or longer."},"form":{"title":"Plan a trip","lead":"Tell us where and when.","fields":{"name":"Your name","email":"Email","place":"Place","month":"Month","note":"Anything we should know (optional)"},"placeAny":"Not sure yet","monthAny":"Any month","submit":"Send request","demo":"This is a demo. Nothing is sent or saved.","errors":{"name":"Please enter your name.","email":"Please enter an email like name@example.com.","summary":"Please check the fields marked below."},"thanks":{"title":"Thank you, {name}.","text":"This is where a real trip would begin.","summary":"{place}, {month}","again":"Back to the places"}},"states":{"loading":"Loading the film","videoError":"The film did not load. You are looking at a still from it.","retry":"Try again","saveData":"Data saver is on, so films are paused. Press play to watch.","reduced":"Motion is reduced on your device. Press play to watch.","offline":"You are offline. The text still works."},"notFound":{"title":"The sun has not reached this page.","text":"The address may be wrong, or the page has moved.","cta":"Back to the places"},"footer":{"credit":"Concept project by Maria Elkina","fiction":"Noonward is a fictional agency. Itineraries are samples.","films":"Film credits","filmsNote":"All footage is real and was filmed by the people listed here."}},"clips":{"africa-day":{"light":"day","files":{"top":"africa-day-2160-v1.mp4","wide":"africa-day-1080-v1.mp4","tall":"africa-day-tall-v1.mp4"},"focusX":[0.45,0.45],"textSide":"top or left","shows":"Tanzania","author":"SwissHumanity Stories","url":"https://www.pexels.com/video/drone-footage-of-zebra-running-on-the-field-6168935/","source":"Pexels"},"zimbabwe-day":{"light":"day","files":{"top":"zimbabwe-day-2160-v1.mp4","wide":"zimbabwe-day-1080-v1.mp4","tall":"zimbabwe-day-tall-v1.mp4"},"focusX":[0.4,0.42],"textSide":"right","shows":"Victoria Falls, Zimbabwe","author":"Teshy","url":"https://pixabay.com/videos/waterfall-victoria-falls-zimbabwe-134762/","source":"Pixabay"},"london-day":{"light":"day","files":{"top":"london-day-2160-v1.mp4","wide":"london-day-1080-v1.mp4","tall":"london-day-tall-v1.mp4"},"focusX":[0.6,0.6],"textSide":"left","shows":"Tower Bridge, London","author":"ChristianBodhi","url":"https://pixabay.com/videos/tower-bridge-london-england-33415/","source":"Pixabay"},"london-evening":{"light":"evening","files":{"top":"london-evening-2160-v1.mp4","wide":"london-evening-1080-v1.mp4","tall":"london-evening-tall-v1.mp4"},"focusX":[0.2,0.2],"textSide":"centre","shows":"The Shard and the City, London","author":"Steven Duque","url":"https://www.pexels.com/video/london-skyline-at-sunset-iconic-shard-and-walkie-talkie-34313773/","source":"Pexels"},"rio-day":{"light":"day","files":{"top":"rio-day-2160-v1.mp4","wide":"rio-day-1080-v1.mp4","tall":"rio-day-tall-v1.mp4"},"focusX":[0.34,0.24],"textSide":"right","shows":"Christ the Redeemer, Rio de Janeiro","author":"Rodrigo Tavares","url":"https://www.pexels.com/video/cristo-redentor-16023860/","source":"Pexels"},"rio-evening":{"light":"evening","files":{"top":"rio-evening-2160-v1.mp4","wide":"rio-evening-1080-v1.mp4","tall":"rio-evening-tall-v1.mp4"},"focusX":[0.525,0.51],"textSide":"left","shows":"Christ the Redeemer, Rio de Janeiro","author":"Carlos Leandro Ramos","url":"https://www.pexels.com/video/aerial-view-of-christ-the-redeemer-at-sunset-35933207/","source":"Pexels"},"saopaulo-day":{"light":"day","files":{"top":"saopaulo-day-2160-v1.mp4","wide":"saopaulo-day-1080-v1.mp4","tall":"saopaulo-day-tall-v1.mp4"},"focusX":[0.5,0.485],"textSide":"left","shows":"Avenida Paulista, São Paulo","author":"Lucas Bocato","url":"https://www.pexels.com/video/aerial-view-of-avenida-paulista-sao-paulo-30758629/","source":"Pexels"},"saopaulo-evening":{"light":"evening","files":{"top":"saopaulo-evening-2160-v1.mp4","wide":"saopaulo-evening-1080-v1.mp4","tall":"saopaulo-evening-tall-v1.mp4"},"focusX":[0.5,0.5],"textSide":"left","shows":"Ponte Estaiada, São Paulo","author":"Roberto Queiroz","url":"https://www.pexels.com/video/ponte-estaiada-20786103/","source":"Pexels"},"newyork-day":{"light":"day","files":{"top":"newyork-day-2160-v1.mp4","wide":"newyork-day-1080-v1.mp4","tall":"newyork-day-tall-v1.mp4"},"focusX":[0.66,0.8],"textSide":"left","shows":"Brooklyn Bridge, New York","author":"Joseph Eulo","url":"https://www.pexels.com/video/brooklyn-bridge-flyback-18148017/","source":"Pexels"},"newyork-evening":{"light":"evening","files":{"top":"newyork-evening-2160-v1.mp4","wide":"newyork-evening-1080-v1.mp4","tall":"newyork-evening-tall-v1.mp4"},"focusX":[0.82,0.82],"textSide":"left","shows":"Lower Manhattan, New York","author":"Andres Daza","url":"https://www.pexels.com/video/sunset-over-manhattan-skyline-from-the-water-37558934/","source":"Pexels"},"newyork-night":{"light":"night","files":{"top":"newyork-night-1440-v1.mp4","wide":"newyork-night-1080-v1.mp4","tall":"newyork-night-tall-v1.mp4"},"focusX":[0.47,0.47],"textSide":"left","shows":"Brooklyn Bridge, New York","author":"CityXcape","url":"https://www.pexels.com/video/drone-shot-of-the-brooklyn-bridge-during-the-night-5838621/","source":"Pexels"},"clouds":{"light":"transition","files":{"wide":"clouds-1080-v1.mp4","tall":"clouds-tall-v1.mp4"},"focusX":[0.5,0.5],"textSide":null,"shows":null,"author":"K","url":"https://www.pexels.com/video/a-drone-shot-through-the-clouds-over-the-forested-area-4288018/","source":"Pexels"}},"cdn":"https://cdn.kp-catalyst.ru/previews/elkina-travel-2212/","posters":"posters/","tone":{"africa-day-tall":{"q":"data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoOABgAPu1kqU2ppaOiMAgBMB2JYwCo9CHWkbfH/foVcAAA/rIsyBzD2iVkg8969Th1Gr4qkOjrzp0zf3R/zJ1dkutcCTwA","h":21,"s":38},"africa-day-wide":{"q":"data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoYAA4APu1krU6ppaSiMAgBMB2JQBOmUGMACTNVcbH1N8o6GAD8jsO100oSoTcijhn80XmR6MSNYLxN1Hi3oaVHQAJJ6XAHu450IqRV0juprYCoOnQxTQYMAAA=","h":22,"s":36},"clouds-tall":{"q":"data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoOABgAPu1iqU2ppaQiMAgBMB2JZwDCgAwrGAAA/s3QS3z3pIulCerMs5rCZppbGB72SDm5okAAAA==","h":190,"s":10},"clouds-wide":{"q":"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoYAA4APu1iqk2ppaQiMAgBMB2JZwAAUYV9Jh8oxwc+wAD+MzfKXekYOgXzg/0RyFOuCJCjdNN6T1PeTjJdLg0fQSRsG6pnXoOvY2GY0wAAAA==","h":188,"s":9},"london-day-tall":{"q":"data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoOABgAPu1iqU2ppaOiMAgBMB2JaACdACIdVOTxytnXigY/4tIQAM1HN+rS1eybpyITNb8nb+U87gOX1z9gNdPVMpDbTYnsbKBDF2to2/L2x5FTbEn7MsG3PAUt5VNGcnrPEMG34QCgBOmLGETspj2E1Ajs3TKAAAA=","h":69,"s":9},"london-day-wide":{"q":"data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgCdH8ADFbQIN32JljzBJ7a6AAD+kVNRiVyLB5+65vTMi0sU4FMmm5EiMP9D4MkGeIxNV8AOZe/a0r5F5RfDZZGuA/FgCJlQR1QKaGUYFU3ZxIffAFUusz5tXus0zD1bRcy4EEcNbUdpa3ni2aD+60dqgAAA","h":93,"s":4},"london-evening-tall":{"q":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoOABgAPu1Ct1apoqakGAEwHYlsAAEUpSLnhaQf1V9WCAD+7EQziFbBgX6kgVvP7KBVPH0f7MkR117Nj17Ipej7pSejR2ivP1bTDCKWU+SIWRbWrnJqJH5qC5o082uaEYdyWNP+waAAAA==","h":268,"s":16},"london-evening-wide":{"q":"data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoYAA4APu1iqU2ppaQiMAgBMB2JbACdMoMggEl1zO2EcpE9goAA/p1iTti70XOBDmLyIVkP6Os9Et4xUPAal8xU6V5g0A6KRY2PD+LbGPe1Mw/+cyB/7Yl2lPuSR8Z4hz94Lgn9Z29x8q7V5mHRkl7w6uGKJy55ykb6b6KVUrsgAA==","h":243,"s":18},"newyork-day-tall":{"q":"data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoOABgAPu1iqU2ppaOiMAgBMB2JZQC06CHCv4gUhXh2WAD+kbTw/6OMVxf1635QSyzk7ArBFrSN0g2L8ti/R6IHlcB6CCyNC80Tj6t5UOZL82WCCo3RsS5504SPBi4IJz96D75z10rTbbYLEAA=","h":67,"s":16},"newyork-day-wide":{"q":"data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JZQDG9BrRSEzRaEwtyhAA/lvTWQwvbHcH2I9pE5dP0fXrPBfmc0R6LbK7ez9k36zgaBL+jr2uahsoulQ6cdiYMSNCL4LG0T3BqKyxgQdTh37x4fTLvd7bizBLQeVxzzHrogAA","h":96,"s":7},"newyork-evening-tall":{"q":"data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAABwBACdASoOABgAPu1iqU2ppaOiMAgBMB2JZQC7ACHflD9bz8I5Iuy6AUowAAD+35N5f5Rp6AIWkrBd/AobwX2aHkNlIenr/Urq9JzhfsVatunkBzg+/YjDZl/dwAOVujjr09WZ4jVgAA==","h":240,"s":7},"newyork-evening-wide":{"q":"data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQAwCdASoYAA4APu1mq04ppaQiMAgBMB2JQBOgA3We8VIYhtgAAPcmyON2RsxtW/IOGqNrhb6/1MiikdhkA5xYSorH0D2hYs2b501EJ2TmAw66A+nramJHvvoUSkBVewsbSWxvIdLdrkv4+tWAAA==","h":241,"s":4},"newyork-night-tall":{"q":"data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAADwAwCdASoOABgAPu1krU2ppaSiMAgBMB2JZQABHuk2jsEIgJao+SQAAP7+Ffbk2EDsjZTGk90mxOF7sj81WvKhnuP0I7hzl+Kq5xXA+j0HiL3kYMScnKhObdW7ryl/cTMRaNMaWxFKr2wM+WWqj3sh2AyA/6azXHUDF7kJhjcFAAAA","h":355,"s":10},"newyork-night-wide":{"q":"data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoYAA4APu1iqk4ppaQiMAgBMB2JQBkTBDwK9jgl6E7SGLEAAP7y1qNEkCvXQuF9wXH147Wtr5IQNzBgfUvleaWp8FHZVyca/NhnEpK9uPHZ9CcO7l6eDsDYNnl4AAAA","h":354,"s":11},"rio-day-tall":{"q":"data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoOABgAPu1kqk4ppaQiMAgBMB2JQBOmUI7gBLGzSHpP4iCUFTIAAP7fhagIX5VP9dzLNCH+CyLr7DTW/OgpzpTK5mviEO5O5LYOQLjwIxAt22CILVqIWc+k4Av01MSTNrzJFTvOh766tA67fKm1L07Bta16nuCxO56YAAAA","h":206,"s":26},"rio-day-wide":{"q":"data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOgBFJlvNuAJIkvMXwA/I/MZX3JTjhV1cU8mMsflFMXAc3nZNFkrRHMyDFGAz12K2yKIIuhAln9pJSImmWufKdO11KrD3cLsqGc1oiE/mFtORFgQ9Gw1CcEoHf0kfbhFEi0j6AAAA==","h":205,"s":23},"rio-evening-tall":{"q":"data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoOABgAPu1iqU2ppaOiMAgBMB2JaACdACHTIKXRMxKRgdEAAP7no7mNayN3zEcGqoS9Me0GlViUb9fivYQYXnsUjbV4Tr68RpDcDrfTXf+hoi9dLpA9xH+BxEE4vPpmuUojLKO9r/VCMO02YmYvnQMGLMZBbWOPS6Iv6SN+MGoi7ibi6pjfoAAA","h":11,"s":20},"rio-evening-wide":{"q":"data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACwAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JaACdACHUrgFLrCLPgAD+kVuOe/bgSfBUypKwlJ8rIj5OtM7QrQfjWEUmDj+EfZwDz6hmG8W+ecvCg8H6FbLGTm45dZVNbD0Yxi5VFNMZiEGsEeazNS5E/UbOrqbt+2MuDxWFR/BHgAAA","h":10,"s":19},"saopaulo-day-tall":{"q":"data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBACdASoOABgAPu1iqU2ppaOiMAgBMB2JQBOgMXhZr/gSr9uK/JYFeUAA/useZ1AJLkzMjiZswZBXDXIDqKhNZXtZNq9IXvYIoTT3tJJ5nvPdDdLWRHn/3uYABgMCvYaQGX4RQoS2gOFuAEJhz9X0tODkQgblV81576WpLAXuA7eyv/Pf87bgK7UDVyy5oD+ajIiEwAQm3nfpAozKCCBZAAA=","h":205,"s":13},"saopaulo-day-wide":{"q":"data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdAYwS35qzee9KvAjFxClcAPlp8K4JrDsfTYbcUXPNsLTVW4zPZr2BbEklT09bYJAGa46J5HST1ceUgNudTGugUkLcDmkCaoP6S5Gu420YWZZ206gmuMbSVZqYxgNNMkIIUQt9RjN1bqHrWupF6ibpZbofJ4AAAA==","h":160,"s":10},"saopaulo-evening-tall":{"q":"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADQAwCdASoOABgAPu1iqU2ppaOiMAgBMB2JZQAAW7pd8FUCF/BWnugA/ucdpPl45F/fjq1DEqrqCTl9jgR9DjC66Pe7w4cUn1RrI8w5/jiz1zrb7WmLKA9aPy5DgLahZJzyUH/SmE6YRHAA","h":34,"s":6},"saopaulo-evening-wide":{"q":"data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAAAQBACdASoYAA4APu1iqU2ppaOiMAgBMB2JZQCsACHemc8TJi+dl9odAAD+04azr0LBIfc5yGIeCuN0H+PCjZZ1oAEBAsF5FzUyQ9xuvk2IchQWs2hU8aaHuWAosknfZ26oqErSm/g26+ESj0Y4iAAA","h":36,"s":4},"zimbabwe-day-tall":{"q":"data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAADwAwCdASoOABgAPu1orU6ppiSiMAgBMB2JQBdgDTFBNZ4tWu99exCAAP78eiayFDcvYdIytTSU/VMW4qlEeHDOkyzqdjxizkTurLhOAs5yKQMg114nxEx6Z6tJteLLBCPFpFvwf801rQ9H3kass9COAcj2LaJqq6QbgAAA","h":216,"s":10},"zimbabwe-day-wide":{"q":"data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBfnBDwjSkahZFJK0m4AAP7qgnb6cko3A/tLvisIsWNuoT03Fwqyr3oyLpNcQ4sRMRvKZ4r0m96L77AFP7C/R/JhU/6N9+er6Zbhn/R3qe3L7fw1u2+eBDz+C7/lwSxWh+Z8AAA=","h":166,"s":18}}};
+// Логика Noonward: солнце, выбор первого места, выбор ролика, подбор поездки.
+// Проверено прогоном: node logika.mjs --test
+const PLACES = [ // порядок полёта: на запад, вслед за полуднем
+  { id: 'africa',   lat: -2.33,   lon: 34.83,   tz: 'Africa/Dar_es_Salaam', days: 7 },
+  { id: 'zimbabwe', lat: -17.925, lon: 25.857,  tz: 'Africa/Harare',        days: 4 },
+  { id: 'london',   lat: 51.505,  lon: -0.075,  tz: 'Europe/London',        days: 4 },
+  { id: 'rio',      lat: -22.952, lon: -43.210, tz: 'America/Sao_Paulo',    days: 5 },
+  { id: 'saopaulo', lat: -23.561, lon: -46.656, tz: 'America/Sao_Paulo',    days: 4 },
+  { id: 'newyork',  lat: 40.706,  lon: -73.997, tz: 'America/New_York',     days: 5 },
+];
+
+const R = Math.PI / 180;
+// Приближение NOAA: склонение (рад) и уравнение времени (мин)
+function sun(date) {
+  const start = Date.UTC(date.getUTCFullYear(), 0, 1);
+  const g = 2 * Math.PI / 365 * ((date - start) / 864e5 - 0.5);
+  const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g)
+    + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+  const eot = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g)
+    - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+  return { decl, eot };
+}
+// Солнечное время места в часах 0..24. 12 = солнце в высшей точке. Это координата места на ленте.
+function solarHour(place, date = new Date()) {
+  const utc = date.getUTCHours() * 60 + date.getUTCMinutes() + date.getUTCSeconds() / 60;
+  return ((((utc + place.lon * 4 + sun(date).eot) / 60) % 24) + 24) % 24;
+}
+// Высота солнца над горизонтом, градусы
+function sunHeight(place, date = new Date()) {
+  const { decl } = sun(date), h = (solarHour(place, date) - 12) * 15 * R, l = place.lat * R;
+  return Math.asin(Math.sin(l) * Math.sin(decl) + Math.cos(l) * Math.cos(decl) * Math.cos(h)) / R;
+}
+// Первое место: солнце над горизонтом и ближе всего к полудню; везде ночь: где раньше рассвет
+function firstPlace(date = new Date()) {
+  const lit = PLACES.filter(p => sunHeight(p, date) > 0);
+  if (lit.length) return lit.sort((a, b) => Math.abs(solarHour(a, date) - 12) - Math.abs(solarHour(b, date) - 12))[0].id;
+  for (let m = 5; m < 1440; m += 5) {
+    const t = new Date(+date + m * 6e4), p = PLACES.find(x => sunHeight(x, t) > 0);
+    if (p) return p.id;
+  }
+  return PLACES[0].id;
+}
+// Какой ролик показать. has = массив имеющихся роликов места: ['day','evening','night']
+function clipFor(place, has, date = new Date()) {
+  const h = sunHeight(place, date);
+  if (h < -6 && has.includes('night')) return 'night';
+  if (h <= 6 && has.includes('evening')) return 'evening';
+  return 'day';
+}
+
+// ---- Подбор ----
+const VIEW = { wild: { africa: 4, zimbabwe: 3 }, water: { zimbabwe: 4, rio: 4, london: 2, newyork: 1 }, city: { london: 4, newyork: 4, saopaulo: 4, rio: 1 } };
+const MOVE = { foot: { saopaulo: 2, london: 1, africa: 1 }, boat: { london: 3, newyork: 1 }, high: { rio: 1, newyork: 2, zimbabwe: 1 } };
+const DAYS = { short: { zimbabwe: 2, saopaulo: 2, london: 2 }, mid: { rio: 2, newyork: 2, africa: 1 }, long: { africa: 2, rio: 1, newyork: 1 } };
+const SEASON = { // янв..дек: 2 лучший, 1 хорошо, 0 не лучший
+  africa: [2, 2, 2, 0, 0, 1, 2, 2, 2, 2, 0, 1], zimbabwe: [0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 0],
+  london: [0, 0, 0, 1, 2, 2, 2, 2, 2, 1, 0, 0], rio: [1, 1, 1, 1, 2, 2, 2, 2, 2, 1, 1, 1],
+  saopaulo: [0, 0, 1, 2, 2, 2, 2, 2, 2, 1, 0, 0], newyork: [0, 0, 0, 1, 2, 2, 1, 1, 2, 2, 1, 1],
+};
+// month 0..11 → места по убыванию; [0] ответ, [1] «Also worth a look»
+function match({ view, move, month, days }) {
+  const ids = PLACES.map(p => p.id);
+  const s = Object.fromEntries(ids.map(p => [p, (VIEW[view][p] || 0) + (MOVE[move][p] || 0) + (DAYS[days][p] || 0) + (SEASON[p][month] || -3)]));
+  return ids.map(id => ({ id, score: s[id], season: SEASON[id][month] }))
+    .sort((a, b) => b.score - a.score || b.season - a.season || ids.indexOf(a.id) - ids.indexOf(b.id));
+}
+
+
+// D (данные), PLACES, solarHour, sunHeight, firstPlace, clipFor, match вшивает build.mjs
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const T = D.text, body = document.body, root = document.documentElement;
+const ids = PLACES.map(p => p.id), P = Object.fromEntries(PLACES.map(p => [p.id, p]));
+const has = Object.fromEntries(ids.map(id => [id, ['day', 'evening', 'night'].filter(l => D.clips[id + '-' + l])]));
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, a, b) => clamp((t - a) / (b - a));
+const out3 = u => 1 - (1 - u) ** 3, inOut = u => u < .5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2;
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
+const mod = (a, n) => ((a % n) + n) % n;
+const name = id => T.places[id].name;
+const LINES = { rio: ['Rio de', 'Janeiro'], newyork: ['New', 'York'], saopaulo: ['São', 'Paulo'] };
+const bigName = id => (LINES[id] || [name(id)]).map(x => `<span>${x}</span>`).join(' ');
+
+// ---- время ----
+const fixed = Date.parse(new URLSearchParams(location.search).get('t') || '');
+const now = () => new Date(isNaN(fixed) ? Date.now() : fixed + performance.now());
+const zones = {};
+function offset(id, d = now()) { // минуты от UTC
+  const f = zones[id] ||= new Intl.DateTimeFormat('en-US', { timeZone: P[id].tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric' });
+  const p = Object.fromEntries(f.formatToParts(d).map(x => [x.type, +x.value]));
+  return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(d / 1000) * 1000) / 60000);
+}
+const hhmmss = (d, off) => new Date(+d + off * 60000).toISOString().slice(11, 19);
+const hhmm = id => hhmmss(now(), offset(id)).slice(0, 5);
+const span = (tpl, min) => {
+  const h = Math.floor(min / 60), m = Math.round(min % 60);
+  return fill(tpl, { h, m }).replace(/(^|\s)0 h /, '$1');
+};
+function sunText(id) {
+  const p = P[id], d = now(), S = T.clock.sun, alt = sunHeight(p, d), h = solarHour(p, d);
+  if (alt <= 0) {
+    let m = 0; while (m < 1440 && sunHeight(p, new Date(+d + m * 60000)) <= 0) m += 2;
+    return span(S.night, m);
+  }
+  if (alt < 6) return S.low;
+  if (Math.abs(h - 12) < .25) return S.noon;
+  return h < 12 ? span(S.morning, Math.round((12 - h) * 60)) : span(S.afternoon, Math.round((h - 12) * 60));
+}
+
+// ---- кадр ----
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const net = navigator.connection || {};
+let stopped = calm.matches || !!net.saveData; // пауза действует на все места
+const isTall = () => innerHeight > innerWidth;
+const kind = () => isTall() ? 'tall' : 'wide';
+const fileFor = c => isTall() ? c.files.tall : innerWidth * devicePixelRatio >= 2560 && !net.saveData && (net.effectiveType || '4g') === '4g' && c.files.top ? c.files.top : c.files.wide;
+const keyFor = id => id + '-' + clipFor(P[id], has[id], now());
+const posterUrl = key => D.posters + `${key}-${kind()}-v1.webp`;
+function focus(c) { // какая часть кадра остаётся видна на узком окне
+  if (isTall() || !c.focusX) return '50%';
+  const V = innerWidth, W = Math.max(V, innerHeight * 16 / 9);
+  return W - V < 2 ? '50%' : clamp(((c.focusX[0] + c.focusX[1]) / 2 * W - V / 2) / (W - V)) * 100 + '%';
+}
+class Shot {
+  constructor(el) {
+    this.el = el; this.v = $('video', el); this.still = $('.still', el); this.key = null; this.want = false;
+    this.v.addEventListener('playing', () => { if (this.on) { this.still.style.opacity = 0; this.shown = true; this.first?.(); if (this === A) said(''); } });
+    this.v.addEventListener('error', () => { if (this.on && this.v.error) { this.failed = true; if (this === A && !flight) trouble(); } });
+  }
+  get ready() { return this.poster && (stopped || this.failed || this.v.readyState >= 3); }
+  set(key) {
+    this.drop(); this.key = key; this.kind = kind(); this.poster = false;
+    const url = posterUrl(key), tone = D.tone[key + '-' + this.kind], im = new Image(), clip = D.clips[key], x = focus(clip);
+    this.still.style.cssText = `background-image:url(${url}),url(${tone.q});background-position-x:${x}`;
+    this.v.style.objectPosition = x + ' 50%';
+    im.src = url;
+    return this.seen = im.decode().catch(() => {}).then(() => { if (this.key === key) this.poster = true; });
+  }
+  load() {
+    if (this.on) return;
+    this.on = true; this.failed = false; this.v.preload = 'auto'; this.v.src = D.cdn + fileFor(D.clips[this.key]); this.v.load();
+  }
+  play() {
+    this.load();
+    this.v.play()?.catch(e => { if (e.name === 'NotAllowedError') { stopped = true; paintPause(); } });
+  }
+  drop() {
+    this.key = null; this.shown = this.failed = false; this.first = null; this.still.style.opacity = '';
+    if (this.on) { this.on = false; this.v.pause(); this.v.removeAttribute('src'); this.v.load(); }
+  }
+}
+let [A, B] = $$('.layer').map(el => new Shot(el));
+const clouds = { el: $('#clouds'), v: $('#clouds video'), still: $('#clouds .still') };
+function readyClouds() {
+  if (clouds.kind === kind()) return;
+  clouds.kind = kind(); clouds.v.playing = false;
+  clouds.still.style.cssText = `background-image:url(${posterUrl('clouds')}),url(${D.tone['clouds-' + kind()].q})`;
+  if (calm.matches || net.saveData) return;
+  clouds.v.preload = 'auto'; clouds.v.src = D.cdn + (isTall() ? D.clips.clouds.files.tall : D.clips.clouds.files.wide); clouds.v.load();
+}
+clouds.v.addEventListener('playing', () => { clouds.v.style.opacity = 1; });
+
+// ---- состояние фильма ----
+let sayTimer;
+function said(text, retry) {
+  clearTimeout(sayTimer);
+  $('#state span').textContent = text; $('#retry').hidden = !retry; $('#state').classList.toggle('on', !!text);
+}
+function trouble() { said(navigator.onLine ? T.states.videoError : T.states.offline, true); }
+function paintPause() {
+  body.classList.toggle('stopped', stopped); $('#pause').setAttribute('aria-label', stopped ? T.controls.play : T.controls.pause); $('#pause').title = stopped ? T.controls.play : T.controls.pause;
+}
+let covered = false, warm;
+function live() { // фильм текущего места
+  if (stopped || covered || flight) return;
+  const shot = A, key = A.key;
+  shot.seen.then(() => {
+    if (shot !== A || A.key !== key || stopped || covered || flight) return;
+    if (A.failed) { A.on = false; }
+    A.play();
+    if (!A.shown) { clearTimeout(sayTimer); sayTimer = setTimeout(() => { if (A === shot && A.key === key && !A.shown && !A.failed && !flight && !stopped) said(T.states.loading); }, 1200); }
+    const soon = () => { clearTimeout(warm); warm = setTimeout(() => { if (!flight) { readyClouds(); prepare(step(cur, 1)); } }, 1200); };
+    A.shown ? soon() : A.first = soon;
+  });
+}
+function prepare(id) {
+  const key = keyFor(id);
+  if (B.key !== key || B.kind !== kind()) B.set(key);
+  if (!stopped) B.seen.then(() => { if (B.key === key) B.load(); });
+}
+function toggle() {
+  stopped = !stopped; paintPause(); said('');
+  if (stopped) A.v.pause(); else live();
+}
+
+// ---- место ----
+let cur = null, target = null, flight = null, view = null, intro = false, moved = false;
+const step = (id, n) => ids[mod(ids.indexOf(id) + n, ids.length)];
+function facts(id) {
+  $('#name').innerHTML = bigName(id); $('#where').textContent = D.clips[keyFor(id)].shows.split(',')[0]; $('#sun').textContent = sunText(id);
+  $('#clock').textContent = hhmmss(now(), offset(id)); $('#clock').setAttribute('aria-label', fill(T.clock.label, { place: name(id) }));
+  $('#line').textContent = intro ? T.intro.line : T.places[id].line; $('#sub').textContent = intro ? T.intro.sub : '';
+}
+function paint(id, key) {
+  const c = D.clips[key], tone = D.tone[key + '-' + kind()];
+  facts(id);
+  root.style.setProperty('--h', tone.h); root.style.setProperty('--s', tone.s);
+  $('#open').href = `#${id}/trip`;
+  $('#credit').textContent = fill(T.clock.credit, c); $('#credit').href = c.url;
+  body.dataset.side = body.classList.contains('over') ? 'left' : side(c);
+  mark(id);
+}
+const side = c => /centre/.test(c.textSide) ? 'centre' : /right/.test(c.textSide) ? 'right' : 'left';
+function cut(id, soft) { // без перелёта: первый вход, прямой адрес, спокойный режим
+  const key = keyFor(id);
+  if (flight) land(true);
+  if (!A.key || !soft) { A.set(key); A.el.classList.add('on'); done(); return; }
+  if (B.key !== key || B.kind !== kind()) B.set(key);
+  flight = { to: id, calm: true };
+  Promise.race([B.seen, new Promise(r => setTimeout(r, 1000))]).then(() => {
+    B.el.style.cssText = 'z-index:2;opacity:0;transition:opacity .3s'; B.el.offsetWidth; B.el.style.opacity = 1; paint(id, key); placeOrb(P[id]);
+    setTimeout(() => { flight = null; swap(); done(); }, 330);
+  });
+  function done() { cur = id; paint(id, key); placeOrb(P[id]); live(); if (target && target !== cur && view === 'film') fly(target); }
+}
+function swap() {
+  A.el.classList.remove('on'); A.el.style.cssText = ''; A.drop();
+  [A, B] = [B, A]; A.el.classList.add('on'); A.el.style.cssText = '';
+}
+
+// ---- перелёт ----
+const km = (a, b) => {
+  const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2;
+  return Math.round(2 * 6371 * Math.asin(Math.sqrt(x)));
+};
+const END = 4.9, HOLD = 2.9;
+function fly(id, from = 0) {
+  if (calm.matches) { moved = true; intro = false; hintOff(); return cut(id, true); }
+  readyClouds(); prepare(id); clearTimeout(warm); clearTimeout(sayTimer); said('');
+  const a = P[cur], b = P[id], next = step(cur, 1) === id, min = Math.round(mod(a.lon - b.lon, 360) * 4);
+  $('#air-to').textContent = fill(T.flight.to, { place: name(id) });
+  $('#air-km').textContent = fill(T.flight.distance, { km: km(a, b).toLocaleString('en-US') });
+  $('#air-sun').textContent = !next ? '' : min < 60 ? fill(T.flight.sunTakesMin, { m: min }) : fill(T.flight.sunTakes, { h: Math.floor(min / 60), m: min % 60 });
+  let turn = solarHour(b, now()) - solarHour(a, now());
+  if (next && turn > 0) turn -= 24; if (step(cur, -1) === id && turn < 0) turn += 24;
+  flight = { from: cur, to: id, key: B.key, t: from, held: 0, turn, h0: solarHour(a, now()), o0: offset(cur), o1: offset(id), last: 0 };
+  body.classList.add('flying'); A.v.pause(); moved = true; hintOff();
+  if (!frozen) requestAnimationFrame(tick);
+}
+let frozen = false;
+function tick(ms) {
+  const f = flight; if (!f || f.calm || frozen) return;
+  const dt = f.last ? Math.min(.1, (ms - f.last) / 1000) : 0; f.last = ms;
+  let t = f.t + dt;
+  if (t >= HOLD && f.t <= HOLD && !B.ready && f.held < 2) { f.held += t - HOLD; t = HOLD; }
+  f.t = t; renderFlight(t, f);
+  t >= END ? land() : requestAnimationFrame(tick);
+}
+const S = (el, o, tr) => { el.style.opacity = o; if (tr !== undefined) el.style.transform = tr; };
+const el = Object.fromEntries(['name', 'facts', 'air', 'shade', 'notes', 'open'].map(k => [k, $('#' + k)]));
+function leave(t) { // камера уходит вперёд, имя проплывает мимо
+  S(A.el, 1, `scale(${1 + .6 * Math.min(1, t / 2.4) ** 3 + .05 * ramp(t, 0, .9)})`);
+  S(el.facts, 1 - ramp(t, 0, .35), `translateY(${ramp(t, 0, .35) * 18}px)`);
+  S(el.name, 1 - ramp(t, .5, 1.1), `scale(${1 + .75 * ramp(t, 0, 1.1) ** 2})`);
+  S(el.shade, 1 - ramp(t, .3, 1)); S(el.notes, 1 - ramp(t, 0, .35));
+}
+function renderFlight(t, f) {
+  const past = t >= 2.4, tc = t - 1.6 + f.held;
+  if (past !== !!f.past) {
+    f.past = past;
+    if (past) { intro = false; paint(f.to, f.key); } else { paint(f.from, A.key); }
+  }
+  if (!past) leave(t);
+  else {
+    S(A.el, 0);
+    S(B.el, 1, `scale(${1.35 - .35 * out3(ramp(t, 2.9, 4.9))})`);
+    S(el.name, ramp(t, 3.25, 3.85), `scale(${.8 + .2 * out3(ramp(t, 3.25, 4.6))})`);
+    S(el.facts, ramp(t, 3.8, 4.4), `translateY(${18 * (1 - out3(ramp(t, 3.8, 4.6)))}px)`);
+    S(el.shade, ramp(t, 3, 3.9)); S(el.notes, ramp(t, 3.8, 4.4));
+  }
+  if (t >= 2.7 && !f.live) { f.live = true; if (!stopped) B.play(); }
+  const c = t < 2.9 ? ramp(t, 1.6, 2.4) : 1 - ramp(t, 2.9, 3.8);
+  S(clouds.el, c, `scale(${1.25 + .62 * (1 - Math.exp(-Math.max(0, tc) / 1.3))})`);
+  const cv = clouds.v;
+  if (c > 0 && !f.sky) { f.sky = true; if (cv.readyState >= 2) { cv.currentTime = 0; cv.playbackRate = 1.7; cv.play().catch(() => {}); } }
+  if (cv.currentTime > 3.75 || (f.sky && c === 0)) cv.pause();
+  const o = ramp(t, 1.6, 2) * (1 - ramp(t, 2.9, 3.2));
+  S(el.air, o, `scale(${1 + .05 * ramp(tc, 0, 1.6)})`); el.air.style.visibility = o ? 'visible' : 'hidden';
+  const g = inOut(ramp(t, 1.2, 3.4));
+  $('#air-clock').textContent = hhmmss(now(), f.o0 + (f.o1 - f.o0) * inOut(ramp(t, 1.7, 2.8)));
+  setOrb(f.h0 + f.turn * g);
+}
+function rest() {
+  for (const k in el) el[k].style.opacity = el[k].style.transform = el[k].style.visibility = '';
+  clouds.el.style.opacity = clouds.el.style.transform = ''; clouds.v.pause(); clouds.v.style.opacity = '';
+  body.classList.remove('flying');
+}
+function land(early) {
+  const f = flight; flight = null; intro = false;
+  if (f.calm) return;
+  if (!f.live && !stopped) B.play();
+  swap(); rest(); cur = f.to; paint(cur, A.key); placeOrb(P[cur]);
+  if (early) return;
+  live(); if (A.failed) trouble();
+  if (view === 'film' && target && target !== cur) fly(target);
+}
+function hintOff() { $('#hint').textContent = ''; }
+
+// ---- линия солнца ----
+const path = $('#path'), orb = $('#orb') || path.appendChild(Object.assign(document.createElement('span'), { id: 'orb' }));
+let W = 0, H = 56;
+const X = h => mod(h, 24) / 24 * W, Y = h => H / 2 - (H / 2 - 2) * Math.cos((h - 12) / 12 * Math.PI);
+const UP = { africa: 1, london: 1, saopaulo: 1 }, pts = {};
+path.setAttribute('aria-label', T.controls.sunLine);
+path.insertAdjacentHTML('afterbegin', `<svg aria-hidden="true"><path class="p-night"/><path class="p-day"/><path class="p-hor"/></svg><span id="noon" aria-hidden="true">Noon</span>` +
+  ids.map(id => `<div class="pt${UP[id] ? '' : ' down'}" data-id="${id}"><i></i><button type="button">${name(id)}</button></div>`).join(''));
+for (const n of $$('.pt')) pts[n.dataset.id] = n;
+const small = () => innerWidth < 900;
+function layout() {
+  W = path.clientWidth; if (!W) return; H = small() ? 36 : 56;
+  const line = (a, b) => { let s = ''; for (let i = 0; i <= 60; i++) { const h = a + (b - a) * i / 60; s += `${i ? 'L' : 'M'}${(h / 24 * W).toFixed(1)} ${Y(h).toFixed(1)}`; } return s; };
+  $('.p-day').setAttribute('d', line(6, 18)); $('.p-night').setAttribute('d', line(0, 6) + line(18, 24)); $('.p-hor').setAttribute('d', `M0 ${H / 2}H${W}`);
+  points(); if (cur && !flight) placeOrb(P[cur]);
+}
+function points() {
+  if (!W) return; const d = now(); let busy = false;
+  for (const id of ids) {
+    const h = solarHour(P[id], d), x = X(h), b = $('button', pts[id]), w = b.offsetWidth / 2, sx = clamp(x, w - 6, W - w + 6) - x;
+    pts[id].style.transform = `translate(${x}px,${Y(h)}px)`; b.style.left = sx + 'px';
+    b.setAttribute('aria-label', `${name(id)}, ${hhmm(id)}`);
+    const here = pts[id].classList.contains('here'); if (!small() && !UP[id] && Math.abs(x + sx - W / 2) < w + 34 || here && Math.abs(x - W / 2) < 40) busy = true;
+    if (small() && here && Math.abs(x + sx - W / 2) < w + 24) busy = true;
+  }
+  $('#noon').style.visibility = busy ? 'hidden' : '';
+}
+function mark(id) { for (const k of ids) { pts[k].classList.toggle('here', k === id); k === id ? pts[k].setAttribute('aria-current', 'true') : pts[k].removeAttribute('aria-current'); } points(); }
+const setOrb = h => { orb.style.transform = `translate(${X(h)}px,${Y(h)}px)`; };
+const placeOrb = p => setOrb(solarHour(p, now()));
+new ResizeObserver(layout).observe(path);
+
+let drag = null, eatClick = false;
+const nearest = x => ids.reduce((m, id) => { const d = Math.abs(x - X(solarHour(P[id], now()))), r = Math.min(d, W - d); return r < m[1] ? [id, r] : m; }, [null, 1e9])[0];
+path.addEventListener('pointerdown', e => { if (e.button) return; e.stopPropagation(); eatClick = false; drag = { x: e.clientX, id: null, on: false }; });
+path.addEventListener('pointermove', e => {
+  if (!drag) return; const dx = e.clientX - drag.x;
+  if (!drag.on) { if (Math.abs(dx) < 6) return; drag.on = true; path.setPointerCapture(e.pointerId); path.classList.add('drag'); }
+  let id;
+  if (small()) { const n = clamp(Math.round(-dx / 44), -5, 5); id = step(target, n); if (!flight) placeOrb(P[id]); }
+  else { const x = clamp(e.clientX - path.getBoundingClientRect().left, 0, W - .01); id = nearest(x); if (!flight) setOrb(x / W * 24); }
+  if (id !== drag.id) { drag.id = id; if (!flight) { facts(id); mark(id); } }
+});
+const dropDrag = e => {
+  if (!drag) return; const d = drag; drag = null; path.classList.remove('drag');
+  if (!d.on) return; eatClick = true; setTimeout(() => eatClick = false, 60);
+  if (e.type === 'pointercancel' || !d.id || d.id === cur) { if (!flight) { facts(cur); mark(cur); placeOrb(P[cur]); } if (e.type === 'pointercancel') return; }
+  go(d.id);
+};
+path.addEventListener('pointerup', dropDrag); path.addEventListener('pointercancel', dropDrag);
+path.addEventListener('click', e => {
+  if (eatClick) { eatClick = false; return; }
+  const pt = e.target.closest('.pt'); go(pt ? pt.dataset.id : nearest(e.clientX - path.getBoundingClientRect().left));
+});
+
+// ---- управление ----
+const go = id => { if (id && id !== target) location.hash = id; };
+const move = n => go(step(target, n));
+let wheelAt = 0;
+addEventListener('wheel', e => {
+  if (view !== 'film' || menuOn || e.ctrlKey) return;
+  const quiet = e.timeStamp - wheelAt > 200; wheelAt = e.timeStamp;
+  const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (quiet && Math.abs(d) > 1) move(d > 0 ? 1 : -1);
+}, { passive: true });
+const film = $('#film'); let pull = null;
+film.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || e.target.closest('a,button')) return; pull = { x: e.clientX, y: e.clientY, d: 0 }; });
+film.addEventListener('pointermove', e => {
+  if (!pull) return; const dx = e.clientX - pull.x, dy = e.clientY - pull.y;
+  pull.d = Math.abs(dx) > Math.abs(dy) ? dx : dy;
+  if (!flight && !calm.matches) leave(Math.min(.8, Math.abs(pull.d) / 220));
+});
+const unpull = e => {
+  if (!pull) return; const d = pull.d; pull = null;
+  if (e.type === 'pointerup' && Math.abs(d) >= 44) { lead = flight ? 0 : Math.min(.8, Math.abs(d) / 220); return move(d < 0 ? 1 : -1); }
+  if (!flight) rest(), A.el.style.cssText = '';
+};
+let lead = 0;
+film.addEventListener('pointerup', unpull); film.addEventListener('pointercancel', unpull);
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (menuOn) menu(false); else if (view !== 'film') shut(); return; }
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || menuOn || view !== 'film' || e.target.closest('input,select,textarea')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+  else if (/^[1-6]$/.test(e.key)) go(ids[e.key - 1]);
+  else if (e.key === ' ' && !e.target.closest('a,button')) { e.preventDefault(); toggle(); }
+});
+if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm.matches) {
+  const sh = $('#shift'); let tx = 0, ty = 0, x = 0, y = 0, run = false;
+  const ease = () => {
+    x += (tx - x) * .07; y += (ty - y) * .07; run = Math.abs(tx - x) + Math.abs(ty - y) > .004;
+    sh.style.transform = `translate3d(${x.toFixed(3)}%,${y.toFixed(3)}%,0) scale(1.03)`; if (run) requestAnimationFrame(ease);
+  };
+  addEventListener('pointermove', e => { tx = -(e.clientX / innerWidth - .5) * 2.8; ty = -(e.clientY / innerHeight - .5) * 2.8; if (!run) { run = true; requestAnimationFrame(ease); } }, { passive: true });
+}
+$('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1); $('#pause').onclick = toggle;
+$('#retry').onclick = () => { said(''); A.failed = false; A.on = false; live(); };
+addEventListener('offline', () => said(T.states.offline)); addEventListener('online', () => { said(''); if (A.failed) $('#retry').click(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !flight && A.key) live(); });
+
+// ---- меню ----
+let menuOn = false, opener;
+const peek = id => { const k = $('#peek'); if (id && id !== cur) k.style.backgroundImage = `url(${posterUrl(keyFor(id))})`; k.style.opacity = id && id !== cur ? 1 : 0; };
+const dim = o => { $('#dim').style.opacity = o; };
+const foot = () => `<footer><div class="wrap"><p>${T.footer.credit}. ${T.footer.fiction}</p><a class="link" href="#films">${T.footer.films}</a></div></footer>`;
+function menu(on) {
+  if (on === menuOn) return; menuOn = on; const m = $('#menu');
+  if (on) {
+    opener = document.activeElement;
+    m.innerHTML = `<ul class="places">${ids.map(id => `<li><a href="#${id}" data-peek="${id}"><time>${hhmm(id)}</time><span class="big">${name(id)}</span></a></li>`).join('')}</ul>
+      <div class="more"><a href="#match">${T.nav.match}</a><a href="#plan">${T.nav.request}</a><a href="#films">${T.footer.films}</a></div>
+      <p class="end"><span>${T.footer.credit}</span><span>${T.footer.fiction}</span></p>`;
+    ids.forEach(id => new Image().src = posterUrl(keyFor(id)));
+  }
+  m.hidden = !on; $('main').inert = on; body.classList.toggle('menu-on', on); chrome();
+  $$('[data-menu]').forEach(b => b.setAttribute('aria-expanded', on)); peek(null); dim(on ? .5 : dimFor[view] || 0);
+  if (on) $('.places a', m).focus({ preventScroll: true }); else opener?.focus?.({ preventScroll: true });
+}
+const dimFor = { match: .5, plan: 0, films: .78, lost: .3 };
+const chrome = () => { $('[data-shut]').hidden = !menuOn && view === 'film'; };
+$$('[data-menu]').forEach(b => b.onclick = () => menu(true));
+$('[data-shut]').onclick = () => menuOn ? menu(false) : shut();
+for (const ev of ['pointerover', 'focusin']) document.addEventListener(ev, e => { const a = e.target.closest?.('[data-peek]'); if (a) peek(a.dataset.peek); });
+$('#menu').addEventListener('click', e => { if (e.target.closest('a')) { opener = null; menu(false); } });
+$('#menu').addEventListener('pointerleave', () => peek(null));
+
+// ---- адреса ----
+const trail = []; let planFor = {};
+function shut() {
+  const before = trail[trail.length - 2];
+  if (before && (view === 'trip' ? before === cur : true)) history.back(); else location.hash = cur;
+}
+const start = firstPlace(now());
+function route(first) {
+  const h = decodeURIComponent(location.hash.slice(1)), [id, sub] = h.split('/');
+  let v = 'lost', to = null;
+  if (!h) { v = 'lost' in body.dataset ? 'lost' : 'film'; to = start; }
+  else if (P[id] && sub === undefined) { v = 'film'; to = id; }
+  else if (P[id] && sub === 'trip') { v = 'trip'; to = id; }
+  else if (['match', 'plan', 'films'].includes(h)) v = h;
+  const mine = v === 'film' ? to : h;
+  if (trail[trail.length - 2] === mine) trail.pop(); else if (trail[trail.length - 1] !== mine) trail.push(mine);
+  const was = view; view = v; target = to || cur || start;
+  body.dataset.view = v; body.classList.toggle('over', v !== 'film');
+  if (menuOn) { opener = null; menu(false); }
+  peek(null); covered = false; chrome(); dim(dimFor[v] || 0);
+  const sheet = $('#sheet'); sheet.hidden = v === 'film'; if (v === 'film') sheet.innerHTML = '';
+  if (first) { intro = !h; cut(target); }
+  if (v !== 'film') {
+    if (flight) land(true); if (target !== cur && !flight) cut(target, true);
+    body.dataset.side = 'left';
+    sheet.innerHTML = { trip: trip, match: () => ask(), plan: plan, films: films, lost: lost }[v]();
+    if (v === 'match') bindAsk(); if (v === 'plan') bindPlan();
+    document.title = (v === 'trip' ? name(to) : v === 'match' ? T.nav.match : v === 'plan' ? T.form.title : v === 'films' ? T.footer.films : T.notFound.title.replace(/\.$/, '')) + '. ' + T.brand.name;
+    scrollTo(0, 0); if (!first) $('h1', sheet)?.focus({ preventScroll: true }); live();
+  } else {
+    document.title = T.brand.title; scrollTo(0, 0);
+    if (was && was !== 'film') { paint(cur, A.key); layout(); $('#name').focus({ preventScroll: true }); }
+    const from = lead; lead = 0;
+    if (!first) { if (target !== cur && !flight) fly(target, from); else if (!flight) live(); }
+  }
+}
+addEventListener('hashchange', () => route(false));
+$('[data-skip]').onclick = e => { e.preventDefault(); $('main').focus(); };
+$('[data-home]').href = 'lost' in body.dataset ? './' + location.search : '#' + start;
+
+// ---- листы ----
+const H1 = (t, c = '') => `<h1 tabindex="-1" ${c}>${t}</h1>`;
+function trip() {
+  const id = target, p = T.places[id], L = T.tripLabels, n = step(id, 1), li = a => a.map(x => `<li>${x}</li>`).join('');
+  planFor = { place: id };
+  return `<article><header class="t-head wrap rise">${H1(bigName(id).replace(/<\/?span>/g, ''))}<p>${p.where}. ${fill(L.days, { n: P[id].days })}</p></header>
+  <div class="t-body"><div class="wrap t-intro"><p class="lead">${p.text}</p><div><h2>${L.best}</h2><p class="best">${p.best}</p><p>${p.season}</p></div></div>
+  <div class="fill"><section class="wrap t-days"><h2>${L.sample}</h2><ol>${p.days.map((d, i) => `<li><span class="d">${fill(L.day, { n: i + 1 })}</span><h3>${d[0]}</h3><p>${d[1]}</p></li>`).join('')}</ol></section>
+  <section class="wrap t-inc"><div><h2>${L.included}</h2><ul>${li(T.included)}</ul></div><div><h2>${L.notIncluded}</h2><ul>${li(T.notIncluded)}</ul></div><div><h2>${L.facts}</h2><ul>${li(p.facts)}</ul></div></section>
+  <div class="wrap t-cta"><a class="btn" href="#plan">${L.plan}</a></div></div></div>
+  <a class="t-next" href="#${n}" style="background-image:url(${posterUrl(keyFor(n))})"><span>${T.controls.next}</span><strong class="big">${name(n)}</strong></a>${foot()}</article>`;
+}
+addEventListener('scroll', () => {
+  body.classList.toggle('scrolled', scrollY > 8);
+  if (view !== 'trip' || flight) return;
+  const y = scrollY / innerHeight; dim(clamp(y * .9, 0, .8));
+  const c = y > 1.15; if (c !== covered) { covered = c; c ? A.v.pause() : live(); }
+}, { passive: true });
+const lost = () => `<div class="wrap full lost rise">${H1(T.notFound.title)}<p>${T.notFound.text}</p><a class="btn" href="${'lost' in body.dataset ? './' + location.search : '#' + cur}">${T.notFound.cta}</a></div>${foot()}`;
+function films() {
+  const light = { day: 'day', evening: 'low sun', night: 'night' }, all = Object.values(D.clips), same = s => all.filter(c => c.shows === s).length > 1;
+  return `<div class="wrap full films rise">${H1(T.footer.films)}<p>${T.footer.filmsNote}</p><ul>${all.map(c => `<li><b>${c.shows ? c.shows + (same(c.shows) ? ', ' + light[c.light] : '') : 'Clouds, between places'}</b><span>${esc(c.author)}</span><a class="link" href="${c.url}" target="_blank" rel="noopener">${c.source}</a></li>`).join('')}</ul></div>${foot()}`;
+}
+// подбор
+let qa = {}, qs = 0; const QK = ['view', 'move', 'month', 'days'];
+function ask() {
+  if (qs < 4) {
+    const k = QK[qs], q = T.match.questions[k], a = Array.isArray(q.a) ? q.a.map((t, i) => [i, t]) : Object.entries(q.a);
+    return `<div class="wrap full q rise"><p class="step">${T.match.title}</p>${H1(q.q)}<ul class="${k === 'month' ? 'months' : ''}">${a.map(([v, t]) => `<li><button type="button" data-a="${v}">${t}</button></li>`).join('')}</ul>
+    <div class="tools">${qs ? `<button type="button" class="link" data-back>${T.match.back}</button>` : ''}</div></div>${foot()}`;
+  }
+  const [r, s] = match(qa), m = T.match.questions.month.a[qa.month], id = r.id; planFor = { place: id, month: m };
+  return `<div class="wrap full res rise">${H1(fill(T.match.resultTitle, { place: name(id) }))}<p class="why">${T.match.reason[id]}</p>
+  <p class="how">${fill(T.match.season[r.season], { month: m, best: T.places[id].best })} ${fill(T.match.length, { n: P[id].days })}</p>
+  <div class="pair"><a class="btn" href="#${id}">${T.match.fly}</a><a class="btn quiet" href="#plan">${T.match.plan}</a></div>
+  <p class="also">${T.match.also}: <a class="link" href="#${s.id}" data-peek="${s.id}">${name(s.id)}</a></p>
+  <div class="tools"><button type="button" class="link" data-again>${T.match.again}</button></div></div>${foot()}`;
+}
+function bindAsk() {
+  const s = $('#sheet'), again = () => { s.innerHTML = ask(); bindAsk(); scrollTo(0, 0); $('h1', s).focus({ preventScroll: true }); };
+  $$('[data-a]', s).forEach(b => b.onclick = () => { qa[QK[qs]] = QK[qs] === 'month' ? +b.dataset.a : b.dataset.a; qs++; again(); });
+  const b = $('[data-back]', s), r = $('[data-again]', s); if (b) b.onclick = () => { qs--; again(); }; if (r) r.onclick = () => { qs = 0; qa = {}; again(); };
+  peek(qs === 4 ? planFor.place : null); dim(qs === 4 ? .32 : .5);
+}
+// заявка: ничего не отправляет и не хранит
+function plan() {
+  const F = T.form, opt = (v, t, on) => `<option value="${v}"${on ? ' selected' : ''}>${t}</option>`;
+  return `<div class="plan"><div class="side"><strong class="big"></strong><span></span></div><div class="pane rise">${H1(F.title)}<p class="lead">${F.lead}</p>
+  <form novalidate><p class="err f all" id="e-all" role="alert" hidden>${F.errors.summary}</p>
+  <div class="f"><label for="f-name">${F.fields.name}</label><input id="f-name" name="name" autocomplete="name" maxlength="80" required></div>
+  <div class="f"><label for="f-email">${F.fields.email}</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" required></div>
+  <div class="f"><label for="f-place">${F.fields.place}</label><select id="f-place" name="place">${opt('', F.placeAny)}${ids.map(i => opt(i, name(i), i === planFor.place)).join('')}</select></div>
+  <div class="f"><label for="f-month">${F.fields.month}</label><select id="f-month" name="month">${opt('', F.monthAny)}${T.match.questions.month.a.map(m => opt(m, m, m === planFor.month)).join('')}</select></div>
+  <div class="f all"><label for="f-note">${F.fields.note}</label><textarea id="f-note" name="note" rows="3" maxlength="1000"></textarea></div>
+  <div class="send"><button class="btn">${F.submit}</button><p>${F.demo}</p></div></form></div></div>${foot()}`;
+}
+function bindPlan() {
+  const f = $('form'), F = T.form, sel = f.elements.place;
+  const show = () => { const id = sel.value; $('.side strong').textContent = id ? name(id) : T.intro.line; $('.side strong').classList.toggle('long', !id); $('.side span').textContent = id ? T.places[id].where : ''; peek(id || null); };
+  const ok = { name: v => v.trim().length > 0, email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) };
+  const check = k => {
+    const i = f.elements[k], good = ok[k](i.value), old = $('#e-' + k);
+    if (good) { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); old?.remove(); }
+    else if (!old) { i.setAttribute('aria-invalid', 'true'); i.setAttribute('aria-describedby', 'e-' + k); i.insertAdjacentHTML('afterend', `<p class="err" id="e-${k}">${F.errors[k]}</p>`); }
+    return good;
+  };
+  sel.onchange = show; show();
+  f.oninput = e => { if (e.target.getAttribute('aria-invalid')) check(e.target.name); if (!$('[aria-invalid]', f)) $('#e-all').hidden = true; };
+  f.onsubmit = e => {
+    e.preventDefault(); const bad = ['name', 'email'].filter(k => !check(k)); $('#e-all').hidden = !bad.length;
+    if (bad.length) return f.elements[bad[0]].focus();
+    const id = sel.value;
+    $('.pane').innerHTML = `<div class="thanks rise">${H1(esc(fill(F.thanks.title, { name: f.elements.name.value.trim() })))}<p class="sum">${fill(F.thanks.summary, { place: id ? name(id) : F.placeAny, month: f.elements.month.value || F.monthAny })}</p><p>${F.thanks.text}</p><p>${F.demo}</p><a class="btn" href="#${id || cur}">${F.thanks.again}</a></div>`;
+    $('.pane h1').focus({ preventScroll: true }); $('.pane').scrollIntoView({ block: 'nearest' });
+  };
+}
+
+// ---- пуск ----
+$('#open').textContent = T.controls.open; $('#honest').textContent = T.clock.honest; $('#byline').textContent = T.footer.credit; $('#retry').textContent = T.states.retry;
+$('#hint').textContent = matchMedia('(hover:none)').matches ? T.intro.hint.touch : T.intro.hint.mouse;
+$('#prev').setAttribute('aria-label', T.controls.prev); $('#next').setAttribute('aria-label', T.controls.next);
+paintPause(); route(true); layout();
+if (stopped) said(calm.matches ? T.states.reduced : T.states.saveData);
+let minute = -1;
+setInterval(() => {
+  if (document.hidden) return; const d = now();
+  if (view === 'film' && !flight && !drag) $('#clock').textContent = hhmmss(d, offset(cur));
+  if (d.getUTCMinutes() !== minute) { minute = d.getUTCMinutes(); if (view === 'film' && !flight && !drag) { points(); $('#sun').textContent = sunText(cur); placeOrb(P[cur]); } if (menuOn) $$('#menu time').forEach((t, i) => t.textContent = hhmm(ids[i])); }
+}, 250);
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => {
+  if (flight) return; if (A.kind !== kind()) { A.set(A.key); B.drop(); paint(cur, A.key); live(); } else { const x = focus(D.clips[A.key]); A.v.style.objectPosition = x + ' 50%'; A.still.style.backgroundPositionX = x; }
+}, 200); });
+// точные кадры перелёта для проверки
+window.__flight = { at(t) { if (!flight) { frozen = true; fly(step(cur, 1)); } renderFlight(t, flight); }, end() { frozen = false; land(); }, get on() { return !!flight; } };
+
+}
+</script>
+</body>
+</html>
