@@ -18,7 +18,7 @@ h3{font-size:var(--t-h3);line-height:1.3;font-weight:600;margin-bottom:14px}
 .tarify{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:36px}.verh .tarify{grid-template-columns:1fr;gap:22px;margin-top:0}
 .verh .tarif+.tarif{border-top:1px solid var(--lin);padding-top:22px}
 h4{font-size:var(--t-body);font-weight:600}.cena{font-size:var(--t-cena);font-weight:700;line-height:1.25;letter-spacing:-.02em}.srok{color:var(--ser);margin-bottom:8px}
-.opis{margin-top:44px;max-width:42em}.opis p+p,.mogu+p{margin-top:14px}.mogu{margin:12px 0 0;padding-left:1.4em;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:8px 48px}.mogu li{padding:0}.nr{white-space:nowrap}.verh .opis{margin-top:28px}
+.opis{margin-top:44px;max-width:42em}.opis p+p,.mogu+p{margin-top:14px}.mogu{margin:12px 0 0;padding-left:1.4em;columns:2;column-gap:48px}.mogu li{padding:0 0 8px;break-inside:avoid}.nr{white-space:nowrap}.verh .opis{margin-top:28px}
 .para{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin:44px 0}
 ul{padding-left:1.15em}li{padding:4px 0}li::marker{color:var(--sin)}
 table{border-collapse:collapse;width:100%}td{padding:10px 16px 10px 0;vertical-align:top;border-bottom:1px solid var(--lin)}td:last-child{padding-right:0}tr:last-child td{border-bottom:0}
@@ -30,7 +30,7 @@ main{padding-bottom:96px}
 @media(max-width:760px){:root{--t-body:16px;--t-h1:34px;--t-h2:27px;--t-h3:20px;--t-cena:27px}header,main{padding-left:16px;padding-right:16px}header{padding-top:32px}
 nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}nav a{padding:11px 0}section{padding-top:44px;margin-top:44px}section.pervaya{margin-top:24px;padding-top:32px}
 .verh{gap:28px}.oblozhka{margin:0 -16px}.oblozhka img{border-radius:0}.tarify,.para,.faq{grid-template-columns:1fr;gap:26px}.faq{gap:4px}.para{margin:34px 0;gap:34px}
-.tarif+.tarif{border-top:1px solid var(--lin);padding-top:22px}.mogu{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}figcaption{padding:0 16px}
+.tarif+.tarif{border-top:1px solid var(--lin);padding-top:22px}.mogu{columns:1}figcaption{padding:0 16px}
 .rynok{padding:22px 16px}.rynok tr{display:block;padding:10px 0;border-bottom:1px solid #cbd5df}.rynok tr:last-child{border:0}.rynok td,.rynok td:first-child{display:block;width:auto;border:0;padding:2px 0}}
 </style></head><body>
 <header><h1>Шесть карточек для Kwork</h1><p>Бот стоит от 10 000 ₽. Срок любой работы до 10 дней. Остальные цены предложены, их можно поменять. Цены рынка даны для сравнения, в Kwork их не переносим.</p><nav><a href="#bot">Бот с ИИ</a><a href="#dannye">Сбор данных</a><a href="#crm">Сервисы и CRM</a><a href="#dokumenty">Документы</a><a href="#sajt">Доработка сайта</a><a href="#agent">ИИ-агент</a></nav></header>
