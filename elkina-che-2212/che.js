@@ -29,7 +29,7 @@ const sobrat=()=>{
  for(const s of STENA)v.push(p(s[0]));
  return v.map(r=>({l:pust,r}));
 };
-const kart=(f,alt,c)=>{const i=el('img',c);i.decoding='sync';i.draggable=false;i.alt=alt||'';i.src=BAZA+'img/'+f+'.webp';return i;};
+const kart=(f,alt,c)=>{const i=el('img',c);i.decoding='sync';i.draggable=false;i.alt=alt||'';if(!f.startsWith('a-'))i.dataset.uiSnimok='';/* плакат, не фото: вертикальный формат законный */i.src=BAZA+'img/'+f+'.webp';return i;};
 const list=(o,st,alt)=>{const d=el('div','che-s che-'+st);
  if(o.t==='p')d.append(kart(o.i,alt&&imya(o),'che-polno'));
  else if(o.t==='g'){d.style.background=o.fon;d.append(kart(o.i,alt&&st==='lev'&&imya(o),'che-shir'));}

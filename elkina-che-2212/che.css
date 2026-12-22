@@ -117,6 +117,12 @@
 @media(max-width:1180px){.che-pleer{grid-template-columns:auto minmax(0,1fr) auto}.che-volna{display:none}}
 @media(max-width:1000px){.che-niz{grid-template-columns:1fr}.che-nav{justify-content:center}.che-shapka{grid-template-columns:1fr}.che-opis{max-width:36em}}
 
+/* десктоп: книга берёт высоту, которая осталась от шапки и плеера, блок целиком входит в экран */
+@media(min-width:1001px){
+  .che{--che-w:clamp(260px,min((93.6svh - 336px)*.75,29.5vw),520px);padding:3.2svh 0}
+  .che-scena{margin:22px 0}
+}
+
 /* телефон: одна страница, корешок у левого края */
 @media(max-width:759px){
   .che{--che-w:min(calc(100vw - 46px),58svh,440px);padding:56px 0}
