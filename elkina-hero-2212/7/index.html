@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru" data-v="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: сайты, боты и ИИ-инструменты</title>
+<meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты: от разбора задачи до запуска.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// какая концепция открыта: ?v=1, 2 или 3; грузятся только её стили и скрипт
+(()=>{const m=/[?&]v=([123])(?!\d)/.exec(location.search),v=m?m[1]:'1';document.documentElement.dataset.v=v;
+document.write('<link rel="stylesheet" href="v'+v+'.css">');})();
+</script>
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<nav class="nomera" aria-label="Варианты первого экрана"><a href="?v=1" aria-label="Вариант 1">1</a><a href="?v=2" aria-label="Вариант 2">2</a><a href="?v=3" aria-label="Вариант 3">3</a></nav>
+<main>
+<section class="hero" id="hero" aria-label="Мария Элькина">
+  <div id="scena" aria-hidden="true"></div>
+  <div class="slova">
+    <h1>Мария <span>Элькина</span></h1>
+    <p>Разрабатываю сайты, ботов и&nbsp;<span class="nb">ИИ-инструменты</span></p>
+    <div class="knopki">
+      <a class="kn kn-svet" href="#raboty">Смотреть работы</a>
+      <a class="kn kn-steklo" href="#napisat">Написать</a>
+    </div>
+  </div>
+</section>
+
+<section class="stroka" id="raboty" aria-labelledby="h-raboty">
+  <h2 class="tolko-chtec" id="h-raboty">Направления и работы</h2>
+  <div class="lenta lenta-slova" data-skorost="-38"><ul>
+    <li>Сайты</li><li>Боты</li><li>ИИ-инструменты</li><li>Сметы и документы</li><li>Игры</li><li>Панели</li><li>Автоматизация</li>
+  </ul></div>
+  <div class="lenta lenta-raboty" data-skorost="34" tabindex="0" role="group" aria-label="Снимки работ"><ul id="snimki"></ul></div>
+  <button class="pauza" id="pauza" type="button" aria-pressed="false">Остановить ленту</button>
+</section>
+
+<section class="napisat" id="napisat" aria-labelledby="h-nap">
+  <h2 id="h-nap">Расскажите, что сейчас делается руками</h2>
+  <p>Техническое задание не&nbsp;нужно. Напишите мне в&nbsp;чат площадки, где открыли эту страницу: пары предложений хватит, чтобы начать.</p>
+</section>
+</main>
+<script src="raboty.js"></script>
+<script src="app.js"></script>
+<script>document.write('<script src="v'+document.documentElement.dataset.v+'.js"><\/script>')</script>
+<script src="fon.js"></script>
+</body>
+</html>
