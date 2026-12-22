@@ -1,0 +1,74 @@
+/* Форма 3 «Папка»: карточки работ лежат на столе, летят в папку и торчат из неё веером */
+.v3 .v3-f{position:relative;max-width:1640px;margin:auto;min-height:max(660px,calc(100svh - var(--verh) - 32px))}
+.v3 .v3-t{position:relative;width:calc(100% - var(--pw) - 40px)}
+.v3{--pw:clamp(450px,36vw,580px);--kont:#c3ccff}
+.v3 h2{font-size:clamp(38px,4.3vw,72px)}
+.v3 .vvod{margin-top:16px;max-width:33em}
+.v3 .stol{position:absolute;left:0;bottom:0;width:calc(100% - var(--pw) - 40px);top:var(--st,230px)}
+
+.v3 .karta{position:absolute;left:0;top:0;width:var(--kw,220px);z-index:4;cursor:grab;border-radius:18px;will-change:transform;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;visibility:hidden}
+.v3 .karta.est{visibility:visible}
+.v3 .karta.beru{cursor:grabbing}
+.v3 .karta input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}
+.v3 .karta .lico{display:block;border-radius:inherit;overflow:hidden;background:#fff;color:#140c56;box-shadow:0 24px 44px rgba(8,4,60,.4),0 3px 9px rgba(8,4,60,.25);transition:box-shadow .3s}
+.v3 .karta:hover .lico{box-shadow:0 34px 60px rgba(8,4,60,.52),0 4px 10px rgba(8,4,60,.28)}
+.v3 .karta img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;pointer-events:none}
+.v3 .karta b{display:block;font-weight:520;font-size:19px;line-height:1.2;padding:11px 15px 13px;letter-spacing:-.01em;white-space:nowrap}
+.v3 .karta:has(input:focus-visible) .lico{outline:4px solid #fff;outline-offset:4px}
+.v3 .zapiska{width:var(--zw,150px)}
+.v3 .zapiska .lico{background:#ffe27a;aspect-ratio:1/.92;display:grid;align-content:center;border-radius:6px 6px 26px 6px}
+.v3 .zapiska b{white-space:normal;font-size:23px;line-height:1.1;padding:14px 16px}
+
+.v3 .papka{position:absolute;right:0;bottom:0;width:var(--pw)}
+.v3 .zad{position:absolute;inset:-64px 0 0;z-index:1;border-radius:0 26px 30px 30px;background:var(--kont);color:#140c56;box-shadow:0 40px 80px rgba(8,4,60,.45)}
+.v3 .zad b{position:absolute;left:0;bottom:calc(100% - 1px);height:44px;padding:11px 46px 0 24px;font-weight:520;font-size:18px;line-height:1.3;background:var(--kont);clip-path:polygon(0 14px,4px 4px,14px 0,calc(100% - 38px) 0,calc(100% - 24px) 6px,100% 100%,0 100%)}
+.v3 .pered{position:relative;z-index:3;display:grid;gap:12px;padding:24px 28px 28px;border-radius:26px 26px 30px 30px;background:#fff;box-shadow:0 -10px 26px rgba(20,12,86,.22);transform-origin:50% 100%;transition:transform .45s var(--plav)}
+.v3 .zhdet .pered{transform:perspective(1300px) rotateX(-13deg)}
+.v3 .v3-chto{font-weight:520;font-size:22px;line-height:1.25;letter-spacing:-.015em;min-height:2.5em;display:grid;align-content:center;text-wrap:balance}
+.v3 .v3-imya{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.v3 .pered>.osh{padding-top:0;margin-top:-6px}
+.v3 .sv .osh,.v3 .sg .osh{padding-top:6px}
+.v3 .pole,.v3 .sv-p{height:60px}
+.v3 .kn{width:100%}
+
+/* успех: папка перевернулась, на обороте ответ */
+.v3 .papka.krut{transform-style:preserve-3d;z-index:2}
+.v3 .krut .pered{backface-visibility:hidden;transform:none;transition:none}
+.v3 .krut .zad{transform:translateZ(-1px)}
+.v3 .krut .zad b{color:transparent}
+.v3 .itog{position:absolute;inset:-64px 0 0;transform:translateZ(-2px) rotateY(180deg);backface-visibility:hidden;border-radius:26px 0 30px 30px;background:var(--kont);color:#140c56;--fokus:#2430e8;padding:36px 34px 32px;display:grid;align-content:space-between;gap:20px}
+.v3 .itog h3{font-weight:500;font-size:clamp(34px,3.2vw,50px);line-height:1.06;letter-spacing:-.04em;overflow-wrap:anywhere}
+.v3 .itog p{font-size:24px;line-height:1.36;letter-spacing:-.01em;margin-top:18px;text-wrap:pretty}
+.v3 .itog .nb{white-space:nowrap}
+.v3 .itog .primer{font-size:18px;font-weight:480;margin-bottom:18px}
+.v3 .papka.perev{transform:perspective(1800px) rotateY(180deg)}
+.v3 .gotovo .v3-t{display:none}
+.v3 .gotovo .stol{width:100%;top:0}
+.v3 .gotovo .papka{right:calc(50% - var(--pw)/2)}
+.v3 .gotovo .karta{cursor:default}
+
+@media (max-width:1100px){
+  .v3{--pw:100%}
+  .v3 .v3-f{min-height:0;max-width:640px}
+  .v3 .v3-t,.v3 .stol{width:100%}
+  .v3 .stol{position:relative;top:0;height:var(--sh,430px);margin-top:18px}
+  .v3 .papka{position:relative;margin-top:138px}
+  .v3 .gotovo .papka{right:0}
+  .v3 .gotovo .stol{height:0;margin:0}
+  .v3 .gotovo .papka{margin-top:210px}
+}
+@media (max-width:640px){
+  .v3 .vvod{margin-top:10px}
+  .v3 .karta{border-radius:14px}
+  .v3 .karta img{aspect-ratio:2/1}
+  .v3 .karta b{font-size:16.5px;padding:8px 12px 9px}
+  .v3 .zapiska .lico{aspect-ratio:auto;height:64px;border-radius:5px 5px 20px 5px}
+  .v3 .zapiska b{font-size:20px;padding:8px 18px;white-space:nowrap}
+  .v3 .papka{margin-inline:-6px}
+  .v3 .pered{padding:20px 18px 20px}
+  .v3 .v3-chto{font-size:20px}
+  .v3 .itog{padding:28px 22px 22px}
+  .v3 .itog p{font-size:21px}
+}
+
+[data-v="3"] #govorit{top:0}
