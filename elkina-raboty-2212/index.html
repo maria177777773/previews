@@ -14,7 +14,7 @@
 @font-face{font-family:Geologica;src:url(fonts/geologica-latin.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
 *{margin:0}html{background:#0b0838;-webkit-text-size-adjust:100%}
 body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
-body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(38vw 70vh at 80vw 30vh,#1b62d8,transparent 70%) 0 0/100% 100vh no-repeat,radial-gradient(40vw 70vh at 48vw 34vh,#5a22c8,transparent 72%) 0 0/100% 110vh no-repeat,radial-gradient(60% 50% at 82% 25%,#1c36c4,transparent 72%) 0 100vh/100% 220vh,radial-gradient(60% 45% at 14% 75%,#4a1fae,transparent 72%) 0 100vh/100% 220vh,#0f0b4a}
+body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(38vw 70vh at 80vw 30vh,#1b62d8,transparent 70%) 0 0/100% 100vh no-repeat,radial-gradient(40vw 70vh at 48vw 34vh,#5a22c8,transparent 72%) 0 0/100% 110vh no-repeat,radial-gradient(60% 40% at 82% 30%,#1c36c4,transparent 72%) 0 100vh/100% 220vh,radial-gradient(60% 40% at 14% 70%,#4a1fae,transparent 72%) 0 100vh/100% 220vh,#0f0b4a}
 .gl body::before{display:none}
 #fon{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:none;pointer-events:none}.gl #fon{display:block}
 main{overflow-x:clip;padding-bottom:120px}
@@ -44,13 +44,13 @@ main{overflow-x:clip;padding-bottom:120px}
   <div class="rb-ryad">
     <figure style="--r:1.600"><div class="rb-ten"><img src="img/chel-sajt.webp" width="1600" height="1000" alt="Главная страница сайта «Человеки»" loading="lazy" decoding="async"></div>
       <figcaption><b class="rb-imya">Сайт</b><p class="rb-pro">Команда на ивент одной заявкой: от хостес до ведущего</p></figcaption></figure>
-    <figure style="--r:0.717"><div class="rb-ten"><img src="img/chel-slajd.webp" width="975" height="1360" alt="Первый слайд презентации «Человеки»" loading="lazy" decoding="async"></div>
+    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="img/chel-slajd-m.webp" width="1092" height="1092"><img src="img/chel-slajd.webp" width="1600" height="1000" alt="Первый слайд презентации «Человеки»: персонал на мероприятие в одном приложении и список проблем" loading="lazy" decoding="async"></picture></div>
       <figcaption><b class="rb-imya">Презентация</b><p class="rb-pro">Первый слайд: какую проблему решаем</p></figcaption></figure>
   </div>
   <div class="rb-ryad">
     <figure style="--r:1.774"><div class="rb-ten"><img src="img/chel-propuska.webp" width="1400" height="789" alt="Пропуска в фирменном стиле «Человеки»" loading="lazy" decoding="async"></div>
       <figcaption><b class="rb-imya">Фирменный стиль</b><p class="rb-pro">Плакаты, пропуска, футболки и обложки соцсетей</p></figcaption></figure>
-    <figure style="--r:1.390"><div class="rb-ten"><img src="img/chel-platforma.webp" width="1179" height="848" alt="Калькулятор смены на платформе «Человеки»" loading="lazy" decoding="async"></div>
+    <figure style="--r:1.774"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="img/chel-platforma-m.webp" width="1175" height="1175"><img src="img/chel-platforma.webp" width="1560" height="879" alt="Калькулятор смены на платформе «Человеки»: люди, часы и сумма для клиента" loading="lazy" decoding="async"></picture></div>
       <figcaption><b class="rb-imya">Платформа</b><p class="rb-pro">Калькулятор: набираешь смену и&nbsp;сразу видишь стоимость</p></figcaption></figure>
   </div>
 </section>
@@ -82,27 +82,27 @@ main{overflow-x:clip;padding-bottom:120px}
 <!-- блок «Боты и панели» -->
 <section class="rb rb-boty" id="boty" aria-labelledby="rb-z3">
   <h2 class="rb-zag" id="rb-z3">Боты и&nbsp;панели</h2>
-  <figure class="rb-panel"><div class="rb-ten"><picture><source media="(max-width:900px)" srcset="img/hr-panel-m.webp" width="900" height="1615"><img src="img/hr-panel.webp" width="2000" height="1250" alt="Панель подбора персонала: строка «Кого ищем?», отклики и расписание" loading="lazy" decoding="async"></picture></div>
-    <figcaption><div><h3 class="rb-imya">Подбор персонала</h3><p class="rb-pro">Вакансия в&nbsp;одну строку, рядом отклики и&nbsp;расписание</p></div><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener">Открыть демо</a></figcaption></figure>
+  <figure class="rb-panel"><div class="rb-ten"><picture><source media="(max-width:900px)" srcset="img/hr-panel-m.webp" width="900" height="900"><img src="img/hr-panel.webp" width="2000" height="1250" alt="Панель подбора персонала: строка «Кого ищем?» и кнопка «Создать вакансию»" loading="lazy" decoding="async"></picture></div>
+    <figcaption><div><h3 class="rb-imya">Подбор персонала</h3><p class="rb-pro">Вакансия в&nbsp;одну строку, в&nbsp;той&nbsp;же панели отклики и&nbsp;расписание</p></div><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener">Открыть демо</a></figcaption></figure>
   <ul class="rb-dva">
-    <li><div class="rb-ten"><img src="img/bot-kp-bot.webp" width="1290" height="930" alt="Диалог с ботом: запрос на программу и готовое предложение в PDF" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-kp-bot.webp" width="1290" height="1056" alt="Диалог с ботом: запрос на программу и готовое предложение в PDF" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Коммерческие предложения</h3><div class="rb-itog"><b>3&nbsp;минуты</b><p>сейчас занимает предложение: короткий диалог, на&nbsp;выходе PDF</p></div></li>
-    <li><div class="rb-ten"><img src="img/bot-dogovor-bot.webp" width="1290" height="930" alt="Диалог с ботом: готовый договор и счёт" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-dogovor-bot.webp" width="1290" height="1056" alt="Диалог с ботом: готовый договор и счёт" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Договоры и&nbsp;счета</h3><div class="rb-itog"><b><span class="rb-nb">3-5 минут</span></b><p>диалога, и&nbsp;готовы договор и&nbsp;счёт</p></div></li>
   </ul>
   <ul class="rb-tri" tabindex="0" aria-label="Ещё шесть ботов">
-    <li><div class="rb-ten"><img src="img/bot-korp-kp-bot.webp" width="1110" height="1176" alt="Бот собрал смету корпоратива" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-korp-kp-bot.webp" width="1110" height="1110" alt="Бот собрал смету корпоратива" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Сметы корпоративов</h3><p class="rb-pro">Услуги отмечаешь галочками, правишь голосом, на&nbsp;выходе PDF и&nbsp;Excel</p></li>
-    <li><div class="rb-ten"><img src="img/bot-lead-bot.webp" width="1110" height="1176" alt="Бот спрашивает число гостей" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-lead-bot.webp" width="1110" height="1110" alt="Бот спрашивает число гостей" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Заявки с&nbsp;сайта</h3><p class="rb-pro">Спрашивает число гостей и&nbsp;дату, берёт контакт и&nbsp;передаёт менеджеру</p></li>
-    <li><div class="rb-ten"><img src="img/bot-hr-bot.webp" width="1110" height="1176" alt="Бот показывает отклик с оценкой" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-hr-bot.webp" width="1110" height="1110" alt="Бот показывает отклик с оценкой" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Отклики кандидатов</h3><p class="rb-pro">ИИ оценивает отклик, бот приглашает и&nbsp;записывает на&nbsp;интервью</p></li>
-    <li><div class="rb-ten"><img src="img/bot-nalog-bot.webp" width="1110" height="1176" alt="Бот предлагает готовую платёжку" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-nalog-bot.webp" width="1110" height="1110" alt="Бот предлагает готовую платёжку" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Налоги</h3><p class="rb-pro">Считает, готовит платёжку и&nbsp;напоминает: за&nbsp;месяц, две недели, неделю и&nbsp;в&nbsp;день срока</p></li>
-    <li><div class="rb-ten"><img src="img/bot-tablo-sayta.webp" width="1110" height="1176" alt="Отчёт бота о визитах и заявках" loading="lazy" decoding="async"></div>
+    <li><div class="rb-ten"><img src="img/bot-tablo-sayta.webp" width="1110" height="1110" alt="Дневной отчёт бота: визиты и заявки по источникам" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Отчёты по&nbsp;сайту</h3><p class="rb-pro">Каждый день в&nbsp;9:00 присылает в&nbsp;Telegram, откуда пришли люди и&nbsp;заявки</p></li>
-    <li><div class="rb-ten"><img src="img/bot-zavod-bot.webp" width="1110" height="1176" alt="Бот записывает оценку материала" loading="lazy" decoding="async"></div>
-      <h3 class="rb-imya">Публикации</h3><p class="rb-pro">53&nbsp;материала за&nbsp;неделю, бот присылает ссылки и&nbsp;собирает оценки</p></li>
+    <li><div class="rb-ten"><img src="img/bot-zavod-bot.webp" width="1110" height="1110" alt="Бот записывает оценку материала" loading="lazy" decoding="async"></div>
+      <h3 class="rb-imya">Публикации</h3><p class="rb-pro">Бот присылает ссылки на&nbsp;вышедшие материалы и&nbsp;собирает оценки</p></li>
   </ul>
 </section>
 <!-- конец блоков -->

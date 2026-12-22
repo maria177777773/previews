@@ -44,4 +44,11 @@ document.querySelectorAll('.rb-kino').forEach(k=>{
   new IntersectionObserver(e=>{if(!e[0].isIntersecting)v.pause();}).observe(k);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();});
 });
+// лента карточек на телефоне: точки показывают, сколько карточек и какая сейчас на экране
+document.querySelectorAll('.rb-tri').forEach(l=>{
+  const t=document.createElement('div');t.className='rb-tochki';t.setAttribute('aria-hidden','true');
+  const li=[...l.children],m=li.map(()=>t.appendChild(document.createElement('i')));l.after(t);
+  const tut=()=>{const d=l.scrollWidth-l.clientWidth,n=d>0?Math.round(l.scrollLeft/d*(li.length-1)):0;m.forEach((e,i)=>e.classList.toggle('rb-tut',i===n));};
+  l.addEventListener('scroll',tut,{passive:true});addEventListener('resize',tut);tut();
+});
 })();

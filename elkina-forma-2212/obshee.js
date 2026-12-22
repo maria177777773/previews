@@ -47,7 +47,9 @@ function maska(i){
     i.dispatchEvent(new CustomEvent('nomer'));
   });
   i.addEventListener('focus',()=>setTimeout(()=>{if(i.selectionStart===i.selectionEnd||i.selectionEnd-i.selectionStart===18)i.setSelectionRange(kon(d.length),kon(d.length));},0));
-  for(const s of['click','keyup'])i.addEventListener(s,zazhim);
+  i.addEventListener('keyup',zazhim);
+  /* номер неполный: нажатие ставит курсор в конец набранного, иначе цифры попадают в середину */
+  i.addEventListener('click',()=>{if(d.length<10&&i.selectionStart===i.selectionEnd)i.setSelectionRange(kon(d.length),kon(d.length));else zazhim();});
   pokaz();
   return{get d(){return d;},get tekst(){return vid();},sbros(){d='';pokaz();}};
 }
