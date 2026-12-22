@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: примерка брендинга</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fon.css">
+<link rel="stylesheet" href="brending.css">
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<main>
+<!-- блок «Примерка брендинга»: вставляется эта секция, палитру и ленту строит brending.js -->
+<section class="br" id="brending" data-img="img/" aria-labelledby="br-z">
+  <div class="br-zag">
+    <h2 id="br-z">Примерьте свой бренд</h2>
+    <p>Пишите прямо поверх больших букв или загрузите логотип. Цвет, узор и&nbsp;изделие меняются сразу.</p>
+  </div>
+  <div class="br-slovo">
+    <textarea class="br-pole" rows="1" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Ваше название" aria-label="Ваше название, до 40 знаков">Сонный кит</textarea>
+    <canvas class="br-znak" aria-hidden="true" hidden></canvas>
+  </div>
+  <div class="br-scena"><div class="br-naklon"><canvas class="br-holst" role="img" aria-label="Кресло-мешок с надписью"></canvas></div></div>
+  <div class="br-lenta" role="radiogroup" aria-label="Изделие"></div>
+  <div class="br-pravo">
+    <div class="br-imya"><p class="br-izd">Кресло-мешок</p><p class="br-tkan">Кислотный лайм</p></div>
+    <div class="br-vk" role="tablist" aria-label="Что меняем">
+      <button type="button" role="tab" id="br-t-cvet" data-v="cvet" aria-controls="br-p-cvet" aria-selected="true">Цвет</button>
+      <button type="button" role="tab" id="br-t-grad" data-v="grad" aria-controls="br-p-grad" aria-selected="false" tabindex="-1">Градиент</button>
+      <button type="button" role="tab" id="br-t-uzor" data-v="uzor" aria-controls="br-p-uzor" aria-selected="false" tabindex="-1">Узор</button>
+      <button type="button" role="tab" id="br-t-shrift" data-v="shrift" aria-controls="br-p-shrift" aria-selected="false" tabindex="-1">Шрифт</button>
+    </div>
+    <div class="br-pan" role="tabpanel" id="br-p-cvet" aria-labelledby="br-t-cvet"><div class="br-obr" role="radiogroup" aria-label="Цвет ткани"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-grad" aria-labelledby="br-t-grad" hidden><div class="br-obr" role="radiogroup" aria-label="Градиент"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-uzor" aria-labelledby="br-t-uzor" hidden><div class="br-obr" role="radiogroup" aria-label="Узор"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-shrift" aria-labelledby="br-t-shrift" hidden><div class="br-shr" role="radiogroup" aria-label="Шрифт надписи"></div></div>
+  </div>
+  <div class="br-dej">
+    <div class="br-kn">
+      <button type="button" data-d="nazvanie">Своё название</button>
+      <button type="button" data-d="logotip">Свой логотип</button>
+      <button type="button" data-d="meshaj">Перемешать</button>
+      <button type="button" data-d="skachat">Скачать</button>
+    </div>
+    <input class="br-fajl" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Файл логотипа" tabindex="-1" hidden>
+    <label class="br-odnim" hidden><input type="checkbox" role="switch"><span>Одним цветом</span></label>
+    <p class="br-status" role="status">PNG или JPG. Логотип остаётся в&nbsp;вашем браузере.</p>
+  </div>
+  <p class="br-fraza">Эту примерку я сделала для выставочного стенда: гость открывает её по&nbsp;QR-коду и&nbsp;видит свой логотип на&nbsp;изделиях.</p>
+</section>
+<!-- конец блока -->
+</main>
+<script src="fon.js" defer></script>
+<script src="brending.js" defer></script>
+</body>
+</html>
