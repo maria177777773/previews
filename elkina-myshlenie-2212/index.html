@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Тест мышления: три новых вида</title>
+<link rel="icon" href="img/ikonka.png">
+<script>
+(function(){var q=new URLSearchParams(location.search),v=+q.get('v');if(!(v>=1&&v<=3))v=1;
+var d=document.documentElement;d.dataset.v=v;d.dataset.vid=q.get('vid')==='karta'?'karta':'ekran';if(q.has('syomka'))d.classList.add('syomka')})();
+</script>
+<style>
+@font-face{font-family:Onest;src:url(fonts/Onest-cyrillic.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;src:url(fonts/Onest-latin.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;--pan:52px}
+body{background:#fff;color:#111;font:450 18px/1.45 Onest,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.per{height:var(--pan);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 24px;background:#fff}
+.per div{display:flex;gap:4px}
+.per a{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:10px;color:#111;text-decoration:none;font-size:16px;font-weight:560;white-space:nowrap}
+.per a:hover{background:#eee}
+.per a[aria-current]{background:#111;color:#fff}
+.per a:focus-visible{outline:3px solid #1b52d8;outline-offset:1px}
+.karty{min-height:calc(100svh - var(--pan));background:#e9e7e2;display:flex;align-items:flex-end;justify-content:center;gap:40px;padding:32px 24px}
+.karty img{display:block;height:auto}
+.karty .bol{width:min(1000px,calc((100svh - var(--pan) - 64px)*1.3333),calc(100vw - 390px))}
+.karty .mal{width:300px}
+.syomka{--pan:0px}
+.syomka .per{display:none}
+@media(max-width:760px){.per{padding:0 8px}.per a{padding:0 13px}.per a span{display:none}.karty{flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;padding:20px 16px}.karty .bol{width:100%}}
+</style>
+<link rel="stylesheet" href="lico.css?v=1">
+<link rel="stylesheet" href="morg.css?v=1">
+<link rel="stylesheet" href="lish.css?v=1">
+</head>
+<body>
+<nav class="per" aria-label="Варианты">
+  <div id="per-v"></div>
+  <div id="per-vid"></div>
+</nav>
+<main>
+<!-- 1. Лицо: память -->
+<section class="lico" id="mysh-lico" aria-labelledby="lico-zag" hidden>
+  <div class="lico-pol" data-p="0"><div class="lico-lenta"></div>
+    <div class="lico-txt"><h1 class="lico-zag" id="lico-zag">Запомните лицо</h1><p class="lico-p lico-p-mob"></p></div></div>
+  <div class="lico-pol" data-p="1"><div class="lico-lenta"></div><div class="lico-txt"><p class="lico-p"></p></div></div>
+  <div class="lico-pol" data-p="2"><div class="lico-lenta"></div>
+    <div class="lico-txt lico-kn"><button class="lico-b" type="button">Перемешать</button><a class="lico-b lico-b2" href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Пройти весь тест</a></div></div>
+  <p class="lico-sr" aria-live="polite"></p>
+</section>
+<!-- 2. Моргните: внимание -->
+<section class="morg" id="mysh-morg" aria-labelledby="morg-zag" hidden>
+  <div class="morg-stol"></div>
+  <svg class="morg-veki" aria-hidden="true"><path/><path/></svg>
+  <h1 class="morg-zag" id="morg-zag">Моргните</h1>
+  <div class="morg-niz"><p class="morg-p" aria-live="polite"></p>
+    <div class="morg-kn"><button class="morg-b" type="button">Открыть глаза</button><a class="morg-b morg-b2" href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Пройти весь тест</a></div></div>
+</section>
+<!-- 3. Кто лишний: выбор -->
+<section class="lish" id="mysh-lish" aria-labelledby="lish-zag" hidden>
+  <div class="lish-verh"><div class="lish-slova" aria-live="polite"><h1 class="lish-zag" id="lish-zag">Кто здесь лишний?</h1><p class="lish-p"></p></div>
+    <div class="lish-kn"><button class="lish-b" type="button">Другие слова</button><a class="lish-b lish-b2" href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Пройти весь тест</a></div></div>
+  <div class="lish-ryady"></div>
+</section>
+<section class="karty" id="karty" aria-label="Карточка для портфолио" hidden></section>
+</main>
+<script>
+(function(){
+  var d=document.documentElement.dataset,v=+d.v,k=d.vid==='karta',im=['Лицо','Моргните','Кто лишний'];
+  document.getElementById('per-v').innerHTML=im.map(function(t,i){return '<a href="?v='+(i+1)+(k?'&vid=karta':'')+'"'+(i+1===v?' aria-current="page"':'')+' aria-label="Вариант '+(i+1)+': '+t+'">'+(i+1)+'<span>&nbsp;'+t+'</span></a>'}).join('');
+  document.getElementById('per-vid').innerHTML='<a href="?v='+v+'"'+(k?'':' aria-current="page"')+'>Экран</a><a href="?v='+v+'&vid=karta"'+(k?' aria-current="page"':'')+'>Карточка</a>';
+  if(k){var c=document.getElementById('karty');c.innerHTML='<img class="bol" src="karty/'+v+'.webp?v=1" width="1280" height="960" alt="Карточка «'+im[v-1]+'»"><img class="mal" src="karty/'+v+'.webp?v=1" width="1280" height="960" alt="Та же карточка шириной 300 пикселей">';c.hidden=false}
+  else document.getElementById(['mysh-lico','mysh-morg','mysh-lish'][v-1]).hidden=false;
+})();
+</script>
+<script src="lico.js?v=1"></script>
+<script src="morg.js?v=1"></script>
+<script src="lish.js?v=1"></script>
+</body>
+</html>
