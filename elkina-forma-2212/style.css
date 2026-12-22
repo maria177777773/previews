@@ -1,0 +1,91 @@
+/* Общая база четырёх форм. Своё у каждой формы лежит в v1.css…v4.css.
+   Переменные контекста: --tx текст, --osh ошибка, --pf фон поля, --pk кант поля, --ph подсказка.
+   На белом (.bel, .pered) они переключаются сами. */
+@font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(fonts/geologica-latin.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--fon:#0b0838;--tx:#fff;--tiho:#e6eaff;--sin:#2430e8;--osh:#ffe27a;--pf:rgba(20,14,92,.42);--pk:rgba(255,255,255,.62);--ph:#d3daff;--fokus:#fff;
+  --kraj:clamp(20px,5vw,72px);--verh:92px;--plav:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--fon);-webkit-text-size-adjust:100%}
+body{color:var(--tx);font:380 18px/1.5 Geologica,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate;min-height:100svh}
+/* запасной вид без WebGL */
+body::before,body::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none}
+body::before{background:radial-gradient(60% 60% at 82% 25%,#1c36c4,transparent 72%),radial-gradient(60% 55% at 14% 75%,#4a1fae,transparent 72%),#0f0b4a}
+body::after{opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gl body::before,.gl body::after{display:none}
+#fon{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:none;pointer-events:none}
+.gl #fon{display:block}
+main{overflow-x:clip}
+img,svg{display:block}img{max-width:100%}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+fieldset{border:0;padding:0;min-width:0}
+ol,ul{list-style:none;padding:0}
+h2{font-weight:500;font-size:clamp(38px,5vw,80px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.vvod{font-size:clamp(17px,1.4vw,21px);line-height:1.42;max-width:38em;text-wrap:pretty}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+.tolko-chtec{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* экран варианта: чужие спрятаны до отрисовки, потом удаляются из DOM */
+.v{position:relative;min-height:100svh;padding:var(--verh) var(--kraj) 32px}
+[data-v="1"] .v:not(.v1),[data-v="2"] .v:not(.v2),[data-v="3"] .v:not(.v3),[data-v="4"] .v:not(.v4){display:none}
+
+/* переключатель вариантов */
+.vybor{position:absolute;z-index:20;top:18px;left:50%;translate:-50% 0;width:min(600px,100% - 2*var(--kraj));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:rgba(11,8,56,.62)}
+.vybor a{display:flex;align-items:center;justify-content:center;gap:.45em;min-height:44px;border-radius:999px;text-decoration:none;font-size:17px;font-weight:450;transition:background-color .2s}
+.vybor b{font-weight:600}
+.vybor a:hover{background:rgba(255,255,255,.16)}
+.vybor a[aria-current]{background:#fff;color:#140c56}
+.vybor a:focus-visible{outline-offset:-1px;outline-color:#8fb4ff}
+
+/* кнопки */
+.kn{display:inline-grid;grid-auto-flow:column;gap:.6em;place-items:center;place-content:center;min-height:64px;padding:0 34px;border:0;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:19px;white-space:nowrap;text-decoration:none;transition:background-color .2s,transform .2s,opacity .2s}
+.kn:hover{background:#dbe4ff}.kn:active{transform:scale(.98)}
+.kn-sin{background:var(--sin);color:#fff}.kn-sin:hover{background:#1721b8}
+.kn-steklo{background:rgba(20,14,92,.42);color:#fff;box-shadow:inset 0 0 0 1.5px var(--pk)}.kn-steklo:hover{background:rgba(120,135,255,.42)}
+.kn.idet{pointer-events:none}
+.kn.idet::after{content:"";width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:krug .8s linear infinite}
+@keyframes krug{to{rotate:1turn}}
+
+/* поля */
+.bel,.pered{--tx:#140c56;--osh:#b3123a;--pf:#eef1fd;--pk:#6b74b8;--ph:#5a6196;--fokus:#2430e8;color:var(--tx)}
+input::placeholder{color:var(--ph);opacity:1}
+.pole,.sv-p{width:100%;height:64px;padding:0 20px;border:0;border-radius:18px;background:var(--pf);box-shadow:inset 0 0 0 1.5px var(--pk);color:var(--tx);font-size:21px;font-weight:420;transition:box-shadow .2s}
+.pole:focus,.sv-p:focus-within{outline:none;box-shadow:inset 0 0 0 3px var(--fokus)}
+.pole[aria-invalid=true],.sv-p:has([aria-invalid=true]){box-shadow:inset 0 0 0 3px var(--osh)}
+.osh{color:var(--osh);font-size:17px;font-weight:480;line-height:1.35;padding-top:8px}
+.osh:empty{display:none}
+/* телефон или Telegram */
+.sv{width:100%}
+.sv-t{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--pf);margin-bottom:10px}
+.sv-t label{position:relative;cursor:pointer}
+.sv-t input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.sv-t span{display:grid;place-items:center;min-height:46px;border-radius:999px;font-size:18px;font-weight:470;transition:background-color .2s,color .2s}
+.sv-t input:checked+span{background:#fff;color:#140c56}
+.bel .sv-t input:checked+span,.pered .sv-t input:checked+span{background:var(--sin);color:#fff}
+.sv-t input:focus-visible+span{outline:3px solid var(--fokus);outline-offset:2px}
+.sv-p{display:flex;align-items:center;gap:12px;cursor:text}
+.sv-p input{flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;background:none;outline:none;font-size:inherit;font-weight:inherit;font-variant-numeric:tabular-nums}
+.flag{flex:none;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(20,12,86,.28)}
+.sobaka{flex:none;font-weight:500}
+/* согласие */
+.sogl{position:relative;display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;font-size:17px;line-height:1.35;text-wrap:pretty}
+.sogl input{position:absolute;left:0;top:50%;translate:0 -50%;width:30px;height:30px;opacity:0;cursor:pointer}
+.sogl i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--pf);box-shadow:inset 0 0 0 2px var(--pk);display:grid;place-items:center;transition:background-color .2s}
+.sogl svg{width:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s}
+.sogl input:checked+i{background:var(--sin);box-shadow:inset 0 0 0 2px #fff}
+.bel .sogl input:checked+i,.pered .sogl input:checked+i{box-shadow:none}
+.sogl input:checked+i svg{stroke-dashoffset:0}
+.sogl input:focus-visible+i{outline:3px solid var(--fokus);outline-offset:3px}
+.sogl input[aria-invalid=true]+i{box-shadow:inset 0 0 0 3px var(--osh)}
+.primer{font-size:18px;line-height:1.45;max-width:34em}
+
+@media (max-width:900px){
+  :root{--verh:84px}
+  body{font-size:17px}
+  .vybor{top:12px}.vybor a{font-size:15px;gap:.35em}
+  .kn{min-height:60px;padding:0 20px}
+  .niz .kn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

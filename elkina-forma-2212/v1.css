@@ -1,0 +1,58 @@
+/* Форма 1 «Фраза»: заявка читается как одно предложение, слово «сайт / бот / …» крутится на барабане */
+.v1{--k:clamp(29px,3.75vw,60px);display:grid;align-items:center}
+.v1 form{display:grid;gap:clamp(22px,2.6vw,38px);max-width:1296px;width:100%;margin:auto}
+.fraza{position:relative;display:grid;gap:calc(var(--k)*.26);font-size:var(--k);font-weight:480;line-height:1.15;letter-spacing:-.035em}
+.fraza h2{font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:1.2}
+.ryad{display:flex;flex-wrap:wrap;align-items:center;gap:.12em .3em;position:relative;z-index:1}
+.ryad+.osh{letter-spacing:0;padding:0}
+/* ячейка фразы: растёт под текст */
+.rost{display:inline-grid;max-width:100%;border-radius:.34em;background:var(--pf);box-shadow:inset 0 0 0 1.5px var(--pk);transition:box-shadow .2s}
+.rost::after{content:attr(data-v);grid-area:1/1;visibility:hidden;white-space:pre;overflow:hidden}
+.rost::after,.rost input{padding:.09em .34em .13em}
+.rost input{grid-area:1/1;width:0;min-width:100%;border:0;background:none;outline:none;letter-spacing:inherit;font-weight:inherit;line-height:inherit;text-overflow:ellipsis}
+.rost:focus-within{box-shadow:inset 0 0 0 3px #fff}
+.rost:has([aria-invalid=true]){box-shadow:inset 0 0 0 3px var(--osh)}
+/* барабан */
+.ryad-b{margin:calc(var(--k)*.78) 0}
+.baraban{--sh:1.36em;position:relative;height:var(--sh);width:var(--w,7em);touch-action:pan-x;cursor:grab;user-select:none;-webkit-user-select:none;perspective:12em;transition:width .45s var(--plav)}
+.baraban.tyanut{cursor:grabbing}
+.baraban::before{content:"";position:absolute;left:0;top:0;width:100%;height:var(--sh);border-radius:.34em;background:var(--pf);box-shadow:inset 0 0 0 1.5px var(--pk)}
+.baraban:has(:focus-visible)::before{box-shadow:inset 0 0 0 3px #fff}
+.baraban .os{position:absolute;left:0;top:0;width:100%;height:var(--sh);transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1))}
+.baraban label{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;padding:0 .34em .04em;white-space:nowrap;cursor:inherit;backface-visibility:hidden;will-change:transform}
+.baraban input{position:absolute;opacity:0;width:100%;height:100%;left:0;cursor:inherit;pointer-events:none}
+.baraban svg{position:absolute;right:.3em;top:calc(var(--sh)/2);translate:0 -50%;width:.36em;height:.72em;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.zpt{margin-left:-.22em}
+/* снимок работы под выбранное слово */
+.snim{position:absolute;z-index:-1;right:0;bottom:-.2em;width:clamp(300px,33vw,480px);aspect-ratio:16/9;perspective:1100px;pointer-events:none}
+.snim div{width:100%;height:100%;transform:rotateY(calc(-13deg + var(--mx,0)*9deg)) rotateX(calc(5deg - var(--my,0)*7deg)) rotateZ(2.5deg);transition:transform .5s ease-out}
+.snim img,.v1 .itog img{width:100%;height:100%;object-fit:cover;object-position:0 0;border-radius:20px;box-shadow:0 34px 70px rgba(8,4,60,.5),0 6px 14px rgba(8,4,60,.28)}
+/* связь одной строкой */
+.ryad-s{align-items:flex-start}.otv{padding-top:.02em}
+.v1 .sv{letter-spacing:0;font-size:18px;display:grid;grid-template-columns:minmax(260px,320px) minmax(300px,380px);gap:0 12px;font-weight:400}
+#v1-sv{flex:0 1 auto;width:auto}
+.v1 .sv-t{margin:0;padding:5px}.v1 .sv-t span{min-height:54px}
+.v1 .sv .osh{grid-column:2}
+.v1 .niz{display:flex;flex-wrap:wrap;align-items:flex-start;gap:16px 44px}
+.v1 .sogl{min-height:64px;max-width:25em}
+/* ответ */
+.v1 .itog{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px);max-width:1296px;width:100%;margin:auto}
+.v1 .itog h2{font-size:clamp(44px,4.8vw,80px);line-height:1.02}
+.v1 .itog h2 span{display:inline-block;transform-origin:0 0;max-width:100%;overflow-wrap:anywhere}
+.v1 .itog .primer{margin:clamp(20px,2.4vw,34px) 0 clamp(22px,2.4vw,34px)}
+.v1 .itog figure{aspect-ratio:16/9;rotate:2.5deg}
+@media (max-width:900px){
+  .v1 form{gap:20px}
+  .fraza{gap:9px}
+  .ryad-b{flex-direction:column;align-items:flex-start;gap:calc(var(--k)*1.1);margin:4px 0 calc(var(--k)*.85)}
+  .snim{width:min(36vw,190px);right:0;bottom:auto;top:-10px;z-index:2}.snim img{border-radius:12px;box-shadow:0 16px 32px rgba(8,4,60,.5)}
+  .zpt{display:none}
+  .ryad-s,.v1 .sv{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.ryad-s{gap:8px}
+  .v1 .sv{gap:10px;max-width:520px}.v1 .sv-t span{min-height:46px}.v1 .sv .osh{grid-column:1;padding:0}
+  .v1 .niz{gap:12px}.v1 .sogl{min-height:52px}
+  .v1 .itog{grid-template-columns:minmax(0,1fr)}.v1 .itog figure{order:-1;width:min(78%,420px)}
+  .v1 .itog .kn{width:100%}
+}
+@media (min-width:901px) and (max-width:1240px){.ryad-s{display:grid;gap:12px}}
+/* длинное имя не заезжает под снимок */
+@media (min-width:901px){.fraza>.ryad:nth-child(2){flex-wrap:nowrap;max-width:calc(100% - clamp(300px,33vw,480px) - 24px)}.fraza>.ryad:nth-child(2)>label{flex:none}.fraza>.ryad:nth-child(2)>.rost{min-width:0}}
