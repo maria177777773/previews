@@ -300,6 +300,15 @@ form{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
   #facts{position:relative;isolation:isolate}#name{position:relative;z-index:1}
   [data-bright] #facts::before{content:"";position:absolute;z-index:-1;inset:-21vw -11vw -7vw;background:radial-gradient(closest-side,hsl(var(--h) var(--s) 5%/.62),hsl(var(--h) var(--s) 5%/.5) 45%,hsl(var(--h) var(--s) 5%/.18) 76%,transparent);pointer-events:none}
 }
+
+/* читаемость на пёстрых кадрах: подсказка и итог подбора */
+.over .full.res{background:linear-gradient(0deg,var(--night),transparent 240px),linear-gradient(90deg,hsl(var(--h) var(--s) 5%/.72),hsl(var(--h) var(--s) 5%/.5) 45%,transparent 78%)}
+.res .how{color:#fff;font-size:var(--t-l);line-height:1.4}
+@media (min-width:900px){
+  #hint{font-size:var(--t-m);font-weight:500;top:-42px}
+  #hint:not(:empty)::before{content:"";position:absolute;z-index:-1;inset:-34px -70px;background:radial-gradient(closest-side,hsl(var(--h) var(--s) 5%/.72),hsl(var(--h) var(--s) 5%/.5) 50%,transparent)}
+  #low{isolation:isolate}
+}
 </style>
 </head>
 <body data-view="film">
@@ -708,13 +717,18 @@ const placeOrb = p => setOrb(solarHour(p, now()));
 new ResizeObserver(layout).observe(path);
 
 let drag = null, eatClick = false;
-function touched(x) { // телефон: соседние точки ближе пальца, поэтому зоны касания разведены на 24 px (больше нельзя: касание ровно по точке увело бы к соседней)
-  const c = ids.map(id => [id, X(solarHour(P[id], now()))]).sort((a, b) => a[1] - b[1]);
+function touched(x) { // телефон: соседние точки ближе пальца; зоны разведены до 24 px, но касание ровно по точке всегда ведёт к ней
+  const at = ids.map(id => [id, X(solarHour(P[id], now()))]).sort((a, b) => a[1] - b[1]), c = at.map(p => p[1]);
   for (let n = 0; n < 60; n++) for (let i = 0; i < c.length; i++) {
-    if (i && c[i][1] - c[i - 1][1] < 24) { const g = (24 - c[i][1] + c[i - 1][1]) / 2; c[i][1] += g; c[i - 1][1] -= g; }
-    c[i][1] = clamp(c[i][1], 12 + 24 * i, W - 12 - 24 * (c.length - 1 - i));
+    if (i && c[i] - c[i - 1] < 24) { const g = (24 - c[i] + c[i - 1]) / 2; c[i] += g; c[i - 1] -= g; }
+    c[i] = clamp(c[i], 12 + 24 * i, W - 12 - 24 * (c.length - 1 - i));
   }
-  return c.reduce((m, p) => Math.abs(p[1] - x) < Math.abs(m[1] - x) ? p : m)[0];
+  let k = 0;
+  while (k < c.length - 1) { const l = at[k][1], r = at[k + 1][1], gap = (r - l) * .3; if (x < clamp((c[k] + c[k + 1]) / 2, l + gap, r - gap)) break; k++; }
+  if (at[k][0] === target) { // уже здесь: слипшаяся соседка (Rio и São Paulo) открывается повторным касанием
+    const near = at.filter(p => p[0] !== target && Math.abs(p[1] - at[k][1]) < 8)[0]; if (near) return near[0];
+  }
+  return at[k][0];
 }
 const nearest = x => ids.reduce((m, id) => { const d = Math.abs(x - X(solarHour(P[id], now()))), r = Math.min(d, W - d); return r < m[1] ? [id, r] : m; }, [null, 1e9])[0];
 path.addEventListener('pointerdown', e => { if (e.button) return; e.stopPropagation(); eatClick = false; drag = { x: e.clientX, id: null, on: false }; });
