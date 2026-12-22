@@ -8,7 +8,7 @@
 <title>Мария Элькина: работы</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="raboty.css">
+<link rel="stylesheet" href="raboty.css?v=6">
 <style>
 @font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Geologica;src:url(fonts/geologica-latin.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -55,6 +55,20 @@ main{overflow-x:clip;padding-bottom:120px}
   </div>
 </section>
 
+<!-- блок «Экраны книжного клуба»: начало (вырезается целиком до пометки «конец») -->
+<section class="rb rb-klub" id="klub-ekrany" aria-labelledby="rb-z4">
+  <h2 class="rb-zag" id="rb-z4">Книжный клуб «Читай как&nbsp;Чегевара»</h2>
+  <div class="rb-klub-verh"><p class="rb-vvod">Приложение, в&nbsp;котором команда читает деловые книги: голосует, спорит на&nbsp;встречах и&nbsp;копит песо.</p><a class="rb-kn" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener">Открыть приложение</a></div>
+  <ul class="rb-ekrany">
+    <li style="--f:#d2231c;--t:#fff"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener"><b>Главная</b><span>Вызов недели: дочитать три главы до&nbsp;пятницы</span><img src="img/klub-glavnaya.webp" width="600" height="1305" alt="Главный экран клуба: плакат с Че и вызов недели" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#ffe600;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=vote" target="_blank" rel="noopener"><b>Голосование</b><span>Следующую книгу команда выбирает сама</span><img src="img/klub-golosa.webp" width="600" height="1305" alt="Экран голосования за книгу" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#00bfff;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=book" target="_blank" rel="noopener"><b>Книга</b><span>Дочитал главу, отметил, получил песо</span><img src="img/klub-kniga.webp" width="600" height="1305" alt="Экран книги: польза, глава и отметка о прочтении" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#ff2e88;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=meet" target="_blank" rel="noopener"><b>Встреча</b><span>Обсуждение по&nbsp;шагам, с&nbsp;таймером</span><img src="img/klub-vstrecha.webp" width="600" height="1305" alt="Экран встречи клуба: шаги и таймер" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#ff7a00;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=rewards" target="_blank" rel="noopener"><b>Награды</b><span>За&nbsp;чтение открываются портреты и&nbsp;значки</span><img src="img/klub-nagrady.webp" width="600" height="1305" alt="Экран наград: счёт в песо и коллекция портретов" loading="lazy" decoding="async"></a></li>
+  </ul>
+</section>
+<!-- блок «Экраны книжного клуба»: конец -->
+
 <!-- блок «Тендер-Печь» -->
 <section class="rb rb-tender" id="tender" aria-labelledby="rb-z2">
   <h2 class="rb-zag" id="rb-z2">«Тендер-Печь»</h2>
@@ -76,14 +90,32 @@ main{overflow-x:clip;padding-bottom:120px}
     </div>
     <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
   </div>
-  <div class="rb-podpis"><h3 class="rb-imya">Мультик «Тендер-Печь»</h3><p class="rb-pro">О&nbsp;том, как печь помогла тендерному отделу.</p></div>
+  <div class="rb-podpis"><h3 class="rb-imya rb-celikom">Мультик о&nbsp;том, как «Тендер-Печь» помогла тендерному отделу в&nbsp;конкретной компании</h3></div>
+  <div class="rb-ryad">
+    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="img/tp-zadanie-m.webp" width="1080" height="1296"><img src="img/tp-zadanie.webp" width="1600" height="1000" alt="Окно загрузки: выбран файл с заданием и кнопка «Загрузить и разобрать»" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Загрузка задания</b><p class="rb-pro">Word, Excel или PDF, дальше разбирает ИИ</p></figcaption></figure>
+    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="img/tp-chernovik-m.webp" width="1080" height="1296"><img src="img/tp-chernovik.webp" width="1600" height="1000" alt="Черновик сметы: позиции, количество, цены и суммы по разделам" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Черновик сметы</b><p class="rb-pro">Позиции разложены по&nbsp;разделам, количество и&nbsp;цены на&nbsp;местах</p></figcaption></figure>
+  </div>
+  <figure class="rb-panel rb-shir"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="img/tp-pravki-m.webp" width="1080" height="1296"><img src="img/tp-pravki.webp" width="2200" height="1375" alt="Таблица сметы: менеджер снизил цену сцены и стульев, справа комментарии команды" loading="lazy" decoding="async"></picture></div>
+    <figcaption><div><b class="rb-imya">Правки менеджера</b><p class="rb-pro">Цену меняешь в&nbsp;таблице и&nbsp;видишь, сколько было. Вопросы обсуждаешь тут&nbsp;же, в&nbsp;комментариях</p></div></figcaption></figure>
 </section>
 
 <!-- блок «Боты и панели» -->
 <section class="rb rb-boty" id="boty" aria-labelledby="rb-z3">
   <h2 class="rb-zag" id="rb-z3">Боты и&nbsp;панели</h2>
-  <figure class="rb-panel"><div class="rb-ten"><picture><source media="(max-width:900px)" srcset="img/hr-panel-m.webp" width="900" height="900"><img src="img/hr-panel.webp" width="2000" height="1250" alt="Панель подбора персонала: строка «Кого ищем?» и кнопка «Создать вакансию»" loading="lazy" decoding="async"></picture></div>
-    <figcaption><div><h3 class="rb-imya">Подбор персонала</h3><p class="rb-pro">Вакансия в&nbsp;одну строку, в&nbsp;той&nbsp;же панели отклики и&nbsp;расписание</p></div><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener">Открыть демо</a></figcaption></figure>
+<!-- HR-панель: начало (фигуру можно перенести в другую секцию .rb) -->
+  <figure class="rb-panel"><div class="rb-ten">
+    <form class="rb-hr" data-t="6" autocomplete="off" novalidate aria-label="Новая вакансия">
+      <canvas aria-hidden="true"></canvas>
+      <div class="rb-hr-titul" role="status"><span class="rb-hr-nad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3Q10 13 1 13Q10 13 10 22Q10 13 19 13Q10 13 10 3 Z M19 2v6 M16 5h6"/></svg><span data-h="nad">Новая вакансия</span></span><b data-h="zag">Кого ищем?</b></div>
+      <div class="rb-hr-pole"><input type="text" data-h="pole" aria-label="Должность" placeholder="Должность" value="менеджер продаж" maxlength="96" spellcheck="false" enterkeyhint="go"><i data-h="tochka"></i></div>
+      <div class="rb-hr-dela"><button class="rb-hr-kn" type="submit" data-h="sozdat">Создать вакансию<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></button><a class="rb-hr-kn" data-h="dalshe" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener" hidden>Продолжить в&nbsp;демо<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></a>
+        <div class="rb-hr-idei"><button type="button">Администратор</button><button type="button">Координатор</button><button type="button">Менеджер продаж</button></div></div>
+      <div class="rb-hr-cveta" role="group" aria-label="Цвет панели"></div>
+    </form></div>
+    <figcaption><div><h3 class="rb-imya">HR-панель</h3><p class="rb-pro">Вакансия в&nbsp;одну строку, в&nbsp;той&nbsp;же панели отклики и&nbsp;расписание</p></div><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener">Открыть демо</a></figcaption></figure>
+<!-- HR-панель: конец -->
   <ul class="rb-dva">
     <li><div class="rb-ten"><img src="img/bot-kp-bot.webp" width="1290" height="1056" alt="Диалог с ботом: запрос на программу и готовое предложение в PDF" loading="lazy" decoding="async"></div>
       <h3 class="rb-imya">Коммерческие предложения</h3><div class="rb-itog"><b>3&nbsp;минуты</b><p>сейчас занимает предложение: короткий диалог, на&nbsp;выходе PDF</p></div></li>
@@ -108,6 +140,6 @@ main{overflow-x:clip;padding-bottom:120px}
 <!-- конец блоков -->
 </main>
 <script src="fon.js" defer></script>
-<script src="raboty.js" defer></script>
+<script src="raboty.js?v=6" defer></script>
 </body>
 </html>
