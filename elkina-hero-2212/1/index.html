@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0b0d">
+<title>Мария Элькина: сайты, боты и ИИ-инструменты</title>
+<meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты: от разбора задачи до запуска.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0d'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%23fff1d8'/%3E%3Cpath d='M2 16h15' stroke='%23ff7a45' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="hero" id="hero" aria-label="Мария Элькина">
+  <div class="scena" aria-hidden="true"><canvas id="potoki"></canvas></div>
+  <picture class="portret">
+    <source media="(max-width:900px)" srcset="img/maria-m.webp">
+    <img src="img/maria.webp" width="1200" height="1200" alt="Мария Элькина" fetchpriority="high">
+  </picture>
+  <div class="slova">
+    <h1>Мария Элькина</h1>
+    <p>Разрабатываю сайты, ботов и&nbsp;<span class="nb">ИИ-инструменты</span></p>
+    <div class="knopki">
+      <a class="kn kn-svet" href="#raboty">Смотреть работы</a>
+      <a class="kn kn-steklo" href="#obo-mne">Написать</a>
+    </div>
+  </div>
+  <form class="poisk" id="poisk" role="search" autocomplete="off">
+    <div class="pole" id="pole">
+      <label class="tolko-chtec" for="q">Какая работа вам нужна</label>
+      <input id="q" name="q" type="text" inputmode="search" enterkeyhint="search" maxlength="60" placeholder="Что вам нужно?" aria-controls="itog" aria-describedby="podskazki">
+      <button class="shar" type="submit" aria-label="Показать похожие работы"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="podskazki" id="podskazki">Попробуйте: <button type="button">бот</button> <button type="button">сайт</button> <button type="button">смета</button> <button type="button">игра</button></p>
+    <div class="itog" id="itog" hidden><p class="tolko-chtec" role="status" id="skolko"></p><ul id="spisok"></ul></div>
+  </form>
+</section>
+
+<section class="stroka" id="raboty" aria-labelledby="h-raboty">
+  <h2 class="tolko-chtec" id="h-raboty">Направления и работы</h2>
+  <div class="lenta lenta-slova" data-skorost="-38"><ul>
+    <li>Сайты</li><li>Боты</li><li>ИИ-инструменты</li><li>Сметы и документы</li><li>Игры</li><li>Панели</li><li>Автоматизация</li>
+  </ul></div>
+  <div class="lenta lenta-raboty" data-skorost="34" tabindex="0" role="group" aria-label="Снимки работ"><ul id="snimki"></ul></div>
+  <button class="pauza" id="pauza" type="button" aria-pressed="false">Остановить ленту</button>
+</section>
+
+<section class="obo" id="obo-mne" aria-labelledby="h-obo">
+  <div class="obo-verh">
+    <h2 id="h-obo">Обо мне</h2>
+    <div class="obo-tekst">
+      <p class="krupno">Сама веду задачу от&nbsp;разбора до&nbsp;запуска: дизайн, код, размещение и&nbsp;правки.</p>
+      <p>Начинаю с&nbsp;задачи: кто будет пользоваться, что&nbsp;сейчас делается руками и&nbsp;какой результат нужен. Потом показываю рабочий вариант по&nbsp;ссылке: вы смотрите его с&nbsp;телефона и&nbsp;компьютера и&nbsp;говорите, что&nbsp;поправить.</p>
+      <p>Техническое задание не&nbsp;нужно. Расскажите, как&nbsp;всё устроено сейчас.</p>
+    </div>
+  </div>
+
+  <article class="umeyu" style="--c1:#19b7a6;--c2:#f0b13c">
+    <div class="umeyu-t"><h3>Сайты</h3><p>Каталоги с&nbsp;заявкой и&nbsp;сметой, рейтинги, сайты экспертов. Делаю структуру, дизайн и&nbsp;код, потом размещаю.</p></div>
+    <figure><img data-ui-snimok src="img/k-prokat.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Главная страница сайта аренды оборудования"><figcaption><b>Аренда оборудования</b>Каталог по&nbsp;категориям, готовые наборы и&nbsp;заявка со сметой</figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-event-rating.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Главная страница рейтинга ивент-агентств"><figcaption><b>Рейтинг ивент-агентств</b>Сравнение по&nbsp;открытой методике, у&nbsp;каждой цифры источник и&nbsp;дата</figcaption></figure>
+  </article>
+
+  <article class="umeyu" style="--c1:#e8325f;--c2:#ff8a3d">
+    <div class="umeyu-t"><h3>Боты</h3><p>Принимают заявки, считают сметы, собирают договоры и&nbsp;счета. Менеджер отвечает на&nbsp;вопросы бота и&nbsp;получает готовый файл.</p></div>
+    <figure><img data-ui-snimok src="img/k-kp-bot.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Диалог с ботом и готовое коммерческое предложение"><figcaption><b>Коммерческие предложения</b>Короткий диалог, расчёт по&nbsp;прайсу и&nbsp;PDF для клиента</figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-dogovor-bot.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Диалог с ботом и готовый договор"><figcaption><b>Договоры и&nbsp;счета</b>Договор и&nbsp;счёт собираются за&nbsp;3-5 минут диалога</figcaption></figure>
+  </article>
+
+  <article class="umeyu" style="--c1:#2456e8;--c2:#4fb4ff">
+    <div class="umeyu-t"><h3>ИИ и&nbsp;автоматизация</h3><p>ИИ разбирает документы, отклики и&nbsp;звонки и&nbsp;готовит первый вариант. Последнее слово за&nbsp;вами.</p></div>
+    <figure><img data-ui-snimok src="img/k-tender.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Экран инструмента для смет по тендерам"><figcaption><b>Сметы по&nbsp;тендерам</b>ИИ читает задание, подбирает позиции и&nbsp;отдаёт таблицу для правки</figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-hr-panel.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Панель подбора с воронкой кандидатов"><figcaption><b>Панель подбора</b>Воронка кандидатов, оценка откликов и&nbsp;запись на&nbsp;интервью <a href="https://maria177777773.github.io/previews/elkina-hr-demo-2212/" target="_blank" rel="noopener">Открыть демо</a></figcaption></figure>
+  </article>
+
+  <article class="umeyu" style="--c1:#f0a51f;--c2:#e8325f">
+    <div class="umeyu-t"><h3>Игры и <span class="nb">микро-инструменты</span></h3><p>Игры для команд, тесты, калькуляторы и&nbsp;дневники. Открываются по&nbsp;ссылке в&nbsp;браузере, ставить ничего не&nbsp;нужно.</p></div>
+    <figure><img data-ui-snimok src="img/k-golodnye-tigry-3.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Экран игрового дневника питания"><figcaption><b>Голодные тигры</b>Игровой дневник питания: фразу о&nbsp;еде разбирает ИИ <a href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener">Открыть игру</a></figcaption></figure>
+    <figure><img data-ui-snimok src="img/k-kognitivnyy-profil-2.webp" width="1040" height="650" loading="lazy" decoding="async" alt="Список заданий когнитивного теста"><figcaption><b>Когнитивный профиль</b>Онлайн-тест из&nbsp;10 разделов, результат сразу в&nbsp;браузере <a href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Открыть тест</a></figcaption></figure>
+  </article>
+</section>
+</main>
+<script src="raboty.js" defer></script>
+<script src="potoki.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
