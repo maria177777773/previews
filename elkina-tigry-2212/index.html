@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#111111">
+<title>Голодные тигры: трекер питания</title>
+<meta name="description" content="Прокорми тигра один день прямо на странице. Он ест ровно то, что ешь ты.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🐯%3C/text%3E%3C/svg%3E">
+<style>body{margin:0;background:#ffdf3d}</style>
+<link rel="stylesheet" href="tigry.css">
+</head>
+<body>
+<main>
+<!-- блок «Голодные тигры»: начало -->
+<section class="tgr" id="tigry" aria-labelledby="tgr-zag">
+  <div class="tgr-oboi" aria-hidden="true"></div>
+  <div class="tgr-hud">
+    <button class="tgr-hk tgr-menu" type="button" hidden>Меню</button>
+    <span class="tgr-ur">Трекер питания</span>
+    <span class="tgr-och">Очки <b>0000</b></span>
+    <button class="tgr-hk tgr-zv" type="button" aria-pressed="false" aria-label="Звук"><em style="font-style:normal">Звук </em><i>выкл</i></button>
+  </div>
+  <div class="tgr-ek">
+
+    <div class="tgr-zast tgr-on">
+      <div class="tgr-a">
+        <h2 class="tgr-logo" id="tgr-zag"><span>Голодные</span> <span>тигры</span></h2>
+        <p class="tgr-dev">Еда, вода и никакой пощады</p>
+        <div class="tgr-tx">
+          <p>Тигр ест ровно то, что ешь ты. Наговори, что съел: он разберёт фразу на белки, жиры и углеводы. Недобрал белка, услышишь сразу.</p>
+          <p><b>Это трекер питания для тех, кому скучно считать калории.</b> Открой на телефоне и корми тигра каждый день: поход идёт 7, 21, 56 или 99 дней. Вечером узнаешь, кто вышел: хищник или домашний котик.</p>
+        </div>
+        <div class="tgr-kns">
+          <button class="tgr-kn tgr-start" type="button"><span>Старт</span><small>Один день, прямо тут</small></button>
+          <a class="tgr-kn tgr-kr" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener"><span>Играть</span><small>Вся игра, новая вкладка</small></a>
+        </div>
+      </div>
+      <div class="tgr-vitr">
+        <img class="tgr-tel tgr-tel1" src="img/dnevnik.webp" width="780" height="1370" loading="lazy" decoding="async" alt="Экран игры: дневник похода, пять дней с очками и званиями">
+        <img class="tgr-tel tgr-tel2" src="img/den.webp" width="780" height="1370" loading="lazy" decoding="async" alt="Экран игры: шестой день похода из двадцати одного, реплика тигра и лента еды">
+        <span class="tgr-e tgr-zt" data-e="🐯" data-n="40" aria-hidden="true">🐯</span>
+      </div>
+    </div>
+
+    <div class="tgr-pole" inert>
+      <div class="tgr-lev">
+        <div class="tgr-sc" aria-hidden="true"><div class="tgr-dysh"><span class="tgr-e tgr-tigr" data-n="40" data-e="🐯">🐯</span></div></div>
+        <div class="tgr-okno"><p class="tgr-rech" aria-hidden="true"></p><p class="tgr-pods"></p></div>
+        <div class="tgr-pol"></div>
+      </div>
+      <div class="tgr-prav">
+        <form class="tgr-fraza" autocomplete="off">
+          <input type="text" name="tgr-eda" maxlength="160" enterkeyhint="done" aria-label="Напиши, что съел" placeholder="омлет из трёх яиц, салат">
+          <button type="submit">Добавить</button>
+        </form>
+        <div class="tgr-eda" role="group" aria-label="Еда. Стрелки двигают выбор, пробел кладёт на тарелку"></div>
+        <div class="tgr-tar" role="group" aria-label="На тарелке"></div>
+        <div class="tgr-dej">
+          <button class="tgr-voda" type="button"><span class="tgr-e" data-e="💧" data-n="20" aria-hidden="true">💧</span>Вода</button>
+          <button class="tgr-korm" type="button">Накормить</button>
+          <button class="tgr-itog" type="button">Итог дня</button>
+        </div>
+        <div class="tgr-ban" hidden aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="tgr-fin" inert>
+      <div class="tgr-geroj" aria-hidden="true"><div class="tgr-dysh"><span class="tgr-e tgr-re" data-n="40"></span></div></div>
+      <div>
+        <p class="tgr-fl"></p>
+        <h3 class="tgr-zvan" tabindex="-1"></h3>
+        <p class="tgr-zs"></p>
+        <div class="tgr-okno"><h4>Что тигр заметил</h4><ul></ul></div>
+        <div class="tgr-kns">
+          <button class="tgr-kn tgr-esche" type="button"><span>Ещё раз</span><small>Прожить день заново</small></button>
+          <a class="tgr-kn tgr-kr" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener"><span>Играть</span><small>Вся игра, новая вкладка</small></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="tgr-tih" role="status" aria-live="polite"></p>
+</section>
+<!-- блок «Голодные тигры»: конец -->
+</main>
+<script src="tigry.js" defer></script>
+</body>
+</html>
