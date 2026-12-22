@@ -59,7 +59,7 @@ const RABOTY = [
   [0, 'byuro-knigi', 'Сайт бюро авторских книг', 'сайт лендинг книга услуга страница обложка', 'https://maria177777773.github.io/previews/byuro-knigi-v8-2026-12-19/'],
   [0, 'event-rating', 'Рейтинг ивент-агентств', 'сайт рейтинг сравнение агентство мероприятие'],
   [1, 'dogovor-bot', 'Бот договоров и счетов', 'бот телеграм договор счет документ'],
-  [1, 'kp-bot', 'Бот коммерческих предложений', 'бот телеграм предложение прайс pdf продажи смета'],
+  [1, 'kp-bot', 'Бот для КП и смет', 'бот телеграм предложение прайс pdf продажи смета'],
   [1, 'cheloveki', 'Подбор персонала на смену', 'бот телеграм персонал подбор смена калькулятор мероприятие'],
   [2, 'hr-panel', 'Панель рекрутера с ИИ', 'ии ai нейросеть автоматизация панель рекрутер найм подбор отклик резюме персонал hr crm', 'https://maria177777773.github.io/previews/elkina-hr-demo-2212/'],
   [2, 'voronka-podbora', 'Калькулятор воронки найма', 'автоматизация таблица excel отчет калькулятор воронка найм подбор'],
@@ -147,13 +147,16 @@ function zamer() {
     ia = ax.createImageData(gw, gh); ib = bx.createImageData(gw, gh);
     fa = new Uint32Array(ia.data.buffer); fb = new Uint32Array(ib.data.buffer);
     voda = new Uint32Array(gw * gh); nakl = new Uint32Array(gw * gh); telo = new Uint8Array(gw * gh);
-    dno = new Float32Array(gw); for (let x = 0; x < gw; x++) dno[x] = gh - (P === 3 ? 9 : 10) - sin(x * .045 + 1) * 2.4 - sin(x * .017) * 2.6;
+    dno = new Float32Array(gw);
   }
   const rel = (r, p) => ({x0: r.left - h.left - p, y0: r.top - h.top - p, x1: r.right - h.left + p, y1: r.bottom - h.top + p});
   const f = foto.getBoundingClientRect(), fx = f.left - h.left, fy = f.top - h.top;
-  const im = $('#imya'), z = rel(im.getBoundingClientRect(), P === 3 ? 10 : 18);
-  if (P === 3) { z.x0 = -80; z.x1 = W + 80; z.y0 = -80; }
-  zony = [z, {x0: fx + f.width * .43, x1: fx + f.width * .9, y0: fy - f.height * .05, y1: fy + f.height * .3}];
+  const im = $('#imya'), z = rel(im.getBoundingClientRect(), P === 3 ? 10 : 18), kn = rel($('.knopki').getBoundingClientRect(), 0);
+  if (P === 3) { z.x0 = -80; z.x1 = W + 80; z.y0 = -80; } else { z.x0 = min(z.x0, kn.x0); z.x1 = max(z.x1, kn.x1); z.y1 = kn.y1 + 4; }
+  /* на телефоне кнопки лежат на песке, на компьютере под фигурой песчаный холм */
+  const niz = P === 3 ? (kn.y0 - 21) / P : gh - 10, volna = P === 3 ? .5 : 1, hx = (fx + f.width * .45) / P, hw = f.width * .5 / P;
+  for (let x = 0; x < gw; x++) dno[x] = niz - (sin(x * .045 + 1) * 2.4 + sin(x * .017) * 2.6) * volna - (P === 3 ? 0 : gh * .062 * Math.exp(-(((x - hx) / hw) ** 2)));
+  zony = [z, {x0: fx + f.width * .43, x1: fx + f.width * .9, y0: P === 3 ? -80 : fy - f.height * .05, y1: fy + f.height * .3}];
   if (novyj) {
     /* солнце за её волосами, лучи расходятся вниз */
     const sx = (fx + f.width * .92) / P, sy = -gh * .08;
@@ -194,7 +197,7 @@ function zaselit() {
   ryby = [];
   VIDY.forEach((v, s) => { const n = P === 3 ? Math.ceil(v.n * .55) : round(v.n * clamp(W / 1440, .8, 1.35));
     const cx = W * (.5 + .38 * sin(s * 1.9 + 1)), cy = H * (.5 + .22 * cos(s * 2.7));
-    for (let i = 0; i < n; i++) ryby.push({x: cx + (random() - .5) * 240, y: cy + (random() - .5) * 160, vx: random() < .5 ? -1 : 1, vy: 0, s, size: (P === 3 ? .92 : 1.05) + random() * .3, phase: random() * 6, dart: 0, gone: 0, per: P === 3 ? s < 2 && i === 0 : s !== 3 && i % 3 === 0, dir: 1});
+    for (let i = 0; i < n; i++) ryby.push({x: cx + (random() - .5) * 240, y: cy + (random() - .5) * 160, vx: random() < .5 ? -1 : 1, vy: 0, s, size: (P === 3 ? .92 : 1.05) + random() * .3, phase: random() * 6, dart: 0, gone: 0, dir: 1});
   });
   for (let k = 0; k < 60; k++) ryby.forEach(vytolkni);
 }
@@ -251,7 +254,7 @@ function shag(t, k) {
     for (const r of ryab) { const a = (now - r.t) / 1000; if (a < .6) { const dx = f.x - r.x, dy = f.y - r.y, d = hypot(dx, dy) || 1; if (d < 190) { fx += dx / d * .55; fy += dy / d * .55; f.dart = 1; } } }
     f.vx += fx * k; f.vy = (f.vy + fy * k) * .985; f.dart *= .965 ** k;
     const sp = hypot(f.vx, f.vy) || .01, mx = 1.2 * v.speed * (1 + f.dart * 2.4), mn = .35 * v.speed, q = sp > mx ? mx / sp : sp < mn ? mn / sp : 1;
-    f.vx *= q; f.vy *= q; f.x += f.vx * k; f.y += f.vy * k; vytolkni(f);
+    f.vx *= q; f.vy *= q; f.x += f.vx * k; f.y += f.vy * k; if (!(glot && moj)) vytolkni(f);
     if (abs(f.vx) > .12) f.dir = f.vx < 0 ? -1 : 1;
     f.phase += (.12 + min(sp, 4) * .1) * k;
   });
@@ -280,7 +283,7 @@ function risuj(t) {
   const put = b => (x, y, c) => { if (x >= 0 && y >= 0 && x < gw && y < gh) b[y * gw + x] = c; }, pa = put(fa), pb = put(fb);
   const kust = (g, p) => { const h = g.h; for (let j = 0; j < h; j++) { const x = round(g.x + sin(t * .9 + g.f + j * .16) * j * .07), y = round(dno[clamp(round(g.x), 0, gw - 1)] + 1 - j), c = TR[p === pb ? 2 : g.c ? 0 : 1]; p(x, y, c); if (j < h * .8) p(x + 1, y, c); if (j % 5 === 2 && j < h - 2) { p(x + (j % 2 ? 2 : -1), y - 1, c); p(x + (j % 2 ? 3 : -2), y - 2, c); } } };
   for (const g of trava) if (!g.per) kust(g, pa);
-  for (const f of ryby) if (!f.gone) risuyRybu(f.per ? pb : pa, VIDY[f.s], f.x / P, f.y / P, f.size, f.phase, f.dir, clamp(atan2(f.vy, abs(f.vx)), -.6, .6));
+  for (const f of ryby) if (!f.gone) risuyRybu(pa, VIDY[f.s], f.x / P, f.y / P, f.size, f.phase, f.dir, clamp(atan2(f.vy, abs(f.vx)), -.6, .6));
   for (const b of puz) { const x = round(b.x / P), y = round(b.y / P), r = round(b.r); if (r < 2) { pa(x, y, BEL); pa(x + 1, y, BELP); pa(x, y + 1, BELP); pa(x + 1, y + 1, BELP); continue; } for (let q = -r; q <= r; q++) for (let w = -r; w <= r; w++) { const d = q * q + w * w; if (d <= r * r + 1 && d > (r - 1) * (r - 1) + 1) pa(x + q, y + w, BELP); } pa(x - 1, y - 1, BEL); }
   const now = performance.now();
   for (const r of ryab) { const a = (now - r.t) / 1000; if (a < 0) continue; const R = a * 150 / P, n = floor(R * 5) + 8; for (let q = 0; q < n; q++) { const x = round(r.x / P + cos(q / n * 2 * PI) * R), y = round(r.y / P + sin(q / n * 2 * PI) * R * .8); if (BAYER[(y & 3) * 4 + (x & 3)] > a / 1.2) pa(x, y, BEL); } }
