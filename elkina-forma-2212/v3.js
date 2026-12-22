@@ -41,7 +41,7 @@ function cel(k){
   if(faza==='itog'){ // веер за перевёрнутой папкой
     if(j<0)return{x:k.cur.x+(k.i%3-1)*260,y:k.cur.y-innerHeight*.4,rx:0,ry:0,rz:k.cur.rz*4,s:.8,o:0};
     const m=G.uzk?1:1.25,ww=K[0].w*m,shag=n>1?Math.min(ww*.6,(G.pw*(G.uzk?.98:1.4)-ww)/(n-1)):0;
-    return{x:G.px+G.pw/2+c*shag-k.w/2,y:G.py-64-k.h*(.3*m+.5)+c*c*(26/Math.max(1,n)),rx:0,ry:0,rz:c*Math.min(8,30/n)+(n===1?-3:0),s:m,o:1};
+    return{x:G.px+G.pw/2+c*shag-k.w/2,y:G.py-64-(G.uzk&&k.i===6?40:0)-k.h*(.3*m+.5)+c*c*(26/Math.max(1,n)),rx:0,ry:0,rz:c*Math.min(8,30/n)+(n===1?-3:0),s:m,o:1};
   }
   if(faza==='tonet')return j<0?cel2(k):{x:G.px+G.pw/2-k.w/2+c*12,y:G.py+90,rx:0,ry:0,rz:c*2,s:.8,o:1};
   // веер торчит справа от язычка «Моя заявка»
