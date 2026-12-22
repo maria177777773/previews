@@ -148,7 +148,7 @@
     100%{opacity:0;transform:translate3d(calc(var(--che-x)*120vw),calc(var(--che-y)*150vw - 60px),420px) rotateY(-30deg) rotate(calc(var(--che-r)*7))}}
 }
 /* почему Че: снимок у левого края, рассказ справа, тетрадь лежит на снимке */
-.che-ist{--che-fw:min(52vw,860px);display:grid;grid-template-columns:var(--che-fw) minmax(0,clamp(600px,44vw,880px));grid-template-rows:auto 132px;column-gap:clamp(48px,5.4vw,104px);margin-top:clamp(56px,9svh,110px)}
+.che-ist{--che-fw:min(52vw,860px);display:grid;grid-template-columns:var(--che-fw) minmax(0,clamp(600px,44vw,880px));grid-template-rows:auto 132px;column-gap:clamp(48px,5.4vw,104px);margin-top:clamp(96px,14svh,150px);padding-bottom:clamp(72px,7vw,120px)}
 .che-foto{display:contents}
 .che-foto img{grid-area:1/1;display:block;width:100%;height:auto}
 .che-foto figcaption{grid-area:2/1;width:calc(var(--che-fw) - clamp(330px,31vw,460px) - 6px);padding:16px 0 0 var(--che-kraj);font-size:16px;line-height:1.4}
