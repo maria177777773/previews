@@ -108,6 +108,7 @@ function pokazhi() {
 pole.addEventListener('input', () => { pokazhi(); pishetDo = performance.now() + 2200; });
 forma.addEventListener('submit', e => { e.preventDefault(); if (!pole.value.trim()) { pole.focus(); return; } pokazhi(); glotokDo = performance.now() + 2600; pishetDo = 0; if (matchMedia('(pointer:coarse)').matches) pole.blur(); });
 pods.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pole.value = b.textContent; pokazhi(); pishetDo = performance.now() + 3200; if (!matchMedia('(pointer:coarse)').matches) pole.focus({preventScroll: true}); });
+$('#k-poisku').addEventListener('click', e => { e.preventDefault(); $('.hero').scrollIntoView({behavior: tiho.matches ? 'auto' : 'smooth'}); pole.focus({preventScroll: true}); });
 
 /* Бегущая строка */
 (() => {

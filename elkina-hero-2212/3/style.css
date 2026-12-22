@@ -26,12 +26,12 @@ h1 span{display:block}
 .kn{display:flex;align-items:center;justify-content:center;min-height:62px;padding:8px 14px;border-radius:14px;font-size:19px;font-weight:600;text-decoration:none;text-align:center;transition:background-color .2s,color .2s}
 .kn-1{background:var(--tush);color:#fff}.kn-1:hover{background:#0b4b5b}
 .kn-2{background:#fff;color:var(--tush)}.kn-2:hover{background:#ffe9cf}
-.steklo{margin-top:20px;padding:10px;border-radius:22px;background:rgba(255,255,255,.46);-webkit-backdrop-filter:blur(12px) saturate(1.25);backdrop-filter:blur(12px) saturate(1.25)}
+.steklo{margin-top:20px;padding:10px;border-radius:22px;background:rgba(240,251,252,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .stroka{display:flex;gap:10px}
 .stroka input{flex:1;min-width:0;height:60px;padding:0 16px;border:0;border-radius:14px;background:transparent;color:var(--tush);font:500 22px/1 Onest,sans-serif}
 .stroka input::placeholder{color:#0c4552;opacity:1}
 .stroka input:focus{outline:0}
-.steklo:focus-within{background:rgba(255,255,255,.62)}
+.steklo:focus-within{background:rgba(240,251,252,.88)}
 .stroka button{flex:none;height:60px;padding:0 28px;border:0;border-radius:14px;background:var(--kloun);color:#2b1200;font:600 19px/1 Onest,sans-serif;cursor:pointer;transition:background-color .2s}
 .stroka button:hover{background:#ffa14f}
 .podskazki{display:flex;align-items:center;gap:4px;padding:0 6px 0 16px;font-size:18px}
@@ -71,6 +71,7 @@ h2{font-weight:700;font-size:clamp(44px,5.6vw,84px);line-height:1;letter-spacing
 .rech p+p{margin-top:26px;font-size:21px;max-width:36em}
 #napisat{scroll-margin-top:28vh}
 .prizyv{display:grid;grid-template-columns:5fr 8fr;gap:32px;align-items:start;margin-top:112px;padding:56px 60px;border-radius:20px;background:#ecd6a8;color:#05303b}
+.prizyv .kn{grid-column:2;justify-self:start;padding:8px 30px}
 .prizyv .krupno{font-size:clamp(28px,2.7vw,40px);line-height:1.12;font-weight:700;letter-spacing:-.02em}
 .prizyv p+p{font-size:clamp(20px,1.9vw,27px);line-height:1.35;font-weight:500}
 .umeyu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:32px;align-items:start}
@@ -129,3 +130,4 @@ figcaption{margin-top:14px;font-size:18px;line-height:1.35}
 @media (max-width:380px){.kn{font-size:16px;padding:8px 4px}.hero{min-height:640px;--ph:560px}}
 @media (max-width:760px){.prizyv{grid-template-columns:1fr;gap:14px;margin-top:72px;padding:32px 24px}}
 @media (max-width:760px){.knopki{margin-top:18px}.stroka{margin-bottom:8px}.podskazki button{min-height:44px}}
+@media (max-width:760px){.prizyv .kn{grid-column:1;justify-self:stretch;white-space:normal}}
