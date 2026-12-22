@@ -13,8 +13,11 @@ a{color:inherit}
 .ring,.ringsvg{position:absolute;left:0;top:0;width:100%;pointer-events:none}
 .back{z-index:1}.front{z-index:30}
 .me{position:absolute;z-index:20;left:0;top:0;pointer-events:none;user-select:none;
-  -webkit-mask-image:linear-gradient(#000 68%,transparent 88%);mask-image:linear-gradient(#000 68%,transparent 88%)}
+  -webkit-mask-image:linear-gradient(#000 var(--a,60%),transparent var(--b,78%));mask-image:linear-gradient(#000 var(--a,60%),transparent var(--b,78%))}
 .me img{width:100%;height:100%;filter:contrast(1.05) brightness(1.2) saturate(.96)}
+/* отсвет колец на плечах и волосах */
+.me::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;background:radial-gradient(34% 40% at 50% 34%,transparent 45%,rgba(120,90,255,.9) 100%);
+  -webkit-mask:url(img/portret-m.webp) 0 0/100% 100%;mask:url(img/portret-m.webp) 0 0/100% 100%}
 .orbit{position:absolute;inset:0;z-index:auto}
 .card{position:absolute;left:0;top:0;width:var(--cw);aspect-ratio:8/5;padding:0;border:0;border-radius:9px;background:#15131c;cursor:pointer;will-change:transform;box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .card::before{content:"";position:absolute;inset:-8px}
@@ -50,7 +53,8 @@ h2{font-size:clamp(42px,5vw,76px);font-weight:700;letter-spacing:-.04em;line-hei
 .lead+p{margin-top:24px;max-width:640px;font-size:clamp(18px,1.4vw,21px);color:var(--soft)}
 .skills{margin-top:clamp(64px,8vw,128px);display:grid;gap:clamp(56px,6vw,96px)}
 article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,2.4vw,36px)}
-h3{font-size:clamp(32px,3vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+h3{font-size:clamp(28px,min(9vw,1.6vw + 14px),46px);font-weight:700;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.nb{white-space:nowrap}
 .what p{margin-top:14px;color:var(--soft);max-width:20em}
 figure img{width:100%;height:auto;border-radius:12px}
 figcaption{margin-top:14px;font-size:18px;line-height:1.4;color:var(--soft)}

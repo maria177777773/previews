@@ -5,13 +5,13 @@
   var hero = $('hero'), scene = $('scene'), me = $('me'), orbit = $('orbit'), cap = $('cap'), txt = $('txt');
   var still = matchMedia('(prefers-reduced-motion: reduce)');
   var WORKS = [
-    ['w01', 'Сайт аренды оборудования'], ['w04', 'Сметы для тендеров'], ['w02', 'Сайт бюро авторских книг'],
-    ['w08', 'Панель для рекрутера'], ['w03', 'Игровой дневник питания'], ['w07', 'Сайт эксперта по подбору']
+    ['w01', 'Сайт аренды оборудования'], ['w16', 'Персональный сайт'], ['w02', 'Сайт бюро авторских книг'],
+    ['w05', 'Примерка логотипа на мебели'], ['w06', 'Подбор персонала на события'], ['w09', 'Игра про рекламные баннеры']
   ];
 
   /* бегущая строка */
   (function () {
-    var rows = [['Сайты', 'w01', 'w02', 'w12'], ['Боты', 'w13', 'w15', 'w14'], ['ИИ и автоматизация', 'w04', 'w08', 'w11'], ['Игры', 'w03', 'w09', 'w10'], ['Микро-инструменты', 'w05', 'w06']];
+    var rows = [['Сайты', 'w07', 'w17'], ['Боты', 'w15', 'w19', 'w20'], ['ИИ и автоматизация', 'w21', 'w22'], ['Игры', 'w23', 'w24'], ['Микро-инструменты', 'w11']];
     var h = rows.map(function (r) {
       return '<span>' + r[0] + '</span>' + r.slice(1).map(function (w) { return '<img src="img/' + w + '-s.webp" srcset="img/' + w + '-s.webp 440w,img/' + w + '.webp 880w" sizes="(max-width:760px) 190px,304px" width="440" height="275" alt="" decoding="async">'; }).join('');
     }).join('');
@@ -41,6 +41,9 @@
     G.rc = Math.max(G.r0 * 1.12, Math.min(G.rc, (txt.offsetTop - 14 - G.cy - G.cw * 0.3125) / (G.tilt + 0.05)));
     me.style.width = me.style.height = P + 'px';
     me.style.transform = 'translate(' + (G.cx - P * 0.489) + 'px,' + (head - P * 0.147) + 'px)';
+    /* фигура гаснет до верха имени */
+    var end = (txt.offsetTop + txt.firstElementChild.offsetHeight * (small ? 0.06 : 0.1) - head + P * 0.147) / P * 100;
+    me.style.setProperty('--b', end.toFixed(1) + '%'); me.style.setProperty('--a', (end - 17).toFixed(1) + '%');
     orbit.style.setProperty('--cw', G.cw + 'px');
     var ry = G.r1 * (G.tilt + 0.04) + G.r1 * 0.17 + 70;
     G.top = Math.max(0, Math.floor(G.cy - ry)); G.h = Math.min(H, Math.ceil(G.cy + ry)) - G.top;
