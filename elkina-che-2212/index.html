@@ -19,7 +19,7 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 #fon{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:none;pointer-events:none}
 .gl #fon{display:block}
 </style>
-<link rel="stylesheet" href="che.css?v=2">
+<link rel="stylesheet" href="che.css?v=4">
 </head>
 <body>
 <canvas id="fon" aria-hidden="true"></canvas>
@@ -28,7 +28,7 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 <section class="che" id="klub-che" aria-labelledby="che-zag">
   <div class="che-shapka">
     <h2 class="che-zag" id="che-zag">Читай как Чегевара</h2>
-    <p class="che-opis">Приложение, в&nbsp;котором команда читает деловые книги: голосование за&nbsp;книгу, вызовы недели, награды и&nbsp;свой стиль из&nbsp;плакатов. <a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener">Открыть приложение</a></p>
+    <div class="che-opis"><p>Приложение, в&nbsp;котором команда читает деловые книги: голосование за&nbsp;книгу, вызовы недели, награды и&nbsp;свой стиль из&nbsp;плакатов.</p><a class="che-otkr" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener">Открыть приложение</a></div>
   </div>
   <div class="che-scena" tabindex="0" role="group" aria-roledescription="книга" aria-label="Плакаты и экраны клуба. Листайте стрелками влево и вправо"></div>
   <div class="che-niz">
@@ -39,12 +39,12 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
       <span class="che-chtec" aria-live="polite"></span>
     </div>
     <div class="che-pleer" role="group" aria-labelledby="che-pl">
-      <button class="che-play" type="button" aria-label="Послушать Че">
-        <img src="img/che.webp" width="320" height="320" alt="" loading="lazy" decoding="async">
-        <i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="che-i-play" d="M8 5v14l11-7z"/><path class="che-i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></i>
+      <button class="che-play" type="button" aria-label="Послушай Че">
+        <span class="che-lico"><img src="img/che.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span>
+        <span class="che-krasn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="che-i-play" d="M8 5v14l11-7z"/><path class="che-i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span class="che-podp">Послушай</span></span>
       </button>
       <div class="che-rech">
-        <h3 id="che-pl">Послушать Че <span>Голос создан нейросетью</span></h3>
+        <h3 id="che-pl">Голос Че создан нейросетью</h3>
         <p class="che-es" lang="es"></p>
         <p class="che-ru"></p>
       </div>
@@ -56,6 +56,6 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 <!-- блок che: конец -->
 </main>
 <script src="fon.js"></script>
-<script src="che.js?v=3"></script>
+<script src="che.js?v=4"></script>
 </body>
 </html>

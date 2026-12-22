@@ -46,7 +46,7 @@ const sc=$('.che-scena'),mir=el('div','che-mir'),kn=el('div','che-kniga');
 const doskL=el('div','che-dosk che-dosk-l'),doskP=el('div','che-dosk che-dosk-p'),obL=el('div','che-obrez che-obrez-l'),obP=el('div','che-obrez che-obrez-p'),
  stL=el('div','che-st che-st-l'),stP=el('div','che-st che-st-p'),tL=el('div','che-ten che-ten-l'),tP=el('div','che-ten che-ten-p');
 kn.append(doskL,doskP,obL,obP,stL,stP,tL,tP);
-for(const[i,x,y,r]of STENA){const e=el('div','che-plakat');e.style.cssText=`--x:${x};--y:${y};--r:${r}deg`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
+for(const[i,x,y,r]of STENA){const e=el('div','che-plakat');e.style.cssText=`--che-x:${x};--che-y:${y};--che-r:${r}deg`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
 mir.append(kn);sc.append(mir);
 const schet=$('.che-schet'),chtec=$('.che-chtec');
 let W=0,H=0,s=0,hod=null,intro=null,otkryta=false;
@@ -156,8 +156,8 @@ const otpustil=(e,otmena)=>{const t=tyan;tyan=null;sc.classList.remove('che-tyan
  dovesti(da,ogr(620*(da?1-put:put)+160,200,700));};
 sc.addEventListener('pointerup',e=>otpustil(e));sc.addEventListener('pointercancel',e=>otpustil(e,true));
 sc.addEventListener('dragstart',e=>e.preventDefault());
-document.addEventListener('keydown',e=>{if(!vidno||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
- if(!d||e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],audio,video')||(e.target!==document.body&&!S.contains(e.target)&&e.target!==document.documentElement))return;e.preventDefault();idti(d);});
+S.addEventListener('keydown',e=>{if(!vidno||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+ if(!d||e.target.closest&&e.target.closest('input,textarea,select,[contenteditable],audio,video'))return;e.preventDefault();idti(d);});
 // книга чуть поворачивается за мышью
 let mx=0,my=0,cx=0,cy=0,mid=0;
 const kach=()=>{mid=0;cx+=(mx-cx)*.09;cy+=(my-cy)*.09;if(otkryta&&!intro)polozh(0,0,0,5-cy*3,cx*5,0,0);if(Math.abs(mx-cx)+Math.abs(my-cy)>.004)mid=requestAnimationFrame(kach);};
@@ -166,9 +166,9 @@ sc.addEventListener('pointerleave',()=>{if(tyan)return;mx=my=0;if(!mid)mid=reque
 
 // ---- запуск ----
 KN=sobrat();mer();for(const e of[doskL,doskP,obL,obP,stL,stP])e.classList.add('che-net');podpis();
-const plak=()=>mir.querySelectorAll('.che-plakat').forEach((e,i)=>{if(!e.firstChild)e.append(kart(e.dataset.i));e.style.setProperty('--d',(.18+i*.09)+'s');});
+const plak=()=>mir.querySelectorAll('.che-plakat').forEach((e,i)=>{if(!e.firstChild)e.append(kart(e.dataset.i));e.style.setProperty('--che-d',(.18+i*.09)+'s');});
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();gruz('b1');plak();zaranee(0);zaranee(mod(-2));}},{rootMargin:'900px 0px'}).observe(sc);
-new IntersectionObserver(e=>{vidno=e[0].isIntersecting&&e[0].intersectionRatio>=.45;if(vidno&&!otkryta&&!intro){if(tiho.matches)srazu();else vylet();}},{threshold:[0,.45,.6]}).observe(sc);
+new IntersectionObserver(e=>{vidno=e[0].isIntersecting&&e[0].intersectionRatio>=.45;if(!e[0].isIntersecting&&intro)prervat();if(vidno&&!otkryta&&!intro){if(tiho.matches)srazu();else vylet();}},{threshold:[0,.45,.6]}).observe(sc);
 odna.addEventListener('change',()=>{if(intro)prervat();dosrochno();KN=sobrat();s=0;if(otkryta){pokaz();zaranee(0);polozh(...POKOJ);}podpis();});
 let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=W;mer();if(Math.abs(w-W)>.5){if(intro)prervat();dosrochno();}},120);});
 
@@ -178,7 +178,7 @@ const FR=[
  {i:'venceremos',k:'Победа',es:'¡Venceremos! ¡Página por página!',ru:'Мы победим! Страница за страницей!',v:'ytostrtmoa0000000000izltppvpyiwqqn40000000000000'},
  {i:'r-buena-pregunta',k:'Вопрос',es:'¡Buena pregunta! ¡Sigue pensando!',ru:'Хороший вопрос! Думай дальше!',v:'rwvvvuxtszg200000000008gxwtxrvzuut50000000000000'},
  {i:'desafio',k:'Вызов',es:'¡Desafío aceptado! ¡Vamos con todo!',ru:'Вызов принят! Погнали на полную!',v:'tppmqnlphzuro60000000000ksnnosmuorl1000000000000'}];
-const pleer=$('.che-pleer'),play=$('.che-play'),es=$('.che-es'),ru=$('.che-ru'),vol=$('.che-volna'),fr=$('.che-frazy');
+const pleer=$('.che-pleer'),play=$('.che-play'),es=$('.che-es'),ru=$('.che-ru'),vol=$('.che-volna'),fr=$('.che-frazy'),podp=$('.che-podp');
 let zv=null,fi=0,gid=0;
 const vybor=i=>{fi=i;const f=FR[i];f.o=f.o||[...f.v].map(c=>parseInt(c,36)/35);
  es.replaceChildren();ru.textContent=f.ru;const sl=f.es.split(' ');sl.forEach((w,j)=>{const n=el('span');n.textContent=w;es.append(n,j<sl.length-1?' ':'');});
@@ -192,12 +192,13 @@ const kadr=()=>{gid=0;const q=zv&&zv.duration?zv.currentTime/zv.duration:0,f=FR[
  [...vol.children].forEach((b,j)=>b.classList.toggle('che-byl',j/48<q));[...es.children].forEach((n,j)=>n.classList.toggle('che-skaz',q>=f.nach[j]));
  play.style.setProperty('--che-gr',zv&&!zv.paused?(f.o[Math.min(47,Math.floor(q*48))]||0).toFixed(2):0);
  if(zv&&!zv.paused)gid=requestAnimationFrame(kadr);};
-const stop=()=>{pleer.classList.remove('che-igraet');play.setAttribute('aria-label','Послушать Че');cancelAnimationFrame(gid);kadr();};
+const stop=()=>{pleer.classList.remove('che-igraet');play.setAttribute('aria-label','Послушай Че');podp.textContent='Послушай';cancelAnimationFrame(gid);kadr();};
 const igrat=async()=>{const f=FR[fi],src=BAZA+'audio/'+f.i+'.mp3';
  if(!zv){zv=new Audio();zv.preload='none';zv.addEventListener('pause',stop);zv.addEventListener('ended',()=>{zv.currentTime=0;stop();});
-  zv.addEventListener('playing',()=>{pleer.classList.add('che-igraet');play.setAttribute('aria-label','Пауза');if(!gid)gid=requestAnimationFrame(kadr);});S.cheZvuk=zv;}
+  zv.addEventListener('playing',()=>{pleer.classList.add('che-igraet');play.setAttribute('aria-label','Пауза');podp.textContent='Пауза';if(!gid)gid=requestAnimationFrame(kadr);});S.cheZvuk=zv;}
  if(zv.src!==src)zv.src=src;try{await zv.play();}catch(e){if(e.name!=='AbortError'){stop();ru.textContent=f.ru+' (звук не загрузился, нажмите ещё раз)';}}};
 FR.forEach((f,i)=>{const b=el('button');b.type='button';b.textContent=f.k;b.addEventListener('click',()=>{if(zv&&!zv.paused)zv.pause();if(zv)zv.currentTime=0;vybor(i);igrat();});fr.append(b);});
 play.addEventListener('click',()=>{if(zv&&!zv.paused)zv.pause();else igrat();});
+new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting&&zv&&!zv.paused)zv.pause();}).observe(S);// блок ушёл с экрана, голос замолкает
 vybor(0);
 })();
