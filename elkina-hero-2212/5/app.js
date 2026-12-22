@@ -18,14 +18,17 @@ const hero=$('#hero');
 
 // чат бота и воронка: разметка уже содержит конечный вид, движение только поверх
 const zhdu=ms=>new Promise(r=>setTimeout(r,ms));
+// реплика, которая ушла под шапку хотя бы частью, гаснет целиком
+const srez=()=>{const l=$('#chat');for(const n of l.children)n.classList.toggle('srez',l.offsetTop+n.offsetTop<0);};
+srez();addEventListener('resize',srez);document.fonts&&document.fonts.ready.then(srez);
 const vidno=async()=>{while(!hero.classList.contains('vidno')||document.hidden)await zhdu(400);};
 (async()=>{
  if(tiho.matches)return;
  const c=$('#chat'),st=$('#stat'),konec=[...c.children].map(n=>n.cloneNode(true));
  const tochki=()=>{const p=el('p','b tochki');p.append(el('i'),el('i'),el('i'));return p;};
- const put=n=>{n.classList.add('nov');c.append(n);while(c.children.length>7)c.firstChild.remove();};
+ const put=n=>{n.classList.add('nov');c.append(n);while(c.children.length>7)c.firstChild.remove();srez();};
  const bot=async(n,ms)=>{st.textContent='печатает';const t=tochki();put(t);await zhdu(ms);t.remove();st.textContent='бот';put(n);};
- const ya=async t=>{const p=el('p','ya');put(p);for(const b of t){p.textContent+=b;await zhdu(48);}};
+ const ya=async t=>{const p=el('p','ya');put(p);for(const b of t){p.textContent+=b;srez();await zhdu(48);}};
  // переписка не начинается с пустого окна: первые реплики уже на месте, дальше она только прирастает
  c.lastElementChild.remove();c.lastElementChild.remove();await zhdu(1600);
  for(let i=0;;i++){await vidno();
@@ -34,7 +37,7 @@ const vidno=async()=>{while(!hero.classList.contains('vidno')||document.hidden)a
    await bot(konec[3].cloneNode(true),1200);await zhdu(900);}
   await ya('Пропустить');await zhdu(400);await bot(konec[5].cloneNode(true),1900);await zhdu(6500);
   if(tiho.matches)break;}
- c.replaceChildren(...konec);
+ c.replaceChildren(...konec);srez();
 })();
 (async()=>{
  if(tiho.matches)return;const v=$('#vor'),b=[...v.querySelectorAll('b')],k=b.map(x=>+x.textContent);
