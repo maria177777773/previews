@@ -1,0 +1,144 @@
+/* Блок «Первый экран» («Ширма») и бегущие строки. Всё под приставкой ek. Шрифт и фон страницы: fon.css */
+.ek{--ek-tekst:#fff;--ek-tiho:#e6eaff;--ek-kraj:clamp(20px,5vw,72px);color:#fff;overflow-x:clip}
+.ek *,.ek *::before,.ek *::after{box-sizing:border-box}
+.ek h1,.ek h2,.ek p,.ek ul{margin:0}.ek ul{list-style:none;padding:0}.ek img{display:block;max-width:100%}
+.ek button{font:inherit}
+.ek :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ek-tolko-chtec{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ek-nb{white-space:nowrap}
+
+/* первый экран: u = единица сцены (100u на 62.5u), m = единица мобильной сцены. Сцену целиком рисует vN.js внутри .ek-scena */
+.ek-hero{--ek-mx:0;--ek-my:0;--ek-u:min(1vw,1.6svh);--ek-m:1vw;--ek-x0:calc((100vw - 100*var(--ek-u))/2);position:relative;height:100svh;min-height:600px;overflow:clip}
+.ek-scena{position:absolute;inset:0;pointer-events:none}
+.ek-slova{position:absolute;z-index:5;left:calc(var(--ek-x0) + 5*var(--ek-u));bottom:calc(6.6*var(--ek-u));width:calc(36*var(--ek-u))}
+.ek h1{font-weight:500;font-size:calc(7.7*var(--ek-u));line-height:.98;letter-spacing:-.05em;margin-left:-.05em}
+.ek h1 span{display:block}
+.ek-slova>p{font-size:calc(1.75*var(--ek-u));line-height:1.32;letter-spacing:-.012em;margin-top:calc(1.7*var(--ek-u));max-width:21em;text-wrap:balance}
+.ek-knopki{display:grid;grid-template-columns:1fr 1fr;gap:calc(.9*var(--ek-u));margin-top:calc(2.5*var(--ek-u));width:calc(32*var(--ek-u));min-width:356px}
+.ek-kn{display:grid;place-items:center;min-height:max(56px,calc(4.6*var(--ek-u)));border-radius:999px;padding:0 12px;font-weight:500;font-size:max(17px,calc(1.28*var(--ek-u)));text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,transform .2s}
+.ek-kn:active{transform:scale(.98)}
+.ek-kn-svet{background:#fff;color:#140c56}.ek-kn-svet:hover{background:#dbe4ff}
+.ek-kn-steklo{color:#fff;background:rgba(120,135,255,.26);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.ek-kn-steklo:hover{background:rgba(150,165,255,.42)}
+
+/* чат бота (HERO.ek-chat): все размеры в em, размер задаёт font-size на .ek-chat */
+.ek-chat{background:#dfe7ef;color:#101418;overflow:hidden;font:400 16px/1.3 Roboto,Arial,sans-serif;height:24em;display:flex;flex-direction:column;border-radius:1.3em}
+.ek-chat header{background:#fff;padding:.85em 1.15em .7em}
+.ek-chat header b{display:block;font-weight:700;font-size:1.18em}.ek-chat small{font-size:.88em;color:#56626e}
+.ek-chat-o{flex:1;min-height:0;position:relative;overflow:hidden}
+.ek-chat-l{position:absolute;left:0;right:0;bottom:0;padding:.9em;display:flex;flex-direction:column;gap:.52em;align-items:flex-start}
+.ek-chat p{background:#fff;border-radius:.9em;padding:.6em .85em;max-width:92%}.ek-chat p{transition:opacity .18s}.ek-chat p.ek-srez{opacity:0}
+.ek-chat p.ek-ya{background:#cfe6ff;align-self:flex-end;min-height:2.5em;min-width:2.1em}
+.ek-chat .ek-fajl{display:grid;grid-template-columns:auto 1fr;gap:.52em .62em;align-items:center}
+.ek-chat .ek-fajl i{font:700 .82em/1 Roboto,Arial,sans-serif;color:#fff;background:#2878bd;border-radius:.6em;width:3.5em;height:3.5em;display:grid;place-items:center}
+.ek-chat .ek-fajl strong{grid-column:1/-1;font-weight:500;font-size:1.12em}
+.ek-chat p.ek-tochki{display:flex;gap:.3em;padding:.95em .9em}
+.ek-tochki i{width:.52em;height:.52em;border-radius:50%;background:#7b8997}
+
+/* бегущие строки */
+.ek-stroka{padding:clamp(56px,8vw,112px) 0 0;overflow:hidden;position:relative}
+.ek-lenta{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ek-lenta.ek-tyanut{cursor:grabbing}
+.ek-lenta ul{display:flex;width:max-content;will-change:transform}
+.ek-lenta-slova li{font-weight:500;font-size:clamp(52px,8.4vw,136px);font-size:round(clamp(52px,8.4vw,136px),1px);line-height:1.15;letter-spacing:-.045em;white-space:nowrap;padding-right:.55em}
+.ek-lenta-slova li:nth-child(n){color:var(--ek-tekst)}
+.ek-lenta-raboty{margin-top:clamp(24px,3.4vw,48px)}
+.ek-lenta-raboty li{flex:none;width:clamp(290px,33vw,520px);margin-right:clamp(14px,1.7vw,26px)}
+.ek-lenta-raboty img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;pointer-events:none;background:#1a1b1f}
+.ek-lenta-raboty p{margin-top:14px;font-size:18px;line-height:1.35}
+
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .ek-hero{height:max(100svh,600px);min-height:0}
+  .ek-slova{left:var(--ek-kraj);right:var(--ek-kraj);bottom:calc(20px + env(safe-area-inset-bottom));width:auto;max-width:640px;margin:auto}
+  .ek h1{font-size:min(12.1vw,84px);line-height:1}.ek h1 span{display:inline}
+  .ek-slova>p{font-size:clamp(19px,5vw,30px);line-height:1.28;margin-top:10px}
+  .ek-knopki{width:100%;min-width:0;gap:10px;margin-top:18px}.ek-kn{min-height:58px;padding:0 8px;font-size:17px}
+}
+@media (max-width:900px){.ek-lenta-raboty li{width:min(78vw,420px)}}
+@media (prefers-reduced-motion:reduce){
+  .ek *{transition:none!important;animation:none!important}
+  .ek-lenta{overflow-x:auto;touch-action:auto;cursor:auto}
+}
+
+/* «Ширма»: огромное имя, под ним складная ширма из четырёх створок. p = единица створки, ставит ekran.js */
+.ek-slova{inset:0;width:auto;max-width:none;margin:0;pointer-events:none}
+.ek-slova>*{position:absolute}
+.ek-slova a{pointer-events:auto}
+.ek h1{left:calc(var(--ek-x0) + 4.4*var(--ek-u));top:calc(2.7*var(--ek-u));margin:0;font-size:calc(12.8*var(--ek-u));line-height:1;letter-spacing:-.06em;white-space:nowrap}
+.ek h1 span{display:inline}
+.ek-slova>p{left:calc(var(--ek-x0) + 5*var(--ek-u));top:calc(18.6*var(--ek-u));margin:0;font-size:calc(2*var(--ek-u));line-height:1.3;max-width:20em}
+.ek-knopki{right:calc(var(--ek-x0) + 5*var(--ek-u));top:calc(18.7*var(--ek-u));margin:0;width:calc(34*var(--ek-u))}
+.ek-kn{min-height:max(56px,calc(4.9*var(--ek-u)));font-size:max(17px,calc(1.4*var(--ek-u)))}
+
+.ek-scena .ek-ryad{position:absolute}
+/* перспектива здесь, а не на .ek-ryad: у каждой створки своя 3D-сцена, общей нет намеренно, порядок створок ставит z-index в ekran.js */
+.ek-scena .ek-sh{position:absolute;inset:0;transform-style:flat}
+.ek-scena .ek-ten{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(6,2,44,.62),transparent);will-change:transform}
+.ek-scena .ek-st{position:absolute;left:0;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform,width;color:#160a35}
+.ek-scena .ek-st>.f{position:absolute;inset:0;overflow:hidden}
+.ek-scena .ek-st>.svet{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent,var(--ek-ten));opacity:0}
+.ek-scena .ek-st.vn>.svet{background:linear-gradient(270deg,transparent,var(--ek-ten))}
+.ek-scena .ek-st svg{display:block;width:100%;height:auto;overflow:visible}
+.ek-scena .ek-st .z{position:absolute;will-change:transform}
+.ek-scena .che .z1,.ek-scena .che .z2,.ek-scena .hr .zg{transform-origin:0 50%}
+
+.ek-scena .che{--ek-ten:#2f7d00}.ek-scena .chel{--ek-ten:#7a0060}.ek-scena .hr{--ek-ten:#7f8fd6}.ek-scena .boty{--ek-ten:#c22a00}
+.ek-scena .che .z1{left:calc(2*var(--ek-p));top:calc(2.3*var(--ek-p));width:calc(17.4*var(--ek-p));fill:#111}
+.ek-scena .che .z2{left:calc(1.6*var(--ek-p));top:calc(7*var(--ek-p));width:calc(22.4*var(--ek-p));padding:calc(.9*var(--ek-p)) calc(1*var(--ek-p));background:#111}
+.ek-scena .che .lico{right:calc(2.7*var(--ek-p));bottom:0;width:calc(15.4*var(--ek-p));transform-origin:50% 100%}
+
+.ek-scena .chel .f{background:#ff2e93}
+.ek-scena .chel .slovo{left:calc(1.7*var(--ek-p));right:calc(1.7*var(--ek-p));top:calc(2.6*var(--ek-p));fill:#fff}
+.ek-scena .chel img{position:absolute;height:auto;transform-origin:50% 100%;will-change:transform}
+.ek-scena .chel .l1{width:calc(21*var(--ek-p));left:calc(50% - 10.4*var(--ek-p));bottom:calc(4*var(--ek-p))}
+.ek-scena .chel .l2{width:calc(16*var(--ek-p));right:calc(1.2*var(--ek-p));bottom:calc(3.6*var(--ek-p))}
+.ek-scena .chel .l3{width:calc(14.6*var(--ek-p));left:calc(.8*var(--ek-p));bottom:calc(3.6*var(--ek-p))}
+.ek-scena .chel .podp-sloj{inset:0;transform-origin:0 0}
+.ek-scena .chel .podp{position:absolute;left:0;right:0;bottom:0;height:calc(4.6*var(--ek-p));background:#fff;color:#160a35;display:grid;place-items:center;font-weight:600;font-size:calc(1.75*var(--ek-p));letter-spacing:-.01em;white-space:nowrap}
+
+.ek-scena .hr .f{background:#f4f7fd}
+.ek-scena .hr canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.ek-scena .hr .zg{left:calc(1.8*var(--ek-p));top:calc(1.7*var(--ek-p));display:flex;align-items:center;gap:calc(.7*var(--ek-p));font-weight:600;font-size:calc(3.9*var(--ek-p));line-height:1.1;letter-spacing:-.045em;white-space:nowrap;color:#141b2b}
+.ek-scena .hr .zg svg{width:calc(4.2*var(--ek-p));flex:none}
+.ek-scena .hr .et{left:calc(1.9*var(--ek-p));line-height:1;display:flex;align-items:baseline;gap:calc(.6*var(--ek-p));white-space:nowrap;color:#141b2b}
+.ek-scena .hr .et b{font-weight:600;font-size:calc(3.5*var(--ek-p));letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ek-scena .hr .et span{font-size:calc(1.5*var(--ek-p));font-weight:450}
+.ek-scena .hr .pole{left:calc(2*var(--ek-p));right:calc(2.6*var(--ek-p));bottom:calc(1.8*var(--ek-p));height:calc(4.4*var(--ek-p));border-radius:calc(.9*var(--ek-p));display:grid;place-items:center;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.78));box-shadow:0 0 0 1px rgba(120,140,190,.28),0 calc(.6*var(--ek-p)) calc(1.8*var(--ek-p)) rgba(70,90,160,.22);font-weight:450;font-size:calc(1.8*var(--ek-p));color:#141b2b;white-space:nowrap}
+.ek-scena .hr .pole i{position:absolute;right:calc(-.85*var(--ek-p));top:50%;width:calc(1.7*var(--ek-p));height:calc(1.7*var(--ek-p));margin-top:calc(-.85*var(--ek-p));border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(110,130,190,.35),0 0 calc(1.2*var(--ek-p)) rgba(96,110,230,.65)}
+
+.ek-scena .boty .f{background:#ff7d1a}
+.ek-scena .boty .zg{left:calc(1.8*var(--ek-p));top:calc(.7*var(--ek-p));font-weight:600;font-size:calc(7*var(--ek-p));line-height:1;letter-spacing:-.055em}
+.ek-scena .boty .ek-chat{position:absolute;left:0;right:0;bottom:0;top:calc(8.4*var(--ek-p));height:auto;background:none;border-radius:0;font:420 calc(1.62*var(--ek-p))/1.28 Geologica,"Segoe UI",sans-serif;overflow:visible}
+.ek-scena .boty .ek-chat header{display:none}
+.ek-scena .boty .ek-chat-l{padding:0 calc(1.6*var(--ek-p)) calc(1.7*var(--ek-p));gap:calc(.8*var(--ek-p))}
+.ek-scena .boty .ek-chat p{border-radius:calc(1.2*var(--ek-p));padding:calc(.8*var(--ek-p)) calc(1.15*var(--ek-p));color:#160a35}
+.ek-scena .boty .ek-chat p.ek-ya{background:#241060;color:#fff}
+.ek-scena .boty .ek-chat .ek-fajl i{font-family:inherit;background:#5a2be0}
+.ek-scena .boty .ek-chat .ek-fajl strong{font-weight:600;font-size:1.16em}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .ek-hero{height:max(100svh,790px)}
+  .ek-slova{inset:58px var(--ek-kraj) auto;width:auto;max-width:none}
+  .ek-slova>*{position:static}
+  .ek h1{font-size:min(22.4vw,17svh,190px);line-height:.86;letter-spacing:-.06em;margin-left:-.06em}
+  .ek h1 span{display:block}
+  .ek-slova>p{font-size:clamp(19px,5vw,32px);line-height:1.28;margin-top:16px;max-width:none}
+  .ek-knopki{width:100%;margin-top:16px}
+  .ek-kn{min-height:56px;font-size:17px}
+}
+@media (max-width:900px){.ek-scena .boty .ek-chat .ek-fajl strong{font-size:1.1em}} /* в покое в одну строку, на сжатой створке переносится, а не вылезает за карточку */
+/* телефон: створки в два ряда по две. Шире 600 px все четыре стоят в одну строку, см. razmer в ekran.js */
+@media (max-width:600px){
+  .ek-hero{height:max(100svh,790px,min(145vw + 270px,1000px))} /* широкий, но низкий телефон (430x740): без запаса по высоте строки HR слипаются */
+  .ek-scena .chel .podp{height:calc(4.2*var(--ek-p));font-size:calc(1.85*var(--ek-p))}
+  .ek-scena .chel .l1{width:calc(17*var(--ek-p));left:calc(50% - 8.4*var(--ek-p))}
+  .ek-scena .che .lico{width:calc(12.4*var(--ek-p));right:calc(2.2*var(--ek-p))}
+  .ek-scena .hr .et span{font-size:calc(1.72*var(--ek-p))}
+  .ek-scena .hr .et b{font-size:calc(2.7*var(--ek-p))}
+  .ek-scena .hr .pole{height:calc(3.7*var(--ek-p));bottom:calc(1.2*var(--ek-p));font-size:calc(1.85*var(--ek-p))}
+  .ek-scena .boty .zg{font-size:calc(5.4*var(--ek-p))}
+  .ek-scena .boty .ek-chat{top:calc(6.4*var(--ek-p));font-size:calc(1.72*var(--ek-p))}
+  .ek-scena .boty .ek-chat .ek-fajl strong{font-size:1.06em}
+  .ek-scena .boty .ek-chat-l{padding:0 calc(1.7*var(--ek-p)) calc(1.2*var(--ek-p)) calc(1.1*var(--ek-p));gap:calc(.6*var(--ek-p))}
+  .ek-scena .boty .ek-chat p{padding:calc(.6*var(--ek-p)) calc(.9*var(--ek-p))}
+}

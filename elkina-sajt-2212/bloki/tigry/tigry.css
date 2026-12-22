@@ -1,0 +1,189 @@
+/* Блок «Голодные тигры». Приставка tgr-, html, body и теги вне .tgr не трогает. */
+@font-face{font-family:"Tgr Rubik";src:url(fonts/rubik-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Tgr Rubik";src:url(fonts/rubik-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Tgr Pixel";src:url(fonts/pixel-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Tgr Pixel";src:url(fonts/pixel-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+
+.tgr,.tgr *,.tgr ::before,.tgr ::after{box-sizing:border-box}
+.tgr *{margin:0}
+.tgr{--tgr-zh:#ffdf3d;--tgr-ch:#111;--tgr-bum:#fff8e6;--tgr-kr:#d92a1c;--tgr-or:#ff9f1a;
+  --tgr-px:"Tgr Pixel","Courier New",monospace;--tgr-kraj:clamp(16px,5vw,72px);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;flex-direction:column;min-height:max(100svh,760px);
+  background:var(--tgr-zh);color:var(--tgr-ch);font:500 19px/1.45 "Tgr Rubik",Rubik,system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.tgr [hidden]{display:none!important}
+.tgr button,.tgr input{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0}
+.tgr button{border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+.tgr a{color:inherit;text-decoration:none}
+.tgr :focus-visible{outline:4px solid var(--tgr-kr);outline-offset:3px}
+.tgr [tabindex="-1"]:focus{outline:none}
+.tgr-tih{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* эмодзи игры крупным пикселем, листы по 8 в ряд */
+.tgr-e{display:inline-block;width:var(--r,40px);height:var(--r,40px);font-size:calc(var(--r,40px)*.8);line-height:1;flex:none}
+.tgr-spr{background:url(img/melk.png) calc(var(--r,40px)*var(--x)*-1) calc(var(--r,40px)*var(--y)*-1)/calc(var(--r,40px)*8) auto no-repeat;image-rendering:pixelated}
+.tgr-krup{background-image:url(img/krup.png)}
+
+/* едущие обои */
+.tgr-oboi{position:absolute;z-index:-1;inset:-192px 0 0 -192px;opacity:.13;image-rendering:pixelated;background:url(img/oboi.png) 0 0/192px 192px;animation:tgr-edut 14s linear infinite;pointer-events:none}
+@keyframes tgr-edut{to{transform:translate(192px,192px)}}
+
+/* верхняя строка */
+.tgr-hud{display:flex;align-items:center;gap:36px;min-height:64px;padding:0 var(--tgr-kraj);background:var(--tgr-ch);color:var(--tgr-zh);font:400 15px/1 var(--tgr-px);white-space:nowrap}
+.tgr-hud b{font-weight:400;color:#fff}
+.tgr-och{margin-left:auto}
+.tgr .tgr-hk{min-height:48px;color:#fff}
+.tgr .tgr-hk:hover{color:var(--tgr-or)}
+.tgr-hud :focus-visible{outline-color:#fff}
+.tgr-zv i{display:inline-block;font-style:normal;width:4.2em;text-align:left}
+
+/* три экрана в одной ячейке: высота блока не прыгает */
+.tgr-ek{flex:1;display:grid;width:100%;max-width:1440px;margin:0 auto;padding:28px var(--tgr-kraj) 36px}
+.tgr .tgr-ek{margin:0 auto}
+.tgr-ek>div{grid-area:1/1;min-width:0;visibility:hidden}
+.tgr-ek>.tgr-on{visibility:visible}
+
+/* ЗАСТАВКА */
+.tgr-zast{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.tgr-logo{font:900 clamp(92px,8.5vw,122px)/.88 "Tgr Rubik",Rubik,sans-serif;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:.13em var(--tgr-ch);paint-order:stroke fill;text-shadow:.07em .08em 0 var(--tgr-ch);transform:rotate(-2deg);transform-origin:0 50%;margin-left:.06em}
+.tgr .tgr-logo{margin-left:.06em}
+.tgr-logo span{display:block}
+.tgr-dev{display:inline-block;padding:13px 18px;background:var(--tgr-ch);color:var(--tgr-zh);font:400 15px/1.3 var(--tgr-px);transform:rotate(1.2deg)}
+.tgr .tgr-dev{margin:26px 0 24px}
+.tgr-tx{max-width:33em;font-size:20px;text-wrap:pretty}
+.tgr .tgr-tx p+p{margin-top:.7em}
+.tgr-tx b{font-weight:800}
+.tgr-kns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px}
+.tgr .tgr-zast .tgr-kns{margin-top:28px}
+.tgr .tgr-kn{display:grid;align-content:center;justify-items:center;gap:9px;min-height:88px;padding:10px 12px;text-align:center;color:#fff;background:var(--tgr-ch);font:400 21px/1.1 var(--tgr-px);box-shadow:inset 0 -7px 0 rgba(255,255,255,.2);transition:background-color .12s}
+.tgr .tgr-kn small{font:600 16px/1.2 "Tgr Rubik",Rubik,sans-serif;text-wrap:balance}
+.tgr .tgr-kn:hover{background:#3a3222}
+.tgr .tgr-kn:active{box-shadow:none;transform:translateY(3px)}
+.tgr .tgr-kr{background:var(--tgr-kr);box-shadow:inset 0 -7px 0 rgba(0,0,0,.28)}
+.tgr .tgr-kr:hover{background:#b71f13}
+.tgr-start>span{color:var(--tgr-zh);animation:tgr-puls 1.1s steps(1) infinite}
+.tgr-start:hover>span,.tgr-start:focus-visible>span{animation:none}
+@keyframes tgr-mig{0%,62%{opacity:1}63%,100%{opacity:.25}}
+@keyframes tgr-puls{0%,62%{color:var(--tgr-zh)}63%,100%{color:#fff}}
+.tgr-vitr{position:relative;align-self:stretch;min-height:560px}
+.tgr-tel{position:absolute;top:50%;width:min(50%,292px);height:auto;border:8px solid var(--tgr-ch);border-radius:34px;display:block}
+.tgr-tel1{left:0;transform:translateY(-54%) rotate(-7deg)}
+.tgr-tel2{right:0;transform:translateY(-46%) rotate(6deg)}
+.tgr-zt{position:absolute;left:50%;bottom:-10px;--r:clamp(200px,31svh,280px);transform:translateX(-50%)}
+.tgr-am{animation:tgr-am .26s steps(4)}
+@keyframes tgr-am{30%{scale:1.16 .84}65%{scale:.92 1.1}}
+
+/* ИГРА */
+.tgr-pole{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px 48px;align-items:stretch}
+.tgr-lev{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tgr-sc{position:relative;flex:1;min-height:250px;display:grid;place-items:center}
+.tgr-tigr{--r:clamp(200px,40svh,360px);transition:scale .5s steps(5)}
+.tgr-dysh{animation:tgr-dysh 1.2s steps(2) infinite}
+@keyframes tgr-dysh{50%{translate:0 -7px}}
+.tgr-plus{position:absolute;right:4%;top:14%;font:400 40px/1 var(--tgr-px);color:#fff;-webkit-text-stroke:8px var(--tgr-ch);paint-order:stroke fill}
+.tgr-okno{position:relative;min-height:158px;padding:22px 24px;background:var(--tgr-ch);color:#fff;box-shadow:inset 0 0 0 5px var(--tgr-ch),inset 0 0 0 9px #fff}
+.tgr-rech{font:400 17px/1.6 var(--tgr-px)}
+.tgr .tgr-pods{margin-top:10px;font-size:17px;line-height:1.35;color:var(--tgr-zh);font-weight:600}
+.tgr-pods:empty{display:none}
+.tgr-pol{display:grid;gap:9px}
+.tgr-po>span:first-child{display:flex;align-items:center;gap:9px;--r:24px}
+.tgr-po{display:grid;grid-template-columns:8.2em 1fr 9.6em;gap:12px;align-items:center;font-weight:800;font-size:18px;line-height:1.1}
+.tgr-po>span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tgr-shk{position:relative;height:24px;border:4px solid var(--tgr-ch);background:var(--tgr-ch);overflow:hidden}
+.tgr-shk i{position:absolute;inset:0;background:var(--c);transform:scaleX(var(--v,0));transform-origin:0 0;transition:transform .35s steps(7)}
+.tgr-shk i:first-child{opacity:.55;animation:tgr-mig .7s steps(1) infinite}
+.tgr-shk::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 3px),var(--tgr-ch) calc(5% - 3px) 5%)}
+.tgr-mnogo .tgr-shk{--c:#ff5347!important}
+
+.tgr-prav{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px;background:var(--tgr-ch);color:#fff}
+.tgr-prav :focus-visible{outline-color:var(--tgr-or)}
+.tgr-fraza{display:grid;grid-template-columns:1fr auto;gap:0}
+.tgr .tgr-fraza input{width:100%;min-width:0;height:60px;padding:0 18px;border:0;background:#fff;color:var(--tgr-ch);font-size:19px;font-weight:600;outline-offset:-4px;-webkit-appearance:none;appearance:none}
+.tgr .tgr-fraza input::placeholder{color:#6a6254;opacity:1}
+.tgr .tgr-fraza button{padding:0 20px;background:var(--tgr-kr);color:#fff;font-weight:800;font-size:18px}
+.tgr .tgr-fraza button:hover{background:#b71f13}
+.tgr-eda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1;grid-auto-rows:minmax(84px,1fr)}
+.tgr .tgr-pl{position:relative;display:grid;align-content:center;justify-items:center;gap:5px;padding:6px 2px;background:#2b261b;color:#fff;font-weight:600;font-size:16px;line-height:1.1;--r:48px;transition:background-color .1s}
+.tgr .tgr-pl:hover{background:#4d4220}
+.tgr .tgr-pl:hover .tgr-e{translate:0 -4px}
+.tgr .tgr-pl.tgr-vz{background:var(--tgr-zh);color:var(--tgr-ch)}
+.tgr-pl u{position:absolute;right:6px;top:6px;text-decoration:none;font:400 13px/1 var(--tgr-px)}
+.tgr-tar{display:flex;gap:8px;min-height:44px;align-items:center;overflow-x:auto;scrollbar-width:none;font-size:17px;font-weight:600}
+.tgr-tar::-webkit-scrollbar{display:none}
+.tgr .tgr-ch{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 12px;background:var(--tgr-bum);color:var(--tgr-ch);font-weight:700;font-size:16px;white-space:nowrap;outline-offset:-4px;--r:24px}
+.tgr .tgr-ch:hover{background:#fff}
+.tgr-ch s{text-decoration:none;font-size:22px;line-height:1;color:var(--tgr-kr)}
+.tgr-pust{color:#d9d0b8}
+.tgr-dej{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tgr .tgr-dej button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:66px;padding:0 6px;background:#1469b8;color:#fff;font-weight:800;font-size:20px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.28);--r:28px}
+.tgr .tgr-dej .tgr-korm{background:var(--tgr-kr)}
+.tgr .tgr-dej .tgr-itog{background:#5a4d22}
+.tgr .tgr-dej button:hover{filter:brightness(1.14)}
+.tgr .tgr-dej button:active{box-shadow:none;transform:translateY(2px)}
+.tgr .tgr-dej button[aria-disabled=true]{background:#38332a;color:#b9b1a0;box-shadow:none;filter:none;cursor:default}
+.tgr-ban{position:absolute;inset:0;display:grid;place-content:center;gap:20px;justify-items:center;background:var(--tgr-ch);color:var(--tgr-zh);--r:240px;font:400 38px/1.2 var(--tgr-px);text-align:center;pointer-events:none;z-index:2}
+.tgr-ban b{font-weight:400}
+.tgr-ban span{color:#fff;font-size:18px}
+
+/* ИТОГ */
+.tgr-fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px 48px;align-items:center}
+.tgr-geroj{display:grid;justify-items:center;--r:clamp(280px,27.8vw,400px)}
+.tgr-fl{font:400 17px/1.4 var(--tgr-px)}
+.tgr-zvan{font:900 clamp(56px,6.2vw,92px)/.94 "Tgr Rubik",Rubik,sans-serif;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:.13em var(--tgr-ch);paint-order:stroke fill;text-shadow:.06em .07em 0 var(--tgr-ch)}
+.tgr .tgr-zvan{margin:20px 0 18px .06em}
+.tgr-zs{font-size:23px;font-weight:700;line-height:1.3}
+.tgr .tgr-fin .tgr-okno{margin-top:22px;min-height:0;font-size:18px;font-weight:500;max-width:620px}
+.tgr-okno li{list-style:none}.tgr-okno ul{padding:0}
+.tgr .tgr-okno li+li{margin-top:7px}
+.tgr .tgr-okno h4{font:400 15px/1.3 var(--tgr-px);color:var(--tgr-zh);margin-bottom:12px}
+.tgr .tgr-fin .tgr-kns{margin-top:18px}
+
+/* летящая еда */
+.tgr-let{position:absolute;left:0;top:0;z-index:5;pointer-events:none;--r:48px}
+
+.tgr:not(.tgr-vid) *,.tgr:not(.tgr-vid) .tgr-oboi{animation-play-state:paused!important}
+
+@media (max-width:1160px) and (min-width:861px){.tgr-pole,.tgr-fin{column-gap:28px}.tgr-po{grid-template-columns:7.8em 1fr 8.4em;font-size:16px}.tgr-rech{font-size:15px}.tgr-prav{padding:14px}.tgr .tgr-pl{font-size:13.5px}.tgr-tigr{--r:clamp(200px,32svh,240px)}.tgr-logo{font-size:clamp(70px,8.2vw,92px)}}
+@media (max-width:860px){
+  .tgr{font-size:17px;min-height:0}
+  .tgr-hud{min-height:52px;gap:14px;font-size:12px;justify-content:space-between}
+  .tgr-och{margin-left:0;font-size:0}.tgr-och b{font-size:12px}.tgr-menu[hidden]~.tgr-och{display:none}.tgr-zv i{width:4em}
+  .tgr-ek{padding:18px var(--tgr-kraj) 22px}
+  .tgr-zast{grid-template-columns:minmax(0,1fr);gap:0;align-content:space-between;justify-items:center}
+  .tgr-zast>.tgr-a{display:contents}
+  .tgr-logo{font-size:min(17.2vw,96px);justify-self:start}
+  .tgr-dev{font-size:min(3.05vw,15px);padding:11px 12px;justify-self:start}
+  .tgr .tgr-dev{margin:16px 0 0}
+  .tgr-vitr{order:1;width:100%;max-width:440px;min-height:318px;margin:4px 0 8px;overflow:visible}
+  .tgr-tel{width:42%;border-width:5px;border-radius:20px;top:26px}
+  .tgr-tel1{transform:rotate(-6deg);left:5%}.tgr-tel2{transform:rotate(6deg);right:5%}
+  .tgr-zt{--r:160px;bottom:-4px}
+  .tgr-tx{order:3;font-size:17px;line-height:1.4}
+  .tgr-zast .tgr-kns{order:2;width:100%}.tgr .tgr-zast .tgr-kns{margin:10px 0 20px}
+  .tgr-kns{gap:10px;width:100%}
+  .tgr .tgr-kn{min-height:92px;font-size:18px;padding:8px 6px;gap:7px}.tgr .tgr-kn small{font-size:15px}
+  .tgr-pole{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+  .tgr-lev{gap:12px;display:grid;grid-template-columns:104px minmax(0,1fr)}
+  .tgr-sc{min-height:0}.tgr-tigr{--r:120px;margin:0 -8px}.tgr-plus{font-size:20px;-webkit-text-stroke-width:6px;top:-2px;right:0}
+  .tgr-okno{min-height:154px;padding:16px}
+  .tgr-rech{font-size:12.5px;line-height:1.5}.tgr .tgr-pods{font-size:15px;line-height:1.3;margin-top:7px}
+  .tgr-pol{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px 14px}
+  .tgr-po .tgr-e{display:none}.tgr-ban{--r:160px;font-size:26px}
+  .tgr-po{grid-template-columns:auto auto;gap:3px 6px;font-size:14.5px;font-weight:700}
+  .tgr-shk{grid-column:1/-1;grid-row:2;height:18px;border-width:3px}
+  .tgr-prav{margin:0 calc(var(--tgr-kraj)*-1);padding:12px var(--tgr-kraj) 14px;gap:9px}
+  .tgr .tgr-prav{margin:0 calc(var(--tgr-kraj)*-1)}
+  .tgr .tgr-fraza input{height:52px;font-size:17px;padding:0 12px}.tgr .tgr-fraza button{padding:0 14px;font-size:16px}
+  .tgr-eda{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;grid-auto-rows:64px}
+  .tgr .tgr-pl{font-size:14px;--r:32px;gap:3px;padding:4px 0}
+  .tgr-pl u{font-size:11px;right:4px;top:4px}
+  .tgr-eda{order:1}.tgr-dej{order:2}
+  .tgr-dej{position:sticky;bottom:0;z-index:1;margin:0 calc(var(--tgr-kraj)*-1);padding:6px var(--tgr-kraj) 8px;background:var(--tgr-ch)}.tgr .tgr-dej{margin:0 calc(var(--tgr-kraj)*-1)}
+  .tgr .tgr-dej button{min-height:58px;font-size:16px;gap:5px;--r:22px}
+  .tgr-fin{grid-template-columns:minmax(0,1fr);gap:14px;align-content:center}
+  .tgr-geroj{--r:200px}.tgr-fl{font-size:14px}
+  .tgr-zvan{font-size:min(13.6vw,84px)}.tgr .tgr-zvan{margin:14px 0 12px .06em}
+  .tgr-zs{font-size:19px}.tgr .tgr-fin .tgr-okno{margin-top:16px;font-size:16px}
+  .tgr-let{--r:36px}
+}
+@media (max-width:359px){.tgr .tgr-pl{font-size:12.5px}.tgr .tgr-dej button{font-size:14px}.tgr .tgr-dej .tgr-e{display:none}.tgr-hud{font-size:10px}.tgr-och b{font-size:10px}.tgr-po{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.tgr *,.tgr ::before,.tgr ::after{animation:none!important;transition:none!important}.tgr-start>span{opacity:1}}
