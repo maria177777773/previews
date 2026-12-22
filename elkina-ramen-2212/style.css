@@ -73,7 +73,7 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .live .von{position:absolute;left:50%;top:100%;transform:translateX(-50%);min-height:36px}
 .live .von[hidden]{display:none}
 .live .ingr{row-gap:42px}
-[data-k=yajco] i,.s0{background-image:url(t/yajco.webp)}[data-k=svinina] i{background-image:url(t/svinina.webp)}[data-k=nori] i{background-image:url(t/nori.webp)}[data-k=luk] i{background-image:url(t/luk.webp)}
+[data-k=yajco] i,.s0{background-image:url(t/yajco.webp)}[data-k=svinina] i{background-image:url(t/svinina.webp)}[data-k=nori] i{background-image:url(t/nori.webp)}[data-k=luk] i{background-image:url(t/luk.webp)}.svoya [data-k=svinina]~[data-k=svinina] i{background-image:url(t/svinina2.webp)}
 .live .ostro{position:absolute;right:3vw;top:44vh;width:21vw}
 .ostro label{display:block;font-weight:500;font-size:22px}
 .ostro input:focus-visible{outline-offset:-2px;border-radius:8px}
@@ -179,7 +179,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static .pryad{position:absolute;left:50%;top:0;bottom:0;width:26vw;transform:translateX(-50%);background:url(t/len.webp) center top/100% auto repeat-y!important}
 .static #lapsha .pered{position:absolute;right:4vw;bottom:7vh}.static #lapsha .tekst{max-width:360px}
 .static #yajco{background:#d6003e;min-height:0;height:min(92vw,1300px)}
-.static .bolshoe{position:absolute;left:50%;top:50%;width:min(135vw,1900px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-30deg);background-image:url(t/yajco.webp)!important;filter:brightness(1.14)}
+.static .bolshoe{position:absolute;left:50%;top:50%;width:min(135vw,1900px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-2deg);background-image:url(t/yajco-k.webp)!important}
 .static #yajco .pered{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,40vw);text-align:center;color:#2a0300}
 .static #t-yajco{max-width:none}.static .chas{font-size:min(11vw,150px);margin-bottom:.2em}
 .static #t-yajco h2{font-size:clamp(24px,2.5vw,38px)}
