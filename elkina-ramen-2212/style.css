@@ -46,7 +46,7 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .live #tyani span:first-child{right:calc(50% + 9vw)}
 .live #tyani span:last-child{left:calc(50% + 9vw)}
 .live #t-lapsha{right:4vw;bottom:7vh;color:var(--krem);max-width:380px}
-.live #t-yajco{left:50%;top:50%;width:min(620px,42vw);max-width:none;text-align:center;color:#3a0800}
+.live #t-yajco{left:50%;top:50%;width:min(620px,42vw);max-width:none;text-align:center;color:#2a0300}
 .live #t-yajco .chas{font-size:11vw;margin-bottom:.2em}
 .live #t-yajco h2{font-size:clamp(26px,2.5vw,38px)}
 .live #t-yajco h2+p{margin:12px auto 0;font-weight:600}
@@ -76,6 +76,7 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 [data-k=yajco] i,.s0{background-image:url(t/yajco.webp)}[data-k=svinina] i{background-image:url(t/svinina.webp)}[data-k=nori] i{background-image:url(t/nori.webp)}[data-k=luk] i{background-image:url(t/luk.webp)}
 .live .ostro{position:absolute;right:3vw;top:44vh;width:21vw}
 .ostro label{display:block;font-weight:500;font-size:22px}
+.ostro input:focus-visible{outline-offset:-2px;border-radius:8px}
 .ostro label b{font-weight:800}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:none;cursor:pointer;display:block}
 input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffc400,#ff4314 55%,#a30012)}
@@ -137,7 +138,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 }
 
 /* ---------- спокойный режим: без WebGL или с отключённым движением ---------- */
-.static #fon,.static #holst{display:none}
+.static #fon,.static #holst,.static .zhest{display:none}
 .static .sc{position:relative;overflow:clip;min-height:100vh;isolation:isolate}
 .static .kadr i{display:block;background:center/contain no-repeat}
 .static .pered{position:relative;z-index:2}
@@ -161,23 +162,23 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static #bulon{background:#7c2404 center/cover url(t/makro.webp);color:#fff6e4;display:flex;align-items:flex-end;padding:7vh 4vw}
 .static #bulon .tekst{background:#6d1d02;padding:32px 36px;border-radius:6px}
 .static #lapsha{background:#1c30e0;color:var(--krem)}
-.static #tyani{position:absolute;inset:0;font-size:21vw}
+.static #tyani{position:absolute;inset:0;font-size:18.8vw}
 .static #tyani span{position:absolute;top:50%;margin-top:-.42em}
 .static #tyani span:first-child{right:calc(50% + 10vw)}.static #tyani span:last-child{left:calc(50% + 10vw)}
 .static .pryad{position:absolute;left:50%;top:0;bottom:0;width:21vw;transform:translateX(-50%);background:url(t/len.webp) center/cover!important}
 .static #lapsha .pered{position:absolute;right:4vw;bottom:7vh}.static #lapsha .tekst{max-width:360px}
 .static #yajco{background:#d6003e;min-height:0;height:min(92vw,1300px)}
-.static .bolshoe{position:absolute;left:50%;top:50%;width:min(135vw,1900px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-30deg);background-image:url(t/yajco.webp)!important}
-.static #yajco .pered{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,40vw);text-align:center;color:#3a0800}
+.static .bolshoe{position:absolute;left:50%;top:50%;width:min(135vw,1900px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-30deg);background-image:url(t/yajco.webp)!important;filter:brightness(1.14)}
+.static #yajco .pered{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,40vw);text-align:center;color:#2a0300}
 .static #t-yajco{max-width:none}.static .chas{font-size:min(11vw,150px);margin-bottom:.2em}
 .static #t-yajco h2{font-size:clamp(24px,2.5vw,38px)}
 .static #sverhu{background:#ffcc00;padding:7vh 2.4vw;min-height:0}
-.static #padayut li,.static #podpisi p{height:min(24vw,300px);display:flex;align-items:center}
+.static #padayut li,.static #podpisi p{height:min(25vw,320px);display:flex;align-items:flex-start}
 .static #padayut b{font-size:min(13.2vw,250px)}
 .static .tri i{position:absolute;aspect-ratio:1;width:min(27vw,360px);z-index:1}
-.static .s1{left:66vw;top:4vh;background-image:url(t/svinina.webp)!important}
-.static .s2{left:48vw;top:calc(5vh + min(24vw,300px));background-image:url(t/nori.webp)!important}
-.static .s3{left:41vw;top:calc(6vh + min(48vw,600px));background-image:url(t/luk.webp)!important}
+.static .s1{left:51vw;top:4vh;background-image:url(t/svinina.webp)!important}
+.static .s2{left:51vw;top:calc(5vh + min(25vw,320px));background-image:url(t/nori.webp)!important}
+.static .s3{left:41vw;top:calc(6vh + min(50vw,640px));background-image:url(t/luk.webp)!important}
 .static #sverhu .pered{position:absolute;inset:7vh 2.4vw;z-index:2}
 .static #podpisi p{width:15em;margin-left:auto;font-weight:600;align-items:flex-end;padding-bottom:12px}
 .static #sobrat{background:#8ad4ff;padding:5vh 3vw}
@@ -198,11 +199,13 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;font-weight:600}
 @media (max-width:760px){
  .static #imya,.static #konecslovo{font-size:39vw;top:3vh;line-height:.76}
- .static #verh .miska{width:112vw;bottom:15vh}
+ .static #verh .miska{width:112vw;bottom:19.5vh}
  .static #fraza{left:20px;right:20px;width:auto;bottom:calc(3vh + 76px);font-size:25px}
  .static #kverhu{left:20px;right:20px;bottom:3vh}
  .static #razlet{min-height:0;padding:8vh 16px;grid-template-columns:58% 1fr;column-gap:10px}
- .static #sloi b{font-size:5.4vw}.static #sloi span{font-size:15px;line-height:1.2;margin-top:4px}
+ .static #razlet .pered{height:600px}.static #razlet .kadr{align-self:center;margin-left:-8vw;width:calc(100% + 8vw)}
+ .static #sloi li:nth-child(1){--t:7%}.static #sloi li:nth-child(2){--t:23%}.static #sloi li:nth-child(3){--t:39%}.static #sloi li:nth-child(4){--t:55%}.static #sloi li:nth-child(5){--t:71%}.static #sloi li:nth-child(6){--t:87%}
+ .static #sloi b{font-size:4.7vw}.static #sloi span{font-size:15px;line-height:1.2;margin-top:4px}
  .static #bulon{padding:20px;min-height:90vh}.static #bulon .tekst{padding:24px}
  .static #lapsha{min-height:100vh}
  .static #tyani{font-size:47vw}
@@ -219,7 +222,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .static #sverhu .pered{position:absolute;left:16px;top:6vh;right:auto;bottom:auto}
  .static #podpisi p{height:78vw;width:36vw;margin:0;font-size:16px;line-height:1.25;padding-bottom:9vw}
  .static #tvoya{font-size:23vw}
- .static .svoya{width:100%}
+ .static .svoya{width:100%}.static .itog{display:flex;align-items:center;gap:16px}.static .itog .knopka{flex:1;margin:0;width:auto}
  .static #forma{grid-template-columns:1fr}.static .ingr{grid-row:auto;gap:4px}.static .ingr .kin{font-size:16px}.static .ingr .kin span{display:block;margin:0}
  .static .pustaya{width:86vw;margin-top:-4vw}
  .static #podval{grid-template-columns:1fr;margin-top:24px}
