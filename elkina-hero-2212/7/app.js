@@ -20,7 +20,7 @@ const cikl=now=>{id=0;if(!shag||!vid||document.hidden||tiho.matches||stoit!==nul
   const p=1-Math.pow(.945,d/16.7);k.x+=(tx-k.x)*p;k.y+=(ty-k.y)*p;k.est=est;kadr(T,d);id=requestAnimationFrame(cikl);};
 const go=()=>{if(!shag)return;if(tiho.matches||stoit!==null){k.x=chislo('mx')||0;k.y=chislo('my')||0;k.est=q.has('mx')||q.has('my');kadr(stoit!==null&&!tiho.matches?stoit:KONEC,0);return;}
   if(!id){pt=0;id=requestAnimationFrame(cikl);}};
-hero.addEventListener('pointermove',e=>{if(!mysh.matches||e.pointerType!=='mouse')return;est=true;const r=hero.getBoundingClientRect();cx=(e.clientX-r.left)/r.width*2-1;cy=(e.clientY-r.top)/r.height*2-1;});
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;est=true;const r=hero.getBoundingClientRect();cx=(e.clientX-r.left)/r.width*2-1;cy=(e.clientY-r.top)/r.height*2-1;});
 hero.addEventListener('pointerleave',()=>est=false);
 new IntersectionObserver(e=>{vid=e[0].isIntersecting;if(vid)go();}).observe(hero);
 document.addEventListener('visibilitychange',go);tiho.addEventListener('change',go);

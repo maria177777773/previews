@@ -1,1 +1,23 @@
-
+/* v=1 «Веер работ» */
+.v1-pl,.v1-m,.v1-p,.v1-c{position:absolute!important;left:0;top:0;max-width:none;opacity:0;will-change:transform}
+.v1-pl{border-radius:14px;box-shadow:0 18px 44px rgba(6,4,40,.38);backface-visibility:hidden}
+.v1-m{filter:drop-shadow(0 10px 34px rgba(8,5,48,.5));-webkit-mask-image:linear-gradient(90deg,transparent 1%,#000 15%,#000 88%,transparent 99%);mask-image:linear-gradient(90deg,transparent 1%,#000 15%,#000 88%,transparent 99%)}
+.v1-p{background:#fff;color:#171a2b;border-radius:1.5em;overflow:hidden;box-shadow:0 26px 70px rgba(6,4,40,.5);display:flex;flex-direction:column}
+.v1-sh{flex:none;height:3.7em;display:flex;justify-content:space-between;padding:0 .5em 0 .4em;border-bottom:1px solid #e9ebf1}
+.v1-sh i{display:block;height:100%;background:url(img/hr-shapka.webp) no-repeat;background-size:59.2em 3.7em}
+.v1-lg{width:9.6em;background-position:-1.1em 0!important}.v1-vk{width:6.7em;background-position:-25.8em 0!important}
+.v1-z{flex:none;padding:.72em .95em 0;font-weight:500;font-size:1.36em;letter-spacing:-.02em;line-height:1.2}
+.v1-et{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:.75em 0 .3em}
+.v1-et div{padding-left:1.1em;min-width:0}
+.v1-et b{display:block;font-weight:500;font-size:1.95em;line-height:1.05;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.v1-et span{display:block;font-size:1em;line-height:1.3;color:#4d5468;white-space:nowrap;letter-spacing:-.02em}
+.v1-p canvas{flex:1;min-height:0;width:100%;display:block}
+.v1-c{box-shadow:0 26px 70px rgba(6,4,40,.5)}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .v1-pl{border-radius:9px;box-shadow:0 10px 26px rgba(6,4,40,.34)}
+  .v1-m{filter:none}
+  .v1-z{display:none}.v1-sh{height:2.9em}.v1-sh i{background-size:46.4em 2.9em}.v1-lg{width:7.6em;background-position:-.9em 0!important}.v1-vk{width:5.3em;background-position:-20.2em 0!important}
+  .v1-et{padding:.5em 0 .15em}.v1-et div{padding-left:.8em}.v1-et b{font-size:1.7em}
+  .v1-c header{padding:.6em .85em .5em}.v1-c .chat-l{padding:.6em}.v1-c p{max-width:98%}.v1-c .fajl{padding:.6em .7em}.v1-c .fajl strong{font-size:1em;white-space:nowrap}.v1-c .fajl i{width:2.9em;height:2.9em}
+}
+@media (min-width:901px) and (max-width:1240px){.v1-et div{padding-left:.6em}.v1-et span{letter-spacing:-.035em}}
