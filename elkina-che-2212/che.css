@@ -1,0 +1,140 @@
+/* Блок «Читай как Чегевара». Всё под классом .che, шрифт наследуется от страницы */
+.che{--che-w:clamp(260px,min(45svh,29.5vw),520px);--che-h:calc(var(--che-w)*4/3);--che-kraj:clamp(20px,5vw,72px);
+  position:relative;padding:clamp(48px,5.4svh,96px) 0;overflow-x:clip;color:#fff}
+.che *,.che *::before,.che *::after{box-sizing:border-box}
+.che h2,.che h3,.che p{margin:0}
+.che :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.che-shapka{display:grid;grid-template-columns:1fr minmax(320px,470px);gap:24px 56px;align-items:end;padding:0 var(--che-kraj)}
+.che-zag{font-size:clamp(42px,5.2vw,96px);line-height:.96;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
+.che-opis{font-size:18px;line-height:1.5}
+.che-opis a{color:inherit;font-weight:560;text-underline-offset:4px;white-space:nowrap}
+
+/* сцена */
+.che-scena{position:relative;height:calc(var(--che-h) + 28px);margin:32px 0 30px;perspective:2400px;perspective-origin:50% 42%;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.che-scena.che-tyanet{cursor:grabbing}
+.che .che-scena:focus-visible{outline-offset:-4px;border-radius:20px}
+.che-scena img{-webkit-user-drag:none;pointer-events:none}
+.che-mir{position:absolute;inset:0;transform-style:preserve-3d}
+.che-kniga{position:absolute;left:50%;top:calc(50% - var(--che-h)/2);width:0;height:var(--che-h);transform-style:preserve-3d;transform-origin:0 50%;transform:rotateX(5deg)}
+.che-gotov .che-kniga{will-change:transform}
+.che-kniga>*{position:absolute;top:0}
+.che-net{visibility:hidden}
+
+/* страница */
+.che-s{position:absolute;top:0;width:var(--che-w);height:var(--che-h);overflow:hidden;background:#f3ecdd;color:#111}
+.che-s img{position:absolute;display:block;max-width:none}
+.che-s .che-polno{left:0;top:0;width:100%;height:100%;object-fit:cover}
+.che-s::after{content:"";position:absolute;inset:0;pointer-events:none}
+.che-s.che-prav::after{background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.16) 3%,rgba(0,0,0,.05) 8%,rgba(255,255,255,.1) 13%,transparent 26%)}
+.che-s.che-lev::after{background:linear-gradient(270deg,rgba(0,0,0,.42),rgba(0,0,0,.16) 3%,rgba(0,0,0,.05) 8%,rgba(255,255,255,.1) 13%,transparent 26%)}
+.che-shir{top:0;width:calc(var(--che-w)*2);height:100%;object-fit:contain}
+.che-lev .che-shir{left:0}.che-prav .che-shir{right:0}
+.che-para{left:0;width:100%;height:auto;aspect-ratio:16/9}
+.che-para:nth-of-type(1){top:5.2%}.che-para:nth-of-type(2){bottom:5.2%}
+.che-ekran{position:absolute;right:7%;top:50%;width:56%;aspect-ratio:600/1305;translate:0 -50%;border:calc(var(--che-w)*.014) solid #111;border-radius:calc(var(--che-w)*.075);background:#fff;overflow:hidden;box-shadow:0 calc(var(--che-w)*.03) calc(var(--che-w)*.07) rgba(0,0,0,.34)}
+.che-ekran img{position:static;width:100%;height:auto}
+.che-slovo{position:absolute;left:4%;bottom:4.5%;writing-mode:vertical-rl;rotate:180deg;font-weight:700;line-height:.86;letter-spacing:-.05em;font-size:calc(var(--che-w)*.27);white-space:nowrap}
+.che-bumaga{background:#f3ecdd}
+
+/* переплёт и обрез */
+.che-dosk{width:calc(var(--che-w) + 9px);height:calc(100% + 18px);top:-9px!important;background:#b81a15;transform:translateZ(-3px)}
+.che-dosk-p{left:0;border-radius:0 7px 7px 0;box-shadow:0 34px 60px rgba(6,3,46,.55),0 8px 18px rgba(6,3,46,.4)}
+.che-dosk-l{right:0;border-radius:7px 0 0 7px;box-shadow:0 34px 60px rgba(6,3,46,.55),0 8px 18px rgba(6,3,46,.4)}
+.che-obrez{height:calc(100% + 5px);background:repeating-linear-gradient(90deg,#f6efdf 0 1px,#c9bda4 1px 2px);transform:translateZ(-1.5px)}
+.che-obrez-p{left:0;width:calc(var(--che-w) + var(--che-op,5px));border-radius:0 2px 3px 0}
+.che-obrez-l{right:0;width:calc(var(--che-w) + var(--che-ol,3px));border-radius:2px 0 0 3px}
+.che-st-p{left:0}.che-st-l{right:0}
+.che-st-p .che-s{left:0}.che-st-l .che-s{right:0}
+.che-st{width:0;height:100%;will-change:transform}
+.che-ten{width:var(--che-w);height:100%;opacity:0;transform:translateZ(.4px);pointer-events:none;will-change:transform,opacity}
+.che-ten-p{left:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.34) 70%,transparent)}
+.che-ten-l{right:0;transform-origin:100% 50%;background:linear-gradient(270deg,rgba(0,0,0,.62),rgba(0,0,0,.34) 70%,transparent)}
+
+/* лист из полос: каждая полоса стоит под своим углом, вместе они гнутся */
+.che-list{left:0;width:0;height:100%;transform-style:preserve-3d}
+.che-pl{position:absolute;left:0;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d}
+.che-gr{position:absolute;inset:0;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.che-gr-z{transform:rotateY(180deg)}
+.che-gr u{position:absolute;inset:0;background:#000;opacity:0}
+
+/* закрытая книга: только на время вылета */
+.che-krysh{left:0;width:calc(var(--che-w) + 9px);height:calc(100% + 18px);top:-9px!important;transform-origin:0 50%;transform-style:preserve-3d}
+.che-krysh>*{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.che-obl{border-radius:3px 7px 7px 3px;background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(255,255,255,.18) 2.5%,transparent 5%,rgba(0,0,0,.28) 7%,transparent 9%),#d2231c}
+.che-obl img{position:absolute;left:13%;top:7%;width:80%;height:86%;object-fit:fill;box-shadow:0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(0,0,0,.25)}
+.che-fors{transform:rotateY(180deg);background:#b81a15;border-radius:7px 3px 3px 7px}
+.che-fors .che-s{right:0;top:9px}
+.che-tolsh{left:0;width:0;height:100%;transform-style:preserve-3d}
+.che-tolsh i{position:absolute;background:#eee5d2}
+.che-tolsh .che-zad{left:0;top:-9px;width:calc(var(--che-w) + 9px);height:calc(100% + 18px);border-radius:0 7px 7px 0;background:#b81a15}
+
+/* плакаты вокруг книги */
+.che-plakat{position:absolute;left:50%;top:50%;width:calc(var(--che-w)*.47);aspect-ratio:3/4;margin:calc(var(--che-w)*-.3133) 0 0 calc(var(--che-w)*-.235);opacity:0;
+  transform:translate3d(calc(var(--x)*var(--che-w)),calc(var(--y)*var(--che-w)),-90px) rotate(var(--r));box-shadow:0 18px 34px rgba(6,3,46,.42)}
+.che-plakat img{width:100%;height:100%;display:block}
+.che-vylet .che-plakat{animation:che-let 1.25s cubic-bezier(.2,.75,.25,1) var(--d) both}
+.che-mesto .che-plakat{opacity:1}
+@keyframes che-let{
+  0%{opacity:0;transform:translate3d(calc(var(--x)*var(--che-w)*.12),0,30px) rotateY(120deg) rotate(calc(var(--r)*-9)) scale(.3)}
+  12%{opacity:1}
+  48%{transform:translate3d(calc(var(--x)*var(--che-w)*.72),calc(var(--y)*var(--che-w)*.7 - 90px),420px) rotateY(20deg) rotate(calc(var(--r)*-2))}
+  100%{opacity:1;transform:translate3d(calc(var(--x)*var(--che-w)),calc(var(--y)*var(--che-w)),-90px) rotate(var(--r))}
+}
+
+/* низ: листание и голос */
+.che-niz{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 40px;align-items:center;padding:0 var(--che-kraj)}
+.che-nav{display:flex;align-items:center;gap:14px}
+.che-kn{width:64px;height:64px;padding:0;border:0;border-radius:50%;background:#fff;color:#17104f;cursor:pointer;display:grid;place-items:center;transition:background .2s,scale .2s}
+.che-kn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.che-schet{min-width:74px;text-align:center;font-weight:560;font-variant-numeric:tabular-nums}
+.che-chtec{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.che-pleer{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(120px,210px) auto;gap:12px 26px;align-items:center;padding:14px 22px 14px 16px;border-radius:22px;background:#ffe600;color:#111}
+.che .che-pleer :focus-visible{outline-color:#111}
+.che-play{position:relative;width:104px;height:104px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
+.che-play img{width:100%;height:100%;display:block;border-radius:50%;scale:calc(1 + var(--che-gr,0)*.07)}
+.che-play::before{content:"";position:absolute;inset:0;border-radius:50%;background:#ff2e88;scale:calc(1 + var(--che-gr,0)*.22);opacity:.9}
+.che-play img{position:relative}
+.che-play i{position:absolute;right:-6px;bottom:-4px;width:46px;height:46px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;transition:scale .2s}
+.che-play svg{width:24px;height:24px;fill:currentColor}
+.che-i-stop{display:none}.che-igraet .che-i-stop{display:block}.che-igraet .che-i-play{display:none}
+.che-rech{min-width:0}
+.che-rech h3{font-size:16px;line-height:1.3;font-weight:600;display:flex;flex-wrap:wrap;gap:0 14px}
+.che-rech h3 span{font-weight:400}
+.che-es{font-size:clamp(21px,1.75vw,30px);line-height:1.16;font-weight:640;letter-spacing:-.02em;margin-top:5px!important}
+.che-es span{transition:color .12s}
+.che-igraet .che-es span{color:#665b00}.che-igraet .che-es .che-skaz{color:#c4120c}
+.che-ru{font-size:17px;line-height:1.35;margin-top:4px!important}
+.che-volna{display:flex;align-items:center;gap:2px;height:56px}
+.che-volna b{flex:1;min-width:0;border-radius:2px;background:#111;opacity:.3}
+.che-volna .che-byl{opacity:1;background:#c4120c}
+.che-frazy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.che-frazy button{min-height:48px;padding:0 16px;border:2px solid #111;border-radius:12px;background:none;color:#111;font:inherit;font-size:16px;font-weight:560;cursor:pointer;transition:background .2s,color .2s}
+.che-frazy [aria-pressed=true]{background:#111;color:#fff}
+@media(hover:hover){.che-kn:hover{background:#ffe600;color:#111;scale:1.06}.che-play:hover i{scale:1.1}.che-frazy button:not([aria-pressed=true]):hover{background:#fff}}
+.che-kn:active{scale:.95}
+
+@media(max-width:1180px){.che-pleer{grid-template-columns:auto minmax(0,1fr) auto}.che-volna{display:none}}
+@media(max-width:1000px){.che-niz{grid-template-columns:1fr}.che-nav{justify-content:center}.che-shapka{grid-template-columns:1fr}.che-opis{max-width:36em}}
+
+/* телефон: одна страница, корешок у левого края */
+@media(max-width:759px){
+  .che{--che-w:min(calc(100vw - 46px),58svh,440px);padding:56px 0}
+  .che-zag{font-size:clamp(42px,13.4vw,76px)}
+  .che-scena{margin:32px 0 28px;perspective:1500px}
+  .che-kniga{left:calc((100vw - var(--che-w))/2 + 4px)}
+  .che-kn{width:60px;height:60px}
+  .che-pleer{grid-template-columns:auto minmax(0,1fr);gap:16px 20px;padding:18px 16px}
+  .che-play{width:92px;height:92px}
+  .che-rech h3 span{flex-basis:100%}
+  .che-es{font-size:22px;grid-column:1/-1}
+  .che-volna{display:flex;grid-column:1/-1;height:44px}
+  .che-frazy{grid-column:1/-1}
+  .che-vylet .che-plakat{animation-name:che-mimo;animation-duration:1.9s}
+  .che-mesto:not(.che-vylet) .che-plakat{display:none}
+  @keyframes che-mimo{0%{opacity:0;transform:translate3d(0,0,60px) rotate(0) scale(.35)}10%{opacity:1}
+    55%{opacity:1;transform:translate3d(calc(var(--x)*17vw),calc(var(--y)*95vw),330px) rotateY(-12deg) rotate(calc(var(--r)*2))}
+    92%{opacity:1}
+    100%{opacity:0;transform:translate3d(calc(var(--x)*120vw),calc(var(--y)*150vw - 60px),420px) rotateY(-30deg) rotate(calc(var(--r)*7))}}
+}
+@media(prefers-reduced-motion:reduce){.che *{transition:none!important;animation:none!important}.che-plakat{opacity:1}}
