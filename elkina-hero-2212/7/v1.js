@@ -3,8 +3,8 @@
 const {scena,el,img,otr,mix,vyh,vhvyh}=HERO,uz=matchMedia('(max-width:900px),(max-aspect-ratio:1/1)').matches;
 // плакаты снизу вверх по слоям: файл, пропорция, поза на широком экране (центр x y, ширина в u, наклон), поза на узком (px при 390), очередь раскрытия
 const P=[
- ['che-popart',.905,[62.5,11.5,24,-2],[186,92,176,-2],3],
- ['che-perevorot',.905,[74.5,11.2,23,4],[236,86,170,4],2],
+ ['che-popart',.905,[62.5,11.5,24,-2],[250,84,172,4],3],
+ ['che-perevorot',.905,[74.5,11.2,23,4],[180,96,170,-2],2],
  ['che-listay',.905,[94.5,32,22,21],[356,268,176,20],0],
  ['che-viva',.905,[31,11.8,22,-10],[36,300,170,-22],1],
  ['che-vyzov',.905,[17.2,15.4,21,-15],[24,196,176,-17],0],
@@ -46,7 +46,7 @@ const tochka=(gr,off,q,t)=>{const kol=cw/4,B=chh*.86,T=chh*.07,y=T+off*B,xe=gr?k
   const L1=xe+12,L2=gr?(rx+ry)*.8:0,s=q*(L1+L2);
   if(s<=L1){const x=s-12;return[x,y+Math.sin(x*.016+t*.0013+off*7)*chh*.018,0];}
   const a=(s-L1)/L2*Math.PI/2;return[xe+rx*Math.sin(a),y+ry*(1-Math.cos(a))+Math.sin(xe*.016+t*.0013+off*7)*chh*.018,(s-L1)/L2];};
-const lenty=t=>{g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,cw,chh);const vid=vhvyh(otr(t,950,2350));if(!vid)return;
+const lenty=t=>{g.setTransform(dp,0,0,dp,0,0);g.clearRect(0,0,cw,chh);const vid=vhvyh(otr(t,720,2200));if(!vid)return;
   g.save();g.beginPath();g.rect(0,0,cw*1.02*vid,chh+2);g.clip();g.lineCap='butt';g.lineJoin='round';
   let n0=0,no=0;const kol=cw/4;
   for(let gr=0;gr<4;gr++){const d=dol[gr],n=nit[gr];
@@ -86,7 +86,7 @@ const kadr=(t,d,k)=>{const kx=k.x,ky=k.y,mx=(kx+1)/2*W,my=(ky+1)/2*H,sil=(k.est?
   p.style.opacity=otr(t,620,900);p.style.transform=`translate3d(${pn.x+kx*(mob?2:.9*u)}px,${pn.y+(1-e1)*H*(mob?.05:.3)+ky*(mob?1:.5*u)}px,0) perspective(${pr}px) rotateY(${mix(-46,mob?0:5,e1)+kx*(mob?2:5)}deg) rotateX(${mix(38,0,e1)-ky*(mob?2:4)}deg) rotate(${mix(mob?-3:-9,mob?0:-1.2,e1)}deg) scale(${mob?mix(.72,1,e1):1})`;
   chd.style.opacity=otr(t,820,1100);chd.style.transform=`translate3d(${ct.x+kx*(mob?3:1.2*u)+(1-e2)*W*.12}px,${ct.y+(1-e2)*H*(mob?.06:.34)+ky*(mob?2:.7*u)}px,0) perspective(${pr}px) rotateY(${mix(52,mob?0:-6,e2)+kx*(mob?2:6)}deg) rotateX(${mix(30,0,e2)-ky*(mob?2:4)}deg) rotate(${mix(12,2.2,e2)}deg)`;
   chat(t);
-  const s=N.map((n,i)=>Math.round(n*vyh(otr(t,1000+i*170,1950+i*170)))).join();if(s!==ladr){ladr=s;s.split(',').forEach((x,i)=>ch[i].textContent=x);}
+  const s=N.map((n,i)=>Math.round(n*vyh(otr(t,680+i*170,1750+i*190)))).join();if(s!==ladr){ladr=s;s.split(',').forEach((x,i)=>ch[i].textContent=x);}
   if(!d||t-lt>30||t<lt){lt=t;lenty(t);}};
 HERO.start({zhdat:[m,...pl],razmer,kadr});
 })();
