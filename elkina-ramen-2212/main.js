@@ -4400,7 +4400,7 @@ void main(){
  vec2 p=uHome.xy+mat2(cos(uHome.w),sin(uHome.w),-sin(uHome.w),cos(uHome.w))*c0*uHome.z; float ten=1.;
  ${$m(s)}
  k*=mix(vec3(.20,.06,.05),vec3(1.),ten);
- ${e.sink?`float R=length(c0*vec2(1.,1.27)); float kr=smoothstep(.45,.31,R+(.5-vD)*.26); vec3 br=mix(vec3(.62,.30,.05),vec3(.66,.10,.02),uHeat);
+ ${e.sink?`float R=length((c0+vec2(0.,.055))*vec2(1.,1.27)); float kr=smoothstep(.45,.31,R+(.5-vD)*.26); vec3 br=mix(vec3(.62,.30,.05),vec3(.66,.10,.02),uHeat);
  k=mix(k,k*br*.95,uSink*(1.-kr)*.9); a*=mix(1.,smoothstep(.452,.432,R+(.5-vD)*.26),uSink);`:""}
  gl_FragColor=vec4(k*a,a)*uOp;
 }`;return new Ye({uniforms:r,vertexShader:Zm,fragmentShader:a,transparent:!0,premultipliedAlpha:!0,depthTest:!1,depthWrite:!1})}var hh="varying vec2 vU; void main(){ vU=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",uh=i=>new Ye({transparent:!0,premultipliedAlpha:!0,depthTest:!1,depthWrite:!1,uniforms:{uM:{value:i},uOp:{value:0},uC:{value:new Qt(.25,.02,0)}},vertexShader:hh,fragmentShader:"uniform sampler2D uM; uniform float uOp; uniform vec3 uC; varying vec2 vU; void main(){ vec2 m=texture2D(uM,vU).gb; vec2 q=min(vU,1.-vU); float a=m.y*uOp*smoothstep(0.,.05,min(q.x,q.y)); gl_FragColor=vec4(uC*a,a);}"}),dh=`float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
