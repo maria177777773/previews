@@ -56,4 +56,5 @@ html[data-v="4"] h1{font-size:calc(12.55*var(--u));word-spacing:.105em}
 }
 @media (max-width:600px){
   html[data-v="3"] .knopki{grid-template-columns:1fr;gap:10px;width:max(56%,180px)}
+  html[data-v="3"] .hero{height:max(100svh,856px,min(145vw + 336px,1066px))} /* кнопки в два этажа забирают 66px: возвращаю их створкам, иначе строки HR налезают */
 }

@@ -45,7 +45,7 @@ h1 span{display:block}
 .chat header b{display:block;font-weight:700;font-size:1.18em}.chat small{font-size:.88em;color:#56626e}
 .chat-o{flex:1;min-height:0;position:relative;overflow:hidden}
 .chat-l{position:absolute;left:0;right:0;bottom:0;padding:.9em;display:flex;flex-direction:column;gap:.52em;align-items:flex-start}
-.chat p{background:#fff;border-radius:.9em;padding:.6em .85em;max-width:92%}.chat p.srez{opacity:0}
+.chat p{background:#fff;border-radius:.9em;padding:.6em .85em;max-width:92%}.chat p{transition:opacity .18s}.chat p.srez{opacity:0}
 .chat p.ya{background:#cfe6ff;align-self:flex-end;min-height:2.5em;min-width:2.1em}
 .chat .fajl{display:grid;grid-template-columns:auto 1fr;gap:.52em .62em;align-items:center}
 .chat .fajl i{font:700 .82em/1 Roboto,Arial,sans-serif;color:#fff;background:#2878bd;border-radius:.6em;width:3.5em;height:3.5em;display:grid;place-items:center}

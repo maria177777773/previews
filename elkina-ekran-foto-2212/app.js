@@ -36,12 +36,12 @@ const chat=(uzel,sc)=>{
   const period=vsego+(sc.nachalo||0)+(sc.derzhat||6500);
   const uzly=sob.map(({r})=>{let p;if(r.ya!=null)p=el('p','ya',r.ya);else if(r.fajl){p=el('p','b fajl');p.append(el('i','','PDF'),el('span','',r.fajl),el('strong','',r.itog));}else p=el('p','b',r.b);p.hidden=true;return p;});
   const toch=el('p','b tochki');for(let i=0;i<3;i++)toch.append(el('i'));toch.hidden=true;l.append(...uzly,toch);
-  let kl='';
+  let kl='',vl;
   return t=>{let tt=t%period,ks='';const sost=sob.map(({r,a,b,est0},i)=>est0||tt>=b?2:tt>=a?(r.ya!=null?1+Math.floor((tt-a)/(b-a)*r.ya.length)/1000:1):0);
     ks=sost.join();const dum=sost.findIndex((x,i)=>x===1&&sob[i].r.ya==null);
     if(ks!==kl){kl=ks;sost.forEach((x,i)=>{const p=uzly[i],r=sob[i].r,vidn=x>0&&!(r.ya==null&&x<2);p.hidden=!vidn;p.style.display=vidn?'':'none';if(r.ya!=null)p.textContent=x<2?r.ya.slice(0,Math.round((x-1)*1000)):r.ya;});
-      toch.style.display=dum<0?'none':'';toch.hidden=dum<0;st.textContent=dum<0?'бот':'печатает';
-      for(const p of uzly)if(!p.hidden)p.classList.toggle('srez',l.offsetTop+p.offsetTop<0);}
+      toch.style.display=dum<0?'none':'';toch.hidden=dum<0;st.textContent=dum<0?'бот':'печатает';vl=NaN;}
+    if(vl!==l.offsetTop){vl=l.offsetTop;for(const p of uzly)if(!p.hidden)p.classList.toggle('srez',vl+p.offsetTop<0);} // створка сжалась: верхнее сообщение прячем целиком, а не режем
     if(dum>=0)[...toch.children].forEach((n,i)=>n.style.opacity=.4+.6*Math.max(0,Math.sin(tt/160-i*.9)));
     sob.forEach((s,i)=>{if(s.est0)return;const n=s.r.ya!=null?s.a:s.b,x=vyh(otr(tt,n,n+300));uzly[i].style.transform=x<1?`translateY(${(1-x)*14}px)`:'';});
   };};

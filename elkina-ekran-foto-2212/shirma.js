@@ -14,6 +14,8 @@ const znaki=fetch('img/v3-znaki.svg').then(r=>r.text()).then(t=>{const d=el('div
 // Че
 // исходный снимок обрезан по плечу: продолжаю силуэт до низа створки
 const plecho=znak('che','0 0 1092 1400'),pl=document.createElementNS(NS,'path');pl.setAttribute('d','M3 928C-80 950-170 1000-215 1110-250 1200-268 1300-276 1400L3 1400Z');pl.setAttribute('fill','#111');plecho.prepend(pl);
+// и справа у сгиба: плечо уходит вниз дугой, а не обрывается по линейке
+const pr2=pl.cloneNode();pr2.setAttribute('d','M1080 1096C1124 1112 1158 1150 1174 1218 1188 1280 1194 1340 1196 1400L1080 1400Z');plecho.prepend(pr2);
 const che=stvorka('che'),lico=sloj('lico',plecho),z1=sloj('z1',znak('che1','0 0 4726 1031')),z2=sloj('z2',znak('che2','0 0 4206 810'));
 che.n.append(z1,z2,lico);
 // фон, круг, блик на лице
@@ -49,7 +51,7 @@ const razmer=(W,H,m)=>{
       Object.assign(r.n.style,{left:(W-2*sum*P)/2+'px',top:y+zaz*1.9+i*(h+zaz)+'px',width:2*sum*P+'px',height:h+'px'});});}
   ql=mob?Math.min(1,(VYS-12.6)/15.7):1;qp=mob?Math.min(1,(VYS-9.4)/17.5):1; // низкий экран: фигуры меньше, чтобы не заходили на надписи
   scena.style.setProperty('--p',P+'px');
-  for(const r of ryady){r.X=r.dol.slice();r.D=r.d;r.sh.parentNode.style.perspective=(mob?62:100)*P+'px';
+  for(const r of ryady){r.X=r.dol.slice();r.D=r.d;r.sh.style.perspective=(mob?62:100)*P+'px';
     Object.assign(r.t.style,{left:'-2%',width:'104%',height:9*P+'px',bottom:-4.6*P+'px'});}
   const top=mob?6.2:7.6,shag=(VYS-top-(mob?5.4:6.4))/4;ETAPY.forEach((x,i)=>{x.y=top+i*shag;x.e.style.top=x.y*P+'px';x.s=(x.y+1.4)/(VYS-(mob?4.9:6.2));});
   c2.width=Math.round(30*P*HERO.dpr());c2.height=Math.round(VYS*P*HERO.dpr());{const h=Math.round(300*VYS/30);if(cv.width!==300||cv.height!==h){cv.width=300;cv.height=h;bufer=null;x1=x1||cv.getContext('2d',{alpha:false});x1.fillStyle='#f4f7fd';x1.fillRect(0,0,300,h);}} // иначе до следующего кадра створка чёрная
@@ -66,7 +68,7 @@ const lenty=(t,rost,k)=>{
   for(let y=0;y<y1;y++){const s=y/niz,R=rad(s)*w*(1+.10*k.y),cx=os(s)*w+k.x*w*.035*Math.sin(s*PI),gas=Math.min(1,(y1-y)/26+(rost>=1?1:0));
     const sl=[0,1,2].map(i=>{const f=ugol(i,s,t);return{i,f,z:Math.sin(f)};}).sort((a,c)=>a.z-c.z);
     for(const{i,f,z}of sl){const dx=R*Math.sin(f)*(4.6+8.4*s)/niz,x=cx+R*Math.cos(f)*1.0,per=(z+1)/2;
-      const r=(w*(.010+.088*Math.pow(1-s,1.15)))*(.42+.58*Math.abs(z))*Math.sqrt(1+dx*dx*.55),m=mix(5+16*(1-s),1.6,per);
+      const r=(w*(.010+.088*Math.pow(1-s,1.15)))*(.42+.58*Math.abs(z))*Math.sqrt(1+dx*dx*.55),m=mix(5+16*(1-s),1.6,per)*Math.sqrt(1+dx*dx*.55); // край мягкий поперёк ленты: на пологих витках без ступенек
       const c=LEN[i],q=.5+.5*Math.sin(s*7+i*2.1-t*.0009),glint=70*Math.exp(-Math.pow((s-((t*.00033+i/3)%1.5-.2))/.07,2));
       const a0=Math.max(0,Math.floor(x-r-m*2)),a1=Math.min(w-1,Math.ceil(x+r+m*2)),al=gas*mix(.62,.97,per),bel=mix(.42,0,per);
       let cr=mix(c[0],c[3],q),cg=mix(c[1],c[4],q),cb=mix(c[2],c[5],q);cr=mix(cr,244,bel);cg=mix(cg,247,bel);cb=mix(cb,253,bel);
@@ -104,26 +106,28 @@ const kadr=(t,d,k)=>{
       const j=ST.indexOf(s),q=otr(t,120+j*130,1420+j*130),o=1-Math.pow(1-q,3.4)*Math.cos(q*3.6),w=Math.hypot(r.X[i],r.D),a=mix(88*PI/180,Math.atan2(r.D,r.X[i]),o),zn=(i%2?-1:1)*r.znak0;
       s.w=w;s.a=a;s.zn=zn;x+=w*Math.cos(a);z+=zn*w*Math.sin(a);T.push([x,z]);});
     const zs=T.map(p=>p[1]),zc=(Math.min(...zs)+Math.max(...zs))/2+(mob?1.5:0),pers=mob?62:100,oy=.36,ox=.5+k.x*.13;
-    r.n.style.perspectiveOrigin=`${ox*100}% ${(oy+k.y*.16)*100}%`;
+    r.sh.style.perspectiveOrigin=`${ox*100}% ${(oy+k.y*.16)*100}%`;
     r.kraya=T.map(([x,z])=>(ox*r.sum+(x-ox*r.sum)/(1-(z-zc)/pers))*P);
     r.verh=T.map(([,z])=>(oy+k.y*.16)*VYS*P*(1-1/(1-(z-zc)/pers)));r.oko=[ox*r.sum*P,(oy+k.y*.16)*VYS*P,pers*P];
     // раскрытая ширма всегда с равными полями слева и справа
     r.sdvig=(r.sum*P-r.kraya[0]-r.kraya[r.st.length])/2*vyh(otr(t,1300,2100));r.n.style.transform=`translateX(${r.sdvig}px)`;
     r.st.forEach((s,i)=>{const[x,z]=T[i],ug=-s.zn*s.a,vx=r.oko[0]-x*P,vz=r.oko[2]-(z-zc)*P;s.r=r;s.mesto=[x*P,(z-zc)*P,ug];s.oko=[vx*Math.cos(ug)-vz*Math.sin(ug),r.oko[1],vx*Math.sin(ug)+vz*Math.cos(ug)];s.n.style.width=s.w*P+'px';s.n.style.transform=`translate3d(${x*P}px,0,${(z-zc)*P}px) rotateY(${ug}rad)`;
+      // створки не в общей 3D-сцене (Chrome без видеоускорения терял их низ при прокрутке), порядок задаю сам: ближняя к камере сверху
+      s.n.style.zIndex=Math.round(1000-10*Math.max(0,x-ox*r.sum,ox*r.sum-T[i+1][0]));
       s.s.style.opacity=(s.zn>0?.5:.16)*Math.min(1,Math.sin(s.a)*1.35)*(s.zn>0?1-k.x*.5:1+k.x*.35);s.n.classList.toggle('vn',s.zn>0);});
     r.t.style.transform=`scaleX(${Math.max(.04,x/r.sum)})`;r.t.style.transformOrigin='0 50%';
   }
   ST.forEach((s,i)=>naz[i]+=((i===akt?1:0)-naz[i])*pr);
-  const srez=(n,vniz,niz)=>{const x=vniz-niz;n.style.clipPath=x>0?`inset(-40% -40% ${x*P}px -40%)`:'none';};
+  const srez=(n,vniz,niz,m)=>{const x=(vniz-niz)/m;n.style.clipPath=x>0?`inset(-40% -40% ${x*P}px -40%)`:'none';};
   const Z=(n,z,dop='')=>n.style.transform=`translateZ(${z*P}px) ${dop}`,poyav=(a,b)=>vyh(otr(t,a,b));
   // Че: лицо поднимается, цвета плаката сменяются кругом
-  {const e=poyav(620,1500),n=naz[0];srez(lico,(1-e)*24,0);Z(lico,.9+n*1.6,`translate(${k.x*.5*P}px,${(1-e)*24*P}px) scale(${ql*(1+n*.1)})`);const uz=Math.min(1,(che.w-2.2)/22.4);Z(z1,.5+n*.8,`scale(${uz})`);Z(z2,.8+n*1.2,`rotate(${-1.6*vyh(otr(t,1300,1900))}deg) scale(${uz})`);
+  {const e=poyav(620,1500),n=naz[0];srez(lico,(1-e)*24,0,ql);Z(lico,.9+n*1.6,`translate(${(k.x*.4-n*1.5)*P}px,${(1-e)*24*P}px) scale(${ql*(1+n*.1)})`);const uz=Math.min(1,(che.w-2.2)/22.4);Z(z1,.5+n*.8,`scale(${uz})`);Z(z2,.8+n*1.2,`rotate(${-1.6*vyh(otr(t,1300,1900))}deg) scale(${uz})`);
    const per=3600,tt=Math.max(0,t-3000),c=Math.floor(tt/per)%4,q=t<3000?0:vhvyh(otr(tt%per,per-900,per)),A=CVET[c],B=CVET[(c+1)%4],w=che.w*P,cx=w-(mob?7.6:9.9)*P,cy=(VYS-(mob?7.6*ql:10))*P,r0=(mob?7.8*ql:10.4)*P*e*(1+n*.12),R=r0+(Math.hypot(w,VYS*P)*1.05-r0)*q,rn=r0*otr(q,.55,1);
    const kr=`circle at ${cx}px ${cy}px`;che.f.style.background=e<.02?A[0]:q>0?`radial-gradient(${kr},${B[1]} ${rn}px,${B[0]} ${rn+1}px,${B[0]} ${R}px,${A[0]} ${R+1}px)`:`radial-gradient(${kr},${A[1]} ${r0}px,${A[0]} ${r0+1}px)`;
    // пока новый фон растёт от круга, внутри него уже новая схема
    const S=q>.5?B:A;lico.style.cssText+=`;--mid:#111;--ink:#111;--hi:${S[0]}`;z2.style.fill=S[0];}
   // «Человеки»: выезжают по одному, под курсором расступаются
-  {const n=naz[1],a=poyav(700,1500),b=poyav(860,1660),c=poyav(1000,1800);srez(l1,(1-a)*26,4);srez(l3,(1-b)*22,3.6);srez(l2,(1-c)*22,3.6);
+  {const n=naz[1],a=poyav(700,1500),b=poyav(860,1660),c=poyav(1000,1800);srez(l1,(1-a)*26,2,qp);srez(l3,(1-b)*22,1.6,qp);srez(l2,(1-c)*22,1.6,qp);
    Z(l1,.4+n*.6,`translate(${k.x*.4*P}px,${(1-a)*26*P}px) scale(${qp*(1+n*.08)})`);Z(l3,.55+n*.7,`translate(${k.x*.8*P}px,${(1-b)*22*P}px) rotate(${-2-n*3}deg) scale(${qp})`);Z(l2,.7+n*.9,`translate(${k.x*1*P}px,${(1-c)*22*P}px) rotate(${1.5+n*3+Math.sin(t/420)*1.2*c}deg) scale(${qp})`);// плашка стоит впереди людей, но сжата к глазу зрителя: на экране совпадает со створкой край в край
    {const[ex,ey,ez]=chel.oko,vv=(VYS-(mob?4.2:4.6))*P,g=(1+n)*P/ez;podp.style.transform=`translate3d(${ex*g}px,${(ey-vv)*g}px,${ez*g}px) scale(${1-g})`;}
    Z(slovo,.6+n);}
