@@ -59,7 +59,9 @@ dialog::backdrop{background:rgba(6,3,34,.94)}
 dialog img{display:block;margin:0 auto;max-width:min(96vw,1440px);max-height:calc(100dvh - 90px);width:auto;height:auto;border-radius:12px}
 dialog button{position:sticky;top:0;display:block;margin:12px auto;min-height:52px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:#140c56;font-weight:600;cursor:pointer}
 @media (max-width:1000px){.s3,.s2{grid-template-columns:1fr}.detali,.spisok{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.na-tel{display:none}
 @media (max-width:700px){
+ .na-tel{display:inline}.na-komp{display:none}
  body{font-size:17px}html{scroll-padding-top:84px}
  .menu{padding:8px 0}.menu div{overflow-x:auto;scrollbar-width:none;padding:0 var(--kraj)}.menu a{flex:0 0 48px}
  .spisok,.detali{grid-template-columns:1fr}.spisok a{min-height:56px}
