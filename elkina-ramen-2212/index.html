@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preload" href="fonts/cc-cyr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>(function(){var h=document.documentElement,q=matchMedia('(prefers-reduced-motion: reduce)').matches,ok=false;try{var c=document.createElement('canvas');ok=!!c.getContext('webgl2')}catch(e){}h.className=(ok&&!q)?'live':'static'})()</script>
+<script>(function(){var h=document.documentElement,q=matchMedia('(prefers-reduced-motion: reduce),(max-height:500px) and (orientation:landscape)').matches,ok=false;try{var c=document.createElement('canvas');ok=!!c.getContext('webgl2')}catch(e){}h.className=(ok&&!q)?'live':'static'})()</script>
 </head>
 <body>
 <div id="fon" aria-hidden="true"></div>
@@ -90,7 +90,7 @@
   <div class="zad"><p class="slovo" id="konecslovo" aria-label="Хлюп."><span aria-hidden="true"><i class="pol">хл</i><i class="pol">юп</i></span></p></div>
   <div class="kadr" aria-hidden="true"><i class="miska pustaya"></i></div>
   <div class="pered"><div id="podval"><p id="vse">Доел? Можно ещё одну.</p><a class="knopka" href="#sobrat">Собрать ещё</a>
-  <footer><p>Концепция сайта. Мария Элькина</p><p>Бар вымышленный, картинки нарисовала нейросеть.</p></footer></div></div>
+  <footer><p>Концепция сайта. Мария Элькина</p></footer></div></div>
 </section>
 </main>
 <script src="main.js" defer></script>
