@@ -41,7 +41,7 @@ function kadrovyj(){
     if(!zhiv)return;
     if(vidno){
       if(!mysh&&t-ruka>2200)cel=pozy[Math.floor(t/1900)%pozy.length];
-      cur+=(cel-cur)*.055;kadr(cur);
+      const c=Math.round(cel*(N-1))/(N-1);cur+=(c-cur)*.055;if(Math.abs(c-cur)<.004)cur=c;kadr(cur);
     }
     requestAnimationFrame(krug);
   };
