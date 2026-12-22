@@ -68,7 +68,7 @@ function svyaz(h){
   const tel=$('.sv-tel input',h),tg=$('.sv-tg input',h),p=$('.osh',h),M=maska(tel);let bylo=false;
   const kak=()=>$('.sv-t input:checked',h).value,nik=()=>tg.value.trim().replace(/^(https?:\/\/)?(www\.)?(t\.me|telegram\.me)\//i,'').replace(/^@+/,'').replace(/[/?].*$/,'');
   const tekst=()=>{if(kak()==='tel'){const n=M.d.length;return!n?'Напишите телефон':n<10?nehv(10-n):/^[3489]/.test(M.d)?'':'Проверьте код номера';}
-    const s=nik();return!s?'Напишите ник в Telegram':/^\+?[\d\s()-]{10,}$/.test(tg.value.trim())?'Это телефон: переключите на «Телефон»':/^[a-z][a-z0-9_]{4,31}$/i.test(s)?'':'Ник: от 5 латинских букв, цифр или _';};
+    const s=nik();return!s?'Напишите ник в Telegram':/^\+?[\d\s()-]{10,}$/.test(tg.value.trim())?'Это телефон: выберите ответ по телефону':/^[a-z][a-z0-9_]{4,31}$/i.test(s)?'':'Ник: от 5 латинских букв, цифр или _';};
   const pole=()=>kak()==='tel'?tel:tg;
   const prov=()=>{bylo=true;return osh(p,pole(),tekst());};
   const zhiv=()=>{if(bylo){const t=tekst();if(!t||p.textContent){p.textContent=t;pole().setAttribute('aria-invalid',!!t);}}h.dispatchEvent(new CustomEvent('smena'));};

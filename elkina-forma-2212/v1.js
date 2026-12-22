@@ -3,7 +3,9 @@ if(OB.n===1)(()=>{'use strict';
 const {$,$$,el,tiho,dvig,RAB}=OB,N=RAB.length,SHAG=34;
 const sek=$('.v1'),form=$('form',sek),bar=$('#v1-bar'),snim=$('#v1-snim'),itog=$('#v1-itog'),nu=$('#v1-nu'),chto=$('#v1-chto');
 const im=OB.imya($('#v1-imya'),$('#v1-imya-o'));
-let sv=OB.svyaz($('#v1-sv')),sg=OB.soglasie($('#v1-sogl'));
+/* во фразе подписи согласованы: «Ответьте мне по телефону / в Telegram» */
+function svz(){const o=OB.svyaz($('#v1-sv')),s=$$('.sv-t span',sek);s[0].textContent='по телефону';s[1].textContent='в Telegram';return o;}
+let sv=svz(),sg=OB.soglasie($('#v1-sogl'));
 
 /* барабан: слова по кругу, позиция дробная, считаем по модулю, поэтому крутится без конца */
 const os=el('div','os');
@@ -13,7 +15,7 @@ const slova=$$('label',os),knop=$$('input',os);
 let pos=0,cel=0,n=0,id=0;
 const mod=x=>((x%N)+N)%N;
 const ris=()=>{const h=bar.clientHeight,R=h/2/Math.tan(SHAG/2*Math.PI/180);bar.style.setProperty('--r',R+'px');
-  slova.forEach((l,i)=>{const d=mod(i-pos+N/2)-N/2,u=d*SHAG,a=Math.abs(d);l.style.transform=`rotateX(${-u}deg) translateZ(${R}px)`;l.style.opacity=a<.5?1:Math.max(0,1.35-a*.75);l.style.pointerEvents=Math.abs(u)>84?'none':'';});};
+  slova.forEach((l,i)=>{const d=mod(i-pos+N/2)-N/2,u=d*SHAG,a=Math.abs(d);l.style.transform=`rotateX(${-u}deg) translateZ(${R}px)`;l.style.opacity=a<.5?1:Math.min(1,Math.max(0,1.9-a*1.02));l.style.pointerEvents=Math.abs(u)>84?'none':'';});};
 const shir=()=>bar.style.setProperty('--w',Math.ceil($('span',slova[n]).offsetWidth+parseFloat(getComputedStyle(bar).fontSize)*1.22)+'px');
 const shag=()=>{id=0;if(tyan)return;const d=cel-pos;if(Math.abs(d)<.002){pos=cel;ris();return;}pos+=d*.16;ris();id=requestAnimationFrame(shag);};
 const ehat=()=>{if(tiho.matches){pos=cel;ris();return;}if(!id)id=requestAnimationFrame(shag);};
@@ -57,5 +59,5 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(idet||!OB.vse(im,
   fg.style.transformOrigin='0 0';
   [$('.hv',h),$('.primer',t),z].forEach((x,i)=>dvig(x,[{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:600,delay:520+i*110,fill:'backwards'}));
 });
-function zanovo(){form.reset();itog.hidden=true;form.hidden=false;sv=OB.svyaz($('#v1-sv'));sg=OB.soglasie($('#v1-sogl'));$('#v1-imya').rost();chto.rost();k(0,true);OB.fon(2.35);scrollTo(0,0);$('#v1-imya').focus({preventScroll:true});dvig(form,[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:500});}
+function zanovo(){form.reset();itog.hidden=true;form.hidden=false;sv=svz();sg=OB.soglasie($('#v1-sogl'));$('#v1-imya').rost();chto.rost();k(0,true);OB.fon(2.35);scrollTo(0,0);$('#v1-imya').focus({preventScroll:true});dvig(form,[{opacity:0,translate:'0 24px'},{opacity:1,translate:'0 0'}],{duration:500});}
 })();
