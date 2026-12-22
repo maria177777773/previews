@@ -100,8 +100,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  body{font-size:18px}
  .live #imya,.live #konecslovo{font-size:39vw;top:3vh;line-height:.76}
  .pol{display:block}
- .live #fraza{left:20px;right:20px;width:auto;bottom:calc(3vh + 76px);font-size:25px}
- .live #kverhu{left:20px;right:20px;bottom:3vh}
+ .live #fraza{left:20px;right:20px;width:auto;bottom:calc(2.4vh + 84px);font-size:25px}
+ .live #kverhu{left:20px;right:20px;bottom:2.4vh}
  .live #sloi li{width:36vw}
  .live #sloi b{font-size:4.6vw}
  .live #sloi span{font-size:15px;margin-top:5px;line-height:1.2}
@@ -200,8 +200,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 @media (max-width:760px){
  .static #imya,.static #konecslovo{font-size:39vw;top:3vh;line-height:.76}
  .static #verh .miska{width:112vw;bottom:19.5vh}
- .static #fraza{left:20px;right:20px;width:auto;bottom:calc(3vh + 76px);font-size:25px}
- .static #kverhu{left:20px;right:20px;bottom:3vh}
+ .static #fraza{left:20px;right:20px;width:auto;bottom:calc(2.4vh + 84px);font-size:25px}
+ .static #kverhu{left:20px;right:20px;bottom:2.4vh}
  .static #razlet{min-height:0;padding:8vh 16px;grid-template-columns:58% 1fr;column-gap:10px}
  .static #razlet .pered{height:600px}.static #razlet .kadr{align-self:center;margin-left:-8vw;width:calc(100% + 8vw)}
  .static #sloi li:nth-child(1){--t:7%}.static #sloi li:nth-child(2){--t:23%}.static #sloi li:nth-child(3){--t:39%}.static #sloi li:nth-child(4){--t:55%}.static #sloi li:nth-child(5){--t:71%}.static #sloi li:nth-child(6){--t:87%}
