@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" class="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сквозь. Духи, в которых видно, чем они пахнут</title>
+<meta name="description" content="Концепция сайта духов: один стеклянный флакон, три аромата и мир, который становится резким только сквозь стекло.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c6a08">
+<meta property="og:title" content="Сквозь. Духи, в которых видно, чем они пахнут">
+<meta property="og:description" content="Концепция сайта: покрутите флакон и пройдите сквозь стекло.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://maria177777773.github.io/previews/elkina-duhi-2212/kartochka.jpg">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preload" href="fonts/d900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){var h=document.documentElement,g=0;try{g=document.createElement('canvas').getContext('webgl2')}catch(e){}
+if(g&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&&innerWidth>innerHeight)){h.className='live';var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}})()
+</script>
+</head>
+<body>
+<a class="skip" href="#vybor">Сразу к выбору</a>
+<canvas id="holst" aria-hidden="true"></canvas>
+<div id="ruka" tabindex="0" role="group" aria-label="Стеклянный флакон. Крутите его мышью, пальцем или стрелками."><i></i></div>
+<header id="shapka"><a class="imya" href="#nachalo">Сквозь</a><a class="kn" href="#vybor">Выбрать аромат</a></header>
+<main>
+<section id="nachalo" class="s0"><div class="ekr">
+  <h1 class="vh">Сквозь</h1>
+  <p class="lid">Духи, в которых видно, чем они пахнут.</p>
+  <p class="hint">Покрутите флакон.<span> Можно стрелками.</span></p>
+</div></section>
+<section id="groza" class="s1"><div class="ekr"><div class="tx">
+  <h2><span class="vh">Гроза. </span>Минуту назад лило стеной</h2>
+  <p>Озон, мокрый лист смородины, земля под ногами. Трава ещё держит воду, а небо уже синее.</p>
+</div></div></section>
+<section id="kamen" class="s2"><div class="ekr"><div class="tx">
+  <h2><span class="vh">Камень. </span>Он весь день копил солнце</h2>
+  <p>Белый известняк, соль на коже, холодная вода в трёх шагах. Пахнет так, будто вы уже разулись.</p>
+</div></div></section>
+<section id="korka" class="s3"><div class="ekr"><div class="tx">
+  <h2><span class="vh">Корка. </span>Ноготь надорвал кожуру</h2>
+  <p>Брызнуло маслом: горько, ярко, прямо в нос. Сладкое будет потом.</p>
+</div></div></section>
+<section id="vnutri" class="s4"><div class="ekr"><div class="tx">
+  <h2>Вы внутри</h2>
+  <p>Снаружи мир размыт. Здесь он резкий.</p>
+</div></div></section>
+<section class="s5 vr"><div class="ekr"><div class="tx">
+  <h2>10 минут</h2>
+  <p>Цедра и горечь. Самое громкое, и уходит первым.</p>
+</div></div></section>
+<section class="s6 vr"><div class="ekr"><div class="tx">
+  <h2>3 часа</h2>
+  <p>Мякоть и цветок апельсина. Слышно на расстоянии вытянутой руки.</p>
+</div></div></section>
+<section class="s7 vr"><div class="ekr"><div class="tx">
+  <h2>До утра</h2>
+  <p>Тёплое дерево и немного соли. Остаётся на шарфе.</p>
+</div></div></section>
+<section id="vybor" class="s8" data-v="0"><div class="ekr"><form class="tx" id="forma">
+  <h2>Какой останется с&nbsp;вами?</h2>
+  <fieldset class="ar"><legend class="vh">Аромат</legend>
+    <label><input type="radio" name="a" value="0" checked><span>Гроза</span></label>
+    <label><input type="radio" name="a" value="1"><span>Камень</span></label>
+    <label><input type="radio" name="a" value="2"><span>Корка</span></label>
+  </fieldset>
+  <fieldset class="ob"><legend class="vh">Объём</legend>
+    <label><input type="radio" name="o" value="30"><span>30 мл</span></label>
+    <label><input type="radio" name="o" value="50" checked><span>50 мл</span></label>
+    <label><input type="radio" name="o" value="100"><span>100 мл</span></label>
+  </fieldset>
+  <div class="itog"><output id="cena">9 400 ₽</output><button type="submit">Заказать</button></div>
+  <p id="otvet" role="status"></p>
+</form></div>
+<footer>Концепция сайта. Мария Элькина</footer></section>
+</main>
+<script src="main.js" defer></script>
+</body>
+</html>
