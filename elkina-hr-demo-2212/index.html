@@ -1,0 +1,1921 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HR-панель: демо на вымышленных данных</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-cyrext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-cyr.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-latext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(fonts/manrope-lat.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+
+
+:root{
+  
+  --t-num:42px; --lh-num:46px;
+  --t-h1:34px;  --lh-h1:41px;
+  --t-h2:25px;  --lh-h2:32px;
+  --t-h3:21px;  --lh-h3:28px;
+  --t-nav:19px; --lh-nav:26px;
+  --t-body:18px;--lh-body:26px;
+  --t-label:18px;--lh-label:24px;
+  --t-badge:16px;--lh-badge:21px;
+  --t-cap:16px; --lh-cap:22px;
+  
+  --t-micro:12px;--lh-micro:16px;
+
+  
+  --canvas:#F4F5F7; --surface:#FFFFFF; --surface-2:#F7F8FA; --line: #C9CDD2;
+  
+  --line-input: #BFC4CC;
+  --ink:#111214; --ink-2:#5B6068; --ink-3:#6E747E;
+  --side:#0E0F12; --side-ink:#EDEEF0; --side-ink-2:#8B9099;
+  --side-hover:#191B1F; --side-active:#22252A; --side-line:#212429;
+  --brand:#FDD300; --brand-ink:#1A1A1A;
+  --ok-bg:#E9F7EF; --ok:#0B7A42; --warn-bg:#FFF6D9; --warn:#7A5A00;
+  --danger-bg:#FDECEA; --danger:#B3261E; --focus:#0F6BFF;
+
+  
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;
+  --r-ctl:10px; --r-card:14px; --r-pill:999px;
+  --btn-h:60px;   
+  --side-w:288px; --gutter:24px; --row-h:68px;
+  --shadow:0 1px 2px rgba(17,18,20,.04), 0 8px 24px rgba(17,18,20,.06);
+  --mo:140ms cubic-bezier(.2,0,.2,1);
+}
+@media(min-width:1600px){:root{
+  --t-num:46px;--lh-num:50px; --t-h1:36px;--lh-h1:44px; --t-h2:27px;--lh-h2:34px;
+  --t-h3:22px;--lh-h3:30px; --t-nav:20px;--lh-nav:28px; --t-body:19px;--lh-body:28px;
+  --t-label:19px;--lh-label:26px; --t-badge:17px;--lh-badge:23px; --t-cap:17px;--lh-cap:23px;
+  --side-w:313px; --gutter:32px; --row-h:72px;}}
+@media(min-width:2100px){:root{
+  --t-num:48px;--lh-num:53px; --t-h1:37px;--lh-h1:45px; --t-h2:28px;--lh-h2:36px;
+  --t-h3:22px;--lh-h3:30px; --t-nav:21px;--lh-nav:28px; --t-body:20px;--lh-body:29px;
+  --t-label:18px;--lh-label:25px; --t-badge:17px;--lh-badge:23px; --t-cap:17px;--lh-cap:23px;
+  --side-w:333px; --gutter:40px; --row-h:76px;}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--canvas);color:var(--ink);
+  font:400 var(--t-body)/var(--lh-body) 'Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;display:flex;overflow:hidden}
+button,input,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+
+.side{width:var(--side-w);flex:0 0 var(--side-w);background:var(--side);color:var(--side-ink);
+  display:flex;flex-direction:column;padding:var(--s4);gap:var(--s2);height:100vh;
+  border-right:1px solid var(--side-line)}
+.brand{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) var(--s2) var(--s5);
+  cursor:pointer;border:0;background:0;color:inherit;text-align:left;width:100%}
+.brand svg{width:65px;height:65px;flex:0 0 65px}
+.brand b{display:block;font:600 var(--t-h3)/1.2 'Manrope',sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.brand span{font-size:var(--t-badge)}
+.brand span{display:block;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--side-ink-2);margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:46px;
+  padding:0 var(--s3);border:0;border-radius:var(--r-ctl);background:0;color:var(--side-ink);
+  font:400 var(--t-nav)/var(--lh-nav) 'Manrope',sans-serif;text-align:left;cursor:pointer;position:relative;
+  transition:background var(--mo)}
+.nav button:hover{background:var(--side-hover)}
+.nav button.on{background:var(--side-active);color:#fff;font-weight:500}
+
+.nav svg{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;stroke-width:1.6;fill:none}
+.nav .cnt{margin-left:auto;padding:1px 9px;border-radius:var(--r-pill);background:#0ABA59;color:#fff;
+  font:500 var(--t-badge)/var(--lh-badge) 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
+.side .fill{flex:1 1 auto}
+.side .cta svg{width:22px;height:22px;flex:0 0 22px}
+.cta{display:flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:var(--btn-h);border:0;border-radius:var(--r-ctl);background:var(--brand);
+  color:var(--brand-ink);font:500 var(--t-body)/1.2 'Manrope',sans-serif;cursor:pointer}
+.cta svg{width:20px;height:20px}
+.cta:hover{filter:brightness(.94)}
+.side .cta{display:flex;align-items:center;justify-content:center;gap:var(--s2);width:100%;
+  min-height:var(--btn-h);border:0;border-radius:var(--r-ctl);background:var(--brand);color:var(--brand-ink);
+  font:500 var(--t-body)/1.2 'Manrope',sans-serif;cursor:pointer;transition:filter var(--mo)}
+.side .cta:hover{filter:brightness(.94)}
+
+.side .search{position:relative;margin-top:6px;margin-bottom:16px}
+.side .search input{width:100%;height:var(--btn-h);border:1px solid var(--side-line);border-radius:var(--r-ctl);
+  background:#fff;color:var(--ink);padding:0 var(--s3) 0 40px;font-family:inherit;font-weight:400;font-size:var(--t-label);line-height:1}
+.side .search input::placeholder{color:var(--ink-3)}
+.side .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;
+  stroke:#0ABA59;stroke-width:2;fill:none}
+
+.btn.настройки{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+
+.фотоокно{position:fixed;inset:0;z-index:1400;background:rgba(10,10,12,.86);display:grid;
+  place-items:center;padding:32px;cursor:zoom-out}
+
+.фотоокно img{width:min(92vw,760px);max-height:88vh;height:auto;object-fit:contain;
+  border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.45);image-rendering:auto}
+
+
+.row.закрытая{opacity:.55}
+.row.закрытая .name{color:var(--ink-2)}
+.чипы{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.чипы .chip{flex:0 0 auto;width:auto}
+
+.pnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+
+.phead .acts{padding-right:62px}
+
+
+.колоколобёртка{position:fixed;top:14px;right:18px;z-index:40;display:flex;align-items:center;gap:10px}
+
+.наэкран{display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.наэкран svg{width:20px;height:20px}
+.наэкран:hover{filter:brightness(.97)}
+body.воввесь .side{display:none}
+body.воввесь .main{width:100vw}
+.наэкран .свернуть{display:none}
+body.воввесь .наэкран .раскрыть{display:none}
+body.воввесь .наэкран .свернуть{display:inline}
+
+
+.гарм-стрелка{display:inline-block;transition:transform .16s ease;font-size:16px;line-height:1}
+.modal.справа{align-items:stretch;justify-content:flex-end}
+.modal.справа .box{width:min(660px,94vw);max-width:94vw;margin:66px 14px auto auto;
+  border-radius:20px;align-self:flex-start;max-height:min(680px,calc(100vh - 92px))}
+
+.тяга{position:fixed;width:28px;height:28px;cursor:nesw-resize;
+  border-bottom-left-radius:20px;z-index:810}
+.тяга::before{content:'';position:absolute;left:8px;bottom:8px;width:13px;height:13px;
+  border-left:2px solid #a9aeb6;border-bottom:2px solid #a9aeb6;border-bottom-left-radius:4px}
+.тяга.вправо{cursor:nwse-resize;border-bottom-left-radius:0;border-bottom-right-radius:20px}
+.тяга.вправо::before{left:auto;right:8px;border-left:0;border-right:2px solid #a9aeb6;
+  border-bottom-left-radius:0;border-bottom-right-radius:4px}
+.тяга:hover::before{border-color:#0ABA59}
+body.тянем{user-select:none;cursor:nesw-resize}
+.колоколобёртка.скрыт{display:none}
+.колокол{display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+  background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.колокол svg{width:21px;height:21px}
+.колокол.есть{display:inline-flex}
+.колокол span{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 6px;
+  border-radius:11px;background:#0ABA59;color:#fff;font:600 12px/21px 'Manrope',sans-serif;
+  text-align:center}
+.колокол.пусто{color:var(--ink-3);opacity:.5}
+.колокол.пусто span{display:none}
+.колокол.горит{border-color:#E03131;color:#E03131}
+.колокол.горит span{background:#E03131}
+
+.таймлайн{padding:6px var(--s5) var(--s5)}
+.тл-шаг{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:14px;
+  align-items:center;padding:14px 0}
+.тл-шаг::before{content:'';position:absolute;left:16px;top:34px;bottom:-14px;width:2px;background:var(--line)}
+.тл-шаг:last-child::before{display:none}
+.тл-точка{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;
+  place-items:center;font:600 15px/1 'Manrope',sans-serif;background:var(--surface-2);
+  color:var(--ink-2);border:2px solid var(--line)}
+.тл-шаг.пройден .тл-точка{background:#0ABA59;border-color:#0ABA59;color:#fff}
+.тл-шаг.отказ .тл-точка{background:#E03131;border-color:#E03131;color:#fff}
+.тл-шаг.впереди{opacity:.5}
+.тл-тело b{display:block;font:600 var(--t-body)/var(--lh-body) 'Manrope',sans-serif}
+.тл-под{display:block;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.тл-когда{white-space:nowrap;font:400 var(--t-cap)/1.9 'Manrope',sans-serif;color:var(--ink-3)}
+.задача{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:14px var(--s5);border-top:1px solid var(--line)}
+
+
+
+@keyframes ползёт{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.ava.plain{background:#EAF7EF!important;border:1px solid #C9E9D6;color:#0A8F49}
+.ava.пусто{background:#EAF7EF!important;border:1px solid #C9E9D6;color:#0ABA59;
+  display:inline-grid;place-items:center;position:relative}
+
+.ph.пусто,.ivphoto.plain{background:#EAF7EF!important;border:1px solid #C9E9D6;color:#0A8F49;
+  display:grid;place-items:center;font:600 13px/1.2 Manrope,sans-serif}
+.ph.пусто::after,.ivphoto.plain::after{content:'нет фото';display:block;margin-top:6px;
+  font:500 13px/1 Manrope,sans-serif;color:#0A8F49}
+
+.задача .ava:not(img){background:#EAF7EF!important;border:1px solid #C9E9D6;color:#0ABA59}
+.задача .ava{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover;
+  background:#1A1A1A;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.задача .кто{min-width:0}
+.задача .кто b{display:block;font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif}
+.задача .кнопки{display:flex;gap:8px;flex:0 0 auto}
+
+.main{flex:1 1 auto;height:100vh;overflow-y:auto;overflow-x:hidden}
+
+.phead{position:sticky;top:0;z-index:20;background:var(--canvas);
+  padding:var(--s4) var(--gutter) var(--s3);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s6);flex-wrap:wrap}
+
+.phead>div:first-child{flex:1 1 0;min-width:min(100%,360px)}
+.phead .acts{margin-left:auto}
+.phead .htop{display:flex;align-items:baseline;gap:var(--s4);flex-wrap:wrap;min-width:0}
+.hcount{font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2);white-space:nowrap}
+.hcount b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.phead h1{font:500 var(--t-h1)/var(--lh-h1) 'Manrope',sans-serif;letter-spacing:-.02em;
+  overflow-wrap:normal;word-break:keep-all}
+.phead .sub{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);white-space:nowrap}
+.phead .crumb{display:flex;align-items:center;gap:6px;margin-bottom:2px;
+  font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);background:0;border:0;cursor:pointer}
+.phead .crumb:hover{color:var(--ink)}
+
+.phead .acts{display:flex;flex-wrap:nowrap;gap:10px;flex:0 0 auto;align-self:center;justify-content:flex-end;
+  flex-wrap:nowrap;min-width:min-content;max-width:100%}
+.phead .acts.многокнопок{flex-wrap:wrap;justify-content:flex-end;row-gap:10px;max-width:100%}
+
+.фильтр-ряд{display:flex;gap:8px;align-items:center;margin:0 0 var(--s4);
+  overflow-x:auto;padding-bottom:2px;flex-wrap:nowrap;white-space:nowrap}
+.фильтр-ряд .btn{padding:0 13px}
+.фильтр-ряд::-webkit-scrollbar{height:6px}
+.фильтр-ряд .btn{flex:0 0 auto}
+
+
+.btn.icon.точки{font-size:22px;line-height:1;letter-spacing:0}
+
+
+
+.phead .acts .btn{width:auto;white-space:nowrap;padding:0 var(--s4);
+  display:inline-flex;align-items:center;justify-content:center}
+
+.phead .htop{flex:1 1 0;min-width:0}
+
+.wrap{padding:var(--s3) var(--gutter) 40px;max-width:2400px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow);margin-bottom:var(--s5);overflow:hidden}
+.card>h2{padding:var(--s5) var(--s5) var(--s3);font:500 var(--t-h2)/var(--lh-h2) 'Manrope',sans-serif;letter-spacing:-.01em}
+.card .foot{padding:var(--s3) var(--s5);border-top:1px solid var(--line);background:var(--surface-2)}
+
+.card>.hrow{display:flex;align-items:center;gap:12px;padding:var(--s5) var(--s5) var(--s3)}
+.card>.hrow>h2{padding:0}
+.card>.hrow .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.card>p,.card>.sub,.card>.shint,.card>.meta,.card>span,.card>.badge{padding-left:var(--s5);padding-right:var(--s5)}
+.card>.sect{padding-left:var(--s5);padding-right:var(--s5)}
+
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--s4);margin-bottom:var(--s5)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow);padding:var(--s4) var(--s5);text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;gap:var(--s2);min-height:104px;transition:border-color var(--mo),transform var(--mo)}
+.kpi:hover{border-color:#CFD3DA}
+.kpi .k{font:500 var(--t-label)/var(--lh-label) 'Manrope',sans-serif;color:var(--ink-2)}
+.kpi .v{margin-top:auto;font:600 var(--t-num)/var(--lh-num) 'Manrope',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi .go{font:500 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.kpi.target{background:#101114;border-color:#101114}
+.kpi.target .k{color:#9AA0A8}.kpi.target .v{color:#fff}.kpi.target .go{color:#8B9099}
+.kpi.target:hover{border-color:#101114;background:#17191D}
+
+.row{display:grid;align-items:center;gap:var(--s5);min-height:var(--row-h);
+  padding:0 var(--s5);border-bottom:1px solid var(--line);cursor:pointer;background:0;border-left:0;
+  border-right:0;border-top:0;width:100%;text-align:left;transition:background var(--mo)}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--surface-2)}
+.row .name{font:500 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif;letter-spacing:-.01em;color:var(--ink);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .meta{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);white-space:nowrap}
+.row .col{justify-self:end;font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;padding:2px 10px;border-radius:var(--r-pill);
+  background:var(--ok-bg);color:var(--ok);font:500 var(--t-badge)/var(--lh-badge) 'Manrope',sans-serif;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.zero{background:var(--surface-2);color:var(--ink-3)}
+.chev{width:18px;height:18px;stroke:var(--ink-3);stroke-width:1.8;fill:none;justify-self:end}
+
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
+  min-height:var(--btn-h);padding:0 var(--s5);border-radius:var(--r-ctl);border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:500 var(--t-body)/1.2 'Manrope',sans-serif;
+  cursor:pointer;white-space:nowrap;transition:background var(--mo),border-color var(--mo)}
+.btn:hover{background:var(--surface-2)}
+
+.сплит{display:inline-flex;align-items:stretch;min-height:var(--btn-h);
+  border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);
+  overflow:hidden;white-space:nowrap}
+.сплит>button{border:0;background:none;color:inherit;cursor:pointer;
+  font:500 var(--t-body)/1.2 'Manrope',sans-serif}
+.сплит-осн{padding:0 var(--s4) 0 var(--s5)}
+.сплит-стр{padding:0 14px;border-left:1px solid var(--line)!important;font-size:15px;opacity:.75}
+.сплит>button:hover{background:var(--surface-2)}
+.сплит.green{background:#0ABA59;border-color:#0ABA59;color:#fff}
+.сплит.green .сплит-стр{border-left-color:rgba(255,255,255,.35)!important}
+.сплит.green>button:hover{background:#09a350}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.green{background:#0ABA59;border-color:#0ABA59;color:#fff}
+.btn.green:hover{background:#09a350;border-color:#09a350}
+.btn.primary:hover{filter:brightness(.94);background:var(--brand)}
+
+.btn.зовущая{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.зовущая:hover{filter:brightness(.94)}
+.btn.ghost{border-color:transparent;background:0;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn.danger{color:var(--danger);border-color:var(--danger-bg)}
+.btn.dark{background:#101114;border-color:#101114;color:#fff}
+.btn.dark:hover{background:#191B1F;border-color:#191B1F}
+.btn.mid{background:var(--warn-bg);border-color:#F0DFA8;color:#6B4E00}
+.btn.mid:hover{background:#FFEFC0}
+.btn[disabled]{opacity:.5;cursor:default}
+[hidden]{display:none!important}
+.acts{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
+.prof .body>.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}  
+.prof .body>.acts .btn{width:100%;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prof .body>.acts .btn>span{overflow:hidden;text-overflow:ellipsis}
+.prof .body>.acts .btn{padding:0 var(--s3)}
+.btn.icon{width:var(--btn-h);padding:0;flex:0 0 var(--btn-h)}
+.vaclink{border:none;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);
+  font:inherit;text-decoration:underline;text-underline-offset:3px}
+.vaclink:hover{color:var(--brand-ink,#0B7A42)}
+
+.vacopen{color:var(--ink)}
+.vacopen:hover{color:#0ABA59}
+
+.цифра:hover{color:#0ABA59;text-decoration:underline;text-underline-offset:3px}
+.prof .body>.acts{margin-bottom:var(--s6);padding-bottom:var(--s5);border-bottom:1px solid var(--line)}
+
+
+@media (prefers-reduced-motion:no-preference){
+  #wrap>.card,#wrap>.kpis,#wrap>.row{animation:появление .16s ease-out both}
+  #wrap>*:nth-child(2){animation-delay:.02s}
+  #wrap>*:nth-child(3){animation-delay:.04s}
+  #wrap>*:nth-child(4){animation-delay:.06s}
+  .modal .box{animation:всплытие .18s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes появление{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes всплытие{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.btn,.cta,.row{transition:background .14s ease,border-color .14s ease,transform .1s ease}
+.btn:active,.cta:active{transform:scale(.985)}
+
+
+
+
+:root[data-theme="dark"]{
+  --canvas:#1E1F1C; --surface:#272822; --surface-2:#32332B; --line:#3E3D32;
+  --ink:#F8F8F2; --ink-2:#C6C5BB; --ink-3:#8F8E82;
+  --side-bg:#1A1B17; --side-line:#3E3D32; --brand-ink:#1E1F1C;
+  --ok-bg:#2C3320; --ok:#A6E22E;
+}
+:root[data-theme="dark"] .bub{background:#232830}
+:root[data-theme="dark"] .bub.me{background:#F2F4F7;color:#111214}
+:root[data-theme="dark"] .card.testbox{background:#241F0E;border-color:#4A4222}
+:root[data-theme="dark"] img.ph{filter:brightness(.92)}
+:root[data-theme="dark"] .sw{background:#3A3F49}
+
+:root[data-theme="dark"] .nav .cnt{background:#0C6B39;color:#EAFBF1}
+:root[data-theme="dark"] .badge,:root[data-theme="dark"] .chip{background:#23272F;color:#DCE1E8}
+:root[data-theme="dark"] .badge.ok,:root[data-theme="dark"] .chip.g{background:#0C6B39;color:#EAFBF1}
+:root[data-theme="dark"] .kpi .v{color:var(--ink)}
+.theme-btn{width:44px;height:44px;border-radius:999px;border:1px solid var(--side-line);background:transparent;
+  color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.theme-btn:hover{color:var(--ink)}
+
+
+.sk{background:linear-gradient(90deg,#ECEEF1 25%,#F4F5F7 37%,#ECEEF1 63%);background-size:400% 100%;
+  border-radius:6px;animation:skm 1.3s ease-in-out infinite}
+@keyframes skm{0%{background-position:100% 0}100%{background-position:0 0}}
+.sk-row{display:grid;grid-template-columns:1fr 110px;gap:var(--s5);align-items:center;
+  min-height:var(--row-h);padding:0 var(--s5);border-bottom:1px solid var(--line)}
+.sk-row .a{height:15px;width:56%}.sk-row .b{height:14px;width:70px;justify-self:end}
+
+
+.empty{padding:64px var(--s5);text-align:center;color:var(--ink-2);max-width:420px;margin:0 auto}
+.empty h3{font:500 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif;color:var(--ink);margin-bottom:6px}
+.empty p{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;margin-bottom:var(--s4)}
+
+
+
+.vrow{display:grid;grid-template-columns:minmax(176px,1fr) 162px 162px 162px 152px 92px 112px 52px;gap:12px;
+  align-items:center;padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);
+  min-height:76px;overflow:hidden}
+.vhead{display:grid;grid-template-columns:minmax(176px,1fr) 162px 162px 162px 152px 92px 112px 52px;gap:12px;
+  align-items:center;padding:7px var(--s5);background:var(--surface-2);border-bottom:1px solid var(--line);
+  font:500 14px/1.2 'Manrope',sans-serif;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.vhead span:nth-child(3),.vhead span:nth-child(6){text-align:center}
+.vhead span:nth-child(7){text-align:right}
+
+.vrow .vcell.стаж,.vrow .vcell.бот{justify-content:center;align-items:center;height:48px}
+.vrow .vcell.стаж input[type=checkbox].гал,.vrow .vcell.бот input[type=checkbox].гал{width:26px;height:26px;cursor:pointer}
+
+.vrow.компакт{grid-template-columns:minmax(260px,1fr) 200px 160px 56px}
+.vrow .vcell{min-width:0}
+
+.vrow .vcell .ddbtn{width:100%;max-width:100%;min-width:0;height:48px;min-height:48px;
+  justify-content:space-between;padding:0 14px}
+.vrow .vcell{display:flex}
+.vrow .vcell .dd{width:100%;min-width:0}
+
+.ddbtn.зелёная{border-color:#BCE9D2;background:#E9F9F1;color:#087A3C}
+.ddbtn.жёлтая{border-color:#F3DFA5;background:#FEF7E4;color:#7A5A00}
+
+.btn.sm.жёлт{border-color:#F3DFA5;background:#FEF7E4;color:#7A5A00}
+.btn.sm.жёлт:hover{background:#FDF0CF}
+.btn.sm.зелён{border-color:#BCE9D2;background:#E9F9F1;color:#087A3C}
+
+.vmenu .btn.зелён{border-color:#BCE9D2;background:#E9F9F1;color:#087A3C}
+.vmenu .btn.зелён:hover{background:#DCF4E7}
+.btn.sm.зелён:hover{background:#DCF4E7}
+
+.modal .box.чат{border-radius:20px}
+
+.чатокно .xclose{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}
+.чатокно .xclose:hover{background:var(--surface-2)}
+
+.чатокно .человекшапка{padding-right:62px}
+.чатокно .человекшапка .тредоценки{flex-wrap:wrap;justify-content:flex-end}
+.thread.шторка .thead{padding:18px 56px 14px 22px;border-bottom:1px solid var(--line)}
+.thread.шторка .tbody{flex:1 1 auto;min-height:0;overflow-y:auto}
+.thread.шторка .treply{flex:0 0 auto}
+
+.thread.шторка .tquick{flex:0 0 auto;padding:14px 18px 14px}
+
+.thead{display:flex;align-items:center;gap:12px}
+.тредфото{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px;cursor:zoom-in;
+  background:#EEF0F3;display:inline-flex;align-items:center;justify-content:center}
+
+.tquick .btn.ушло{border-color:#F3DFA5;background:#FEF7E4;color:#7A5A00}
+.ddbtn.белая{border-color:var(--line);background:#fff;color:var(--ink)}
+
+
+
+.mi.балл.интервью{background:#EAF1FF;color:#2B5FD9}
+.mi.балл.интервью.miсильный,.mi.балл.интервью.miсредний,.mi.балл.интервью.miслабый{
+  background:#EAF1FF;color:#2B5FD9}
+.mi.выкл{background:#FDECEC;color:#B3261E}
+.mi.своя{background:#EEF3FF;color:#2B5FD9}
+
+.vrow .vmain{min-width:0;display:flex;flex-direction:column;gap:4px;padding:2px 0}
+.vrow .vmain .name{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+
+.vrow .vmain .vmeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.vrow{align-items:center}
+.mi.возраст{background:#FFF1DC;color:#8A5A00;font-weight:600}
+.справкатекст{font:400 19px/1.65 Manrope,sans-serif;padding:4px 0 8px}
+.справкатекст p{margin:0 0 16px}
+.справкатекст p:last-child{margin-bottom:0}
+.справкатекст a{color:#2b5fd9;text-decoration:underline;word-break:break-all}
+.справкатекст a:hover{color:#1b47ab}
+.vrow .архдейств{display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.vrow .архдейств .callchip{height:40px;font:500 16px/1 Manrope,sans-serif}
+.vrow .числа{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:10px;
+  font:400 var(--t-body)/1 'Manrope',sans-serif;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.vrow .числа .chip{margin:0}
+.vrow .vcell .ddval{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.vrow .name{overflow-wrap:normal;word-break:normal;hyphens:none}
+.vrow:last-child{border-bottom:0}
+.vrow:hover{background:var(--surface-2)}
+.vrow .vmain{min-width:0}
+.vrow .name{font:500 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif;color:var(--ink);
+  
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vrow .vmeta{margin-top:2px;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+
+.vrow{height:110px}
+.vrow .vmain{min-width:0}
+.vrow .vmain .name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;text-overflow:ellipsis}
+.vrow .vmeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .col{justify-self:end;font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.vrow .chip{justify-self:end}
+.ci .dup{display:block;margin-top:1px;font:500 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:#0B7A42}
+.vacts{display:flex;gap:var(--s2);justify-self:end;flex:0 0 auto}
+.vrow .col.num{justify-self:end}
+.btn.sm.gear{padding:0;width:60px}
+.ivacts{display:flex;gap:var(--s2);justify-self:end;align-items:center}
+
+
+.xmini{width:26px;height:26px;border:0;background:0;color:#A6ACB5;font:400 20px/1 Manrope;
+  cursor:pointer;padding:0;flex:0 0 26px}
+.xmini:hover{color:#B3261E}
+.chk-came{width:38px;height:38px;border:2px solid #C7CBD2;border-radius:11px;background:#fff;cursor:pointer;
+  position:relative;flex:0 0 38px}
+.chk-came.on{background:#0ABA59;border-color:#0ABA59}
+
+.chk-came.on:after{content:'';position:absolute;left:50%;top:50%;width:10px;height:18px;
+  border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-58%) rotate(45deg)}
+.sugs{grid-column:2;display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s2)}
+.sugcap{flex:0 0 100%;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.sug{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px var(--s4);
+  border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);cursor:pointer;text-align:left}
+.sug:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.sug span{font:500 var(--t-body)/1.2 'Manrope',sans-serif;color:var(--ink)}
+.sug i{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);font-style:normal}
+
+.market[hidden]{display:none}
+.market{grid-column:2;margin-top:var(--s3);padding:var(--s4) var(--s5);border-radius:var(--r-card);
+  background:var(--ok-bg);display:flex;flex-direction:column;gap:2px}
+.market b{font:600 var(--t-h1)/var(--lh-h1) 'Manrope',sans-serif;color:var(--ok);letter-spacing:-.02em}
+.market span{font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ok)}
+.seg{display:inline-flex;align-self:flex-start;width:max-content;padding:4px;gap:4px;background:var(--surface-2);border-radius:var(--r-pill);margin:0 0 var(--s4)}
+.segbtn{height:44px;padding:0 18px;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-2);font:600 var(--t-cap)/1 Manrope,sans-serif;cursor:pointer;transition:background var(--mo),color var(--mo)}
+.segbtn.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(17,18,20,.12)}
+.row .ava{width:44px;height:44px;border-radius:var(--r-pill);object-fit:cover;background:#1A1A1A;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font:500 var(--t-cap)/1 'Manrope',sans-serif}
+
+.ava.tm{background:#0ABA59!important;color:#fff}
+.card.demo{opacity:.92;border-style:dashed}
+.card.demo h2::after{content:'демо';margin-left:10px;padding:2px 9px;border-radius:var(--r-pill);
+  background:var(--warn-bg);color:var(--warn);font:500 12px/17px 'Manrope',sans-serif;vertical-align:3px}
+.btn.sm{min-height:var(--btn-h);padding:0 var(--s4);text-decoration:none;font:500 var(--t-body)/1.2 'Manrope',sans-serif}
+
+.датазаписи{display:inline-flex;align-items:center;min-height:var(--btn-h);padding:0 var(--s2);
+  color:#087A3C;font:600 var(--t-body)/1.2 'Manrope',sans-serif;white-space:nowrap;cursor:pointer}
+
+
+.split{display:grid;grid-template-columns:var(--list-w,440px) 10px minmax(0,1fr);gap:var(--s3);
+  align-items:start}
+
+.dragx{align-self:stretch;width:10px;cursor:col-resize;position:relative;border-radius:var(--r-pill);
+  background:transparent;transition:background var(--mo)}
+.dragx:before{content:'';position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.dragx:hover:before,.dragx.on:before{background:var(--ink-3);width:3px;left:3.5px}
+body.dragging{cursor:col-resize;user-select:none}
+
+body.split-mode .main{overflow:hidden;display:flex;flex-direction:column;height:100vh}
+body.split-mode .phead{flex:0 0 auto}
+
+body.split-mode .phead{padding-top:10px;padding-bottom:2px;margin-bottom:0}
+
+.phead:not(.split-mode .phead) .acts{margin-top:10px}
+.phead{padding-bottom:var(--s5)}
+body.split-mode .wrap{padding-top:8px}
+body.split-mode .фильтр-ряд{margin-bottom:8px}
+body.split-mode .thead{padding-top:12px;padding-bottom:10px}
+body.split-mode .wrap{flex:1 1 auto;min-height:0;padding-top:var(--s5);padding-bottom:10px;
+  height:auto;overflow:hidden}
+
+body.split-mode .wrap{display:flex;flex-direction:column}
+
+body.split-mode .wrap>*:not(.split){flex:0 0 auto}
+body.split-mode .split{flex:1 1 auto;min-height:0;height:auto;align-items:stretch}
+body.split-mode .clist{position:static;height:100%;max-height:none}
+body.split-mode .prof{height:100%;overflow-y:auto;overscroll-behavior:contain}
+
+body.split-mode .prof.thread{overflow:hidden;display:flex;flex-direction:column;min-height:0}
+body.split-mode .prof.thread .thead{flex:0 0 auto}
+body.split-mode .prof.thread .tbody{flex:1 1 auto;min-height:0;overflow-y:auto}
+body.split-mode .prof.thread .treply,body.split-mode .prof.thread .tquick{flex:0 0 auto}
+@media(min-width:1900px){.split{grid-template-columns:var(--list-w,500px) 10px minmax(0,1fr)}}
+.clist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow);overflow:hidden;position:sticky;top:84px;height:calc(100vh - 108px);
+  display:flex;flex-direction:column}
+.clist .head{padding:8px var(--s5);border-bottom:1px solid var(--line);display:flex;
+  align-items:baseline;justify-content:space-between;gap:var(--s3)}
+.clist .head b{display:none}
+.clist .head span{font:500 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-2)}
+.clist .scroll{overflow-y:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+
+.clist .подвал{flex:0 0 auto;padding:10px var(--s4) 12px;border-top:1px solid var(--line);
+  background:var(--surface-2)}
+
+.ci{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;
+  width:100%;height:78px;padding:0 var(--s4);border:0;border-bottom:1px solid var(--line);
+  background:0;text-align:left;cursor:pointer;transition:background var(--mo);overflow:hidden}
+.ci>span:nth-child(2){min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.ci .nm{flex-wrap:nowrap;overflow:hidden}
+.ci .nm .имякан{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci .dup{display:none}
+.ci:hover{background:var(--surface-2)}
+
+.ci.on{background:#FFF8DC}
+.ci.on .nm{font-weight:600}
+.ci.on .mtime{color:#6B5900;font-weight:500}
+.ci.on .tt{color:var(--ink-2)}
+.ci .ava{width:34px;height:34px;border-radius:var(--r-pill);object-fit:cover;background:#1A1A1A;
+  color:#fff;display:grid;place-items:center;font-family:inherit;font-weight:600;font-size:var(--t-micro);line-height:1}
+.ci>span:last-child{min-width:0;display:block}
+.ci .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#0ABA59;
+  margin-right:7px;vertical-align:1px}
+
+.ci .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink);min-width:0}
+.ci .nm>b,.ci .nm>span.имякан{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ci .nm .mi{flex:0 0 auto}
+
+.ci .плашкистр{display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  min-height:24px;margin:3px 0 1px}
+.ci .плашкистр .mi{flex:0 0 auto}
+.плашкистр.карточка{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.mi.встречавид{background:#F1F3F6;color:#4A5058;border:1px solid #E2E6EB}
+.плашкистр.карточка .mi{display:inline-flex;align-items:center;padding:0 12px;height:26px;
+  border-radius:999px;font:700 13px/26px 'Manrope',sans-serif;white-space:nowrap}
+.ci .tt{display:block;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.prof.solo{max-height:none}
+.prof{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--shadow);overflow:hidden}
+.prof .top{display:grid;grid-template-columns:132px minmax(0,1fr);gap:var(--s5);
+  padding:var(--s5);border-bottom:1px solid var(--line)}
+.prof .ph{cursor:zoom-in;width:132px;height:132px;border-radius:var(--r-card);object-fit:cover;object-position:center 20%;
+  background:var(--surface-2)}
+
+.prof{container-type:inline-size}
+.prof h2{font:500 var(--t-h2)/var(--lh-h2) 'Manrope',sans-serif;letter-spacing:-.01em;
+  overflow-wrap:normal;word-break:keep-all}
+@container (max-width:440px){
+  .prof .top{grid-template-columns:1fr}
+  .prof .ph{width:96px;height:96px}
+}
+.nrow{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--s5)}
+.nmain{min-width:0}
+.scorebox{flex:0 0 auto;text-align:right}
+.sbig{display:flex;align-items:baseline;gap:2px;justify-content:flex-end;
+  font-variant-numeric:tabular-nums;color:var(--ink)}
+.sbig b{font:600 34px/1 'Manrope',sans-serif;letter-spacing:-.03em}
+.sbig span{font:500 15px/1 'Manrope',sans-serif;color:var(--ink-3)}
+.sbig.hi b{color:#0B7A42}
+.sbig.low b{color:#B3261E}
+.sprio{margin-top:3px;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.nodata{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.prof .role{margin-top:2px;font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2)}
+.prof .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--s3) var(--s5);
+  margin-top:var(--s4)}
+.prof .facts div{min-width:0}
+.prof .facts .k{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.prof .facts .v{font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;font-variant-numeric:tabular-nums;
+  overflow:hidden;text-overflow:ellipsis}
+
+.prof .vacrow{grid-column:1/-1;min-width:0}
+.prof .vacrow .k{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.prof .vacrow .v{font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif}
+.nside{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3)}
+.shr{width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.shr:hover{background:var(--surface-2);color:var(--ink)}
+.prof .body{padding:var(--s5)}
+.prof .sec{margin-bottom:var(--s6)}
+.prof .sec:last-child{margin-bottom:0}
+.prof .sec h3{font:500 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif;margin-bottom:var(--s3)}
+.job{padding:var(--s3) 0;border-bottom:1px solid var(--line)}
+.job:last-child{border-bottom:0}
+.job b{display:block;font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif}
+.job .per{display:block;margin:2px 0 6px;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.job p{font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2);max-width:72ch;white-space:pre-line}
+.lnk{color:#0F6BFF;text-decoration:none;word-break:break-word}
+.lnk:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:3px 10px;border-radius:var(--r-pill);background:var(--surface-2);color:var(--ink-2);
+  font:400 var(--t-badge)/var(--lh-badge) 'Manrope',sans-serif}
+.letter{background:var(--surface-2);border-radius:var(--r-ctl);padding:var(--s4);
+  font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2);max-width:72ch;white-space:pre-line}
+
+.lastjob{padding:var(--s4) var(--s5);background:var(--surface-2);border-radius:var(--r-ctl);
+  margin-bottom:var(--s5)}
+.lastjob .k{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);margin-bottom:2px}
+.lastjob .v{font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink)}
+
+.clist .filters{display:flex;flex-wrap:wrap;gap:6px;padding:13px var(--s4) 12px;
+  border-bottom:1px solid var(--line);background:var(--surface)}
+.fchip{padding:4px 11px;border-radius:var(--r-pill);border:1px solid var(--line);background:var(--surface);
+  color:var(--ink-2);font:500 var(--t-badge)/var(--lh-badge) 'Manrope',sans-serif;cursor:pointer;white-space:nowrap}
+.fchip:hover{background:var(--surface-2)}
+.fchip.on{background:#101114;border-color:#101114;color:#fff}
+.michips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+
+.fold{display:flex;align-items:center;gap:var(--s3);width:100%;min-height:var(--btn-h);
+  padding:0 var(--s4);margin-top:var(--s3);background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-ctl);cursor:pointer;text-align:left;color:var(--ink);
+  font:400 var(--t-body)/1.3 'Manrope',sans-serif}
+.fold .foldt{flex:0 0 auto;color:var(--ink-3)}
+.fold .foldv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.fold .foldarr{flex:0 0 auto;color:var(--ink-3);transition:transform var(--mo,.18s)}
+.fold.on .foldarr{transform:rotate(90deg)}
+.michips .fchip{padding:8px 14px}
+.mistep .fcell{min-width:0}
+.clist .lfoot{padding:12px 10px;border-top:1px solid var(--line);background:var(--surface-2);
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0 0 auto}
+.clist .lfoot .btn{width:100%;min-height:var(--btn-h);padding:0 var(--s3);
+  font:500 var(--t-body)/1.2 'Manrope',sans-serif}
+.clist .lfoot .btn.wide{grid-column:1/-1}
+.clist .lfoot .btn.big{min-height:var(--btn-h)}
+
+
+.score{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;margin-bottom:var(--s6)}
+.score .sh{display:block;padding:var(--s4) var(--s5);
+  background:linear-gradient(180deg,#101114,#191B1F);color:#fff}
+.score .val{font:600 34px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.score .val small{font:500 15px/1 'Manrope',sans-serif;color:#8B9099;margin-left:2px}
+.score .prio{display:block;margin-top:6px;padding:0;background:0;color:#8B9099;
+  font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif}
+.score .verdict{display:block;font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:#F2F3F5;max-width:none}
+.score .sb{padding:var(--s5);background:var(--surface)}
+.score .grp{margin-bottom:var(--s5)}
+.score .grp:last-child{margin-bottom:0}
+.score .grp h4{font:500 var(--t-label)/var(--lh-label) 'Manrope',sans-serif;color:var(--ink-2);
+  margin-bottom:var(--s2);text-transform:none}
+.score .gempty{font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-3)}
+.score .grp li{list-style:none;position:relative;padding-left:20px;margin-bottom:5px;
+  font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;max-width:72ch}
+.score .grp li::before{content:'';position:absolute;left:6px;top:9px;width:5px;height:5px;
+  border-radius:50%;background:var(--ink-3)}
+.score .grp.ok li::before{background:#0ABA59}
+.score .grp.risk li::before{background:var(--danger)}
+.ci .sc{margin-left:auto;padding:1px 8px;border-radius:var(--r-pill);background:var(--surface-2);
+  color:var(--ink-2);font:600 var(--t-badge)/var(--lh-badge) 'Manrope',sans-serif;
+  font-variant-numeric:tabular-nums}
+.ci .sc.hi{background:var(--ok-bg);color:var(--ok)}
+.ci{grid-template-columns:36px minmax(0,1fr) auto}
+
+.shint{padding:0 var(--s5) var(--s3);font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.shint2{display:block;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);margin-top:1px;display:block;margin-top:6px}
+.sbody{padding:12px 24px 40px;display:grid;gap:44px}
+
+.sbody>.srow+.srow{border-top:1px solid var(--line);padding-top:40px}
+.sbody>.srow{padding-bottom:4px}
+
+.card>h2{padding:24px 24px 12px}
+.card>.sub,.card>.shint{padding-left:24px;padding-right:24px}
+.srow .btn.sm{grid-column:2;justify-self:start}
+
+.sпара{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--s5)}
+.sпара .srow{grid-template-columns:minmax(0,1fr)}
+.sпара .srow label{margin-bottom:6px}
+.srow{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:var(--s5);align-items:start}
+.srow label{font:500 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink)}
+
+
+.srow>label>.lbl-line{align-items:center}
+
+.srow .fcell{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.srow .fcell>button{align-self:flex-start}
+.srow input,.srow textarea{width:100%;border:1px solid var(--line-input);border-radius:var(--r-ctl);
+  padding:10px var(--s4);background:var(--surface);color:var(--ink);
+  font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;resize:vertical}
+.srow input:focus,.srow textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
+
+
+#vercel-live-feedback,vercel-live-feedback,
+
+.modal{position:fixed;inset:0;background:rgba(17,18,20,.45);display:flex;align-items:center;
+  justify-content:center;padding:var(--s6);z-index:800}
+
+.modal .box .dict-wrap{margin:0 var(--s5);width:auto;position:relative;display:block}
+.modal .box .dict-wrap textarea{margin:0!important;width:100%!important;padding-right:80px!important}
+.modal .box .dict-wrap .dict-btn{position:absolute;right:14px;top:14px}
+
+.modal .box{background:var(--surface);border-radius:var(--r-card);box-shadow:0 24px 64px rgba(17,18,20,.24);
+  width:min(920px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+
+.modal h3{padding:var(--s6) 64px var(--s2) var(--s6);font:500 var(--t-h2)/var(--lh-h2) 'Manrope',sans-serif}
+.modal .sub{padding:0 var(--s6) var(--s4);font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+
+.modal .разд,.modal .vmenu,.modal .trashlist{overflow:auto;min-height:0;flex:1 1 auto;
+  -webkit-overflow-scrolling:touch}
+.modal .разд{padding:0 var(--s6) var(--s4)}
+
+.modal .vmenu,.modal .trashlist{padding:0 var(--s6) var(--s6)}
+.modal textarea{margin:0 var(--s5);border:1px solid var(--line);border-radius:var(--r-ctl);
+  padding:var(--s4);font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink);
+  
+  min-height:260px;resize:vertical;flex:1 1 auto;overflow:auto}
+.modal .box{max-height:92vh;display:flex;flex-direction:column}
+.modal .box>.vmenu,.modal .box>.rlist{overflow:auto}
+.modal textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
+.modal .tail{padding:var(--s3) var(--s5) 0;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.modal .foot{display:flex;gap:var(--s3);padding:var(--s5);align-items:center}
+.modal .box.wide{width:min(760px,100%)}
+
+.modal .box{position:relative}
+
+.xclose{position:sticky;float:right;right:12px;top:12px;z-index:5;width:44px;height:44px;display:flex;
+  margin:0 0 -44px auto;background:var(--surface);border-radius:var(--r-pill);
+  align-items:center;justify-content:center;border:0;border-radius:var(--r-pill);background:0;
+  color:var(--ink-3);cursor:pointer}
+.xclose:hover{background:var(--surface-2);color:var(--ink)}
+.modal .box>h3{padding-right:64px}
+.rbody{padding:0 var(--s5) var(--s3)}
+
+.mibody{padding:0 var(--s5) var(--s4);overflow:auto}
+.mibody textarea{margin:0;min-height:0;flex:1 1 auto;width:100%;min-width:0}
+.mibody .swrow{border-top:none}
+.mibody .shint2{margin-top:var(--s3)}
+.funnel{display:grid;gap:10px;margin-bottom:var(--s5)}
+.fbar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;align-items:center;gap:var(--s4)}
+.fk{font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2)}
+.ftrack{height:26px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.ffill{height:100%;background:#101114;border-radius:8px}
+.fv{white-space:nowrap;justify-self:end;font:600 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.rcell{background:var(--surface-2);border-radius:var(--r-ctl);padding:var(--s3) var(--s4)}
+.rcell .k{display:block;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.rcell .v{display:block;margin-top:2px;font:600 var(--t-h2)/var(--lh-h2) 'Manrope',sans-serif;
+  font-variant-numeric:tabular-nums}
+.rwho{padding:var(--s3) var(--s5) 4px;font:500 var(--t-label)/var(--lh-label) 'Manrope',sans-serif;color:var(--ink)}
+.rhint{padding:0 var(--s5) var(--s2);font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.linkbtn{border:0;background:0;padding:0;color:#0F6BFF;cursor:pointer;
+  font:500 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif}
+.linkbtn:hover{text-decoration:underline}
+.rsent{margin:0 var(--s5) var(--s2);padding:8px 12px;border-radius:var(--r-ctl);
+  background:var(--ok-bg);color:var(--ok);font:500 var(--t-label)/var(--lh-label) 'Manrope',sans-serif}
+.modal .rto{flex:1 1 auto;min-height:46px;border:1px solid var(--line);border-radius:var(--r-ctl);
+  padding:0 var(--s4);background:var(--surface);color:var(--ink);cursor:pointer;
+  font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif}
+
+.modal .foot .btn{min-height:var(--btn-h);height:var(--btn-h);font-size:var(--t-body)}
+.modal .foot .btn.send{flex:1 1 auto}
+
+.thread{display:flex;flex-direction:column;overflow:hidden;height:calc(100vh - 108px);max-height:calc(100vh - 108px)}
+.thead{padding:var(--s4) var(--s5);border-bottom:1px solid var(--line);flex:0 0 auto}
+.secthead{padding:24px 24px 20px}
+.srow label{display:block}
+
+.lbl-line{display:flex;align-items:center;gap:10px}
+.srow label>.lbl-line{display:flex;align-items:center;gap:10px}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 auto;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-style:normal;font-weight:700;font-size:var(--t-cap);line-height:1}
+.fnl{padding:var(--s3) var(--s5)}
+
+.chip.warn{background:#FFF4D6;color:#8A5A00;border-color:#F0DCA6}
+.modal .rlist{overflow:auto;margin:var(--s3) 0;flex:0 1 auto;min-height:0}
+.modal .box.tall{min-height:0}
+.modal .box.tall>*{min-height:0}
+
+.dragy{height:18px;flex:0 0 auto;cursor:row-resize;position:relative;margin:0 var(--s5)}
+.dragy:before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:7px;
+  width:72px;height:4px;background:var(--line);border-radius:4px}
+.dragy:hover:before,.dragy.on:before{background:var(--ink-3)}
+body.dragging-y{cursor:row-resize;user-select:none}
+
+
+.modal .box.tall{height:auto;max-height:88vh}
+.modal .box.tall textarea{flex:0 0 auto;height:var(--letter-h,132px);min-height:72px;resize:none}
+.modal .box.tall .foot{flex:0 0 auto}
+
+.btn.rec{background:var(--surface);border-color:#FDD300;color:var(--ink)}
+
+.recdot{width:30px;height:30px;border-radius:999px;background:#FDD300;display:inline-flex;
+  align-items:center;justify-content:center;flex:0 0 auto;animation:dictpulse2 1.4s infinite}
+.recdot:before{content:'';width:11px;height:11px;border-radius:2px;background:#1A1A1A}
+@keyframes dictpulse2{0%,100%{box-shadow:0 0 0 0 rgba(253,211,0,.55)}50%{box-shadow:0 0 0 8px rgba(253,211,0,0)}}
+.wave{display:inline-flex;align-items:center;gap:3px;height:20px;margin:0 10px;flex:0 0 auto}
+.wave i{width:3px;border-radius:2px;background:#1A1A1A;height:6px;animation:wv .9s ease-in-out infinite;opacity:.75}
+.wave i:nth-child(2){animation-delay:.12s}.wave i:nth-child(3){animation-delay:.24s}
+.wave i:nth-child(4){animation-delay:.36s}.wave i:nth-child(5){animation-delay:.48s}
+.wave i:nth-child(6){animation-delay:.6s}.wave i:nth-child(7){animation-delay:.72s}
+@keyframes wv{0%,100%{height:6px}50%{height:18px}}
+.wave.calm i{animation-duration:1.6s;opacity:.55}
+.rectime{font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.modal .rlist .row{align-items:center}
+.modal .rlist .name{display:block}
+.modal .rlist .meta{display:block;white-space:normal;margin-top:3px}
+.chk{flex:0 0 26px;width:26px;height:26px;border-radius:8px;border:2px solid var(--line-input);
+  background:#fff;position:relative;cursor:pointer}
+.chk.on{background:var(--green,#0ABA59);border-color:var(--green,#0ABA59)}
+.chk.on:after{content:'';position:absolute;left:50%;top:50%;width:7px;height:13px;
+  border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translate(-50%,-60%) rotate(45deg)}
+.chk.on{background:var(--green,#0ABA59);border-color:var(--green,#0ABA59)}
+.chip.ok{background:#E7F8EF;color:#0B7A42;border-color:#BFE9D2}
+
+input,textarea,select{border-color:var(--line-input)}
+.fnlk{display:flex;justify-content:space-between;gap:var(--s4);font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;color:var(--ink-2);margin-bottom:6px}
+.fnlk .num{color:var(--ink);font-weight:500}
+.fnlbar{height:10px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.fnlbar i{display:block;height:100%;background:var(--green,#0ABA59);border-radius:6px}
+.secthead h2{margin:0;font:500 var(--t-h2)/var(--lh-h2) 'Manrope',sans-serif;letter-spacing:-.01em}
+.secthead .shint{margin-top:var(--s2)}
+.thead b{display:block;font:500 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif}
+.thead span{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.tbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:var(--s5);display:flex;
+  flex-direction:column;gap:var(--s3)}
+.exline{color:var(--ink);font:400 var(--t-body)/1.5 Manrope}
+.exlbl{color:var(--ink-3);font-size:var(--t-cap);display:block;margin-bottom:6px}
+.card.testbox{background:#FFFBEB;border-color:#F0D48A}
+.card.testbox .shint{color:#8A6D00}
+.card.testbox .bub.me{background:#E9F7EF;border:1px solid #BFE7CE;color:var(--ink)}
+.modal .box.mibig{max-width:730px}
+.modal .box.mibig .sub{font-size:var(--t-body);line-height:1.55;color:var(--ink-2)}
+.xdel{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink-3);font:400 20px/1 Manrope;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.xdel:hover{border-color:#E5484D;color:#E5484D}
+.xdel.small{position:static;width:32px;height:32px;font-size:19px;flex:0 0 auto}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  padding:var(--s4) var(--s5);border-top:1px solid var(--line)}
+.swrow:first-child{border-top:none}
+.swtext b{display:block;font-size:var(--t-body);font-weight:600}
+.swtext span{display:block;color:var(--ink-2);font-size:var(--t-cap);margin-top:2px}
+.sw{flex:0 0 auto;width:64px;height:36px;border-radius:999px;border:none;background:#D8DBE0;
+  position:relative;cursor:pointer;transition:background .18s}
+.sw.on{background:#16A34A}
+.sw i{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:999px;background:#fff;
+  transition:left .18s;box-shadow:0 1px 3px rgba(17,18,20,.25)}
+.sw.on i{left:31px}
+
+.swtime{display:flex;align-items:center;gap:8px;color:var(--ink-2);flex:0 0 auto;flex-wrap:nowrap}
+.swtime>span{flex:0 0 auto;white-space:nowrap}
+.swrow{flex-wrap:wrap;gap:12px}
+.swrow .swtext{min-width:0;flex:1 1 240px}
+.swtime input{width:72px;height:52px;flex:0 0 72px;border:1px solid var(--line);border-radius:var(--r-ctl);
+  padding:0 12px;font:600 var(--t-body)/1 Manrope;text-align:center;color:var(--ink)}
+.archat{display:flex;flex-direction:column;gap:var(--s3)}
+.archat .bub{max-width:88%}
+.arhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:var(--s3)}
+.arhead b{font-size:var(--t-body)}
+.chip.g{background:#E8F6EE;color:#0F7A3D}
+.bub{max-width:74%;padding:10px var(--s4);border-radius:14px;background:var(--surface-2);
+  align-self:flex-start}
+.bub.me{align-self:flex-end;background:#E9F7EF;border:1px solid #BFE7CE;color:var(--ink)}
+.bub .txt{font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;white-space:pre-line}
+.bub .at{margin-top:4px;font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3)}
+.bub.me .at{color:#8B9099}
+.bub.me .lnk{color:#8FC4FF}
+
+.autotag{display:inline-block;margin-bottom:6px;padding:3px 10px;border-radius:var(--r-pill);
+  background:#FFF8DC;color:#8A6D00;font:600 13px/1.3 Manrope,sans-serif}
+
+
+.ci .nm{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;overflow:hidden}
+.ci .nm .имякан{flex:0 0 auto}
+.ci .nm .mi,.ci .плашкистр .mi{display:inline-flex;align-items:center;padding:0 10px;height:22px;
+  border-radius:999px;font:700 12px/22px 'Manrope',sans-serif;vertical-align:middle;white-space:nowrap}
+.ci .nm .mi{margin-left:8px}
+.ci .nm .mi.авто,.ci .плашкистр .mi.авто{color:#1A56C4;background:#E8F0FE}
+.mi.онлайн{color:#5B3FBF;background:#EFEAFE}
+
+.mi.состояние{background:#fff!important;border:1.5px solid currentColor;font-weight:600}
+.mi.состояние.онлайн{color:#5B3FBF}
+.mi.состояние.безответа{color:#B02525}
+.цифра{color:#0ABA59;font-weight:800;font-size:1.08em}
+
+.mi.срочно{background:#B02525!important;color:#fff!important;border-color:#B02525!important;
+  font-weight:700!important}
+.mi.состояние.авто{color:#1A56C4}
+
+.mi.состояние.мини{color:#06705F!important;background:#DCF5F1!important;border-color:#9FE0D6}
+.mi.состояние.ответмини{color:#07682F!important;background:#DFF6E7!important;border-color:#A9E5C2}
+
+
+
+.mi.балл,.mi.балл.miсильный,.mi.балл.miсредний,.mi.балл.miслабый,
+.ci .nm .mi.балл,.ci .плашкистр .mi.балл{background:#DFF6E7!important;color:#07682F!important;border:none}
+.ci .nm .mi.мини,.ci .плашкистр .mi.мини{color:#7A5C00;background:#FFF6D6}
+.ci .nm .mi.miсильный,.ci .плашкистр .mi.miсильный{color:#08662F;background:#E7F8EF}
+.ci .nm .mi.miсредний,.ci .плашкистр .mi.miсредний{color:#8A5A00;background:#FFEFC7}
+.ci .nm .mi.miслабый,.ci .плашкистр .mi.miслабый{color:#A32020;background:#FFE2E2}
+
+.ivwslot .ивтип{color:#0A8F49;font-weight:600}
+.ivwslot.on .ивтип{color:#7BE3A8}
+
+.ивпусто{height:74px;margin-bottom:8px;border-radius:12px;
+  border:1px dashed rgba(0,0,0,.06);background:transparent}
+.mi.снимаемая{cursor:pointer}
+.mi.снимаемая:hover{filter:brightness(.94)}
+
+.ivrow .стр-плашка,.ivrow .mi,.ivrow .chip{display:inline-flex;align-items:center;
+  height:30px;padding:0 14px;border-radius:999px;margin:0;
+  font:600 14px/30px 'Manrope',sans-serif;white-space:nowrap;vertical-align:middle}
+.стр-плашка.оценка{background:#E7F8EF;color:#0A7A3D}
+.стр-плашка.перенос{background:#FFF6D6;color:#7A5C00}
+.стр-плашка.анкета{background:#FFF6D6;color:#7A5C00}
+.стр-плашка.напомнили{background:#E7F8EF;color:#0A7A3D}
+
+
+.стр-плашка.встречатип{background:#EEF3FF;color:#2A4B9B}
+
+.mi{display:inline-flex;align-items:center;padding:0 10px;height:24px;border-radius:999px;
+  font:700 12px/24px 'Manrope',sans-serif;vertical-align:middle;white-space:nowrap;
+  margin-left:8px;background:#F1F3F5;color:#5B6270}
+.mi.ответмини{background:#E7F8EF;color:#0A7A3D;border-color:#BEE9D2}
+.mi.безответа{background:#FFE9E9;color:#B02525;border-color:#F6C9C9;font-weight:600}
+.mi.авто{color:#1A56C4;background:#E8F0FE}
+.mi.мини{color:#7A5C00;background:#FFF6D6}
+.mi.miсильный{color:#08662F;background:#E7F8EF}
+.mi.miсредний{color:#8A5A00;background:#FFEFC7}
+.mi.miслабый{color:#A32020;background:#FFE2E2}
+.вложка{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.вложка::before{content:'📎';font-size:18px}
+.галки{margin-left:8px;font-size:14px;color:var(--ink-3);letter-spacing:-2px}
+.галки.прочитано{color:#0ABA59}
+.шпора-окно{max-width:860px;width:92vw;max-height:88vh;overflow-y:auto;padding:0;display:block}
+
+.шпора-окно .prof{border:0;overflow:visible;box-shadow:none;height:auto;flex:none;border-radius:0}
+.шпора-окно .prof .body{overflow:visible}
+.шпора-окно .ivnote{min-height:180px}
+
+
+.autotag.mini{background:#E8F0FE;color:#1A56C4;border-color:#C7DBFF}
+.autotag.рекрутёр{background:#E8F0FE;color:#1A56C4}
+
+
+
+
+
+.tquick{flex:0 0 auto;display:flex;gap:8px;padding:16px var(--s5) 16px;overflow-x:auto;white-space:nowrap;background:var(--surface-2);border-top:1px solid var(--line)}
+.tquick .btn{flex:0 0 auto}
+.treply{flex:0 0 auto;display:flex;align-items:flex-end;gap:var(--s3);padding:var(--s4) var(--s5);
+  border-top:1px solid var(--line);background:var(--surface-2)}
+
+.treply>.btn,.treply>button{align-self:center}
+.treply>.dict-wrap,.treply>textarea{flex:1 1 auto;min-width:0}
+
+
+
+.treply .btn{flex:0 0 auto;width:auto;min-width:0;padding:0 16px;align-self:center;min-height:52px;font-size:17px}
+
+.treply .dict-tools .dict-btn,.treply .dict-btn{width:36px!important;height:36px!important}
+.treply .dict-btn svg{width:18px;height:18px}
+
+.treply{align-items:center}
+.tquick .btn.primary{order:-1}
+
+
+.treply textarea{flex:1 1 auto;min-height:56px;height:56px;max-height:40vh;border:1px solid var(--line);
+  border-radius:var(--r-ctl);padding:10px var(--s4);background:var(--surface);
+  font:400 var(--t-body)/var(--lh-body) 'Manrope',sans-serif;resize:vertical}
+.treply textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
+.treply .btn{min-height:56px;height:56px}
+
+
+.treply .dict-wrap{flex:1 1 auto;position:relative;margin:0;display:block;min-width:0}
+.treply .dict-wrap textarea{width:100%;margin:0;padding-right:74px}
+.treply .dict-tools{right:10px;top:0;bottom:4px;justify-content:center;pointer-events:none}
+.treply .dict-btn{position:static;pointer-events:auto}
+.treply .dict-clip{display:none}
+.ci .mtime{font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;color:var(--ink-3);white-space:nowrap}
+
+
+.toast{position:fixed;left:50%;bottom: 104px;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--ok-bg);color:var(--ok);border:1px solid rgba(11,122,66,.18);
+  padding:16px 26px;border-radius:var(--r-card);
+  
+  font:500 var(--t-body)/1.3 'Manrope',sans-serif;box-shadow:4px 6px 16px rgba(17,18,20,.18);pointer-events:none;
+  transition:opacity var(--mo),transform var(--mo);z-index:900}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast{display:flex;align-items:center;gap:10px}
+.tspin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(11,122,66,.25);
+  border-top-color:var(--ok);animation:tsp .8s linear infinite;flex:0 0 auto}
+@keyframes tsp{to{transform:rotate(360deg)}}
+.tok{width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:inline-flex;
+  align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+
+
+@media(max-width:1100px){
+  body{display:block;overflow:auto}
+  .side{display:none}
+  .split{grid-template-columns:1fr}
+  .dragx{display:none}
+  .clist{position:static;max-height:none}
+}
+@media(max-width:1300px){
+  .phead{gap:var(--s4);flex-wrap:wrap}
+  .phead .acts{flex-wrap:wrap;justify-content:flex-end}   
+  .phead .acts .btn{min-width:0!important}
+}
+
+.warnbox{margin:0 0 var(--s5);padding:var(--s4) var(--s5);border-radius:var(--r-card);
+  background:#FFF4D6;border:1px solid #F0DCA6;color:#6B4E00;
+  font:400 var(--t-body)/1.5 'Manrope',sans-serif}
+
+.dup{color:#8A5A00}
+
+
+.card .sub{color:var(--ink-3);font:400 var(--t-cap)/var(--lh-cap) 'Manrope',sans-serif;
+  margin:0 0 var(--s4);padding:0 var(--s5)}
+.fn{display:flex;flex-direction:column;gap:12px;padding:0 var(--s5) var(--s5)}
+.fn .st{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr) auto;align-items:center;gap:18px}
+
+.fn .nm{font:500 20px/1.35 'Manrope',sans-serif;color:var(--ink)}
+.fn .frow{display:flex;align-items:center;gap:10px;min-width:0}
+.fn .bar{height:38px;border-radius:10px;background:linear-gradient(90deg,#0ABA59,#4ED28C);flex:0 0 auto;min-width:12px}
+.fn .bar.y{background:linear-gradient(90deg,#FDD300,#FFE873)}
+.fn .bar.g{background:linear-gradient(90deg,#101114,#3A3E46)}
+.fn .fout{font:700 22px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+#wrap .card h2{font:600 24px/1.3 'Manrope',sans-serif;color:var(--ink)}
+#wrap .card .sub,#wrap .card .shint{font:400 18px/1.5 'Manrope',sans-serif;color:var(--ink-3)}
+#wrap .card .name,#wrap .card .meta,#wrap .card .hour .name,#wrap .card .hour b{
+  font:400 18px/1.45 'Manrope',sans-serif}
+#wrap .card .name{font-weight:500;color:var(--ink)}
+#wrap .card .meta{color:var(--ink-3)}
+
+body[data-screen=home] #wrap .meta,body[data-screen=home] #wrap .sub,
+body[data-screen=home] #wrap .дподпись,body[data-screen=home] #wrap .вдоля,
+body[data-screen=home] #wrap .name,body[data-screen=home] #wrap .guests{font-size:18px}
+body[data-screen=home] #wrap .btn.sm,body[data-screen=home] #wrap .btn.ghost{font-size:18px}
+
+body[data-screen=home] #wrap .chip,body[data-screen=home] #wrap .ddval,
+body[data-screen=home] #wrap .mi{font-size:18px}
+body[data-screen=home] #wrap .mi{height:30px;padding:0 14px}
+
+.путь{display:flex;align-items:center;gap:5px;margin-top:8px;flex-wrap:wrap}
+.путь-шаг{width:26px;height:7px;border-radius:999px;background:#E2E5E9;flex:0 0 auto}
+.путь.крупный .путь-шаг{width:34px;height:9px}
+.путь-подпись{margin-left:8px;font:400 15px/1.3 'Manrope',sans-serif;color:var(--ink-2)}
+.путь-цель{color:var(--ink-3)}
+
+.ивсчёт{color:#0ABA59;font-weight:700}
+
+.mi.состояние.отказ{color:#3A3F47}
+
+.sc.позвали{opacity:.55}
+
+
+.mi.формат{background:#EAF1F8;color:#3C5A78}
+.mi.формат.групп{background:#FFF6DA;color:#6B5300}
+
+.путь-шаг{cursor:pointer;position:relative;transition:transform .12s ease,filter .12s ease}
+.путь-шаг:hover{transform:translateY(-2px);filter:brightness(1.06)}
+
+.путь-шаг:hover::after{content:attr(data-шаг);position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);background:#fff;color:#14161a;padding:10px 14px;border-radius:12px;
+  border:1px solid #E6E8EC;font:500 16px/1.3 'Manrope',sans-serif;white-space:nowrap;z-index:60;
+  pointer-events:none;box-shadow:0 10px 28px rgba(16,17,20,.16)}
+.путь-шаг:hover::before{content:'';position:absolute;bottom:calc(100% + 3px);left:50%;
+  transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff;z-index:61;
+  filter:drop-shadow(0 2px 1px rgba(16,17,20,.10))}
+.путь.крупный .путь-подпись{font-size:17px}
+
+.сравн-колонки{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;
+  padding:0 var(--s5) var(--s5)}
+.сравн-колонка{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--surface)}
+.сравн-имя{font:600 19px/1.3 'Manrope',sans-serif;margin-bottom:14px;color:var(--ink)}
+.сравн-строка{display:grid;grid-template-columns:minmax(0,1fr) 90px 60px;gap:12px;align-items:center;
+  padding:8px 0;font:400 17px/1.4 'Manrope',sans-serif;color:var(--ink-2)}
+.сравн-строка b{text-align:right;color:var(--ink);font:600 19px/1 'Manrope',sans-serif;
+  font-variant-numeric:tabular-nums}
+.сравн-бар{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.сравн-бар i{display:block;height:100%;background:#0ABA59;border-radius:999px}
+
+
+.вним-список{padding-right:4px}
+.вним-список .row{padding:16px var(--s5);gap:16px;border-top:1px solid var(--line)}
+#wrap .вним-список .row .name{font:500 19px/1.4 'Manrope',sans-serif}
+#wrap .вним-список .row .meta{font:400 17px/1.4 'Manrope',sans-serif}
+.вним-список .row .meta{font:400 17px/1.4 'Manrope',sans-serif;margin-top:4px}
+.вним-список .row .chip{font-size:16px;height:32px;padding:0 14px}
+#wrap .home2 .hour{padding:14px var(--s5);gap:16px}
+#wrap .home2 .hour b{font:600 19px/1.3 'Manrope',sans-serif}
+#wrap .home2 .hour .name{font:500 19px/1.4 'Manrope',sans-serif}
+#wrap .home2 .hour .meta{font:400 17px/1.45 'Manrope',sans-serif}
+
+.дела-сетка{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;
+  padding:16px var(--s5) var(--s5)}
+.дело{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left;
+  padding:20px 22px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);
+  cursor:pointer;min-height:118px}
+.дело:hover{border-color:var(--ink-3)}
+.дчисло{font:600 34px/1 'Manrope',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.дподпись{font:400 18px/1.4 'Manrope',sans-serif;color:var(--ink-3);white-space:normal}
+
+.воронка-лента{display:flex;flex-direction:column;gap:8px;padding:4px var(--s5) var(--s5)}
+.вшаг{display:grid;grid-template-columns:minmax(180px,250px) minmax(80px,1fr) 130px 90px;
+  gap:16px;align-items:center;width:100%;padding:14px 18px;border:1px solid var(--line);
+  border-radius:16px;background:var(--surface);text-align:left;cursor:pointer}
+.вшаг:hover{border-color:var(--ink-3)}
+
+.вимя{font:500 20px/1.4 'Manrope',sans-serif;color:var(--ink)}
+.вбар{height:14px;border-radius:999px;background:var(--surface-2);overflow:hidden;min-width:60px}
+.вбар i{display:block;height:100%;border-radius:999px}
+.вчисло{font:600 34px/1 'Manrope',sans-serif;color:var(--ink);text-align:right;
+  font-variant-numeric:tabular-nums}
+.вдоля{font:400 20px/1.3 'Manrope',sans-serif;color:var(--ink-3);text-align:right}
+@media(max-width:900px){.вшаг{grid-template-columns:1fr auto}.вбар{grid-column:1/-1}}
+
+
+.потеря{color:#B02525;font-weight:700}
+.потеря-строка b.потеря{color:#B02525;font-size:22px;font-variant-numeric:tabular-nums}
+.потеря-слово{color:#B02525;font-size:15px;margin-left:4px}
+.потеря-строка i{display:block;color:var(--ink-3);font-style:normal;font-size:15px;margin:2px 0 0}
+.потеря-строка{display:grid;grid-template-columns:minmax(0,1fr) 190px 130px;gap:18px;
+  align-items:center;padding:12px 0;border-top:1px solid var(--line);
+  font:400 18px/1.4 'Manrope',sans-serif;color:var(--ink-2)}
+.потеря-строка .пшаг{min-width:0}
+.потеря-строка .пцифры{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.потеря-строка .пцифры b{color:var(--ink);font:700 22px/1 'Manrope',sans-serif}
+.потеря-строка .пущли{text-align:right;white-space:nowrap;color:#B02525;
+  font:700 20px/1 'Manrope',sans-serif;font-variant-numeric:tabular-nums}
+.потеря-строка .пущли i{font-style:normal;font-weight:400;font-size:15px;color:#C46A6A;margin-left:6px}
+.безпотерь{color:var(--ink-3);font:400 16px/1 'Manrope',sans-serif}
+.стрелка{color:var(--ink-3);font-weight:400;margin:0 4px}
+@media(max-width:900px){.потеря-строка{grid-template-columns:1fr auto}
+  .потеря-строка .пущли{grid-column:2}}
+.потеря-строка b{color:var(--ink);font-weight:700}
+.потеря-строка i{color:var(--ink-3);font-style:normal;font-size:15px;margin-left:6px}
+.fn .cv{text-align:right;color:var(--ink-3);font:400 15px/1.3 'Manrope',sans-serif;
+  white-space:nowrap;justify-self:end}
+.fn .cv b{display:inline-block;margin-left:6px;color:var(--ink);font:600 19px/1 'Manrope',sans-serif;
+  font-variant-numeric:tabular-nums}
+.fn .cv b{color:var(--ink)}
+.loss{display:flex;align-items:center;gap:16px;padding:14px var(--s5);border-bottom:1px solid var(--line)}
+.loss:last-child{border-bottom:0;padding-bottom:var(--s5)}
+.lbig{font:600 var(--t-h2)/1 'Manrope',sans-serif;min-width:92px;font-variant-numeric:tabular-nums}   
+.lbig.red{color:#C0392B}
+.lhint{color:var(--ink-3);font:400 var(--t-cap)/1.4 'Manrope',sans-serif;margin-top:2px}
+@media(max-width:700px){.fn .st{grid-template-columns:1fr;gap:6px}.fn .cv{text-align:left}}
+
+
+.ivhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:var(--s5) var(--s5) var(--s4)}
+.ivname h2{font:600 var(--t-h2)/1.25 'Manrope',sans-serif;margin:0}
+.ivname .role{color:var(--ink-3);font:400 var(--t-cap)/1.4 'Manrope',sans-serif;margin-top:4px}
+.chip.ivscore{flex:0 0 auto;white-space:nowrap;align-self:center}
+
+
+.loss{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(180px,270px);align-items:center;gap:18px;
+  padding:16px var(--s5);border-bottom:1px solid var(--line)}
+.lmain{min-width:0}
+.lgoal{text-align:right}
+.gnum{display:block;font:600 20px/1.15 'Manrope',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.gnum.dim{color:var(--ink-3)}
+.gnum.ok{color:#16A34A}
+
+.card.acc{padding:0;overflow:hidden}
+
+.card.acc,.acchead{scroll-margin-top:140px}
+.acchead{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);width:100%;
+  padding:var(--s4) var(--s5);background:0;border:0;cursor:pointer;text-align:left;color:var(--ink);
+  font:600 var(--t-h3)/var(--lh-h3) 'Manrope',sans-serif}
+
+.створзнач{margin-left:10px;color:var(--ink-2);font-weight:400}
+.створзнач::before{content:'· '}
+
+
+#wrap .card.acc{margin-bottom:14px}
+#wrap .card.acc.on{margin-bottom:var(--s5)}
+.acchead:hover{background:var(--surface-2)}
+.acchead .accarr{flex:0 0 auto;transition:transform var(--mo,.18s);color:var(--ink-3)}
+.card.acc.on .acchead .accarr{transform:rotate(90deg)}
+.accbody{display:none;border-top:1px solid var(--line);padding-top:var(--s4)}
+
+.card.acc.воронка{overflow:visible}
+.card.acc.воронка .accbody{overflow:visible}
+.card.acc.on .accbody{display:block}
+.accbody .card{border:0;box-shadow:none;background:0;margin:0}
+.accbody h2{padding-left:var(--s5);padding-right:var(--s5)}
+.kpi .go{color:#16A34A;display:flex;align-items:center;gap:5px}
+.kpi .goarr{flex:0 0 auto}
+.ghint{display:block;margin-top:4px;color:var(--ink-3);font:400 var(--t-cap)/1.4 'Manrope',sans-serif}
+@media(max-width:900px){.loss{grid-template-columns:76px minmax(0,1fr);}.lgoal{grid-column:1/-1;text-align:left}}
+
+.vpick{display:flex;flex-wrap:wrap;gap:10px;padding:0 var(--s5) var(--s5)}
+.vpick .btn{max-width:100%;white-space:normal;text-align:left}
+
+.lhead{display:grid;grid-template-columns:92px minmax(0,1fr) minmax(180px,270px);gap:18px;
+  padding:0 var(--s5) 10px;color:var(--ink-3);font:500 var(--t-cap)/1.3 'Manrope',sans-serif}
+.lhead span:first-child{grid-column:1/3}
+.lhead .lhgoal{text-align:right}
+.vpick2{display:flex;gap:12px;padding:0 var(--s5) var(--s5);flex-wrap:wrap}
+.vpick2 .btn{flex:1 1 220px}
+@media(max-width:900px){.lhead{display:none}}
+
+
+.dict-live{display:none!important}
+
+
+*,*::before,*::after{min-width:0}
+.card,.row,.gr,.kpi,.srow,.arv,.q,.swrow,.fcell,.body,.top,.facts{min-width:0}
+.t,.s,.name,.meta,.sub,.cap,.k,.v,.role,.txt,.shint,.shint2,label,h1,h2,h3,p,li{
+  overflow-wrap:anywhere;word-break:normal;hyphens:manual}
+textarea,input,select,.btn,.cta{max-width:100%}
+.badge,.chip,.tag{flex:0 0 auto;white-space:nowrap}
+img,svg,video{max-width:100%}
+
+
+#login{position:fixed;inset:0;z-index:2000;background:var(--canvas);display:flex;
+  align-items:center;justify-content:center;padding:var(--s6)}
+#login .box{width:100%;max-width:520px;background:var(--surface);border-radius:var(--r-card);
+  box-shadow:var(--shadow);padding:var(--s10) var(--s8);text-align:center}
+#login .logo{width:76px;height:76px;margin:0 auto var(--s5)}
+#login .logo svg{width:76px;height:76px;display:block}
+#login h1{margin:0 0 var(--s2);font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:600;color:var(--ink)}
+#login p{margin:0 0 var(--s6);font-size:var(--t-body);line-height:var(--lh-body);color:var(--ink-2)}
+#login input{width:100%;height:var(--btn-h);border:2px solid var(--line-input);border-radius:var(--r-ctl);
+  background:var(--surface);color:var(--ink);font:600 30px/1 Manrope,sans-serif;text-align:center;
+  letter-spacing:.34em;text-indent:.34em;padding:0 var(--s4);outline:none}
+#login input:focus{border-color:var(--focus)}
+#login button{width:100%;height:var(--btn-h);margin-top:var(--s4);border:0;border-radius:var(--r-ctl);
+  background:var(--brand);color:var(--brand-ink);font:600 var(--t-body)/1 Manrope,sans-serif;cursor:pointer}
+#login button:disabled{opacity:.6;cursor:wait}
+#login .err{margin-top:var(--s4);min-height:24px;color:var(--danger);
+  font-size:var(--t-cap);line-height:var(--lh-cap)}
+#login .hint{margin-top:var(--s5);color:var(--ink-3);font-size:var(--t-cap);line-height:var(--lh-cap)}
+
+#who{display:flex;align-items:center;gap:10px;height:var(--btn-h,52px);padding:0 14px;
+  border:1px solid var(--line);border-radius:var(--r-ctl);background:var(--surface);color:var(--ink)}
+#who .av{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--brand);
+  color:var(--brand-ink);display:grid;place-items:center;font:600 14px/1 Manrope,sans-serif}
+#who .nm{min-width:0;overflow:hidden}
+#who .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font:600 var(--t-body)/1.2 Manrope,sans-serif}
+#who .out{background:none;border:0;color:var(--ink-2);cursor:pointer;padding:0;
+  width:36px;height:36px;display:grid;place-items:center;border-radius:10px}
+#who .out svg{width:20px;height:20px}
+#who .out:hover{background:var(--surface-2);color:var(--ink)}
+
+
+.modal .box{padding:var(--s6);box-sizing:border-box}
+.modal .box.form{width:min(560px,100%)}
+.modal .box>*{max-width:100%}
+.modal .box input,.modal .box textarea,.modal .box select{box-sizing:border-box;width:100%}
+
+.modal .box>textarea,.modal .box .dict-wrap{margin-left:0;margin-right:0}
+.modal .box .dict-wrap{width:100%}
+.modal .box>h3{margin:0 0 var(--s2)}
+.modal .box>.sub{margin:0 0 var(--s4)}
+.modal .box>.foot{margin-top:var(--s5)}
+
+
+.btn.hired{height:44px;padding:0 14px;font-size:var(--t-cap);white-space:nowrap}
+.btn.hired.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
+
+.ivhead{display:flex;align-items:center;gap:14px;padding:20px 22px 12px}
+.ivphoto{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover;background:#F1F3F5;
+  color:#8A9099;display:grid;place-items:center;font:600 20px/1 Manrope,sans-serif;
+  border:1px solid var(--line)}
+.ivverdict{margin:0 22px 12px;color:var(--ink-2);font-size:var(--t-body);line-height:var(--lh-body)}
+.ivplan{margin:0 0 12px}
+.ivplan h2{margin:0 0 6px}
+.ivstep{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:14px 22px;
+  border-top:1px solid var(--line)}
+.ivstep .t{font:600 var(--t-label)/var(--lh-label) Manrope,sans-serif}
+.ivstep .t span{display:block;color:var(--ink-3);font-weight:400;font-size:var(--t-cap)}
+.ivstep .o{color:var(--ink-2);font-size:var(--t-body);line-height:var(--lh-body)}
+.ivnote{width:calc(100% - 44px);margin:0 22px 14px;min-height:260px;border:2px solid var(--line-input);
+  border-radius:var(--r-ctl);padding:16px;font:400 var(--t-body)/var(--lh-body) Manrope,sans-serif;resize:vertical}
+.ivnote:focus{border-color:var(--focus);outline:none}
+.ivdecide{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 22px 20px}
+.btn.dec{height:var(--btn-h);padding:0 22px;border:2px solid var(--line);background:var(--surface);
+  color:var(--ink-2);font-weight:600}
+.btn.dec.take.on{background:var(--green,#0ABA59);border-color:#0ABA59;color:#fff}
+.btn.dec.think.on{background:var(--warn-bg);border-color:#E9C94F;color:var(--warn)}
+.btn.dec.reject.on{background:var(--danger-bg);border-color:#E7A9A3;color:var(--danger)}
+
+.modepick{display:flex;gap:10px;margin:0 0 var(--s4)}
+.btn.mode{height:var(--btn-h);padding:0 20px;border:2px solid var(--line);background:var(--surface);
+  color:var(--ink-2);font-weight:600}
+.btn.mode.on{background:#0ABA59;border-color:#0ABA59;color:#fff}
+
+.perbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:2px solid var(--line);
+  border-radius:var(--r-pill);background:var(--surface);color:var(--ink);cursor:pointer;
+  font:600 var(--t-cap)/1 Manrope,sans-serif}
+.perbtn:hover{border-color:var(--ink-3)}
+.percal{position:fixed;z-index:900;display:flex;gap:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 24px 64px rgba(17,18,20,.18);overflow:hidden}
+.percols{display:flex;flex-direction:column;padding:12px;border-right:1px solid var(--line);min-width:190px;gap:4px}
+.perpreset{height:40px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--ink);
+  text-align:left;cursor:pointer;font:400 var(--t-cap)/1 Manrope,sans-serif}
+.perpreset:hover{background:var(--surface-2)}
+.perpreset.on{background:var(--ink);color:#fff;font-weight:600}
+.percalbody{padding:18px 20px 16px;width:372px}
+.percalhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.permonth{font:700 20px/1 Manrope,sans-serif;letter-spacing:-.01em;text-transform:capitalize}
+.perarrow{width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--ink-2);
+  font-size:22px;line-height:1;cursor:pointer}
+.perarrow:hover{background:var(--surface-2);color:var(--ink)}
+.percalgrid{display:grid;grid-template-columns:repeat(7,44px);gap:4px 2px}
+.perdow{display:grid;place-items:center;height:30px;color:var(--ink-3);font:600 13px/1 Manrope,sans-serif;
+  text-transform:uppercase;letter-spacing:.05em}
+.perday{height:44px;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;
+  font:500 17px/1 Manrope,sans-serif;position:relative;transition:background var(--mo),color var(--mo)}
+.perday:hover{background:var(--surface-2)}
+
+.perday.today{box-shadow:inset 0 0 0 2px var(--green,#0ABA59);font-weight:700}
+.perday.mid{background:#E6F7EE;color:#087A3C;border-radius:0}
+.perday.on{background:var(--green,#0ABA59);color:#fff;font-weight:700}
+.perday.on.start{border-radius:999px 0 0 999px}
+.perday.on.end{border-radius:0 999px 999px 0}
+.perday.on.solo{border-radius:999px}
+.perday.empty{pointer-events:none;height:44px}
+.percalgrid{align-items:center}
+.perday.out{color:var(--ink-3);opacity:.45}
+.percalfoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;flex-wrap:wrap;
+  padding-top:12px;border-top:1px solid var(--line)}
+.percalfoot .btn{height:48px;padding:0 22px;white-space:nowrap}
+.percalfoot .meta{font:500 15px/1.3 Manrope,sans-serif;color:var(--ink-2)}
+.percalfoot .meta{min-width:0;flex:1 1 150px;white-space:normal}
+
+.modal .box.person{width:min(600px,100%)}
+
+.modal .box.person .pbody{overflow:auto;flex:1 1 auto;min-height:0;padding-right:2px}
+
+.modal .box.person .xclose{position:absolute;right:12px;top:12px;z-index:30;color:var(--ink)}
+
+
+.modal .box.person .человекшапка{padding-right:112px}
+
+.modal .box.person .тредоценки{margin-right:44px}
+.modal .box.person .человекшапка .тредоценки{flex-wrap:wrap;justify-content:flex-end}
+.modal .box.person .xclose:hover{background:rgba(17,18,20,.06)}
+
+.facts .клик{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.facts .клик:hover{color:var(--green,#0ABA59)}
+.modal .box.person .foot{flex:0 0 auto;flex-wrap:wrap}
+.phead{display:flex;align-items:center;gap:var(--s4);margin:0 0 var(--s5);padding-right:52px;text-align:left}
+
+
+img.ava,img.av,img.pava{border-radius:50%}
+
+.callvacblock>.row{min-height:78px;padding-top:6px;padding-bottom:6px}
+.вакстрока{min-height:78px;padding-top:6px;padding-bottom:6px}
+
+.callrow .ava,.callvacbody .ava{width:44px;height:44px;flex:0 0 44px;border-radius:50%;
+  object-fit:cover;background:#1A1A1A;color:#fff;display:inline-flex;align-items:center;
+  justify-content:center;font:500 var(--t-cap)/1 Manrope,sans-serif;overflow:hidden}
+img.av,#who img.av,img.ava,img.pava,.row img.ava,.phead2 img.ava,.ci img.ava{
+  object-fit:cover;object-position:center;display:block;padding:0;background:transparent}
+
+img.pava{object-fit:cover}
+.photorow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.pava{width:64px;height:64px;flex:0 0 64px;border-radius:50%;background:var(--ink);color:var(--brand);
+  display:grid;place-items:center;font:600 22px/1 Manrope,sans-serif}
+.pname{min-width:0;flex:1;text-align:left}
+.pname b{display:block;font-size:var(--t-h2);line-height:var(--lh-h2);font-weight:600;color:var(--ink)}
+.pname span{display:block;margin-top:4px;color:var(--ink-2);font-size:var(--t-cap);line-height:var(--lh-cap)}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:end}
+.pgrid>.flab{margin-top:var(--s4);display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.pgrid>.flab input{margin:0}
+.chipn{opacity:.62;margin-left:4px}
+
+.chipbtn{height:44px;padding:0 16px;border:2px solid var(--line);border-radius:var(--r-pill);
+  background:var(--surface);color:var(--ink);font:600 var(--t-cap)/1 Manrope,sans-serif;cursor:pointer}
+.chipbtn:hover{border-color:var(--ink-3)}
+.chipbtn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.flab{display:block;margin:var(--s4) 0 6px;color:var(--ink-2);font-size:var(--t-cap);line-height:var(--lh-cap)}
+.modal .box .flab:first-of-type{margin-top:var(--s5)}
+.modal .box input:not([type=checkbox]):not([type=radio]),
+.modal .box input[type=text],.modal .box input[type=tel]{height:var(--btn-h);border:2px solid var(--line-input);
+  border-radius:var(--r-ctl);background:var(--surface);color:var(--ink);padding:0 14px;
+  font:400 var(--t-body)/1 Manrope,sans-serif;outline:none}
+.modal .box input:focus{border-color:var(--focus)}
+.pinrow{display:flex;gap:10px;align-items:center}
+.pinrow input{flex:1}
+.pinrow .btn{height:var(--btn-h);flex:0 0 auto}
+.modal .box .foot{display:flex;gap:10px;flex-wrap:wrap}
+.modal .box .foot .btn{height:var(--btn-h)}
+.chip.pin{cursor:pointer}
+.chip.pin:hover{background:var(--ok-bg);color:var(--ok)}
+
+
+.kpis3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.bigkpi{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;
+  text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color var(--mo)}
+.bigkpi:hover{border-color:var(--ink-3)}
+.bigkpi .n{font:800 46px/1 Manrope,sans-serif;letter-spacing:-.02em}
+.bigkpi .k{color:var(--ink-3);font:400 var(--t-body)/1.35 Manrope,sans-serif}
+
+.bigkpi.dark{background:#0ABA59;border-color:#0ABA59;color:#fff}
+.bigkpi.dark .k{color:#E4F7EC}
+.bigkpi.warn{background:#FFF8DC;border-color:#F0E2A8}
+.home2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px;align-items:stretch}
+.home2>.card{display:flex;flex-direction:column}
+.home2>.card{margin:0}
+.hour{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:start;
+  padding:14px var(--s5);border-bottom:1px solid var(--line)}
+.hour:last-of-type{border-bottom:0}
+.hour b{font:800 20px/1.4 Manrope,sans-serif}
+.hour.free{color:var(--ink-3)}
+.hour .name{font:600 var(--t-body)/1.3 Manrope,sans-serif}
+.act{display:grid;grid-template-columns:74px minmax(0,1fr);gap:14px;align-items:center;width:calc(100% - 2*var(--s5));
+  margin:0 var(--s5) 12px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff;
+  text-align:left;cursor:pointer;transition:border-color var(--mo)}
+.act:hover{border-color:var(--ink-3)}
+.act.hot{border-color:var(--brand);background:#FFFDF0}
+.act .n{font:800 34px/1 Manrope,sans-serif}
+.act .t{display:block;font:600 var(--t-body)/1.3 Manrope,sans-serif}
+.act .s{display:block;margin-top:3px;color:var(--ink-3);font:400 var(--t-cap)/1.35 Manrope,sans-serif}
+@media(max-width:1100px){.kpis3,.home2{grid-template-columns:1fr}}
+
+
+.ivgroup{margin-bottom:16px;overflow:hidden}
+
+.ivvac{display:flex;align-items:center;gap:12px;padding:16px var(--s5);background:#E9F9F1;
+  border-bottom:1px solid #BCE9D2;color:var(--ink);border-radius:var(--r-card) var(--r-card) 0 0}
+.ivvac b{font:800 21px/1.25 Manrope,sans-serif;color:#16181D;min-width:0}
+.ivvac .c{margin-left:auto;background:#fff;border:1px solid #BCE9D2;color:#087A3C;
+  border-radius:var(--r-pill);padding:6px 12px;font:600 var(--t-cap)/1 Manrope,sans-serif;white-space:nowrap}
+
+.ivrow{display:flex;gap:14px;align-items:center;flex-wrap:nowrap;
+  padding:15px var(--s5);border-bottom:1px solid var(--line);cursor:pointer;transition:background var(--mo)}
+.ivrow>.tm{flex:0 0 76px}
+.ivrow>.ava{flex:0 0 46px}
+.ivrow>.nm{flex:1 1 auto;min-width:0;overflow:hidden}
+.ivrow>.chip{flex:0 0 auto}
+.ivrow:last-child{border-bottom:0}
+.ivrow:hover{background:var(--surface-2)}
+
+.anketarow .ava,.ivrow .ava{width:46px;height:46px;flex:0 0 46px;border-radius:50%;object-fit:cover;
+  background:#1A1A1A;color:#fff;display:grid;place-items:center;
+  font:600 15px/1 Manrope,sans-serif;overflow:hidden}
+
+.anketarow img.ava,.ivrow img.ava,.row img.ava,.ci img.ava,.callrow img.ava{background:#E9EBEF}
+
+.вактекст{padding:0 var(--s5) var(--s5);max-height:68vh;overflow:auto;color:var(--ink)}
+.вактекст h4{margin:26px 0 10px;font:700 21px/1.3 Manrope,sans-serif;color:var(--ink)}
+.вактекст h4:first-child{margin-top:4px}
+.вактекст p{margin:0 0 12px;font:400 18px/1.6 Manrope,sans-serif;color:var(--ink)}
+.вактекст ul{margin:0 0 16px;padding:0;list-style:none}
+.вактекст li{position:relative;padding-left:22px;margin-bottom:9px;
+  font:400 18px/1.6 Manrope,sans-serif;color:var(--ink)}
+.вактекст li:before{content:'';position:absolute;left:4px;top:11px;width:7px;height:7px;
+  border-radius:50%;background:#0ABA59}
+.ivrow .tm{font:800 19px/1 Manrope,sans-serif}
+.ivrow .nm{font:600 19px/1.3 Manrope,sans-serif}
+
+
+.ivday{display:flex;align-items:center;justify-content:space-between;gap:16px;
+  margin:var(--s10) 0 var(--s4);padding:0 var(--s2)}
+.ivday .btn{margin:6px 0}
+.ivday:first-of-type{margin-top:var(--s4)}
+.ivday h2{padding:0;flex:1 1 auto}
+
+
+.dd{position:relative;display:inline-flex}
+.ddbtn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:0 18px;
+  border:2px solid var(--line);border-radius:var(--r-pill);background:#fff;cursor:pointer;
+  font:600 var(--t-cap)/1 Manrope,sans-serif;color:var(--ink);max-width:360px}
+.ddbtn:hover{border-color:var(--ink-3)}
+.ddval{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;flex:1 1 auto}
+
+.ddbtn svg{flex:0 0 auto;margin-left:auto}
+
+.ddpop{position:fixed;z-index:950;background:var(--surface);border:1px solid var(--line);
+  border-radius:18px;box-shadow:0 18px 48px rgba(17,18,20,.16),0 2px 8px rgba(17,18,20,.06);
+  padding:10px;max-height:min(72vh,560px);overflow:auto;
+  
+  min-width:460px;max-width:min(760px,94vw);resize:both;
+  animation:ддпоявление .14s cubic-bezier(.2,.8,.2,1) both}
+@media(max-width:760px){.ddpop{min-width:min(94vw,460px)}}
+@keyframes ддпоявление{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+.ddsearch{width:100%;height:48px;border:2px solid var(--line-input,var(--line));border-radius:14px;
+  padding:0 14px;font:400 var(--t-body)/1 Manrope,sans-serif;margin-bottom:10px;background:var(--surface-2)}
+.ddsearch:focus{outline:none;border-color:#0ABA59;background:var(--surface)}
+.dditem:hover{background:var(--surface-2)}
+
+.dditem.on{background:transparent;color:var(--ink);font-weight:700}
+
+.dditem.on>span:first-child:after{content:' ✓';color:#0ABA59;font-weight:700}
+.ddlist{display:flex;flex-direction:column;gap:2px}
+.dditem{min-height:52px;padding:13px 14px;border:0;border-radius:14px;background:none;text-align:left;
+  cursor:pointer;font:500 var(--t-body)/1.3 Manrope,sans-serif;color:var(--ink)}
+.dditem:hover{background:var(--surface-2)}
+
+.dditem.on{background:transparent;color:var(--ink);font-weight:700}
+.ddempty{padding:14px;color:var(--ink-3);font:400 var(--t-cap)/1.3 Manrope,sans-serif}
+.percal.одинокий{display:block}
+
+
+.kpi.warm{background:#FFF8DC;border-color:#F0E2A8}
+.kpi.warm .v{color:#8A6D00}
+.kpi.ok{background:#E9F9F1;border-color:#BCE9D2}
+.kpi.ok .v{color:#087A3C}
+.kpi.mute{background:var(--surface-2)}
+.kpi.mute .v{color:var(--ink-2)}
+
+
+#w .dd + *, .callrow{}
+
+
+
+
+.btn.sm.phone{background:none;border:0;color:var(--ink);font-weight:600;padding:0 4px;
+  min-width:0;justify-content:flex-end;text-decoration:none;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+.btn.sm.phone:hover{color:var(--green,#0ABA59);background:none}
+.callrow.done{background:#FBFCFD}
+.callrow.done .nm,.callrow.done .meta{color:var(--ink-3)}
+
+
+.callvacrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:100%;text-align:left;
+  padding:14px var(--s5);background:#F3FBF6;border:0;border-top:1px solid #DCEFE4;cursor:pointer}
+.callvacrow:hover{background:#EAF7F0}
+.callvacrow .cvname{font:600 var(--t-body)/1.3 Manrope,sans-serif;color:var(--ink)}
+
+select.sel{font:500 17px/1.2 Manrope;padding:10px 14px;border:1px solid var(--line-input);
+  border-radius:12px;background:#fff;color:var(--ink);max-width:260px}
+select.sel.sm{font-size:16px;padding:8px 12px}
+
+.callvacblock{border-bottom:1px solid var(--line)}
+.callvacblock:last-child{border-bottom:0}
+.callvactitle{display:flex;align-items:center;gap:12px;background:none;border:0;cursor:pointer;
+  padding:0;text-align:left;font:600 20px/1.3 Manrope;color:var(--ink);flex:1;min-width:0}
+.callvactitle .arr{font-size:15px;color:var(--ink-3);width:14px;flex:0 0 14px}
+.callvactitle b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.callsel{display:flex;align-items:center;gap:8px}
+.callsel .meta{white-space:nowrap}
+.callvacbody{background:#fff}
+.callvac{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px var(--s5) 14px;
+  background:#E9F9F1;border-top:1px solid #BCE9D2;border-bottom:1px solid #BCE9D2}
+.callvac:first-child{border-top:0}
+.callvac b{font:800 21px/1.25 Manrope,sans-serif;color:#16181D;margin-right:4px}
+.callvacown{display:flex;align-items:center;gap:10px;margin-left:auto}
+
+
+.callfoot{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.callrow.skipped{opacity:.55}
+.callrow.skipped .callnote{display:none}
+
+.callteam{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;
+  padding:0 var(--s5) var(--s5)}
+.callteamcard{display:flex;flex-direction:column;gap:6px;text-align:left;cursor:pointer;
+  padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.callteamcard.on{border-color:#0ABA59;background:#E9F9F1}
+
+
+
+.callchip{display:inline-flex;align-items:center;justify-content:center;height:60px;
+  padding:0 20px;border-radius:var(--r-ctl);flex:0 0 auto;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
+  font:500 19px/1 Manrope,sans-serif;white-space:nowrap}
+.callchip:hover{background:#EDEFF2}
+.callchip.on{border-color:#BCE9D2;background:#E9F9F1;color:#087A3C}
+.callteamcard b{font:700 var(--t-label)/var(--lh-label) Manrope,sans-serif;color:var(--ink)}
+.callteamcard .num{font:800 24px/1 Manrope,sans-serif;color:var(--ink)}
+.callteamcard .meta{font:400 var(--t-cap)/1.2 Manrope,sans-serif;color:var(--ink-2)}
+
+.ddpop .dditem{min-height:52px;font-size:17px}
+
+
+
+.dditem.on{background:transparent;color:var(--ink);font-weight:700}
+
+.ddbtn.выбрана{border-color:#BCE9D2;background:#E9F9F1;color:#087A3C}
+
+
+.whoami{display:inline-block;background:#E9F9F1;color:#087A3C;border-radius:var(--r-pill);
+  padding:5px 12px;font:700 var(--t-cap)/1 Manrope,sans-serif}
+.btn.soft{background:#E9F9F1;border:1px solid #BCE9D2;color:#087A3C}
+.btn.soft:hover{background:#DDF5E8}
+
+.teamgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:stretch}
+.teamgrid>*{height:100%}
+
+
+.card.testbox{background:#F1FBF5;border-color:#BCE9D2}
+
+.card.testbox textarea{min-height:84px!important;height:84px!important;resize:vertical}
+.card.testbox h2{color:#087A3C}
+
+
+.chip.warm{background:#FFF8DC;color:#8A6D00}
+.chip.grey{background:var(--surface-2);color:var(--ink-2)}
+
+
+.peoplegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px;align-items:stretch}
+.pcard{display:flex;flex-direction:column;gap:18px;height:100%;text-align:left;cursor:pointer;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:22px var(--s5);transition:border-color var(--mo),box-shadow var(--mo)}
+.pcard:hover{border-color:#CFD3DA;box-shadow:0 6px 20px rgba(17,18,20,.06)}
+.phead2{display:flex;align-items:center;gap:14px}
+
+.phead2 .ava{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:var(--ink);
+  color:var(--brand);display:grid;place-items:center;font:700 19px/1 Manrope,sans-serif}
+.pn{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pn b{font:700 var(--t-label)/var(--lh-label) Manrope,sans-serif;color:var(--ink)}
+.pnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pnum{display:flex;flex-direction:column;gap:6px;padding:14px 12px;border-radius:12px;
+  background:var(--surface-2);min-width:0}
+.pnum b{font:800 26px/1 Manrope,sans-serif;color:var(--ink)}
+.pnum span{font:400 var(--t-cap)/1.25 Manrope,sans-serif;color:var(--ink-2)}
+.pnum.warm{background:#FFF8DC}
+.pnum.warm b{color:#8A6D00}
+.pnum.ok{background:#E9F9F1}
+.pnum.ok b{color:#087A3C}
+
+.callperson{border-top:1px solid var(--line)}
+.callperson:first-of-type{border-top:0}
+.callpersonhead{display:flex;align-items:center;gap:12px;width:100%;padding:16px var(--s5);
+  background:none;border:0;cursor:pointer;text-align:left}
+.callpersonhead:hover{background:var(--surface-2)}
+.cpname{font:700 var(--t-label)/var(--lh-label) Manrope,sans-serif;color:var(--ink)}
+.cpmore{margin-left:auto;font:400 var(--t-cap)/1.2 Manrope,sans-serif;color:var(--ink-3)}
+.callpersonbody .row{padding-left:var(--s5);padding-right:var(--s5)}
+.cpmark{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;
+  place-items:center;font:700 15px/1 Manrope,sans-serif;color:transparent}
+.cpmark.on{background:#0ABA59;border-color:#0ABA59;color:#fff}
+
+
+.asslist{display:flex;flex-direction:column;overflow:auto}
+.assrow{display:flex;align-items:center;gap:14px;min-height:56px;padding:10px 0;cursor:pointer;
+  border-bottom:1px solid var(--line);font:500 var(--t-body)/1.3 Manrope,sans-serif}
+.assrow:last-child{border-bottom:0}
+.modal .box .assrow input{width:24px;height:24px;flex:0 0 24px;cursor:pointer}
+
+input[type=checkbox].гал,.modal .box .assrow input[type=checkbox],.pickbox input[type=checkbox]{
+  appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:0 0 24px;
+  border:2px solid var(--line-input,#D6DAE0);border-radius:7px;background:#fff;cursor:pointer;
+  display:inline-grid;place-items:center;transition:none;margin:0}
+input[type=checkbox].гал:checked,.modal .box .assrow input[type=checkbox]:checked,
+.pickbox input[type=checkbox]:checked{background:#0ABA59;border-color:#0ABA59}
+input[type=checkbox].гал:checked::after,.modal .box .assrow input[type=checkbox]:checked::after,
+.pickbox input[type=checkbox]:checked::after{content:'';width:11px;height:6px;
+  border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-2px)}
+input[type=checkbox].гал:hover,input[type=checkbox].гал:focus,
+.pickbox input[type=checkbox]:hover,.pickbox input[type=checkbox]:focus{filter:none;outline:none}
+.assrow span{flex:1 1 auto;min-width:0}
+
+.btn.вИзбранном{background:#F2C400;border-color:#E0B600;color:#111214;font-weight:600}.btn.fav{min-width:196px;justify-content:center;gap:8px}.btn.fav svg{flex:0 0 auto}.btn.вИзбранном:hover{background:#FFEFAB;border-color:#EBD98F}.btn.отмечена{background:#E9F9F1;border-color:#BCE9D2;color:#087A3C}
+
+.ivweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:18px}
+.ivwday{background:var(--surface-2,#F4F6F8);border-radius:16px;padding:14px 12px;min-height:140px;
+  display:flex;flex-direction:column;gap:8px;border:1px solid transparent}
+
+.ivwday.занят{background:#EAF9F0;border-color:#CDEEDD}
+.ivwday.выходной{background:#FAFBFC;opacity:.75}
+
+.ivwday.нынче{background:var(--surface,#fff);box-shadow:inset 0 0 0 3px #0ABA59}
+
+.ivwday.сегодня:not(.нынче){box-shadow:inset 0 0 0 1px #C7CBD2}
+.ivwtop b{display:block;font:600 22px/1.2 Manrope,sans-serif;color:var(--ink,#111);
+  letter-spacing:-.01em}
+.ivwtop span{display:block;font:500 15px/1.35 Manrope,sans-serif;color:var(--ink-3,#79818B);margin-top:2px}
+
+.ivwtop b.ивсчёт,.ivwslot b.ивсчёт,.ивсчёт{display:inline;color:#0ABA59;font-weight:700}
+.ivwslot.on b.ивсчёт{color:#7BE3A8}
+.ivwslot{width:100%;text-align:left;background:var(--surface,#fff);border:1px solid var(--line,#E5E9ED);
+  border-radius:12px;padding:10px 12px;cursor:pointer;display:block}
+.ivwslot:hover{border-color:var(--ink-3,#79818B)}
+.ivwslot.on{background:var(--ink,#111);border-color:var(--ink,#111)}
+.ivwslot b{display:block;font:500 17px/1.3 Manrope,sans-serif;color:var(--ink,#111)}
+.ivwslot span{display:block;font:400 14px/1.35 Manrope,sans-serif;color:var(--ink-3,#79818B)}
+.ivwslot.on b,.ivwslot.on span{color:#fff}
+.ivwpusto{font:400 14px/1.35 Manrope,sans-serif;color:var(--ink-3,#79818B);padding:4px 2px}
+@media(max-width:1250px){.ivweek{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.панельвкладки{display:flex;gap:6px;padding:6px 18px 0;flex:0 0 auto;border-bottom:1px solid var(--line,#E5E9ED)}
+.вкладка{height:44px;padding:0 18px;border:none;background:none;cursor:pointer;
+  font:500 17px/1.3 Manrope,sans-serif;color:var(--ink-3,#79818B);border-bottom:2px solid transparent}
+.вкладка:hover{color:var(--ink,#111)}
+.вкладка.on{color:var(--ink,#111);border-bottom-color:var(--ink,#111)}
+.панельтело{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.панельтело>.prof{flex:1 1 auto;min-height:0;overflow-y:auto}
+.панельтело>.thead{flex:0 0 auto}
+
+.человекшапка{display:flex;align-items:center;gap:14px;padding:18px 20px 12px;
+  border-bottom:1px solid var(--line);flex:0 0 auto}
+.человекшапка .чфото{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover;
+  background:#EEF0F3;display:grid;place-items:center}
+.человекшапка .чтекст{min-width:0;flex:1 1 auto}
+.человекшапка .чимя{font:500 22px/1.25 Manrope,sans-serif;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.человекшапка .чподпись .vaclink{font:inherit;color:var(--ink-2);text-decoration:underline;
+  text-underline-offset:2px;background:none;border:none;padding:0;cursor:pointer}
+.человекшапка .чподпись .vaclink:hover{color:var(--ink)}
+.человекшапка .чподпись{font:400 16px/1.35 Manrope,sans-serif;color:var(--ink-3);margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.панельтело .thead{display:none}
+.панельтело .ivhead{display:none}
+.панельтело .prof.solo .nrow>.nmain h2,.панельтело .prof.solo .nrow>.nmain .role{display:none}
+.панельтело .ivverdict{margin-top:12px}
+
+.split.вовесьэкран{grid-template-columns:minmax(0,1fr)}
+.split.вовесьэкран .clist,.split.вовесьэкран .dragx{display:none}
+.split.вовесьэкран .prof.thread{max-width:none;width:100%}
+
+body.развёрнуто .фильтр-ряд{display:none}
+body.развёрнуто .htop h1,body.развёрнуто .htop .sub{display:none}
+body.развёрнуто .человекшапка .назадккандидату{display:none}
+body.развёрнуто main,body.развёрнуто #wrap{padding-top:12px}
+.человекшапка .назадккандидату{height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);font:500 17px/1 Manrope,sans-serif;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;margin-right:4px}
+.человекшапка .назадккандидату:hover{border-color:var(--ink-3);color:var(--ink)}
+.тредоценки .шир{width:40px;height:40px;flex:0 0 40px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink-2);display:grid;place-items:center;cursor:pointer}
+.тредоценки .шир:hover{border-color:var(--ink-3);color:var(--ink)}
+
+.crumb.вокне{margin:0 0 10px;padding:0;background:none;border:none;color:var(--ink-2);
+  font:500 17px/1 Manrope,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.crumb.вокне:hover{color:var(--ink)}
+.ивзаголовок{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.ивзаголовок h2{margin:0}
+.панельтело .ivnote{min-height:96px}
+.тредоценки{margin-left:auto;display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.тредоценки .mi{display:inline-flex;align-items:center;height:26px;padding:0 12px;border-radius:999px;
+  font:600 14px/26px Manrope,sans-serif;white-space:nowrap}
+.dict-btn{flex:0 0 auto;width:52px;height:52px;border-radius:999px;border:1px solid #E4E6EA;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#5B6068;transition:all .14s}.dict-btn:hover{background:#F7F8FA;color:#111214}.dict-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.dict-btn.rec{background:#E5484D;border-color:#E5484D;color:#fff;animation:dictpulse 1.4s infinite}@keyframes dictpulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 10px rgba(229,72,77,0)}}.dict-wrap{position:relative;display:block;width:auto;box-sizing:border-box}.dict-wrap>.dict-field{display:block;width:100%;padding-right:80px!important;padding-bottom:16px!important}.dict-tools{position:absolute;right:12px;top:12px;bottom:12px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.dict-wrap.tools-bottom .dict-tools{left:0;right:0;top:auto;bottom:12px;flex-direction:row;justify-content:center;gap:14px}.dict-wrap.tools-bottom .dict-tools .dict-btn,.dict-wrap.tools-bottom .dict-tools .dict-clip{width:47px;height:47px}.dict-wrap.tools-bottom>.dict-field{padding-right:16px!important;padding-bottom:70px!important}.dict-tools>*{pointer-events:auto}.dict-clip{width:52px;height:52px;border-radius:999px;border:1px solid #E4E6EA;background:#fff;color:#5B6068;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(17,18,20,.10)}.dict-clip:hover{background:#F7F8FA;color:#111214}.dict-clip svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.dict-clip.busy{opacity:.6;pointer-events:none}.dict-tools .dict-btn{width:52px;height:52px;background:#FDD300;border-color:#FDD300;color:#1A1A1A;box-shadow:0 3px 10px rgba(17,18,20,.14)}.dict-tools .dict-btn:hover{background:#f5cd00}.dict-tools .dict-btn svg{width:26px;height:26px;stroke-width:2}.dict-live{display:none}.dict-live.on{min-height:20px}.dict-live b{color:#0B7A42;font-weight:500}.dict-btn.wait{background:#111214;border-color:#111214;color:#fff}.dict-btn.wait svg{animation:dictspin .9s linear infinite}@keyframes dictspin{to{transform:rotate(360deg)}}
+.demo-note{margin:8px 0 0;font-size:13px;line-height:1.4;color:#8d93a1}
+.side .brand svg{width:34px;height:34px;flex:0 0 34px;fill:none;stroke:#0ABA59;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ticks{display:inline-block;width:1.3em;height:.75em;vertical-align:baseline}
+.chev{display:inline-block;width:.75em;height:.5em;vertical-align:middle}
+.mtop{display:none}
+button:disabled,input:disabled,textarea:disabled,select:disabled{cursor:default!important;opacity:1!important}
+.вкладка{cursor:pointer!important}
+.фильтр-ряд{flex-wrap:wrap}
+.фильтр-ряд>*{flex-shrink:0}
+.prof .acts{flex-wrap:wrap}
+.prof .acts>*{flex:1 0 auto}
+.tquick{flex-wrap:wrap}
+.человекшапка .плашкистр .mi:nth-child(2){display:none}
+.vhead,.vrow{grid-template-columns:minmax(170px,1.6fr) 104px 96px 128px 128px 92px 96px 40px!important;column-gap:8px!important}
+@media(max-width:1500px) and (min-width:1101px){
+  .vhead{font-size:11px!important}
+}
+#phead .htop{min-width:0;flex:1 1 320px}
+#phead{flex-wrap:wrap}
+
+.prof .body>.acts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.phead .sub{white-space:normal!important}
+@media(min-width:1101px){
+  #phead{padding-right:136px!important}
+  .vhead,.vrow{grid-template-columns:minmax(170px,1.6fr) 120px 88px 144px 144px 84px 96px 40px!important}
+  .vrow .vcell .ddbtn{padding:0 12px!important}
+}
+@media(max-width:1100px){
+  body{display:block!important;height:auto!important;overflow:auto!important}
+  .mtop{display:block;position:sticky;top:0;z-index:40;background:#111318;color:#fff;padding:10px 12px}
+  .mtitle{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+  .mtitle b{font-size:17px}
+  .mtitle span{font-size:12px;color:#aab0bd;line-height:1.3}
+  .mnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .mnav button{height:40px;border:0;border-radius:10px;background:#22252d;color:#fff;font:600 13px/1.1 Manrope,sans-serif;padding:0 4px;cursor:pointer}
+  .mnav button.on{background:#FFD400;color:#111318}
+  .mnav button:last-child{grid-column:span 2}
+  .main{height:auto!important;overflow:visible!important}
+  .колоколобёртка{display:none!important}
+}
+@media(max-width:700px){
+  .phead{flex-wrap:wrap;height:auto!important}
+  .phead h1{font-size:26px!important}
+  .phead .sub{white-space:normal!important}
+  .phead .acts{flex-wrap:wrap;width:100%;margin:0!important}
+  .phead .acts>*{flex:1 1 140px}
+  .split-mode .split{display:flex!important;flex-direction:column;height:auto!important}
+  .split-mode .dragx{display:none}
+  .split-mode .clist{width:100%!important;flex:0 0 auto!important;max-height:300px;height:auto!important}
+  .split-mode .prof{width:100%!important;flex:0 0 auto!important;height:640px!important}
+  .split-mode .wrap,.split-mode .main{height:auto!important;overflow:visible!important}
+  .split-mode .фильтр-ряд>*{flex:1 1 140px;justify-content:center}
+  .человекшапка{flex-wrap:wrap}
+  .человекшапка .плашкистр{display:none!important}
+  .vhead{display:none!important}
+  .vrow{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;height:auto!important}
+  .vrow .vmain{flex:1 1 100%}
+  .phead .acts{width:100%!important;margin-left:0!important;flex-direction:column;align-items:stretch;padding-right:0!important;min-width:0}
+  .phead .acts>*,.phead .acts .btn{width:100%!important;flex:0 0 auto!important}
+  .фильтр-ряд{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+  .фильтр-ряд>*{width:100%;justify-content:center;white-space:normal;text-align:center;padding-left:8px!important;padding-right:8px!important;line-height:1.2}
+  .фильтр-ряд>.сплит .сплит-осн{flex:1;padding:0 8px}
+  .фильтр-ряд>*:last-child:nth-child(odd){grid-column:1/-1}
+  .ci .mi+.mi{display:none}
+  .ivrow{flex-wrap:wrap!important;height:auto!important}
+  .ivrow>*{min-width:0;max-width:100%}
+  .ivweek{grid-template-columns:1fr 1fr!important}
+  .ivwday{min-width:0}
+  .peoplegrid{grid-template-columns:minmax(0,1fr)!important}
+  .pnums{grid-template-columns:1fr 1fr!important}
+  .pcard{min-width:0}
+  div[style*="flex-wrap: wrap"]>div[style*="display: flex"]{flex-wrap:wrap}
+  .ivvac{flex-wrap:wrap;gap:8px!important;padding:14px 16px!important}
+  .ivvac b{flex:1 1 100%}
+  .ivvac .c{margin-left:auto}
+}
+
+</style>
+</head>
+<body data-screen="home">
+<div class="mtop"><div class="mtitle"><b>HR-панель</b><span>Демо на вымышленных данных, действия отключены</span></div><nav class="mnav"><button type="button" data-go="home" class="on">Главная</button><button type="button" data-go="list">Вакансии</button><button type="button" data-go="msgs">Сообщения</button><button type="button" data-go="iv">Расписание</button><button type="button" data-go="team">Рекрутёры</button><button type="button" data-go="base">База</button><button type="button" data-go="ar">Настройки</button></nav></div>
+<aside class="side">
+  <button type="button" class="brand" id="brand" data-go="home"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"></circle><path d="M3.5 20v-1.6A4.4 4.4 0 0 1 7.9 14h2.2a4.4 4.4 0 0 1 4.4 4.4V20"></path><circle cx="17.6" cy="9.2" r="2.5"></circle><path d="M16 14.2h1.2a3.6 3.6 0 0 1 3.6 3.6V20"></path></svg><span class="t"><b>HR-панель</b><span>демо</span></span></button>
+  <nav class="nav" id="nav"><button type="button" data-go="home" class="on"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg><span>Главная</span></button><button type="button" data-go="list"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg><span>Вакансии</span><span class="cnt">6</span></button><button type="button" data-go="msgs"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg><span>Сообщения</span><span class="cnt">4</span></button><button type="button" data-go="iv"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg><span>Расписание</span><span class="cnt">11</span></button><button type="button" data-go="team"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"></circle><path d="M3.5 20v-1.6A4.4 4.4 0 0 1 7.9 14h2.2a4.4 4.4 0 0 1 4.4 4.4V20"></path><circle cx="17.6" cy="9.2" r="2.5"></circle><path d="M16 14.2h1.2a3.6 3.6 0 0 1 3.6 3.6V20"></path></svg><span>Рекрутёры</span></button><button type="button" data-go="base"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 20v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>База кандидатов</span></button><button type="button" data-go="ar"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg><span>Настройки</span></button></nav>
+  <div class="fill"></div>
+  <button class="cta" id="cta" disabled=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Добавить вакансию</button>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5L21 21"></path></svg>
+    <input id="q" placeholder="Поиск" disabled="">
+  </div>
+<p class="demo-note">Демо на вымышленных данных, действия отключены</p></aside>
+<main class="main" id="main"><div class="phead" id="phead"></div><div class="колоколобёртка" id="колоколобёртка">
+    <button class="наэкран" id="наэкран" disabled="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="раскрыть" d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"></path>
+        <path class="свернуть" d="M9 4v5H4M15 20v-5h5M20 9h-5V4M4 15h5v5"></path></svg>
+    </button>
+    <button class="колокол есть пусто" id="колокол" style="visibility: visible;" disabled="">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+      <span id="колоколЦифра">4</span>
+    </button>
+  </div><div class="wrap" id="wrap"></div></main>
+<template id="h-home"><div><div class="htop"><h1>Главная</h1><div class="sub">22 декабря</div></div></div><div class="acts" style="margin-top: 0px;"></div></template><template id="w-home"><div><div class="card" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 14px 18px; position: relative;"><span class="meta">Период</span><button class="perbtn" disabled="">Последние 30 дней<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button><span class="meta">Вакансия</span><div class="dd"><button class="ddbtn" disabled=""><span class="ddval">Все вакансии</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div><span class="meta" style="margin-left: auto;">Рекрутёр</span><div class="dd"><button class="ddbtn" disabled=""><span class="ddval">Все вместе</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div><button class="btn sm" disabled="">Сравнить рекрутёров</button></div></div><div class="card воронка-блок"><div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: var(--s5) var(--s5) 0;"><h2 style="margin:0">Воронка кандидатов</h2><div style="display: flex; gap: 8px; flex-wrap: wrap;"><button class="btn фильтр" disabled="">неделя</button><button class="btn фильтр green" disabled="">месяц</button><button class="btn фильтр" disabled="">3 месяца</button><button class="btn фильтр" disabled="">Свои даты</button></div></div><div class="sub" style="padding:6px var(--s5) 0">В работе 655 человек. Слева сколько дошло до шага, справа сколько не пошло дальше. Нажмите шаг, чтобы открыть людей.</div><div class="воронка-лента"><button class="вшаг" disabled=""><span class="вимя">Откликнулись</span><span class="вбар"><i style="width:100%;background:#5B7FD4"></i></span><span class="вчисло">655</span><span class="вдоля">100%</span></button><button class="вшаг" disabled=""><span class="вимя">Позвали на собеседование</span><span class="вбар"><i style="width:48%;background:#F5D76E"></i></span><span class="вчисло">312</span><span class="вдоля">48%</span></button><button class="вшаг" disabled=""><span class="вимя">Записались</span><span class="вбар"><i style="width:23%;background:#FDD300"></i></span><span class="вчисло">148</span><span class="вдоля">47%</span></button><button class="вшаг" disabled=""><span class="вимя">Пришли на встречу</span><span class="вбар"><i style="width:15%;background:#E8B500"></i></span><span class="вчисло">101</span><span class="вдоля">68%</span></button><button class="вшаг" disabled=""><span class="вимя">Записались на стажировку</span><span class="вбар"><i style="width:4%;background:#7DDCD5"></i></span><span class="вчисло">24</span><span class="вдоля">24%</span></button><button class="вшаг" disabled=""><span class="вимя">Вышли на работу</span><span class="вбар"><i style="width:2%;background:#0ABA59"></i></span><span class="вчисло">11</span><span class="вдоля">46%</span></button></div><div class="foot" style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;"><span class="mi этап" style="background: rgb(43, 47, 54); color: rgb(255, 255, 255);">отказались · 38</span><button class="btn ghost" disabled="">Как устроена воронка →</button></div></div><div class="фильтр-ряд" style="display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 var(--s4);"><button class="btn фильтр green" disabled="">Все рекрутёры</button><button class="btn фильтр" disabled="">Вера О.</button><button class="btn фильтр" disabled="">Глеб З.</button><button class="btn фильтр" disabled="">Алиса К.</button></div><div class="home2"><div class="card"><h2>Встречи сегодня · 4 человека в 2 сеансах</h2><div class="hour"><b>11:00</b><div><div class="name">Групповая встреча · 3 человека</div><div class="meta guests"><button class="linkbtn" disabled="">Полина Ручейникова</button>, <button class="linkbtn" disabled="">Ульяна Янтарцева</button>, <button class="linkbtn" disabled="">Мирон Брусницын</button></div></div></div><div class="hour free"><b>13:00</b><div><div class="name">Обед</div><div class="meta guests"></div></div></div><div class="hour"><b>15:30</b><div><div class="name">Личная встреча · 1 человек</div><div class="meta guests"><button class="linkbtn" disabled="">Таисия Туманцева</button></div></div></div><div class="foot"><button class="btn ghost" disabled="">Все встречи →</button></div></div><div class="card"><h2>Требует внимания</h2><p class="sub">Не разобрано 16 откликов в 3 вакансиях</p><div class="вним-список"><button class="row" style="grid-template-columns: minmax(0px, 1fr) auto;" disabled=""><span class="name" style="white-space:normal">Менеджер по работе с клиентами<span class="meta" style="display:block">0 откликов</span></span><span class="chip">9 не разобрано</span></button><button class="row" style="grid-template-columns: minmax(0px, 1fr) auto;" disabled=""><span class="name" style="white-space:normal">Специалист службы поддержки<span class="meta" style="display:block">0 откликов</span></span><span class="chip">4 не разобрано</span></button><button class="row" style="grid-template-columns: minmax(0px, 1fr) auto;" disabled=""><span class="name" style="white-space:normal">Координатор проектов<span class="meta" style="display:block">0 откликов</span></span><span class="chip">3 не разобрано</span></button></div><div class="foot"><button class="btn ghost" disabled="">Все вакансии (6) →</button></div></div></div><div class="card"><h2>Просмотры резюме на hh</h2><div class="shint" style="padding: 0 var(--s5) var(--s4);">Сколько осталось на сегодня</div><div class="вним-список"><div class="row" style="grid-template-columns: minmax(0px, 1fr) auto;"><span class="name">Приглашения<span class="meta" style="display:block">на сегодня</span></span><span class="chip">осталось 136 из 200</span></div><div class="row" style="grid-template-columns: minmax(0px, 1fr) auto;"><span class="name">Просмотры резюме<span class="meta" style="display:block">на сегодня</span></span><span class="chip">осталось 372 из 500</span></div></div></div><div class="card"><h2>Как идут дела</h2><p class="sub">Только те, кто сейчас в работе. Отказавшиеся в счёт не идут.</p><div class="дела-сетка"><button class="дело" disabled=""><span class="дчисло">6</span><span class="дподпись">вакансий в работе</span></button><button class="дело" disabled=""><span class="дчисло">617</span><span class="дподпись">кандидатов в работе</span></button><button class="дело" disabled=""><span class="дчисло">148</span><span class="дподпись">записались на встречи</span></button><button class="дело" disabled=""><span class="дчисло">214</span><span class="дподпись">ждут приглашения</span></button></div></div></template><template id="h-list"><div><div class="htop"><h1>Вакансии</h1><div class="sub">Сколько откликов и что осталось разобрать · кто ведёт каждую вакансию</div></div></div><div class="acts" style="margin-top: -19px;"><button class="btn" disabled="">Архив</button><button class="btn primary" disabled=""><span>Добавить вакансию</span></button></div></template><template id="w-list"><div class="card" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 18px;"><span class="meta">Ответственный</span><button class="chipbtn on" disabled="">Все · 6</button><button class="chipbtn" disabled="">Вера О. · 2</button><button class="chipbtn" disabled="">Глеб З. · 2</button><button class="chipbtn" disabled="">Алиса К. · 2</button></div><div class="card"><div class="vhead"><span>Вакансия</span><span>Кто ведёт</span><span>Бот переписывается</span><span>Собеседование</span><span>Мини-интервью</span><span>Стажировка</span><span>Отклики / не звали</span><span></span></div><div class="vrow" style="cursor: pointer;"><div class="vmain"><div class="name">Менеджер по работе с клиентами</div><div class="vmeta">Опубликована 4 декабря · 6 120 просмотров · 9 непрочитанных · до 3 января</div></div><div class="vcell кто"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Вера</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell бот"><input type="checkbox" class="гал" disabled="" checked=""></div><div class="vcell формат"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Групповая</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell мини"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Включено</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell стаж"><input type="checkbox" class="гал" disabled=""></div><div class="числа">214<span class="chip">150</span></div><div class="vacts"><button class="btn sm gear" aria-label="Что ещё можно сделать с вакансией" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div></div><div class="vrow" style="cursor: pointer;"><div class="vmain"><div class="name">Специалист службы поддержки</div><div class="vmeta">Опубликована 6 декабря · 4 380 просмотров · 4 непрочитанных · до 5 января</div></div><div class="vcell кто"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Глеб</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell бот"><input type="checkbox" class="гал" disabled="" checked=""></div><div class="vcell формат"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Групповая</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell мини"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Включено</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell стаж"><input type="checkbox" class="гал" disabled="" checked=""></div><div class="числа">163<span class="chip">114</span></div><div class="vacts"><button class="btn sm gear" aria-label="Что ещё можно сделать с вакансией" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div></div><div class="vrow" style="cursor: pointer;"><div class="vmain"><div class="name">Помощник руководителя</div><div class="vmeta">Опубликована 8 декабря · 2 910 просмотров · 2 непрочитанных · до 7 января</div></div><div class="vcell кто"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Вера</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell бот"><input type="checkbox" class="гал" disabled="" checked=""></div><div class="vcell формат"><div class="dd"><button class="ddbtn жёлтая" disabled=""><span class="ddval">Личная</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell мини"><div class="dd"><button class="ddbtn белая" disabled=""><span class="ddval">Выключено</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell стаж"><input type="checkbox" class="гал" disabled=""></div><div class="числа">97<span class="chip">68</span></div><div class="vacts"><button class="btn sm gear" aria-label="Что ещё можно сделать с вакансией" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div></div><div class="vrow" style="cursor: pointer;"><div class="vmain"><div class="name">Координатор проектов</div><div class="vmeta">Опубликована 10 декабря · 2 470 просмотров · 3 непрочитанных · до 9 января</div></div><div class="vcell кто"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Алиса</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell бот"><input type="checkbox" class="гал" disabled="" checked=""></div><div class="vcell формат"><div class="dd"><button class="ddbtn жёлтая" disabled=""><span class="ddval">Личная</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell мини"><div class="dd"><button class="ddbtn белая" disabled=""><span class="ddval">Выключено</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell стаж"><input type="checkbox" class="гал" disabled=""></div><div class="числа">88<span class="chip">62</span></div><div class="vacts"><button class="btn sm gear" aria-label="Что ещё можно сделать с вакансией" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div></div><div class="vrow" style="cursor: pointer;"><div class="vmain"><div class="name">Дизайнер презентаций</div><div class="vmeta">Опубликована 12 декабря · 1 630 просмотров · до 11 января</div></div><div class="vcell кто"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Алиса</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell бот"><input type="checkbox" class="гал" disabled=""></div><div class="vcell формат"><div class="dd"><button class="ddbtn жёлтая" disabled=""><span class="ddval">Личная</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell мини"><div class="dd"><button class="ddbtn белая" disabled=""><span class="ddval">Выключено</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell стаж"><input type="checkbox" class="гал" disabled=""></div><div class="числа">51<span class="chip">36</span></div><div class="vacts"><button class="btn sm gear" aria-label="Что ещё можно сделать с вакансией" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div></div><div class="vrow" style="cursor: pointer;"><div class="vmain"><div class="name">Логист</div><div class="vmeta">Опубликована 14 декабря · 1 180 просмотров · 1 непрочитанных · до 13 января</div></div><div class="vcell кто"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Глеб</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell бот"><input type="checkbox" class="гал" disabled=""></div><div class="vcell формат"><div class="dd"><button class="ddbtn зелёная" disabled=""><span class="ddval">Групповая</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell мини"><div class="dd"><button class="ddbtn белая" disabled=""><span class="ddval">Выключено</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></div></div><div class="vcell стаж"><input type="checkbox" class="гал" disabled=""></div><div class="числа">42<span class="chip">29</span></div><div class="vacts"><button class="btn sm gear" aria-label="Что ещё можно сделать с вакансией" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 5 8.9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9.5a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></button></div></div></div></template><template id="h-msgs"><div><div class="htop"><h1>Сообщения</h1><div class="sub">Переписка с кандидатами: жёлтым те, где последним писал человек</div></div></div><div class="acts" style="margin-top: 0px;"></div></template><template id="w-msgs"><div class="фильтр-ряд"><div class="сплит green"><button class="сплит-осн" disabled="">Показать все</button><button class="сплит-стр" aria-label="Выбрать из списка" disabled=""><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button class="btn фильтр" disabled="">Ждут ответа · 4</button><button class="btn фильтр" disabled="">Выбрать этап</button><button class="btn фильтр" disabled="">Выбрать рекрутёра</button><button class="btn фильтр" disabled="">Выбрать вакансию</button><button class="btn" disabled="">Сообщение</button><button class="btn primary" disabled="">Следующий этап</button></div><div class="split"><div class="clist"><div style="padding: 12px var(--s4) 4px;"><input type="search" placeholder="Найти кандидата: имя или вакансия" style="width: 100%; height: 52px; border: 2px solid rgb(10, 186, 89); border-radius: 14px; padding: 0px 14px; font: 400 17px / 1 Manrope, sans-serif; background: var(--surface); color: var(--ink);" disabled=""></div><div class="filters" hidden=""></div><div class="scroll"><button class="ci on" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Полина Ручейникова</span><span class="mi балл miсильный">9/10</span><span class="mi балл интервью miсильный">ответы 8/10</span></span><span class="tt превьюстрока">Здравствуйте! В четверг в 12:00 мне удобно, подключусь по ссылке.</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Тимур Вербилов</span><span class="mi балл miсильный">8/10</span><span class="mi балл интервью miсредний">ответы 7/10</span></span><span class="tt превьюстрока">Подскажите, пожалуйста, график сменный или пятидневка?</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Таисия Туманцева</span><span class="mi балл miсильный">9/10</span><span class="mi балл интервью miсильный">ответы 8/10</span></span><span class="tt превьюстрока">Спасибо, записалась на пятницу.</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Арсений Малиновцев</span><span class="mi балл miсредний">7/10</span><span class="mi балл интервью miсредний">ответы 6/10</span></span><span class="tt превьюстрока">Добрый день! Можно перенести на час позже?</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Злата Луговинова</span><span class="mi балл miсредний">7/10</span><span class="mi балл интервью miсредний">ответы 6/10</span></span><span class="tt превьюстрока">Ответила на вопросы, жду обратную связь.</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Роман Светлояров</span><span class="mi балл miсредний">7/10</span><span class="mi балл интервью miсредний">ответы 6/10</span></span><span class="tt превьюстрока">Здравствуйте, вакансия ещё актуальна?</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Милана Перелесова</span><span class="mi балл miсильный">8/10</span><span class="mi балл интервью miсильный">ответы 7/10</span></span><span class="tt превьюстрока">Портфолио отправила сообщением выше.</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Платон Ветлугинов</span><span class="mi балл miсредний">7/10</span><span class="mi балл интервью miсредний">ответы 6/10</span></span><span class="tt превьюстрока">Хорошо, посмотрю условия и отвечу вечером.</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Ульяна Янтарцева</span><span class="mi балл miсильный">8/10</span><span class="mi балл интервью miсредний">ответы 7/10</span></span><span class="tt превьюстрока">Буду на встрече, спасибо!</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Савелий Боровинский</span><span class="mi балл miсредний">6/10</span><span class="mi балл интервью miслабый">ответы 5/10</span></span><span class="tt превьюстрока">Отклик на вакансию</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Элина Колосовцева</span><span class="mi балл miсильный">9/10</span><span class="mi балл интервью miсильный">ответы 8/10</span></span><span class="tt превьюстрока">Отчёт за первый день прикрепила.</span></span><span class="mtime"></span></button><button class="ci" disabled=""><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span><span class="nm"><span class="имякан">Мирон Брусницын</span><span class="mi балл miсредний">7/10</span><span class="mi балл интервью miсредний">ответы 6/10</span></span><span class="tt превьюстрока">Уточните, пожалуйста, адрес офиса.</span></span><span class="mtime"></span></button></div><div class="подвал"><div style="width: 100%;"></div></div></div><div class="dragx"></div><div class="prof thread"><div class="человекшапка"><span class="чфото"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><div class="чтекст"><div class="чимя">Полина Ручейникова<span class="mi формат групп">групповая</span></div><div class="чподпись"><button class="vaclink" id="швак" disabled="">Менеджер по работе с клиентами</button> · ведёт Вера О.</div></div><div class="тредоценки"><span class="mi балл miсильный">резюме 9/10</span><span class="mi балл miсильный">ответы 8/10</span><button class="шир" id="разв" aria-label="Открыть на весь экран" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"></path></svg></button></div></div><div class="панельвкладки"><button class="вкладка on" data-k="msg">Сообщение</button><button class="вкладка" data-k="card">Резюме</button><button class="вкладка" data-k="sheet">Шпаргалка</button></div><div class="панельтело"><div class="thead"><span class="ava пусто тредфото"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><div><b style="cursor: pointer;">Полина Ручейникова</b><span><button class="vaclink" id="thvac" disabled="">Менеджер по работе с клиентами</button><span class="meta" style="margin-left:8px;white-space:nowrap">ведёт Вера О.</span><span class="meta" style="margin-left:8px;white-space:nowrap" id="thkind"></span></span></div><div class="chip ok" id="thmini" style="margin-left: 12px;">Мини-интервью: 8 из 10</div></div><div class="tbody"><div class="bub me"><div class="autotag">автоответ</div><div class="txt">Здравствуйте, Полина! Спасибо за отклик. Ответьте, пожалуйста, на три коротких вопроса: какой у вас опыт общения с клиентами, когда готовы выйти и какой график удобен.</div><div class="at">20 декабря, 10:14<span class="галки прочитано"><svg class="ticks" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5.5l3 3L11 1.5M8 8l1 .8L17 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div class="bub"><div class="txt">Добрый день! Два года работала администратором в учебном центре. Выйти могу с начала месяца, удобна пятидневка.</div><div class="at">20 декабря, 11:02</div></div><div class="bub me"><div class="autotag">автоответ</div><div class="txt">Отлично, ваш опыт нам подходит. Приглашаем на онлайн-встречу. Выберите удобное время на странице записи.</div><div class="at">20 декабря, 11:03<span class="галки прочитано"><svg class="ticks" viewBox="0 0 18 10" aria-hidden="true"><path d="M1 5.5l3 3L11 1.5M8 8l1 .8L17 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div><div class="bub"><div class="txt">Здравствуйте! В четверг в 12:00 мне удобно, подключусь по ссылке.</div><div class="at">22 декабря, 09:41</div></div><div class="bub me"><div class="autotag рекрутёр">рекрутёр</div><div class="txt">Записали вас на четверг, 12:00. Ссылку пришлём за час до встречи.</div><div class="at">22 декабря, 09:55<span class="галки"><svg class="ticks" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5.5l3 3L11 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></div><div class="treply"><div class="dict-wrap"><textarea placeholder="Написать сообщение" class="dict-field" disabled=""></textarea><div class="dict-tools"><button type="button" class="dict-btn" aria-label="Продиктовать голосом" disabled=""><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></button></div></div><div class="dict-live"></div><button class="btn primary" disabled="">Отправить</button></div><div class="tquick"><button class="btn" disabled="">Следующий этап</button><button class="btn sm" disabled="">Пригласить</button><button class="btn sm" disabled="">Схема проезда</button><button class="btn sm" disabled="">Отказать</button></div></div></div></div></template><template id="h-iv"><div><div class="htop"><h1>Расписание</h1><div class="sub">22 декабря 4 человека</div></div></div><div class="acts" style="margin-top: 0px;"><button class="btn" disabled="">Распечатать список</button><button class="btn" disabled="">Загрузить фото списка</button><button class="btn" disabled="">Записать вручную</button></div></template><template id="w-iv"><div></div><div class="card" style="padding: 0px; margin-bottom: var(--s4);"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 18px 0px;"><button class="callchip" disabled="">‹ Прошлая неделя</button><div style="display: flex; align-items: center; gap: 10px; margin: 0px auto;"><span style="font: 500 20px / 1.3 Manrope, sans-serif;">21 декабря до 27 декабря</span><button class="callchip" style="height: 40px; font-size: 16px;" disabled=""><b class="ивсчёт">12</b>&nbsp;человек</button></div><button class="callchip" style="margin-left: auto;" disabled="">Следующая неделя ›</button></div><div class="ivweek"><div class="ivwday" style="cursor: pointer;"><div class="ivwtop"><b>21 декабря</b><span class="ивлюди">никого</span></div><div class="ivwpusto">встреч нет</div></div><div class="ivwday сегодня занят нынче" style="cursor: pointer;"><div class="ivwtop"><b>22 декабря</b><span class="ивлюди"><b class="ивсчёт">4</b> человека</span></div><button class="ivwslot" disabled=""><b>11:00</b><span><b class="ивсчёт">3</b> человека</span><span class="ивтип">групповая</span></button><div class="ивпусто"></div><button class="ivwslot" disabled=""><b>15:30</b><span><b class="ивсчёт">1</b> человек</span><span class="ивтип">личные</span></button></div><div class="ivwday занят" style="cursor: pointer;"><div class="ivwtop"><b>23 декабря</b><span class="ивлюди"><b class="ивсчёт">4</b> человека</span></div><div class="ивпусто"></div><button class="ivwslot" disabled=""><b>10:00</b><span><b class="ивсчёт">1</b> человек</span><span class="ивтип">стажировка</span></button><button class="ivwslot" disabled=""><b>12:00</b><span><b class="ивсчёт">1</b> человек</span><span class="ивтип">личные</span></button><button class="ivwslot" disabled=""><b>16:00</b><span><b class="ивсчёт">2</b> человека</span><span class="ивтип">групповая</span></button></div><div class="ivwday занят" style="cursor: pointer;"><div class="ivwtop"><b>24 декабря</b><span class="ивлюди"><b class="ивсчёт">1</b> человек</span></div><div class="ивпусто"></div><div class="ивпусто"></div><button class="ivwslot" disabled=""><b>10:30</b><span><b class="ивсчёт">1</b> человек</span><span class="ивтип">личные</span></button></div><div class="ivwday занят" style="cursor: pointer;"><div class="ivwtop"><b>25 декабря</b><span class="ивлюди"><b class="ивсчёт">3</b> человека</span></div><div class="ивпусто"></div><div class="ивпусто"></div><div class="ивпусто"></div><button class="ivwslot" disabled=""><b>12:00</b><span><b class="ивсчёт">3</b> человека</span><span class="ивтип">групповая</span></button></div><div class="ivwday выходной" style="cursor: pointer;"><div class="ivwtop"><b>26 декабря</b><span class="ивлюди">выходной</span></div><div class="ivwpusto">выходной</div></div><div class="ivwday выходной" style="cursor: pointer;"><div class="ivwtop"><b>27 декабря</b><span class="ивлюди">выходной</span></div><div class="ivwpusto">выходной</div></div></div></div><div><div class="card" style="background: transparent; border: 0px; padding: 0px;"><div class="ivday"></div><div class="card" style="padding: 22px 22px 20px; margin-bottom: var(--s3);"><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 0px 0px 12px;"><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">Выбрать период · Сегодня</button></div><div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 0px 0px 20px;"><button class="callchip on" style="height: 40px; font-size: 16px;" disabled="">Все · 4</button><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">Пришли · 0</button><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">Не пришли · 0</button><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">Не отмечены · 4</button><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">Тип встречи</button><div style="display: flex; gap: 8px;"><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">По вакансиям</button><button class="callchip on" style="height: 40px; font-size: 16px;" disabled="">По времени</button><button class="callchip" style="height: 40px; font-size: 16px;" disabled="">Обзвон</button></div></div><input type="search" placeholder="Найти в этом списке: имя, вакансия или телефон" style="width: 100%; height: 52px; border: 2px solid rgb(10, 186, 89); border-radius: 14px; padding: 0px 16px; font: 400 var(--t-body)/1 Manrope,sans-serif; background: var(--surface); color: var(--ink);" disabled=""><div class="shint" style="margin-top: 8px;"></div></div><div><div class="card ivgroup"><div class="ivvac"><b>22 декабря, 11:00</b><span class="chip warm">групповая</span><span class="chip">2 вакансии</span><span class="c">3 человека</span></div><div class="ivrow"><span class="tm num">11:00</span><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span class="nm">Полина Ручейникова<span class="meta" style="display:block">Менеджер по работе с клиентами</span><span class="meta" style="display:block"></span></span><span style="display: flex; gap: 8px; margin-left: auto; flex: 0 0 auto;"><button class="btn sm" disabled="">Пришёл</button><button class="btn sm" disabled="">Не пришёл</button></span></div><div class="ivrow"><span class="tm num">11:00</span><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span class="nm">Ульяна Янтарцева<span class="meta" style="display:block">Менеджер по работе с клиентами</span><span class="meta" style="display:block"></span></span><span style="display: flex; gap: 8px; margin-left: auto; flex: 0 0 auto;"><button class="btn sm" disabled="">Пришёл</button><button class="btn sm" disabled="">Не пришёл</button></span></div><div class="ivrow"><span class="tm num">11:00</span><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span class="nm">Мирон Брусницын<span class="meta" style="display:block">Логист</span><span class="meta" style="display:block"></span></span><span style="display: flex; gap: 8px; margin-left: auto; flex: 0 0 auto;"><button class="btn sm" disabled="">Пришёл</button><button class="btn sm" disabled="">Не пришёл</button></span></div></div><div class="card ivgroup"><div class="ivvac"><b>22 декабря, 15:30</b><span class="chip">личная</span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Помощник руководителя</span><span class="c">1 человек</span></div><div class="ivrow"><span class="tm num">15:30</span><span class="ava пусто"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0ABA59" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></span><span class="nm">Таисия Туманцева<span class="meta" style="display:block">Помощник руководителя</span><span class="meta" style="display:block"></span></span><span style="display: flex; gap: 8px; margin-left: auto; flex: 0 0 auto;"><button class="btn sm" disabled="">Пришёл</button><button class="btn sm" disabled="">Не пришёл</button></span></div></div></div></div></div></template><template id="h-team"><div><div class="htop"><h1>Рекрутёры</h1><div class="sub">Кто чем занят: вакансии, встречи и обзвон · за 30 дней</div></div></div><div class="acts" style="margin-top: -19px;"><button class="btn" disabled="">Перейти в обзвон</button><button class="btn" disabled="">Команда и доступы</button><button class="btn primary" disabled=""><span>Кто ведёт вакансии</span></button></div></template><template id="w-team"><div class="card"><h2>Сравнить рекрутёров</h2><p class="sub">Отметьте, кого сравнить. Воронки встанут рядом · Последние 30 дней</p><div style="display: flex; gap: 10px; flex-wrap: wrap; padding: 4px var(--s5) var(--s4);"><button class="btn фильтр green" disabled="">Вера О.</button><button class="btn фильтр green" disabled="">Глеб З.</button><button class="btn фильтр" disabled="">Алиса К.</button></div><div class="сравн-колонки"><div class="сравн-колонка"><div class="сравн-имя">Вера О.</div><div class="сравн-строка"><span>Вакансий</span><span class="сравн-бар"><i style="width:2%"></i></span><b>2</b></div><div class="сравн-строка"><span>Позвали</span><span class="сравн-бар"><i style="width:100%"></i></span><b>128</b></div><div class="сравн-строка"><span>Записались</span><span class="сравн-бар"><i style="width:48%"></i></span><b>61</b></div><div class="сравн-строка"><span>Пришли</span><span class="сравн-бар"><i style="width:33%"></i></span><b>42</b></div><div class="сравн-строка"><span>Анкета</span><span class="сравн-бар"><i style="width:23%"></i></span><b>30</b></div><div class="сравн-строка"><span>Вышли на работу</span><span class="сравн-бар"><i style="width:5%"></i></span><b>6</b></div></div><div class="сравн-колонка"><div class="сравн-имя">Глеб З.</div><div class="сравн-строка"><span>Вакансий</span><span class="сравн-бар"><i style="width:2%"></i></span><b>2</b></div><div class="сравн-строка"><span>Позвали</span><span class="сравн-бар"><i style="width:100%"></i></span><b>104</b></div><div class="сравн-строка"><span>Записались</span><span class="сравн-бар"><i style="width:47%"></i></span><b>49</b></div><div class="сравн-строка"><span>Пришли</span><span class="сравн-бар"><i style="width:32%"></i></span><b>33</b></div><div class="сравн-строка"><span>Анкета</span><span class="сравн-бар"><i style="width:20%"></i></span><b>21</b></div><div class="сравн-строка"><span>Вышли на работу</span><span class="сравн-бар"><i style="width:3%"></i></span><b>3</b></div></div></div></div><div class="peoplegrid"><button class="pcard" disabled=""><span class="phead2"><span class="ava">ВО</span><span class="pn"><b>Вера О.</b><span class="meta">старший рекрутёр</span></span></span><span class="pnums"><span class="pnum"><b class="num">2</b><span>вакансий</span></span><span class="pnum"><b class="num">34</b><span>встреч на неделе</span></span><span class="pnum warm"><b class="num">58</b><span>в обзвоне</span></span><span class="pnum ok"><b class="num">3</b><span>вышло на работу</span></span><span class="pnum"><b class="num">0</b><span>надо отметить</span></span></span></button><button class="pcard" disabled=""><span class="phead2"><span class="ava">ГЗ</span><span class="pn"><b>Глеб З.</b><span class="meta">рекрутёр</span></span></span><span class="pnums"><span class="pnum"><b class="num">2</b><span>вакансий</span></span><span class="pnum"><b class="num">27</b><span>встреч на неделе</span></span><span class="pnum warm"><b class="num">41</b><span>в обзвоне</span></span><span class="pnum ok"><b class="num">2</b><span>вышло на работу</span></span><span class="pnum"><b class="num">0</b><span>надо отметить</span></span></span></button><button class="pcard" disabled=""><span class="phead2"><span class="ava">АК</span><span class="pn"><b>Алиса К.</b><span class="meta">рекрутёр</span></span></span><span class="pnums"><span class="pnum"><b class="num">2</b><span>вакансий</span></span><span class="pnum"><b class="num">21</b><span>встреч на неделе</span></span><span class="pnum warm"><b class="num">33</b><span>в обзвоне</span></span><span class="pnum ok"><b class="num">1</b><span>вышло на работу</span></span><span class="pnum"><b class="num">0</b><span>надо отметить</span></span></span></button></div></template><template id="h-base"><div><div class="htop"><h1>База кандидатов</h1><div class="sub">Все, кто когда-либо откликался: 12 · в активных вакансиях 12 · из закрытых 0</div></div></div><div class="acts" style="margin-top: 0px;"></div></template><template id="w-base"><div class="card" style="padding: 14px 18px; margin-bottom: var(--s4);"><input type="search" placeholder="Имя, телефон или что человек должен уметь: «мог бы продавать»" style="width: 100%; height: 58px; border: 2px solid rgb(10, 186, 89); border-radius: 14px; padding: 0px 16px; font: 400 18px / 1 Manrope, sans-serif; background: var(--surface); color: var(--ink);" disabled=""></div><div class="фильтр-ряд"><button class="btn фильтр green" disabled="">Все кандидаты</button><button class="btn фильтр" disabled="">Активные вакансии · 12</button><button class="btn фильтр" disabled="">Закрытые вакансии · 0</button><button class="btn фильтр" disabled="">Списки</button><button class="btn фильтр" style="gap: 2px;" disabled=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" style="margin-right:3px;flex:0 0 auto"><path d="M12 3.5l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 17.3 6.7 20l1.1-6L3.4 9.9l6-.8z"></path></svg><span>Избранные</span></button><button class="btn фильтр" disabled="">Выбрать вакансию</button><button class="btn фильтр" disabled="">Выбрать этап</button></div><div class="card"><button style="display: flex; align-items: center; gap: 12px; padding: 14px var(--s5); width: 100%; background: var(--surface); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font: 600 20px / 1.3 Manrope, sans-serif; color: var(--ink);" disabled=""><span class="гарм-стрелка" style="transform: rotate(-90deg);"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Менеджер по работе с клиентами<b style="color:#0ABA59;font-weight:700;margin-left:10px">3</b></span></button><div style="display: none;"><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Полина Ручейникова<span class="meta" style="margin-left:8px">22 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Менеджер по работе с клиентами</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Менеджер по работе с клиентами</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Злата Луговинова<span class="meta" style="margin-left:8px">22 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Менеджер по работе с клиентами</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Менеджер по работе с клиентами</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Ульяна Янтарцева<span class="meta" style="margin-left:8px">20 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Менеджер по работе с клиентами</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Менеджер по работе с клиентами</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div></div><button style="display: flex; align-items: center; gap: 12px; padding: 14px var(--s5); width: 100%; background: var(--surface); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font: 600 20px / 1.3 Manrope, sans-serif; color: var(--ink);" disabled=""><span class="гарм-стрелка" style="transform: rotate(-90deg);"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Координатор проектов<b style="color:#0ABA59;font-weight:700;margin-left:10px">2</b></span></button><div style="display: none;"><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Арсений Малиновцев<span class="meta" style="margin-left:8px">22 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Координатор проектов</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Координатор проектов</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Савелий Боровинский<span class="meta" style="margin-left:8px">19 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Координатор проектов</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Координатор проектов</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div></div><button style="display: flex; align-items: center; gap: 12px; padding: 14px var(--s5); width: 100%; background: var(--surface); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font: 600 20px / 1.3 Manrope, sans-serif; color: var(--ink);" disabled=""><span class="гарм-стрелка" style="transform: rotate(-90deg);"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Логист<b style="color:#0ABA59;font-weight:700;margin-left:10px">2</b></span></button><div style="display: none;"><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Роман Светлояров<span class="meta" style="margin-left:8px">21 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Логист</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Логист</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Мирон Брусницын<span class="meta" style="margin-left:8px">18 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Логист</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Логист</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div></div><button style="display: flex; align-items: center; gap: 12px; padding: 14px var(--s5); width: 100%; background: var(--surface); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font: 600 20px / 1.3 Manrope, sans-serif; color: var(--ink);" disabled=""><span class="гарм-стрелка" style="transform: rotate(-90deg);"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Помощник руководителя<b style="color:#0ABA59;font-weight:700;margin-left:10px">2</b></span></button><div style="display: none;"><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Таисия Туманцева<span class="meta" style="margin-left:8px">22 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Помощник руководителя</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Помощник руководителя</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Элина Колосовцева<span class="meta" style="margin-left:8px">19 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Помощник руководителя</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Помощник руководителя</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div></div><button style="display: flex; align-items: center; gap: 12px; padding: 14px var(--s5); width: 100%; background: var(--surface); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font: 600 20px / 1.3 Manrope, sans-serif; color: var(--ink);" disabled=""><span class="гарм-стрелка" style="transform: rotate(-90deg);"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Специалист службы поддержки<b style="color:#0ABA59;font-weight:700;margin-left:10px">2</b></span></button><div style="display: none;"><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Тимур Вербилов<span class="meta" style="margin-left:8px">22 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Специалист службы поддержки</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Специалист службы поддержки</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Платон Ветлугинов<span class="meta" style="margin-left:8px">20 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Специалист службы поддержки</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Специалист службы поддержки</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div></div><button style="display: flex; align-items: center; gap: 12px; padding: 14px var(--s5); width: 100%; background: var(--surface); border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font: 600 20px / 1.3 Manrope, sans-serif; color: var(--ink);" disabled=""><span class="гарм-стрелка" style="transform: rotate(-90deg);"><svg class="chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Дизайнер презентаций<b style="color:#0ABA59;font-weight:700;margin-left:10px">1</b></span></button><div style="display: none;"><div class="row" style="grid-template-columns: 44px minmax(0px, 1.1fr) minmax(0px, 1fr) 108px; gap: 16px; align-items: center; padding: 12px var(--s5); border-top: 1px solid var(--line); cursor: pointer; max-width: 100%; overflow: hidden;"><span class="ava пусто"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8A9099" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><span class="name" style="min-width:0">Милана Перелесова<span class="meta" style="margin-left:8px">21 декабря</span><span class="meta" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Дизайнер презентаций</span></span><span class="meta" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Дизайнер презентаций</span><span class="chip ok" style="justify-self:end;flex:0 0 auto">активная</span></div></div></div></template><template id="h-ar"><div><div class="htop"><h1>Автоответы кандидатам</h1><div class="sub">Бот сам отвечает на типовые вопросы в переписке на hh. У каждого класса вопросов один ответ: правь текст и сохраняй</div></div></div><div class="acts" style="margin-top: -7px;"><button class="btn primary" disabled="">Сохранить изменения</button></div></template><template id="w-ar"><div class="card" style="margin-bottom: var(--s4);"><div style="padding:18px var(--s5) 6px"><b style="font:600 var(--t-h3)/1.3 Manrope,sans-serif">О чём спрашивают кандидаты</b><div class="sub" style="margin-top:4px">За 30 дней: 112 вопросов. Бот закрыл сам 96 (86%), живому рекрутёру ушло 16.</div></div><div style="padding:0 var(--s5) 18px"><div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 auto;min-width:0">График работы</span><span style="flex:0 0 120px;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden"><i style="display:block;height:100%;width:38%;background:#0ABA59"></i></span><b style="flex:0 0 46px;text-align:right;font-variant-numeric:tabular-nums">42</b></div><div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 auto;min-width:0">Адрес и формат</span><span style="flex:0 0 120px;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden"><i style="display:block;height:100%;width:28%;background:#0ABA59"></i></span><b style="flex:0 0 46px;text-align:right;font-variant-numeric:tabular-nums">31</b></div><div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 auto;min-width:0">Актуальна ли вакансия</span><span style="flex:0 0 120px;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden"><i style="display:block;height:100%;width:24%;background:#0ABA59"></i></span><b style="flex:0 0 46px;text-align:right;font-variant-numeric:tabular-nums">27</b></div><div style="display:flex;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)"><span style="flex:1 1 auto;min-width:0">Перенос встречи</span><span style="flex:0 0 120px;height:8px;border-radius:999px;background:var(--surface-2);overflow:hidden"><i style="display:block;height:100%;width:11%;background:#0ABA59"></i></span><b style="flex:0 0 46px;text-align:right;font-variant-numeric:tabular-nums">12</b></div></div></div><div class="card"><div class="swrow"><div class="swtext"><b>Автоответы кандидатам</b><span>бот сам отвечает на типовые вопросы в переписке на hh</span></div><button class="sw on" disabled=""><i></i></button></div><div class="swrow"><div class="swtext"><b>Отвечать круглосуточно</b><span>иначе только в рабочие часы, остальное копится до утра</span></div><button class="sw on" disabled=""><i></i></button></div><div class="swrow" style="display: none;"><div class="swtext"><b>Рабочие часы</b><span>в это время бот отвечает кандидатам</span></div><div class="swtime"><span>с</span><input type="number" min="0" max="23" disabled="" value="21"><span>до</span><input type="number" min="1" max="24" disabled="" value="9"></div></div><div class="swrow"><div class="swtext"><b>Пауза перед ответом</b><span>живой человек не отвечает через секунду</span></div><div class="swtime"><input type="number" min="0" max="120" class="swnum" disabled="" value="3"><span>минут</span></div></div></div><div class="card testbox"><h2>Протестируйте ответ</h2><div class="shint">Введите сообщение кандидата: ниже появится ответ, который бот отправит. Это проверка, кандидату ничего не уйдёт.</div><textarea rows="2" placeholder="Например: удобно ли сейчас созвониться?" style="width: calc(100% - 2*var(--s5)); margin: 0 var(--s5) var(--s5); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: var(--s3); font: 400 var(--t-body)/1.5 Manrope; background: rgb(255, 255, 255);" disabled=""></textarea><div style="margin: var(--s4) var(--s5) var(--s5); display: none;"></div></div><div class="card"><h2>Новая тема вопросов</h2><div class="shint">Впишите несколько похожих вопросов кандидатов, по одному в строке. ИИ предложит ответ, вы поправите и сохраните: дальше бот будет отвечать сам.</div><textarea rows="3" placeholder="Есть ли у вас парковка?
+Где можно оставить машину?" style="width: calc(100% - 2*var(--s5)); margin: 0 var(--s5) var(--s3); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: var(--s3); font: 400 var(--t-body)/1.5 Manrope; background: rgb(255, 255, 255);" disabled=""></textarea><input placeholder="Название темы (заполнится само)" style="width: calc(100% - 2*var(--s5)); margin: 0 var(--s5) var(--s3); height: 52px; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 0px 14px; font: 400 var(--t-body)/1 Manrope; background: rgb(255, 255, 255); display: none;" disabled=""><textarea rows="4" placeholder="Ответ бота" style="width: calc(100% - 2*var(--s5)); margin: 0 var(--s5) var(--s3); border: 1px solid var(--line); border-radius: var(--r-ctl); padding: var(--s3); font: 400 var(--t-body)/1.5 Manrope; background: rgb(255, 255, 255); display: none;" disabled=""></textarea><div style="display: flex; gap: 12px; padding: 0 var(--s5) var(--s5); flex-wrap: wrap;"><button class="btn" disabled="">Придумать ответ</button><button class="btn primary" style="display: none;" disabled="">Сохранить тему</button></div></div><h2 style="margin: var(--s5) 0 var(--s4); font-size: var(--t-h2);">Классификатор вопросов</h2><div class="card" style="position: relative;"><h2 style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 44px;"><span>График работы</span><span class="chip">данные из вакансии</span></h2><button class="xdel" disabled="">×</button><div class="exline" style="margin: var(--s2) var(--s5) 28px; padding-bottom: var(--s5); border-bottom: 1px solid var(--line);"><span class="exlbl">Такие вопросы сюда попадают</span>Какой график? · Работа сменная?</div><div class="sbody" style="padding-top: var(--s4);"><div class="srow"><label>Ответ кандидату</label><div class="fcell"><textarea style="width: 100%; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: var(--s3); font: 400 var(--t-body)/1.5 Manrope; height: 84px;" disabled="">Здравствуйте! График пятидневный, с 10 до 19. Подробности расскажем на встрече.</textarea></div></div></div></div><div class="card" style="position: relative;"><h2 style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 44px;"><span>Адрес и формат</span><span class="chip">данные из вакансии</span></h2><button class="xdel" disabled="">×</button><div class="exline" style="margin: var(--s2) var(--s5) 28px; padding-bottom: var(--s5); border-bottom: 1px solid var(--line);"><span class="exlbl">Такие вопросы сюда попадают</span>Где находится офис? · Можно удалённо?</div><div class="sbody" style="padding-top: var(--s4);"><div class="srow"><label>Ответ кандидату</label><div class="fcell"><textarea style="width: 100%; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: var(--s3); font: 400 var(--t-body)/1.5 Manrope; height: 84px;" disabled="">Формат работы указан в вакансии. На встрече покажем офис и обсудим удалённые дни.</textarea></div></div></div></div><div class="card" style="position: relative;"><h2 style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-right: 44px;"><span>Актуальна ли вакансия</span></h2><button class="xdel" disabled="">×</button><div class="exline" style="margin: var(--s2) var(--s5) 28px; padding-bottom: var(--s5); border-bottom: 1px solid var(--line);"><span class="exlbl">Такие вопросы сюда попадают</span>Вакансия ещё открыта?</div><div class="sbody" style="padding-top: var(--s4);"><div class="srow"><label>Ответ кандидату</label><div class="fcell"><textarea style="width: 100%; border: 1px solid var(--line); border-radius: var(--r-ctl); padding: var(--s3); font: 400 var(--t-body)/1.5 Manrope; height: 84px;" disabled="">Да, вакансия открыта. Выберите удобное время на странице записи.</textarea></div></div></div></div></template><template id="t-card"><div class="prof solo"><div class="top"><div class="ph пусто"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#0ABA59" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"></circle><path d="M4.6 20c1.1-4.1 4.1-6.2 7.4-6.2s6.3 2.1 7.4 6.2"></path></svg></div><div><div class="nrow"><div class="nmain"><div class="плашкистр карточка" style="display: flex;"><span class="mi балл miсильный">резюме 9/10</span><span class="mi этап" style="background:#EEF3FF;color:#2A4B9B">откликнулся</span></div></div><div class="nside"><button class="shr" id="shr" aria-label="Поделиться" disabled=""><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c0-6 5-8 11-8V3l7 7-7 7v-4c-5 0-8 .8-11 5z"></path></svg></button><div class="scorebox" id="scorebox"><div class="sbig hi"><b>9</b><span>/10</span></div></div></div></div><div class="facts"><div><div class="k">Телефон</div><div class="v hidden-contact" style="color:var(--ink-3)">контакты скрыты в демо</div></div><div><div class="k">Почта</div><div class="v hidden-contact" style="color:var(--ink-3)">контакты скрыты в демо</div></div></div></div><div class="vacrow"><div class="k">Вакансия</div><div class="v"><button class="vaclink" id="vaclink" disabled="">Менеджер по работе с клиентами</button></div></div></div><div class="body"><div class="acts" id="pa"><div class="btn" style="background: rgb(233, 249, 241); border-color: rgb(188, 233, 210); color: rgb(8, 122, 60); cursor: default;">Оценка 9 из 10</div><button class="btn" style="padding: 0px 20px;" disabled="">История</button><button class="btn fav" style="padding: 0px 14px;" disabled=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 10l-4.4 3.7L17 20l-5-3-5 3 1.4-6.3L4 10l5.8-1.4z"></path></svg><span>Избранные</span></button><button class="btn" style="font-size: 15px; letter-spacing: -0.01em;" disabled="">Следующий этап</button></div><div id="extra"></div><div><div class="score"><div class="sh"><span class="verdict">Подходит: есть опыт общения с клиентами, график совпадает.</span></div><div class="sb"><div class="grp ok"><h4>Сильные стороны</h4><ul><li>2 года на позиции администратора</li><li>Грамотная письменная речь</li><li>Готова выйти с начала месяца</li></ul></div><div class="grp risk"><h4>Риски</h4><ul><li>Нет опыта холодных звонков</li></ul></div><div class="grp "><h4>Спросить на собеседовании</h4><ul><li>Расскажите о самом сложном разговоре с клиентом</li><li>Как вы планируете рабочий день?</li></ul></div></div></div></div><div></div><div id="rsm"><div class="sec"><p style="color:var(--ink-3)">Резюме без деталей</p></div></div></div></div></template><template id="t-sheet"><div class="prof"><div class="body"><div class="ivhead"><span class="ivphoto plain"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#8A9099" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.6"></circle><path d="M4.5 20c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"></path></svg></span><div class="ivname"><h2>Полина Ручейникова</h2><div class="role">Менеджер по работе с клиентами</div></div><span class="chip ivscore">9 из 10</span></div><div class="ivverdict">Подходит: есть опыт общения с клиентами, график совпадает.</div><div class="card"><h2>Заметки о кандидате</h2><div class="dict-wrap" style="margin: 0px 22px 14px;"><textarea class="ivnote dict-field" rows="3" spellcheck="false" placeholder="Что важно помнить об этом человеке: впечатление, договорённости, детали" style="margin: 0px; width: 100%; box-sizing: border-box;" disabled=""></textarea><div class="dict-tools"><button type="button" class="dict-btn" aria-label="Продиктовать голосом" disabled=""><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg></button></div></div><div class="dict-live"></div></div><div class="card" ivplan=""><h2>Сценарий встречи</h2><div class="ivstep"><div class="t">Знакомство<span>5 минут</span></div><div class="o">Коротко о компании и вакансии, как проходит работа</div></div><div class="ivstep"><div class="t">Опыт<span>10 минут</span></div><div class="o">Расскажите о самом сложном разговоре с клиентом · Как вы планируете рабочий день?</div></div><div class="ivstep"><div class="t">Условия<span>10 минут</span></div><div class="o">График, выезды, переработки, оплата · проверить: Нет опыта холодных звонков</div></div><div class="ivstep"><div class="t">Договорённости<span>5 минут</span></div><div class="o">Когда готов выйти, что дальше по срокам</div></div></div><div class="score"><div class="sb"><div class="grp "><h4>Что спросить на встрече</h4><ul><li>Расскажите о самом сложном разговоре с клиентом</li><li>Как вы планируете рабочий день?</li></ul></div><div class="grp ok"><h4>Сильные стороны</h4><ul><li>2 года на позиции администратора</li><li>Грамотная письменная речь</li><li>Готова выйти с начала месяца</li></ul></div><div class="grp risk"><h4>Риски</h4><ul><li>Нет опыта холодных звонков</li></ul></div></div></div><div class="card"><div class="ivdecide"><button class="btn dec take" disabled="">Берём</button><button class="btn dec reject" disabled="">Не берём</button><button class="btn fav ивфав2" disabled=""><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 10l-4.4 3.7L17 20l-5-3-5 3 1.4-6.3L4 10l5.8-1.4z"></path></svg><span>Избранные</span></button></div></div></div></div></template>
+<script>
+(function(){
+var main=document.getElementById('main'),head=document.getElementById('phead'),wrap=document.getElementById('wrap'),msgBody='';
+function tpl(id){return document.getElementById(id).innerHTML}
+function go(k){
+  head.innerHTML=tpl('h-'+k);wrap.innerHTML=tpl('w-'+k);
+  document.body.setAttribute('data-screen',k);
+  document.body.className=k==='msgs'?'split-mode':'';
+  var p=wrap.querySelector('.панельтело');msgBody=p?p.innerHTML:'';
+  document.querySelectorAll('[data-go]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-go')===k)});
+  main.scrollTop=0;window.scrollTo(0,0);
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-go]');if(b){go(b.getAttribute('data-go'));return}
+  var t=e.target.closest('.вкладка[data-k]');
+  if(t){var k=t.getAttribute('data-k');
+    wrap.querySelectorAll('.вкладка[data-k]').forEach(function(x){x.classList.toggle('on',x===t)});
+    wrap.querySelector('.панельтело').innerHTML=k==='msg'?msgBody:tpl('t-'+k);}
+});
+document.querySelectorAll('.вкладка').forEach(function(x){x.disabled=false});
+var start=location.hash.slice(1);go(document.getElementById('h-'+start)?start:'home');
+})();
+</script>
+</body>
+</html>
