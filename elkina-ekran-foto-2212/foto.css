@@ -48,7 +48,7 @@ html[data-v="4"] h1{font-size:calc(12.55*var(--u));word-spacing:.105em}
   .nomera{right:auto;left:calc(var(--kraj) - 8px);top:8px}
   html[data-v] .slova{top:60px}
   html[data-v="1"] h1{font-size:min(20.6vw,16svh,176px);word-spacing:0}
-  .kaps{--kr:.45em;width:1.2em;height:.9em;margin:-.03em 0 0 .12em}
+  .kaps{--kr:.45em;width:1.2em;height:.9em;margin:-.03em 0 0 .02em}
   .kp img{margin-left:-.657em}
   html[data-v="1"] h1>span:last-child{display:block}
   html[data-v="3"] .knopki{width:62%;min-width:0}

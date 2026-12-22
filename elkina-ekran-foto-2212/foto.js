@@ -57,7 +57,7 @@ const V={
     a.n.style.visibility=vis?'hidden':'';b.n.style.visibility=vis?'visible':'hidden';
     if(vis){b.n.style.transform=`translate(${px(X-D/2)},${px(Y-D/2)}) scale(${M})`;list(b,x);}
     else{const[ex,ey,ez]=s.oko,cx=u*s.w*P,cy=w*VYS*P,g=3.2*P/ez;a.n.style.opacity=Math.min(1,vh*4);
-      a.n.style.transform=`translate3d(${cx-D/2+(ex-cx)*g}px,${cy-D/2+(ey-cy)*g}px,${ez*g}px) scale(${(1-g)*mix(1.7,1,pruzh(vh))})`;list(a,mix(.45,x,vh));}
+      a.n.style.transform=`translate3d(${cx-D/2+(ex-cx)*g}px,${cy-D/2+(ey-cy)*g}px,${ez*g}px) rotateY(${mob?-s.mesto[2]*.8:0}rad) scale(${(1-g)*mix(1.7,1,pruzh(vh))})`;list(a,mix(.45,x,vh));}
     if(!ruka)kn.style.transform=`translate(${px(p[0]-D/2)},${px(p[1]-D/2)})`;}};},
 
 // 3. Мария выглядывает из-за ширмы над сгибом: тянется за курсором, по нажатию прячется и появляется с другой стороны
@@ -92,8 +92,8 @@ const V={
   // курсор, пролетая мимо, толкает бейдж
   hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||ruka)return;if(mx!==null){const R=hero.getBoundingClientRect(),dx=e.clientX-mx,ex=e.clientX-R.left-X0-x,ey=e.clientY-R.top-Y0-y;if(Math.abs(ex)<w*.8&&ey>-h*.6&&ey<h*1.1)vx+=lim(dx,-40,40)*7;}mx=e.clientX;});
   return{zhdat:[ph],razmer(W,H,m){const R=hero.getBoundingClientRect(),g=document.createRange();g.setStart(h1.firstChild,0);g.setEnd(h1.firstChild,h1.firstChild.data.trimEnd().length);const a=g.getBoundingClientRect(),b=fam.getBoundingClientRect(),u=Math.min(W/100,H/62.5);
-     if(m){w=lim(W*.205,76,120);h=w*1.16;X0=Math.min(W-w/2-14,(a.right-R.left+W)/2);L=Math.max(30,a.top-R.top+a.height*.44-h/2)-Y0;}
-     else{w=9.5*u;h=w*1.17;X0=(a.right+b.left)/2-R.left;L=15.1*u-Y0;}
+     if(m){w=lim(W*.19,70,120);h=w*1.16;X0=Math.min(W-w/2-14,(a.right-R.left+W)/2);L=Math.max(30,a.top-R.top+a.height*.44-h/2-7)-Y0;}
+     else{w=9.5*u;h=w*1.17;X0=(a.right+b.left)/2-R.left;L=14.3*u-Y0;}
      x=0;y=L;vx=vy=0;hero.style.setProperty('--bw',px(w));hero.style.setProperty('--bh',px(h));},
    kadr(t,d){T=t;
     if(!d){x=0;y=L;fl=cel;}else{

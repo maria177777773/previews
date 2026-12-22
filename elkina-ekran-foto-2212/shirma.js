@@ -52,7 +52,7 @@ const razmer=(W,H,m)=>{
   for(const r of ryady){r.X=r.dol.slice();r.D=r.d;r.sh.parentNode.style.perspective=(mob?62:100)*P+'px';
     Object.assign(r.t.style,{left:'-2%',width:'104%',height:9*P+'px',bottom:-4.6*P+'px'});}
   const top=mob?6.2:7.6,shag=(VYS-top-(mob?5.4:6.4))/4;ETAPY.forEach((x,i)=>{x.y=top+i*shag;x.e.style.top=x.y*P+'px';x.s=(x.y+1.4)/(VYS-(mob?4.9:6.2));});
-  c2.width=Math.round(30*P*HERO.dpr());c2.height=Math.round(VYS*P*HERO.dpr());cv.width=300;cv.height=Math.round(300*VYS/30);bufer=null;
+  c2.width=Math.round(30*P*HERO.dpr());c2.height=Math.round(VYS*P*HERO.dpr());{const h=Math.round(300*VYS/30);if(cv.width!==300||cv.height!==h){cv.width=300;cv.height=h;bufer=null;x1=x1||cv.getContext('2d',{alpha:false});x1.fillStyle='#f4f7fd';x1.fillRect(0,0,300,h);}} // иначе до следующего кадра створка чёрная
 };
 
 // ленты: три широкие ленты закручены вокруг оси воронки и сходятся в строку вакансии
