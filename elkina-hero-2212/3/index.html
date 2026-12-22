@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Мария Элькина. Сайты, боты и ИИ-инструменты</title>
+<meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты.">
+<meta name="theme-color" content="#a5e4ec">
+<link rel="icon" href="img/ryba.png">
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section class="hero" id="hero">
+  <canvas class="voda" id="voda" aria-hidden="true"></canvas>
+  <img class="maria" id="maria" src="img/maria.webp" srcset="img/maria-m.webp 364w, img/maria.webp 520w" sizes="(max-width:760px) 364px, 520px" width="520" height="950" alt="Мария Элькина в тёмном пиджаке и медных брюках с пайетками" fetchpriority="high">
+  <canvas class="voda" id="pered" aria-hidden="true"></canvas>
+
+  <div class="slova">
+    <div class="imya" id="imya">
+      <h1>Мария <span>Элькина</span></h1>
+      <p>Разрабатываю сайты, ботов <span class="nb">и&nbsp;ИИ-инструменты</span></p>
+    </div>
+    <div class="knopki">
+      <a class="kn kn-1" href="#raboty">Смотреть работы</a>
+      <a class="kn kn-2" href="#napisat">Написать</a>
+    </div>
+    <form class="steklo" id="poisk" role="search" autocomplete="off">
+      <div class="stroka">
+        <input id="pole" type="text" name="q" placeholder="Что вам нужно?" aria-label="Что вам нужно?" enterkeyhint="search" maxlength="60" spellcheck="false">
+        <button type="submit">Найти</button>
+      </div>
+      <p class="podskazki" id="podskazki">Например,
+        <button type="button">сайт</button>
+        <button type="button">бот</button>
+        <button type="button">игра</button>
+      </p>
+      <div class="nashlos" id="nashlos" aria-live="polite" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="lenta" id="raboty" aria-label="Направления и работы">
+  <ul id="dorozhka">
+    <li class="slovo"><i class="ryba r0"></i>Сайты</li>
+    <li><img src="img/event-rating.webp" width="720" height="450" alt="Сайт с рейтингом ивент-агентств"></li>
+    <li><img src="img/prokat-2.webp" width="720" height="450" alt="Каталог оборудования напрокат"></li>
+    <li class="slovo"><i class="ryba r1"></i>Боты</li>
+    <li><img src="img/dogovor-bot.webp" width="720" height="450" alt="Бот договоров: переписка и готовый документ"></li>
+    <li class="slovo"><i class="ryba r2"></i>ИИ и автоматизация</li>
+    <li><img src="img/stend-qr-2.webp" width="720" height="450" alt="Примерка логотипа на кресле-мешке"></li>
+    <li class="slovo"><i class="ryba r3"></i>Игры и микро-инструменты</li>
+    <li><img src="img/totalizator.webp" width="720" height="450" alt="Игра, где угадывают лучшие рекламные баннеры"></li>
+    <li><img src="img/tigry-komandnaya-igra.webp" width="720" height="450" alt="Игра-тренажёр для отдела продаж"></li>
+  </ul>
+</section>
+
+<section class="obo" id="obo-mne">
+  <div class="vvod">
+    <h2>Обо мне</h2>
+    <div class="rech">
+      <p class="glavnoe">Меня зовут Мария. Я&nbsp;делаю сайты, ботов, которые готовят документы, панели с&nbsp;ИИ и&nbsp;игры для обучения.</p>
+      <p>Начинаю с&nbsp;задачи: кто будет пользоваться, что сейчас делается руками и&nbsp;какой результат нужен. Потом собираю рабочий вариант и&nbsp;даю ссылку: его можно открыть с&nbsp;телефона, прокликать и&nbsp;сказать, что поправить.</p>
+    </div>
+  </div>
+
+  <article class="umeyu">
+    <div class="pro"><i class="ryba r0"></i><h3>Сайты</h3>
+      <p>Каталоги, страницы услуг и&nbsp;личные сайты. Посетитель находит нужное, считает смету и&nbsp;оставляет заявку.</p></div>
+    <figure><img src="img/prokat.webp" width="720" height="450" loading="lazy" alt="Главная страница сайта проката"><figcaption>Прокат оборудования: каталог и&nbsp;заявка со&nbsp;сметой</figcaption></figure>
+    <figure><a href="https://maria177777773.github.io/previews/byuro-knigi-v8-2026-12-19/"><img src="img/byuro-knigi.webp" width="720" height="450" loading="lazy" alt="Главная страница сайта о создании книги"><figcaption>Бюро авторских книг: можно примерить обложку</figcaption></a></figure>
+  </article>
+
+  <article class="umeyu">
+    <div class="pro"><i class="ryba r1"></i><h3>Боты</h3>
+      <p>Задают вопросы в&nbsp;Телеграме, проверяют ответы и&nbsp;возвращают готовый документ.</p></div>
+    <figure><img src="img/dogovor-bot.webp" width="720" height="450" loading="lazy" alt="Переписка с ботом и готовый договор"><figcaption>Договор и&nbsp;счёт за&nbsp;3-5 минут диалога</figcaption></figure>
+    <figure><img src="img/kp-bot.webp" width="720" height="450" loading="lazy" alt="Переписка с ботом и готовое коммерческое предложение"><figcaption>Коммерческое предложение в&nbsp;PDF по&nbsp;прайсу</figcaption></figure>
+  </article>
+
+  <article class="umeyu">
+    <div class="pro"><i class="ryba r2"></i><h3>ИИ и&nbsp;автоматизация</h3>
+      <p>ИИ разбирает отклики, записи звонков и&nbsp;тендерные задания. Таблицы и&nbsp;отчёты считаются сами.</p></div>
+    <figure><a href="https://maria177777773.github.io/previews/elkina-hr-demo-2212/"><img src="img/hr-panel.webp" width="720" height="450" loading="lazy" alt="Панель рекрутера с воронкой кандидатов"><figcaption>Панель рекрутера: ИИ оценивает кандидатов</figcaption></a></figure>
+    <figure><img src="img/voronka-podbora.webp" width="720" height="450" loading="lazy" alt="Таблица с расчётом воронки найма"><figcaption>Воронка найма с&nbsp;выгрузкой в&nbsp;Excel и&nbsp;PDF</figcaption></figure>
+  </article>
+
+  <article class="umeyu">
+    <div class="pro"><i class="ryba r3"></i><h3>Игры и&nbsp;микро-инструменты</h3>
+      <p>Тренажёры, тесты и&nbsp;калькуляторы. Открываются в&nbsp;браузере, ставить ничего не&nbsp;нужно.</p></div>
+    <figure><a href="https://hr-bot.online/_s/golodnye-tigry/"><img src="img/golodnye-tigry-3.webp" width="720" height="450" loading="lazy" alt="Экран игры-дневника питания"><figcaption>Дневник питания: говоришь, что съел, ИИ считает</figcaption></a></figure>
+    <figure><a href="https://maria177777773.github.io/kognitivnyy-profil/"><img src="img/kognitivnyy-profil-2.webp" width="720" height="450" loading="lazy" alt="Экран выбора заданий в тесте мышления"><figcaption>Тест мышления из&nbsp;10 субтестов</figcaption></a></figure>
+  </article>
+
+  <div class="prizyv" id="napisat">
+    <p class="krupno">Техническое задание писать не&nbsp;нужно</p>
+    <p>Расскажите своими словами, что сейчас отнимает время или чего не&nbsp;хватает.</p>
+  </div>
+</section>
+
+</main>
+<script src="app.js" defer></script>
+</body>
+</html>
