@@ -199,6 +199,27 @@ const igrat=async()=>{const f=FR[fi],src=BAZA+'audio/'+f.i+'.mp3';
  if(zv.src!==src)zv.src=src;try{await zv.play();}catch(e){if(e.name!=='AbortError'){stop();ru.textContent=f.ru+' (звук не загрузился, нажмите ещё раз)';}}};
 FR.forEach((f,i)=>{const b=el('button');b.type='button';b.textContent=f.k;b.addEventListener('click',()=>{if(zv&&!zv.paused)zv.pause();if(zv)zv.currentTime=0;vybor(i);igrat();});fr.append(b);});
 play.addEventListener('click',()=>{if(zv&&!zv.paused)zv.pause();else igrat();});
-new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting&&zv&&!zv.paused)zv.pause();}).observe(S);// блок ушёл с экрана, голос замолкает
+new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting&&zv&&!zv.paused)zv.pause();}).observe($('.che-verh')||S);// блок ушёл с экрана, голос замолкает
 vybor(0);
+})();
+
+// Тетрадь по алфавиту: буква на краю открывает запись, старый лист уходит через пружину. Работает только внутри своего блока.
+(()=>{'use strict';
+const S=document.querySelector('.che'),T=S&&S.querySelector('.che-tetr');if(!T)return;
+const baza=S.dataset.baza;
+if(baza){S.querySelector('.che-foto img').src=baza+'img/che-gazeta-1961.webp';S.querySelector('.che-rasskaz .che-otkr').href=baza+'pochemu-che/';}
+const L=T.querySelector('.che-listy'),z=[...T.querySelectorAll('.che-zap')],k=[...T.querySelectorAll('.che-bukvy button')],tiho=matchMedia('(prefers-reduced-motion:reduce)');
+let n=0,uhod=null;
+const snyat=e=>{// лист переворачивается вокруг пружины и исчезает
+ if(uhod)uhod.remove();uhod=e;e.classList.add('che-uhod');e.setAttribute('aria-hidden','true');T.append(e);
+ e.addEventListener('animationend',()=>{e.remove();if(uhod===e)uhod=null;});};
+const otkr=i=>{i=(i+z.length)%z.length;if(i===n)return;
+ if(!tiho.matches){const e=document.createElement('div');e.className='che-staryj';e.append(...[...z[n].childNodes].map(x=>x.cloneNode(true)));snyat(e);}
+ z[n].hidden=true;z[i].hidden=false;k.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));n=i;};
+k.forEach((b,i)=>b.addEventListener('click',()=>otkr(i)));
+L.addEventListener('click',()=>{if(!String(getSelection()))otkr(n+1);});
+T.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();otkr(n+d);k[n].focus();});
+// обложка открывается, когда тетрадь доехала до экрана
+if(!tiho.matches&&'IntersectionObserver'in window){const o=document.createElement('div');o.className='che-staryj che-oblozhka';o.setAttribute('aria-hidden','true');o.innerHTML='<b>Че</b><i>от А до Я</i>';T.append(o);
+ new IntersectionObserver((e,io)=>{if(e[e.length-1].isIntersecting){io.disconnect();setTimeout(()=>{if(o.isConnected&&!uhod)snyat(o);else o.remove();},350);}},{threshold:.6}).observe(T);}
 })();

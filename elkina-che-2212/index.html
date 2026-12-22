@@ -19,13 +19,14 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 #fon{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:none;pointer-events:none}
 .gl #fon{display:block}
 </style>
-<link rel="stylesheet" href="che.css?v=4">
+<link rel="stylesheet" href="che.css?v=5">
 </head>
 <body>
 <canvas id="fon" aria-hidden="true"></canvas>
 <main>
 <!-- блок che: начало -->
 <section class="che" id="klub-che" aria-labelledby="che-zag">
+  <div class="che-verh">
   <div class="che-shapka">
     <h2 class="che-zag" id="che-zag">Читай как Чегевара</h2>
     <div class="che-opis"><p>Приложение, в&nbsp;котором команда читает деловые книги: голосование за&nbsp;книгу, вызовы недели, награды и&nbsp;свой стиль из&nbsp;плакатов.</p><a class="che-otkr" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener">Открыть приложение</a></div>
@@ -52,10 +53,39 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
       <div class="che-frazy" role="group" aria-label="Фразы"></div>
     </div>
   </div>
+  </div>
+  <div class="che-ist">
+    <figure class="che-foto"><img src="img/che-gazeta-1961.webp" width="750" height="637" alt="Че Гевара сидит за столом и читает газету" loading="lazy" decoding="async"><figcaption>Че читает газету La&nbsp;Nación. <span style="white-space:nowrap">Пунта-дель-Эсте</span>, Уругвай, август&nbsp;1961</figcaption></figure>
+    <div class="che-rasskaz">
+      <h3>Человек действия со&nbsp;стихами в&nbsp;рюкзаке</h3>
+      <p>Мальчишкой Эрнесто Гевара часами читал, запершись в&nbsp;ванной. В&nbsp;17&nbsp;лет завёл тетрадь и&nbsp;стал записывать туда каждую прочитанную книгу. По&nbsp;алфавиту.</p>
+      <p>В&nbsp;Боливии, в&nbsp;джунглях, за&nbsp;11&nbsp;месяцев он&nbsp;внёс в&nbsp;список 60&nbsp;книг. А&nbsp;в&nbsp;рюкзаке носил стихи, переписанные от&nbsp;руки: библиотеку на&nbsp;себе не&nbsp;унесёшь.</p>
+      <p>Спокойного времени для чтения он&nbsp;не&nbsp;ждал. Поэтому героем клуба стал Че. Отсюда и&nbsp;наше правило: читаем, чтобы действовать. А&nbsp;на&nbsp;любую толстую книгу ответ один: «Вызов принят».</p>
+      <a class="che-otkr" href="pochemu-che/">Почему Че</a>
+    </div>
+    <div class="che-tetr" role="group" aria-label="Тетрадь о Че по алфавиту">
+      <div class="che-listy" aria-live="polite">
+        <div class="che-zap"><h4>Астма</h4><p>Из-за неё читать Эрнесто учила мама, дома.</p></div>
+        <div class="che-zap" hidden><h4>Достоевский</h4><p>В&nbsp;боливийском списке Че он&nbsp;рядом со&nbsp;Стендалем и&nbsp;Кортасаром.</p></div>
+        <div class="che-zap" hidden><h4>Неруда</h4><p>Че с&nbsp;ним встречался, а&nbsp;стихи переписал в&nbsp;зелёную тетрадь, ту&nbsp;самую, из&nbsp;рюкзака.</p></div>
+        <div class="che-zap" hidden><h4>Понедельник</h4><p>Семь утра. Че&nbsp;учит своих заместителей линейному программированию. И&nbsp;задаёт на&nbsp;дом.</p></div>
+        <div class="che-zap" hidden><h4>Сартр</h4><p>Философский словарь Че&nbsp;завёл в&nbsp;17&nbsp;лет. Потом встретился и&nbsp;с&nbsp;живыми философами: Сартром и&nbsp;Симоной де&nbsp;Бовуар.</p></div>
+        <div class="che-zap" hidden><h4>Че читаем?</h4><p>Эту страницу заполняет ваша команда.</p></div>
+      </div>
+      <div class="che-bukvy">
+        <button type="button" aria-pressed="true" aria-label="А: Астма">А</button>
+        <button type="button" aria-pressed="false" aria-label="Д: Достоевский">Д</button>
+        <button type="button" aria-pressed="false" aria-label="Н: Неруда">Н</button>
+        <button type="button" aria-pressed="false" aria-label="П: Понедельник">П</button>
+        <button type="button" aria-pressed="false" aria-label="С: Сартр">С</button>
+        <button type="button" aria-pressed="false" aria-label="Ч: Че читаем?">Ч</button>
+      </div>
+    </div>
+  </div>
 </section>
 <!-- блок che: конец -->
 </main>
 <script src="fon.js"></script>
-<script src="che.js?v=4"></script>
+<script src="che.js?v=5"></script>
 </body>
 </html>
