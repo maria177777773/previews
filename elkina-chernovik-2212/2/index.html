@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Мария Элькина, разработчик: сайты, боты, ИИ и игры</title>
+<meta name="description" content="Мария Элькина делает сайты, ботов, инструменты с ИИ и игры. Каждую работу можно попробовать прямо на обложке.">
+<link rel="preload" href="../f/sofiasansextracondensed-800-900-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../i/kniga.webp" as="image">
+<link rel="stylesheet" href="../obshchee.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+<section class="ekran" id="ekran" data-s="sajty">
+  <div class="scena" data-s="sajty">
+    <div class="kadr">
+      <img src="../i/kniga.webp" width="1536" height="1024" alt="Книга в тканевом переплёте">
+      <div class="nadpis" aria-hidden="true"><b id="oblimya">Ваше имя</b><span>Дело жизни</span></div>
+    </div>
+  </div>
+  <div class="scena" data-s="boty" inert>
+    <div class="kadr">
+      <img src="../i/boty.webp" width="1536" height="1024" alt="Рука держит телефон с перепиской" loading="lazy">
+      <div class="tel tel-b">
+        <p class="chat-imya">Бот записи</p>
+        <div class="chat" id="chat" aria-live="polite">
+          <p class="ot">Здравствуйте! Приглашаем на собеседование в четверг. Во сколько вам удобно?</p>
+        </div>
+        <div class="vremya" id="vremya"><button type="button">11:00</button><button type="button">13:30</button><button type="button">16:00</button><button type="button">18:30</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="scena" data-s="ii" inert>
+    <div class="kadr"><img src="../i/golos.webp" width="1536" height="1024" alt="Красный радиоприёмник на стопке книг" loading="lazy"></div>
+  </div>
+  <div class="scena" data-s="igry" inert>
+    <div class="kadr">
+      <img src="../i/igra.webp" width="1536" height="1024" alt="Телефон среди бургера, яиц, лосося и арбуза" loading="lazy">
+      <div class="tel tel-i" id="teli"><img src="../i/tigr-ekran.webp" width="640" height="1385" alt="Экран игры с тигром" loading="lazy" data-vert-ok></div>
+    </div>
+  </div>
+
+  <header class="shapka"><a class="imya" href="#ekran">Мария Элькина</a><a href="#raboty">Все работы</a></header>
+  <div class="slova">
+    <h1><span class="r">Делаю</span> <span class="r"><button type="button" data-s="sajty" aria-pressed="true">сайты,</button></span> <span class="r"><button type="button" data-s="boty" aria-pressed="false">ботов,</button> <button type="button" data-s="ii" aria-pressed="false">ИИ</button></span> <span class="r"><button type="button" data-s="igry" aria-pressed="false">и&nbsp;игры</button></span></h1>
+    <div class="dela">
+      <div class="delo" data-s="sajty"><label for="imya">Впишите имя, и книга станет вашей</label><input id="imya" type="text" maxlength="30" autocomplete="off" spellcheck="false" placeholder="Анна Лебедева"></div>
+      <div class="delo" data-s="boty" hidden><p>Выберите время в телефоне, бот вас запишет</p></div>
+      <div class="delo" data-s="ii" hidden><p id="fraza" aria-live="polite">Книжный клуб, где хранитель разговаривает с&nbsp;читателями по-испански</p><button type="button" class="kn" id="slushat">Послушать</button></div>
+      <div class="delo" data-s="igry" hidden><p>Скажите, что съели, и&nbsp;тигр посчитает белки, жиры и&nbsp;углеводы</p><a class="kn" id="igrat" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener">Играть</a></div>
+    </div>
+  </div>
+</section>
+<div id="raboty">
+<section class="polosa p-sajty">
+  <div>
+    <div class="para">
+    <h2>Сайты</h2>
+    <article class="glav">
+      <img src="../i/r-prokat.webp" width="1440" height="900" loading="lazy" alt="Каталог проката с готовыми наборами к праздникам">
+      <h3>Прокат для праздников</h3>
+      <p>Собираете набор, видите цену за&nbsp;день и&nbsp;оставляете заявку.</p>
+      <a href="https://maria177777773.github.io/previews/prokat-v5-2026-12-01/" target="_blank" rel="noopener">Открыть прокат</a>
+    </article>
+    <article class="vtoraya">
+      <img src="../i/r-kniga.webp" width="1440" height="900" loading="lazy" alt="Сайт книжного бюро с книгой в бордовом переплёте">
+      <h3>Книжное бюро</h3>
+      <p>Вписываете имя, выбираете переплёт и&nbsp;видите свою обложку.</p>
+      <a href="https://maria177777773.github.io/previews/byuro-knigi-v8-2026-12-19/" target="_blank" rel="noopener">Открыть бюро</a>
+    </article>
+    </div>
+  </div>
+</section>
+<section class="polosa p-boty">
+  <div>
+    <div class="para">
+    <h2>Боты</h2>
+    <article class="glav">
+      <img src="../i/r-hr-panel.webp" width="1440" height="900" loading="lazy" alt="Панель подбора: воронка от отклика до выхода на работу">
+      <h3>HR-панель с&nbsp;ботом</h3>
+      <p>Бот переписывается с&nbsp;кандидатами, а&nbsp;вы видите, на каком шаге каждый.</p>
+      <a href="https://maria177777773.github.io/previews/elkina-hr-demo-2212/" target="_blank" rel="noopener">Открыть панель</a>
+    </article>
+    <article class="vtoraya">
+      <img src="../i/r-dogovor-bot.webp" width="1440" height="900" loading="lazy" alt="Чат с ботом и готовый договор">
+      <h3>Договор из&nbsp;чата</h3>
+      <p>Присылаете реквизиты, получаете договор и&nbsp;счёт.</p>
+    </article>
+    </div>
+  </div>
+</section>
+<section class="polosa p-ii">
+  <div>
+    <div class="para">
+    <h2>ИИ</h2>
+    <article class="glav">
+      <img src="../i/r-klub.webp" width="1440" height="900" loading="lazy" alt="Испанские фразы хранителя клуба с переводом">
+      <h3>Говорящий книжный клуб</h3>
+      <p>Хранитель встречает читателей по-испански и&nbsp;хвалит за&nbsp;прочитанное.</p>
+      <a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=book" target="_blank" rel="noopener">Открыть клуб</a>
+    </article>
+    <article class="vtoraya">
+      <img src="../i/r-korp-kp-bot.webp" width="1440" height="900" loading="lazy" alt="Чат, где собирается предложение, и готовый документ">
+      <h3>Предложение голосом</h3>
+      <p>Говорите «убери диджея, гостей 150», бот пересчитывает смету и&nbsp;собирает PDF.</p>
+    </article>
+    </div>
+  </div>
+</section>
+<section class="polosa p-igry">
+  <div>
+    <div class="para">
+    <h2>Игры</h2>
+    <article class="glav">
+      <img src="../i/r-tigry.webp" width="1440" height="900" loading="lazy" alt="Три экрана игры «Голодные Тигры»">
+      <h3>«Голодные Тигры»</h3>
+      <p>Рассказываете вслух, что съели, а&nbsp;тигр считает белки, жиры и&nbsp;углеводы.</p>
+      <a href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener">Играть</a>
+    </article>
+    <article class="vtoraya">
+      <img src="../i/r-kogn.webp" width="1440" height="900" loading="lazy" alt="Первый экран теста «Когнитивный профиль»">
+      <h3>Когнитивный профиль</h3>
+      <p>Десять тестов на&nbsp;память, логику и&nbsp;внимание, в&nbsp;конце сильные и&nbsp;слабые стороны.</p>
+      <a href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Пройти тест</a>
+    </article>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<script src="scena.js"></script>
+</body>
+</html>
