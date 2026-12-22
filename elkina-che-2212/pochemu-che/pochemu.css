@@ -14,7 +14,7 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 .pch-nazad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* первый экран: заголовок и рассказ слева, снимок у правого края */
 .pch-verh{display:grid;grid-template-columns:minmax(0,1fr) min(52vw,860px);grid-template-rows:auto 1fr;column-gap:clamp(36px,4.4vw,88px);align-items:start;margin-top:22px}
-.pch-verh h1{grid-area:1/1/2/3;position:relative;z-index:1;padding-left:var(--kraj);font-size:clamp(72px,11.6vw,220px);line-height:.8;font-weight:640;letter-spacing:-.065em;margin-bottom:.2em}
+.pch-verh h1{grid-area:1/1/2/3;position:relative;z-index:1;padding-left:var(--kraj);font-size:clamp(72px,11.6vw,220px);line-height:.8;font-weight:640;letter-spacing:-.065em;margin-bottom:.34em}
 .pch-foto{grid-area:2/2}
 .pch-foto img{display:block;width:100%;height:auto}
 .pch-foto figcaption{padding:14px var(--kraj) 0 0;font-size:16px;line-height:1.4}
@@ -26,8 +26,8 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
   background:linear-gradient(90deg,transparent calc(50% - 46px),rgba(23,16,79,.17) 50%,transparent calc(50% + 46px)),linear-gradient(rgba(40,90,220,.15) 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,rgba(40,90,220,.15) 1px,transparent 1px) -1px 0/24px 24px,#fbf7ec}
 .pch-tetr h2{font-size:clamp(34px,3.9vw,68px);line-height:1;font-weight:640;letter-spacing:-.045em;max-width:calc(50% - 40px);text-wrap:balance}
 .pch-tetr ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,3.4vw,54px) clamp(80px,9vw,150px);margin-top:clamp(32px,3.6vw,58px)}
-.pch-tetr li{display:grid;grid-template-columns:clamp(66px,6.6vw,112px) minmax(0,1fr);align-items:start}
-.pch-bukva{font-size:clamp(72px,7vw,122px);line-height:.76;font-weight:680;letter-spacing:-.06em;color:#d2231c}
+.pch-tetr li{display:grid;grid-template-columns:clamp(74px,7.6vw,132px) minmax(0,1fr);align-items:start}
+.pch-bukva{font-size:clamp(66px,6.6vw,116px);line-height:.8;font-weight:680;letter-spacing:-.06em;color:#d2231c}
 .pch-tetr h3{font-size:clamp(23px,1.8vw,29px);line-height:1.15;font-weight:640;letter-spacing:-.025em}
 .pch-tetr p{margin:8px 0 2px;font-size:clamp(18px,1.25vw,20px);line-height:1.45;text-wrap:pretty}
 .pch-tetr li a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:560;color:#1f2fc0;text-underline-offset:4px}
