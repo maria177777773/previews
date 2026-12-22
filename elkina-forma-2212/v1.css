@@ -45,7 +45,7 @@
   .v1 form{gap:20px}
   .fraza{gap:9px}
   .ryad-b{flex-direction:column;align-items:flex-start;gap:calc(var(--k)*1.1);margin:4px 0 calc(var(--k)*.85)}
-  .snim{width:min(36vw,190px);right:0;bottom:auto;top:-10px;z-index:2}.snim img{border-radius:12px;box-shadow:0 16px 32px rgba(8,4,60,.5)}
+  .snim{width:min(31vw,190px);right:0;bottom:auto;top:-10px;z-index:2}.snim img{border-radius:12px;box-shadow:0 16px 32px rgba(8,4,60,.5)}
   .zpt{display:none}
   .ryad-s,.v1 .sv{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.ryad-s{gap:8px}
   .v1 .sv{gap:10px;max-width:520px}.v1 .sv-t span{min-height:46px}.v1 .sv .osh{grid-column:1;padding:0}
@@ -56,3 +56,4 @@
 @media (min-width:901px) and (max-width:1240px){.ryad-s{display:grid;gap:12px}}
 /* длинное имя не заезжает под снимок */
 @media (min-width:901px){.fraza>.ryad:nth-child(2){flex-wrap:nowrap;max-width:calc(100% - clamp(300px,33vw,480px) - 24px)}.fraza>.ryad:nth-child(2)>label{flex:none}.fraza>.ryad:nth-child(2)>.rost{min-width:0}}
+@media (max-width:380px){.snim{width:27vw}}
