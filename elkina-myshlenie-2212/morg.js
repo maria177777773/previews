@@ -27,7 +27,7 @@
   // форма глаза: ug — где уголки (0 у краёв, 1 далеко за ними), ot — раскрытие 0..1
   var ug=0,ot=1;
   function glaz(){
-    var vh=sost==='vhod',cy=vh?(zagH+(H-N))/2:(H-N)*.52,r=vh?Math.max(20,(H-N-zagH)/2)/.75:(H-N)*1.5,x0=-W*.7*ug,x1=W-x0,w=x1-x0,h=r*ot;
+    var vh=sost==='vhod',cy=vh?(zagH+(H-N))/2:(H-N)*.52,r=vh?Math.max(20,Math.min((H-N-zagH)/2,uzk?W*.345:1e4))/.75:(H-N)*1.5,x0=-W*.7*ug,x1=W-x0,w=x1-x0,h=r*ot;
     function d(y,z){return 'M'+(x0-9)+' '+y+'V'+cy+'H'+x0+'C'+(x0+w*.24)+' '+(cy+z*h)+' '+(x1-w*.24)+' '+(cy+z*h)+' '+x1+' '+cy+'H'+(x1+9)+'V'+y+'Z'}
     puti[0].setAttribute('d',d(-9,-1));
     // нижнее веко держит строку с кнопками
@@ -36,16 +36,18 @@
   var zagH=200,shr=document.createElement('canvas').getContext('2d');
   function stolik(){
     var vys=H-N,s,x,y;
-    if(uzk){s=Math.max(vys/900,W/640);x=sost==='vhod'?W/2-640*s:-388*s;y=(vys-1024*s)*.62;if(sost==='vhod'){s*=.8;x=W/2-760*s;y=(zagH+vys)/2-540*s}}
+    if(uzk){s=Math.max(vys/900,W/640);x=-388*s;y=(vys-1024*s)*.62;if(sost==='vhod'){s=W/900;x=W/2-735*s;y=(zagH+vys)/2-490*s}}
     else{s=Math.max(W/1536,vys/1024);x=(W-1536*s)/2;y=Math.max(vys-1000*s,Math.min(0,-118*s));if(sost==='vhod')y=(zagH+vys)/2-480*s}
     if(sost==='vhod'){x+=mx*22;y+=my*14;x=Math.min(0,Math.max(W-1536*s,x))}
     sk=s;ox=x;oy=y;stol.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s+')'}
   function razmer(){
-    W=R.clientWidth;H=R.clientHeight;uzk=W/H<1.05;R.classList.toggle('uzk',uzk);N=syomka?90:uzk?156:Math.max(104,H*.13);R.style.setProperty('--niz',N+'px');
-    zag.style.fontSize='100px';var r=document.createRange();r.selectNodeContents(zag);var w=r.getBoundingClientRect().width||340,f=Math.min(100*(W-(uzk?32:72))/w,H*.62);
-    zag.style.fontSize=f+'px';zag.style.lineHeight='1';shr.font='900 200px "Alumni Sans"';
+    W=R.clientWidth;H=R.clientHeight;uzk=W/H<1.05;R.classList.toggle('uzk',uzk);N=syomka?90:uzk?178:Math.max(104,H*.13);R.style.setProperty('--niz',N+'px');
+    shr.font='900 200px "Alumni Sans"';
+    // слово встаёт видимыми краями букв по полям, на телефоне вытягивается вверх
+    var P=uzk?20:Math.min(64,Math.max(20,W*.034)),sl=shr.measureText('МОРГНИТЕ'),lb=-sl.actualBoundingBoxLeft/200,ink=(sl.actualBoundingBoxLeft+sl.actualBoundingBoxRight)/200-.084,f=Math.min((W-2*P)/ink,H*.62),ty=uzk&&H>640?1.9:1;
+    zag.style.fontSize=f+'px';zag.style.lineHeight='1';zag.style.left=((W-ink*f)/2-lb*f)+'px';zag.style.setProperty('--ty',ty);
     // верх и высота заглавной буквы внутри строки с line-height 1
-    var a=shr.measureText('Н'),kap=a.actualBoundingBoxAscent/200,verh=.5+(a.fontBoundingBoxAscent-a.fontBoundingBoxDescent)/400-kap,pad=uzk?24:30;zag.style.top=(pad-f*verh)+'px';zagH=pad+f*kap+(uzk?30:20);
+    var a=shr.measureText('Н'),kap=a.actualBoundingBoxAscent/200,verh=.5+(a.fontBoundingBoxAscent-a.fontBoundingBoxDescent)/400-kap,pad=uzk?24:30;zag.style.top=(pad-f*verh*ty)+'px';zagH=pad+f*kap*ty+(uzk?26:20);
     stolik();glaz();V.forEach(function(v){var a=v[1]*sk+ox,b=v[3]*sk+ox;v.vid=a<W-30&&b>30})}
   function vid(k){var b=veshch[k][6],x=b[1]*sk+ox,y=b[2]*sk+oy;return x>=-b[3]*sk*.12&&x+b[3]*sk<=W+b[3]*sk*.12&&y>=-b[4]*sk*.12&&y+b[4]*sk<=H-N+b[4]*sk*.12}
   function anim(ms,f,k){if(tiho){f(1);return k&&setTimeout(k,ms)}var t0=performance.now();(function sh(t){var q=Math.min(1,Math.max(0,(t-t0)/ms));f(q<.5?2*q*q:1-2*(1-q)*(1-q));q<1?requestAnimationFrame(sh):k&&k()})(t0)}

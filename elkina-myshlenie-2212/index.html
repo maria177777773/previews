@@ -31,9 +31,9 @@ body{background:#fff;color:#111;font:450 18px/1.45 Onest,"Segoe UI",system-ui,sa
 .syomka .per{display:none}
 @media(max-width:760px){.per{padding:0 8px}.per a{padding:0 13px}.per a span{display:none}.karty{flex-direction:column;align-items:center;justify-content:flex-start;gap:24px;padding:20px 16px}.karty .bol{width:100%}}
 </style>
-<link rel="stylesheet" href="lico.css?v=1">
-<link rel="stylesheet" href="morg.css?v=1">
-<link rel="stylesheet" href="lish.css?v=1">
+<link rel="stylesheet" href="lico.css?v=2">
+<link rel="stylesheet" href="morg.css?v=2">
+<link rel="stylesheet" href="lish.css?v=2">
 </head>
 <body>
 <nav class="per" aria-label="Варианты">
@@ -56,7 +56,7 @@ body{background:#fff;color:#111;font:450 18px/1.45 Onest,"Segoe UI",system-ui,sa
   <svg class="morg-veki" aria-hidden="true"><path/><path/></svg>
   <h1 class="morg-zag" id="morg-zag">Моргните</h1>
   <div class="morg-niz"><p class="morg-p" aria-live="polite"></p>
-    <div class="morg-kn"><button class="morg-b" type="button">Открыть глаза</button><a class="morg-b morg-b2" href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Пройти весь тест</a></div></div>
+    <div class="morg-kn"><button class="morg-b" type="button">Начать</button><a class="morg-b morg-b2" href="https://maria177777773.github.io/kognitivnyy-profil/" target="_blank" rel="noopener">Пройти весь тест</a></div></div>
 </section>
 <!-- 3. Кто лишний: выбор -->
 <section class="lish" id="mysh-lish" aria-labelledby="lish-zag" hidden>
@@ -71,12 +71,12 @@ body{background:#fff;color:#111;font:450 18px/1.45 Onest,"Segoe UI",system-ui,sa
   var d=document.documentElement.dataset,v=+d.v,k=d.vid==='karta',im=['Лицо','Моргните','Кто лишний'];
   document.getElementById('per-v').innerHTML=im.map(function(t,i){return '<a href="?v='+(i+1)+(k?'&vid=karta':'')+'"'+(i+1===v?' aria-current="page"':'')+' aria-label="Вариант '+(i+1)+': '+t+'">'+(i+1)+'<span>&nbsp;'+t+'</span></a>'}).join('');
   document.getElementById('per-vid').innerHTML='<a href="?v='+v+'"'+(k?'':' aria-current="page"')+'>Экран</a><a href="?v='+v+'&vid=karta"'+(k?' aria-current="page"':'')+'>Карточка</a>';
-  if(k){var c=document.getElementById('karty');c.innerHTML='<img class="bol" src="karty/'+v+'.webp?v=1" width="1280" height="960" alt="Карточка «'+im[v-1]+'»"><img class="mal" src="karty/'+v+'.webp?v=1" width="1280" height="960" alt="Та же карточка шириной 300 пикселей">';c.hidden=false}
+  if(k){var c=document.getElementById('karty');c.innerHTML='<img class="bol" src="karty/'+v+'.webp?v=2" width="1280" height="960" alt="Карточка «'+im[v-1]+'»"><img class="mal" src="karty/'+v+'.webp?v=2" width="1280" height="960" alt="Та же карточка шириной 300 пикселей">';c.hidden=false}
   else document.getElementById(['mysh-lico','mysh-morg','mysh-lish'][v-1]).hidden=false;
 })();
 </script>
-<script src="lico.js?v=1"></script>
-<script src="morg.js?v=1"></script>
-<script src="lish.js?v=1"></script>
+<script src="lico.js?v=2"></script>
+<script src="morg.js?v=2"></script>
+<script src="lish.js?v=2"></script>
 </body>
 </html>

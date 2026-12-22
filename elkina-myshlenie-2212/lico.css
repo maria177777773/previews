@@ -7,7 +7,7 @@
 .lico-pol[data-p="1"]{height:calc(218px*var(--s))}
 .lico-pol[data-p="2"]{height:calc(416px*var(--s))}
 .lico-lenta,.lico-kadr{position:absolute;inset:0}
-.lico-kadr{will-change:transform;background-repeat:no-repeat;background-size:calc(2400px*var(--s)) auto;background-position:calc(var(--cx) - 1200px*var(--s)) 100%}
+.lico-kadr{left:-1px;right:-1px;will-change:transform;background-repeat:no-repeat;background-size:calc(2400px*var(--s)) auto;background-position:calc(var(--cx) - 1200px*var(--s)) 100%}
 .lico-pol[data-p="2"] .lico-kadr{background-position-y:0}
 .lico.igra .lico-pol{cursor:grab}
 .lico.tyanu .lico-pol{cursor:grabbing}
@@ -39,7 +39,9 @@
 .lico.uzk .lico-p{display:none}
 .lico.uzk .lico-p-mob{display:block;margin-top:10px;font-size:18px}
 .lico.uzk .lico-kn{max-width:none;bottom:20px}
-.lico.uzk .lico-b{height:56px;font-size:17px}
+.lico.uzk .lico-b{height:56px;font-size:16px}
+.lico.uzk .lico-b2{box-shadow:inset 0 0 0 2px #111}
+.lico.uzk .lico-b2:focus-visible{box-shadow:0 0 0 7px #111}
 .lico.uzk .lico-str{width:46px;height:46px}
 .lico.uzk .lico-str.nazad{right:auto;left:10px}.lico.uzk .lico-str.vper{right:10px}
 .syomka .lico-p,.syomka .lico-kn{display:none}
