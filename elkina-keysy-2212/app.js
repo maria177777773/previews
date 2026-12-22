@@ -1,0 +1,10 @@
+(()=>{'use strict';
+const o=document.getElementById('okno'),im=o.querySelector('img');
+document.querySelectorAll('.lupa').forEach(b=>b.onclick=()=>{const i=b.querySelector('img');im.src=i.currentSrc||i.src;im.alt=i.alt;o.showModal();});
+o.onclick=e=>{if(e.target!==im)o.close();};
+const m=[...document.querySelectorAll('.menu a')],lenta=document.querySelector('.menu div'),k=[...document.querySelectorAll('.kejs')];let tek=-2,zd=0;
+const gde=()=>{zd=0;let n=-1;k.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.4)n=i;});if(n===tek)return;tek=n;
+ m.forEach((a,i)=>i===n?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ if(n>=0)lenta.scrollTo({left:m[n].offsetLeft-lenta.offsetLeft-lenta.clientWidth/2+24});};
+addEventListener('scroll',()=>{if(!zd)zd=requestAnimationFrame(gde);},{passive:true});gde();
+})();
