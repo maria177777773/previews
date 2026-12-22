@@ -296,6 +296,10 @@ form{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:24px 20px}
 [data-bright]:not(.over) #shade{--v:.72;--w:.9}
 #name{text-shadow:0 0 .22em hsl(var(--h) var(--s) 5%/.5)}
 #facts p,#clock{text-shadow:0 0 14px hsl(var(--h) var(--s) 5%/.7),0 0 5px hsl(var(--h) var(--s) 5%/.45)}
+@media (min-width:900px){
+  #facts{position:relative;isolation:isolate}#name{position:relative;z-index:1}
+  [data-bright] #facts::before{content:"";position:absolute;z-index:-1;inset:-21vw -11vw -7vw;background:radial-gradient(closest-side,hsl(var(--h) var(--s) 5%/.62),hsl(var(--h) var(--s) 5%/.5) 45%,hsl(var(--h) var(--s) 5%/.18) 76%,transparent);pointer-events:none}
+}
 </style>
 </head>
 <body data-view="film">
