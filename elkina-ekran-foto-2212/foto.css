@@ -1,0 +1,59 @@
+/* Фото Марии, четыре решения. u = единица сцены */
+.hero button{position:absolute;left:0;top:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nomera a{width:46px;height:46px}
+
+/* 1. капсула в имени */
+html[data-v="1"] h1{font-size:calc(10.95*var(--u));top:calc(3.6*var(--u));word-spacing:-.25em}
+.kaps{--kr:calc(4.65*var(--u));display:inline-block!important;position:relative;vertical-align:top;width:calc(13*var(--u));height:calc(9.3*var(--u));margin:calc(.95*var(--u)) calc(1.1*var(--u)) 0 calc(1.9*var(--u));cursor:pointer;pointer-events:auto;letter-spacing:0}
+.kf,.kp{position:absolute;inset:0}
+.kp img{position:absolute;left:50%;bottom:0;height:146%;width:auto;max-width:none;aspect-ratio:1;margin-left:calc(-6.79*var(--u));transform-origin:50% 100%}
+html[data-v="1"] h1 span{will-change:transform}
+html[data-v="1"] h1>span:last-child{display:inline-block}
+
+/* 2. наклейка */
+.nak{position:absolute;left:0;top:0;width:var(--nd);height:var(--nd);pointer-events:none;will-change:transform}
+.nak.v-ruke{z-index:6;visibility:hidden;filter:drop-shadow(0 12px 14px rgba(10,4,50,.45))}
+#scena .nak{filter:drop-shadow(0 2px 3px rgba(20,8,40,.4))}
+.nak-p{position:absolute;inset:0;transform:rotate(-44deg)}
+.nak-l,.nak-z{position:absolute;inset:0;border-radius:50%}
+.nak-l{background:#fff}
+.nak-l::before{content:"";position:absolute;inset:5.5%;border-radius:50%;background:#4fdcff}
+.nak-l img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;transform:rotate(38deg)}
+.nak-f{position:absolute;inset:5.5%;border-radius:50%;overflow:hidden}
+.nak-z{background:linear-gradient(90deg,#fff 70%,#c9cfe4 88%,#8f98bd);transform:scaleX(-1);filter:drop-shadow(2px 0 3px rgba(20,8,40,.4))}
+.hero .nak-kn{z-index:7;width:var(--nd);height:var(--nd);border-radius:50%;cursor:grab;touch-action:none}
+.hero .nak-kn:active{cursor:grabbing}
+
+/* 3. выглядывает из-за ширмы */
+#scena .vyg{position:absolute;left:0;top:0;height:auto;max-width:none;transform-origin:50% 90%;will-change:transform}
+.hero .vyg-kn{z-index:4;border-radius:45% 45% 0 0}
+
+/* 4. бейдж на ленте */
+.bej-lenta{position:absolute;z-index:3;left:calc(var(--bw)*-.055);top:0;width:calc(var(--bw)*.11);background:linear-gradient(90deg,#ffd500,#ffe600 30%,#ffee4d 70%,#ffd900);transform-origin:50% 0;pointer-events:none;will-change:transform}
+.bej{position:absolute;z-index:6;left:0;top:0;width:var(--bw);height:var(--bh);transform-origin:50% 0;pointer-events:none;perspective:700px;will-change:transform;filter:drop-shadow(0 10px 16px rgba(10,4,50,.45))}
+.bej>b{position:absolute;z-index:2;left:50%;top:-4%;width:15%;height:11%;margin-left:-7.5%;border-radius:99px;background:linear-gradient(90deg,#aab3d0,#f7f9ff 45%,#98a2c4)}
+.bej-v{position:absolute;inset:0;transform-style:preserve-3d}
+.bej-l,.bej-o{position:absolute;inset:0;border-radius:calc(var(--bw)*.13);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bej-l{background:#fff}
+.bej-l>i{position:absolute;left:36%;right:36%;top:3.6%;height:4%;border-radius:99px;background:#2a1a86}
+.bej-f{position:absolute;left:5.5%;right:5.5%;top:11%;bottom:4.7%;border-radius:calc(var(--bw)*.09);overflow:hidden;background:#ff2e93}
+.bej-f img{position:absolute;left:-6%;bottom:0;width:112%;max-width:none;height:auto}
+.bej-o{background:#ffe600;color:#160a35;transform:rotateY(180deg);display:grid;place-items:center;font-weight:600;font-size:calc(var(--bw)*.2);letter-spacing:-.03em}
+.hero .bej-kn{z-index:7;width:var(--bw);height:var(--bh);transform-origin:50% 0;cursor:grab;touch-action:none}
+.hero .bej-kn:active{cursor:grabbing}
+html[data-v="4"] h1{font-size:calc(12.55*var(--u));word-spacing:.105em}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){
+  .nomera{right:auto;left:calc(var(--kraj) - 8px);top:8px}
+  html[data-v] .slova{top:60px}
+  html[data-v="1"] h1{font-size:min(20.6vw,16svh,176px);word-spacing:0}
+  .kaps{--kr:.45em;width:1.2em;height:.9em;margin:-.03em 0 0 .12em}
+  .kp img{margin-left:-.657em}
+  html[data-v="1"] h1>span:last-child{display:block}
+  html[data-v="3"] .knopki{width:62%;min-width:0}
+  html[data-v="4"] h1{font-size:min(21.4vw,17svh,186px);word-spacing:0}
+}
+@media (max-width:600px){
+  html[data-v="3"] .knopki{grid-template-columns:1fr;gap:10px;width:max(56%,180px)}
+}
