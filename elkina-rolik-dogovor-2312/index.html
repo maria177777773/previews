@@ -22,10 +22,10 @@ h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
 h1{font-size:clamp(38px,4vw,64px)}h2{font-size:clamp(42px,5vw,80px)}
 .glav{width:min(100%,calc((100svh - 230px)*16/9));min-width:min(100%,720px)}
 .shapka{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:clamp(20px,2vw,32px)}
-.kns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kns{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 button{min-height:60px;min-width:224px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:#140c56;font:500 18px/1 Geologica,"Segoe UI",system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .2s,transform .2s}
 button:hover{background:#dbe4ff}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #8fd0ff;outline-offset:4px}
-.ten{position:relative;border-radius:22px;box-shadow:0 34px 70px rgba(8,4,60,.45),0 5px 14px rgba(8,4,60,.26);overflow:hidden;background:#0b0838}
+.ten{position:relative;opacity:.999;border-radius:22px;box-shadow:0 34px 70px rgba(8,4,60,.45),0 5px 14px rgba(8,4,60,.26);overflow:hidden;background:#0b0838}
 .ten video{display:block;width:100%;height:auto}
 .glav .ten,.rolik{aspect-ratio:16/9}.glav video,.rolik video{height:100%;object-fit:cover}
 .boty{display:grid;grid-template-columns:1fr 1fr;gap:var(--shag);margin-top:clamp(88px,10vw,160px)}
