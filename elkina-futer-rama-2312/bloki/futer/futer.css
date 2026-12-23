@@ -22,7 +22,7 @@
 .ft-rol{margin:clamp(8px,1vw,16px) 0 0;font-size:clamp(18px,1.4vw,21px)}
 /* портрет в музейной раме: рама висит, качается, наклоняется за курсором; по золоту идёт блик */
 .ft-foto.ft-foto-rama{aspect-ratio:1040/1381;perspective:1100px}
-.ft-foto-rama i{inset:-9% -12%;width:124%;height:118%}
+.ft-foto-rama i{inset:-8% -15%;width:130%;height:116%}
 .ft-rama{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 30px 28px #0d034599) drop-shadow(0 5px 5px #0d034580)}
 .ft-foto-rama .ft-rama img{clip-path:none}
 .ft-rama span{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,transparent 38%,#fff 50%,transparent 62%) calc(var(--ft-blik,.5)*100%) 0/320% 100%}

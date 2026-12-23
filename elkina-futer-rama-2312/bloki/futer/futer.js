@@ -5,17 +5,17 @@ const $=s=>ft.querySelector(s),tiho=matchMedia('(prefers-reduced-motion:reduce)'
 const put=$('.ft-kraj path'),foto=$('.ft-foto'),plasty=[...foto.querySelectorAll(':scope>i,:scope>img')],rama=$('.ft-rama'),imya=$('.ft-imya'),slova=[...imya.children];
 imya.setAttribute('role','text');
 const bukvy=slova.flatMap(s=>{const t=s.textContent;s.textContent='';return[...t].map(c=>{const b=document.createElement('b');b.textContent=c;s.append(b);return b;});});
-let fw=0,fh=0,mesta=[],vidno=false,id=0,kx=-1e4,ky=-1e4,sila=0,cel=0;
+let mesta=[],vidno=false,id=0,kx=-1e4,ky=-1e4,sila=0,cel=0;
 let rx=0,ry=0,crx=0,cry=0;
 const TOL=[250,700],PLOTNO=.955;
 // ширина каждой буквы закреплена по жирному начертанию: при волне строка не дёргается
-const razmer=()=>{fw=foto.offsetWidth;fh=foto.offsetHeight;
+const razmer=()=>{
   imya.style.fontSize='100px';for(const b of bukvy){b.style.width='';b.style.margin='';b.style.fontWeight=600;}
   const w=bukvy.map(b=>b.getBoundingClientRect().width*PLOTNO);bukvy.forEach((b,i)=>{b.style.width=(w[i]/100).toFixed(4)+'em';});
   const est=imya.clientWidth,stolb=getComputedStyle(slova[0]).display==='block',shir=slova.map(s=>s.getBoundingClientRect().width);
   const nado=stolb?Math.max(...shir):slova[1].getBoundingClientRect().right-slova[0].getBoundingClientRect().left;imya.style.fontSize=(100*est/nado).toFixed(2)+'px';
   const o=ft.getBoundingClientRect();mesta=bukvy.map(b=>{const r=b.getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top];});};
-const kontur=(t,n)=>{const N=28,P=[];let d='';
+const kontur=(t,n)=>{const N=28,P=[],fw=plasty[n].offsetWidth,fh=plasty[n].offsetHeight;let d='';
   for(let i=0;i<N;i++){const a=i/N*Math.PI*2,k=.925+.032*Math.sin(3*a+t/1500+n*2)+.024*Math.sin(4*a-t/1150+n)+.018*Math.sin(2*a+t/2100-n);P.push([fw/2*(1+Math.cos(a)*k),fh/2*(1+Math.sin(a)*k)]);}
   for(let i=0;i<=N;i++){const a=P[i%N],b=P[(i+1)%N],x=((a[0]+b[0])/2).toFixed(1),y=((a[1]+b[1])/2).toFixed(1);d+=i?`Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${x} ${y}`:`M${x} ${y}`;}
   return`path("${d}Z")`;};
