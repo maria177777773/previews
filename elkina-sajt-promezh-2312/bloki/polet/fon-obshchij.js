@@ -52,7 +52,7 @@ gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(
 gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const ap=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
 const u={};for(const n of'RTSHMKZ')u[n]=gl.getUniformLocation(P,n);
 const tiho=matchMedia('(prefers-reduced-motion:reduce)');
-let w=0,h=0,T=14,pt=0,ps=-1,id=0,zhiv=true,dol=1,shum=1;   // dol: доля разрешения, на медленной машине половина
+let w=0,h=0,T=14,pt=0,ps=-1,id=0,zhiv=true,dol=1,shum=1.2;   // dol: доля разрешения, на медленной машине половина
 const razmer=()=>{w=c.clientWidth;h=c.clientHeight;c.width=Math.ceil(w*dol);c.height=Math.ceil(h*dol);gl.viewport(0,0,c.width,c.height);ps=-1;};
 const ris=()=>{const s=scrollY;gl.uniform2f(u.R,w,h);gl.uniform1f(u.K,dol);gl.uniform1f(u.Z,shum);gl.uniform1f(u.T,T);gl.uniform1f(u.S,s);gl.uniform1f(u.M,w<=900||w<=h?1:0);gl.drawArrays(gl.TRIANGLES,0,3);ps=s;};
 // При прокрутке кадр каждый раз, в покое не чаще 20 раз в секунду.
@@ -69,7 +69,7 @@ const go=()=>{if(!id&&zhiv)id=requestAnimationFrame(shag);};
 c.addEventListener('webglcontextlost',()=>{zhiv=false;document.documentElement.classList.remove('gl');});
 addEventListener('resize',()=>{if(c.clientWidth!==w||Math.abs(c.clientHeight-h)>1){razmer();ris();}});
 addEventListener('scroll',go,{passive:true});document.addEventListener('visibilitychange',go);tiho.addEventListener('change',go);
-window.fonShum=v=>{shum=v;ris();};   // сила зерна фона, 1 = как было; панель примерки: ?shum в адресе
+window.fonShum=v=>{shum=v;ris();};   // сила зерна фона, 1 = как было, 1.2 = выбор Маши 23.12; панель примерки: ?shum в адресе
 if(/[?&]shum/.test(location.search)){const p=document.createElement('script');p.src='bloki/polet/shum-panel.js?v=1';document.head.append(p);}
 document.documentElement.classList.add('gl');razmer();ris();go();
 })();
