@@ -51,14 +51,14 @@ h3{font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;letter-spaci
     <h3>Договоры и&nbsp;счета</h3><div class="itog"><b>3-5 минут</b><p>диалога, и&nbsp;готовы договор и&nbsp;счёт</p></div></article>
 </section>
 </main>
-<script src="fon.js" defer></script>
+<script src="fon.js?v=2" defer></script>
 <script>
 (()=>{'use strict';
 const CDN='https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/',uz=matchMedia('(max-width:600px)'),tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const g=document.getElementById('golos'),n=document.getElementById('nemoj'),kz=document.getElementById('zvuk'),kp=document.getElementById('pauza');
 let ruka=tiho;const vid=new Map();
 const pusk=v=>{const p=v.play();if(p)p.catch(()=>{})};
-const istochnik=()=>{for(const v of [g,n]){const f=CDN+'dogovor-'+v.dataset.v+(uz.matches?'-9x16':'-16x9'),t=v.currentTime;v.poster=f+'.webp';v.src=f+'.mp4?v=1';if(t)v.currentTime=t}zapusk()};
+const istochnik=()=>{for(const v of [g,n]){const f=CDN+'dogovor-'+v.dataset.v+(uz.matches?'-9x16':'-16x9'),t=v.currentTime;v.poster=f+'.webp?v=2';v.src=f+'.mp4?v=2';if(t)v.currentTime=t}zapusk()};
 const zapusk=()=>{if(vid.get(g)&&!ruka)pusk(g);if(vid.get(n)&&!tiho)pusk(n)};
 const nadpis=()=>{kz.textContent=g.muted?'Включить звук':'Выключить звук';kp.textContent=g.paused?'Смотреть':'Пауза'};
 kz.onclick=()=>{g.muted=!g.muted;if(!g.muted){g.currentTime=0;ruka=false;pusk(g)}nadpis()};

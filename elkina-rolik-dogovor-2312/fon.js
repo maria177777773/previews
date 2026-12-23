@@ -1,6 +1,6 @@
 // Единое полотно страницы: цветные пятна закреплены в координатах документа, зерно едет вместе с ними.
 (()=>{'use strict';
-const c=document.getElementById('fon'),gl=c.getContext('webgl',{antialias:false,depth:false,stencil:false,alpha:false,powerPreference:'low-power'});
+const c=document.getElementById('fon'),gl=c.getContext('webgl',{antialias:false,depth:false,stencil:false,alpha:true,powerPreference:'low-power'});
 if(!gl)return;
 const V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const F=`precision highp float;
