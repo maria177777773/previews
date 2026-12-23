@@ -197,8 +197,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static #lapsha{background:#1c30e0;color:var(--krem)}
 .static #tyani{position:absolute;inset:0;font-size:18.8vw}
 .static #tyani span{position:absolute;top:50%;margin-top:-.42em}
-.static #tyani span:first-child{right:calc(50% + 10vw)}.static #tyani span:last-child{left:calc(50% + 10vw)}
-.static .pryad{position:absolute;left:50%;top:-9vh;height:104vh;aspect-ratio:1420/1240;transform:translateX(-34%);background-image:url(t/lapsha-s.webp)!important}
+.static #tyani span:first-child{right:calc(50% + 15vw)}.static #tyani span:last-child{left:calc(50% + 17vw)}
+.static .pryad{position:absolute;left:50%;top:-9vh;height:114vh;aspect-ratio:1420/1240;transform:translateX(-20%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%);mask-image:linear-gradient(90deg,transparent,#000 4%);background-image:url(t/lapsha-s.webp)!important}
 .static #lapsha .pered{position:absolute;right:4vw;bottom:7vh}.static #lapsha .tekst{max-width:360px}
 .static #yajco{background:#d6003e;min-height:0;height:min(92vw,1300px)}
 .static .bolshoe{position:absolute;left:50%;top:50%;width:min(135vw,1900px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-2deg);background-image:url(t/yajco-k.webp)!important}
@@ -232,7 +232,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;font-weight:600}
 @media (max-height:500px) and (min-width:561px){.static #podpisi p{width:11.5em;font-size:16px}}
 @media (max-width:760px){
- .static #imya,.static #konecslovo{font-size:39vw;top:3vh;line-height:.76}
+ .static #imya,.static #konecslovo{font-size:39vw;top:3vh;line-height:.76}.static #imya{top:66px;font-size:36vw}
  .static #verh .miska{width:112vw;bottom:19.5vh}
  .static #fraza{left:124px;right:12px;width:auto;bottom:84px;font-size:22px}
  .static #kverhu{left:124px;right:14px;bottom:14px;padding:0 8px;font-size:18px}
@@ -245,7 +245,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .static #lapsha{min-height:100vh}
  .static #tyani{font-size:40vw}
  .static #tyani span:first-child{right:auto;left:2vw;top:14%;margin:0;letter-spacing:.44em}.static #tyani span:last-child{left:2vw;right:auto;top:46%;margin:0;letter-spacing:.36em}
- .static .pryad{height:74vh;top:4vh;transform:translateX(-36%)}
+ .static .pryad{height:74vh;top:4vh;transform:translateX(-36%);-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
  .static #lapsha .pered{left:20px;right:20px;bottom:5vh}
  .static #yajco{height:128vw}.static .bolshoe{width:215vw}
  .static #yajco .pered{width:72vw}.static .chas{font-size:20vw}.static #t-yajco h2{font-size:22px}.static #t-yajco h2+p{font-size:16px;margin-top:8px}
