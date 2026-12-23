@@ -1,0 +1,182 @@
+/* Блок «Голодные тигры». Приставка tgr-, html, body и теги вне .tgr не трогает. */
+@font-face{font-family:"Tgr Rubik";src:url(fonts/rubik-cyrillic.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Tgr Rubik";src:url(fonts/rubik-latin.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+@font-face{font-family:"Tgr Pixel";src:url(fonts/pixel-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Tgr Pixel";src:url(fonts/pixel-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2212}
+
+.tgr,.tgr *,.tgr ::before,.tgr ::after{box-sizing:border-box}
+.tgr *{margin:0}
+.tgr{--tgr-zh:#ffdf3d;--tgr-ch:#111;--tgr-bum:#fff8e6;--tgr-kr:#d92a1c;--tgr-or:#ff9f1a;
+  --tgr-px:"Tgr Pixel","Courier New",monospace;--tgr-kraj:clamp(16px,5vw,72px);
+  position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;flex-direction:column;
+  background:var(--tgr-zh);color:var(--tgr-ch);font:500 19px/1.45 "Tgr Rubik",Rubik,system-ui,sans-serif;letter-spacing:0;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.tgr [hidden]{display:none!important}
+.tgr button,.tgr input{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0}
+.tgr button{border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+.tgr a{color:inherit;text-decoration:none}
+.tgr :focus-visible{outline:4px solid var(--tgr-kr);outline-offset:3px}
+.tgr [tabindex="-1"]:focus{outline:none}
+.tgr-tih{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* эмодзи игры крупным пикселем, листы по 8 в ряд */
+.tgr-e{display:inline-block;width:var(--r,40px);height:var(--r,40px);font-size:calc(var(--r,40px)*.8);line-height:1;flex:none}
+.tgr-spr{background:url(img/melk.png) calc(var(--r,40px)*var(--x)*-1) calc(var(--r,40px)*var(--y)*-1)/calc(var(--r,40px)*8) auto no-repeat;image-rendering:pixelated}
+.tgr-krup{background-image:url(img/krup.png)}
+.tgr-edas{background-image:url(img/eda.png)}
+
+/* едущие обои */
+.tgr-oboi{position:absolute;z-index:-1;inset:-192px 0 0 -192px;opacity:.13;image-rendering:pixelated;background:url(img/oboi.png) 0 0/192px 192px;animation:tgr-edut 14s linear infinite;pointer-events:none}
+@keyframes tgr-edut{to{transform:translate(192px,192px)}}
+
+/* верхняя строка */
+.tgr-hud{display:flex;align-items:center;gap:36px;min-height:64px;padding:0 var(--tgr-kraj);background:var(--tgr-ch);color:var(--tgr-zh);font:400 15px/1 var(--tgr-px);white-space:nowrap}
+.tgr-hud b{font-weight:400;color:#fff}
+.tgr-och{margin-left:auto}
+.tgr .tgr-hk{min-height:48px;color:#fff}
+.tgr .tgr-hk:hover{color:var(--tgr-or)}
+.tgr-hud :focus-visible{outline-color:#fff}
+.tgr-zv i{display:inline-block;font-style:normal;width:4.2em;text-align:left}
+
+/* игра и итог лежат в одной ячейке: высота блока не прыгает */
+.tgr-ek{width:100%;max-width:1440px;padding:26px var(--tgr-kraj) 40px}
+.tgr .tgr-ek{margin:0 auto}
+.tgr-igra{display:grid}
+.tgr-igra>div{grid-area:1/1;min-width:0;visibility:hidden}
+.tgr-igra>.tgr-on{visibility:visible}
+
+/* заголовок одной строкой с пояснением */
+.tgr-zag{display:flex;align-items:center;gap:18px 34px;font:inherit}
+.tgr .tgr-zag{margin:0 0 22px}
+.tgr-logo{flex:none;font:900 clamp(60px,6.5vw,94px)/.95 "Tgr Rubik",Rubik,sans-serif;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:.13em var(--tgr-ch);paint-order:stroke fill;text-shadow:.07em .08em 0 var(--tgr-ch);transform:rotate(-1.5deg)}
+.tgr .tgr-logo{margin-left:.06em}
+.tgr-dev{max-width:19em;font-weight:800;font-size:22px;line-height:1.25;text-wrap:balance}
+.tgr-kns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px}
+.tgr .tgr-kn{display:grid;align-content:center;justify-items:center;gap:9px;min-height:88px;padding:10px 12px;text-align:center;color:#fff;background:var(--tgr-ch);font:400 21px/1.1 var(--tgr-px);box-shadow:inset 0 -7px 0 rgba(255,255,255,.2);transition:background-color .12s}
+.tgr .tgr-kn small{font:600 16px/1.2 "Tgr Rubik",Rubik,sans-serif;text-wrap:balance}
+.tgr .tgr-kn:hover{background:#3a3222}
+.tgr .tgr-kn:active{box-shadow:none;transform:translateY(3px)}
+.tgr .tgr-kr{background:var(--tgr-kr);box-shadow:inset 0 -7px 0 rgba(0,0,0,.28)}
+.tgr .tgr-kr:hover{background:#b71f13}
+@keyframes tgr-mig{0%,62%{opacity:1}63%,100%{opacity:.25}}
+.tgr-am{animation:tgr-am .26s steps(4)}
+@keyframes tgr-am{30%{scale:1.16 .84}65%{scale:.92 1.1}}
+
+/* ИГРА */
+.tgr-pole{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px 48px;align-items:stretch}
+.tgr-lev{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tgr-sc{position:relative;flex:1;min-height:300px;display:grid;place-items:center}
+.tgr-tigr{--r:280px}
+.tgr-dysh{animation:tgr-dysh 1.2s steps(2) infinite}
+@keyframes tgr-dysh{50%{translate:0 -7px}}
+.tgr-okno{position:relative;min-height:158px;padding:22px 24px;background:var(--tgr-ch);color:#fff;box-shadow:inset 0 0 0 5px var(--tgr-ch),inset 0 0 0 9px #fff}
+.tgr-rech{font:400 17px/1.6 var(--tgr-px)}
+.tgr .tgr-pods{margin-top:10px;font-size:17px;line-height:1.35;color:var(--tgr-zh);font-weight:600}
+.tgr-pods:empty{display:none}
+.tgr-pol{display:grid;gap:9px}
+.tgr-po>span:first-child{display:flex;align-items:center;gap:9px;--r:24px}
+.tgr-po{display:grid;grid-template-columns:8.2em 1fr 9.6em;gap:12px;align-items:center;font-weight:800;font-size:18px;line-height:1.1}
+.tgr-po>span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tgr-shk{position:relative;height:24px;border:4px solid var(--tgr-ch);background:var(--tgr-ch);overflow:hidden}
+.tgr-shk i{position:absolute;inset:0;background:var(--c);transform:scaleX(var(--v,0));transform-origin:0 0;transition:transform .35s steps(7)}
+.tgr-shk i:first-child{opacity:.55;animation:tgr-mig .7s steps(1) infinite}
+.tgr-shk::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(5% - 3px),var(--tgr-ch) calc(5% - 3px) 5%)}
+
+.tgr-prav{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px;background:var(--tgr-ch);color:#fff}
+.tgr-prav :focus-visible{outline-color:var(--tgr-or)}
+.tgr-fraza{display:grid;grid-template-columns:1fr auto;gap:0}
+.tgr .tgr-fraza input{width:100%;min-width:0;height:60px;padding:0 18px;border:0;background:#fff;color:var(--tgr-ch);font-size:19px;font-weight:600;outline-offset:-4px;-webkit-appearance:none;appearance:none}
+.tgr .tgr-fraza input::placeholder{color:#6a6254;opacity:1}
+.tgr .tgr-fraza button{padding:0 20px;background:var(--tgr-kr);color:#fff;font-weight:800;font-size:18px}
+.tgr .tgr-fraza button:hover{background:#b71f13}
+.tgr-eda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;flex:1;grid-auto-rows:minmax(84px,1fr)}
+.tgr .tgr-pl{position:relative;display:grid;align-content:center;justify-items:center;gap:5px;padding:6px 2px;background:#2b261b;color:#fff;font-weight:600;font-size:16px;line-height:1.1;--r:48px;transition:background-color .1s}
+.tgr .tgr-pl:hover{background:#4d4220}
+.tgr .tgr-pl:hover .tgr-e{translate:0 -4px}
+.tgr-dej{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tgr .tgr-dej button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:66px;padding:0 6px;background:#1469b8;color:#fff;font-weight:800;font-size:20px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.28);--r:28px}
+.tgr .tgr-dej .tgr-itog{background:#5a4d22}
+.tgr .tgr-dej button:hover{filter:brightness(1.14)}
+.tgr .tgr-dej button:active{box-shadow:none;transform:translateY(2px)}
+.tgr .tgr-dej button[aria-disabled=true]{background:#38332a;color:#b9b1a0;box-shadow:none;filter:none;cursor:default}
+
+/* шкалы на чёрном: пустая часть светлее фона */
+.tgr-prav .tgr-shk{background:#4a4231;border-color:#4a4231}
+
+/* ИТОГ */
+.tgr-fin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:24px 48px;align-items:center}
+.tgr-geroj{display:grid;justify-items:center;--r:clamp(280px,27.8vw,400px)}
+.tgr-fl{font:400 17px/1.4 var(--tgr-px)}
+.tgr-zvan{font:900 clamp(56px,6.2vw,92px)/.94 "Tgr Rubik",Rubik,sans-serif;letter-spacing:-.02em;color:#fff;-webkit-text-stroke:.13em var(--tgr-ch);paint-order:stroke fill;text-shadow:.06em .07em 0 var(--tgr-ch)}
+.tgr .tgr-zvan{margin:20px 0 18px .06em}
+.tgr-zs{font-size:23px;font-weight:700;line-height:1.3}
+.tgr .tgr-fin .tgr-okno{margin-top:22px;min-height:0;font-size:18px;font-weight:500;max-width:620px}
+.tgr-okno li{list-style:none}.tgr-okno ul{padding:0}
+.tgr .tgr-okno li+li{margin-top:7px}
+.tgr .tgr-okno h4{font:400 15px/1.3 var(--tgr-px);color:var(--tgr-zh);margin-bottom:12px}
+.tgr .tgr-fin .tgr-kns{margin-top:18px;grid-template-columns:1fr;max-width:380px}
+
+/* летящая еда */
+.tgr-let{position:absolute;left:0;top:0;z-index:5;pointer-events:none;--r:48px}
+
+.tgr:not(.tgr-vid) *,.tgr:not(.tgr-vid) .tgr-oboi{animation-play-state:paused!important}
+
+
+/* что делает тигр после еды */
+.tgr-telo{position:relative}
+.tgr-korona{position:absolute;left:50%;top:-58px;margin-left:-70px!important;--r:140px;z-index:1;rotate:8deg}
+.tgr-d-drozh{animation:tgr-drozh .09s steps(2) 28}
+@keyframes tgr-drozh{0%{transform:translate(-9px,4px) rotate(-2deg)}50%{transform:translate(9px,-5px) rotate(2deg)}100%{transform:translate(-6px,-4px)}}
+.tgr-d-pryg{animation:tgr-pryg .5s steps(7) 2}
+@keyframes tgr-pryg{0%{transform:scale(1.14,.86)}45%{transform:translateY(-44px) scale(.94,1.08)}100%{transform:scale(1.1,.9)}}
+.tgr-d-korona{animation:tgr-tanec .5s steps(6) 5}
+@keyframes tgr-tanec{25%{transform:translateX(-26px) rotate(-12deg)}75%{transform:translateX(26px) rotate(12deg)}}
+.tgr-d-kot{animation:tgr-kot .5s steps(6)}
+@keyframes tgr-kot{0%{transform:scale(1.5) rotate(180deg)}}
+.tgr-d-golod{animation:tgr-golod .42s steps(5) 8}
+@keyframes tgr-golod{50%{transform:scale(1.12,.86)}}
+.tgr-d-kach{animation:tgr-kach .35s steps(5) 4}
+@keyframes tgr-kach{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.tgr-krik{position:absolute;z-index:4;left:0;right:0;top:4px;text-align:center;font:400 clamp(30px,min(5vw,46vw/var(--d,6)),62px)/1 var(--tgr-px);-webkit-text-stroke:12px var(--tgr-ch);paint-order:stroke fill;white-space:nowrap;transform:rotate(-8deg);pointer-events:none}
+.tgr-vsp{position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none}
+
+/* вся игра */
+.tgr-vsya{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px 48px;align-items:center}
+.tgr .tgr-vsya{margin-top:36px}
+.tgr-tels{position:relative;height:270px;overflow:hidden}
+.tgr .tgr-tel{position:absolute;top:16px;width:200px;height:auto;border:7px solid var(--tgr-ch);border-radius:28px;display:block}
+.tgr-tel1{left:calc(50% - 206px);transform:rotate(-5deg)}.tgr-tel2{left:calc(50% + 6px);transform:rotate(5deg)}
+.tgr-vtx{font-size:22px;font-weight:700;line-height:1.35;max-width:26em;text-wrap:pretty}
+.tgr .tgr-vsya .tgr-kn{width:100%;max-width:380px;margin-top:18px}
+
+@media (max-width:1160px) and (min-width:861px){.tgr-pole,.tgr-fin,.tgr-vsya{column-gap:28px}.tgr-po{grid-template-columns:7.8em 1fr 8.4em;font-size:16px}.tgr-rech{font-size:15px}.tgr-prav{padding:14px}.tgr .tgr-pl{font-size:14px}.tgr-tigr{--r:240px}.tgr-dev{font-size:18px}}
+@media (max-width:860px){
+  .tgr{font-size:17px}
+  .tgr-hud{min-height:52px;gap:14px;font-size:12px}.tgr-zv i{width:4em}
+  .tgr-ek{padding:20px var(--tgr-kraj) 32px}
+  .tgr-zag{flex-direction:column;align-items:flex-start;gap:12px}.tgr .tgr-zag{margin-bottom:14px}
+  .tgr-logo{font-size:min(11.4vw,84px)}.tgr-dev{font-size:18px;max-width:none}
+  .tgr-pole{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tgr-lev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center}
+  .tgr-sc{min-height:150px}.tgr-tigr{--r:120px}.tgr-korona{--r:64px;margin-left:-32px!important;top:-30px}
+  .tgr-krik{left:-12px;right:auto;min-width:150px;font-size:min(26px,190px/var(--d,6));-webkit-text-stroke-width:8px;top:-4px}
+  .tgr-okno{min-height:216px;padding:16px}
+  .tgr-rech{font-size:13px;line-height:1.5}.tgr .tgr-pods{font-size:15px;line-height:1.3;margin-top:7px}
+  .tgr .tgr-prav{margin:0 calc(var(--tgr-kraj)*-1)}.tgr-prav{padding:14px var(--tgr-kraj) 16px;gap:12px}
+  .tgr .tgr-fraza input{height:56px;font-size:17px;padding:0 12px}.tgr .tgr-fraza button{padding:0 14px;font-size:16px}
+  .tgr-eda{gap:6px;grid-auto-rows:82px}
+  .tgr .tgr-pl{font-size:13.5px;--r:40px;gap:4px;padding:4px 0}
+  .tgr-pol{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .tgr-po .tgr-e{display:none}
+  .tgr-po{grid-template-columns:auto auto;gap:3px 6px;font-size:14.5px;font-weight:700}
+  .tgr-shk{grid-column:1/-1;grid-row:2;height:18px;border-width:3px}
+  .tgr .tgr-dej button{min-height:58px;font-size:18px}
+  .tgr-fin{grid-template-columns:minmax(0,1fr);gap:14px;align-content:center}
+  .tgr-geroj{--r:200px}.tgr-fl{font-size:14px}
+  .tgr-zvan{font-size:min(13.6vw,84px)}.tgr .tgr-zvan{margin:14px 0 12px .06em}
+  .tgr-zs{font-size:19px}.tgr .tgr-fin .tgr-okno{margin-top:16px;font-size:16px}
+  .tgr-vsya{grid-template-columns:minmax(0,1fr);gap:14px}.tgr .tgr-vsya{margin-top:24px}
+  .tgr-tels{height:220px}.tgr .tgr-tel{width:150px;border-width:5px;border-radius:20px}.tgr-tel1{left:calc(50% - 158px)}.tgr-tel2{left:calc(50% + 8px)}
+  .tgr-vtx{font-size:19px}.tgr .tgr-vsya .tgr-kn{max-width:none}
+}
+@media (max-width:359px){.tgr-lev{grid-template-columns:96px minmax(0,1fr)}.tgr-tigr{--r:96px}.tgr .tgr-pl{font-size:12px}.tgr-po{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.tgr *,.tgr ::before,.tgr ::after{animation:none!important;transition:none!important}}

@@ -1,0 +1,11 @@
+Код блока (index.html, boty.css, boty.js) написан для этого сайта, стороннего кода в нём нет.
+
+Живые смайлы (img/1f*.webp, img/23f0*.webp, img/2728*.webp)
+Noto Emoji Animation, автор Google, лицензия Creative Commons Attribution 4.0 (CC BY 4.0)
+Источник: https://googlefonts.github.io/noto-emoji-animation/
+Лицензия: https://creativecommons.org/licenses/by/4.0/legalcode
+Изменения: уменьшены до 192 px, часть кадров убрана; файлы с «-s» это один неподвижный кадр.
+Статус: лицензию подтверждает блог Google, https://developers.googleblog.com/2022/09/updates-to-emoji-new-characters-animation-colors-and-more.html
+
+Шрифт Geologica (fonts/ и знак «₽» внутри boty.css)
+SIL Open Font License 1.1, https://fonts.google.com/specimen/Geologica

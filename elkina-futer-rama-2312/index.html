@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: сайты, боты и ИИ-инструменты</title>
+<meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты: от разбора задачи до запуска.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="bloki/ekran/fon.css?v=e1a1fa">
+<link rel="stylesheet" href="bloki/ekran/ekran.css?v=3863de">
+<link rel="stylesheet" href="bloki/che/che.css?v=47f49b">
+<link rel="stylesheet" href="bloki/raboty/raboty.css?v=d24dff">
+<link rel="stylesheet" href="bloki/dialog/dialog.css?v=00b463">
+<link rel="stylesheet" href="bloki/boty/boty.css?v=562a58">
+<link rel="stylesheet" href="bloki/kalendar/kalendar.css?v=1d2dd7">
+<link rel="stylesheet" href="bloki/polet/polet.css?v=46ed8f">
+<link rel="stylesheet" href="bloki/brending/brending.css?v=d78496">
+<link rel="stylesheet" href="bloki/tigry/tigry.css?v=7fa4a4">
+<link rel="stylesheet" href="bloki/volki/volki.css?v=0d7834">
+<link rel="stylesheet" href="bloki/globus/globus.css?v=e0fd76">
+<link rel="stylesheet" href="bloki/obo-mne/obo-mne.css?v=1df080">
+<link rel="stylesheet" href="bloki/papka/papka.css?v=121f83">
+<link rel="stylesheet" href="bloki/futer/futer.css?v=rama1">
+<style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */
+/* стыки: воздух между соседними блоками, как у остальных */
+#klub-che{margin-top:clamp(48px,6vw,96px)}#dialog{margin-top:clamp(40px,5vw,84px)}
+#polet{margin-top:clamp(72px,6vw,96px)}
+#tigry{margin-top:clamp(56px,6vw,96px)}/* кнопки HR-панели не липнут к чёрной полосе «Тигров» */
+@media(max-width:600px){.rb-hr-palitra{gap:4px}}/* под подсказками вакансий не меньше 16 px */</style>
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<main>
+<div class="ek" id="ekran" data-img="bloki/ekran/img/">
+  <section class="ek-hero" aria-label="Мария Элькина">
+    <div class="ek-scena" aria-hidden="true"></div>
+    <div class="ek-slova">
+      <h1>Мария <span>Варламова</span></h1>
+      <p>Разрабатываю сайты, ботов и&nbsp;<span class="ek-nb">ИИ-инструменты</span></p>
+      <div class="ek-knopki">
+        <a class="ek-kn ek-kn-svet" href="#raboty">Смотреть работы</a>
+        <a class="ek-kn ek-kn-steklo" href="#dialog">Написать</a>
+      </div>
+    </div>
+  </section>
+  <section class="ek-stroka" id="raboty" aria-labelledby="ek-h-raboty">
+    <h2 class="ek-tolko-chtec" id="ek-h-raboty">Направления и работы</h2>
+    <div class="ek-lenta ek-lenta-slova" data-skorost="-38"><ul>
+      <li>Сайты</li><li>Боты</li><li>ИИ-инструменты</li><li>Сметы и документы</li><li>Игры</li><li>Панели</li><li>Автоматизация</li>
+    </ul></div>
+    <div class="ek-lenta ek-lenta-raboty" data-skorost="34" tabindex="0" role="group" aria-label="Снимки работ"><ul></ul></div>
+  </section>
+  <button class="ek-m-kn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i></button>
+  <dialog class="ek-m" aria-label="Меню">
+    <canvas aria-hidden="true"></canvas>
+    <div class="ek-m-kl" aria-hidden="true"></div>
+    <ul class="ek-m-sp">
+      <li><a style="--n:0" href="#polet" data-foto="l-stena.webp">Кейсы</a></li>
+      <li><a style="--n:1" href="#klub-che" data-foto="l-ekrany.webp">Клуб</a></li>
+      <li><a style="--n:2" href="#cheloveki" data-foto="l-propuska.webp">Человеки</a></li>
+      <li><a style="--n:3" href="#tender" data-foto="tp-pech.webp">Тендер-Печь</a></li>
+      <li><a style="--n:4" href="#tender" data-tochno="hr-panel" data-foto="l-hr-panel.webp">HR-панель</a></li>
+      <li><a style="--n:5" href="#boty" data-foto="bot-dogovor.webp">Боты</a></li>
+      <li><a style="--n:6" href="#tigry" data-foto="l-tigry.webp">Игры</a></li>
+      <li><a style="--n:7" href="#obo-mne" data-foto="m-obo-mne.webp">Обо мне</a></li>
+      <li><a class="ek-m-gl" style="--n:8" href="#dialog" data-foto="l3.webp">Заявка</a></li>
+    </ul>
+    <button class="ek-m-kn ek-m-zakr" type="button" aria-label="Закрыть меню"><i></i></button>
+  </dialog>
+</div>
+
+<section class="che" id="klub-che" data-baza="bloki/che/" aria-labelledby="che-zag">
+  <div class="che-verh">
+  <div class="che-shapka">
+    <h2 class="che-zag" id="che-zag">Читай как Чегевара</h2>
+    <div class="che-opis"><p>Это корпоративный книжный клуб, в&nbsp;котором команда читает деловые книги: голосование за&nbsp;книгу, вызовы недели, награды и&nbsp;свой стиль из&nbsp;плакатов.</p><a class="che-otkr" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener">Открыть клуб</a></div>
+  </div>
+  <div class="che-scena" tabindex="0" role="group" aria-roledescription="книга" aria-label="Плакаты и экраны клуба. Листайте стрелками влево и вправо"></div>
+  <div class="che-niz">
+    <div class="che-nav">
+      <button class="che-kn" type="button" data-che="-1" aria-label="Предыдущий разворот"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+      <span class="che-schet" aria-hidden="true"></span>
+      <button class="che-kn" type="button" data-che="1" aria-label="Следующий разворот"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+      <button class="che-kn che-uvel" type="button" aria-label="Увеличить страницу книги"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+      <span class="che-chtec" aria-live="polite"></span>
+    </div>
+    <div class="che-pleer" role="group" aria-labelledby="che-pl">
+      <button class="che-play" type="button" aria-label="Послушай Че">
+        <span class="che-lico"><img src="bloki/che/img/che.webp" width="320" height="320" alt="" loading="lazy" decoding="async"></span>
+        <span class="che-krasn"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="che-i-play" d="M8 5v14l11-7z"/><path class="che-i-stop" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span class="che-podp">Послушай</span></span>
+      </button>
+      <div class="che-rech">
+        <h3 id="che-pl">Голос Че создан нейросетью</h3>
+        <p class="che-es" lang="es"></p>
+        <p class="che-ru"></p>
+      </div>
+      <div class="che-volna" aria-hidden="true"></div>
+      <div class="che-frazy" role="group" aria-label="Фразы"></div>
+    </div>
+  </div>
+  </div>
+  <div class="che-pol">
+    <h3>Плакаты клуба</h3>
+    <ul class="che-ryad">
+      <li><button type="button" data-uv="b1" aria-label="Увеличить плакат «Читай как Чегевара»"><img src="bloki/che/img/b1.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
+      <li><button type="button" data-uv="b26" aria-label="Увеличить плакат «Непрочитанная глава? Значит, расстрел взглядом»"><img src="bloki/che/img/b26.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
+      <li><button type="button" data-uv="b19" aria-label="Увеличить плакат «Вива ла книга!»"><img src="bloki/che/img/b19.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
+      <li><button type="button" data-uv="b23" aria-label="Увеличить плакат «Аста ла глава, сьемпре!»"><img src="bloki/che/img/b23.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
+    </ul>
+  </div>
+  <div class="che-ist">
+    <h3 class="che-pochemu">Почему книжный клуб называется «Че»</h3>
+    <div class="che-krup"><img src="bloki/che/img/che-krupno.svg" width="1092" height="1400" alt="Че Гевара в берете, рисунок с плаката клуба" loading="lazy" decoding="async"></div>
+    <div class="che-rasskaz">
+      <p class="che-lid">Че Гевара не&nbsp;ждал спокойного времени для чтения. Поэтому клуб для занятых команд носит его имя.</p>
+      <p>Мальчишкой Эрнесто часами читал, запершись в&nbsp;ванной. В&nbsp;17&nbsp;лет завёл тетрадь и&nbsp;стал записывать туда каждую прочитанную книгу. По&nbsp;алфавиту.</p>
+      <p>В&nbsp;Боливии, в&nbsp;джунглях, за&nbsp;11&nbsp;месяцев он&nbsp;внёс в&nbsp;список 60&nbsp;книг. А&nbsp;в&nbsp;рюкзаке носил стихи, переписанные от&nbsp;руки: библиотеку на&nbsp;себе не&nbsp;унесёшь.</p>
+      <p>Отсюда и&nbsp;наше правило: читаем, чтобы действовать. А&nbsp;на&nbsp;любую толстую книгу ответ один: «Вызов принят».</p>
+      <a class="che-otkr" href="bloki/che/pochemu-che/">Вся история Че</a>
+    </div>
+    <figure class="che-foto"><img src="bloki/che/img/che-gazeta-1961.webp" width="750" height="637" alt="Че Гевара сидит за столом и читает газету" loading="lazy" decoding="async"><figcaption>Команданте Че читает газету La&nbsp;Nación. <span style="white-space:nowrap">Пунта-дель-Эсте</span>, Уругвай, август&nbsp;1961</figcaption></figure>
+    <div class="che-tetr" role="group" aria-label="Тетрадь о Че по алфавиту">
+      <div class="che-listy" aria-live="polite">
+        <div class="che-zap"><h4>Астма</h4><p>Из-за неё читать Эрнесто учила мама, дома.</p></div>
+        <div class="che-zap" hidden><h4>Достоевский</h4><p>В&nbsp;боливийском списке Че он&nbsp;рядом со&nbsp;Стендалем и&nbsp;Кортасаром.</p></div>
+        <div class="che-zap" hidden><h4>Неруда</h4><p>Че с&nbsp;ним встречался, а&nbsp;стихи переписал в&nbsp;зелёную тетрадь, ту&nbsp;самую, из&nbsp;рюкзака.</p></div>
+        <div class="che-zap" hidden><h4>Понедельник</h4><p>Семь утра. Че&nbsp;учит своих заместителей линейному программированию. И&nbsp;задаёт на&nbsp;дом.</p></div>
+        <div class="che-zap" hidden><h4>Сартр</h4><p>Философский словарь Че&nbsp;завёл в&nbsp;17&nbsp;лет. Потом встретился и&nbsp;с&nbsp;живыми философами: Сартром и&nbsp;Симоной де&nbsp;Бовуар.</p></div>
+        <div class="che-zap" hidden><h4>Че читаем?</h4><p>Эту страницу заполняет ваша команда.</p></div>
+      </div>
+      <div class="che-bukvy">
+        <button type="button" aria-pressed="true" aria-label="А: Астма">А</button>
+        <button type="button" aria-pressed="false" aria-label="Д: Достоевский">Д</button>
+        <button type="button" aria-pressed="false" aria-label="Н: Неруда">Н</button>
+        <button type="button" aria-pressed="false" aria-label="П: Понедельник">П</button>
+        <button type="button" aria-pressed="false" aria-label="С: Сартр">С</button>
+        <button type="button" aria-pressed="false" aria-label="Ч: Че читаем?">Ч</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rb rb-klub" id="klub-ekrany" aria-labelledby="rb-z4">
+  <h2 class="rb-zag" id="rb-z4">Клуб в&nbsp;телефоне</h2>
+  <ul class="rb-ekrany" data-ui-snimok data-vert-ok="ekrany-prilozheniya">
+    <li style="--f:#d2231c;--t:#fff"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener"><b>Главная</b><span>Вызов недели: дочитать три главы до&nbsp;пятницы</span><img src="bloki/raboty/img/klub-glavnaya.webp" width="600" height="1305" alt="Главный экран клуба: плакат с Че и вызов недели" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#ffe600;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=vote" target="_blank" rel="noopener"><b>Голосование</b><span>Следующую книгу команда выбирает сама</span><img src="bloki/raboty/img/klub-golosa.webp" width="600" height="1305" alt="Экран голосования за книгу" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#00bfff;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=book" target="_blank" rel="noopener"><b>Книга</b><span>Дочитал главу, отметил, получил песо</span><img src="bloki/raboty/img/klub-kniga.webp" width="600" height="1305" alt="Экран книги: польза, глава и отметка о прочтении" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#ff2e88;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=meet" target="_blank" rel="noopener"><b>Встреча</b><span>Обсуждение по&nbsp;шагам, с&nbsp;таймером</span><img src="bloki/raboty/img/klub-vstrecha.webp" width="600" height="1305" alt="Экран встречи клуба: шаги и таймер" loading="lazy" decoding="async"></a></li>
+    <li style="--f:#ff7a00;--t:#111"><a href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=rewards" target="_blank" rel="noopener"><b>Награды</b><span>За&nbsp;чтение открываются портреты и&nbsp;значки</span><img src="bloki/raboty/img/klub-nagrady.webp" width="600" height="1305" alt="Экран наград: счёт в песо и коллекция портретов" loading="lazy" decoding="async"></a></li>
+  </ul>
+</section>
+
+<section class="rb rb-chel" id="cheloveki" aria-labelledby="rb-z1">
+  <h2 class="rb-zag" id="rb-z1">«Человеки»</h2>
+  <p class="rb-vvod">Корпоративный сервис, в&nbsp;котором агентство заказывает BTL-персонал на&nbsp;мероприятия. Весь комплект проекта: сайт, платформа, фирменный стиль, фильм и&nbsp;презентация.</p>
+  <div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/film-krestnaya.mp4" data-dl="119.1">
+    <video preload="none" playsinline disablepictureinpicture></video>
+    <img class="rb-oblozhka" src="bloki/raboty/img/film.webp" width="1280" height="720" alt="Кадр из фильма: Крёстная в кресле с белым котом" loading="lazy" decoding="async">
+    <button class="rb-pusk" type="button" data-k="pusk"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>Смотреть фильм</span></button>
+    <div class="rb-pult">
+      <button type="button" data-k="pauza" aria-pressed="false" aria-label="Смотреть"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <input type="range" data-k="polz" min="0" max="119.1" step="0.1" value="0" aria-label="Перемотка">
+      <span class="rb-chasy" data-k="chasy"></span>
+      <button type="button" data-k="zvuk" aria-pressed="false" aria-label="Выключить звук"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM14.5 8a4.5 4.5 0 0 1 0 8v-2.2a2.6 2.6 0 0 0 0-3.6zM14.5 3.6a8.7 8.7 0 0 1 0 16.8v-2.1a6.7 6.7 0 0 0 0-12.6z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.4 13.6 9.8l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2-1.4-1.4-2.2 2.2z"/></svg></button>
+      <button type="button" data-k="ves" aria-pressed="false" aria-label="Во весь экран"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
+    </div>
+    <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
+  </div>
+  <div class="rb-podpis"><h3 class="rb-imya">Фильм «Крёстная мать»</h3><div><p class="rb-pro">Ролик сделан для презентации проекта внутри компании. Задача: чтобы сотрудники знали, что BTL-персонал теперь можно заказать у&nbsp;себя, в&nbsp;приложении «Человеки».</p><p class="rb-pro rb-rol">В&nbsp;ролике снялась главный HR компании, Анастасия Андреевна Баринова.</p></div></div>
+  <!-- плакат «Человеков»: лучший из трёх, остальные два только в отдельном просмотре (?ch=2, ?ch=3) -->
+  <figure class="rb-panel rb-plakat"><div class="rb-ten"><img src="bloki/raboty/img/chel-plakat-1.webp" width="1600" height="900" alt="Малиновый плакат «Человеки»: промо, официант и Дед Мороз" loading="lazy" decoding="async"></div>
+    <figcaption><div><b class="rb-imya">Плакат</b><p class="rb-pro">Промо, официант и&nbsp;Дед Мороз: кого можно заказать в&nbsp;сервисе</p></div></figcaption></figure>
+  <div class="rb-ryad">
+    <figure style="--r:1.600"><div class="rb-ten"><img src="bloki/raboty/img/chel-sajt.webp" width="1600" height="1000" alt="Главная страница сайта «Человеки»" loading="lazy" decoding="async"></div>
+      <figcaption><b class="rb-imya">Сайт</b><p class="rb-pro">Команда на ивент одной заявкой: от хостес до ведущего</p></figcaption></figure>
+    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-slajd-m.webp" width="1092" height="1092"><img src="bloki/raboty/img/chel-slajd.webp" width="1600" height="1000" alt="Первый слайд презентации «Человеки»: персонал на мероприятие в одном приложении и список проблем" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Презентация</b><p class="rb-pro">Первый слайд: какую проблему решаем</p></figcaption></figure>
+  </div>
+  <div class="rb-ryad">
+    <figure style="--r:1.774"><div class="rb-ten"><img src="bloki/raboty/img/chel-propuska.webp" width="1400" height="789" alt="Пропуска в фирменном стиле «Человеки»" loading="lazy" decoding="async"></div>
+      <figcaption><b class="rb-imya">Фирменный стиль</b><p class="rb-pro">Плакаты, пропуска, футболки и обложки соцсетей</p></figcaption></figure>
+    <figure style="--r:1.774"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-platforma-m.webp" width="1175" height="1175"><img src="bloki/raboty/img/chel-platforma.webp" width="1560" height="879" alt="Калькулятор смены на платформе «Человеки»: люди, часы и сумма для клиента" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Платформа</b><p class="rb-pro">Калькулятор: набираешь смену и&nbsp;сразу видишь стоимость</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="dlg" id="dialog" aria-labelledby="dlg-zag">
+  <div class="dlg-set">
+    <div class="dlg-l">
+      <h2 class="dlg-zag" id="dlg-zag">Оформите заказ</h2>
+      <p class="dlg-vvod">Это форма заказа. Ответьте на&nbsp;три вопроса, и&nbsp;заявка готова.</p>
+      <div class="dlg-foto"><i aria-hidden="true"></i><span><img src="bloki/dialog/img/maria-ochki.webp" width="1000" height="1000" alt=""></span><p class="dlg-podp">Мария Элькина, <span class="dlg-nb">IT-разработчик</span></p></div>
+    </div>
+    <div class="dlg-p">
+      <div class="dlg-log" role="log" tabindex="0" aria-label="Переписка"></div>
+      <form class="dlg-pult" novalidate></form>
+    </div>
+  </div>
+  <noscript><p>Чтобы оставить заявку, включите JavaScript.</p></noscript>
+</section>
+
+<section class="rb rb-tender" id="tender" aria-labelledby="rb-z2">
+  <h2 class="rb-zag" id="rb-z2">«Тендер-Печь»</h2>
+  <p class="rb-vvod">Программа для тендерного отдела собирает черновик сметы по&nbsp;тендерному заданию, менеджер проверяет и&nbsp;дополняет.</p>
+  <div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/multik-tender-pech.mp4" data-dl="139.8">
+    <video preload="none" playsinline disablepictureinpicture></video>
+    <img class="rb-oblozhka" src="bloki/raboty/img/multik.webp" width="1280" height="720" alt="Кадр из мультика: царевна с котом летит на печи над Москвой" loading="lazy" decoding="async">
+    <button class="rb-pusk" type="button" data-k="pusk"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>Смотреть мультик</span></button>
+    <div class="rb-pult">
+      <button type="button" data-k="pauza" aria-pressed="false" aria-label="Смотреть"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <input type="range" data-k="polz" min="0" max="139.8" step="0.1" value="0" aria-label="Перемотка">
+      <span class="rb-chasy" data-k="chasy"></span>
+      <button type="button" data-k="zvuk" aria-pressed="false" aria-label="Выключить звук"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM14.5 8a4.5 4.5 0 0 1 0 8v-2.2a2.6 2.6 0 0 0 0-3.6zM14.5 3.6a8.7 8.7 0 0 1 0 16.8v-2.1a6.7 6.7 0 0 0 0-12.6z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.4 13.6 9.8l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2-1.4-1.4-2.2 2.2z"/></svg></button>
+      <button type="button" data-k="ves" aria-pressed="false" aria-label="Во весь экран"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
+    </div>
+    <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
+  </div>
+  <div class="rb-podpis rb-podpis-kn"><h3 class="rb-imya">Мультик-презентация для сотрудников компании о&nbsp;том, как «Тендер-Печь» помогла отделу сократить подготовку тендера с&nbsp;7&nbsp;дней до&nbsp;15&nbsp;минут</h3><a class="rb-kn" href="kejsy/#tender-pech" aria-label="Подробнее о «Тендер-Печи»">Подробнее</a></div>
+  <div class="rb-ryad">
+    <figure style="--r:1.600"><div class="rb-ten" data-ui-snimok><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/tp-zadanie-m.webp" width="1080" height="1296"><img src="bloki/raboty/img/tp-zadanie.webp" width="1600" height="1000" alt="Окно загрузки: выбран файл с заданием и кнопка «Загрузить и разобрать»" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Загрузка задания</b><p class="rb-pro">Word, Excel или PDF, дальше разбирает ИИ</p></figcaption></figure>
+    <figure style="--r:1.600"><div class="rb-ten" data-ui-snimok><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/tp-chernovik-m.webp" width="1080" height="1296"><img src="bloki/raboty/img/tp-chernovik.webp" width="1600" height="1000" alt="Черновик сметы: позиции, количество, цены и суммы по разделам" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Черновик сметы</b><p class="rb-pro">Позиции разложены по&nbsp;разделам<span class="rb-shiroko">, количество и&nbsp;цены на&nbsp;местах</span></p></figcaption></figure>
+  </div>
+</section>
+
+<section class="bt" id="boty" aria-labelledby="bt-z">
+  <h2 class="bt-zag" id="bt-z">Боты</h2>
+  <p class="bt-vvod">Пишешь пару слов в&nbsp;чат и&nbsp;забираешь готовый документ.</p>
+  <div class="bt-rolik" data-rolik="kp" data-v16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-16x9.mp4" data-p16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-16x9.webp" data-v9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-9x16.mp4" data-p9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-9x16.webp" aria-label="Ролик: бот собирает коммерческое предложение из одной фразы" hidden></div>
+  <div class="bt-tabs" role="tablist" aria-label="Чем занят бот">
+    <button class="bt-tab" type="button" role="tab" id="bt-t-kp" data-s="kp" aria-controls="bt-scena" aria-selected="true" tabindex="0"><span>КП</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-dogovor" data-s="dogovor" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Договоры</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-smeta" data-s="smeta" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Сметы</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-zayavka" data-s="zayavka" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Заявки</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-otklik" data-s="otklik" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отклики</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-nalog" data-s="nalog" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Налоги</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-otchet" data-s="otchet" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отчёты</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-publ" data-s="publ" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Публикации</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="bt-scena" id="bt-scena" role="tabpanel" aria-labelledby="bt-t-kp" data-s="kp" data-rolik="dogovor" data-v16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-16x9.mp4" data-p16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-16x9.webp" data-v9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-9x16.mp4" data-p9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-9x16.webp">
+    <img src="bloki/boty/img/1f389-s.webp" data-koren hidden alt="">
+    <div class="bt-svet" aria-hidden="true"></div>
+    <div class="bt-prosto">
+      <div class="bt-pro bt-on" data-s="kp"><h3 class="bt-imya">Коммерческие предложения</h3><p class="bt-txt">3&nbsp;минуты сейчас занимает предложение: короткий диалог, на&nbsp;выходе PDF.</p></div>
+      <div class="bt-pro" data-s="dogovor"><h3 class="bt-imya">Договоры и&nbsp;счета</h3><p class="bt-txt">3-5&nbsp;минут диалога, и&nbsp;готовы договор и&nbsp;счёт.</p></div>
+      <div class="bt-pro" data-s="smeta"><h3 class="bt-imya">Сметы корпоративов</h3><p class="bt-txt">Услуги отмечаешь галочками, правишь голосом, на&nbsp;выходе PDF и&nbsp;Excel.</p></div>
+      <div class="bt-pro" data-s="zayavka"><h3 class="bt-imya">Заявки с&nbsp;сайта</h3><p class="bt-txt">Спрашивает число гостей и&nbsp;дату, берёт контакт и&nbsp;передаёт менеджеру.</p></div>
+      <div class="bt-pro" data-s="otklik"><h3 class="bt-imya">Отклики кандидатов</h3><p class="bt-txt">ИИ&nbsp;оценивает отклик, бот приглашает и&nbsp;записывает на&nbsp;интервью.</p></div>
+      <div class="bt-pro" data-s="nalog"><h3 class="bt-imya">Налоги</h3><p class="bt-txt">Считает, готовит платёжку и&nbsp;напоминает: за&nbsp;месяц, две недели, неделю и&nbsp;в&nbsp;день срока.</p></div>
+      <div class="bt-pro" data-s="otchet"><h3 class="bt-imya">Отчёты по&nbsp;сайту</h3><p class="bt-txt">Каждый день в&nbsp;9:00 присылает в&nbsp;Telegram, откуда пришли люди и&nbsp;заявки.</p></div>
+      <div class="bt-pro" data-s="publ"><h3 class="bt-imya">Публикации</h3><p class="bt-txt">Бот присылает ссылки на&nbsp;вышедшие материалы и&nbsp;собирает оценки.</p></div>
+    </div>
+    <div class="bt-emo" aria-hidden="true"></div>
+    <div class="bt-tel" role="group" aria-label="Переписка с ботом">
+      <div class="bt-ek">
+        <div class="bt-shap"><b></b><div><strong></strong><small>бот</small></div></div>
+        <div class="bt-lenta"></div>
+        <div class="bt-vvodka"><div class="bt-pole"><span></span></div><div class="bt-otpr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11.500l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="bt-klav" aria-hidden="true"></div>
+        <div class="bt-palec" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="bt-dok"></div>
+    <div class="bt-salut" aria-hidden="true"></div>
+  </div>
+  <div class="bt-pult">
+    <button class="bt-kn" type="button" data-d="pauza"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-i="pauza" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path data-i="pusk" d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg><span>Пауза</span></button>
+    <button class="bt-kn" type="button" data-d="povtor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M4.500 3.500v4.200h4.200" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повтор</span></button>
+  </div>
+</section>
+
+<section class="kl" id="kalendar" aria-labelledby="kl-z">
+  <h2 class="kl-zag" id="kl-z">Календарь в&nbsp;amoCRM</h2>
+  <p class="kl-vvod">Интеграция с&nbsp;amoCRM: удобный календарь, в&nbsp;котором менеджеры видят все мероприятия. Открывается одним нажатием прямо поверх сделок.</p>
+  <div class="kl-scena">
+    <div class="kl-ekran" data-shiroko="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm.mp4" data-telefon="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm-telefon.mp4">
+      <video muted loop playsinline preload="none" disablepictureinpicture aria-label="Ролик: менеджер открывает календарь, выбирает декабрь, включает фильтры и переходит в сделку"></video>
+      <picture><source media="(max-width:760px)" srcset="bloki/kalendar/img/rolik-m.webp"><img src="bloki/kalendar/img/rolik.webp" width="1920" height="1080" alt="Декабрь в календаре: открыта карточка мероприятия на 180 человек" loading="lazy" decoding="async"></picture>
+      <button class="kl-knopka" type="button" aria-label="Включить ролик"><svg data-b="pusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="pauza" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    </div>
+  </div>
+  <div class="kl-snimki">
+    <figure class="kl-god">
+      <picture><source media="(max-width:760px)" srcset="bloki/kalendar/img/god-m.webp" width="1000" height="878"><img src="bloki/kalendar/img/god.webp" width="2200" height="1238" alt="Календарь мероприятий на год: месяцы карточками, дни с мероприятиями отмечены точками" loading="lazy" decoding="async"></picture>
+      <figcaption><h3 class="kl-imya">Весь год на одном экране</h3><p class="kl-pro">Точка на дне значит, что там мероприятие. Цвет показывает этап сделки.</p></figcaption>
+    </figure>
+    <figure class="kl-mesyac">
+      <picture><source media="(max-width:760px)" srcset="bloki/kalendar/img/mesyac-m.webp" width="900" height="1060"><img src="bloki/kalendar/img/mesyac.webp" width="1600" height="1212" alt="Декабрь: мероприятия по дням и карточка с числом гостей, площадкой и суммой" loading="lazy" decoding="async"></picture>
+      <figcaption><h3 class="kl-imya">Всё о мероприятии сразу</h3><p class="kl-pro">Сколько гостей, где, на какую сумму и&nbsp;кто ведёт. Отсюда же открывается сделка. Фильтры оставляют нужных менеджеров и&nbsp;этапы.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="polet" id="polet" data-img="bloki/polet/img/" aria-labelledby="pl-z">
+  <div class="pl-shapka">
+    <h2 id="pl-z">Кейсы</h2>
+    <p>Уже решили, что создать для вас? Плакаты, сайт, мультик, бот. Нажмите на&nbsp;работу.</p>
+  </div>
+</section>
+
+<section class="br" id="brending" data-ui-snimok data-img="bloki/brending/img/" aria-labelledby="br-z">
+  <div class="br-zag">
+    <h2 id="br-z">Примерьте свой бренд</h2>
+    <p>Сервис примерки брендинга прямо на&nbsp;сайте. Напишите название поверх больших букв или загрузите логотип.</p>
+  </div>
+  <div class="br-slovo">
+    <textarea class="br-pole" rows="1" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Ваше название" aria-label="Ваше название, до 40 знаков">Сонный кит</textarea>
+    <canvas class="br-znak" aria-hidden="true" hidden></canvas>
+  </div>
+  <div class="br-scena" role="group" aria-label="Кресло-мешок: стрелки влево и вправо поворачивают, пробел останавливает"><div class="br-naklon"><canvas class="br-holst" role="img" aria-label="Кресло-мешок с надписью"></canvas></div></div>
+  <div class="br-lenta" role="radiogroup" aria-label="Изделие"></div>
+  <div class="br-pravo">
+    <div class="br-imya"><p class="br-izd">Кресло-мешок</p><p class="br-tkan">Кислотный лайм</p></div>
+    <div class="br-vk" role="tablist" aria-label="Что меняем">
+      <button type="button" role="tab" id="br-t-cvet" data-v="cvet" aria-controls="br-p-cvet" aria-selected="true">Цвет</button>
+      <button type="button" role="tab" id="br-t-grad" data-v="grad" aria-controls="br-p-grad" aria-selected="false" tabindex="-1">Градиент</button>
+      <button type="button" role="tab" id="br-t-uzor" data-v="uzor" aria-controls="br-p-uzor" aria-selected="false" tabindex="-1">Узор</button>
+      <button type="button" role="tab" id="br-t-shrift" data-v="shrift" aria-controls="br-p-shrift" aria-selected="false" tabindex="-1">Шрифт</button>
+    </div>
+    <div class="br-pan" role="tabpanel" id="br-p-cvet" aria-labelledby="br-t-cvet"><div class="br-obr" role="radiogroup" aria-label="Цвет ткани"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-grad" aria-labelledby="br-t-grad" hidden><div class="br-obr" role="radiogroup" aria-label="Градиент"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-uzor" aria-labelledby="br-t-uzor" hidden><div class="br-obr" role="radiogroup" aria-label="Узор"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-shrift" aria-labelledby="br-t-shrift" hidden><div class="br-shr" role="radiogroup" aria-label="Шрифт надписи"></div></div>
+  </div>
+  <div class="br-dej">
+    <div class="br-kn">
+      <button type="button" data-d="nazvanie">Своё название</button>
+      <button type="button" data-d="logotip">Свой логотип</button>
+      <button type="button" data-d="meshaj">Перемешать</button>
+      <button type="button" data-d="skachat">Скачать</button>
+    </div>
+    <input class="br-fajl" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Файл логотипа" tabindex="-1" hidden>
+    <label class="br-odnim" hidden><input type="checkbox" role="switch"><span>Одним цветом</span></label>
+    <p class="br-status" role="status">PNG или JPG. Логотип остаётся в&nbsp;вашем браузере.</p>
+  </div>
+  <p class="br-fraza">Я сделала примерку для стенда на&nbsp;выставке: участники примеряли свой брендинг прямо на&nbsp;месте. Потом она стала блоком для&nbsp;сайта.</p>
+</section>
+
+<section class="rb" aria-labelledby="rb-hr-z">
+  <div class="rb-hr-blok" id="hr-panel">
+  <h2 class="rb-zag" id="rb-hr-z">HR-панель</h2>
+  <p class="rb-vvod">Благодаря этой панели компания увеличила доходимость кандидатов до&nbsp;собеседования в&nbsp;5&nbsp;раз. Вырос и&nbsp;найм.</p>
+  <figure class="rb-panel"><div class="rb-ten">
+    <form class="rb-hr" data-t="6" autocomplete="off" novalidate aria-label="Новая вакансия">
+      <canvas aria-hidden="true"></canvas>
+      <div class="rb-hr-titul" role="status"><span class="rb-hr-nad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 3Q10 13 1 13Q10 13 10 22Q10 13 19 13Q10 13 10 3 Z M19 2v6 M16 5h6"/></svg><span data-h="nad">Новая вакансия</span></span><b data-h="zag">Кого ищем?</b></div>
+      <div class="rb-hr-pole"><input type="text" data-h="pole" aria-label="Должность" placeholder="Должность" value="менеджер продаж" maxlength="96" spellcheck="false" enterkeyhint="go"><i data-h="tochka"></i></div>
+      <div class="rb-hr-dela"><button class="rb-hr-kn" type="submit" data-h="sozdat">Создать вакансию<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></button><a class="rb-hr-kn" data-h="dalshe" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener" hidden>Продолжить в&nbsp;демо<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16 M14 6l6 6-6 6"/></svg></a>
+        <div class="rb-hr-idei"><button type="button">Администратор</button><button type="button">Координатор</button><button type="button">Менеджер продаж</button></div></div>
+      <div class="rb-hr-palitra"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.2 1.6-2.3-.8-1.5.1-3.2 1.9-3.2H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.6" cy="11.6" r=".9" fill="currentColor"/><circle cx="10.6" cy="7.4" r=".9" fill="currentColor"/><circle cx="15.6" cy="8" r=".9" fill="currentColor"/></svg>Цвета можно менять</p><div class="rb-hr-cveta" role="group" aria-label="Цвет панели"></div></div>
+    </form></div>
+    <figcaption><p class="rb-imya">Вакансия в&nbsp;одну строку, в&nbsp;той&nbsp;же панели отклики и&nbsp;расписание</p><div class="rb-kns"><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener">Открыть демо</a><a class="rb-kn" href="kejsy/#hr-panel" aria-label="Подробнее об HR-панели">Подробнее</a></div></figcaption></figure>
+  </div>
+</section>
+
+<section class="tgr" id="tigry" aria-labelledby="tgr-zag">
+  <div class="tgr-oboi" aria-hidden="true"></div>
+  <div class="tgr-vsp" aria-hidden="true"></div>
+  <div class="tgr-hud">
+    <span class="tgr-ur">Сегодня</span>
+    <span class="tgr-och">Очки <b>0000</b></span>
+    <button class="tgr-hk tgr-zv" type="button" aria-pressed="false" aria-label="Звук"><em style="font-style:normal">Звук </em><i>выкл</i></button>
+  </div>
+  <div class="tgr-ek">
+    <h2 class="tgr-zag" id="tgr-zag"><span class="tgr-logo">Голодные тигры</span> <span class="tgr-dev">Персональный трекер питания, который считает белки, жиры и углеводы</span></h2>
+
+    <div class="tgr-igra">
+      <div class="tgr-pole tgr-on">
+        <div class="tgr-lev">
+          <div class="tgr-sc" aria-hidden="true"><div class="tgr-telo"><div class="tgr-dysh"><span class="tgr-e tgr-tigr" data-n="40" data-e="🐯">🐯</span></div><span class="tgr-e tgr-korona" data-n="40" data-e="👑" hidden></span></div></div>
+          <div class="tgr-okno"><p class="tgr-rech" aria-hidden="true"></p><p class="tgr-pods" aria-hidden="true"></p></div>
+        </div>
+        <div class="tgr-prav">
+          <form class="tgr-fraza" autocomplete="off">
+            <input type="text" name="tgr-eda" maxlength="160" enterkeyhint="send" aria-label="Напиши, что у тебя было поесть" placeholder="пицца и кофе">
+            <button type="submit">Скормить</button>
+          </form>
+          <div class="tgr-eda" role="group" aria-label="Быстрый выбор еды"></div>
+          <div class="tgr-pol"></div>
+          <div class="tgr-dej">
+            <button class="tgr-voda" type="button"><span class="tgr-e" data-e="💧" data-n="20" aria-hidden="true">💧</span>Вода</button>
+            <button class="tgr-itog" type="button" aria-disabled="true">Итог дня</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tgr-fin" inert>
+        <div class="tgr-geroj" aria-hidden="true"><div class="tgr-dysh"><span class="tgr-e tgr-re" data-n="40"></span></div></div>
+        <div>
+          <p class="tgr-fl"></p>
+          <h3 class="tgr-zvan" tabindex="-1"></h3>
+          <p class="tgr-zs"></p>
+          <div class="tgr-okno"><h4>Что тигр заметил</h4><ul></ul></div>
+          <div class="tgr-kns"><button class="tgr-kn tgr-esche" type="button"><span>Ещё раз</span></button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tgr-vsya">
+      <div class="tgr-tels" data-ui-snimok>
+        <img class="tgr-tel tgr-tel1" src="bloki/tigry/img/dnevnik-2.webp" width="860" height="1510" loading="lazy" decoding="async" alt="Экран игры: дневник похода, пять дней с очками и званиями">
+        <img class="tgr-tel tgr-tel2" src="bloki/tigry/img/den-2.webp" width="860" height="1510" loading="lazy" decoding="async" alt="Экран игры: шестой день похода из двадцати одного, реплика тигра и лента еды">
+      </div>
+      <div>
+        <p class="tgr-vtx">В полной игре тигр живёт в телефоне. Корми его каждый день: поход идёт 7, 21, 56 или 99 дней, а дневник хранит очки и звания.</p>
+        <a class="tgr-kn tgr-kr" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener"><span>Играть</span><small>Вся игра, новая вкладка</small></a>
+      </div>
+    </div>
+  </div>
+  <p class="tgr-tih" role="status" aria-live="polite"></p>
+</section>
+
+<section class="vlk" id="volki" aria-labelledby="vlk-zag">
+  <div class="vlk-luchi" aria-hidden="true"></div>
+  <div class="vlk-ek">
+    <div class="vlk-lev">
+      <p class="vlk-kom">Команда «Турбо-Волки»</p>
+      <h2 class="vlk-zag" id="vlk-zag">Тигры кросс-продаж</h2>
+      <p class="vlk-tx">Обучающая платформа для менеджеров проката. Играешь и запоминаешь, что предложить клиенту вместе с заказом.</p>
+      <div class="vlk-geroi" aria-hidden="true">
+        <div class="vlk-g vlk-gt"><img src="bloki/volki/img/tigr.webp" width="476" height="760" loading="lazy" decoding="async" alt=""></div>
+        <div class="vlk-g vlk-gv"><img src="bloki/volki/img/volk.webp" width="440" height="760" loading="lazy" decoding="async" alt=""></div>
+      </div>
+    </div>
+
+    <div class="vlk-pan">
+      <div class="vlk-verh">
+        <div class="vlk-zak">
+          <p class="vlk-mal"></p>
+          <div class="vlk-zk"><img src="bloki/volki/img/shater.webp" alt="" decoding="async"></div>
+          <p class="vlk-zn"></p>
+        </div>
+        <div class="vlk-tab">
+          <h3 class="vlk-vop">Что чаще берут вместе?</h3>
+          <ol class="vlk-mesta"></ol>
+        </div>
+      </div>
+      <div class="vlk-rech">
+        <span class="vlk-ava" aria-hidden="true"><img src="bloki/volki/img/tigr.webp" alt="" decoding="async"></span>
+        <div><p class="vlk-r1"></p><p class="vlk-r2"></p></div>
+      </div>
+      <div class="vlk-pl" role="group" aria-label="Что предложить клиенту"></div>
+      <div class="vlk-niz">
+        <span class="vlk-zh"><span class="vlk-zhp">Попытки</span> <i></i><i></i><i></i></span>
+        <span class="vlk-och">Очки <b>0</b></span>
+        <button class="vlk-dal" type="button">Следующий звонок</button>
+      </div>
+      <p class="vlk-uch">Учебный пример: цифры в раундах вымышлены</p>
+    </div>
+  </div>
+  <div class="vlk-sklad" hidden>
+    <img data-v="stul" src="bloki/volki/img/stul.webp" loading="lazy" alt=""><img data-v="svet" src="bloki/volki/img/svet.webp" loading="lazy" alt=""><img data-v="obogrev" src="bloki/volki/img/obogrev.webp" loading="lazy" alt=""><img data-v="kolonka" src="bloki/volki/img/kolonka.webp" loading="lazy" alt=""><img data-v="generator" src="bloki/volki/img/generator.webp" loading="lazy" alt=""><img data-v="dorozhka" src="bloki/volki/img/dorozhka.webp" loading="lazy" alt=""><img data-v="pled" src="bloki/volki/img/pled.webp" loading="lazy" alt=""><img data-v="veshalka" src="bloki/volki/img/veshalka.webp" loading="lazy" alt=""><img data-v="skatert" src="bloki/volki/img/skatert.webp" loading="lazy" alt=""><img data-v="tarelki" src="bloki/volki/img/tarelki.webp" loading="lazy" alt=""><img data-v="bokaly" src="bloki/volki/img/bokaly.webp" loading="lazy" alt=""><img data-v="chehol" src="bloki/volki/img/chehol.webp" loading="lazy" alt=""><img data-v="podushka" src="bloki/volki/img/podushka.webp" loading="lazy" alt=""><img data-v="shater" src="bloki/volki/img/shater.webp" loading="lazy" alt=""><img data-v="stol" src="bloki/volki/img/stol.webp" loading="lazy" alt=""><img data-v="tigr" src="bloki/volki/img/tigr.webp" loading="lazy" alt=""><img data-v="volk" src="bloki/volki/img/volk.webp" loading="lazy" alt="">
+  </div>
+  <p class="vlk-tih" role="status" aria-live="polite"></p>
+</section>
+
+<section class="glb" id="globus" data-img="bloki/globus/img/" aria-labelledby="glb-z">
+  <div class="glb-t1">
+    <h2 id="glb-z"><span>Слышно</span> <span>Землю</span></h2>
+    <p class="glb-p">Тысяча радиостанций со&nbsp;всей планеты в&nbsp;прямом эфире. Нажмите «Дальше», и&nbsp;планета повернётся к&nbsp;следующей стране.</p>
+    <div class="glb-gr">
+      <div aria-live="polite">
+        <div class="glb-kto"><img class="glb-fl" src="bloki/globus/img/flagi/be.svg" width="56" height="42" alt=""><h3 class="glb-str">Бельгия</h3></div>
+        <p class="glb-st">Kiosk Radio</p>
+      </div>
+      <p class="glb-gde">Брюссель</p>
+      <div class="glb-para"><a class="glb-kn glb-sl" href="https://maria177777773.github.io/previews/elkina-globus-2312/" target="_blank" rel="noopener">Слушать</a><button class="glb-kn glb-dal" type="button">Дальше</button></div>
+    </div>
+  </div>
+  <div class="glb-planeta" data-ui-snimok><img src="bloki/globus/img/planeta.webp" width="900" height="900" loading="lazy" decoding="async" alt="Планета Земля, на ней светятся точки радиостанций"><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="rb rb-mobilnye" id="mobilnye" aria-labelledby="rb-z5">
+  <h2 class="rb-zag" id="rb-z5">Мобильные приложения</h2>
+  <p class="rb-vvod">Мобильные приложения тоже делаю. Эти три открываются на&nbsp;телефоне по&nbsp;ссылке.</p>
+  <!-- data-shagi: «кадр x y» через запятую: какой снимок показан и куда на нём нажимают, в процентах экрана -->
+  <ul class="rb-mob" data-ui-snimok data-vert-ok="ekrany-prilozheniya">
+    <li><div class="rb-tel rb-tel-l"><div class="rb-ekran" data-shagi="0 50 96,1 30 96,2 70 96,3 90 96,4 10 96"><img src="bloki/raboty/img/klub-glavnaya.webp" width="600" height="1305" alt="Книжный клуб на телефоне: вызов недели, голосование, книга, встреча и награды" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-golosa.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-kniga.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-vstrecha.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-nagrady.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"></div></div>
+      <h3 class="rb-imya">Книжный клуб</h3><p class="rb-pro">Корпоративный книжный клуб, в&nbsp;котором команда читает деловые книги</p><a class="rb-kn" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener" aria-label="Открыть: Книжный клуб">Открыть</a></li>
+    <li><div class="rb-tel "><div class="rb-ekran" data-shagi="0 33 94.3,1 67 94.3,2 78 94.3,0 50 71,3 82 9.8,4 15 9.8"><img src="bloki/raboty/img/mob-hr-farfor.webp" width="600" height="1300" alt="HR-панель на телефоне: новая вакансия, смена цвета, черновик и расписание" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-myata.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-sakura.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-chernovik.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-raspisanie.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"></div></div>
+      <h3 class="rb-imya">HR-панель</h3><p class="rb-pro">Вакансия, отклики и&nbsp;расписание собеседований с&nbsp;телефона</p><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener" aria-label="Открыть: HR-панель">Открыть</a></li>
+    <li><div class="rb-tel rb-tel-p"><div class="rb-ekran" data-shagi="0 50 73.3,1 70 4.8,2 50 93"><img src="bloki/raboty/img/mob-tigry-start.webp" width="600" height="1300" alt="«Голодные тигры» на телефоне: первый экран, день похода и дневник" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-tigry-den.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-tigry-dnevnik.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"></div></div>
+      <h3 class="rb-imya">«Голодные тигры»</h3><p class="rb-pro">Персональный трекер питания: считает белки, жиры и&nbsp;углеводы</p><a class="rb-kn" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener" aria-label="Открыть: «Голодные тигры»">Открыть</a></li>
+  </ul>
+</section>
+
+<section class="om" id="obo-mne" data-img="bloki/obo-mne/img/" aria-labelledby="om-h">
+  <div class="om-nutro">
+    <div class="om-verh">
+      <h2 id="om-h">Обо мне</h2>
+      <div class="om-slova" aria-live="polite">
+        <p class="om-vidno">Меня зовут Мария. Больше 10&nbsp;лет я&nbsp;занимаюсь фронтенд- и&nbsp;бэкенд-разработкой. Могу помочь вам с&nbsp;сайтами, Telegram-ботами и&nbsp;небольшими сервисами, которые убирают ручную работу. Я&nbsp;всегда стараюсь вникнуть в&nbsp;бизнес клиента и&nbsp;сделать то, что вам действительно нужно: что&nbsp;сэкономит время и&nbsp;сделает бизнес эффективнее.</p>
+        <p><b>Сайт проката оборудования.</b> Категории, поиск, готовые наборы и&nbsp;заявка со&nbsp;сметой.</p>
+        <p><b>Бот договоров и&nbsp;счетов.</b> Договор и&nbsp;счёт собираются за&nbsp;3-5&nbsp;минут диалога в&nbsp;Telegram.</p>
+        <p><b>«Тендер-Печь».</b> ИИ&nbsp;разбирает техзадание, подбирает позиции и&nbsp;отдаёт таблицу для&nbsp;правки.</p>
+        <p><b>HR-панель.</b> Отклики, оценка кандидатов&nbsp;ИИ и&nbsp;запись на&nbsp;интервью в&nbsp;одном окне.</p>
+        <p><b>Сметы корпоративов.</b> Услуги выбирают галочками, на&nbsp;выходе PDF и&nbsp;Excel с&nbsp;живыми формулами.</p>
+        <p><b>«Голодные тигры».</b> Игра-дневник питания: ИИ&nbsp;разбирает надиктованную фразу, за&nbsp;серии дней даются бейджи.</p>
+      </div>
+    </div>
+    <div class="om-korob">
+      <div class="om-shit">
+        <picture><source media="(max-width:760px)" srcset="bloki/obo-mne/img/uzk-maria.webp?v=2"><img src="bloki/obo-mne/img/shir-maria.webp?v=2" width="2016" height="896" loading="lazy" decoding="async" alt="Мария Элькина в нарисованных жёлтых очках" draggable="false"></picture>
+      </div>
+    </div>
+    <div class="om-knopki" role="group" aria-label="Что я делаю">
+      <button class="om-kn" type="button" data-om-n="1" aria-pressed="false">Сайты</button>
+      <button class="om-kn" type="button" data-om-n="2" aria-pressed="false">Боты</button>
+      <button class="om-kn" type="button" data-om-n="3" aria-pressed="false">ИИ-инструменты</button>
+      <button class="om-kn" type="button" data-om-n="4" aria-pressed="false">Панели</button>
+      <button class="om-kn" type="button" data-om-n="5" aria-pressed="false">Автоматизация</button>
+      <button class="om-kn" type="button" data-om-n="6" aria-pressed="false">Игры</button>
+    </div>
+  </div>
+</section>
+
+<section class="pap" id="papka" aria-labelledby="pap-zag">
+  <form class="pap-f" novalidate>
+    <div class="pap-t">
+      <h2 class="pap-zag" id="pap-zag">Соберите свой проект</h2>
+      <p class="pap-vvod">Нажмите на&nbsp;карточки с&nbsp;тем, что вам нужно: они лягут в&nbsp;папку, и&nbsp;получится заявка. На&nbsp;сайте только часть работ, проектов намного больше. Можно провести бесплатную <span class="pap-nb">15-минутную</span> консультацию.</p>
+    </div>
+    <fieldset class="pap-stol"><legend class="pap-chtec">Что нужно</legend></fieldset>
+    <div class="pap-papka">
+      <div class="pap-zad" aria-hidden="true"><b>Моя заявка<i class="pap-schet">0</i></b></div>
+      <div class="pap-pered">
+        <p class="pap-chto" aria-live="polite">Нажмите на карточку, и она ляжет в папку</p>
+        <p class="pap-osh pap-chto-o"></p>
+        <label class="pap-chtec" for="pap-imya">Имя</label><input class="pap-pole" id="pap-imya" name="given-name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="40">
+        <p class="pap-osh pap-imya-o"></p>
+        <div class="pap-sv"></div>
+        <div class="pap-sg"></div>
+        <button class="pap-kn pap-kn-sin" type="submit">Отправить папку</button>
+        <p class="pap-osh pap-ne"></p>
+      </div>
+      <div class="pap-itog" tabindex="-1" hidden></div>
+    </div>
+  </form>
+  <noscript><p>Чтобы оставить заявку, включите JavaScript.</p></noscript>
+</section>
+
+<footer class="ft" id="futer">
+  <svg class="ft-kraj" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V70C240 10 480 130 720 70S1200 10 1440 70V150Z"/></svg>
+  <div class="ft-telo">
+    <div class="ft-verh">
+      <div>
+        <p class="ft-fraza">Разрабатываю сайты, <span class="ft-nb">Telegram-боты</span> и&nbsp;небольшие сервисы, которые убирают ручную работу</p>
+        <a class="ft-kn" href="#dialog">Обсудить проект</a>
+        <nav aria-label="Разделы">
+          <ul class="ft-razdely">
+            <li><a href="#polet">Кейсы</a></li>
+            <li><a href="#klub-che">Клуб</a></li>
+            <li><a href="#cheloveki">Человеки</a></li>
+            <li><a href="#tender">Тендер-Печь</a></li>
+            <li><a href="#hr-panel">HR-панель</a></li>
+            <li><a href="#boty">Боты</a></li>
+            <li><a href="#tigry">Игры</a></li>
+            <li><a href="#obo-mne">Обо мне</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="ft-foto ft-foto-rama"><i></i><i></i><img src="bloki/futer/img/masha.webp" width="800" height="1000" alt="Мария Элькина" loading="lazy" decoding="async"><div class="ft-rama"><img src="bloki/futer/img/portret-v-rame.webp" width="1040" height="1381" alt="Портрет Марии Элькиной в золотой музейной раме" loading="lazy" decoding="async"><span aria-hidden="true"></span></div></div>
+    </div>
+    <p class="ft-imya" aria-label="Мария Элькина"><span>Мария</span> <span>Элькина</span></p>
+    <p class="ft-rol">IT-разработчик</p>
+    <p style="margin:14px 0 0;font-size:14px;color:#fff">3D-модель пуфа: <a style="color:#fff" href="https://sketchfab.com/3d-models/bean-bag-2461c404fef444e186403b72e2d73c4d" target="_blank" rel="noopener">Bean Bag</a>, Pixion, <a style="color:#fff" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, с&nbsp;изменениями. Живые смайлы: <a style="color:#fff" href="https://googlefonts.github.io/noto-emoji-animation/" target="_blank" rel="noopener">Noto Emoji Animation</a>, Google, CC BY 4.0, с&nbsp;изменениями</p>
+  </div>
+</footer>
+</main>
+<script src="bloki/ekran/ekran.js?v=285757" defer></script>
+<script src="bloki/polet/fon-obshchij.js?v=e774b9" defer></script>
+<script src="bloki/formy-obshee.js?v=9ca5c8" defer></script>
+<script src="bloki/che/che.js?v=b1104b" defer></script>
+<script src="bloki/raboty/raboty.js?v=1c024e" defer></script>
+<script src="bloki/dialog/dialog.js?v=28e54e" defer></script>
+<script src="bloki/boty/boty.js?v=44b77a" defer></script>
+<script src="bloki/kalendar/kalendar.js?v=2dc71f" defer></script>
+<script src="bloki/polet/polet.js?v=fb37f5" defer></script>
+<script src="bloki/brending/brending.js?v=9fca07" defer></script>
+<script src="bloki/tigry/tigry.js?v=6b79ba" defer></script>
+<script src="bloki/volki/volki.js?v=33eb49" defer></script>
+<script src="bloki/globus/globus.js?v=b911cb" defer></script>
+<script src="bloki/obo-mne/obo-mne.js?v=60b935" defer></script>
+<script src="bloki/papka/papka.js?v=41183f" defer></script>
+<script src="bloki/futer/futer.js?v=rama1" defer></script>
+<style>
+html.bylo .ft-foto.ft-foto-rama{aspect-ratio:4/5;perspective:none}html.bylo .ft-foto-rama i{inset:0;width:100%;height:100%}html.bylo .ft-rama{display:none}
+html:not(.bylo) .ft-foto-rama>img{display:none}
+@media(max-width:760px){html.bylo .ft-foto.ft-foto-rama{width:min(78vw,380px);margin:0 auto}}
+.srv{position:fixed;z-index:99999;left:50%;bottom:16px;transform:translateX(-50%);display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(340px,calc(100vw - 32px));padding:6px;border-radius:20px;background:#0b0838;box-shadow:0 8px 30px #0008}
+.srv button{height:52px;border:0;border-radius:14px;background:none;color:#fff;font:500 18px Geologica,sans-serif;cursor:pointer}.srv button[aria-pressed=true]{background:#ffe14a;color:#140c56}
+.ft-telo{padding-bottom:110px!important}</style>
+<div class="srv"><button data-v="1">Было</button><button data-v="2">Стало</button></div>
+<script>(()=>{const B=[...document.querySelectorAll('.srv button')],H=document.documentElement,F=document.getElementById('futer');
+const go=v=>{H.classList.toggle('bylo',v==1);B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));history.replaceState(0,'','?v='+v);};
+B.forEach(b=>b.onclick=()=>go(+b.dataset.v));go(new URLSearchParams(location.search).get('v')==1?1:2);
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+let ruka=false;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>ruka=true,{once:true,passive:true});
+const k=()=>{if(!ruka)F.scrollIntoView({block:'start',behavior:'instant'});};k();addEventListener('load',()=>{k();setTimeout(k,400);setTimeout(k,1500);});})();</script></body>
+</html>
