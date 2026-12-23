@@ -16,7 +16,7 @@ nav i{position:absolute;left:6px;bottom:6px;font:700 17px/26px system-ui;min-wid
 <div class="r"><img data-a width="48" height="48" alt=""><div><b>Мария Элькина</b><span>Так в переписке и откликах</span></div></div></section></main><nav aria-label="Варианты"></nav>
 <script>
 const N=['Круглые жёлтые','Квадратные жёлтые','Фиолетовые звёзды','Красный кошачий глаз','Красно-синие 3D','Синий визор','Розовые сердца','Жёлтые пиксельные'],nav=document.querySelector('nav'),q=s=>document.querySelectorAll(s);
-N.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="av${i+1}.webp?v=2" alt=""><i>${i+1}</i>`;b.setAttribute('aria-label',`${i+1}. ${n}`);b.onclick=()=>{location.hash=i+1};nav.append(b)});
-function show(){const k=Math.min(8,Math.max(1,parseInt(location.hash.slice(1))||1));big.src=`av${k}.webp?v=2`;big.alt=N[k-1];t.textContent=`${k}. ${N[k-1]}`;q('[data-a]').forEach(x=>x.src=`av${k}.webp?v=2`);q('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===k))}
+N.forEach((n,i)=>{const b=document.createElement('button');b.innerHTML=`<img src="av${i+1}.webp?v=3" alt=""><i>${i+1}</i>`;b.setAttribute('aria-label',`${i+1}. ${n}`);b.onclick=()=>{location.hash=i+1};nav.append(b)});
+function show(){const k=Math.min(8,Math.max(1,parseInt(location.hash.slice(1))||1));big.src=`av${k}.webp?v=3`;big.alt=N[k-1];t.textContent=`${k}. ${N[k-1]}`;q('[data-a]').forEach(x=>x.src=`av${k}.webp?v=3`);q('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i+1===k))}
 addEventListener('hashchange',show);addEventListener('keydown',e=>{const k=parseInt(location.hash.slice(1))||1;if(e.key==='ArrowRight')location.hash=k%8+1;if(e.key==='ArrowLeft')location.hash=(k+6)%8+1});show();
 </script></body></html>
