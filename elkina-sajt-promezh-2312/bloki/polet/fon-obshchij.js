@@ -11,7 +11,7 @@ const g=x=>x.toFixed(4),PYATNA=pal.pyatna.map(({c,d,m})=>`  k=mix(k,vec3(${c.map
 const TEKST_D=pal.tekstD,TEKST_M=pal.tekstM,YARKO=g(pal.yarko);
 const V='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 const F=`precision highp float;
-uniform vec2 R;uniform float T,S,H,M,K;
+uniform vec2 R;uniform float T,S,H,M,K,Z;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float pyatno(vec2 p,vec2 c,vec2 r){vec2 d=(p-c)/r;return exp(-dot(d,d));}
 vec3 lin(vec3 c){return c*c*(c*.305+.695);}
@@ -43,18 +43,18 @@ ${PYATNA}
   k*=pow(min(1.,cap/max(L,1e-4)),.46);
   vec2 g=floor((px+vec2(0.,S))*K);
   float z=h(g)+h(g+vec2(71.3,17.7))-1.;
-  k+=z*mix(.6,1.,step(.9,K))*(.052+.075*sqrt(clamp(L,0.,1.)));
+  k+=z*Z*mix(.6,1.,step(.9,K))*(.052+.075*sqrt(clamp(L,0.,1.)));
   gl_FragColor=vec4(k,1.);
 }`;
 const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o;};
 let P;try{P=gl.createProgram();gl.attachShader(P,sh(gl.VERTEX_SHADER,V));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,F));gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;}catch(e){return;}
 gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'p');const ap=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
-const u={};for(const n of'RTSHMK')u[n]=gl.getUniformLocation(P,n);
+const u={};for(const n of'RTSHMKZ')u[n]=gl.getUniformLocation(P,n);
 const tiho=matchMedia('(prefers-reduced-motion:reduce)');
-let w=0,h=0,T=14,pt=0,ps=-1,id=0,zhiv=true,dol=1;   // dol: доля разрешения, на медленной машине половина
+let w=0,h=0,T=14,pt=0,ps=-1,id=0,zhiv=true,dol=1,shum=1;   // dol: доля разрешения, на медленной машине половина
 const razmer=()=>{w=c.clientWidth;h=c.clientHeight;c.width=Math.ceil(w*dol);c.height=Math.ceil(h*dol);gl.viewport(0,0,c.width,c.height);ps=-1;};
-const ris=()=>{const s=scrollY;gl.uniform2f(u.R,w,h);gl.uniform1f(u.K,dol);gl.uniform1f(u.T,T);gl.uniform1f(u.S,s);gl.uniform1f(u.M,w<=900||w<=h?1:0);gl.drawArrays(gl.TRIANGLES,0,3);ps=s;};
+const ris=()=>{const s=scrollY;gl.uniform2f(u.R,w,h);gl.uniform1f(u.K,dol);gl.uniform1f(u.Z,shum);gl.uniform1f(u.T,T);gl.uniform1f(u.S,s);gl.uniform1f(u.M,w<=900||w<=h?1:0);gl.drawArrays(gl.TRIANGLES,0,3);ps=s;};
 // При прокрутке кадр каждый раз, в покое не чаще 20 раз в секунду.
 // Цена фона меряется прямо, через полсекунды после загрузки: readPixels ждёт конца рисования (gl.finish в Chrome не ждёт).
 // Первое чтение дожидается чужой работы, второе показывает цену одного кадра фона. Один быстрый замер, и машина считается быстрой;
@@ -69,5 +69,7 @@ const go=()=>{if(!id&&zhiv)id=requestAnimationFrame(shag);};
 c.addEventListener('webglcontextlost',()=>{zhiv=false;document.documentElement.classList.remove('gl');});
 addEventListener('resize',()=>{if(c.clientWidth!==w||Math.abs(c.clientHeight-h)>1){razmer();ris();}});
 addEventListener('scroll',go,{passive:true});document.addEventListener('visibilitychange',go);tiho.addEventListener('change',go);
+window.fonShum=v=>{shum=v;ris();};   // сила зерна фона, 1 = как было; панель примерки: ?shum в адресе
+if(/[?&]shum/.test(location.search)){const p=document.createElement('script');p.src='bloki/polet/shum-panel.js?v=1';document.head.append(p);}
 document.documentElement.classList.add('gl');razmer();ris();go();
 })();
