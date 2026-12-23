@@ -22,7 +22,7 @@ img{display:block;max-width:none}
 .top{position:fixed;z-index:60;top:20px;right:24px;display:flex;gap:16px}
 .b{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 24px;font:800 clamp(24px,1.95vw,30px)/1 X,"Arial Narrow",sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;background:var(--bb,var(--cream));color:var(--bt,var(--ink));transition:background .15s,color .15s,transform .15s}
 .b:active{transform:scale(.96)}
-@media(hover:hover){.b:hover{background:var(--bt,var(--ink));color:var(--bb,var(--cream))}}
+@media(hover:hover){.b:hover{background:color-mix(in srgb,var(--bb,var(--cream)) 80%,var(--bt,var(--ink)))}}
 .top .b{padding:0 14px;height:56px;font-size:24px}.top button.b{width:196px}.top a.b{width:120px}
 .top.band::before{content:"";position:absolute;z-index:-1;top:-20px;right:-24px;width:100vw;height:96px;background:var(--ink)}
 .top.dk{--bb:var(--ink);--bt:var(--cream)}
@@ -272,7 +272,7 @@ body{font-size:18px}
 .gun{width:120vw;height:16lvh}
 .obj{left:var(--mx,var(--ox));top:var(--my,var(--oy));width:var(--mw,38vw)}
 .role{top:auto;bottom:var(--ph,36lvh);font-size:32px}
-.debt{left:0;right:0;text-align:center;top:auto;bottom:calc(var(--ph,36lvh) + 1.5lvh);font-size:19vw;color:var(--ink)}
+.debt{left:0;right:0;text-align:center;top:auto;bottom:var(--ph,36lvh);padding:10px 0 0;font-size:19vw;color:var(--cream);background:#74131f}
 .ring{left:18px;top:74px;font-size:29vw}
 .black dl{grid-template-columns:1fr;gap:16px;margin:24px 0}.black h2{font-size:25vw}.black .b{width:100%}.black dt{font-size:26px}.black dd{margin-top:3px}
 .glove{left:52vw;top:34lvh;width:52vw;--gx:-32vw}
@@ -280,7 +280,7 @@ body{font-size:18px}
 #susie,#jack{--ph:29lvh}.fz#freddy .cam.c{transform:translate(0,-14lvh) scale(.8)}
 .fz .half.h1 .cam.c{transform:translate(-22vw,calc(-1*var(--ph))) scale(.56)}.fz .half.h2 .cam.c{transform:translate(20vw,calc(-1*var(--ph))) scale(.56)}
 .lens{--ls:52vw;border-width:8px}
-.fl{width:38vw}
+.fl{width:32vw}
 .ep .num{right:-4vw;top:27lvh;font-size:70lvh}
 .ep .it,.ep.m .it{width:var(--iwm,74vw);right:auto;left:50%;top:27lvh;transform:translate(calc(-50% + var(--ix,0px)),calc(-50% + var(--iv,0lvh))) rotate(var(--ia,0deg)) scale(var(--is,1))}
 .ep.m .num{left:auto}
@@ -338,7 +338,7 @@ body{font-size:18px}
 <div class="tx"><h2>Утончённая агрессия</h2><p class="en">Серия 1. Refined Aggression</p><p class="pl0">Герцог умер, завещание удивило всех. Эдди получает поместье, Фредди остаётся с долгом в 8 миллионов фунтов, а под газоном обнаруживается чужое хозяйство.</p><p class="sp" id="s1"><b>Концовка</b><i>Долг почти улажен, но Фредди заставляют плясать в костюме курицы. Он уходит, возвращается с ружьём и стреляет в Томми.</i></p><div class="row"><button type="button" class="b" data-sp aria-expanded="false" aria-controls="s1">Выстрелить</button><button type="button" class="b" data-all>Открыть все концовки</button></div></div></div></section><section class="s ep m" id="e2" aria-label="Серия 2" data-mv="ring" style="--len:1.75;--fill:#74131f;--ct:#f3e7cc;--nc:#93202d"><div class="v"><div class="num x" aria-hidden="true">2</div><div class="it i0" style="--ir:5vw;--iy:50%;--iw:40vw"><img src="img/telefon.webp" alt="" width="716" height="475" decoding="async" loading=lazy ></div>
 <div class="who" aria-hidden="true" style="--fx:0.5;--cx:24vw;--wh:90lvh;--bg:url(img/susie-c.webp)"></div>
 <div class="tx"><h2>Разобраться с Томми Ву-Ву</h2><p class="en">Серия 2. Tackle Tommy Woo Woo</p><p class="pl0">Остался лишний свидетель и очень набожный брат Томми по прозвищу Госпел. Эдди знакомится с Бобби Глассом и с американцем, которому нравится его дом.</p><p class="sp" id="s2"><b>Концовка</b><i>Свидетелю Джетро обещают новую жизнь в Австралии. Сьюзи решает иначе, но Эдди об этом не говорит.</i></p><div class="row one"><button type="button" class="b" data-sp aria-expanded="false" aria-controls="s2">Снять трубку</button></div></div></div></section><section class="s ep w" id="e3" aria-label="Серия 3" data-mv="car" style="--len:1.75;--fill:#12402f;--ct:#f3e7cc;--nc:#1c5a43"><div class="v"><div class="num x" aria-hidden="true">3</div><div class="it i0" style="--ir:49vw;--iy:70%;--iw:49vw"><img src="img/lambo.webp" alt="" width="785" height="374" decoding="async" loading=lazy ></div>
-<div class="who" aria-hidden="true" style="--fx:0.6;--cx:70vw;--wh:52lvh;--bg:url(img/freddy-c.webp)"></div>
+<div class="who" aria-hidden="true" style="--fx:0.6;--cx:23vw;--wh:58lvh;--bg:url(img/freddy-c.webp)"></div>
 <div class="tx"><h2>Где мой товар?</h2><p class="en">Серия 3. Where’s My Weed At?</p><p class="pl0">Джимми влюбился и потерял партию товара. Клиент согласен подождать, если Эдди угонит для него «Ламборгини». Хозяйка машины, Мерси, с виду сама любезность.</p><p class="sp" id="s3"><b>Концовка</b><i>В машине спрятан чужой груз, и клиент о нём знал. Фредди попадает в заложники, и его меняют на самого клиента.</i></p><div class="row one"><button type="button" class="b" data-sp aria-expanded="false" aria-controls="s3">Угнать машину</button></div></div></div></section><section class="s ep " id="e4" aria-label="Серия 4" data-mv="pour" style="--len:1.75;--fill:#f3e7cc;--ct:#74131f;--nc:#e2d1a8;--iwm:34vw"><div class="v"><div class="num x" aria-hidden="true">4</div><div class="it i0" style="--ir:12vw;--iy:50%;--iw:22vw"><img src="img/heres.webp" alt="" width="286" height="477" decoding="async" loading=lazy ></div>
 <div class="who" aria-hidden="true" style="--fx:0.5;--cx:75vw;--wh:90lvh;--bg:url(img/sabrina-c.webp)"></div>
 <div class="tx"><h2>Неприятный джентльмен</h2><p class="en">Серия 4. An Unsympathetic Gentleman</p><p class="pl0">Лорд Бассингтон согласен сдать землю, если Эдди избавит его от шантажиста. Просьба звучит просто. Как и все просьбы в этом доме.</p><p class="sp" id="s4"><b>Концовка</b><i>Лорд оказывается тайным нацистом, и дело кончается стрельбой. Ещё одного хозяина земли находит леди Сабрина.</i></p><div class="row one"><button type="button" class="b" data-sp aria-expanded="false" aria-controls="s4">Налить хереса</button></div></div></div></section><section class="s ep m" id="e5" aria-label="Серия 5" data-mv="hum" style="--len:1.75;--fill:#15254b;--ct:#f3e7cc;--nc:#20366a"><div class="v"><div class="num x" aria-hidden="true">5</div><div class="it i0" style="--ir:17vw;--iy:36%;--iw:30vw"><img src="img/generator.webp" alt="" width="648" height="520" decoding="async" loading=lazy ></div><div class="it i1" style="--ir:2vw;--iy:70%;--iw:34vw"><i style='aspect-ratio:648/520;background-image:url(img/generator.webp)'></i></div>
