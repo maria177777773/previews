@@ -155,7 +155,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  #rech{left:112px;bottom:10px;max-width:calc(100vw - 122px);padding:9px 14px 11px}
  #rech .zh{font-size:20px}#rech .ru{font-size:16px}
  .vnizu #rech{left:14px;bottom:140px;max-width:min(340px,92vw)}
- .vkonce #rech{bottom:216px}
+ .vkonce #rech{bottom:250px}
  .vforme #rech{left:14px;bottom:152px;max-width:calc(100vw - 28px);padding:7px 14px 9px;border-radius:18px 18px 18px 4px}
  #zvuk{right:8px;left:8px;top:8px;flex-direction:row;justify-content:space-between}#zvuk button{min-height:44px;font-size:16px;padding:0 12px}
 }
