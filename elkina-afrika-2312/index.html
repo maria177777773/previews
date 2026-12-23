@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Путешествие в Африку, тур Noonward</title>
+<meta name="description" content="Тур на 21 день: Танзания, водопад Виктория, Намибия и Мадагаскар. Большая пятёрка, лемуры и полёты над дюнами.">
+<meta name="theme-color" content="#1b2414">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e3b23c'/%3E%3Cpath d='M9 24V8h4l6 10V8h4v16h-4l-6-10v10z' fill='%23140f05'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/sofia-x.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/sofia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.kp-catalyst.ru">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-fon="noch">
+<a class="k-tekstu" href="#karta">К маршруту</a>
+<header id="shapka">
+  <a class="znak" href="#geroi">Noonward</a>
+  <button id="tishe" type="button" hidden>Выключить звук</button>
+  <a class="kn kn-bel kn-mal" href="#zayavka">Оставить заявку</a>
+</header>
+
+<main>
+<section id="geroi" data-fon="noch">
+  <div class="lip">
+    <div class="kl" data-v="geroi"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/geroi-t.webp"><img src="i/p/geroi-w.webp" alt="Лев идёт по дороге навстречу" fetchpriority="high" width="1280" height="720"></picture></div>
+    <div class="ten"></div>
+    <div class="g-tekst g1">
+      <h1>Путешествие<br>в&nbsp;Африку</h1>
+      <div class="g-niz">
+        <p>Тур на 21 день: Танзания, водопад Виктория, Намибия и&nbsp;Мадагаскар. Вы&nbsp;подойдёте к&nbsp;зверям так близко, как разрешает рейнджер.</p>
+        <div class="kn-ryad"><a class="kn kn-bel" href="#zayavka">Оставить заявку</a><a class="kn kn-kont" href="#karta">Смотреть маршрут</a></div>
+      </div>
+    </div>
+    <p class="g-tekst g2" aria-hidden="true">Он идёт к&nbsp;вам</p>
+    <div class="g-tekst g3">
+      <p class="krupno">Не&nbsp;шевелитесь</p>
+      <button class="kn kn-bel" type="button" data-golos="lev">Услышать рык</button>
+      <small>Лев, парк Крюгера, ЮАР</small>
+    </div>
+  </div>
+</section>
+
+<section id="obeshchanie" data-fon="trava">
+  <div class="lip">
+    <p class="blizhe" id="blizhe">Узнайте за&nbsp;3&nbsp;минуты, как&nbsp;это будет</p>
+    <p class="blizhe-n">Вы увидите большую пятёрку, пролетите над водопадом и&nbsp;проснётесь под песню индри.</p>
+  </div>
+</section>
+
+<section id="karta" data-fon="more" aria-label="Карта маршрута">
+  <div class="k-pole" id="kpole">
+    <img class="k-foto" src="i/karta-m.webp" alt="Спутниковый снимок Африки и Мадагаскара" loading="lazy" width="1536" height="1536">
+    <canvas id="kholst" aria-hidden="true"></canvas>
+    <div id="metki"></div>
+  </div>
+  <div class="k-zag"><h2>Куда<br>вас перенести?</h2><p>Нажмите на&nbsp;место. Карту можно тянуть.</p></div>
+  <div class="k-spisok" id="kspisok" role="group" aria-label="Места маршрута"></div>
+  <div class="mesto" id="mesto" role="dialog" aria-modal="false" aria-labelledby="m-zag" hidden>
+    <div class="m-kadr" id="m-kadr"></div><div class="ten"></div>
+    <div class="m-tekst"><p class="m-dni" id="m-dni"></p><h3 id="m-zag" tabindex="-1"></h3><p id="m-txt"></p>
+      <div class="kn-ryad"><button class="kn kn-bel" id="m-dal" type="button">Следующее место</button><button class="kn kn-kont" id="m-naz" type="button">Вернуться на карту</button></div>
+      <small id="m-gde"></small></div>
+  </div>
+</section>
+
+<section class="scena" id="pyat" data-fon="noch" aria-label="Большая пятёрка">
+  <div class="lip">
+    <h2 class="s-zag">Большая пятёрка</h2>
+    <article class="zver" id="z-lev" data-z="lev" data-naz="Лев" data-golos="lev" style="--o:56% 38%">
+      <div class="z-kadr z-b"><div class="kl" data-v="lev-b"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/lev-b-t.webp"><img src="i/p/lev-b-w.webp" alt="Морда льва над водой крупно" loading="lazy" width="1280" height="720"></picture></div></div><div class="z-kadr z-d"><div class="kl" data-v="lev-d"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/lev-d-t.webp"><img src="i/p/lev-d-w.webp" alt="Лев плывёт через реку" loading="lazy" width="1280" height="720"></picture></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Лев</h3><div class="z-p"><p class="z-1">Плывёт прямо к вам. Рык слышно за несколько километров.</p><p class="z-2">Он вас заметил</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Съёмка: Хвай, Ботсвана</small></div>
+    </article>
+    <article class="zver" id="z-leo" data-z="leo" data-naz="Леопард" data-golos="leo" style="--o:27% 58%">
+      <div class="z-kadr z-b"><div class="kl" data-v="leo-b"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/leo-b-t.webp"><img src="i/p/leo-b-w.webp" alt="Леопард уходит в кусты" loading="lazy" width="1280" height="720"></picture></div></div><div class="z-kadr z-d"><div class="kl" data-v="leo-d"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/leo-d-t.webp"><img src="i/p/leo-d-w.webp" alt="Самка леопарда с детёнышем" loading="lazy" width="1280" height="720"></picture></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Леопард</h3><div class="z-p"><p class="z-1">Самый скрытный из пятёрки. Здесь мать и двое детёнышей.</p><p class="z-2">Уходит, не оглядываясь</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Съёмка: парк Крюгера, ЮАР</small></div>
+    </article>
+    <article class="zver" id="z-slon" data-z="slon" data-naz="Слон" data-golos="slon" style="--o:24% 46%">
+      <div class="z-kadr z-b"><div class="kl" data-v="slon-b"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/slon-b-t.webp"><img src="i/p/slon-b-w.webp" alt="Голова и бивни слона крупно" loading="lazy" width="1280" height="720"></picture></div></div><div class="z-kadr z-d"><div class="kl" data-v="slon-d"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/slon-d-t.webp"><img src="i/p/slon-d-w.webp" alt="Слоны под акациями в Нгоронгоро" loading="lazy" width="1280" height="720"></picture></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Слон</h3><div class="z-p"><p class="z-1">Самый большой зверь на суше. Семью ведёт старшая самка.</p><p class="z-2">Он выше вашей машины</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Съёмка: Нгоронгоро, Танзания, и парк Крюгера, ЮАР</small></div>
+    </article>
+    <article class="zver" id="z-buy" data-z="buy" data-naz="Буйвол" data-golos="buy" style="--o:72% 48%">
+      <div class="z-kadr z-b"><div class="kl" data-v="buy-b"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/buy-b-t.webp"><img src="i/p/buy-b-w.webp" alt="Буйвол идёт по воде" loading="lazy" width="1280" height="720"></picture></div></div><div class="z-kadr z-d"><div class="kl" data-v="buy-d"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/buy-d-t.webp"><img src="i/p/buy-d-w.webp" alt="Стадо буйволов в воде" loading="lazy" width="1280" height="720"></picture></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Буйвол</h3><div class="z-p"><p class="z-1">Стадо держится вместе и вместе защищается.</p><p class="z-2">Зашёл в воду по колено</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Съёмка: парк Крюгера, ЮАР</small></div>
+    </article>
+    <article class="zver" id="z-nos" data-z="nos" data-naz="Носорог" data-golos="nos" style="--o:24% 72%">
+      <div class="z-kadr z-b"><div class="kl" data-v="nos-b"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/nos-b-t.webp"><img src="i/p/nos-b-w.webp" alt="Рога носорогов крупно" loading="lazy" width="1280" height="720"></picture></div></div><div class="z-kadr z-d"><div class="kl" data-v="nos-d"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/nos-d-t.webp"><img src="i/p/nos-d-w.webp" alt="Белый носорог щиплет траву" loading="lazy" width="1280" height="720"></picture></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Носорог</h3><div class="z-p"><p class="z-1">Белый носорог щиплет траву, как газонокосилка. Поэтому у него широкие губы.</p><p class="z-2">Слышит вас, но видит плохо</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Съёмка: национальный парк Найроби, Кения</small></div>
+    </article>
+    <div class="s-imena" role="group" aria-label="Большая пятёрка"></div>
+  </div>
+</section>
+
+<section id="polosy" data-fon="trava">
+  <h2>А ещё вы встретите их</h2>
+  <div class="p-ryad">
+    <article class="pol" data-pol tabindex="0" aria-label="Гепард"><div class="kl" data-v="p-gepard"><img src="i/p/p-gepard.webp" alt="Молодой гепард" loading="lazy" width="1280" height="720"></div><div class="ten"></div><h3>Гепард</h3><div class="pol-t"><p>Самый быстрый бегун на суше. А голосом похож на птицу.</p><button class="kn kn-bel" type="button" data-golos="gepard">Послушать</button><small>Кгалагади, ЮАР</small></div></article>
+    <article class="pol" data-pol tabindex="0" aria-label="Жираф"><div class="kl" data-v="p-zhiraf"><img src="i/p/p-zhiraf.webp" alt="Жираф" loading="lazy" width="1280" height="720"></div><div class="ten"></div><h3>Жираф</h3><div class="pol-t"><p>Почти всё время молчит и смотрит на вас сверху.</p><small>Кения</small></div></article>
+    <article class="pol" data-pol tabindex="0" aria-label="Зебра"><div class="kl" data-v="p-zebra"><img src="i/p/p-zebra.webp" alt="Зебры" loading="lazy" width="1280" height="720"></div><div class="ten"></div><h3>Зебра</h3><div class="pol-t"><p>Лает, а не ржёт. Послушайте.</p><button class="kn kn-bel" type="button" data-golos="zebra">Послушать</button><small>парк Крюгера, ЮАР</small></div></article>
+    <article class="pol" data-pol tabindex="0" aria-label="Гну"><div class="kl" data-v="p-gnu"><img src="i/p/p-gnu.webp" alt="Гну в Серенгети" loading="lazy" width="1280" height="720"></div><div class="ten"></div><h3>Гну</h3><div class="pol-t"><p>Больше миллиона антилоп идут по кругу за дождём.</p><button class="kn kn-bel" type="button" data-golos="gnu">Послушать</button><small>Серенгети, Танзания</small></div></article>
+    <article class="pol" data-pol tabindex="0" aria-label="Львята"><div class="kl" data-v="p-lvyata"><img src="i/p/p-lvyata.webp" alt="Львята под скалой" loading="lazy" width="1280" height="720"></div><div class="ten"></div><h3>Львята</h3><div class="pol-t"><p>Ждут мать под скалой и пока никого не боятся.</p><small>Серенгети, Танзания</small></div></article>
+  </div>
+</section>
+
+<section id="voda" data-fon="voda">
+  <div class="lip">
+    <div class="kl" data-v="voda"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/voda-t.webp"><img src="i/p/voda-w.webp" alt="Водопад Виктория с воздуха" loading="lazy" width="1280" height="720"></picture></div>
+    <canvas id="v-kholst" aria-hidden="true"></canvas>
+    <p class="v-metrov" aria-hidden="true">метров летит вода</p>
+    <div class="ten"></div>
+    <div class="v-tekst">
+      <h2>Водопад Виктория</h2>
+      <p>Высота до 108 метров, ширина 1&nbsp;708. Вы увидите его дважды: с&nbsp;тропы у&nbsp;обрыва и&nbsp;из вертолёта.</p>
+      <button class="kn kn-bel" type="button" data-golos="voda" data-petlya>Послушать водопад</button>
+      <small>Съёмка с воздуха: Зимбабве</small>
+    </div>
+  </div>
+</section>
+
+<section id="oblet" data-fon="glina">
+  <div class="o-zag"><h2>Облетите скалу сами</h2><p>Присмотритесь: на&nbsp;вершине стоят люди. А&nbsp;за&nbsp;скалой Брандберг, самая высокая гора Намибии, 2&nbsp;573&nbsp;метра.</p></div>
+  <div class="o-pole" id="opole" tabindex="0" role="slider" aria-label="Облёт скалы у горы Брандберг. Стрелки влево и вправо поворачивают кадр" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+    <img src="i/oblet.webp" alt="Скала в пустыне с воздуха, на вершине люди, вдали гора Брандберг" loading="lazy" width="1440" height="810">
+    <canvas id="o-kholst" aria-hidden="true"></canvas>
+    <span class="o-ruka" id="oruka" aria-hidden="true">Тяните</span>
+  </div>
+</section>
+
+<section id="dyuny" data-fon="glina">
+  <div class="lip">
+    <div class="d-a"><div class="kl" data-v="dyuna"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/dyuna-t.webp"><img src="i/p/dyuna-w.webp" alt="Дюны Намиба с воздуха" loading="lazy" width="1280" height="720"></picture></div></div>
+    <div class="d-b"><div class="kl" data-v="okean"><picture><source media="(max-aspect-ratio:3/4)" srcset="i/p/okean-t.webp"><img src="i/p/okean-w.webp" alt="Дюны обрываются в океан" loading="lazy" width="1280" height="720"></picture></div></div>
+    <p class="d-slovo d1">Здесь кончается<br>песок</p>
+    <p class="d-slovo d2">и начинается<br>океан</p>
+    <small class="d-gde">Пустыня Намиб, Намибия</small>
+  </div>
+</section>
+
+<section id="baobaby" data-fon="les">
+  <div class="lip">
+    <img src="i/baobab.webp" alt="Баобабы под Мурундавой отражаются в воде на закате" loading="lazy" width="1920" height="1299">
+    <img class="b-noch" src="i/baobab-noch.webp" alt="Аллея баобабов после захода солнца" loading="lazy" width="1920" height="1043">
+    <div class="ten"></div>
+    <div class="b-tekst"><h2>Мадагаскар</h2><p>Аллея баобабов под Мурундавой. Вы приедете к&nbsp;закату и&nbsp;останетесь до&nbsp;темноты.</p></div>
+  </div>
+</section>
+
+<section class="scena" id="lemury" data-fon="les" aria-label="Лемуры">
+  <div class="lip">
+    <h2 class="s-zag">Лемуры</h2>
+    <article class="zver" id="z-indri" data-z="indri" data-naz="Индри" data-golos="indri" style="--o:50% 36%">
+      <div class="z-kadr z-b"><div class="kl kl-f"><img src="i/indri-pesnya.webp" alt="Индри поёт, вытянув губы" loading="lazy" width="1600" height="1200"></div></div><div class="z-kadr z-d"><div class="kl kl-f"><img src="i/indri.webp" alt="Индри смотрит с дерева" loading="lazy" width="1600" height="1200"></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Индри</h3><div class="z-p"><p class="z-1">Самый крупный лемур. Утром семья поёт хором, песня длится от 40 секунд до 4 минут.</p><p class="z-2">Поёт для соседей</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Фото: Андасибе, Мадагаскар</small></div>
+    </article>
+    <article class="zver" id="z-katta" data-z="katta" data-naz="Катта" data-golos="katta" style="--o:50% 45%">
+      <div class="z-kadr z-b"><div class="kl kl-f"><img src="i/katta.webp" alt="Катта крупно, оранжевые глаза" loading="lazy" width="1600" height="1200"></div></div><div class="z-kadr z-d"><div class="kl kl-f"><img src="i/katta-beg.webp" alt="Катта бежит, подняв полосатый хвост" loading="lazy" width="1600" height="1200"></div></div><div class="ten"></div>
+      <div class="z-tekst"><h3>Катта</h3><div class="z-p"><p class="z-1">Полосатый хвост держит трубой, чтобы в траве не потеряться.</p><p class="z-2">Глаза как два фонаря</p></div><button class="kn kn-bel z-kn" type="button" aria-pressed="false">Подойти</button><small>Фото: Беренти и Анджа, Мадагаскар</small></div>
+    </article>
+    <div class="s-imena" role="group" aria-label="Лемуры"></div>
+  </div>
+</section>
+
+<section id="sifaka" data-fon="les">
+  <div class="lip">
+    <h2>Сифака не&nbsp;ходит.<br>Она танцует</h2>
+    <div class="sf" id="sf"><div class="kl" data-v="sifaka"><img src="i/p/sifaka.webp" alt="Сифака скачет боком по земле" loading="lazy" width="1280" height="720"></div></div>
+    <small>Беренти, Мадагаскар</small>
+  </div>
+</section>
+
+<section id="dni" data-fon="trava">
+  <h2>21 день,<br>один тур</h2>
+  <p class="dni-p">Лучшее время сентябрь: в&nbsp;Танзании, Намибии и&nbsp;на Мадагаскаре сухо, а&nbsp;гну ещё у&nbsp;реки Мара.</p>
+  <div class="dni-s">
+    <div class="dni-n" aria-hidden="true"><span>день</span><b id="dn">1</b></div>
+    <ol id="dni-l">
+      <li data-d="1"><span class="d-malo">День 1</span><h3>Москва, Аддис-Абеба, Килиманджаро</h3><p>Ночной рейс Ethiopian, пересадка и ещё два с половиной часа до подножия Килиманджаро.</p></li>
+      <li data-d="2"><span class="d-malo">День 2</span><h3>Дорога к кратеру</h3><p>Едем через масайскую степь. Ночуем на краю Нгоронгоро, утром под окнами облака.</p></li>
+      <li data-d="3"><span class="d-malo">День 3</span><h3>Нгоронгоро</h3><p>Спускаемся на дно древнего вулкана. Здесь слоны, львы и буйволы живут внутри кратера.</p></li>
+      <li data-d="4-6"><span class="d-malo">Дни 4-6</span><h3>Серенгети</h3><p>Три дня в саванне у реки Мара. Гну переходят её, когда решат сами, поэтому ждём с запасом.</p></li>
+      <li data-d="7"><span class="d-malo">День 7</span><h3>Перелёт в Найроби</h3><p>Через Килиманджаро, в воздухе около часа. Вечер в городе.</p></li>
+      <li data-d="8"><span class="d-malo">День 8</span><h3>Парк Найроби</h3><p>Носороги, жирафы и небоскрёбы на горизонте. До центра столицы 10 километров.</p></li>
+      <li data-d="9"><span class="d-malo">День 9</span><h3>Водопад Виктория</h3><p>Утренний рейс Kenya Airways. К закату вы уже на тропе у обрыва.</p></li>
+      <li data-d="10"><span class="d-malo">День 10</span><h3>Вертолёт над водопадом</h3><p>Сверху видно всю трещину, куда падает Замбези. После обеда отдых у реки.</p></li>
+      <li data-d="11"><span class="d-malo">День 11</span><h3>Перелёт в Виндхук</h3><p>Полтора часа в воздухе, и вы в Намибии.</p></li>
+      <li data-d="12"><span class="d-malo">День 12</span><h3>Дорога в Намиб</h3><p>День за окном: горы, гравий, сернобыки. Ночь под звёздами у ворот пустыни.</p></li>
+      <li data-d="13"><span class="d-malo">День 13</span><h3>Дюны и Дедвлей</h3><p>Поднимаемся на дюну к рассвету. Потом белое дно озера и деревья, которые высохли около 900 лет назад.</p></li>
+      <li data-d="14"><span class="d-malo">День 14</span><h3>Океан</h3><p>Песок обрывается прямо в Атлантику. Пролетаем над берегом, ночуем в Свакопмунде.</p></li>
+      <li data-d="15"><span class="d-malo">День 15</span><h3>Брандберг</h3><p>Самая высокая гора страны и красные скалы вокруг неё.</p></li>
+      <li data-d="16"><span class="d-malo">День 16</span><h3>Возвращение в Виндхук</h3><p>Спокойный день в дороге, ужин в городе.</p></li>
+      <li data-d="17"><span class="d-malo">День 17</span><h3>Перелёт на Мадагаскар</h3><p>Через Йоханнесбург в Антананариву.</p></li>
+      <li data-d="18"><span class="d-malo">День 18</span><h3>Дорога в Андасибе</h3><p>Из города в дождевой лес. Ночью выходим с фонарями искать хамелеонов.</p></li>
+      <li data-d="19"><span class="d-malo">День 19</span><h3>Песня индри</h3><p>Рано утром слушаем, как перекликаются семьи. К вечеру возвращаемся в столицу.</p></li>
+      <li data-d="20"><span class="d-malo">День 20</span><h3>Аллея баобабов</h3><p>Утром перелёт в Мурундаву, на закате стоим у баобабов.</p></li>
+      <li data-d="21"><span class="d-malo">День 21</span><h3>Домой</h3><p>Мурундава, Антананариву, Аддис-Абеба, Москва.</p></li>
+      <li data-d="+4"><span class="d-malo">Ещё 4 дня</span><h3>Хотите дольше?</h3><p>Останьтесь ещё на четыре дня: на юге острова живут катта и сифаки.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="zayavka" data-fon="noch">
+  <div class="z-l"><h2>Поедете?</h2><p>Оставьте телефон. Менеджер позвонит, расскажет про ближайшую группу и&nbsp;ответит на&nbsp;вопросы.</p></div>
+  <form id="forma" novalidate>
+    <label for="imya">Как к вам обращаться</label><input id="imya" name="imya" autocomplete="name" maxlength="60">
+    <label for="tel">Телефон</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" value="+7 (___) ___-__-__">
+    <button class="kn kn-bel" type="submit">Оставить заявку</button>
+    <p id="otvet" role="status" tabindex="-1"></p>
+  </form>
+</section>
+</main>
+
+<footer data-fon="noch">
+  <p class="f-znak">Noonward</p>
+  <p>Концепция сайта. Агентство вымышлено, тур не продаётся. Дизайн и код: Мария Элькина.</p>
+  <details><summary>Авторы съёмки и звука</summary>
+  <p>Видео, Wikimedia Commons: Bernard DUPONT (CC BY-SA 2.0), лев на дороге, леопарды, слон, буйволы, зебра, гепард. Gregory «Slobirdr» Smith (CC BY-SA 2.0), лев в реке. Eric Kilby (CC BY-SA 2.0), слоны в Нгоронгоро. Addshore (CC BY-SA 4.0), носороги и жираф. Bettina May (CC BY 3.0), львята. gails_pict (CC BY 2.0), сифака. Кадры обрезаны и сжаты.</p>
+  <p>Видео по свободной лицензии: Teshy, Pixabay (водопад Виктория). Anton Lukin и другие авторы Pexels (дюны, океан, гну, Брандберг).</p>
+  <p>Фото, Wikimedia Commons: Zigomar (CC BY-SA 3.0) и Frank Vassen (CC BY 2.0), индри. Wayne77 (CC BY-SA 4.0) и Hans Bernhard (CC BY-SA 3.0), катта. Bernard Gagnon и Gavinevans (CC BY-SA 3.0), баобабы. Карта: NASA Blue Marble, высоты Terrain Tiles.</p>
+  <p>Голоса, Freesound: eardeer, лев. roubignolle, слон, буйвол и гну (CC BY 4.0). drobiumdesign, леопард (CC BY 3.0). TheKingOfGeeks360, зебра и катта. CHRISFOPFILMS, индри. geoffvt, носорог. toadie, водопад Виктория (CC0). Голос гепарда из ролика Bernard DUPONT.</p>
+  </details>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
