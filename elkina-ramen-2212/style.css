@@ -67,7 +67,7 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .kin{display:block;width:100%;background:none;border:0;color:var(--tem);font:700 20px/1.2 Golos;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .kin i{display:block;width:100%;aspect-ratio:1.25;background:center/contain no-repeat;transition:transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .kin:hover i{transform:translateY(-8px) rotate(-5deg)}
-.kin span{display:block;font-weight:500}
+.kin span{display:block;font-weight:500;font-size:min(1em,3.85vw);white-space:nowrap}
 .kin:disabled{cursor:default}.kin:disabled i{opacity:.35;transform:none}
 .von{background:none;border:0;color:var(--tem);font:600 18px/1 Golos;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 12px;cursor:pointer}
 .live .von{position:absolute;left:50%;top:100%;transform:translateX(-50%);min-height:36px}
@@ -118,7 +118,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .live #t-yajco h2+p{font-size:17px}
  .live #padayut li{left:3vw}
  .live #padayut li b{font-size:calc(13.1*var(--e))}
- .live #padayut li:nth-child(1){top:5vh}.live #padayut li:nth-child(2){top:38.5vh}.live #padayut li:nth-child(3){top:71vh}
+ .live #padayut li:nth-child(1){top:3.6vh}.live #padayut li:nth-child(2){top:37.8vh}.live #padayut li:nth-child(3){top:72vh}
  .live #padayut li:nth-child(2) b{font-size:calc(22.6*var(--e))}.live #padayut li:nth-child(3) b{font-size:calc(29*var(--e))}
  .live #podpisi p{font-size:17px;width:92vw;line-height:1.25}
  .live #tvoya{font-size:calc(22.5*var(--e));top:2.4vh}
