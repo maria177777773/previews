@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="i/flakon-nachalo.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&&innerWidth>innerHeight))document.documentElement.className='live'</script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&&innerWidth>innerHeight)){document.documentElement.className='live';window.zhdu=setTimeout(function(){document.documentElement.classList.remove('live')},6000)}</script>
 </head>
 <body>
 <a class="skip" href="#vybor">Сразу к выбору</a>
@@ -57,9 +57,9 @@
   <div class="fon"><i class="v0"></i><i class="v1"></i><i class="v2"></i></div>
   <div class="slo"><i class="zhid"><canvas class="puz" width="1000" height="700"></canvas></i></div>
   <div class="tekst">
-    <article class="chas c0"><h2>10 минут</h2><p>Цедра и горечь. Самое громкое, и уходит первым.</p><div class="kadr k5"></div></article>
+    <article class="chas c0"><h2>10 минут</h2><p>Корка начинается с цедры и горечи. Самое громкое, и уходит первым.</p><div class="kadr k5"></div></article>
     <article class="chas c1"><h2>3 часа</h2><p>Мякоть и цветок апельсина. Слышно на расстоянии вытянутой руки.</p><div class="kadr k6"></div></article>
-    <article class="chas c2"><h2>До утра</h2><p>Тёплое дерево и немного соли. Остаётся на шарфе.</p><div class="kadr k7"></div></article>
+    <article class="chas c2"><h2>До утра</h2><p>От корки остаётся тёплое дерево и немного соли. Держится на шарфе.</p><div class="kadr k7"></div></article>
   </div>
 </section>
 <section id="vybor" class="s8" data-v="0">
@@ -77,12 +77,12 @@
       <label><input type="radio" name="o" value="50" checked><span>50 мл</span></label>
       <label><input type="radio" name="o" value="100"><span>100 мл</span></label>
     </fieldset>
-    <button type="submit">Заказать</button>
+    <button type="submit">Заказать</button><noscript><style>#forma button{display:none}</style><a class="port" href="https://maria177777773.github.io/previews/elkina-sajt-2212/">Портфолио автора</a></noscript>
     <p id="otvet" role="status"></p>
   </form>
-  <footer>Концепция сайта. Мария Элькина</footer></div>
+  <footer><a href="https://maria177777773.github.io/previews/elkina-sajt-2212/">Концепция сайта. Мария Элькина</a></footer></div>
 </section>
 </main>
-<script src="main.js" defer></script>
+<script src="main.js" defer onerror="document.documentElement.classList.remove('live')"></script>
 </body>
 </html>
