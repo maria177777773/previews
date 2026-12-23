@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>«Радуга» Айвазовского</title>
+<meta name="description" content="Картина Ивана Айвазовского «Радуга», 1873 год: наведите курсор, и море оживёт.">
+<link rel="icon" href="data:,">
+<link rel="preload" href="f/geologica-300-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main class="zal" id="raduga">
+  <figure class="kartina" id="kartina">
+    <div class="ten" aria-hidden="true"></div>
+    <div class="polotno" id="polotno">
+      <picture>
+        <source media="(max-width:1100px)" srcset="raduga-m.webp" width="1160" height="904">
+        <img id="skan" src="raduga.webp" width="1760" height="1372" fetchpriority="high" alt="Иван Айвазовский, «Радуга»: шлюпка с людьми идёт по волнам к скалам, позади в тумане кренится корабль, слева видна радуга">
+      </picture>
+      <canvas id="holst" aria-hidden="true"></canvas>
+      <i class="luch l1" aria-hidden="true"></i><i class="luch l2" aria-hidden="true"></i><i class="luch l3" aria-hidden="true"></i>
+      <div class="blik" aria-hidden="true"></div>
+    </div>
+    <picture class="rama">
+      <source media="(max-width:1100px)" srcset="rama-m.webp" width="1300" height="1060">
+      <img src="rama.webp" width="1800" height="1490" alt="">
+    </picture>
+    <figcaption class="podpis" id="podpis" aria-live="polite"><span></span></figcaption>
+    <p class="podskazka" aria-hidden="true">Коснитесь картины, и море оживёт</p>
+  </figure>
+  <section class="rasskaz">
+    <h1>Радуга</h1>
+    <p class="dannye">Иван Айвазовский, 1873<br>Холст, масло, 105 × 136 см<br>Третьяковская галерея</p>
+    <p class="tekst">Корабль терпит бедствие у&nbsp;скалистого берега. Моряки спустили шлюпки: одна уже подходит к&nbsp;скалам, вторую у&nbsp;борта только снаряжают.</p>
+    <p class="tekst">Посмотрите на&nbsp;воду: она меняется от&nbsp;прозрачно-бирюзовой до&nbsp;пепельно-розовой. Потом найдите радугу. Она слева, такая тонкая, что её замечают не&nbsp;сразу.</p>
+    <p class="tekst">Сначала картина называлась иначе: «Восход солнца на&nbsp;Чёрном море». Так что перед нами ещё и&nbsp;утро: шторм не&nbsp;кончился, а&nbsp;свет уже пробился.</p>
+    <div class="knopki">
+      <button id="ozhivit" type="button" class="kn belaya" aria-pressed="false">Оживить картину</button>
+      <button id="zvuk" type="button" class="kn kontur" aria-pressed="false">Звук моря</button>
+    </div>
+  </section>
+  <div class="polosa" aria-hidden="true"></div>
+</main>
+<footer class="istochniki">
+  <p>Снимок картины: <a href="https://commons.wikimedia.org/wiki/File:%D0%90%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_(%D0%93%D0%B0%D0%B9%D0%B2%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9)_%D0%98%D0%B2%D0%B0%D0%BD_(%D0%9E%D0%B3%D0%B0%D0%BD%D0%B5%D1%81)_%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_%D0%A0%D0%B0%D0%B4%D1%83%D0%B3%D0%B0.jpg">Wikimedia Commons</a>, общественное достояние. Фактура мазков: фото <a href="https://www.flickr.com/photos/guldem/36515236431/">Güldem Üstün</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, совмещено со снимком и анимировано. Звук: <a href="https://archive.org/details/aporee_27515_31722">море в Брайтоне, Rory Smith</a>, общественное достояние.</p>
+</footer>
+<script src="main.js" defer></script>
+</body>
+</html>
