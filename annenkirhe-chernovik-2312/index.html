@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Рождество в Анненкирхе</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0838'/%3E%3Cpath d='M32 4L35 27L52 12L37 29L60 32L37 35L48 48L35 37L32 60L29 37L16 48L27 35L4 32L27 29L12 12L29 27Z' fill='%23f2c46d'/%3E%3C/svg%3E">
+<link rel="preload" href="f/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="js/ui.css">
+</head>
+<body class="start">
+<canvas id="scena" tabindex="0" aria-label="Трёхмерная сцена. Перетаскивайте, чтобы осмотреться."></canvas>
+
+<section id="vhod" aria-labelledby="zag">
+  <h1 id="zag">Рождество<br>в Анненкирхе</h1>
+  <p>Полёт за Вифлеемской звездой по выставке в обгоревшей петербургской церкви</p>
+  <div class="gruppa dve">
+    <button id="za" class="glavnaya">Лететь за звездой</button>
+    <button id="sam">Лететь самому</button>
+  </div>
+</section>
+
+<header id="verh" hidden>
+  <span class="imya">Рождество в Анненкирхе</span>
+  <nav class="gruppa" aria-label="Настройки">
+    <button id="rezhim">Самому</button>
+    <button id="bpog" aria-expanded="false" aria-controls="pogoda">Погода</button>
+    <button id="bzvuk" aria-pressed="false">Звук</button>
+    <button id="bo" aria-haspopup="dialog">О проекте</button>
+  </nav>
+</header>
+
+<div id="pogoda" role="group" aria-label="Погода и время суток" hidden>
+  <div class="gruppa tri" data-k="vid">
+    <button data-v="sneg" aria-pressed="true">Снег</button><button data-v="dozhd" aria-pressed="false">Дождь</button><button data-v="yasno" aria-pressed="false">Ясно</button>
+  </div>
+  <div class="gruppa tri" data-k="chas">
+    <button data-v="den" aria-pressed="false">День</button><button data-v="vecher" aria-pressed="true">Вечер</button><button data-v="noch" aria-pressed="false">Ночь</button>
+  </div>
+</div>
+
+<div id="niz">
+  <article id="podpis" aria-live="polite" hidden><h2></h2><p></p></article>
+  <p id="stroka" role="status" hidden></p>
+  <div id="eks" class="gruppa tri" role="group" aria-label="Экскурсия" hidden>
+    <button id="nazad">Назад</button><button id="pauza" class="glavnaya">Пауза</button><button id="vpered">Вперёд</button>
+  </div>
+  <div id="polet" class="gruppa dve" role="group" aria-label="Свободный полёт" hidden>
+    <button id="kzvezde">К звезде</button><button id="letet" class="glavnaya" aria-label="Лететь вперёд, держите кнопку">Лететь</button>
+  </div>
+  <p id="podskazka" hidden>Мышь смотрит. Пробел или W летят вперёд, A и D вбок, Q вниз, E вверх, колесо меняет скорость.</p>
+</div>
+
+<dialog id="oproekte" aria-labelledby="oz">
+  <div class="list">
+    <button class="zakryt" aria-label="Закрыть">×</button>
+    <h2 id="oz">О проекте</h2>
+    <p>Неофициальный проект: живой архив выставки «Рождество» 2025/26 в Анненкирхе, Санкт-Петербург, Кирочная улица, 8В. Здание и предметы воссозданы по фотографиям, поэтому это не точный обмер.</p>
+    <p><a href="https://www.annenkirche.com" target="_blank" rel="noopener">Официальный сайт Анненкирхе</a></p>
+    <h3>Выставка «Рождество» 2025/26</h3>
+    <p>Арт-группа «Зерно», арт-директор Светлана Ивашкевич. Светильники в нишах: Даша Чечурина. Алтарная живопись: Вано Богомаз.</p>
+    <h3>Что использовано</h3>
+    <div id="lic"></div>
+  </div>
+</dialog>
+
+<div id="beda" role="alert" hidden><p></p><button>Обновить страницу</button></div>
+<noscript><p class="nojs">Для этой страницы нужен JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
