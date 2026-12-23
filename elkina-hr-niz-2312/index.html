@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>HR-панель: цвет низа</title><link rel="icon" href="data:,"><style>
+@font-face{font-family:G;src:url(../elkina-kartochki-v6-2212/fonts/geologica-cyrillic.woff2);font-weight:200 700;unicode-range:U+0301,U+0400-045F,U+2116}@font-face{font-family:G;src:url(../elkina-kartochki-v6-2212/fonts/geologica-latin.woff2);font-weight:200 700}
+*{box-sizing:border-box;margin:0}body{font:400 20px/1.4 G,sans-serif;color:#170a3a;background:#fff;padding:0 clamp(14px,3vw,48px) 80px}
+nav{position:sticky;top:0;z-index:2;background:#fff;padding:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:1280px;margin:0 auto}
+button{font:600 20px G,sans-serif;color:#170a3a;background:#eeebf6;border:0;border-radius:14px;height:64px;cursor:pointer}button[aria-pressed=true]{background:#170a3a;color:#fff}button:focus-visible{outline:3px solid #4a1dff;outline-offset:2px}
+main{max-width:1280px;margin:0 auto}img{display:block;width:100%;height:auto}h2{font-size:clamp(28px,3.6vw,48px);letter-spacing:-.04em;line-height:1.1;margin:64px 0 24px}
+.r{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:700px){button{font-size:15px;height:56px;border-radius:10px}nav{gap:8px}.r{grid-template-columns:repeat(2,1fr);gap:12px}}
+</style></head><body><nav id="n"></nav><main><img id="b" width="1280" height="960" alt="Карточка «HR-панель и CRM»"><h2>Рядом с остальными карточками</h2><div class="r" id="r"></div></main><script>
+const N=['1. Тёмный','2. Белый','3. Сиреневый','4. Изумрудный'],R=['bot','sajt','agent','hr','dokumenty','dannye','igra','prilozhenie'],$=i=>document.getElementById(i),T='?t=1';
+function s(k){$('b').src=`i/avito-${k}.jpg`+T;$('r').innerHTML=R.map(x=>`<img src="i/m-${x=='hr'?k:x}.jpg${T}" width="600" height="450" alt="">`).join('');[...$('n').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1==k));history.replaceState(0,'','?v='+k)}
+$('n').innerHTML=N.map((t,i)=>`<button onclick="s(${i+1})">${t}</button>`).join('');s(Math.min(4,Math.max(1,+new URLSearchParams(location.search).get('v')||1)))
+</script></body></html>
