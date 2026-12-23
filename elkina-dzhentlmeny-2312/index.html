@@ -30,6 +30,7 @@ img{display:block;max-width:none}
 /* сцена: липкая, следующая накрывает прошлую */
 .s{position:relative;height:calc(var(--len)*100lvh);margin-top:-100lvh;--W:max(100vw,150lvh);--k:1}
 .s.first{margin-top:0}
+.js .s{pointer-events:none}.js .s.on{pointer-events:auto}
 .v{position:sticky;top:0;height:100lvh;overflow:hidden;background:var(--fill,var(--ink));contain:layout paint}
 .js .v{visibility:hidden}.js .on>.v{visibility:visible}.js .s:not(.near)>.v{display:none}
 .cam{position:absolute;top:0;width:var(--W);aspect-ratio:3/2;left:clamp(100vw - var(--W),50vw - var(--fx)*var(--W),0px);transform-origin:calc(var(--fx)*100%) 100%;will-change:transform;pointer-events:none}
@@ -276,7 +277,7 @@ body{font-size:18px}
 .black dl{grid-template-columns:1fr;gap:16px;margin:24px 0}.black h2{font-size:25vw}.black .b{width:100%}.black dt{font-size:26px}.black dd{margin-top:3px}
 .glove{left:52vw;top:34lvh;width:52vw;--gx:-32vw}
 .rnd{left:0;top:auto;bottom:var(--ph,36lvh);font-size:11vw}
-#susie,#jack{--ph:29lvh}
+#susie,#jack{--ph:29lvh}.fz#freddy .cam.c{transform:translate(0,-14lvh) scale(.8)}
 .fz .half.h1 .cam.c{transform:translate(-22vw,calc(-1*var(--ph))) scale(.56)}.fz .half.h2 .cam.c{transform:translate(20vw,calc(-1*var(--ph))) scale(.56)}
 .lens{--ls:52vw;border-width:8px}
 .fl{width:38vw}
