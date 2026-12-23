@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#05070d">
+<title>Слышно Землю: живое радио планеты. Мария Элькина</title>
+<meta name="description" content="Радиостанции всего мира в прямом эфире. Выбери точку на планете и слушай.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%234d7fb8'/%3E%3Ccircle cx='19' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?1798022979">
+</head>
+<body class="vhod" data-v="1798022979">
+<div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
+  <canvas id="zemlya" aria-hidden="true"></canvas>
+</div>
+<div id="metka" aria-hidden="true" hidden></div>
+<div class="ten" aria-hidden="true"></div>
+
+<header>
+  <p class="logo">Слышно Землю</p>
+  <nav aria-label="Главное">
+    <button type="button" id="bPoisk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/></svg><span>Найти</span></button>
+    <button type="button" id="bMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5z"/></svg><span>Куда полетим</span></button>
+  </nav>
+</header>
+
+<section id="zast" aria-label="О проекте">
+  <h1>Слышно Землю</h1>
+  <p id="priv">Радиостанции всего мира в прямом эфире.</p>
+  <p>Выбери точку на планете и слушай, что там играет сейчас.</p>
+  <button type="button" id="sl" class="kn gl">Слушать</button>
+</section>
+
+<main id="gr" data-st="zhdu">
+  <div id="kto"><img id="fl" alt="" width="72" height="54"><h2 id="str" aria-live="polite"></h2></div>
+  <div id="upr">
+    <div class="chto">
+      <p id="stan"></p>
+      <p class="tih"><span id="gde"></span><button type="button" id="bGrom" aria-label="Громкость и поделиться" aria-expanded="false" aria-controls="gromB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg></button></p>
+      <div id="gromB" hidden><label for="grom">Громкость</label><input id="grom" type="range" min="0" max="100" value="87"><button type="button" id="del">Поделиться станцией</button></div>
+    </div>
+    <div class="para"><button type="button" id="play" class="kn"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Пауза</span></button><button type="button" id="dal" class="kn gl">Дальше</button></div>
+    <p id="mod" hidden><span id="modT"></span><button type="button" id="modX">Выйти</button></p>
+  </div>
+</main>
+
+<div id="soob" role="status" hidden><p id="soobT"></p><button type="button" id="soobB" hidden></button></div>
+<div id="var" role="group" aria-label="Вариант управления"><button type="button" data-d="1">Вариант 1</button><button type="button" data-d="2">Вариант 2</button></div>
+
+<div id="poisk" class="okno" role="dialog" aria-modal="true" aria-label="Поиск станции" hidden><div class="list">
+  <div class="verh"><input id="pole" type="search" aria-label="Страна, город, язык или станция" placeholder="Страна, город, язык" autocomplete="off" spellcheck="false"><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="rez" aria-live="polite"></div>
+</div></div>
+
+<div id="menu" class="okno" role="dialog" aria-modal="true" aria-labelledby="menuT" hidden><div class="list">
+  <div class="verh"><h2 id="menuT">Куда полетим</h2><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="mesta">
+    <button type="button" data-m="utro"><b>Где сейчас утро</b><i>Станции, у которых от 6 до 9 утра</i></button>
+    <button type="button" data-m="noch"><b>Где полночь</b><i>Что играет, когда город засыпает</i></button>
+    <button type="button" data-m="krug"><b>Кругосветка</b><i>24 страны подряд на восток, по полминуты</i></button>
+    <button type="button" data-m="yaz"><b>Выбрать язык</b><i>Все следующие станции будут на нём</i></button>
+    <button type="button" data-m="o" class="tiho"><b>О проекте</b></button>
+  </div>
+  <div id="yazyki" hidden><button type="button" id="yazN">Назад</button><div id="yazS"></div></div>
+</div></div>
+
+<div id="o" class="okno" role="dialog" aria-modal="true" aria-labelledby="oT" hidden><div class="list">
+  <div class="verh"><h2 id="oT">О проекте</h2><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="tekst"><p>Каждая точка на планете это настоящая радиостанция. Нажми, и услышишь её прямой эфир. День и ночь на Земле такие, как в эту минуту.</p>
+  <p>Станции: Radio Browser. Снимки Земли: NASA Blue Marble и Black Marble, облака NASA GIBS. Города: GeoNames. Контуры суши: OpenStreetMap. Флаги: flag-icons, лицензия MIT.</p>
+  <p>Мария Элькина, IT-разработчик</p></div>
+</div></div>
+<div id="zagr" role="status">Лечу к Земле</div>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#05070d;color:#fff;z-index:99">Чтобы крутить планету и слушать радио, включи JavaScript.</p></noscript>
+<script src="app.js?1798022979" defer></script>
+</body>
+</html>
