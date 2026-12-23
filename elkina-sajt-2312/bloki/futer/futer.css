@@ -1,0 +1,33 @@
+/* Футер. Приставка ft-. Шрифт Geologica и фон даёт ekran/fon.css */
+.ft{--ft-kraj:clamp(20px,5vw,72px);--ft-c:#4a17e0;position:relative;margin-top:clamp(56px,7vw,110px);color:#fff;overflow-x:clip;font-family:Geologica,"Segoe UI",sans-serif}
+.ft *,.ft *::before,.ft *::after{box-sizing:border-box}
+.ft-kraj{display:block;width:100%;height:clamp(70px,10vw,150px);margin-bottom:-1px;overflow:visible}
+.ft-kraj path{fill:var(--ft-c)}
+.ft-telo{background:var(--ft-c);padding:clamp(20px,2vw,36px) var(--ft-kraj) calc(22px + env(safe-area-inset-bottom))}
+.ft-verh{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,34vw,520px);gap:clamp(32px,6vw,110px);align-items:center}
+.ft-fraza{margin:0;font-weight:500;font-size:clamp(28px,3.1vw,50px);line-height:1.16;letter-spacing:-.04em;max-width:19em;text-wrap:balance}
+.ft-kn{display:inline-grid;place-items:center;min-height:68px;margin-top:clamp(26px,2.6vw,40px);padding:0 44px;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:clamp(19px,1.5vw,23px);letter-spacing:-.02em;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.ft-kn:hover{transform:scale(1.05);background:#ffe14a}.ft-kn:active{transform:scale(.97)}
+.ft-razdely{list-style:none;margin:clamp(30px,3.4vw,54px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,max-content);gap:4px clamp(24px,3vw,52px)}
+.ft-razdely a{display:flex;align-items:center;min-height:46px;color:#fff;font-size:clamp(18px,1.4vw,21px);text-decoration:none;text-underline-offset:.3em;text-decoration-thickness:2px}
+.ft-razdely a:hover{color:#ffe14a;text-decoration-line:underline}
+.ft :focus-visible{outline:3px solid #ffe14a;outline-offset:4px;border-radius:6px}.ft .ft-kn:focus-visible{border-radius:999px}
+.ft-foto{position:relative;aspect-ratio:4/5}
+.ft-foto i,.ft-foto img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;clip-path:ellipse(48% 48%)}
+.ft-foto i:nth-child(1){background:#ff3d8b;transform:translate(-7%,4%) rotate(-9deg)}
+.ft-foto i:nth-child(2){background:#ffd21a;transform:translate(6%,-3%) rotate(12deg)}
+.ft-imya{margin:clamp(22px,2.4vw,40px) 0 0;font-weight:500;font-size:13.4vw;line-height:1.02;letter-spacing:-.05em;white-space:nowrap;cursor:default;user-select:none}
+.ft-imya>span{display:inline-block}.ft-imya>span+span{margin-left:.2em}
+.ft-imya b{display:inline-block;font-weight:500;text-align:center;letter-spacing:0;white-space:nowrap}
+.ft-rol{margin:clamp(8px,1vw,16px) 0 0;font-size:clamp(18px,1.4vw,21px)}
+@media (max-width:1100px){.ft-razdely{grid-template-columns:repeat(2,max-content)}}
+@media (max-width:760px){
+  .ft-verh{grid-template-columns:1fr;gap:34px}
+  .ft-foto{order:-1;width:min(78vw,380px);margin:0 auto}
+  .ft-kn{width:100%}
+  .ft-razdely{grid-template-columns:1fr 1fr;gap:2px 20px}.ft-razdely a{min-height:50px;font-size:19px}
+  .ft-imya{font-size:23vw;line-height:.98;margin-top:30px}.ft-imya>span{display:block;width:max-content}.ft-imya>span+span{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.ft *{transition:none!important}}
+
+.ft-nb{white-space:nowrap}

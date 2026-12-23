@@ -1,0 +1,82 @@
+/* Блок «Полёт»: камера летит сквозь снимки работ. Все классы с приставкой pl-, переменные --pl- */
+.polet,.polet *,.polet *::before,.polet *::after{box-sizing:border-box}
+.polet{--pl-kraj:clamp(20px,5vw,72px);--pl-hod:180svh;position:relative;height:calc(100vh + var(--pl-hod));height:calc(100lvh + var(--pl-hod));color:#fff;font-size:18px;line-height:1.5}
+.polet h2,.polet h3,.polet p{margin:0}
+.polet button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.polet img{display:block}
+.pl-scena{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;isolation:isolate}
+
+/* коридор */
+.pl-mir{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.pl-mir.pl-tyanet{cursor:grabbing}
+.pl-mir::before{content:"";position:absolute;inset:0;background:radial-gradient(62% 58% at 50% 50%,rgba(7,3,44,.88),rgba(7,3,44,.5) 55%,transparent)}
+/* пока сцена въезжает или уезжает, снимки тают у кромки, а не режутся по линейке */
+.pl-mir.pl-kromka{-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.pl-koridor{position:absolute;left:50%;top:50%;width:0;height:0;perspective-origin:0 0}
+.polet .pl-karta{position:absolute;padding:0;visibility:hidden;touch-action:pan-y;will-change:transform}
+.pl-lico{display:block;position:relative;width:100%;height:100%;border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(4,1,32,.5);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.pl-lico img{width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .35s}
+.pl-lico img.pl-est{opacity:1}
+.pl-lico b{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;background:#0f0b3d;color:#fff;font-weight:500;font-size:17px;line-height:1.2;opacity:0;transition:opacity .2s}
+.polet .pl-karta:focus-visible{outline:none}
+.pl-karta:focus-visible .pl-lico{outline:4px solid #fff;outline-offset:5px}
+.pl-karta:focus-visible b{opacity:1}
+@media (hover:hover){.pl-karta:hover .pl-lico{transform:scale(1.045)}.pl-karta:hover b{opacity:1}}
+
+/* заголовок посреди коридора */
+.pl-shapka{position:absolute;z-index:2;left:0;right:0;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 var(--pl-kraj);text-align:center;pointer-events:none;will-change:transform,opacity}
+.pl-shapka::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1100px,150vw);height:min(620px,80svh);translate:-50% -50%;background:radial-gradient(closest-side,rgba(7,3,44,.94),rgba(7,3,44,.82) 48%,transparent)}
+.polet .pl-shapka h2{max-width:9em;font-weight:500;font-size:clamp(84px,12vw,190px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.polet .pl-shapka p{margin-top:clamp(16px,1.8vw,26px);max-width:27em;font-size:clamp(18px,1.4vw,22px);line-height:1.45;text-wrap:balance}
+
+/* управление внизу */
+.pl-pult{position:absolute;z-index:3;left:50%;bottom:calc(100lvh - 100svh + 22px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:#0f0b3d;transition:opacity .3s,visibility .3s}
+.polet .pl-pult button{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#fff;color:#140c56;transition:background-color .2s}
+@media (hover:hover){.polet .pl-pult button:hover{background:#ffe27a}}
+.pl-pult svg,.pl-nazad svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.polet .pl-pult p{padding:0 16px;font-size:17px;line-height:1.25;text-align:center;white-space:nowrap}
+.pl-mob{display:none}
+.polet .pl-pult button:focus-visible,.polet .pl-nazad:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* внутри работы: сцена залита цветом работы */
+.pl-okno{position:absolute;z-index:5;left:0;right:0;top:0;height:100lvh;overflow:hidden;visibility:hidden;color:var(--pl-ink)}
+.pl-otkryto .pl-okno{visibility:visible}
+.pl-otkryto .pl-pult,.pl-otkryto .pl-shapka{opacity:0!important;visibility:hidden}
+.pl-cvet{position:absolute;inset:0;opacity:.999} /* не 1: без видеокарты Chrome рисует под сплошной заливкой чёрную полосу на холсте фона */
+.pl-krupno{position:absolute;z-index:2;border-radius:20px;overflow:hidden;transform-origin:0 0;box-shadow:0 34px 80px rgba(10,4,40,.34)}
+.pl-krupno img{width:100%;height:100%;object-fit:cover}
+.pl-tekst{position:absolute;z-index:3}
+.polet .pl-tekst h3{font-weight:500;font-size:clamp(30px,min(3.5vw,7svh),58px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance;outline:none}
+.polet .pl-tekst p{margin-top:clamp(10px,2svh,20px);font-size:clamp(18px,1.5vw,23px);line-height:1.42;text-wrap:pretty}
+.pl-knopki{display:grid;gap:12px;margin-top:clamp(18px,3.6svh,36px)}
+.polet .pl-knopki button{min-height:60px;padding:0 22px;border-radius:999px;border:2px solid var(--pl-ink);font-weight:500;font-size:19px;line-height:1.2;transition:background-color .2s,color .2s}
+.polet .pl-srazu button{transition:none!important}
+.polet .pl-knopki .pl-hochu{background:var(--pl-ink);color:var(--pl-paper)}
+@media (hover:hover){.polet .pl-knopki .pl-dalshe:hover{background:var(--pl-ink);color:var(--pl-paper)}.polet .pl-knopki .pl-hochu:hover{background:var(--pl-paper);color:var(--pl-ink)}}
+.polet .pl-knopki button:focus-visible{outline:3px solid var(--pl-ink);outline-offset:4px}
+.polet .pl-nazad{position:absolute;z-index:4;left:var(--pl-kraj);top:20px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 14px;border-radius:999px;background:#0f0b3d;color:#fff;font-weight:500;font-size:18px}
+@media (hover:hover){.polet .pl-nazad:hover{background:#2b3df0}}
+.pl-golos{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:900px){
+  .polet{--pl-hod:130svh}
+  .pl-lico{border-radius:14px}.pl-krupno{border-radius:16px}
+  .pl-desk{display:none}.pl-mob{display:inline}
+  .polet .pl-nazad{top:14px}
+}
+@media (max-width:900px) and (orientation:portrait){.pl-knopki{grid-template-columns:1fr 1fr;gap:10px}.polet .pl-knopki button{padding:0 8px;font-size:18px}}
+@media (max-height:480px){.polet .pl-knopki button{min-height:48px}.pl-knopki{gap:8px;margin-top:14px}}
+
+/* без движения: обычная лента, прокрутка вбок, работа открывается сразу */
+.polet.pl-tiho{height:auto}
+.pl-tiho .pl-scena{position:relative;height:max(100svh,560px);display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,3svh,34px)}
+.pl-tiho .pl-shapka{position:static;height:auto;order:0;opacity:1!important;transform:none!important}
+.pl-tiho .pl-shapka::before,.pl-tiho .pl-mir::before{display:none}
+.polet.pl-tiho .pl-shapka h2{max-width:none;font-size:clamp(38px,5vw,80px)}
+.pl-tiho .pl-mir{position:static;order:1;touch-action:auto;cursor:auto;transform:none!important}
+.pl-tiho .pl-koridor{position:static;width:auto;height:auto;display:flex;gap:18px;padding:12px var(--pl-kraj);overflow-x:auto;scrollbar-width:none;perspective:none!important}
+.pl-tiho .pl-koridor::-webkit-scrollbar{display:none}
+.polet.pl-tiho .pl-karta{position:static;flex:none;height:min(48svh,440px);width:auto!important;aspect-ratio:var(--pl-r);max-width:84vw;visibility:visible;opacity:1!important;transform:none!important}
+.pl-tiho .pl-lico,.pl-tiho .pl-lico img,.pl-tiho .pl-lico b{transition:none}
+.pl-tiho .pl-pult{position:static;order:2;align-self:center;translate:none}
+.pl-tiho .pl-okno{height:100%}
