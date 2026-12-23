@@ -1,0 +1,210 @@
+/* Блоки работ: «Человеки», «Тендер-Печь», боты. Все классы с префиксом rb-, стили действуют только внутри .rb */
+.rb,.rb *,.rb *::before,.rb *::after{box-sizing:border-box}
+.rb{isolation:isolate;--rb-tekst:#fff;--rb-tiho:#e6eaff;--rb-kraj:clamp(20px,5vw,72px);--rb-shag:clamp(20px,2vw,32px);max-width:1640px;margin:0 auto;padding:clamp(72px,10vw,160px) var(--rb-kraj) 0;color:var(--rb-tekst);font-size:18px;line-height:1.55}
+.rb h2,.rb h3,.rb p,.rb figure,.rb ul{margin:0}
+.rb ul{list-style:none;padding:0}
+.rb img,.rb video{display:block}
+.rb :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.rb .rb-zag{font-weight:500;font-size:clamp(42px,5vw,80px);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.rb .rb-vvod{margin-top:clamp(18px,1.8vw,28px);max-width:44em;font-size:clamp(18px,1.4vw,22px);line-height:1.5;color:var(--rb-tiho);text-wrap:pretty}
+.rb .rb-imya{font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;letter-spacing:-.01em}
+.rb .rb-pro{margin-top:6px;font-size:17px;line-height:1.45;color:var(--rb-tiho);text-wrap:pretty}
+.rb-nb{white-space:nowrap}
+/* тень отдельным слоем позади всех карточек, иначе она ложится на соседние картинки и подписи */
+.rb-ten{position:relative;border-radius:22px}
+.rb-ten::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 34px 70px rgba(8,4,60,.45),0 5px 14px rgba(8,4,60,.26)}
+.rb-ten>img,.rb-ten>picture>img{width:100%;height:auto;border-radius:inherit}.rb-ten>picture{display:block;border-radius:inherit}
+
+/* плеер */
+.rb-kino{position:relative;aspect-ratio:16/9;background:#000;border-radius:26px;overflow:hidden;isolation:isolate;box-shadow:0 40px 90px rgba(8,4,60,.5),0 5px 14px rgba(8,4,60,.28)}
+.rb-kino video,.rb-kino .rb-oblozhka{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rb-kino .rb-oblozhka{object-fit:cover;transition:opacity .4s}
+.rb-kino.rb-nachat .rb-oblozhka{opacity:0;pointer-events:none}
+.rb-kino button{font:inherit;color:inherit;border:0;cursor:pointer}
+.rb-pusk{position:absolute;z-index:3;left:clamp(14px,2.4vw,36px);bottom:clamp(14px,2.4vw,36px);display:flex;align-items:center;gap:14px;min-height:64px;padding:0 28px 0 10px;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:clamp(17px,1.35vw,20px);line-height:1.2;text-align:left;transition:background-color .2s,transform .2s}
+.rb-kino .rb-pusk{color:#140c56;font-weight:500;font-size:clamp(17px,1.35vw,20px)}
+.rb-pusk:hover{background:#dbe4ff}.rb-pusk:active{transform:scale(.98)}
+.rb-pusk i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#2b3df0}
+.rb-pusk svg{width:20px;height:20px;fill:#fff}
+.rb-nachat .rb-pusk{display:none}
+.rb-pult{position:absolute;z-index:2;left:0;right:0;bottom:0;display:none;align-items:center;gap:6px;padding:44px clamp(8px,1.2vw,18px) clamp(6px,1vw,14px);background:linear-gradient(transparent,rgba(4,2,26,.82) 60%);transition:opacity .3s}
+.rb-nachat .rb-pult{display:flex}
+.rb-tiho-pult .rb-pult{opacity:0}.rb-tiho-pult{cursor:none}
+/* с клавиатуры пульт не прячем, после мыши и пальца он уходит сам */
+.rb-pult:has(:focus-visible){opacity:1}
+.rb-pult button{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:transparent;transition:background-color .2s}
+.rb-pult button:hover{background:rgba(255,255,255,.2)}
+.rb-pult svg{width:24px;height:24px;fill:#fff}
+.rb-pult [data-b]{display:none}.rb-pult [aria-pressed=false] [data-b=net],.rb-pult [aria-pressed=true] [data-b=da]{display:block}
+.rb-pult input{flex:1;min-width:0;height:44px;margin:0 6px;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;--rb-p:0%}
+.rb-pult input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#fff var(--rb-p),rgba(255,255,255,.36) var(--rb-p))}
+.rb-pult input::-moz-range-track{height:5px;border-radius:5px;background:rgba(255,255,255,.36)}.rb-pult input::-moz-range-progress{height:5px;border-radius:5px;background:#fff}
+.rb-pult input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#fff}
+.rb-pult input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
+.rb-chasy{flex:none;min-width:92px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rb-kino:fullscreen{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
+.rb .rb-kino.rb-ves{margin:0;position:fixed;inset:0;z-index:9999;border-radius:0;aspect-ratio:auto;padding-bottom:env(safe-area-inset-bottom)}
+/* у .rb свой слой, поэтому растянутый на окно плеер поднимаем вместе с блоком (iPhone) */
+.rb:has(.rb-ves){position:relative;z-index:9999}
+.rb-beda{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:88%;padding:14px 22px;border-radius:16px;background:rgba(10,6,50,.92);text-align:center}.rb-beda[hidden]{display:none}
+.rb-krutit::after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:#fff;animation:rb-krug 1s linear infinite}
+@keyframes rb-krug{to{transform:rotate(1turn)}}
+.rb-podpis{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px var(--rb-shag);align-items:baseline;margin-top:24px!important}
+.rb .rb-podpis .rb-pro{margin:0;max-width:46em}
+
+/* «Человеки» */
+.rb-chel .rb-kino,.rb-chel>.rb-ryad:first-of-type{margin-top:clamp(32px,4vw,64px)}
+.rb-ryad{display:flex;gap:var(--rb-shag);align-items:flex-start;margin-top:clamp(40px,5vw,80px)}
+.rb-ryad figure{flex:var(--r) 1 0;min-width:0}
+.rb-ryad figcaption{margin-top:20px}
+.rb-ryad .rb-ten>img,.rb-ryad .rb-ten>picture>img{aspect-ratio:var(--r);object-fit:cover}
+.rb-tochki{display:none}
+
+/* «Тендер-Печь» */
+.rb-tender .rb-kino{margin-top:clamp(32px,4vw,64px)}
+.rb-itog b{display:block;font-weight:300;font-size:clamp(46px,5.6vw,92px);line-height:1;letter-spacing:-.05em}
+.rb-itog .rb-bylo{display:block;font-size:clamp(24px,2.3vw,36px);line-height:1.15;letter-spacing:-.03em;font-weight:400;color:var(--rb-tiho);margin-bottom:8px}
+.rb-itog p{margin-top:14px;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:var(--rb-tiho);max-width:26em;text-wrap:pretty}
+
+/* боты */
+.rb-panel{margin-top:clamp(32px,4vw,64px)!important}
+.rb-panel figcaption{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:24px}
+.rb-kn{flex:none;display:grid;place-items:center;min-height:60px;padding:0 34px;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:18px;text-decoration:none;white-space:nowrap;transition:background-color .2s,transform .2s}
+.rb-kn:hover{background:#dbe4ff}.rb-kn:active{transform:scale(.98)}
+.rb-dva{display:grid;grid-template-columns:1fr 1fr;gap:var(--rb-shag);margin-top:clamp(48px,6vw,96px)!important}
+.rb-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(44px,4.6vw,76px) var(--rb-shag);margin-top:clamp(48px,6vw,96px)!important}
+.rb-dva .rb-itog{margin-top:26px}.rb-dva .rb-imya{margin-top:26px}.rb-dva .rb-imya+.rb-itog{margin-top:10px}
+.rb-tri .rb-imya{margin-top:22px}
+
+/* HR-панель: живой первый экран. Рисунок лент, темы и размеры перенесены из ai-ceh-hr/Demo.html */
+@font-face{font-family:RbOnest;src:url(fonts/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.rb-hr{--base:#f7f8f6;--tint:#fff;--panel:#fff;--ink:#161e27;--sub:#505c64;--accent:#283849;--soft:#e6ecef;--edge:#96aabc;--r:8px;--line:#3431601b;
+  container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;width:100%;aspect-ratio:16/9;min-height:590px;margin:0;border-radius:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--base);color:var(--ink);font:16px/1.45 RbOnest,Arial,sans-serif}
+.rb-hr[data-t="1"]{--base:#f3f2fa;--tint:#fffaff;--ink:#25223e;--sub:#615e76;--accent:#6745dc;--soft:#ebe6ff;--edge:#a69bdb;--r:15px}
+.rb-hr[data-t="2"]{--base:#e9f4f1;--tint:#f5fff7;--panel:#fcfffd;--ink:#0c423f;--sub:#406965;--accent:#00775e;--soft:#d1f6e8;--edge:#88cabb;--r:32px}
+.rb-hr[data-t="3"]{--base:#fcf1e4;--tint:#fff9ed;--panel:#fffcf6;--ink:#45251f;--sub:#734f49;--accent:#ad351d;--soft:#ffdfcd;--edge:#edb49a;--r:8px;--line:#5f2e1829}
+.rb-hr[data-t="4"]{--base:#edf4ff;--tint:#eef9ff;--panel:#fcfdff;--ink:#0b285f;--sub:#385984;--accent:#1654de;--soft:#d6e5ff;--edge:#8ab2fc;--r:13px}
+.rb-hr[data-t="5"]{--base:#fff0f4;--tint:#fff5ee;--panel:#fffafa;--ink:#501433;--sub:#854660;--accent:#b51e63;--soft:#ffdaec;--edge:#f08cb5;--r:23px}
+.rb .rb-hr :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.rb-hr canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.rb-hr::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 68% 7%,#fff9,transparent 44%),radial-gradient(ellipse at 60% 100%,var(--tint),transparent 40%)}
+.rb-hr[data-t="4"]::after{background:radial-gradient(ellipse at 60% 90%,#fff9,transparent 40%),radial-gradient(#477bc22b .85px,transparent 1px) 0 0/24px 24px}
+.rb-hr[data-t="5"]::after{background:radial-gradient(ellipse at 85% 4%,#ffe6c8c9,transparent 48%),radial-gradient(ellipse at 50% 105%,#ffffffec,transparent 45%)}
+.rb-hr button,.rb-hr input{font:inherit;color:inherit}
+.rb-hr button,.rb-hr a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background-color .22s,color .22s,transform .25s}
+.rb-hr [hidden]{display:none}
+.rb-hr-titul{position:absolute;top:9%;width:94%;text-align:center;transition:opacity .42s}
+.rb-hr-nad{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;margin:auto;font-size:17px;font-weight:550;color:var(--accent)}
+.rb-hr-nad svg{flex:none;width:20px;height:20px}
+.rb-hr-titul b{display:block;margin-top:.2em;font-weight:525;font-size:50px;font-size:clamp(50px,5.4cqw,108px);line-height:1.11;letter-spacing:-.067em;text-wrap:balance}
+.rb-hr[data-t="2"] .rb-hr-titul b{font-weight:620;letter-spacing:-.055em}
+.rb-hr[data-t="3"] .rb-hr-titul b{font:italic 400 clamp(54px,6.6cqw,114px)/1.05 Georgia,serif;letter-spacing:-.045em}
+.rb-hr[data-t="4"] .rb-hr-titul b{font-weight:680;letter-spacing:-.06em}
+.rb-hr[data-t="4"] .rb-hr-nad{background:#ffffffc9;padding:6px 15px;border-radius:20px}
+.rb-hr[data-t="5"] .rb-hr-titul b{font:500 clamp(50px,6.25cqw,104px)/1.11 Georgia,serif;letter-spacing:-.065em}
+.rb-hr[data-t="6"] .rb-hr-titul b{font-weight:490}
+.rb-hr-pole{position:relative;width:clamp(340px,31cqw,630px);height:clamp(72px,6.1cqw,110px);border-radius:60px;border:1.5px solid #fff;background:linear-gradient(95deg,#ffffff4a,#ffffffdf 28%,#ffffffdf 70%,#ffffff69);backdrop-filter:blur(19px);box-shadow:0 9px 36px color-mix(in srgb,var(--edge) 37%,transparent),inset 0 0 12px #fff9;transition:box-shadow .4s}
+.rb-hr[data-t="2"] .rb-hr-pole{border:2px solid #fff;background:#f4fffaad}
+.rb-hr[data-t="3"] .rb-hr-pole{border-radius:8px;border-color:#c7845f55}
+.rb-hr[data-t="6"] .rb-hr-pole{border-radius:16px;box-shadow:0 6px 30px #1a252b15;border:1px solid var(--line)}
+.rb-hr .rb-hr-pole:focus-within{box-shadow:0 5px 44px color-mix(in srgb,var(--edge) 55%,transparent),0 0 0 2px var(--edge)}
+.rb-hr .rb-hr-pole input{display:block;width:100%;height:100%;margin:0;padding:0 9%;border:0;border-radius:inherit;background:none;outline:0;text-align:center;font-weight:485;font-size:clamp(22px,1.8cqw,38px);letter-spacing:-.033em;color:var(--ink);caret-color:var(--accent)}
+.rb-hr-pole input::placeholder{color:var(--sub);opacity:1}.rb-hr-pole input::selection{background:#a99ef161}
+.rb-hr-pole i{position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:clamp(18px,2.1cqw,38px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 6px var(--edge),0 0 20px var(--edge),0 0 40px var(--edge);pointer-events:none}
+.rb-hr-dela{position:absolute;top:66%;display:flex;flex-direction:column;align-items:center;gap:17px;transition:opacity .35s}
+.rb .rb-hr-kn{min-height:57px;padding:0 24px 0 27px;gap:17px;border:0;border-radius:var(--r);font-size:18px;font-weight:510;white-space:nowrap;color:#fff;background:var(--accent);box-shadow:0 8px 26px color-mix(in srgb,var(--accent) 19%,transparent)}
+.rb-hr-kn svg{flex:none;width:22px;height:22px}
+.rb .rb-hr-kn:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.rb .rb-hr-kn:active{transform:scale(.976)}.rb-hr-kn:disabled{opacity:.48;cursor:default}
+.rb .rb-hr[data-t="6"] .rb-hr-kn{background:linear-gradient(104deg,#effdff,#fff 43%,#fff4fa) padding-box,linear-gradient(110deg,#13cde4,#8a92fa 39%,#fa86e0 68%,#ff9b47) border-box;color:#1a3352;border:2px solid transparent;box-shadow:inset 0 1px 1px #ffffffcc,0 5px 16px #91b7e936;font-weight:600}
+.rb-hr-idei{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.rb-hr-idei button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:30px;background:#ffffffab;font-size:15px;font-weight:440}
+.rb-hr-idei button:hover{background:var(--soft);color:var(--accent)}
+.rb-hr-palitra{position:absolute;right:2.8%;bottom:2.7%;display:flex;align-items:center;gap:16px}
+.rb .rb-hr-palitra p{display:flex;align-items:center;gap:9px;font-size:17px;line-height:1.2;font-weight:480;color:var(--ink);white-space:nowrap}.rb-hr-palitra svg{flex:none;width:28px;height:28px;color:var(--accent)}
+.rb-hr-cveta{display:flex;align-items:center;padding:4px;border:1px solid #fff;border-radius:40px;background:#fffc;box-shadow:0 3px 25px #0e11230a}
+.rb-hr-cveta button{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none}.rb-hr-cveta button:hover{background:var(--soft)}
+.rb-hr-cveta i{display:block;width:30px;height:30px;border-radius:50%;border:1px solid #0001;background:linear-gradient(130deg,var(--shade) 47%,var(--color) 48%)}
+.rb-hr-cveta [aria-pressed=true] i{outline:2px solid var(--color);outline-offset:3px}
+.rb-hr.rb-zanyat .rb-hr-titul,.rb-hr.rb-zanyat .rb-hr-dela{opacity:0;pointer-events:none}
+.rb-hr.rb-zanyat .rb-hr-pole i{animation:rb-puls .48s ease infinite alternate}
+@keyframes rb-puls{to{scale:1.35;box-shadow:0 0 32px #fff,0 0 180px #fff}}
+
+/* экраны книжного клуба: пять цветных полос, под рукой раскрывается одна */
+.rb-klub-verh{display:flex;justify-content:space-between;align-items:end;gap:24px var(--rb-shag)}
+.rb .rb-ekrany{container-type:inline-size;display:flex;margin-top:clamp(32px,4vw,64px);border-radius:26px;overflow:hidden}
+.rb-ekrany li{flex:1 1 0;min-width:0;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+.rb-ekrany a{position:relative;display:block;height:50cqw;padding:2cqw 1.5cqw;overflow:hidden;background:var(--f);color:var(--t);text-decoration:none}
+.rb .rb-ekrany a:focus-visible{outline-color:var(--t);outline-offset:-8px}
+.rb-ekrany b{display:block;font-weight:560;font-size:clamp(17px,1.6cqw,26px);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.rb-ekrany span{display:block;position:absolute;left:1.5cqw;top:calc(2cqw + 2.1em);width:33cqw;font-size:clamp(16px,1.2cqw,19px);line-height:1.35;opacity:0;transition:opacity .2s}
+.rb-ekrany img{position:absolute;left:50%;top:9.4cqw;width:26cqw;max-width:none;height:auto;border:.5cqw solid #111;border-radius:3cqw;background:#111;transform:translate(-50%,15.6cqw) scale(.5);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rb-ekrany:not(:hover,:focus-within) li:first-child,.rb-ekrany:hover li:hover,.rb-ekrany:not(:hover) li:focus-within{flex-grow:2.3}
+:is(.rb-ekrany:not(:hover,:focus-within) li:first-child,.rb-ekrany:hover li:hover,.rb-ekrany:not(:hover) li:focus-within) img{transform:translate(-50%,0)}
+:is(.rb-ekrany:not(:hover,:focus-within) li:first-child,.rb-ekrany:hover li:hover,.rb-ekrany:not(:hover) li:focus-within) span{opacity:1;transition-delay:.2s}
+
+/* кнопки парой и подпись с кнопкой */
+.rb-kns{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}.rb .rb-panel figcaption>p{max-width:30em;text-wrap:balance}
+.rb-podpis-kn{grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(24px,5vw,88px)}.rb-podpis-kn .rb-imya{max-width:36em;text-wrap:pretty}
+.rb .rb-podpis .rb-rol{margin-top:12px;color:#fff;font-weight:480}
+.rb-hr-blok+.rb-zag{margin-top:clamp(72px,10vw,160px)}
+/* плакат раскрывается из середины; второй снимок «Тендер-Печи» выезжает из-под первого. Класс rb-zhdet ставит скрипт */
+.rb-plakat img{transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1)}.rb-plakat .rb-ten::before{transition:opacity .7s .5s}
+.rb-plakat.rb-zhdet img{clip-path:inset(12% 38% round 22px)}.rb-plakat.rb-zhdet .rb-ten::before{opacity:0}
+.rb-tender .rb-ryad figure{transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .5s}.rb-tender .rb-ryad figure:first-child{z-index:1}
+.rb-tender .rb-zhdet figure+figure{transform:translateX(-62%) rotate(-5deg) scale(.88);opacity:0}
+
+/* мобильные приложения: три телефона, внутри настоящие снимки сменяются по нажатиям */
+.rb .rb-mob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(32px,5vw,88px);margin-top:clamp(40px,5vw,80px);perspective:1800px}
+.rb-mob li{display:flex;flex-direction:column}
+.rb-tel{position:relative;width:min(100%,360px);margin:0 auto 32px;padding:10px;border-radius:38px;background:linear-gradient(135deg,#5b6284,#12142a 22%,#0a0b1c 74%,#444b6e);box-shadow:0 44px 80px rgba(8,4,60,.55),0 6px 16px rgba(8,4,60,.3);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.rb-mob li>:not(.rb-tel){position:relative;z-index:1}
+.rb-ekran{position:relative;aspect-ratio:600/1300;border-radius:28px;overflow:hidden;background:#fff;isolation:isolate}
+.rb-ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;visibility:hidden}
+.rb-ekran img.rb-tut{visibility:visible}
+.rb-palec{position:absolute;z-index:3;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(20,12,86,.32);border:2px solid #fff;box-shadow:0 2px 14px rgba(8,4,60,.5);opacity:0;pointer-events:none}
+.rb-mob.rb-zhdet .rb-tel{transform:translateY(90px) rotateX(24deg) scale(.86)}.rb-mob.rb-zhdet .rb-tel-l{transform:translate(70%,60px) rotateY(38deg) rotateZ(-7deg) scale(.82)}.rb-mob.rb-zhdet .rb-tel-p{transform:translate(-70%,60px) rotateY(-38deg) rotateZ(7deg) scale(.82)}
+.rb-mob .rb-pro{margin-bottom:24px}.rb-mob .rb-kn{margin-top:auto;width:100%}
+
+@media (max-width:900px){
+  .rb{font-size:17px}
+  .rb-kino{border-radius:20px}.rb-ten{border-radius:20px}
+  .rb-podpis{grid-template-columns:1fr;margin-top:18px!important}
+  .rb-ryad{display:grid;gap:40px;margin-top:40px}
+  .rb-ryad+.rb-ryad{margin-top:40px}
+  .rb-ryad figcaption{margin-top:16px}
+  .rb-dva{grid-template-columns:1fr;gap:52px}
+  .rb-panel figcaption{display:block}.rb-kn{margin-top:20px;width:100%}
+  .rb-podpis-kn{grid-template-columns:1fr}.rb-kns{gap:12px;margin-top:20px}.rb-kns .rb-kn{margin-top:0;padding:0 10px}
+  .rb .rb-mob{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1);padding:0 var(--rb-kraj) 56px;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
+  .rb-mob::-webkit-scrollbar{display:none}
+  .rb-mob li{flex:none;width:min(82vw,400px);scroll-snap-align:start}.rb-mob.rb-zhdet li .rb-tel{transform:translateY(70px) scale(.88)}.rb-tel{margin-bottom:24px;box-shadow:0 14px 34px rgba(8,4,60,.5)}
+  .rb-tri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1)!important;padding:0 var(--rb-kraj) 56px!important;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
+  .rb-tri::-webkit-scrollbar{display:none}
+  .rb-tochki{display:flex;justify-content:center;gap:10px;margin-top:-22px}
+  .rb-tochki i{width:9px;height:9px;border-radius:9px;background:rgba(255,255,255,.4);transition:width .25s,background-color .25s}
+  .rb-tochki i.rb-tut{width:28px;background:#fff}
+  .rb-tri li{flex:none;width:min(82vw,400px);scroll-snap-align:start}
+  .rb-hr{aspect-ratio:auto;height:640px;min-height:0}
+  .rb-klub-verh{display:block}
+  .rb .rb-ekrany{container-type:normal;border-radius:0;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1);padding:0 var(--rb-kraj) 56px;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
+  .rb-ekrany::-webkit-scrollbar{display:none}
+  .rb .rb-ekrany li{flex:none;width:min(82vw,400px);scroll-snap-align:start}
+  .rb-ekrany a{height:min(150vw,720px);padding:22px;border-radius:22px}
+  .rb-ekrany b{font-size:24px}.rb .rb-ekrany span{position:static;width:auto;margin-top:4px;font-size:17px;opacity:1}
+  .rb .rb-ekrany li img{top:122px;width:calc(100% - 44px);border-width:5px;border-radius:28px;transform:translate(-50%,0)}
+  .rb-chasy{min-width:0;font-size:14px}
+}
+@media (max-width:600px){
+  .rb-shiroko{display:none}
+  .rb-tender figure .rb-ten>picture>img{aspect-ratio:5/6}
+  .rb-hr{height:600px}.rb-hr-pole{width:65%;height:64px}.rb-hr .rb-hr-pole input{font-size:20px;padding:0 16px}
+  .rb-hr-titul{top:10%}.rb-hr-dela{top:62%;gap:15px}.rb .rb-hr-kn{min-height:52px}
+  .rb-hr-idei button{padding:0 12px}.rb-hr-idei button:last-child{display:none}
+  .rb-hr-palitra{right:auto;bottom:2.4%;flex-direction:column;gap:8px}.rb .rb-hr-palitra p{font-size:16px}.rb-hr-palitra svg{width:24px;height:24px}
+  .rb-pusk{min-height:56px;padding:0 20px 0 7px;gap:11px}.rb-pusk i{width:42px;height:42px}
+  .rb-pusk span{width:min-content}
+  .rb-ryad .rb-ten>picture>img{aspect-ratio:1}
+  .rb-beda{top:12px;transform:translateX(-50%);padding:10px 16px;font-size:16px;line-height:1.4}
+  .rb-pult{gap:0;padding:30px 4px 2px}.rb-pult input{margin:0 4px}
+}
+@media (prefers-reduced-motion:reduce){.rb *,.rb *::before,.rb *::after{transition:none!important;animation-duration:3s!important}}
