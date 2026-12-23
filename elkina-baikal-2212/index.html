@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/geologica.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script>
-(function(){var h=document.documentElement,g=0;try{g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]3d=1/.test(location.search)&&location.hash!='#kadr'})}catch(e){}
+(function(){var h=document.documentElement,g=0;try{g=document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:!/[?&]3d=1/.test(location.search)&&location.hash!='#kadr'});if(g&&!/[?&]3d=1/.test(location.search)&&location.hash!='#kadr'){var x=g.getExtension('WEBGL_debug_renderer_info');if(/swiftshader|llvmpipe|softpipe|basic render/i.test(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)))g=0}}catch(e){}
 if(g&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&&innerWidth>innerHeight)){h.className='live';var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}})()
 </script>
 </head>
@@ -59,7 +59,7 @@ if(g&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&
     <li><b>Лагерь и&nbsp;прорубь</b><span>Ставим палатки, пилим лёд, топим печь.</span></li>
     <li><b>Первое погружение</b><span>Под лёд идут дайверы с&nbsp;сертификатом и&nbsp;на&nbsp;страховочном конце. Остальные держат прорубь.</span></li>
     <li><b>Мыс Хобой</b><span>Северный край Ольхона. С&nbsp;бурятского это «клык».</span></li>
-    <li><b>К&nbsp;губкам</b><span>Второе погружение. Глубина та&nbsp;же, что вы&nbsp;сейчас прошли.</span></li>
+    <li><b>К&nbsp;губкам</b><span>Второе погружение, на&nbsp;десять метров. Туда, где они ветвятся.</span></li>
     <li><b>Рассвет</b><span>Снимаем лагерь. Дорога домой.</span></li>
   </ol>
 </div></section>
