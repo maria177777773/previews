@@ -23,7 +23,9 @@
 <style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */
 /* стыки: воздух между соседними блоками, как у остальных */
 #klub-che{margin-top:clamp(48px,6vw,96px)}#dialog{margin-top:clamp(40px,5vw,84px)}
-#polet{margin-top:clamp(72px,6vw,96px)}</style>
+#polet{margin-top:clamp(72px,6vw,96px)}
+#tigry{margin-top:clamp(56px,6vw,96px)}/* кнопки HR-панели не липнут к чёрной полосе «Тигров» */
+@media(max-width:700px){.rb-hr-palitra{bottom:calc(2.4% - 8px)}}/* под подсказками вакансий не меньше 16 px */</style>
 </head>
 <body>
 <canvas id="fon" aria-hidden="true"></canvas>
