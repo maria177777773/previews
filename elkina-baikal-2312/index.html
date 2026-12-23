@@ -21,8 +21,8 @@ if(g&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&
 <a class="skip" href="#zayavka">Сразу к заявке</a>
 <canvas id="holst" aria-hidden="true"></canvas>
 <div id="ruka" tabindex="0" role="application" aria-label="Лёд Байкала. Водите мышью или стрелками, чтобы стереть иней"></div>
-<header id="shapka"><a class="imya" href="#nachalo">Noonward</a><button id="zvuk" type="button" aria-pressed="false">Звук<i></i></button><a class="kn" href="#zayavka"><span class="dl">Оставить заявку</span><span class="kr" aria-hidden="true">Заявка</span></a></header>
-<div id="pribor" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g id="shk"></g><path id="str" d="M-2.6 14 0-66 2.6 14Z"/><circle r="6"/></svg><b>0</b><span>метров</span></div>
+<header id="shapka"><a class="imya" href="#nachalo">Noonward</a><button id="zvuk" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z"/><path class="v" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg><span>Звук<i></i></span></button><a class="kn" href="#zayavka"><span class="dl">Оставить заявку</span><span class="kr" aria-hidden="true">Заявка</span></a></header>
+<div id="pribor" aria-hidden="true"><svg viewBox="-100 -100 200 200"><g id="shk"></g><path id="str" d="M-3 12 0-37 3 12Z"/><circle r="6"/></svg><b>0 м</b></div>
 <div id="privet" aria-hidden="true">Привет!</div>
 <div id="kto" role="status"></div>
 <main>
@@ -88,6 +88,7 @@ if(g&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&
 <section id="marshrut" class="s8"><div class="ekr">
   <div class="fon f8" aria-hidden="true"></div>
   <h2 class="tx">Ваши семь&nbsp;дней</h2>
+  <div id="poloska" role="group" aria-label="Дни тура"></div>
   <ol id="dni">
     <li><i>День 1</i><b>Хужир</b><span>Встречаемся на острове Ольхон, выдаём тёплые костюмы.</span></li>
     <li><i>День 2</i><b>Выход на лёд</b><span>Надеваем ледоступы и идём к первым трещинам.</span></li>
@@ -112,7 +113,7 @@ if(g&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!(innerHeight<460&
     <button class="kn" type="submit">Оставить заявку</button>
     <p id="otvet" role="status" tabindex="-1"></p>
   </form>
-  <footer>Концепция сайта. Мария Элькина</footer>
+  <footer>Концепция сайта. <a href="https://maria177777773.github.io/previews/elkina-sajt-2212/">Мария Элькина</a></footer>
 </div></section>
 </main>
 <script src="main.js" defer></script>
