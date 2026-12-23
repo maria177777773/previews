@@ -45,7 +45,10 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .live #tyani span{position:absolute;top:50%;margin-top:-.42em}
 .live #tyani span:first-child{right:calc(50% + 11.5vw)}
 .live #tyani span:last-child{left:calc(50% + 11.5vw)}
-.live #t-lapsha{right:4vw;bottom:7vh;color:var(--krem);max-width:min(380px,27vw)}
+.live #t-lapsha{right:4vw;bottom:7vh;color:var(--krem);max-width:min(420px,29vw)}
+.live #t-lapsha::before{content:"";position:absolute;inset:26px -4px -10px;z-index:-1;background:rgba(58,12,4,.62);box-shadow:0 14px 30px 22px rgba(58,12,4,.62);border-radius:30px}
+.live #t-lapsha{isolation:isolate}
+@media (min-width:900px){.live #t-lapsha p{font-size:21px;line-height:1.4;font-weight:600}}
 .live #t-yajco{left:50%;top:50%;width:min(620px,42vw);max-width:none;text-align:center;color:#2a0300}
 .live #t-yajco .chas{font-size:11vw;margin-bottom:.2em}
 .live #t-yajco h2{font-size:clamp(26px,2.5vw,38px)}
@@ -105,8 +108,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .live .tekst{left:20px!important;right:20px!important;max-width:none!important}
  .live #t-bulon{bottom:156px}
  .live #tyani{font-size:calc(34*var(--e))}
- .live #tyani span:first-child{right:50%;left:auto;top:11%;letter-spacing:.01em}
- .live #tyani span:last-child{left:50%;right:auto;top:11%;letter-spacing:.01em}
+ .live #tyani span:first-child{right:50%;left:auto;top:14.5%;letter-spacing:.01em}
+ .live #tyani span:last-child{left:50%;right:auto;top:14.5%;letter-spacing:.01em}
  .live #t-lapsha{top:auto;bottom:156px;color:#fff6e4}
  .live #t-yajco{left:50%!important;right:auto!important;width:74vw}
  .live #t-yajco .chas{font-size:calc(21*var(--e))}
