@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0838">
-<title>Бот предложений: ролик</title>
+<title>Бот коммерческих предложений: ролик</title>
 <meta name="description" content="Ролик о боте, который собирает коммерческое предложение из одной фразы">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,20 +20,20 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none
 main{max-width:1640px;margin:0 auto;padding:clamp(28px,3vw,48px) clamp(20px,5vw,72px) 120px;--shag:clamp(20px,2vw,32px)}
 h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
 h1{font-size:clamp(38px,4vw,64px)}h2{font-size:clamp(42px,5vw,80px)}
-.glav{width:min(100%,calc((100svh - 230px)*16/9));min-width:min(100%,720px)}
+.glav .ten{width:min(100%,calc((100svh - 160px)*16/9));min-width:min(100%,720px);margin-inline:auto}
 .shapka{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:clamp(20px,2vw,32px)}
 .kns{display:grid}
 button{min-height:60px;min-width:224px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:#140c56;font:500 18px/1 Geologica,"Segoe UI",system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .2s,transform .2s}
 button:hover{background:#dbe4ff}button:active{transform:scale(.98)}button:focus-visible{outline:3px solid #8fd0ff;outline-offset:4px}
-.ten{position:relative;border-radius:22px;overflow:hidden;background:#0b0838}
-.ten video{display:block;width:100%;height:auto}
+.ten{position:relative}
+.ten video{display:block;width:100%;height:auto;border-radius:22px;background:#0b0838}
 .glav .ten,.rolik{aspect-ratio:16/9}.glav video,.rolik video{height:100%;object-fit:cover}
-.boty{display:grid;grid-template-columns:1fr 1fr;gap:var(--shag);margin-top:clamp(88px,10vw,160px)}
-h3{font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;letter-spacing:-.01em;margin-top:26px}
+.boty{margin-top:clamp(88px,10vw,160px)}.boty article{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end;margin-top:clamp(28px,3.4vw,56px)}
+h3{font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;letter-spacing:-.01em}
 .itog{margin-top:10px}.itog b{display:block;font-weight:300;font-size:clamp(46px,5.6vw,92px);line-height:1;letter-spacing:-.05em;white-space:nowrap}
 .itog p{margin-top:14px;font-size:clamp(17px,1.3vw,20px);line-height:1.45;color:#e6eaff;max-width:26em;text-wrap:pretty}
-@media (max-width:900px){.boty{grid-template-columns:1fr;gap:48px}.ten{border-radius:20px}.shapka{display:block}.kns{margin-top:20px}}
-@media (max-width:600px){.glav .ten,.rolik{aspect-ratio:9/16}.glav{display:flex;flex-direction:column}.shapka{display:contents}h1{margin-bottom:20px}.kns{order:3;gap:12px}button{min-width:0;padding:0 10px}}
+@media (max-width:900px){.boty article{grid-template-columns:minmax(0,1fr);gap:26px}.ten video{border-radius:20px}.shapka{display:block}.kns{margin-top:20px}}
+@media (max-width:600px){.glav .ten,.rolik{aspect-ratio:9/16}.glav .ten{min-width:0;width:100%}h1{font-size:34px}h2{font-size:36px}.glav{display:flex;flex-direction:column}.shapka{display:contents}h1{margin-bottom:20px}.kns{order:3;gap:12px}button{min-width:0;padding:0 10px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -41,14 +41,14 @@ h3{font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;letter-spaci
 <canvas id="fon" aria-hidden="true"></canvas>
 <main>
 <section class="glav" aria-labelledby="z1">
-  <div class="shapka"><h1 id="z1">Бот предложений</h1>
+  <div class="shapka"><h1 id="z1">Бот коммерческих предложений</h1>
     <div class="kns"><button type="button" id="pauza">Пауза</button></div></div>
   <div class="ten"><video id="glav" muted loop playsinline preload="metadata" aria-label="Ролик: менеджер пишет боту одну фразу, отвечает на пару вопросов и получает готовое предложение, файл уходит клиенту"></video></div>
 </section>
 <section class="boty" aria-labelledby="z2">
-  <h2 id="z2">Боты и&nbsp;панели</h2>
+  <h2 id="z2">Ролик в&nbsp;карточке на&nbsp;сайте</h2>
   <article><div class="ten rolik"><video id="blok" muted loop playsinline preload="none" aria-label="Бот собирает коммерческое предложение"></video></div>
-    <h3>Коммерческие предложения</h3><div class="itog"><b>3&nbsp;минуты</b><p>занимает предложение: короткий диалог, и&nbsp;готов PDF</p></div></article>
+    <div><h3>Коммерческие предложения</h3><div class="itog"><b>3&nbsp;минуты</b><p>занимает предложение: короткий диалог, и&nbsp;готов PDF</p></div></div></article>
 </section>
 </main>
 <script src="fon.js" defer></script>
