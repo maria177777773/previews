@@ -155,6 +155,7 @@ html:not(.js) .wt{display:block}
 .half{position:absolute;inset:0;overflow:hidden}
 .half.h1{--sx:-26vw}.half.h2{--sx:14vw}
 .half.h2{clip-path:inset(0 0 0 var(--cut,50%))}
+@media(min-width:821px){.half.h1 .cam.c{transition:translate .45s var(--e)}.open .half.h1 .cam.c{translate:0 70lvh}}
 .half .fill{opacity:0}.fz .half .fill{opacity:1}
 .knob{position:absolute;z-index:4;top:0;bottom:0;left:var(--cut,50%);width:12px;margin-left:-6px;background:var(--cream)}
 .role{position:absolute;z-index:4;top:55lvh;font-size:clamp(34px,4vw,64px);padding:.12em .3em .18em;background:var(--cream);color:var(--ink)}
