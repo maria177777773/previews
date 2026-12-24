@@ -52,7 +52,7 @@ const vletet=(p,k)=>$$(k?':scope>*':'.dlg-plitka,.dlg-stroka',p).forEach((x,i)=>
 function pokaz(k,fokus=true){const p=pan[k];if(!k)O.osh($('.dlg-osh',p),$('.dlg-pole',p),'');plavno(()=>pult.replaceChildren(p));vletet(p,k);
   zanyat=false;if(fokus)[()=>$('.dlg-plitka',p),()=>nom.pole(),()=>sv.pole(),()=>sg.pole()][k]().focus({preventScroll:!uzk()});}
 const VOPR=[
- ()=>'Здравствуйте, меня зовут Мария, я занимаюсь разработкой. Хотите, вам тоже что-нибудь новое накодим?',
+ ()=>'Хотите, что-нибудь новое вам накодим?',
  ()=>`Записала${chto&&chto.r?`: ${chto.r.nu} ${chto.r.s}`:''}. Как вас зовут?`,
  ()=>`${nom.tekst}, куда вам ответить? Могу провести бесплатную 15-минутную консультацию.`,
  ()=>'Проверьте ответы: любой можно исправить, если нажать на него.'];

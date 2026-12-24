@@ -15,8 +15,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bloki/ekran/fon.css?v=5f091e">
-<link rel="stylesheet" href="bloki/ekran/ekran.css?v=c0fe54">
-<link rel="stylesheet" href="bloki/kniga/kniga.css?v=badfa4">
+<link rel="stylesheet" href="bloki/ekran/ekran.css?v=b90b3a">
 <link rel="stylesheet" href="bloki/che/che.css?v=0137bd">
 <link rel="stylesheet" href="bloki/raboty/raboty.css?v=baee9f">
 <link rel="stylesheet" href="bloki/dialog/dialog.css?v=c4a962">
@@ -26,6 +25,7 @@
 <link rel="stylesheet" href="bloki/tigry/tigry.css?v=e7fe81">
 <link rel="stylesheet" href="bloki/volki/volki.css?v=5382f5">
 <link rel="stylesheet" href="bloki/globus/globus.css?v=207136">
+<link rel="stylesheet" href="bloki/shchit/shchit.css?v=a37cd7">
 <link rel="stylesheet" href="bloki/obo-mne/obo-mne.css?v=41f413">
 <link rel="stylesheet" href="bloki/papka/papka.css?v=9b4d3f">
 <link rel="stylesheet" href="bloki/futer/futer.css?v=51fe72">
@@ -50,7 +50,7 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
     <div class="ek-scena" aria-hidden="true"></div>
     <div class="ek-slova">
       <h1>Мария <span>Элькина</span></h1>
-      <p>Делаю сайты, ботов и&nbsp;<span class="ek-nb">ИИ-штуки</span>, которые работают вместо&nbsp;вас</p>
+      <p>Разрабатываю сайты, боты и&nbsp;<span class="ek-nb">ИИ-сервисы</span>, которые убирают ручную работу</p>
       <div class="ek-knopki">
         <a class="ek-kn ek-kn-svet" href="#raboty">Смотреть работы<i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
         <a class="ek-kn ek-kn-steklo" href="#dialog">Написать</a>
@@ -82,21 +82,6 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
     <button class="ek-m-kn ek-m-zakr" type="button" aria-label="Закрыть меню"><i></i></button>
   </dialog>
 </div>
-
-<section class="kn" id="kniga" aria-labelledby="kn-z">
-  <div class="kn-holst" role="img" aria-label="Книга «Откуда берётся WOW?» Марии Элькиной в радужной фольге"></div>
-  <div class="kn-t">
-    <h2 id="kn-z">Моя книга</h2>
-    <p>«Откуда берётся WOW?»: 50&nbsp;главных событий мира глазами <span class="kn-nb">event-продюсера</span>. Придумала обложку в&nbsp;фольге и&nbsp;живые развороты.</p>
-  </div>
-  <div class="kn-pod" aria-hidden="true"></div>
-  <div class="kn-upr">
-    <button class="kn-str" type="button" data-k="nazad" aria-label="Предыдущее событие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="kn-gl" type="button" data-k="gl">Открыть книгу</button>
-    <a class="kn-kejs" href="kejsy/#kniga-kejs">Подробнее</a>
-    <button class="kn-str" type="button" data-k="vpered" aria-label="Следующее событие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-</section>
 
 <section class="polet" id="polet" data-img="bloki/polet/img/" aria-labelledby="pl-z">
   <div class="pl-shapka">
@@ -481,7 +466,7 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
 <section class="pap" id="papka" aria-labelledby="pap-zag">
   <form class="pap-f" novalidate>
     <div class="pap-t">
-      <h2 class="pap-zag" id="pap-zag">Давайте вам <span class="pap-nb">что-нибудь</span> новое накодим</h2>
+      <h2 class="pap-zag" id="pap-zag">Что будем делать?</h2>
       <p class="pap-vvod">Консультация <span class="pap-nb">15 минут</span> бесплатно.</p>
     </div>
     <fieldset class="pap-stol"><legend class="pap-chtec">Что нужно</legend></fieldset>
@@ -515,6 +500,36 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
     </div>
   </div>
   <noscript><p>Чтобы оставить заявку, включите JavaScript.</p></noscript>
+</section>
+
+<section class="shc" id="shchit" data-img="bloki/shchit/img/" aria-labelledby="shc-h">
+  <div class="shc-nutro">
+    <div class="shc-verh">
+      <h2 id="shc-h">Что я делаю</h2>
+      <div class="shc-slova" aria-live="polite">
+        <p class="shc-vidno">Убираю из&nbsp;бизнеса ручную работу: от&nbsp;одного бота до&nbsp;большой системы. Вникаю в&nbsp;задачу и&nbsp;делаю то, что&nbsp;сэкономит вам время.</p>
+        <p><b>Сайт проката оборудования.</b> Категории, поиск, готовые наборы и&nbsp;заявка со&nbsp;сметой.</p>
+        <p><b>Бот договоров и&nbsp;счетов.</b> Договор и&nbsp;счёт собираются за&nbsp;3-5&nbsp;минут диалога в&nbsp;Telegram.</p>
+        <p><b>«Тендер-Печь».</b> ИИ&nbsp;разбирает техзадание, подбирает позиции и&nbsp;отдаёт таблицу для&nbsp;правки.</p>
+        <p><b>HR-панель.</b> Отклики, оценка кандидатов&nbsp;ИИ и&nbsp;запись на&nbsp;интервью в&nbsp;одном окне.</p>
+        <p><b>Сметы корпоративов.</b> Услуги выбирают галочками, на&nbsp;выходе PDF и&nbsp;Excel с&nbsp;живыми формулами.</p>
+        <p><b>«Голодные тигры».</b> Игра-дневник питания: ИИ&nbsp;разбирает надиктованную фразу, за&nbsp;серии дней даются бейджи.</p>
+      </div>
+    </div>
+    <div class="shc-korob">
+      <div class="shc-shit">
+        <picture><source media="(max-width:760px)" srcset="bloki/shchit/img/uzk-maria.webp?v=2"><img src="bloki/shchit/img/shir-maria.webp?v=2" width="2016" height="896" loading="lazy" decoding="async" alt="Мария Элькина в нарисованных жёлтых очках" draggable="false"></picture>
+      </div>
+    </div>
+    <div class="shc-knopki" role="group" aria-label="Что я делаю">
+      <button class="shc-kn" type="button" data-shc-n="1" aria-pressed="false">Сайты</button>
+      <button class="shc-kn" type="button" data-shc-n="2" aria-pressed="false">Боты</button>
+      <button class="shc-kn" type="button" data-shc-n="3" aria-pressed="false">ИИ-инструменты</button>
+      <button class="shc-kn" type="button" data-shc-n="4" aria-pressed="false">Панели</button>
+      <button class="shc-kn" type="button" data-shc-n="5" aria-pressed="false">Автоматизация</button>
+      <button class="shc-kn" type="button" data-shc-n="6" aria-pressed="false">Игры</button>
+    </div>
+  </div>
 </section>
 
 <section class="om" id="obo-mne" aria-labelledby="om-h">
@@ -561,19 +576,19 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
   </div>
 </footer>
 </main>
-<script src="bloki/ekran/ekran.js?v=0ecd73" defer></script>
+<script src="bloki/ekran/ekran.js?v=e2261d" defer></script>
 <script src="bloki/polet/fon-obshchij.js?v=e774b9" defer></script>
 <script src="bloki/formy-obshee.js?v=9ca5c8" defer></script>
-<script src="bloki/kniga/kniga.js?v=b7732b" defer></script>
 <script src="bloki/che/che.js?v=5ecc3e" defer></script>
 <script src="bloki/raboty/raboty.js?v=67c6b9" defer></script>
-<script src="bloki/dialog/dialog.js?v=e09adc" defer></script>
+<script src="bloki/dialog/dialog.js?v=c7be47" defer></script>
 <script src="bloki/boty/boty.js?v=12c09c" defer></script>
 <script src="bloki/polet/polet.js?v=2f2ab9" defer></script>
 <script src="bloki/brending/brending.js?v=0ad83d" defer></script>
 <script src="bloki/tigry/tigry.js?v=6b79ba" defer></script>
 <script src="bloki/volki/volki.js?v=308df6" defer></script>
 <script src="bloki/globus/globus.js?v=05d95e" defer></script>
+<script src="bloki/shchit/shchit.js?v=3dc151" defer></script>
 <script src="bloki/obo-mne/obo-mne.js?v=3d373e" defer></script>
 <script src="bloki/papka/papka.js?v=e5bbb7" defer></script>
 <script src="bloki/futer/futer.js?v=1ba01e" defer></script>

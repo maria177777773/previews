@@ -1,0 +1,47 @@
+/* Блок «Обо мне»: рекламный щит из поворотных планок. Всё под приставкой shc. Шрифт и фон страницы: ekran/fon.css */
+.shc{--shc-kraj:clamp(20px,5vw,72px);position:relative;color:#fff;overflow-x:clip;padding:clamp(72px,8vw,120px) var(--shc-kraj)}
+.shc *,.shc *::before,.shc *::after{box-sizing:border-box}
+.shc h2,.shc p{margin:0}
+.shc :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.shc-nutro{width:min(100%,150svh);max-width:1560px;margin:0 auto}
+.shc-verh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end;margin-bottom:clamp(22px,2.4vw,34px)}
+.shc h2{font-weight:500;font-size:clamp(56px,7.4vw,112px);line-height:.92;letter-spacing:-.055em;margin-left:-.05em;white-space:nowrap}
+/* все тексты лежат в одной клетке: высота не прыгает при смене */
+.shc-slova{display:grid;max-width:700px;justify-self:end;width:100%}
+.shc-slova p{grid-area:1/1;align-self:end;font-size:clamp(18px,1.4vw,21px);line-height:1.42;text-wrap:pretty;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .4s,visibility 0s .25s}
+.shc-slova p.shc-vidno{opacity:1;visibility:visible;transform:none;transition:opacity .45s .3s,transform .6s .3s cubic-bezier(.2,.7,.2,1),visibility 0s .3s}
+.shc-slova b{font-weight:600}
+
+/* щит */
+.shc-korob{position:relative;padding:clamp(7px,.8vw,12px);border-radius:clamp(12px,1.2vw,18px);background:linear-gradient(#2b2560,#17123f 45%,#0d0a2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.5),0 40px 80px -24px rgba(4,1,34,.75)}
+.shc-shit{position:relative;aspect-ratio:2.25;overflow:hidden;border-radius:4px;background:#07051c;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.shc-shit.shc-tyanut{cursor:grabbing}
+.shc-shit picture,.shc-shit img{display:block;width:100%;height:100%}
+.shc-shit img{object-fit:cover;pointer-events:none}
+.shc-shit.shc-gotov picture{visibility:hidden}
+.shc-planki{position:absolute;inset:0;margin:0 auto;perspective-origin:50% 50%}
+.shc-pl{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.shc-pl i{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:#120d38;background-repeat:no-repeat;box-shadow:inset 1px 0 rgba(255,255,255,.1),inset -1px 0 rgba(8,2,40,.13)}
+.shc-pl i::after{content:"";position:absolute;inset:0;background:#07031f;opacity:var(--shc-t,0)}
+.shc-shit::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 10px 22px -8px rgba(5,1,34,.55),inset 0 -6px 14px -8px rgba(5,1,34,.4)}
+
+.shc-knopki{display:grid;grid-template-columns:repeat(6,auto);gap:clamp(8px,.8vw,12px);margin-top:clamp(16px,1.6vw,24px)}
+.shc-kn{appearance:none;border:0;margin:0;cursor:pointer;display:grid;place-items:center;min-height:clamp(58px,4.6vw,68px);padding:0 18px;border-radius:999px;font-family:inherit;font-weight:500;font-size:clamp(17px,1.3vw,20px);line-height:1.1;color:#fff;white-space:nowrap;background:rgba(120,135,255,.26);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);transition:background-color .2s,color .2s,transform .12s}
+.shc-kn:hover{background:rgba(150,165,255,.42)}
+.shc-kn:active{transform:scale(.98)}
+.shc-kn[aria-pressed=true]{background:#fff;color:#140c56}
+
+@media (max-width:1160px) and (min-width:761px){.shc-knopki{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .shc-nutro{width:100%}
+  .shc-verh{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:22px}
+  .shc h2{font-size:min(19vw,96px)}
+  .shc-slova{justify-self:start}
+  .shc-slova p{align-self:start;font-size:18px}
+  .shc-shit{aspect-ratio:350/460}
+  .shc-korob{margin:0 -6px}
+  .shc-knopki{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shc-kn{padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){.shc *{transition:none!important}}
+@media(max-width:760px){.shc h2{font-size:clamp(44px,13.6vw,64px)}}

@@ -38,7 +38,7 @@ a{color:inherit;text-underline-offset:4px}
 
 .uch{max-width:1644px;margin:0 auto;padding:clamp(56px,8vw,130px) clamp(20px,5vw,72px) 0;scroll-margin-top:10px}
 .uch>h2{font-weight:500;font-size:clamp(50px,8vw,136px);line-height:.98;letter-spacing:-.05em;margin-bottom:.45em;text-wrap:balance}
-.uch-vysshee{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.uch-vysshee{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .uch-vysshee li{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:220px;padding:clamp(24px,3vw,44px);border-radius:40px;color:#150c4d;background:var(--c);transition:transform .3s cubic-bezier(.2,.9,.3,1.4)}
 .uch-vysshee li:hover{transform:rotate(-1.2deg) scale(1.015)}
 .uch-vysshee li:nth-child(even):hover{transform:rotate(1.2deg) scale(1.015)}
