@@ -99,10 +99,11 @@ function domojEhat(kudaFokus) {
 }
 
 /* запуск */
+const mozhno = () => sost === 'zal' || (sost === 'vhod' && !!ot); // пока камера подходит, кнопки уже работают
 let pultT = 0;
 function pokazatPult(ms) { scena.classList.add('pult-viden'); clearTimeout(pultT); pultT = setTimeout(() => { if (sost === 'igra' && !$('pult').matches(':focus-within:has(:focus-visible)')) scena.classList.remove('pult-viden'); }, ms || 2000); }
 function igrat() {
-  if (sost !== 'zal' || !k.zhivaya) return; const kl = klava();
+  if (!mozhno() || !k.zhivaya) return; const kl = klava();
   stat('igra'); pan = 0; panRuka = 0;
   const kryt = stoya.matches, t = kryt ? kuda([k.put[0][0], .5, 1], ves()) : (s => ({ x: P0.x + P0.w / 2, y: P0.y + P0.h / 2, s }))(Math.min(W / P0.w, H / P0.h) * .985);
   if (dv) { dv.razmer(t.s); dv.igrat(); }
@@ -110,7 +111,7 @@ function igrat() {
 }
 function pauza() { if (sost === 'igra') domojEhat($('igrat')); }
 $('igrat').addEventListener('click', e => { e.stopPropagation(); igrat(); });
-polotno.addEventListener('click', () => { if (sost === 'zal') igrat(); });
+polotno.addEventListener('click', () => { if (mozhno()) igrat(); });
 $('pauza').addEventListener('click', e => { e.stopPropagation(); pauza(); });
 $('zvuk').addEventListener('click', e => { e.stopPropagation(); const da = $('zvuk').getAttribute('aria-pressed') !== 'true'; $('zvuk').setAttribute('aria-pressed', String(da)); if (dv) dv.zvuk(da); pokazatPult(); });
 let vzyal = null, tyanul = false;
@@ -181,7 +182,7 @@ function povesit() {
   else if (k.zhivaya) { video = document.createElement('video'); Object.assign(video, { src: k.papka + k.zhivaya.video, loop: true, playsInline: true, preload: 'none' }); video.style.transition = 'opacity .6s'; polotno.append(video); const x = video;
     dv = { podgotovit() {}, shevel() {}, razmer() {}, igrat() { x.play().then(() => { x.style.opacity = 1; }, () => {}); }, stop() { x.pause(); x.style.opacity = 0; }, zvuk(da) { x.muted = !da; }, ubrat() { x.pause(); } }; }
   $('tablichka').innerHTML = `<h1>${k.nazvanie}</h1><p class="avtor">${k.avtor}</p>${k.tablichka.map(t => `<p>${t}</p>`).join('')}<div class="knopki">${k.istoriya ? '<button type="button" class="belaya" id="kIstorii">История картины</button>' : ''}<button type="button" class="belaya" id="kRasskazu" hidden>Рассказ художника</button></div>`;
-  if ($('kIstorii')) $('kIstorii').addEventListener('click', () => istoriya(0));
+  if ($('kIstorii')) $('kIstorii').addEventListener('click', () => { if (mozhno()) istoriya(0); });
   $('kRasskazu').hidden = !(k.rasskaz && k.rasskaz.golos); $('kRasskazu').addEventListener('click', () => rasskaz());
   document.title = `«${k.nazvanie}», ${k.avtor}, зал музея`;
   komnata();
@@ -192,7 +193,7 @@ function vojti() {
   gotovo.then(() => {
     scena.classList.remove('temno', 'bez-sveta');
     const posle = () => { stat('zal'); if (dv) (window.requestIdleCallback || setTimeout)(() => dv && dv.podgotovit()); const n = zapros.get('rasskaz'); if (n && k.rasskaz && k.rasskaz.varianty[n]) rasskaz(n); };
-    if (tiho.matches) ehat(domoj(), 0, posle); else setTimeout(() => ehat(domoj(), 3600, posle), 250);
+    if (tiho.matches) ehat(domoj(), 0, posle); else setTimeout(() => { ehat(domoj(), 3600, posle); document.querySelector('.razveska').inert = false; }, 250);
   });
 }
 function zal(d) { if (sost !== 'zal') return; stat('vhod'); scena.classList.add('temno', 'bez-sveta'); setTimeout(() => { nz = (nz + d + K.length) % K.length; k = K[nz]; vojti(); }, tiho.matches ? 0 : 480); }
