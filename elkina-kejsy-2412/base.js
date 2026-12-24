@@ -38,7 +38,7 @@ function pole(k,v,nov){var e=$('[data-f="'+k+'"]',c);if(!e)return;e.textContent=
 function itog(){var e=$('[data-itog]',c);if(!e)return;var t=e.dataset.itog;
 if(t=='kp')e.textContent=V.n?rub((V.n*3000+(V.log||0))*(1-(V.sk||0)/100)*1.1):'';}
 function shag(i){ans.textContent='';var s=K.steps[i],m=++run;
-if(!s){say(K.end);if(K.doc)say(K.doc);var b=el('button','btn','Начать заново');b.type='button';b.onclick=start;ans.appendChild(b);c.dataset.gotov=1;return}
+if(!s){say(K.end);if(K.doc)say(K.doc);var b=el('button','btn','Начать заново');b.type='button';b.onclick=start;ans.appendChild(b);var bb=c.querySelector('.bubs');if(bb)bb.scrollTop=bb.scrollHeight;c.dataset.gotov=1;return}
 setTimeout(function(){if(m!=run)return;say(s.q);s.a.forEach(function(o){var b=el('button','btn',o.t);b.type='button';b.onclick=function(){say(o.t,1);for(var k in o.f||{})pole(k,o.f[k],1);for(k in o.v||{})V[k]=o.v[k];itog();shag(i+1)};ans.appendChild(b)});bub.scrollTop=bub.scrollHeight},rm||!i?0:420)}
 function start(){V={};delete c.dataset.gotov;bub.textContent='';$$('[data-f]',c).forEach(function(e){pole(e.dataset.f,'')});itog();shag(0)}start()});
 /* запись на встречу */

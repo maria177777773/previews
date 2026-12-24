@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0838">
 <title>Мария Элькина: календарь в amoCRM</title>
+<meta property="og:title" content="Календарь в amoCRM: кейс Марии Элькиной"><meta property="og:description" content="Все мероприятия компании на одном экране, прямо поверх сделок."><meta property="og:image" content="https://maria177777773.github.io/previews/elkina-kejsy-2412/kalendar/img/rolik.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="kalendar.css?v=1">
+<link rel="stylesheet" href="kalendar.css?v=2">
 <style>
 @font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Geologica;src:url(fonts/geologica-latin.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -23,19 +24,24 @@ main{overflow-x:clip;padding-bottom:120px}
 </head>
 <body>
 <canvas id="fon" aria-hidden="true"></canvas>
-<header class="nz"><a href="../">Все кейсы</a><a href="../../elkina-sajt-2312/#dialog">Написать</a></header>
+<header class="nz"><a href="../">Мария Элькина: все кейсы</a><a href="../../elkina-sajt-2312/#dialog">Написать</a></header>
 <main>
 <!-- блок «Календарь в amoCRM»: начало -->
 <section class="kl" id="kalendar" aria-labelledby="kl-z">
   <h1 class="kl-zag" id="kl-z">Календарь в&nbsp;amoCRM</h1>
   <p class="kl-vvod">Интеграция с&nbsp;amoCRM: удобный календарь, в&nbsp;котором менеджеры видят все мероприятия. Открывается одним нажатием прямо поверх сделок.</p>
   <div class="kl-scena">
-    <div class="kl-ekran" data-shiroko="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm.mp4" data-telefon="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm-telefon.mp4">
+    <div class="kl-ekran" data-shiroko="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm.mp4" data-telefon="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm.mp4">
       <video muted loop playsinline preload="none" disablepictureinpicture aria-label="Ролик: менеджер открывает календарь, выбирает декабрь, включает фильтры и переходит в сделку"></video>
-      <picture data-ui-snimok><source media="(max-width:760px)" srcset="img/rolik-m.webp"><img src="img/rolik.webp" width="1920" height="1080" alt="Декабрь в календаре: открыта карточка мероприятия на 180 человек" loading="lazy" decoding="async"></picture>
+      <picture data-ui-snimok><img src="img/rolik.webp" width="1920" height="1080" alt="Декабрь в календаре: открыта карточка мероприятия на 180 человек" loading="lazy" decoding="async"></picture>
       <button class="kl-knopka" type="button" aria-label="Включить ролик"><svg data-b="pusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="pauza" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
     </div>
   </div>
+  <dl class="kl-kor">
+    <div><dt>Задача</dt><dd>В&nbsp;воронке сделки стоят по&nbsp;этапам. Чтобы понять, какие дни уже заняты, нужен вид по&nbsp;датам.</dd></div>
+    <div><dt>Для кого</dt><dd>Для менеджеров по&nbsp;продажам и&nbsp;руководителя ивент-компании.</dd></div>
+    <div><dt>Что изменилось</dt><dd>Занятые дни видно на&nbsp;год вперёд. Из&nbsp;любого дня сделка открывается одним нажатием.</dd></div>
+  </dl>
   <div class="kl-snimki">
     <figure class="kl-god">
       <picture><source media="(max-width:760px)" srcset="img/god-m.webp" width="1000" height="878"><img src="img/god.webp" width="2200" height="1238" alt="Календарь мероприятий на год: месяцы карточками, дни с мероприятиями отмечены точками" loading="lazy" decoding="async"></picture>
@@ -45,6 +51,11 @@ main{overflow-x:clip;padding-bottom:120px}
       <picture data-ui-snimok><source media="(max-width:760px)" srcset="img/mesyac-m.webp" width="900" height="1060"><img src="img/mesyac.webp" width="1600" height="1212" alt="Декабрь: мероприятия по дням и карточка с числом гостей, площадкой и суммой" loading="lazy" decoding="async"></picture>
       <figcaption><h3 class="kl-imya">Всё о мероприятии сразу</h3><p class="kl-pro">Сколько гостей, где, на какую сумму и&nbsp;кто ведёт. Отсюда же открывается сделка. Фильтры оставляют нужных менеджеров и&nbsp;этапы.</p></figcaption>
     </figure>
+  </div>
+  <div class="kl-konec">
+    <h2>Как это работает</h2>
+    <p>Я&nbsp;сделала надстройку над amoCRM. Дату она берёт из&nbsp;карточки сделки, поэтому второй раз заполнять календарь не&nbsp;нужно. Новые версии приходят сами, менеджерам ничего не&nbsp;надо переустанавливать.</p>
+    <div class="kl-knopki"><a href="../../elkina-sajt-2312/#dialog">Обсудить похожий проект</a><a href="../kejsy/tender-pech/">Следующий кейс: Тендер-Печь</a></div>
   </div>
 </section>
 <!-- блок «Календарь в amoCRM»: конец -->
