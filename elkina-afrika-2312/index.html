@@ -15,14 +15,26 @@
 <link rel="preconnect" href="https://cdn.kp-catalyst.ru">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js')</script>
+<!--nw--><style>@view-transition{navigation:auto}@font-face{font-family:"NW";src:url(fonts/nw.woff2) format("woff2");font-weight:400 800;font-display:swap}#nw-menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;box-sizing:border-box;color:#0b0838;background:#ffc21a;font-family:"NW",system-ui,sans-serif;overflow:hidden;transition:background-color .35s}#nw-menu:popover-open{display:flex;flex-direction:column;animation:nw-otkr .55s cubic-bezier(.2,.8,.2,1)}#nw-menu::backdrop{background:none}@keyframes nw-otkr{from{clip-path:circle(0 at calc(100% - 70px) 40px)}to{clip-path:circle(150vmax at calc(100% - 70px) 40px)}}.nw-verh{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,64px)}.nw-imya{color:inherit;text-decoration:none;font-weight:700;font-size:clamp(24px,2vw,32px);letter-spacing:-.03em;line-height:1}.nw-zakryt{all:unset;box-sizing:border-box;cursor:pointer;background:#0b0838;color:#fff;border-radius:99px;padding:15px 26px;font-weight:600;font-size:18px;line-height:22px}.nw-zakryt:hover{background:#2a22a0}#nw-menu ul{list-style:none;margin:auto 0;padding:10px clamp(18px,4vw,64px) 32px;overflow:auto;overscroll-behavior:contain}#nw-menu li{margin:0;padding:0}#nw-menu li::before{content:none}#nw-menu li a{display:block;color:inherit;text-decoration:none;font-weight:800;font-size:min(13.2svh,10.6vw,132px);line-height:1;letter-spacing:-.05em;padding:.03em 0 .05em;transition:translate .4s cubic-bezier(.2,.8,.2,1),opacity .25s;animation:nw-str .6s cubic-bezier(.2,.8,.2,1) backwards}#nw-menu li:nth-child(2) a{animation-delay:.05s}#nw-menu li:nth-child(3) a{animation-delay:.1s}#nw-menu li:nth-child(4) a{animation-delay:.15s}#nw-menu li:nth-child(5) a{animation-delay:.2s}#nw-menu li:nth-child(6) a{animation-delay:.25s}@keyframes nw-str{from{opacity:0;translate:0 60%}}#nw-menu a[aria-current]{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}@media(hover:hover){#nw-menu ul:hover a:not(:hover){opacity:.32}#nw-menu li a:hover{translate:.18em 0}#nw-menu:has(li:nth-child(2) a:hover){background:#bfe8f5}#nw-menu:has(li:nth-child(3) a:hover){background:#ffa63d}#nw-menu:has(li:nth-child(4) a:hover){background:#d9f27e}#nw-menu:has(li:nth-child(5) a:hover){background:#ff8a66}#nw-menu:has(li:nth-child(6) a:hover){background:#7fb2ff}}#nw-menu :focus-visible{outline:4px solid #0b0838;outline-offset:4px;border-radius:12px}html:has(#nw-menu:popover-open){overflow:hidden}@media(max-width:700px){.nw-verh{padding:14px 18px}.nw-zakryt{padding:14px 20px;font-size:17px;line-height:20px}#nw-menu li a{font-size:min(9.6svh,11.7vw);white-space:nowrap;padding:.12em 0}}@media(prefers-reduced-motion:reduce){#nw-menu,#nw-menu li a{animation:none!important;transition:none!important}@view-transition{navigation:none}}@supports not selector(:popover-open){#nw-menu{display:none}}.nw-kn i,.nw-kr{display:none}.nw-f{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:0 26px;margin:0}.nw-f a{color:inherit;font-weight:700;padding:10px 0;text-underline-offset:4px}@media(max-width:700px){.nw-kn{position:relative}.nw-kn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#shapka .nw-kn{flex:none;width:52px;height:52px;min-height:52px;padding:0;display:inline-flex;align-items:center;justify-content:center}.nw-kn i{display:block;width:22px;height:11px;border:solid currentColor;border-width:3px 0}}.nw-kn{border:0;cursor:pointer}@media(max-width:900px){#tishe:not([hidden])~.nw-kn{display:none!important}}@media(max-width:700px){#shapka{gap:10px}#shapka .nw-dl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nw-kr{display:inline}}</style><!--/nw-->
 </head>
 <body data-fon="noch">
 <a class="k-tekstu" href="#karta">К маршруту</a>
 <header id="shapka">
   <a class="znak" href="#geroi">Noonward</a>
   <button id="tishe" type="button" hidden>Выключить звук</button>
-  <a class="kn kn-bel kn-mal" href="#zayavka">Оставить заявку</a>
-</header>
+  <a class="kn kn-bel kn-mal" href="#zayavka"><span class="nw-dl">Оставить заявку</span><span class="nw-kr" aria-hidden="true">Заявка</span></a>
+<!--nw--><button class="kn kn-bel kn-mal nw-kn" type="button" popovertarget="nw-menu"><span>Меню</span><i aria-hidden="true"></i></button><!--/nw--></header>
+<!--nw--><nav id="nw-menu" popover aria-label="Все путешествия">
+  <div class="nw-verh"><a class="nw-imya" href="../elkina-noonward-2312/">Noonward</a><button class="nw-zakryt" type="button" popovertarget="nw-menu" popovertargetaction="hide">Закрыть</button></div>
+  <ul data-lenis-prevent>
+    <li><a href="../elkina-noonward-2312/" data-nw="glavnaya">Все путешествия</a></li>
+    <li><a href="../elkina-baikal-2312/" data-nw="baikal">Байкал</a></li>
+    <li><a href="../elkina-afrika-2312/" data-nw="afrika" aria-current="page">Африка</a></li>
+    <li><a href="../elkina-noonward-2312/#viktoriya" data-nw="viktoriya">Виктория</a></li>
+    <li><a href="../elkina-noonward-2312/#rio" data-nw="rio">Рио-де-Жанейро</a></li>
+    <li><a href="../elkina-antarktida-2312/" data-nw="antarktida">Антарктида</a></li>
+  </ul>
+</nav><script>addEventListener('pagehide',function(){try{sessionStorage.setItem('nw-iz','afrika')}catch(e){}});document.querySelector('#nw-menu [aria-current]').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();document.getElementById('nw-menu').hidePopover()})</script><!--/nw-->
 
 <main>
 <section id="geroi" data-fon="noch">
@@ -215,8 +227,7 @@
 </section>
 </main>
 
-<footer data-fon="noch">
-  <p class="f-znak">Noonward</p>
+<footer data-fon="noch"><!--nw--><nav class="nw-f" aria-label="Другие путешествия"><a href="../elkina-noonward-2312/">Все путешествия</a><a href="../elkina-baikal-2312/">Байкал</a><a href="../elkina-antarktida-2312/">Антарктида</a></nav><!--/nw-->  <p class="f-znak">Noonward</p>
   <p>Концепция сайта. Агентство вымышлено, тур не продаётся. Дизайн и код: Мария Элькина.</p>
   <details><summary>Авторы съёмки и звука</summary>
   <p>Видео, Wikimedia Commons: Bernard DUPONT (CC BY-SA 2.0), лев на дороге, леопарды, слон, буйволы, зебра, гепард. Gregory «Slobirdr» Smith (CC BY-SA 2.0), лев в реке. Eric Kilby (CC BY-SA 2.0), слоны в Нгоронгоро. Addshore (CC BY-SA 4.0), носороги и жираф. Bettina May (CC BY 3.0), львята. Кадры обрезаны и сжаты.</p>
