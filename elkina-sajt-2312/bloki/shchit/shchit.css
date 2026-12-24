@@ -1,5 +1,5 @@
 /* Блок «Обо мне»: рекламный щит из поворотных планок. Всё под приставкой shc. Шрифт и фон страницы: ekran/fon.css */
-.shc{--shc-kraj:clamp(20px,5vw,72px);position:relative;color:#fff;overflow-x:clip;padding:clamp(72px,8vw,120px) var(--shc-kraj)}
+.shc{--shc-kraj:clamp(20px,5vw,72px);position:relative;color:#fff;overflow-x:clip;padding:clamp(72px,8vw,120px) var(--shc-kraj) clamp(12px,1.4vw,20px)}
 .shc *,.shc *::before,.shc *::after{box-sizing:border-box}
 .shc h2,.shc p{margin:0}
 .shc :focus-visible{outline:3px solid #fff;outline-offset:4px}
@@ -25,13 +25,13 @@
 .shc-pl i::after{content:"";position:absolute;inset:0;background:#07031f;opacity:var(--shc-t,0)}
 .shc-shit::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 10px 22px -8px rgba(5,1,34,.55),inset 0 -6px 14px -8px rgba(5,1,34,.4)}
 
-.shc-knopki{display:grid;grid-template-columns:repeat(6,auto);gap:clamp(8px,.8vw,12px);margin-top:clamp(16px,1.6vw,24px)}
+.shc-knopki{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,.8vw,12px);margin-top:clamp(16px,1.6vw,24px)}
 .shc-kn{appearance:none;border:0;margin:0;cursor:pointer;display:grid;place-items:center;min-height:clamp(58px,4.6vw,68px);padding:0 18px;border-radius:999px;font-family:inherit;font-weight:500;font-size:clamp(17px,1.3vw,20px);line-height:1.1;color:#fff;white-space:nowrap;background:rgba(120,135,255,.26);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);transition:background-color .2s,color .2s,transform .12s}
 .shc-kn:hover{background:rgba(150,165,255,.42)}
 .shc-kn:active{transform:scale(.98)}
 .shc-kn[aria-pressed=true]{background:#fff;color:#140c56}
 
-@media (max-width:1160px) and (min-width:761px){.shc-knopki{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1300px) and (min-width:761px){.shc-knopki{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){
   .shc-nutro{width:100%}
   .shc-verh{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:22px}
