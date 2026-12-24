@@ -1147,10 +1147,6 @@
   "t": "azura",
   "url": "https://olesnica.beatcity.pl/api/nowplaying/radio"
  },
- "41b2174d-c79d-40aa-9db8-eb17066f7e82": {
-  "t": "icy",
-  "url": "https://stream2.radiotransilvania.ro/Medias"
- },
  "fb2d2d97-d9a0-456f-8a44-982fc0fa3a55": {
   "t": "azura",
   "url": "https://lta-radio.ideasdevops.com/api/nowplaying/lta"
@@ -1198,10 +1194,6 @@
  "2b6ff6bc-753e-4d92-a05d-3b5080f625d1": {
   "t": "icy",
   "url": "https://online.sputnik107.ru/sputnik107?v=1715804319955"
- },
- "866bbebe-56e1-4db9-9299-6e477e6f1754": {
-  "t": "icy",
-  "url": "https://hermitage.hostingradio.ru/hermitage128.mp3"
  },
  "a076db99-edf0-45fb-b325-1ad9e064f278": {
   "t": "azura",
