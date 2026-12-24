@@ -258,7 +258,7 @@ const plGl=new IntersectionObserver(e=>{for(const x of e){const p=x.target.ekPl;
 // плитки с роликом: играет, только пока плитка на экране
 const VIDEO={kniga:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/kniga-2.mp4',lev:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/lev.mp4',antarktida:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/antarktida.mp4'};
 const plitka=(f,t,scn)=>{const li=el('li'),o=el('div','ek-pl');
-  if(scn==='video'){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp`});vd.setAttribute('aria-label',t);vd.src=VIDEO[f];o.append(vd);o.ekVd=vd;}
+  if(scn==='video'){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp?v=2`});vd.setAttribute('aria-label',t);vd.src=VIDEO[f];o.append(vd);o.ekVd=vd;}
   else if(scn){const v=el('div','ek-pl-v ek-pl-'+f);o.append(v);o.setAttribute('aria-hidden','true');const s=SCENY[scn](v);o.ekPl={t:0,vid:false,...s};zhivie.add(o.ekPl);s.f(0);}
   else{const im=new Image(880,495);im.loading='lazy';im.decoding='async';im.src=`${BAZA}l-${f}.webp`;im.alt=t;im.draggable=false;im.dataset.uiSnimok='';o.append(im);}
   plGl.observe(o);li.append(o,el('p','',t));return li;};
