@@ -43,20 +43,20 @@ setTimeout(function(){if(m!=run)return;say(s.q);s.a.forEach(function(o){var b=el
 function start(){V={};delete c.dataset.gotov;bub.textContent='';$$('[data-f]',c).forEach(function(e){pole(e.dataset.f,'')});itog();shag(0)}start()});
 /* запись на встречу */
 $$('.slots').forEach(function(c){var day='',tm='',ok=$('.zap',c),sy=$('.say',c),ras=$('.ras',c),dn=$('.den',c),D0=$$('.dni .vb',c),C0=$$('.chas .vb',c),mine=null;
-var zan={0:['11:00'],1:['12:30','16:00'],2:['14:00']},lyu={'11:00':'Анна','12:30':'Олег','14:00':'Вера','16:00':'Павел'},di=0;
+var zan={0:['11:00','14:00','16:00'],1:['10:00','12:30','16:00'],2:['11:00','14:00','15:00']},lyu={'10:00':'Ирина','15:00':'Денис','11:00':'Анна','12:30':'Олег','14:00':'Вера','16:00':'Павел'},di=0;
 function ris(){D0.forEach(function(b,i){b.classList.toggle('on',i==di);b.setAttribute('aria-pressed',i==di)});day=D0[di].textContent;dn.textContent=day;
 C0.forEach(function(b){b.disabled=zan[di].indexOf(b.textContent)>-1;b.classList.toggle('on',b.textContent==tm&&!b.disabled);b.setAttribute('aria-pressed',b.textContent==tm)});
 ok.disabled=!tm||zan[di].indexOf(tm)>-1;ras.textContent='';var l=zan[di].map(function(t){return[t,lyu[t],0]});if(mine&&mine[0]==di)l.push([mine[1],'Вы',1]);l.sort(function(a,b){return a[0]<b[0]?-1:1}).forEach(function(x){var li=el('li',x[2]?'nov':''),s=el('span','',x[1]+(x[2]?': записались сами':': собеседование'));li.appendChild(el('b','',x[0]));li.appendChild(s);ras.appendChild(li)})}
 D0.forEach(function(b,i){b.onclick=function(){di=i;tm='';ris()}});C0.forEach(function(b){b.onclick=function(){tm=b.textContent;ris()}});
 ok.onclick=function(){mine=[di,tm];sy.textContent='Готово: '+day+' в '+tm+'. Встреча уже в расписании рекрутера.';tm='';ris()};ris()});
 /* команда */
-$$('.team').forEach(function(c){var ru=$$('.rol',c),go=$('.sbor',c),l=$('.lyu',c),so=$('.sob',c),im=['Денис','Лиза','Вика','Ира','Артём','Соня','Кирилл','Майя','Глеб','Рита','Тимур','Ася'],run=0;
+$$('.team').forEach(function(c){var ru=$$('.rol',c),go=$('.sbor',c),l=$('.lyu',c),so=$('.sob',c),im={'хостес':['Лиза','Вика','Соня','Рита'],'официант':['Денис','Кирилл','Артём','Тимур'],'промоутер':['Ира','Майя','Ася','Олег'],'Дед Мороз':['Глеб','Фёдор','Борис','Семён']},run=0;
 ru.forEach(function(r){var o=$('output',r),b=$$('button',r);b[0].onclick=function(){o.value=Math.max(0,+o.value-1)};b[1].onclick=function(){o.value=Math.min(3,+o.value+1)}});
-go.onclick=function(){var m=++run,q=[],k=0;l.textContent='';ru.forEach(function(r){for(var i=0;i<+$('output',r).value;i++)q.push([im[k++%12],r.dataset.r])});
+go.onclick=function(){var m=++run,q=[];l.textContent='';ru.forEach(function(r){for(var i=0;i<+$('output',r).value;i++)q.push([im[r.dataset.r][i],r.dataset.r])});
 if(!q.length){so.textContent='Добавьте хотя бы одного человека';return}so.textContent='Бот пишет людям...';delete c.dataset.gotov;
 var li=q.map(function(x){var e=el('li','');e.appendChild(el('span','',x[0]+', '+x[1]));e.appendChild(el('em','','ждём ответ'));l.appendChild(e);return e}),i=0,z=Math.min(1,q.length-1),T=rm?0:480;
 (function f(){if(m!=run)return;if(i<li.length){var e=li[i];if(i==z){e.className='net';$('em',e).textContent='не смогу'}else{e.className='da';$('em',e).textContent='буду'}i++;setTimeout(f,T);return}
-setTimeout(function(){if(m!=run)return;var e=li[z];e.className='da';$('span',e).textContent=im[(k)%12]+', '+q[z][1];$('em',e).textContent='замена из резерва';so.textContent='Команда собрана: '+q.length+' из '+q.length;c.dataset.gotov=1},rm?0:1100)})()}});
+setTimeout(function(){if(m!=run)return;var e=li[z];e.className='da';$('span',e).textContent=im[q[z][1]][3]+', '+q[z][1];$('em',e).textContent='замена из резерва';so.textContent='Команда собрана: '+q.length+' из '+q.length;c.dataset.gotov=1},rm?0:1100)})()}});
 /* тигр */
 $$('.tig').forEach(function(c){var b=$$('.fr .btn[data-p]',c),r=$('.sht p',c);function sch(kto){var p=0,k=0;b.forEach(function(x){if(x.classList.contains('on')){p+=+x.dataset.p;k+=+x.dataset.k}});
 $('b[data-b]',c).textContent=String(Math.round(p*10)/10).replace('.',',')+' г';$('b[data-k]',c).textContent=Math.round(k)+' ккал';$('.shk.b',c).style.setProperty('--p',Math.min(100,p)+'%');$('.shk.k',c).style.setProperty('--p',Math.min(100,k/20)+'%');
