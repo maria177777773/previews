@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=s=>document.getElementById(s),kart=$('kartina'),pol=$('polotno'),skan=$('skan'),holst=$('holst'),podpis=$('podpis'),kn=$('ozhivit'),zv=$('zvuk');
 const tiho=matchMedia('(prefers-reduced-motion:reduce)');
-const DETALI=['','Первая шлюпка уже у самых скал','У борта корабля снаряжают вторую шлюпку','Радуга поднимается от воды и тает в облаках'];
+const DETALI=['','Первая шлюпка уже у самых скал','В тени слева у борта снаряжают вторую шлюпку','Радуга поднимается от воды и тает в облаках'];
 
 /* Шейдер: сдвигает точки самого скана, ничего не дорисовывает. a=0 даёт исходный снимок. */
 const VS=`#version 300 es
