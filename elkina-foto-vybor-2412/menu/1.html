@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: сайты, боты и ИИ-инструменты</title>
+<meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты: от разбора задачи до запуска.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fon.css">
+<link rel="stylesheet" href="ekran.css">
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<main>
+<!-- блок ekran: начало -->
+<div class="ek" id="ekran" data-img="img/">
+  <section class="ek-hero" aria-label="Мария Элькина">
+    <div class="ek-scena" aria-hidden="true"></div>
+    <div class="ek-slova">
+      <h1>Мария <span>Элькина</span></h1>
+      <p>Делаю сайты, ботов и&nbsp;<span class="ek-nb">ИИ-штуки</span>, которые работают вместо&nbsp;вас</p>
+      <div class="ek-knopki">
+        <a class="ek-kn ek-kn-svet" href="#raboty">Смотреть работы<i aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v15M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+        <a class="ek-kn ek-kn-steklo" href="#dialog">Написать</a>
+      </div>
+    </div>
+  </section>
+  <section class="ek-stroka" id="raboty" aria-labelledby="ek-h-raboty">
+    <h2 class="ek-tolko-chtec" id="ek-h-raboty">Направления и работы</h2>
+    <div class="ek-lenta ek-lenta-slova" data-skorost="-38"><ul>
+      <li>Сайты</li><li>Боты</li><li>ИИ-инструменты</li><li>Сметы и документы</li><li>Игры</li><li>Панели</li><li>Автоматизация</li>
+    </ul></div>
+    <div class="ek-lenta ek-lenta-raboty" data-skorost="34" tabindex="0" role="group" aria-label="Снимки работ"><ul></ul></div>
+  </section>
+  <button class="ek-m-kn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i></button>
+  <dialog class="ek-m" aria-label="Меню">
+    <canvas aria-hidden="true"></canvas>
+    <div class="ek-m-kl" aria-hidden="true">
+      <div class="ek-sc ek-sc-kejsy"><img data-src="m-chel-plakat.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-multik-pech.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-che-ochki.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-che-stena.webp" width="560" height="350" alt="" decoding="sync"></div>
+      <div class="ek-sc ek-sc-igry"><div class="ek-sc-eda"><i></i><i></i><i></i><i></i></div><div class="ek-sc-shar"><canvas width="380" height="380"></canvas></div><b class="ek-sc-tigr"></b><img hidden data-src="m-zemlya.webp" width="1024" height="512" alt="" decoding="sync"><img hidden data-src="igra-tigr.png" width="320" height="40" alt="" decoding="sync"><img hidden data-src="igra-eda.webp" width="680" height="136" alt="" decoding="sync"></div>
+      <div class="ek-sc ek-sc-mariya"><img data-src="../../foto/menu-1.webp" width="720" height="720" alt="" decoding="sync"><i class="ek-sc-luch"></i><svg viewBox="0 0 100 100"><path pathLength="1" d="M23 22 18 17"/><path pathLength="1" d="M33 13 31 7"/><path pathLength="1" d="M67 13 70 7"/><path pathLength="1" d="M35 91.5C45 89.5 55 88.5 66 89 58 90 51 91.5 46 93.5 52 92.8 57 92.5 61 92.8"/></svg><span>Мария</span></div>
+      <div class="ek-sc ek-sc-kot"><img data-src="m-kot.webp" width="820" height="547" alt="" decoding="sync"><span><b>Напишите</b></span></div>
+    </div>
+    <ul class="ek-m-sp">
+      <li><a style="--n:0" href="#polet">Кейсы</a></li>
+      <li><a style="--n:1" href="#globus">Игры</a></li>
+      <li><a style="--n:2" href="#obo-mne">Обо&nbsp;мне</a></li>
+      <li><a class="ek-m-gl" style="--n:3" href="#dialog">Написать</a></li>
+    </ul>
+    <button class="ek-m-kn ek-m-zakr" type="button" aria-label="Закрыть меню"><i></i></button>
+  </dialog>
+</div>
+<!-- блок ekran: конец -->
+</main>
+<script src="ekran.js"></script>
+<script>/* только для страницы выбора: открыть меню и держать «Обо мне» */
+addEventListener('load',function(){setTimeout(function(){
+  var m=document.querySelector('.ek-m'),o=document.querySelector('.ek-m-sp li:nth-child(3) a');
+  if(!m.open)document.querySelector('.ek-m-kn:not(.ek-m-zakr)').click();
+  function d(){o.dispatchEvent(new PointerEvent('pointerenter'));}
+  setTimeout(d,350);setInterval(d,1200);
+  m.addEventListener('click',function(e){if(e.target.closest('a,.ek-m-zakr')){e.preventDefault();e.stopImmediatePropagation();}},true);
+  m.addEventListener('cancel',function(e){e.preventDefault();});
+},900);});</script>
+
+<script src="fon.js"></script>
+</body>
+</html>

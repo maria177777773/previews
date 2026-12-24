@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Выбор фото для формы и меню</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232b3df0'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Geologica;src:url(forma/fonts/geologica-cyrillic.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(forma/fonts/geologica-latin.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0838;color:#fff;font:420 18px/1.3 Geologica,"Segoe UI",system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+iframe{flex:1;width:100%;min-height:0;border:0;display:block}
+nav{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 44px;padding:12px 10px 10px;background:#060422;border-top:1px solid rgba(255,255,255,.16)}
+.r{display:flex;align-items:center;gap:8px}
+.r span{font-size:18px;font-weight:550;width:62px;flex:none}
+a{position:relative;display:block;width:56px;height:56px;border-radius:50%;outline-offset:3px}
+a img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;opacity:.72;transition:opacity .2s,transform .2s}
+a b{position:absolute;right:-3px;bottom:-3px;min-width:26px;height:26px;display:grid;place-items:center;border-radius:999px;background:#fff;color:#140c56;font-size:17px;font-weight:600}
+a:hover img{opacity:1;transform:scale(1.06)}
+a[aria-current] img{opacity:1;box-shadow:0 0 0 3px #060422,0 0 0 6px #d6ff3f}
+a[aria-current] b{background:#d6ff3f}
+p{flex-basis:100%;margin:0;text-align:center;font-size:17px;color:#d9d6ff}
+@media (max-width:640px){nav{gap:10px;padding:10px 6px 8px}.r{gap:6px}.r span{width:58px;font-size:17px}a{width:46px;height:46px}a b{min-width:22px;height:22px;right:-4px;bottom:-4px}}
+</style>
+</head>
+<body>
+<iframe title="Выбранный вариант во весь экран" src="forma/1.html"></iframe>
+<nav aria-label="Варианты фото">
+  <div class="r"><span>Форма</span><a href="?forma=1" data-v="forma" data-n="1" data-p="У окна" aria-label="Форма, фото 1: У окна"><img src="foto/forma-1.webp" width="56" height="56" alt=""><b>1</b></a><a href="?forma=2" data-v="forma" data-n="2" data-p="В горах" aria-label="Форма, фото 2: В горах"><img src="foto/forma-2.webp" width="56" height="56" alt=""><b>2</b></a><a href="?forma=3" data-v="forma" data-n="3" data-p="Вечер" aria-label="Форма, фото 3: Вечер"><img src="foto/forma-3.webp" width="56" height="56" alt=""><b>3</b></a><a href="?forma=4" data-v="forma" data-n="4" data-p="Астронайт" aria-label="Форма, фото 4: Астронайт"><img src="foto/forma-4.webp" width="56" height="56" alt=""><b>4</b></a><a href="?forma=5" data-v="forma" data-n="5" data-p="Ночной концерт" aria-label="Форма, фото 5: Ночной концерт"><img src="foto/forma-5.webp" width="56" height="56" alt=""><b>5</b></a></div>
+  <div class="r"><span>Меню</span><a href="?menu=1" data-v="menu" data-n="1" data-p="У окна" aria-label="Меню, фото 1: У окна"><img src="foto/menu-1.webp" width="56" height="56" alt=""><b>1</b></a><a href="?menu=2" data-v="menu" data-n="2" data-p="В горах" aria-label="Меню, фото 2: В горах"><img src="foto/menu-2.webp" width="56" height="56" alt=""><b>2</b></a><a href="?menu=3" data-v="menu" data-n="3" data-p="Вечер" aria-label="Меню, фото 3: Вечер"><img src="foto/menu-3.webp" width="56" height="56" alt=""><b>3</b></a><a href="?menu=4" data-v="menu" data-n="4" data-p="Астронайт" aria-label="Меню, фото 4: Астронайт"><img src="foto/menu-4.webp" width="56" height="56" alt=""><b>4</b></a><a href="?menu=5" data-v="menu" data-n="5" data-p="Ночной концерт" aria-label="Меню, фото 5: Ночной концерт"><img src="foto/menu-5.webp" width="56" height="56" alt=""><b>5</b></a></div>
+  <p aria-live="polite"></p>
+</nav>
+<script>
+(function(){
+  var f=document.querySelector('iframe'),p=document.querySelector('p'),a=[].slice.call(document.querySelectorAll('nav a'));
+  function pokazat(x){
+    a.forEach(function(y){y===x?y.setAttribute('aria-current','true'):y.removeAttribute('aria-current');});
+    f.contentWindow.location.replace(x.dataset.v+'/'+x.dataset.n+'.html');
+    p.textContent=(x.dataset.v==='forma'?'Форма':'Фото «Обо мне» в меню')+', фото '+x.dataset.n+': '+x.dataset.p;
+  }
+  function iz(){
+    var q=new URLSearchParams(location.search),v=q.has('menu')?'menu':'forma',n=q.get(v)||'1';
+    pokazat(a.filter(function(y){return y.dataset.v===v&&y.dataset.n===n;})[0]||a[0]);
+  }
+  a.forEach(function(x){x.addEventListener('click',function(e){
+    if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();history.replaceState(null,'',x.getAttribute('href'));pokazat(x);
+  });});
+  addEventListener('popstate',iz);iz();
+})();
+</script>
+</body>
+</html>
