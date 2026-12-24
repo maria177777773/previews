@@ -3,7 +3,7 @@
 const S=document.querySelector('.dlg');if(!S||!window.ElkinaFormy)return;
 const BAZA=S.dataset.baza||new URL('.',document.currentScript.src).href;
 const O=window.ElkinaFormy.dlya(S,'dlg-'),{$,$$,el,tiho}=O;
-const log=$('.dlg-log'),pult=$('.dlg-pult'),len=el('div','lenta');log.append(len);
+const log=$('.dlg-log'),pult=$('.dlg-pult'),foto=$('.dlg-foto'),len=el('div','lenta');log.append(len);
 const RAB=[
  {n:'Сайт',s:'сайт',nu:'нужен',img:'f2-sajt'},
  {n:'Бот',s:'бот',nu:'нужен',img:'f2-bot'},
@@ -52,7 +52,7 @@ const vletet=(p,k)=>$$(k?':scope>*':'.dlg-plitka,.dlg-stroka',p).forEach((x,i)=>
 function pokaz(k,fokus=true){const p=pan[k];if(!k)O.osh($('.dlg-osh',p),$('.dlg-pole',p),'');plavno(()=>pult.replaceChildren(p));vletet(p,k);
   zanyat=false;if(fokus)[()=>$('.dlg-plitka',p),()=>nom.pole(),()=>sv.pole(),()=>sg.pole()][k]().focus({preventScroll:!uzk()});}
 const VOPR=[
- ()=>'С чего начнём?',
+ ()=>'Хотите, что-нибудь новое вам накодим?',
  ()=>`Записала${chto&&chto.r?`: ${chto.r.nu} ${chto.r.s}`:''}. Как вас зовут?`,
  ()=>`${nom.tekst}, куда вам ответить? Могу провести бесплатную 15-минутную консультацию.`,
  ()=>'Проверьте ответы: любой можно исправить, если нажать на него.'];
@@ -75,12 +75,14 @@ pult.addEventListener('submit',async e=>{e.preventDefault();if(zanyat)return;con
     const r=await O.otpravka(kn,$('.dlg-ne',p),{forma:'dialog',nuzhno:[chto.r?chto.r.s:chto.t],primery:[],imya:nom.tekst,svyaz:sv.dannye});
     if(!r){otv.forEach(b=>b.disabled=false);zanyat=false;vid();return;}
     log.focus({preventScroll:true});plavno(()=>pult.replaceChildren());O.fon(4);
+    $$('img,svg',foto).forEach(x=>dvig(x,[{scale:'1'},{scale:'1.05'},{scale:'1'}],{duration:1100}));
     await skazat(`${nom.tekst}, спасибо! Вот и вся форма.`);if(r.primer)await skazat(O.PRIMER,null,'primer');
     const z=el('button','kn','Заполнить заново');z.type='button';z.onclick=nachat;plavno(()=>pult.replaceChildren(z));dvig(z,[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:450});z.focus({preventScroll:true});}
 });
 /* без e: первый показ, всё стоит на месте и ждёт, пока блок въедет в экран */
 async function nachat(e){zanyat=true;shag=0;prav=null;chto=null;otv=[];repl=[];len.replaceChildren();log.classList.remove('dlg-est');if(e)log.focus({preventScroll:true});pult.replaceChildren();sobrat();O.fon(0);
   if(e)await skazat(VOPR[0](),0);else len.append(repl[0]=el('p','',VOPR[0]()));pokaz(0,!!e);}
+if(matchMedia('(hover:hover)').matches)S.addEventListener('pointermove',e=>{if(tiho.matches||e.pointerType!=='mouse')return;foto.style.setProperty('--dlg-mx',(e.clientX/innerWidth*2-1).toFixed(3));foto.style.setProperty('--dlg-my',(e.clientY/innerHeight*2-1).toFixed(3));},{passive:true});
 nachat();stoit=false;vysota();
 (document.fonts?.ready||Promise.resolve()).then(()=>{vysota();vid();});
 let sh=innerWidth;addEventListener('resize',()=>{if(innerWidth===sh)return;sh=innerWidth;vysota();vid();});
@@ -118,5 +120,9 @@ addEventListener('hashchange',()=>{if(location.hash==='#dialog'&&pech!==false)pr
 const kraj=new IntersectionObserver(z=>{if(z.some(x=>x.isIntersecting)){kraj.disconnect();gotov();}});kraj.observe(S);
 O.vidno(srazu=>{
   if(shag||zanyat||S.contains(document.activeElement))return;gotov();
-  if(srazu)$$('.dlg-zag,.dlg-vvod').forEach((x,i)=>dvig(x,[{opacity:0,translate:'0 34px'},{opacity:1,translate:'0 0'}],{duration:700,delay:i*90,fill:'backwards'}));});
+  if(srazu)$$('.dlg-zag,.dlg-vvod').forEach((x,i)=>dvig(x,[{opacity:0,translate:'0 34px'},{opacity:1,translate:'0 0'}],{duration:700,delay:i*90,fill:'backwards'}));
+  if(srazu||foto.getBoundingClientRect().top>innerHeight-30||!uzk()){
+    dvig($('i',foto),[{opacity:0,translate:'0 80px',rotate:'-14deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:1000,delay:80,fill:'backwards'});
+    dvig($('span',foto),[{opacity:0,translate:'0 120px',scale:'.9'},{opacity:1,translate:'0 0',scale:'1'}],{duration:1000,delay:200,fill:'backwards'});
+    dvig($('.dlg-podp',foto),[{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:600,delay:780,fill:'backwards'});}});
 })();
