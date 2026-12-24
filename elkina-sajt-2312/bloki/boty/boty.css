@@ -192,7 +192,8 @@
 @media(max-width:1240px) and (min-width:761px){.bt-tabs{grid-template-columns:repeat(4,1fr)}.bt-tel{left:3%;font-size:14px}.bt-dok{left:calc(3% + 350px)}.bt-prosto,.bt-zhiv{left:calc(3% + 390px);right:3%}.bt-scena{height:780px}.bt-kot{width:240px;right:3%}.bt-lapa{width:180px}.bt-zhiv{bottom:36px;padding:22px 24px}.bt-zs{font-size:19px;gap:10px}.bt-zi{font-size:22px}}
 @media(max-width:760px){
 .bt-rolik{aspect-ratio:9/16}
-.bt-rv video{aspect-ratio:9/16}
+/* n24-dog: на телефонах пошире (окно 527-760) вертикальный ролик выше сцены 830px и срезал заголовки: ширина не больше 830*9/16 */
+.bt-rv video{aspect-ratio:9/16;width:min(100%,466px);margin:0 auto}
 .bt-tabs{display:flex;overflow-x:auto;gap:8px;margin-left:-20px;margin-right:-20px;padding:4px 20px;scrollbar-width:none}.bt-tabs::-webkit-scrollbar{display:none}
 .bt-tab{flex:none;width:126px;height:54px}
 .bt-scena{height:830px;margin-top:12px}.bt-zhiv{display:none}
@@ -220,3 +221,4 @@
 @media(prefers-reduced-motion:reduce){.bt *,.bt *::before,.bt *::after{animation:none!important;transition:none!important}}
 /* сцена со своей тенью рисуется поверх обычных соседей: кнопки поднимаем над ней */
 .bt-pult{position:relative;z-index:1}
+@media(min-width:527px) and (max-width:760px){.bt-rv video{-webkit-mask:linear-gradient(transparent,#000 5%),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 5%),linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}}
