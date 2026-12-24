@@ -26,7 +26,7 @@ a{color:inherit;text-underline-offset:4px}
 .ge-tekst>.ge-eshche{font-size:clamp(24px,2.2vw,34px);line-height:1.22;font-weight:600;color:#d8ff1f;margin-top:1em}
 .ge-knopki{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .ge-foto{justify-self:end;width:100%;max-width:700px;perspective:1100px}
-.ge-foto img{display:block;width:100%;height:auto;border-radius:46% 46% 34px 34px;box-shadow:-22px 22px 0 #ff2e88,0 50px 90px -30px rgba(3,0,30,.9);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ge-foto img{display:block;width:100%;height:auto;border-radius:58% 42% 47% 53%/46% 55% 45% 54%;animation:ge-zhele 9s ease-in-out infinite;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 
 /* заголовки стола той же величины, что и на всей странице */
 .om{padding-top:clamp(56px,8vw,120px);padding-bottom:0}
@@ -71,8 +71,7 @@ a{color:inherit;text-underline-offset:4px}
 @media (max-width:899px){
   .ge{grid-template-columns:minmax(0,1fr);padding-top:14px}
   .ge h1{font-size:min(19vw,110px)}
-  .ge-foto{justify-self:center;max-width:520px;order:-1;padding-left:14px;padding-bottom:14px}
-  .ge-foto img{box-shadow:-14px 14px 0 #ff2e88}
+  .ge-foto{justify-self:center;max-width:520px;order:-1;}
   .ge-knopki{display:grid;grid-template-columns:1fr}
   .uch-vysshee{grid-template-columns:1fr}
   .uch-vysshee li{min-height:170px;border-radius:32px}
@@ -96,3 +95,7 @@ a{color:inherit;text-underline-offset:4px}
   .om .om-stol-prof .om-sovet{max-width:22em;margin:0!important}
   .om .om-stol-vne .om-pole{height:46cqw}
 }
+
+/* портрет в живой кляксе, как в меню */
+@keyframes ge-zhele{0%,100%{border-radius:58% 42% 47% 53%/46% 55% 45% 54%}25%{border-radius:43% 57% 58% 42%/56% 44% 58% 42%}50%{border-radius:54% 46% 40% 60%/42% 60% 42% 58%}75%{border-radius:46% 54% 60% 40%/60% 42% 54% 46%}}
+@media (prefers-reduced-motion:reduce){.ge-foto img{animation:none}}
