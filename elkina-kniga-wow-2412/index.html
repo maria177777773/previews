@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Откуда берётся WOW? Живая книга</title>
+<link rel="preload" href="lib/dela.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Dela;src:url(lib/dela.woff2)}@font-face{font-family:OnestK;src:url(lib/onest5.woff2)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{font-family:OnestK,system-ui,sans-serif;background:#dcd8ea}
+#kniga{position:fixed;inset:0;--fon:#dcd8ea;background:var(--fon);transition:background-color .9s ease}
+#kniga::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 42% 34%,#ffffff8c,#fff0 58%),radial-gradient(circle at 60% 120%,#2a104a30,#2a104a00 60%)}
+#kniga canvas{position:absolute;inset:0;display:block;cursor:grab}#kniga canvas:active{cursor:grabbing}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.upr{position:fixed;z-index:2;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;padding:0 14px;pointer-events:none}
+.upr button{pointer-events:auto}button{height:56px;border:0;border-radius:28px;background:#150a1e;color:#fff;font:18px/1 OnestK,system-ui;cursor:pointer;transition:transform .2s,background .2s}
+button:hover{background:#ff2f87;transform:translateY(-2px)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.str{width:56px;flex:none;display:grid;place-items:center}.str svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#gl{width:210px}#zn{width:210px}
+.upr.zakr .str{display:none}.upr:not(.zakr) #zn{display:none}
+.obl{position:fixed;z-index:2;top:max(18px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;gap:10px;padding:0 14px;transition:opacity .4s}
+.obl button{width:210px}.obl button[aria-pressed=true]{background:#fff;color:#150a1e}.upr{transition:opacity .4s}.obl.net,.upr.net{opacity:0;pointer-events:none}.upr.net button{pointer-events:none}
+@media(max-width:560px){.obl button,#gl,#zn{width:auto;flex:1;font-size:17px;height:54px}}
+.pod{display:none}@media(max-aspect-ratio:4/5){.pod{display:block;position:fixed;z-index:2;left:20px;right:20px;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 78px);color:#150a1e;font-size:18px;line-height:1.35;opacity:0;transition:opacity .35s;pointer-events:none}.pod.est{opacity:1}.pod b{display:block;font:400 clamp(30px,10vw,60px)/1.05 Dela,sans-serif;margin:4px 0 10px}}
+</style></head><body>
+<h1>Откуда берётся WOW? Книга Марии Элькиной</h1>
+<main id="kniga"></main>
+<div class="pod" id="pod" aria-live="polite"></div>
+<div class="obl net" id="obl"><button data-v="1" aria-pressed="true">1. Фольга</button><button data-v="2" aria-pressed="false">2. Ночь</button></div>
+<div class="upr zakr net" id="upr"><button class="str" id="na" aria-label="Предыдущее событие"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="gl">Открыть книгу</button><button id="zn">Собрать заново</button><button class="str" id="vp" aria-label="Следующее событие"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<script type="module">
+import{knigaWow,SOB}from'./kniga.js';const $=s=>document.getElementById(s),q=new URLSearchParams(location.search);let o=false;
+const k=await knigaWow($('kniga'),{ruchnoj:q.has('ruchnoj'),avto:!q.has('bezavto'),oblozhkaN:+(q.get('v')||1),naSmenu(s){o=s.otkryta;const e=SOB[s.k];if(o)$('pod').innerHTML=`${e.m}<b>${e.n}</b>${e.t.replace('|',' ')}`;$('pod').classList.toggle('est',o);$('pod').style.color=/vikingi|fonari/.test(e.f)?'#fff':'';$('gl').textContent=o?'Закрыть книгу':'Открыть книгу';$('upr').classList.toggle('zakr',!o);$('obl').classList.toggle('net',o||!s.rod);$('upr').classList.toggle('net',!s.rod)}});
+$('gl').onclick=()=>o?k.zakryt():k.otkryt();$('zn').onclick=()=>k.zanovo();$('na').onclick=()=>k.nazad();$('vp').onclick=()=>k.vpered();
+const v=n=>{k.oblozhka(n);for(const b of document.querySelectorAll('.obl button'))b.setAttribute('aria-pressed',b.dataset.v==n)};for(const b of document.querySelectorAll('.obl button'))b.onclick=()=>v(+b.dataset.v);if(q.get('v'))v(+q.get('v'));
+addEventListener('keydown',e=>{if(e.key=='ArrowRight')k.vpered();if(e.key=='ArrowLeft')k.nazad();if(e.key=='Escape')k.zakryt()});window.__k=k;
+</script></body></html>
