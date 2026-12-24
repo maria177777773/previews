@@ -22,7 +22,7 @@
     video.play().catch(() => {});
   };
   const razlozhit = () => {
-    por.forEach((k, i) => { k.style.setProperty('--i', i); k.setAttribute('aria-hidden', i ? 'true' : 'false'); });
+    por.forEach((k, i) => { k.style.setProperty('--i', Math.min(i, 4)); k.style.setProperty('--z', por.length - i); k.setAttribute('aria-hidden', i ? 'true' : 'false'); });
     rolik();
   };
   const dalshe = () => {

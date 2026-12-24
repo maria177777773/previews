@@ -14,7 +14,7 @@
 
 /* стопка: --i место в стопке (0 сверху), --r наклон листа */
 .om-stopka{--shag:1;position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.16;margin:20px 0}
-.om-k{position:absolute;inset:0 4% auto 4%;z-index:calc(9 - var(--i));padding:14px 14px 0;border-radius:10px;background:var(--bum);color:#150c4d;box-shadow:0 2px 4px rgba(6,1,40,.3),0 30px 50px -18px rgba(6,1,40,.7);
+.om-k{position:absolute;inset:0 4% auto 4%;z-index:var(--z);padding:14px 14px 0;border-radius:10px;background:var(--bum);color:#150c4d;box-shadow:0 2px 4px rgba(6,1,40,.3),0 30px 50px -18px rgba(6,1,40,.7);
   transform:translate(calc(var(--i) * 10px * var(--shag) + var(--dx,0px)),calc(var(--i) * 6px)) rotate(calc(var(--r) * var(--shag) + var(--kr,0deg)));
   transition:transform .45s cubic-bezier(.3,1.35,.5,1),opacity .3s;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
 .om-k img,.om-k video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:4px;pointer-events:none}
