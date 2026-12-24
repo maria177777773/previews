@@ -59,16 +59,6 @@ $$('.kj-prez').forEach(k=>{
 {const kn=$$('.kj-vkl button'),ek=$$('.kj-ekr picture');
 kn.forEach((b,i)=>b.onclick=()=>{kn.forEach((x,n)=>{x.setAttribute('aria-pressed',String(n===i));ek[n].hidden=n!==i;});});}
 
-// Noonward: солнце выбирает место, где сейчас ближе всего к полудню. Минуты полудня по Москве.
-{const pol=$('#kj-chas'),kad=$$('.kj-mesta picture'),b=$('.kj-gde b'),sp=$('.kj-gde span');
-const m=[['Танзания',760],['Зимбабве',795],['Лондон',900],['Рио-де-Жанейро',1073],['Сан-Паулу',1087],['Нью-Йорк',1196]];
-let bylo=2;
-const chas=v=>{v=Math.round(v/5)*5;return Math.floor(v/60)+':'+String(v%60).padStart(2,'0');};
-pol.addEventListener('input',()=>{const v=+pol.value;let i=0;m.forEach((x,n)=>{if(Math.abs(x[1]-v)<Math.abs(m[i][1]-v))i=n;});
-  if(i===bylo)return;bylo=i;kad.forEach((k,n)=>k.hidden=n!==i);
-  b.textContent=m[i][0];sp.textContent='полдень, когда в\u00a0Москве около\u00a0'+chas(m[i][1]);
-  pol.setAttribute('aria-valuetext',m[i][0]+', в Москве около '+chas(m[i][1]));});
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();kad.forEach(k=>$('img',k).loading='eager');}},{rootMargin:'400px'}).observe(pol);}
 })();
 
 /* новые кейсы: календарь, игра, брендинг, глобус */
