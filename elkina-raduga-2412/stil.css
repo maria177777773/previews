@@ -23,7 +23,7 @@ a:focus-visible{outline:3px solid #8fd0ff;outline-offset:3px}
 .tablichka p+p{margin-top:.45em}
 .polosa{position:absolute;left:0;right:0;bottom:2.4svh;height:4px;background:#fff6df;box-shadow:0 0 14px 3px rgba(255,236,196,.75),0 -10px 60px 16px rgba(255,226,170,.28)}
 .polosa::after{content:"";position:absolute;left:0;right:0;top:4px;height:3svh;background:#0b1522}
-.istochniki{padding:36px clamp(24px,2.6vw,56px) 44px;font-size:17px;color:#c3cfda;background:#0b1522}
+.istochniki{padding:36px clamp(24px,2.6vw,56px) 44px;font-size:18px;color:#c3cfda;background:#0b1522}
 .istochniki p{max-width:1060px}
 @media(max-width:1100px){
   .zal{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:40px;padding:20px 0 72px;background:radial-gradient(120% 480px at 50% 34%,#3a5570 0,#243a52 55%,rgba(20,34,50,0) 100%),linear-gradient(#101e2e,#16283a 60%,#1b3045)}

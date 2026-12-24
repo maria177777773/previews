@@ -69,10 +69,10 @@ void main(){
   c+=a*more*zhiv*max(0.,yark)*(1.5*greb-.25)*vec3(1.,.99,.94);
   // корабль, шлюпка, чайка качаются на той же волне
   vec2 ks=nazad(p,vec2(655.,470.),kor);float as=texture(mask,ks/R).g;
-  vec2 ls=nazad(p,vec2(432.,628.),lod);float al=texture(mask,ls/R).r;
+  vec2 ls=nazad(p,vec2(432.,628.),lod);float lm=texture(mask,ls/R).r,al=smoothstep(.78,.97,lm),kr=smoothstep(.0,.35,lm);
   float plesk=a*smoothstep(.34,.78,ns(vec2(p.x/34.-t*.9,p.y/26.+t*.35))+.24*sin(p.x/70.-t*1.25));
   as*=1.-plesk*.85*texture(pole,vec2(ks.x/R.x,.5+.5*ks.y/R.y)).g;
-  al*=1.-plesk*.9*texture(pole,vec2(ls.x/R.x,.5+.5*ls.y/R.y)).g;
+  float sm=1.-plesk*.9*texture(pole,vec2(ls.x/R.x,.5+.5*ls.y/R.y)).g;al*=sm;kr*=sm;
   c=mix(c,texture(kart,ks/R).rgb,as);
   vec2 cc=vec2(203.,265.),cs=p-cc-a*vec2(15.*sin(t*.42),8.*sin(t*.63+1.)-3.);
   float ug=a*.16*sin(t*.42+1.3);cs=mat2(cos(ug),-sin(ug),sin(ug),cos(ug))*cs;cs.y-=a*abs(cs.x)*.22*sin(t*3.1)*smoothstep(-.3,.6,sin(t*.5));cs+=cc;
@@ -84,19 +84,23 @@ void main(){
   tm=smoothstep(.42,.86,tm)*(.35+.65*gde)*(.55+.6*g);
   vec3 tc=textureLod(kart,p/R,mip+.6).rgb;tc=mix(tc,vec3(L(tc)),.12)*1.05+.045;
   c=mix(c,tc,a*tm*.72*(1.-.45*al));
-  c=mix(c,texture(kart,ls/R).rgb,al);
+  // у кромки переносится только разница с подложкой, вода вокруг тел не тащится следом
+  vec3 tl=texture(kart,ls/R).rgb;vec3 cv=c+min(tl-P0(ls),0.)*kr;c=mix(cv,mix(min(tl,cv+.015),tl,smoothstep(.955,.995,lm)),al);
   c=mix(c,tc,a*tm*.10*al);
   // радуга разгорается своими же красками
   float rd=F1.b*a*(.55+.45*sin(t*.36-.6));vec3 rs=textureLod(kart,p/R,mip-2.).rgb;
   c+=rd*((rs-L(rs))*mix(.45,1.4,smoothstep(150.,360.,p.y))+.03);
   // порывы света
   c*=1.+a*.05*(fb(p*.0035-vec2(t*.11,0.))-.47)*2.;
+  // подпись художника стоит на месте, как краска на холсте
+  float pd=smoothstep(.955,.97,u.x)*smoothstep(.94,.962,u.y);
+  if(pd>0.)c*=1.-a*pd*clamp((L(textureLod(kart,u,mip-1.).rgb)-L(texture(kart,u).rgb)-.03)*3.6,0.,.8);
   o=vec4(c,1.);
 }`;
 /* брызги: частицы без памяти, рождаются, когда волна поднимается под ними */
 const VP = `#version 300 es
 precision highp float;
-uniform float a,t,g,sz;out float al;out float mg;
+uniform float a,t,g,sz;uniform sampler2D mask;out float al;out float mg;
 ${OBSHEE}
 const vec4 E[9]=vec4[9](vec4(70,452,90,1),vec4(165,455,70,1.),vec4(286,632,16,1.1),vec4(330,662,40,.8),vec4(560,694,44,.8),vec4(690,508,60,.7),vec4(800,606,70,.75),vec4(575,560,70,.8),vec4(210,690,120,.7));
 float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
@@ -110,7 +114,9 @@ void main(){
   vec2 v=vec2(mix(-6.,46.,h1(s+3.))+18.*g,-mix(26.,70.,h1(s+4.)))*sk*mix(1.,.45,mg);
   vec2 p=b+v*dt+vec2(6.*dt*dt,mix(26.,5.,mg)*sk*dt*dt)+vec2(0.,volna(b,t).x);
   al=a*pod*smoothstep(0.,.12,f)*(1.-smoothstep(.45,1.,f))*mix(.62,.085,mg);
-  gl_PointSize=max(1.,sz*mix(mix(1.1,2.9,pow(h1(s+6.),2.5))*sk,mix(34.,78.,h1(s+6.))*(.5+f),mg));
+  gl_PointSize=max(1.,sz*mix(mix(1.5,3.1,pow(h1(s+6.),2.))*sk,mix(34.,78.,h1(s+6.))*(.5+f),mg));
+  if(mg<.5){al*=1.-smoothstep(.55,.85,textureLod(mask,p/vec2(1000.,780.),0.).r); // на людей и борт капли не садятся
+    al*=smoothstep(.6,2.6,gl_PointSize);gl_PointSize=max(2.4,gl_PointSize);}
   p=(p-vec2(500.,390.))*(1.+.045*a);gl_Position=vec4(p.x/500.,-p.y/390.,0.,1.);
 }`;
 const FP = `#version 300 es
@@ -140,11 +146,11 @@ async function zagruzka() {
   if (gruzim || tiho.matches) return; gruzim = true;
   try {
     gl = holst.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
-    if (!gl) return;
+    if (!gl) { bezGL = true; zvukKadr(); return; }
     const m = uzko.matches ? '-m' : '';
     im = await Promise.all([`raduga${m}.webp`, `voda${m}.webp`, 'maski.webp', 'pole.webp'].map(kart));
     stroim(); gotovo = true; pusk();
-  } catch (e) { gruzim = false; console.warn('Картина осталась неподвижной:', e.message); }
+  } catch (e) { gruzim = false; bezGL = true; zvukKadr(); console.warn('Картина осталась неподвижной:', e.message); }
 }
 function stroim() {
   pr = prog(VS, FS); pp = prog(VP, FP);
@@ -155,6 +161,7 @@ function stroim() {
   const l = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
   im.forEach((x, i) => tekstura(i, x, i < 2));
   gl.useProgram(pr); ['kart', 'podl', 'mask', 'pole'].forEach((n, i) => gl.uniform1i(gl.getUniformLocation(pr, n), i));
+  gl.useProgram(pp); gl.uniform1i(gl.getUniformLocation(pp, 'mask'), 2); gl.useProgram(pr);
   gl.uniform1f(U.mip, Math.log2(im[0].width / 1000 * 32)); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   razmer();
 }
@@ -209,7 +216,7 @@ function sozdat() {
 }
 function zvukKadr() {
   if (!ac || ac.state !== 'running') return;
-  const n = ac.currentTime, g = poryv(t), dvizh = tiho.matches ? (cel || slushaem ? 1 : 0) : a;
+  const n = ac.currentTime, g = poryv(t), dvizh = tiho.matches ? (slushaem ? 1 : 0) : bezGL ? cel : a;
   obsh.gain.setTargetAtTime(vkl ? dvizh * dvizh * .95 : 0, n, .12);
   gMore.gain.setTargetAtTime(.5 + .4 * g, n, .3); gVeter.gain.setTargetAtTime(.16 + .5 * g * g, n, .35); fVeter.frequency.setTargetAtTime(300 + 420 * g, n, .4);
   const k = kren(432, 640, 130, t);
@@ -220,7 +227,12 @@ function zvukKadr() {
   }
   proshlyi = k;
 }
-let slushaem = false, tajm = 0;
+let slushaem = false, tajm = 0, zvali = false, bezGL = false;
+function poprobovat() { // где браузер разрешает, море звучит сразу; где нет, один раз подсказываем
+  if (zvali || bylo) return; zvali = true;
+  try { if (!ac) sozdat(); if (ac.state !== 'running') ac.resume().then(proveril, () => {}); } catch (e) { return; }
+  setTimeout(() => { if (ac.state === 'running') proveril(); else if (!bylo) skazat(mysh.matches ? 'Щёлкните, и море зазвучит' : 'Коснитесь, и море зазвучит', 4500); }, 700);
+}
 function zhest(e) { // первое касание страницы открывает звук
   if (e.type === 'keydown') otkryl = false;
   if (bylo || e.key === 'Escape') return;
@@ -228,7 +240,7 @@ function zhest(e) { // первое касание страницы открыв
   if (ac.state !== 'running') { otkryl = true; ac.resume().then(proveril, () => {}); } else { otkryl = true; proveril(); }
 }
 addEventListener('pointerdown', () => { otkryl = false; }, { capture: true, passive: true });
-function proveril() { if (ac.state !== 'running' || bylo) return; bylo = true; pol.setAttribute('aria-pressed', String(vkl)); if (cel > 0 && !tiho.matches) skazat(mysh.matches ? 'Щёлкните, чтобы выключить звук' : 'Коснитесь, чтобы выключить звук', 3600); }
+function proveril() { if (ac.state !== 'running' || bylo) return; bylo = true; pol.setAttribute('aria-pressed', String(tiho.matches ? slushaem : vkl)); zvukKadr(); if (cel > 0 && !tiho.matches) skazat(mysh.matches ? 'Щёлкните, чтобы выключить звук' : 'Коснитесь, чтобы выключить звук', 3600); }
 for (const s of ['mousedown', 'pointerup', 'touchend', 'keydown']) addEventListener(s, zhest, { capture: true, passive: true });
 function skazat(s, ms) { vest.textContent = s; vest.classList.add('vidno'); clearTimeout(tajm); tajm = setTimeout(() => vest.classList.remove('vidno'), ms || 1700); }
 function perekl() {
@@ -244,7 +256,7 @@ pol.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') 
 
 /* ---------- когда оживает ---------- */
 let nad = false, fokus = false, vidna = false;
-function reshit() { cel = !tiho.matches && (nad || fokus || (!mysh.matches && vidna)) ? 1 : 0; if (cel) zagruzka(); pusk(); }
+function reshit() { cel = !tiho.matches && (nad || fokus || (!mysh.matches && vidna)) ? 1 : 0; if (cel) { zagruzka(); poprobovat(); } if (bezGL) zvukKadr(); pusk(); }
 pol.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { nad = true; reshit(); } });
 pol.addEventListener('pointerleave', () => { nad = false; reshit(); });
 pol.addEventListener('focus', () => { fokus = pol.matches(':focus-visible'); reshit(); });
