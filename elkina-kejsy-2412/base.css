@@ -407,3 +407,7 @@ main{padding-top:20px}
 /* волна 9 */
 .sc1.pol{background:#ffd3e4}.sc1.pol .prop{max-width:1500px;margin:0 auto}.sc1.pol .prop ul{display:none}
 @media(max-width:820px){.sc1.pol .prop{display:block;overflow:visible}.sc1.pol .prop img{width:100%;height:auto}.sc1.pol .prop ul{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;padding:4px 6px 22px;list-style:none;color:#7a0c36;font-weight:700;font-size:17px;line-height:1.2;text-align:center}}
+
+/* волна 10 */
+@media(min-width:821px){.plk{display:grid;grid-template-columns:repeat(4,1fr);overflow:visible}.plk img{width:100%;height:auto}.cov.cv2 .okn{left:22cqw}.cov.cv2 .te{width:min(41cqw,292px)}.cov.cv2 .t1{left:3cqw}.cov.cv2 .t2{right:4cqw}}
+.pary picture{display:block}
