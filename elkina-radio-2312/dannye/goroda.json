@@ -1,0 +1,752 @@
+[
+ {
+  "id": "moskva",
+  "n": "Москва",
+  "cc": "RU",
+  "la": 55.756,
+  "lo": 37.617,
+  "tz": "Europe/Moscow",
+  "phrase": "Вечерний Кремль, мосты и огни над Москвой-рекой.",
+  "st": [
+   "008647d2-bb5b-4c4e-a552-dcf803313cc8",
+   "0aec8c2f-3c51-4730-880d-ab6dc6f97fb6",
+   "d5a18507-2dc6-4981-b4fc-df95f94f4cb3",
+   "dc3592d3-3ada-4aae-ae41-0e4a1f5096ef",
+   "73753fc8-481c-474a-a626-4492c36062e3"
+  ],
+  "foto": {
+   "file": "goroda/moskva.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Andrey Korzun",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Moscow_Kremlin_and_Bolshoy_Kamenny_Bridge_late_evening_01.JPG",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "spb",
+  "n": "Санкт-Петербург",
+  "cc": "RU",
+  "la": 59.934,
+  "lo": 30.335,
+  "tz": "Europe/Moscow",
+  "phrase": "Ночью над Невой поднимаются мосты, а шпиль крепости светится золотом.",
+  "st": [
+   "866bbebe-56e1-4db9-9299-6e477e6f1754",
+   "48915557-32df-4657-a26a-0745ad9b56a5",
+   "fdff1691-72bc-4cb6-acab-e4a3c686f195",
+   "b5fe06a0-04a1-40d3-9aad-26b113c7a4e9",
+   "7c1ac933-86fa-45f9-a48f-3f5b9de19944",
+   "21a5044d-3a7a-4a10-a1e8-e139d3582a4d"
+  ],
+  "foto": {
+   "file": "goroda/spb.webp",
+   "w": 1920,
+   "h": 1080,
+   "author": "kuhnmi",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Saint_Petersburg_Palace_Bridge,_St._Petersburg_(37931957696).jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "kazan",
+  "n": "Казань",
+  "cc": "RU",
+  "la": 55.796,
+  "lo": 49.109,
+  "tz": "Europe/Moscow",
+  "phrase": "Белые стены кремля и огни над рекой Казанкой.",
+  "st": [
+   "984e3d88-1fe6-4ea4-b0d1-bce19e904a7e",
+   "b6bbe537-fa30-4269-b4aa-f09d3fd58444"
+  ],
+  "foto": {
+   "file": "goroda/kazan.webp",
+   "w": 1920,
+   "h": 1278,
+   "author": "Moneycantbuy",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D1%80%D0%B5%D0%BC%D0%BB%D1%8C_%D0%BD%D0%BE%D1%87%D1%8C%D1%8E._%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C,_%D0%A2%D0%B0%D1%82%D0%B0%D1%80%D1%81%D1%82%D0%B0%D0%BD.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "ekaterinburg",
+  "n": "Екатеринбург",
+  "cc": "RU",
+  "la": 56.839,
+  "lo": 60.606,
+  "tz": "Asia/Yekaterinburg",
+  "phrase": "Уральский вечер: огни отражаются в пруду на реке Исети.",
+  "st": [
+   "71f7e107-499c-4002-b47e-3b749c308144",
+   "1c3afe61-600c-48ad-b3ad-8b58209be10c",
+   "2bd2de07-6071-4707-a3ad-d321cc794642"
+  ],
+  "foto": {
+   "file": "goroda/ekaterinburg.webp",
+   "w": 1920,
+   "h": 1081,
+   "author": "Vyacheslav Bukharov",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Night_in_Yekaterinburg_(June_2025)_-_0_4.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "novosibirsk",
+  "n": "Новосибирск",
+  "cc": "RU",
+  "la": 55.03,
+  "lo": 82.92,
+  "tz": "Asia/Novosibirsk",
+  "phrase": "Большой сибирский город на Оби не гасит окна допоздна.",
+  "st": [
+   "703bc723-0209-4b55-80aa-4db99c98fe22",
+   "686b643c-b9bf-4a2c-a7d8-4185df53e812",
+   "c683b7ec-67bb-4651-9230-126004cdc64f"
+  ],
+  "foto": {
+   "file": "goroda/novosibirsk.webp",
+   "w": 1920,
+   "h": 1090,
+   "author": "Pavel.Shulekin",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Novosibirsk,_Opera_and_ballet_theater_-_panoramio_(1).jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "london",
+  "n": "Лондон",
+  "cc": "GB",
+  "la": 51.507,
+  "lo": -0.128,
+  "tz": "Europe/London",
+  "phrase": "Фонари вдоль Темзы, красные автобусы и башенные часы.",
+  "st": [
+   "4ad5bdc7-01e5-47c9-a1f9-751671b4707e",
+   "6bd8806e-a450-4e8b-ad59-6d85469821eb",
+   "25de583d-8165-4a5f-8ba5-39861a77f943",
+   "dec031e0-4419-45d2-9f3e-76e91d876c40",
+   "423431f1-c8ef-4654-9694-7a4f0b34f0ce"
+  ],
+  "foto": {
+   "file": "goroda/london.webp",
+   "w": 1920,
+   "h": 1202,
+   "author": "chensiyuan",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:1_westminster_palace_panorama_2012_dusk.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "paris",
+  "n": "Париж",
+  "cc": "FR",
+  "la": 48.857,
+  "lo": 2.352,
+  "tz": "Europe/Paris",
+  "phrase": "Железная башня зажигает огни, а Сена их повторяет.",
+  "st": [
+   "d39ab442-6c34-4097-afd0-e298ac21e50c",
+   "7f103ff9-6562-46f0-bbb7-9dbb68734944",
+   "b1939f76-1417-4058-8657-403e6fcf45ea",
+   "ecfd9b84-8d6d-4d67-908b-6ec836cafb02",
+   "3859f931-66c5-4264-afc1-682e186d7263",
+   "e5edde63-ab19-4b4b-8d88-a6ce749482a1"
+  ],
+  "foto": {
+   "file": "goroda/paris.webp",
+   "w": 1920,
+   "h": 1200,
+   "author": "salomon10",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Blue_hour_-_Paris.jpg",
+   "changes": "обрезано, уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "rome",
+  "n": "Рим",
+  "cc": "IT",
+  "la": 41.903,
+  "lo": 12.496,
+  "tz": "Europe/Rome",
+  "phrase": "Тёплый вечер среди древних камней и фонтанов.",
+  "st": [
+   "e15a2339-b82b-4d12-97bd-e637b3a5d7c7",
+   "8e20e109-403b-46ac-ae02-9779adc9fefe",
+   "31044e47-bc49-47d4-9b17-5262a88cb113",
+   "d7a0a800-b461-44f0-a444-058e10f27e7c"
+  ],
+  "foto": {
+   "file": "goroda/rome.webp",
+   "w": 1920,
+   "h": 1170,
+   "author": "Tournasol7",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome_(1).jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "berlin",
+  "n": "Берлин",
+  "cc": "DE",
+  "la": 52.52,
+  "lo": 13.405,
+  "tz": "Europe/Berlin",
+  "phrase": "Телебашня над крышами и огни на реке Шпрее.",
+  "st": [
+   "edb81cbf-0645-4944-a376-554b8299ff27",
+   "40e63764-adec-4e81-978b-f7bda48795c0",
+   "64512383-0fd7-44b3-8c77-63035da01938",
+   "63833488-c6dc-4605-88ba-e27a61fc1c0a"
+  ],
+  "foto": {
+   "file": "goroda/berlin.webp",
+   "w": 1920,
+   "h": 963,
+   "author": "Thomas Wolf, www.foto-tw.de",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_nachts_2012-07.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "madrid",
+  "n": "Мадрид",
+  "cc": "ES",
+  "la": 40.417,
+  "lo": -3.704,
+  "tz": "Europe/Madrid",
+  "phrase": "Город, где ужинают поздно и гуляют до глубокой ночи.",
+  "st": [
+   "c1ddb53b-94e0-44ac-85c4-72054757bf20",
+   "f4a2b852-953d-4417-a876-d2ca45503c76",
+   "11b62ca3-4a65-4103-9bff-1881363d0647",
+   "6f865173-8dc8-48e7-bbb8-c30a0261c074",
+   "8183ec3a-d8c3-4d62-b2b1-e115079eb36f"
+  ],
+  "foto": {
+   "file": "goroda/madrid.webp",
+   "w": 1920,
+   "h": 1080,
+   "author": "dziambel from Polska",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Madrid_-_wow!_(33974211326).jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "lisbon",
+  "n": "Лиссабон",
+  "cc": "PT",
+  "la": 38.722,
+  "lo": -9.139,
+  "tz": "Europe/Lisbon",
+  "phrase": "Жёлтые трамваи, черепичные крыши и широкая река Тежу.",
+  "st": [
+   "a08d74ca-2172-447a-941a-b5c5c20afdd6",
+   "ae8f651c-f768-4243-83a0-7d535a5d4d8b",
+   "bba3ea91-a53a-430a-b5c0-6deebc23ef4a",
+   "7119e56e-a767-4b1a-b31e-6f39d2d9c030"
+  ],
+  "foto": {
+   "file": "goroda/lisbon.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Sonse",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_at_Night_(50660995907).jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "amsterdam",
+  "n": "Амстердам",
+  "cc": "NL",
+  "la": 52.37,
+  "lo": 4.895,
+  "tz": "Europe/Amsterdam",
+  "phrase": "Узкие дома, велосипеды и огни мостов в каналах.",
+  "st": [
+   "9719c3de-3975-42d5-b182-0489768d4f96",
+   "fd7c6cd0-0e97-4fb1-90fc-7ecd8a3424c4",
+   "89a17ae4-9c2e-4631-bb7a-03fa9d5f0645",
+   "27c6166d-9336-4541-a3a1-af3e9d7b7266"
+  ],
+  "foto": {
+   "file": "goroda/amsterdam.webp",
+   "w": 1920,
+   "h": 1080,
+   "author": "Basile Morin",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "vienna",
+  "n": "Вена",
+  "cc": "AT",
+  "la": 48.208,
+  "lo": 16.373,
+  "tz": "Europe/Vienna",
+  "phrase": "Город вальсов: освещённые дворцы и неспешный вечер.",
+  "st": [
+   "e723f7f8-0db1-4bc5-a64c-64d8377f9f9a",
+   "77bd99ff-3de0-4c8b-9b1a-cf342614f520",
+   "1e13ed4e-daa9-4728-8550-e08d89c1c8e7",
+   "282facce-8ae7-46a5-9e24-a946abe9fc7d",
+   "f9e99aae-d4cc-47e3-ac1a-cecc842343a1"
+  ],
+  "foto": {
+   "file": "goroda/vienna.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Dozor",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Karlskirche_Wien_Nacht.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "istanbul",
+  "n": "Стамбул",
+  "cc": "TR",
+  "la": 41.008,
+  "lo": 28.978,
+  "tz": "Europe/Istanbul",
+  "phrase": "Паромы на Босфоре и силуэты минаретов на закате.",
+  "st": [
+   "794cc597-df09-49e6-959c-2dfe1ffa98ff",
+   "50d8df2b-e072-4691-a78a-82e81887e2b4",
+   "d4ad9b9d-3a4e-4bdd-91ec-9e9d9f1ccc3c",
+   "3a1acfc6-9002-427f-8532-aa10612cbc87"
+  ],
+  "foto": {
+   "file": "goroda/istanbul.webp",
+   "w": 1920,
+   "h": 1200,
+   "author": "Giuseppe Pinto",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ortak%C3%B6y_Mosque_(160990449).jpeg",
+   "changes": "обрезано, уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "tokyo",
+  "n": "Токио",
+  "cc": "JP",
+  "la": 35.676,
+  "lo": 139.65,
+  "tz": "Asia/Tokyo",
+  "phrase": "Город огней: до самого горизонта окна, а над ними красная телебашня.",
+  "st": [
+   "c1792128-4c6a-4fd6-8f16-4115607c0f1b",
+   "5a4eb5bc-7fbd-43fb-a6a4-cc4517ce6ac4",
+   "c5002767-102e-4964-be06-3152f1127c3e"
+  ],
+  "foto": {
+   "file": "goroda/tokyo.webp",
+   "w": 1920,
+   "h": 1080,
+   "author": "David Kernan",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "seoul",
+  "n": "Сеул",
+  "cc": "KR",
+  "la": 37.567,
+  "lo": 126.978,
+  "tz": "Asia/Seoul",
+  "phrase": "Река Хан, горы вокруг и яркие вывески до утра.",
+  "st": [
+   "24163c48-89c6-4d34-99b7-a3c2e9d4cadd",
+   "2a81bde3-9c8f-44a7-8674-dd57510040f1"
+  ],
+  "foto": {
+   "file": "goroda/seoul.webp",
+   "w": 1632,
+   "h": 1020,
+   "author": "Joon Kyu Park",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Seoul_(175734251).jpeg",
+   "changes": "обрезано, уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "bangkok",
+  "n": "Бангкок",
+  "cc": "TH",
+  "la": 13.756,
+  "lo": 100.502,
+  "tz": "Asia/Bangkok",
+  "phrase": "Тёплая ночь, золотые крыши храмов и лодки на реке.",
+  "st": [
+   "ee83c0ba-99cf-430f-80a3-c0f7a1957d81",
+   "1e1113a5-7de2-4b9f-922c-ff56026f8759",
+   "4f48dc0f-2fe0-4350-8c88-bdf2ebcb2d18"
+  ],
+  "foto": {
+   "file": "goroda/bangkok.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Diego Delso",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Templo_Wat_Arun,_Bangkok,_Tailandia,_2013-08-22,_DD_34.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "singapore",
+  "n": "Сингапур",
+  "cc": "SG",
+  "la": 1.352,
+  "lo": 103.82,
+  "tz": "Asia/Singapore",
+  "phrase": "Город-сад у моря, где вечерами светятся даже деревья.",
+  "st": [
+   "8153ae5a-0cb6-4ed2-b54d-6e24ca5be5b6",
+   "aba522d0-e676-4098-b051-87e1db850716",
+   "b81bb1bf-879e-4e04-83f2-b04d824c378b",
+   "d77838fc-f8dc-4b29-addc-dbe0de47b56c",
+   "eef37dac-e2b2-4f37-bb86-81ac3fe65135",
+   "f699e43f-b717-41d1-8d05-b5e07506a2d0"
+  ],
+  "foto": {
+   "file": "goroda/singapore.webp",
+   "w": 1920,
+   "h": 1200,
+   "author": "Leonid iaitskyi.",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands,_Singapore,_at_night_-_20140608.jpg",
+   "changes": "обрезано, уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "dubai",
+  "n": "Дубай",
+  "cc": "AE",
+  "la": 25.205,
+  "lo": 55.271,
+  "tz": "Asia/Dubai",
+  "phrase": "Стеклянные башни между пустыней и морем.",
+  "st": [
+   "f7ba10d7-19a3-422a-b585-dfcc5b99e5f7",
+   "52d7a2a6-6613-4f05-ac3f-bea01ccbe951",
+   "3a8242b5-a042-466f-b1ad-45ebe013602a"
+  ],
+  "foto": {
+   "file": "goroda/dubai.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Robert Bock",
+   "license": "CC0",
+   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Dubai_skyline_unsplash.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "mumbai",
+  "n": "Мумбаи",
+  "cc": "IN",
+  "la": 19.076,
+  "lo": 72.877,
+  "tz": "Asia/Kolkata",
+  "phrase": "Набережная огней у Аравийского моря.",
+  "st": [
+   "29c8c2aa-06e5-414f-ae4a-b15dc5589186",
+   "8e30841f-01e0-4e5a-90a7-fd629f26beb5",
+   "4433ce8a-e642-4e2a-91ba-0cd9f4666949",
+   "6d1e6d60-5c25-423c-9d3c-1466b2aeb50e"
+  ],
+  "foto": {
+   "file": "goroda/mumbai.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Neha Aggarwal",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Gateway_of_India_during_night.JPG",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "cairo",
+  "n": "Каир",
+  "cc": "EG",
+  "la": 30.044,
+  "lo": 31.236,
+  "tz": "Africa/Cairo",
+  "phrase": "Огни над Нилом в городе, который не любит ложиться рано.",
+  "st": [
+   "b1d17829-6522-481b-bb5c-839c3fd44353",
+   "006d7922-ffce-4c74-85ab-55ff2ed60fcc",
+   "29d7cb02-09b2-4f60-b385-e620bda2497e",
+   "87de9acd-570e-4e52-9896-2ef9722f3aec",
+   "feddd190-e5ff-4a0a-93c2-90068dd04608"
+  ],
+  "foto": {
+   "file": "goroda/cairo.webp",
+   "w": 1920,
+   "h": 991,
+   "author": "Maro tharwat",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Pyramids_..jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "marrakesh",
+  "n": "Марракеш",
+  "cc": "MA",
+  "la": 31.629,
+  "lo": -7.981,
+  "tz": "Africa/Casablanca",
+  "phrase": "Розовые стены, площадь с фонарями и запах специй.",
+  "st": [
+   "4e98fd49-4a3b-4b9a-b9ad-ec28914a3951",
+   "78072ee2-d365-44f8-ae73-9cc0300d9960",
+   "5d0a7faa-25c4-4385-9d9e-aa4e89213c6f"
+  ],
+  "foto": {
+   "file": "goroda/marrakesh.webp",
+   "w": 1920,
+   "h": 1080,
+   "author": "Amine Lamuadani",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Koutoubia_Mosque_Sunset.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "capetown",
+  "n": "Кейптаун",
+  "cc": "ZA",
+  "la": -33.925,
+  "lo": 18.424,
+  "tz": "Africa/Johannesburg",
+  "phrase": "Столовая гора над огнями у самого океана.",
+  "st": [
+   "46b220e2-74d9-423b-83d6-d18a78e30542",
+   "bf31e986-2314-4fd8-b054-6254503dd704",
+   "da81140d-96ed-49fe-a17d-761de31f6d19"
+  ],
+  "foto": {
+   "file": "goroda/capetown.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Leo za1",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain-010.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "newyork",
+  "n": "Нью-Йорк",
+  "cc": "US",
+  "la": 40.713,
+  "lo": -74.006,
+  "tz": "America/New_York",
+  "phrase": "Небоскрёбы, мосты и жёлтые такси под ночным небом.",
+  "st": [
+   "dedd26db-3215-4de4-8941-64d473ebaa5e",
+   "3c7211bd-8bf4-4c58-a241-496125597c07",
+   "a52d77f4-3f81-4c34-a987-c3459fa0f793",
+   "af02f80e-dc61-4de4-acb8-908aad9b9d99"
+  ],
+  "foto": {
+   "file": "goroda/newyork.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "bryansjs",
+   "license": "CC BY-SA 2.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge_night_view.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "losangeles",
+  "n": "Лос-Анджелес",
+  "cc": "US",
+  "la": 34.052,
+  "lo": -118.244,
+  "tz": "America/Los_Angeles",
+  "phrase": "Закат за пальмами и бесконечные огни дорог.",
+  "st": [
+   "ffa61df7-f408-48a5-b4fb-ca07e8ec3c1a",
+   "2d0403e9-2d8f-4a6a-8a55-0720bb80bfb8",
+   "b449c3c0-db5f-4f01-a81e-3bc1c769e188",
+   "0d8544fd-3bc4-4771-a473-1dbdc8331e2b"
+  ],
+  "foto": {
+   "file": "goroda/losangeles.webp",
+   "w": 1920,
+   "h": 1278,
+   "author": "BrianLiao",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Los_Angeles_Skyline_at_Night.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "mexico",
+  "n": "Мехико",
+  "cc": "MX",
+  "la": 19.433,
+  "lo": -99.133,
+  "tz": "America/Mexico_City",
+  "phrase": "Огромный город на высоте двух с лишним километров.",
+  "st": [
+   "12837c3a-e984-4995-bb2b-2d5a6eaa0995",
+   "28406d8e-711e-4495-868e-17f68a62b1d3",
+   "d95ad5e2-417c-4969-a533-c2d9c696d58c",
+   "9c62a188-6155-486c-adb9-6b1744b32cc0",
+   "a72034fb-0bf5-4411-87c6-1573d968b05a"
+  ],
+  "foto": {
+   "file": "goroda/mexico.webp",
+   "w": 1920,
+   "h": 1200,
+   "author": "Nan Palmero from San Antonio, TX, USA",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Palacio_de_Bellas_Artes_Mexico_City_(40596189681).jpg",
+   "changes": "обрезано, уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "rio",
+  "n": "Рио-де-Жанейро",
+  "cc": "BR",
+  "la": -22.907,
+  "lo": -43.173,
+  "tz": "America/Sao_Paulo",
+  "phrase": "Горы у самого океана и огни вдоль пляжей.",
+  "st": [
+   "bf97c7e7-a960-4ddc-8832-0def9e6d603f",
+   "32d4ce82-424c-43c6-97e6-e910b2976875",
+   "3b58536e-8c1c-4f8a-b944-27dd4400a1a3",
+   "6c6187ff-4866-47d0-a340-38967e9dc237"
+  ],
+  "foto": {
+   "file": "goroda/rio.webp",
+   "w": 1920,
+   "h": 1280,
+   "author": "Jovem Daniels",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_Sunset.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "buenosaires",
+  "n": "Буэнос-Айрес",
+  "cc": "AR",
+  "la": -34.604,
+  "lo": -58.382,
+  "tz": "America/Argentina/Buenos_Aires",
+  "phrase": "Широкие проспекты и город, где родилось танго.",
+  "st": [
+   "ffd131d8-acf9-4190-b6f4-b377624878e1",
+   "7b03996e-6ea0-4db5-8168-ddd1463faec2",
+   "4f263020-1bb4-413a-a67f-ab79e4fc904c",
+   "512c692e-316c-4e9b-857b-bf824a9bba0b"
+  ],
+  "foto": {
+   "file": "goroda/buenosaires.webp",
+   "w": 1920,
+   "h": 894,
+   "author": "Luis Argerich",
+   "license": "CC BY 2.0",
+   "license_url": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Corrientes_Buenos_Aires_at_Night.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "sydney",
+  "n": "Сидней",
+  "cc": "AU",
+  "la": -33.869,
+  "lo": 151.209,
+  "tz": "Australia/Sydney",
+  "phrase": "Паруса оперы и арка моста над тёмной водой залива.",
+  "st": [
+   "9ce2440f-b279-4081-8226-f3ddddc80ea7",
+   "970e27a1-ca89-4e76-9343-96de20702a89",
+   "7078d270-62b8-49c3-a729-ad325d60d29c"
+  ],
+  "foto": {
+   "file": "goroda/sydney.webp",
+   "w": 1920,
+   "h": 960,
+   "author": "Benh LIEU SONG (Flickr)",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ },
+ {
+  "id": "auckland",
+  "n": "Окленд",
+  "cc": "NZ",
+  "la": -36.848,
+  "lo": 174.763,
+  "tz": "Pacific/Auckland",
+  "phrase": "Город парусов между двумя гаванями.",
+  "st": [
+   "bc9ac88d-9af6-4564-9cb4-57edf4d36865",
+   "5451bb53-3965-466e-ad73-9a37716bc1e2",
+   "89d7bca7-76a0-43ce-8546-7028022b21e9",
+   "202d25e7-1c11-4598-9585-c13e75165e5b"
+  ],
+  "foto": {
+   "file": "goroda/auckland.webp",
+   "w": 1920,
+   "h": 1018,
+   "author": "Thomas Berwing",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:20250114-L1020040.jpg",
+   "changes": "уменьшено, переведено в webp"
+  }
+ }
+]

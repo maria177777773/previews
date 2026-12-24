@@ -1,0 +1,1426 @@
+{
+ "b1201e74-2979-44d8-866e-02f74347a8d0": {
+  "t": "azura",
+  "url": "https://onair.armisa.it/api/nowplaying/armisa"
+ },
+ "3c43e68e-a8bf-4d22-83e4-c7a944a3cb2a": {
+  "t": "icy",
+  "url": "https://xmas-node1.zip.wf/live.aac"
+ },
+ "c1792128-4c6a-4fd6-8f16-4115607c0f1b": {
+  "t": "azura",
+  "url": "https://radio.retroko.com/api/nowplaying/retroko"
+ },
+ "30ba9673-6034-40ff-966d-b8a8b3da2536": {
+  "t": "icy",
+  "url": "https://mettaswara.com:8700//koplo"
+ },
+ "238b318c-0d7d-4f3b-98e6-b9f29bac7888": {
+  "t": "shoutcast",
+  "url": "https://radyomar.80.yayin.com.tr/stats?sid=1&json=1"
+ },
+ "e392aeac-2fb8-4f34-9543-6f4c8209d3a7": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s22ae5a8a6/status"
+ },
+ "6ee52ee9-95c0-4e19-95fd-d9a9c345b7b3": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=988_FM&numberToFetch=1&eventType=track"
+ },
+ "bf97c7e7-a960-4ddc-8832-0def9e6d603f": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=JBFM&numberToFetch=1&eventType=track"
+ },
+ "15d870bb-86aa-4f97-8360-b586f71886d4": {
+  "t": "azura",
+  "url": "https://radio.digitalmalayali.in/api/nowplaying/stream"
+ },
+ "4f2ced8c-d2f3-4592-b0e8-33f781690378": {
+  "t": "icy",
+  "url": "https://c2.radioboss.fm:8961/stream"
+ },
+ "1e1113a5-7de2-4b9f-922c-ff56026f8759": {
+  "t": "icecast",
+  "url": "https://rsas.bkk.fm/status-json.xsl#/radio"
+ },
+ "ebdd105b-6d6d-41df-b783-20d32d6dc281": {
+  "t": "azura",
+  "url": "https://a8.siar.us/api/nowplaying/campursari"
+ },
+ "9f5946d9-301f-4cf7-a1e8-7bdf7280d924": {
+  "t": "icy",
+  "url": "https://play.global.audio/cityrabhi.aac"
+ },
+ "4ce99c8e-47bd-4d4d-896b-e9d5310384d3": {
+  "t": "azura",
+  "url": "https://radio.mp3islam.com/api/nowplaying/quran_radio"
+ },
+ "66d55788-6e57-4755-ac58-aa85bfb7cf94": {
+  "t": "icy",
+  "url": "https://a2.siar.us//listen//suarasoneta//radio.mp3"
+ },
+ "bb03737b-2116-42c3-ae23-81de72bbf729": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=LOS40_COLOMBIA&numberToFetch=1&eventType=track"
+ },
+ "ac551e97-29fe-4eb2-979f-7438ad647d15": {
+  "t": "icy",
+  "url": "https://edge1.sr.se/p4sth-aac-320"
+ },
+ "36db69aa-2a1a-4d74-b9de-bf0edfe7159e": {
+  "t": "icecast",
+  "url": "https://mettaswara.com:8700/status-json.xsl#/d4d"
+ },
+ "fd57ae03-5547-4d41-9540-33059a7a42c5": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/nordic-chillout-radio/track/current"
+ },
+ "10f95a01-1066-471b-89c5-f9092e73a373": {
+  "t": "azura",
+  "url": "https://radio.mp3islam.com/api/nowplaying/alshuraim"
+ },
+ "490f5ee9-ac98-4200-99a3-3a5f3c6e1c7d": {
+  "t": "azura",
+  "url": "https://radio.1017yourlovefm.com/api/nowplaying/sanibpwersa"
+ },
+ "6116adf7-d0c7-49ca-91d9-c9e5553d250c": {
+  "t": "icy",
+  "url": "https://8522.brasilstream.com.br/stream"
+ },
+ "b444dadd-28b2-4dcb-84f2-3e2b73094f24": {
+  "t": "icecast",
+  "url": "https://stream.wa3.live/status-json.xsl#/wa3.mp3"
+ },
+ "53f8aadb-cb61-4132-9240-dac5b76e0095": {
+  "t": "azura",
+  "url": "https://sibstation2.ru/api/nowplaying/%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%D0%B0%D1%8F_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_2.0"
+ },
+ "393397dc-d516-45ad-865a-a609dd6b1f3f": {
+  "t": "azura",
+  "url": "https://fm.hardbest.cn/api/nowplaying/hardcore"
+ },
+ "afc77bb3-6aa1-44d3-9284-950dd806f435": {
+  "t": "azura",
+  "url": "https://fm.hardbest.cn/api/nowplaying/hardstyle"
+ },
+ "f25fc24b-c5b9-4800-8d51-3e26bb89a99d": {
+  "t": "azura",
+  "url": "https://radio.mp3islam.com/api/nowplaying/yaser"
+ },
+ "823af2db-f908-48e9-8a59-1a22ae704a86": {
+  "t": "azura",
+  "url": "https://listen.smilemediaph.com/api/nowplaying/koolfm"
+ },
+ "c1cb378c-014e-4835-a0e8-a6fc0cb40cb6": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/362_medium.aac?ref=https%3A%2F%2Fwww.pretoriafm.co.za%2F"
+ },
+ "dd1a2ef3-0136-4ed7-8215-3a7b3564d044": {
+  "t": "azura",
+  "url": "https://radio.mp3islam.com/api/nowplaying/alhuthaifi"
+ },
+ "3bd46a05-e589-4263-8eb9-680e45400947": {
+  "t": "icecast",
+  "url": "https://blueswave.radio:8100/status-json.xsl#/hifiblues"
+ },
+ "95adc04f-2a0d-4ae4-b3ce-572c8ace6513": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=LOS40_CHILE&numberToFetch=1&eventType=track"
+ },
+ "2793611b-6fbd-4c1b-aaec-fed7b85b6b6c": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=LOS40_COLOMBIA&numberToFetch=1&eventType=track"
+ },
+ "92e8bb39-818b-49b4-a5bb-8a0aaf4201c7": {
+  "t": "azura",
+  "url": "https://radiomanggarai88.online/api/nowplaying/rm88"
+ },
+ "b7c809ce-9954-4956-90d2-9b0d8103d2bd": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/sbe3f44c5d/status"
+ },
+ "60748de9-170b-479a-88b1-e6b086087242": {
+  "t": "icecast",
+  "url": "https://c40.radioboss.fm:8092/status-json.xsl#/stream"
+ },
+ "5ee5f635-4e06-4040-b684-bd3287aaeea5": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=MIX_BOGOTA&numberToFetch=1&eventType=track"
+ },
+ "81b88161-c3f7-4958-8165-7d408d7689db": {
+  "t": "icecast",
+  "url": "https://stream.funradio.sk:8000/status-json.xsl#/chill128.mp3"
+ },
+ "e4df1ea1-b0c6-43b1-a0fb-fa685a42d72f": {
+  "t": "azura",
+  "url": "https://radio.mp3islam.com/api/nowplaying/maher"
+ },
+ "0c61e63e-22ad-4b2b-9b3a-10c2679d9ee7": {
+  "t": "icy",
+  "url": "https://edge12.stream.radioarabella.de/radioarabella-muenchen?aggregator=RDs24_live_radioarabella_de-stream-aac"
+ },
+ "26ea712c-961b-4208-8f94-53257ddc34c7": {
+  "t": "icecast",
+  "url": "https://stream.sb.by/status-json.xsl#/alpha"
+ },
+ "0924da3a-c8ae-4dfb-a24d-7f48b9f0b7ba": {
+  "t": "icy",
+  "url": "https://icast.connectmedia.hu/5301/live.mp3/"
+ },
+ "a46114c6-db82-4d3b-a9da-4a981504f7ff": {
+  "t": "azura",
+  "url": "https://www.ethioldies.com/api/nowplaying/ethioldies"
+ },
+ "9a291f7c-2a36-4e36-a595-c53be047883c": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s338fb47f3/status"
+ },
+ "e1affe77-8021-424b-ad88-d648919f17fe": {
+  "t": "azura",
+  "url": "https://radio.mp3islam.com/api/nowplaying/mishary"
+ },
+ "12837c3a-e984-4995-bb2b-2d5a6eaa0995": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=XEOYEFMAAC&numberToFetch=1&eventType=track"
+ },
+ "497cedaf-bd4f-11e9-acb2-52543be04c81": {
+  "t": "icy",
+  "url": "https://p5.p4groupaudio.com/P05_MM"
+ },
+ "9ae6c6ac-874e-4d15-8d2a-5e6df3a7300a": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=CORAZON&numberToFetch=1&eventType=track"
+ },
+ "fa4463a4-cedf-490a-b941-3dc56b83d5b6": {
+  "t": "icecast",
+  "url": "https://orf-live.ors-shoutcast.at/status-json.xsl#/bgl-q1a"
+ },
+ "09a1090d-0973-4330-b625-b55324080123": {
+  "t": "azura",
+  "url": "https://home.radionrg.com/api/nowplaying/balkanradio"
+ },
+ "17e60697-5411-4477-9463-70a862a02805": {
+  "t": "azura",
+  "url": "https://azura-cast.radiokansk.ru/api/nowplaying/radiokansk"
+ },
+ "c063268d-f6bf-49d3-8f4c-82dc95cd7292": {
+  "t": "azura",
+  "url": "https://cast.megapolis.fm/api/nowplaying/kryvyi_rih"
+ },
+ "94dcc433-668c-424b-b260-4f075a8765ff": {
+  "t": "icy",
+  "url": "https://streaming.classynetradio.com:8000/classySD"
+ },
+ "25a3721f-aff4-40ec-9b6e-5093bd06600e": {
+  "t": "shoutcast",
+  "url": "https://stream.radio24andorra.com/stats?sid=1&json=1"
+ },
+ "c29e907a-641c-4ad2-bb6a-aa50b2a1126a": {
+  "t": "icy",
+  "url": "https://c11.radioboss.fm:18269/stream"
+ },
+ "3e7dcb14-de8b-4c9c-85de-272148ff92a1": {
+  "t": "icy",
+  "url": "https://radiotop.ice.infomaniak.ch/radiotop96.aac"
+ },
+ "5971be6a-df87-4e50-9972-df9c93a47dc6": {
+  "t": "icecast",
+  "url": "https://orf-live.ors-shoutcast.at/status-json.xsl#/vbg-q2a"
+ },
+ "0d37b24b-204c-47f9-84df-4dcbfa97ba33": {
+  "t": "icecast",
+  "url": "https://orf-live.ors-shoutcast.at/status-json.xsl#/vbg-q1a"
+ },
+ "43003dc7-d9a2-4931-aeb0-2433a5fe10a7": {
+  "t": "icecast",
+  "url": "https://streamingecuador.com:7051/status-json.xsl#/stream"
+ },
+ "2337938b-b05e-4731-adb8-f4094dfea8b8": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/sangu-naatham"
+ },
+ "e1480c4f-467f-44ec-8b57-653abdfc7c7e": {
+  "t": "shoutcast",
+  "url": "https://radyo.yayin.com.tr:6179/stats?sid=1&json=1"
+ },
+ "ca6ac624-77cd-4f39-9871-883cb7857337": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=RADIO_VERONIKAAAC_H&numberToFetch=1&eventType=track"
+ },
+ "c0dccbae-c3c0-4d19-b82c-d6803c4cc045": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/511600/stream/569401"
+ },
+ "b23ba7d7-32b2-418d-9e9b-5b47d7c58130": {
+  "t": "icy",
+  "url": "https://www.exotica.radio/stream/radio-browser"
+ },
+ "e1e7dafd-ba26-4e65-80fb-05da616174ea": {
+  "t": "icecast",
+  "url": "https://radios.blumhost.es:8220/status-json.xsl#/stream"
+ },
+ "d5a18507-2dc6-4981-b4fc-df95f94f4cb3": {
+  "t": "icecast",
+  "url": "https://coffee-wave.ru:8000/status-json.xsl#/aac"
+ },
+ "cc3cbf92-e191-49fb-b32b-cd1147027973": {
+  "t": "icy",
+  "url": "https://edge59.streamonkey.net/wf-radiobochum"
+ },
+ "7f53b549-0764-4f17-9d5c-5a941202b8b2": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/radio-udugama"
+ },
+ "cf7b2774-993b-4fa2-8003-0265a6af9e2a": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/saknada-radio"
+ },
+ "d0823979-3e98-4d12-a5f6-3a995ec0e52f": {
+  "t": "icy",
+  "url": "https://rrdns-megasistema.webnow.com.br/conquista.mp3"
+ },
+ "bc4a1e21-668b-4039-a28e-9467c8ff03aa": {
+  "t": "icecast",
+  "url": "https://stream.wa3.live/status-json.xsl#/arabica.mp3"
+ },
+ "08ff5099-5c3b-4088-b655-8d9b8c637866": {
+  "t": "icy",
+  "url": "https://radiovm1.fluidstream.eu/radiovm1.mp3"
+ },
+ "761a166b-0350-48f0-a503-edb1a227233f": {
+  "t": "icecast",
+  "url": "https://ec2s.crolive.com.hr:6035/status-json.xsl#/stream"
+ },
+ "f7ba10d7-19a3-422a-b585-dfcc5b99e5f7": {
+  "t": "azura",
+  "url": "https://radio.almasfm.com/api/nowplaying/almasfm"
+ },
+ "058d5c5b-8d3b-4e21-b0a7-aebabdd0d817": {
+  "t": "azura",
+  "url": "https://vm65162.streamerr.co/api/nowplaying/megazone_bollywood_"
+ },
+ "d25614ef-d56a-485d-8e50-d9b0fdd934d8": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/392_medium.mp3"
+ },
+ "a1ef1dfe-42cf-45d0-b6d8-d95e736396a1": {
+  "t": "azura",
+  "url": "https://radio.shahimsha.com/api/nowplaying/shahimsha"
+ },
+ "236f5c02-ac75-4f0f-b4f7-86dcad159765": {
+  "t": "azura",
+  "url": "https://lyssna.bananradion.se/api/nowplaying/bananradion"
+ },
+ "998650de-c1af-4b66-82e3-0a94a448a0b4": {
+  "t": "icy",
+  "url": "https://pothikaifm-unicast2u.radioca.st/stream.mp3"
+ },
+ "0b707427-1d50-4eae-ad29-63214b452734": {
+  "t": "azura",
+  "url": "https://eternalmix.org/api/nowplaying/hari_ramas_eternal_mix"
+ },
+ "edb81cbf-0645-4944-a376-554b8299ff27": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s3699c5e49/status"
+ },
+ "c5201f1c-12f4-4e60-b53c-38591914ed49": {
+  "t": "azura",
+  "url": "https://radio.nitro-server.uk/api/nowplaying/frobeatsisingadio"
+ },
+ "29330e29-0a70-414d-973a-a69a5b2e4258": {
+  "t": "icy",
+  "url": "https://ec2s.crolive.com.hr/tranzistor"
+ },
+ "b5fe26d1-ef12-4a65-8761-80f7678693da": {
+  "t": "azura",
+  "url": "https://esdesradio.netpro.tv/api/nowplaying/esdes_radio"
+ },
+ "49552182-69ee-4692-a058-b2cd68b6f4bd": {
+  "t": "azura",
+  "url": "https://host2.streamafrica.net/api/nowplaying/radio_bossna"
+ },
+ "ba8ca8d2-32f0-4f31-aea4-4e57773e6357": {
+  "t": "azura",
+  "url": "https://radio.iranian.fi/api/nowplaying/vip"
+ },
+ "0f377239-871a-4469-98d0-b61628ac7ee0": {
+  "t": "icy",
+  "url": "https://s127.radiolize.com/radio/8100/radio.mp3"
+ },
+ "ef68e677-0d6d-4427-9a97-1b76f4619379": {
+  "t": "azura",
+  "url": "https://radio.localstreamgh.com/api/nowplaying/ahenfie_radio_"
+ },
+ "6157dd26-99e6-47f9-baa5-024df4d95de2": {
+  "t": "azura",
+  "url": "https://www.radiocalabriainternational.com/api/nowplaying/rci"
+ },
+ "d112f1ff-0501-4449-82c9-3d5935fc1a90": {
+  "t": "icecast",
+  "url": "https://dwrstream.eu/status-json.xsl#/"
+ },
+ "1a62a959-f6d9-470e-b3ff-613318262b19": {
+  "t": "icy",
+  "url": "https://live.offshoreradio.net/listen/offshore_radio/radio.mp3"
+ },
+ "9d2dad3e-9ddc-4336-a03f-119972bfae59": {
+  "t": "icecast",
+  "url": "https://flux.radiobojo.fr/status-json.xsl#/radiobojo.mp3"
+ },
+ "3bee72bd-0de4-448e-ae23-2e962923643f": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s69b281ac0/status"
+ },
+ "aa4709a5-c5b4-48ee-8948-33f0134934fa": {
+  "t": "icecast",
+  "url": "https://aradiostream.atvbl.com/status-json.xsl#/live"
+ },
+ "e3c73385-7e7e-448e-a0b6-3846891d66f1": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/dhamsak-radio"
+ },
+ "d6baa0a3-feb1-422f-86af-42375f5e7c0a": {
+  "t": "icecast",
+  "url": "https://orf-live.ors-shoutcast.at/status-json.xsl#/noe-q1a"
+ },
+ "3963a7f3-d1cc-4fe1-831b-36499ca21b6f": {
+  "t": "icy",
+  "url": "https://rozhlas.stream/wave_mp3_256.mp3"
+ },
+ "d71c5650-1792-4de3-8ce3-32fad008c669": {
+  "t": "azura",
+  "url": "https://esoterica.servemp3.com:444/api/nowplaying/synthwave_electronicrock"
+ },
+ "7e9e4c3f-9692-4c62-af52-6437ad9cbbc1": {
+  "t": "icy",
+  "url": "https://antillesmedia.pro-fhi.net/antillesmediakompa"
+ },
+ "16b39cf3-a0fb-41d3-9116-776eeea5505f": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/prince-fm"
+ },
+ "80891d3f-cf77-4fbf-a924-0274871a0bfb": {
+  "t": "azura",
+  "url": "https://esoterica.servemp3.com:444/api/nowplaying/darkclubbing_darkelectro"
+ },
+ "882b08a2-c753-4af0-91a7-4edad1cd683d": {
+  "t": "azura",
+  "url": "https://esoterica.servemp3.com:444/api/nowplaying/darkbasshouse_cyberpunk_hybridtrap"
+ },
+ "df1b947f-d1b1-4483-a078-402570a812f3": {
+  "t": "azura",
+  "url": "https://esoterica.servemp3.com:444/api/nowplaying/psytrance_progressivepsytrance"
+ },
+ "abe69451-46d7-405f-b775-84562e809ac8": {
+  "t": "azura",
+  "url": "https://a9.asurahosting.com/api/nowplaying/fiderana"
+ },
+ "cad28be0-3d75-4b8a-aef4-a951ff362706": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/sd515b7b34/status"
+ },
+ "b1b0d58c-318d-4cbb-bf82-b7c5aa1eb81e": {
+  "t": "azura",
+  "url": "https://oldies.streeemer.com/api/nowplaying/oldies"
+ },
+ "2b963905-c349-47b2-baaf-c1572153808e": {
+  "t": "shoutcast",
+  "url": "https://radio7.pro-fhi.net:19073/stats?sid=1&json=1"
+ },
+ "740dffe2-1faf-4235-94cb-8f5eed09f518": {
+  "t": "icy",
+  "url": "https://radioserver.dk/wmr"
+ },
+ "13acd5a9-d83b-4689-9853-0351c905590f": {
+  "t": "azura",
+  "url": "https://radio.afrikanabestsounds.com/api/nowplaying/live_african"
+ },
+ "81d80aea-3177-4fc4-aec0-dcd5bfc7de0d": {
+  "t": "icecast",
+  "url": "https://stream.radio88.hu/status-json.xsl#/onair.mp3"
+ },
+ "008647d2-bb5b-4c4e-a552-dcf803313cc8": {
+  "t": "icy",
+  "url": "https://nashe1.hostingradio.ru/jazz-256"
+ },
+ "f2ebe5fe-8d89-4a53-a012-6249f2ad3ada": {
+  "t": "azura",
+  "url": "https://liveradio.stream.fo/api/nowplaying/nordlysid"
+ },
+ "4ee5a87d-e445-4ce2-8cad-da534e8be10b": {
+  "t": "azura",
+  "url": "https://radio.mxnticek.eu/api/nowplaying/phonk"
+ },
+ "dd96c72f-3fbd-4bf7-b332-3882cc69bd6d": {
+  "t": "icy",
+  "url": "https://us9.maindigitalstream.com/ssl/latop102"
+ },
+ "5e65fe58-70c2-4856-be38-06245586e06e": {
+  "t": "azura",
+  "url": "https://radio.beatcity.pl/api/nowplaying/beat_city_krakow"
+ },
+ "1d229119-d55e-444c-894e-b78a8e082508": {
+  "t": "icecast",
+  "url": "https://live.relaxfm.lv/status-json.xsl#/08"
+ },
+ "9143d97f-47a9-4abd-94a7-c88c0180199c": {
+  "t": "azura",
+  "url": "https://radio.jagmusic.com/api/nowplaying/romyaj_rom_radio"
+ },
+ "afd4fa00-7f69-4455-9407-cf8160513547": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a94344"
+ },
+ "ac3e8614-f467-4af4-83a0-fff5e4e43e8d": {
+  "t": "azura",
+  "url": "https://radiostreamcast.com/api/nowplaying/paradise_radio"
+ },
+ "73e9c84f-87cd-4c11-bb8d-492caa909c11": {
+  "t": "icecast",
+  "url": "https://radio.feelgood.fm/status-json.xsl#/mp3"
+ },
+ "81a41011-330f-46b3-be46-a10cf8cdc3b0": {
+  "t": "icy",
+  "url": "https://s64.radiolize.com/radio/8090/radio.mp3"
+ },
+ "409a398d-f3d2-4f3d-8889-a8159ad451a6": {
+  "t": "azura",
+  "url": "https://radio.hku.edu.tr/api/nowplaying/hku_radyo"
+ },
+ "fbf15cba-dfde-4bce-bc70-8f556154924e": {
+  "t": "azura",
+  "url": "https://cesarradio.realserver.es/api/nowplaying/lne_93.1"
+ },
+ "82304aaa-b6d5-4607-85ad-ff45aebf6ab1": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/e7th-fm"
+ },
+ "2d6dd953-9d1e-43ca-8a8a-d60dc9a05870": {
+  "t": "icy",
+  "url": "https://stream.nucrooze.com/listen/nucrooze/radio.aac"
+ },
+ "4f52c805-c794-4bca-9b1b-722fa0208e57": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=RADIO_1AAC_H&numberToFetch=1&eventType=track"
+ },
+ "0a66e9b6-98bd-4f5e-bb28-3115bc99a218": {
+  "t": "azura",
+  "url": "https://streaming.klcbsofficial.com/api/nowplaying/fusion"
+ },
+ "db841ae9-452c-4479-a4cc-cc789fe9b69b": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/69_medium.aac"
+ },
+ "5ce4d41f-5afb-4604-8402-d10e4ce47721": {
+  "t": "icecast",
+  "url": "https://kmgp.broadcasttool.stream/status-json.xsl#/xstream.mp3"
+ },
+ "84d6bcb6-493b-43f8-aea4-1289fccfecb8": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/zion-radio4/track/current"
+ },
+ "0dfd56ad-b0a8-4426-a7a0-7662fe47c55d": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=GLOBO_989&numberToFetch=1&eventType=track"
+ },
+ "8bfd74c2-c254-4e9b-ba58-94248ddd767e": {
+  "t": "icy",
+  "url": "https://stream.radiosar.pl/hdmain.mp3"
+ },
+ "79688255-aded-4d8f-9da8-26c6f6d40279": {
+  "t": "icy",
+  "url": "https://grupomundodigital.com:8580/stream"
+ },
+ "77966714-4054-43f0-b175-6c5207c17d9d": {
+  "t": "icy",
+  "url": "https://radiovm1.fluidstream.eu/radiovm1_a1.mp3"
+ },
+ "56039fe9-7dfe-4c76-b0e1-2fd0c2968c62": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/moagi-sharp-fm/track/current"
+ },
+ "5529f18f-c425-452d-901b-0ba5eae89335": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/61201/stream/98566"
+ },
+ "f85f92b5-7a8b-4d1b-a907-5ebce693507d": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=SAM06AAC287&numberToFetch=1&eventType=track"
+ },
+ "af7796b0-dece-4126-a789-e2d1eba574e1": {
+  "t": "icecast",
+  "url": "https://radio.globalradio.lu:8000/status-json.xsl#/radio.mp3"
+ },
+ "9806396a-54a2-4134-a76f-c752b90304a7": {
+  "t": "icecast",
+  "url": "https://radio.patani.cc/status-json.xsl#/live"
+ },
+ "6bd8806e-a450-4e8b-ad59-6d85469821eb": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s8a8d7b49a/status"
+ },
+ "0d85c99b-191b-4926-a563-f6e198ca920e": {
+  "t": "azura",
+  "url": "https://radio-station.widhura.lk/api/nowplaying/radio-conch-wave"
+ },
+ "a9dd1769-5dd7-4221-8ac4-bf490ab3e7de": {
+  "t": "azura",
+  "url": "https://wavemaster.diskstation.me/api/nowplaying/wavemaster_radio"
+ },
+ "7567754c-e4e1-45c6-bd92-c41dc58ef78c": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=CLASICA_1065&numberToFetch=1&eventType=track"
+ },
+ "50d8df2b-e072-4691-a78a-82e81887e2b4": {
+  "t": "icy",
+  "url": "https://radyo.turcloud.com.tr/listen/radio_fury_fusion/radio.mp3"
+ },
+ "ffe72800-6dbb-4db0-bede-a9c3790e0745": {
+  "t": "azura",
+  "url": "https://radio.mydeejayradio.com/api/nowplaying/my_dee_jay_radio"
+ },
+ "12735a70-367d-4c9c-b222-0870869ba1d6": {
+  "t": "icecast",
+  "url": "https://live.relaxfm.lv/status-json.xsl#/07"
+ },
+ "49962924-7cac-4b85-9eb0-b61afd5a1ead": {
+  "t": "icy",
+  "url": "https://stream.vestaradio.com/RadioMRV"
+ },
+ "347ac67e-7d17-4c3f-aa66-43ed5df5972a": {
+  "t": "icy",
+  "url": "https://sc1.xdevel.com/ribeirabrava"
+ },
+ "a3cd2ea3-55dd-40b5-a6a6-6ac020511c6d": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/355933/stream/405250"
+ },
+ "6bb794f1-cdae-401b-9094-8fd1c91e9137": {
+  "t": "icy",
+  "url": "https://yellowradio.ice.infomaniak.ch/yellow01.mp3"
+ },
+ "617baea8-d8cc-412d-ab01-09f8b7b7ef21": {
+  "t": "icy",
+  "url": "https://c40.radioboss.fm:8056/stream"
+ },
+ "7f103ff9-6562-46f0-bbb7-9dbb68734944": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/33824/stream/199675"
+ },
+ "303c336c-ef6c-41f0-8981-53038b268ee7": {
+  "t": "azura",
+  "url": "https://a1.my-control-panel.com/api/nowplaying/javier__amis_radio"
+ },
+ "ea3f5612-dcc7-48e3-84c4-780ea182f096": {
+  "t": "icecast",
+  "url": "https://werrad.io/status-json.xsl#/stream"
+ },
+ "8a940eb8-c7dd-47a6-a823-ca928c360c50": {
+  "t": "icecast",
+  "url": "https://stream.radio3.no/status-json.xsl#/Radio3Bodo48"
+ },
+ "b3501d0b-1715-4e32-8a45-058745dea336": {
+  "t": "icy",
+  "url": "https://ice04.fluidstream.net/music1009.mp3"
+ },
+ "6d9529f1-cee1-4f62-a41a-00ecfb40d6ef": {
+  "t": "icecast",
+  "url": "https://ec2s.crolive.com.hr:2415/status-json.xsl#/stream"
+ },
+ "4f560667-b367-4ec5-aeed-c778ac5b3a04": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/radio-soafy/track/current"
+ },
+ "cbf511c1-629b-4059-ac84-bb6cdf95e35f": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/669814/stream/733864"
+ },
+ "0e837c0b-7b98-4e5c-b4e4-27b8b12c506d": {
+  "t": "icecast",
+  "url": "https://radiostream.radiobutler.com/status-json.xsl#/7e9d5eb6-9249-4c7a-9f1c-6d4b9c7a48a8"
+ },
+ "ffc0f74d-d912-4f2c-b50c-cc02948a7243": {
+  "t": "icy",
+  "url": "https://streaming.exclusive.radio/er/kraftwerk/icecast.audio"
+ },
+ "bf31e986-2314-4fd8-b054-6254503dd704": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/46_medium.aac"
+ },
+ "aa7788b5-6ce3-4ff0-89cd-e66e63e83cc6": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s6729aeaac/status"
+ },
+ "5399e913-e898-4e39-b518-ffb7850307c4": {
+  "t": "icy",
+  "url": "https://radio.hardcoreradio.cz/listen/hardcore_radio/radio.mp3"
+ },
+ "d608c6be-d1b8-410a-9999-8429ae95928b": {
+  "t": "icy",
+  "url": "https://trust-canberra-b3c69c68.radiocult.fm/stream"
+ },
+ "008e6423-629e-401a-a0a5-3561b539c101": {
+  "t": "azura",
+  "url": "https://mira.streamerr.co/api/nowplaying/radiosatbolivia"
+ },
+ "d69579b9-d9d0-4a09-ab95-213f1f979ecc": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s77716fe53/status"
+ },
+ "25de583d-8165-4a5f-8ba5-39861a77f943": {
+  "t": "icy",
+  "url": "https://vega.streamerr.co:8730/radio.mp3"
+ },
+ "e12e5d32-4a05-4a14-8f46-2b1476c9eb06": {
+  "t": "icecast",
+  "url": "https://s88.radiolize.com:8040/status-json.xsl#/radio.mp3"
+ },
+ "93641447-cd25-435f-bb2e-3c7072336d0d": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/sa70b464db/status"
+ },
+ "e4b272d4-de36-403b-845b-0cd416de0f84": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=XHJT&numberToFetch=1&eventType=track"
+ },
+ "84ec1d59-348c-4fc2-b4f3-e851cad7a27d": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a89962"
+ },
+ "d3730653-a412-4935-a74c-382279d114ca": {
+  "t": "icecast",
+  "url": "https://sh1.radioonlinehd.com:8056/status-json.xsl#/stream"
+ },
+ "ef56662a-3693-424a-9a26-420f379e688c": {
+  "t": "azura",
+  "url": "https://radio.maistrosmusic.gr/api/nowplaying/maistros_radio"
+ },
+ "dc8c5a9f-8765-4ad3-bb83-f3c52d91b9d8": {
+  "t": "icy",
+  "url": "https://hts02.brascast.com:9758/live"
+ },
+ "becac46e-edad-44a8-9bf2-bac91a2259f9": {
+  "t": "azura",
+  "url": "https://radio.nisville.com/api/nowplaying/live"
+ },
+ "dc47a868-4b77-4045-99b1-74d0424df7f0": {
+  "t": "icy",
+  "url": "https://radio.yoemito.net:8110/stream"
+ },
+ "aea07db5-73c4-4e29-a903-3c239b29a169": {
+  "t": "icy",
+  "url": "https://stream.radiolatinamerika.no/latam_hq"
+ },
+ "001e2022-8d87-49ec-9d52-ff60b2b56478": {
+  "t": "icy",
+  "url": "https://komodo.out.airtime.pro/komodo_a"
+ },
+ "000530f4-a8ef-41c1-8a64-62e1add7aa44": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/185_medium.aac"
+ },
+ "8c15014f-d052-4837-8e21-07dc9d27a9e8": {
+  "t": "icy",
+  "url": "https://sechin.grupocentroserver.com/radio/8060/radio.mp3"
+ },
+ "78965442-a371-4dd6-83ed-ca6836be9605": {
+  "t": "icy",
+  "url": "https://sonicpanel.1000hosting.com/8160/stream"
+ },
+ "510d8a58-3270-4aa6-b996-57436cc507ba": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/303_high.aac"
+ },
+ "e3087b4d-499f-486b-93c4-1acdf1916934": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/sf48c236db/status"
+ },
+ "7f2b247b-247b-42d6-b3da-8c35d3dcddb9": {
+  "t": "icy",
+  "url": "https://s6.citrus3.com/stream/radiokibut"
+ },
+ "ef43e14b-b8b6-41ac-8c64-a1fd08409783": {
+  "t": "shoutcast",
+  "url": "https://hospita1.radioca.st/stats?sid=1&json=1"
+ },
+ "c37b12cf-4c70-4f35-9e6f-5a486fd0842f": {
+  "t": "icy",
+  "url": "https://audio-edge-3mayu.fra.h.radiomast.io/d2670c04-6508-4030-868e-8761e48e398d"
+ },
+ "cbbc409c-bff4-4f59-a07a-5b690cb8ebc8": {
+  "t": "icecast",
+  "url": "https://guri.tepuyserver.net:7098/status-json.xsl#/stream"
+ },
+ "35b575a7-8726-4587-96b7-7e0c791f421b": {
+  "t": "icecast",
+  "url": "https://icecast.lokaleomroepzeewolde.nl:8443/status-json.xsl#/high"
+ },
+ "6b4c2748-07ee-11e8-ae97-52543be04c81": {
+  "t": "icy",
+  "url": "https://radio80k.out.airtime.pro:8000/radio80k_a"
+ },
+ "66c6c6e1-6fdd-4a98-a1a3-c5db89c044fb": {
+  "t": "icecast",
+  "url": "https://media.skyradio.gr:9920/status-json.xsl#/stream"
+ },
+ "275e8b45-4df3-49c3-9e2a-bb965579acb5": {
+  "t": "azura",
+  "url": "https://az-de-01.worldradiobeat.com/api/nowplaying/originalfastradio"
+ },
+ "f5bb8e71-3333-4468-9cab-70389a9cf45b": {
+  "t": "icy",
+  "url": "https://8040.brasilstream.com.br/stream"
+ },
+ "b2ff4dd2-837a-4f4e-a2dc-ded03581a0db": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=MIX_CALI&numberToFetch=1&eventType=track"
+ },
+ "7fd6f545-eb50-4cbf-8485-2d6f965786e5": {
+  "t": "icy",
+  "url": "https://raadio.aieon.ee/radio.mp3"
+ },
+ "2ea6e78d-5e89-4521-bf9a-54213de26484": {
+  "t": "icecast",
+  "url": "https://streamingecuador.net:8014/status-json.xsl#/forever"
+ },
+ "5e9025b6-4173-4e79-8be2-621ee39f7ce2": {
+  "t": "icecast",
+  "url": "https://s01.diazol.hu:9102/status-json.xsl#/live.mp3"
+ },
+ "e237b7c7-6e8d-4591-9e7e-3e0453ce1371": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/play/track/current"
+ },
+ "c0c35a84-b5f4-4783-b27e-ab348c3f7e42": {
+  "t": "azura",
+  "url": "https://icecast.live/api/nowplaying/kolhakfar"
+ },
+ "73a6f6f6-871e-4d27-97ec-92ec2793f093": {
+  "t": "icecast",
+  "url": "https://streaming.shoutcast.com/status-json.xsl#/the-platformlive"
+ },
+ "ef7e6372-87d6-426e-bced-e2fa92401666": {
+  "t": "icecast",
+  "url": "https://asculta.radiorfi.ro/status-json.xsl#/live.mp3"
+ },
+ "4c1d5b20-13a2-4dd2-b31d-6238dad232b0": {
+  "t": "icy",
+  "url": "https://stream.impnlee.com/xfmnaga"
+ },
+ "a80155a9-b07e-4989-9c56-274f6db16011": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=LIGHTFMAAC&numberToFetch=1&eventType=track"
+ },
+ "bc227e1a-68d7-49f8-b751-38f6faa8896a": {
+  "t": "icy",
+  "url": "https://radio.braquage.fun/listen/radio_braquage/stream"
+ },
+ "71d6c1c8-ac79-45ca-babd-7ce8897e6c50": {
+  "t": "shoutcast",
+  "url": "https://mars.streamerr.co:7094/stats?sid=1&json=1"
+ },
+ "adfd10cf-ec13-482e-98c7-ba32a8b33879": {
+  "t": "icy",
+  "url": "https://s2.citrus3.com:2000/stream/barlatinaradio"
+ },
+ "86e95528-501a-4699-8f24-9f975edaa2af": {
+  "t": "azura",
+  "url": "https://radio.mierp.uk/api/nowplaying/sur_de_jalisco_y_colima"
+ },
+ "7eda14d6-f31e-4b32-b0ac-abafd2bc4d2d": {
+  "t": "icecast",
+  "url": "https://fast.citrus3.com:8302/status-json.xsl#/stream"
+ },
+ "5c56c713-0a21-4906-8166-53c7001c0afd": {
+  "t": "azura",
+  "url": "https://live.smartradio.city/api/nowplaying/city"
+ },
+ "b4983068-04aa-49ad-8c8f-e78ff4cf7a68": {
+  "t": "icy",
+  "url": "https://media2.streambrothers.com/stream/8202"
+ },
+ "0df8c8e2-3534-450e-b49f-57b0df4da67f": {
+  "t": "shoutcast",
+  "url": "https://masservidor.net:7176/stats?sid=1&json=1"
+ },
+ "1adf99ff-0e13-4277-995c-4911e73eb50f": {
+  "t": "icy",
+  "url": "https://ais-sa1.streamon.fm/7100_128k.aac"
+ },
+ "d53fe71a-30a9-49bd-99bb-688bce2dd16d": {
+  "t": "icecast",
+  "url": "https://rooster101-hurleysmedia.radioca.st/status-json.xsl#/stream"
+ },
+ "213dadb5-ebb4-4e5c-bf7d-0cdc2ce247c3": {
+  "t": "icecast",
+  "url": "https://ecmanager2.pro-fhi.net:1535/status-json.xsl#/stream"
+ },
+ "cdd65fdd-3a21-481f-a20e-d20b0f58f625": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s4d14b9fcc/status"
+ },
+ "899374d2-d08d-4ea0-aefb-37cff8ef3960": {
+  "t": "azura",
+  "url": "https://artemis.streamerr.co/api/nowplaying/hitsradioestonia"
+ },
+ "50ab0fd5-bd39-4561-89c0-797de8001a16": {
+  "t": "icy",
+  "url": "https://stream10.xdevel.com/audio14s976748-2279/stream/icecast.audio"
+ },
+ "f4a2b852-953d-4417-a876-d2ca45503c76": {
+  "t": "icy",
+  "url": "https://server8.emitironline.com:18176/stream"
+ },
+ "6c9ab68e-edd4-43f6-9ac1-a6f41826a4b7": {
+  "t": "shoutcast",
+  "url": "https://24deagosto-zikoxweb.radioca.st/stats?sid=1&json=1"
+ },
+ "d5fa5c9e-dac4-4c21-8fd6-fe82cf3b8e26": {
+  "t": "icy",
+  "url": "https://streaming.county.fm:8000/radio.acc"
+ },
+ "e0fa0852-d64f-4470-a258-e16a9a2db374": {
+  "t": "azura",
+  "url": "https://a8.asurahosting.com/api/nowplaying/bex_beat_radio"
+ },
+ "5f813e14-69f6-4d29-8a87-ff6096ddf90c": {
+  "t": "icecast",
+  "url": "https://streamhls.radiodzwiek.slask.pl/status-json.xsl#/dzwiek-mp3"
+ },
+ "aa9221db-595b-46de-bd92-edbce10e810d": {
+  "t": "azura",
+  "url": "https://radio.secretoffuture.com/api/nowplaying/vof_sounds_fm"
+ },
+ "64eb20e1-17b4-46b7-9276-a587c1cb7594": {
+  "t": "icecast",
+  "url": "https://stream.radio102.no/status-json.xsl#/radio102_hq"
+ },
+ "75fff583-a62a-42ed-bb79-0a35a4976da0": {
+  "t": "azura",
+  "url": "https://maxradio.azuracast.com.es/api/nowplaying/radio_maxima"
+ },
+ "fc1ed7c2-61cc-446c-9dbb-89f0080b80a4": {
+  "t": "icecast",
+  "url": "https://stream.stajerskival.si:8443/status-json.xsl#/live"
+ },
+ "4bd56283-27d1-4940-a307-bf63fb9e7e41": {
+  "t": "icy",
+  "url": "https://edge.iono.fm/xice/192_medium.aac"
+ },
+ "214d344a-1ac9-4478-946a-aa781dbb1c35": {
+  "t": "icy",
+  "url": "https://stream.szunetrad.io/listen/szunetradio/stream_sq.mp3"
+ },
+ "1bffb3da-6f8f-455e-8c53-c9df02309f67": {
+  "t": "azura",
+  "url": "https://stream.conexionpositivaradio.com/api/nowplaying/conexion_positiva"
+ },
+ "484be130-ca5d-4375-9c44-5866f34b6230": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/304243/stream/350998"
+ },
+ "b1939f76-1417-4058-8657-403e6fcf45ea": {
+  "t": "icy",
+  "url": "https://my2.radiolize.com/radio/8100/radio.mp3"
+ },
+ "705579c1-3e2e-4d1e-aa30-50159faf8a2e": {
+  "t": "azura",
+  "url": "https://a9.asurahosting.com/api/nowplaying/radio_khartia"
+ },
+ "70f5dc1e-75a7-428e-b791-92557bf12164": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a30329"
+ },
+ "d0591aac-4cda-4fc5-89db-735d330a41d9": {
+  "t": "icecast",
+  "url": "https://aggieradio.creek.stream/status-json.xsl#/stream"
+ },
+ "caa00a3a-891e-4b3a-80ed-e990f80afa0c": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/scaab7719a/status"
+ },
+ "a2785419-14fb-4a85-ab1d-74f3a683fe4a": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/play/track/current"
+ },
+ "44bbf65f-e461-4cf7-af03-dc835ddb1710": {
+  "t": "icy",
+  "url": "https://stream4.hippynet.co.uk/stream/brooklandsradio"
+ },
+ "bcccb1a1-1ed4-4457-827f-90622a6fb1c3": {
+  "t": "icecast",
+  "url": "https://ona92fm.es/status-json.xsl#/radio"
+ },
+ "996a5b67-4e46-42db-a4f9-add098042d01": {
+  "t": "azura",
+  "url": "https://hosting.radioenlinea.org/api/nowplaying/mlo_radio"
+ },
+ "96f579cd-f127-4c8b-b388-bf2e11e041da": {
+  "t": "shoutcast",
+  "url": "https://sp0.redeaudio.com:10975/stats?sid=1&json=1"
+ },
+ "93b8955d-1171-428f-83a3-3fd2851fd842": {
+  "t": "azura",
+  "url": "https://a9.asurahosting.com/api/nowplaying/transition_radio"
+ },
+ "77bd99ff-3de0-4c8b-9b1a-cf342614f520": {
+  "t": "icy",
+  "url": "https://radiovm1.fluidstream.eu/radiovm1_a2.mp3"
+ },
+ "4b8833e9-a4d2-4458-9b7d-826bec0980be": {
+  "t": "icecast",
+  "url": "https://fra-pioneer01.dedicateware.com:1465/status-json.xsl#/stream"
+ },
+ "36dd154d-57bb-474f-82e4-4a6ce069e687": {
+  "t": "azura",
+  "url": "https://radio.bravecode.net/api/nowplaying/voriafm"
+ },
+ "f363dba1-817c-4e8e-8ac4-3f3de11ae374": {
+  "t": "icecast",
+  "url": "https://online.z-polus.info/status-json.xsl#/mobile"
+ },
+ "c7c4f095-2a79-4171-aed7-d9fa7a1b0d50": {
+  "t": "icy",
+  "url": "https://bob177.out.airtime.pro/bob177_a"
+ },
+ "7e6bff1d-cc35-45bd-ba86-0c3d81896921": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=OLP_PEREIRA&numberToFetch=1&eventType=track"
+ },
+ "8e5625fd-b4ec-4e11-a68a-5fa6fd8dd19b": {
+  "t": "azura",
+  "url": "https://vm65162.streamerr.co/api/nowplaying/radiosaranghae"
+ },
+ "46e6c158-0a8f-459a-8416-ec97e3c49d02": {
+  "t": "azura",
+  "url": "https://a3.asurahosting.com/api/nowplaying/radio_garuda_suriname"
+ },
+ "3f1e293e-41f5-4c8f-bde3-457d192cea30": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/sc5bdee4a4/status"
+ },
+ "4a0ada25-20e1-4754-ae2f-e805e69549e8": {
+  "t": "azura",
+  "url": "https://vm65162.streamerr.co/api/nowplaying/ultracol_"
+ },
+ "7ed6daa3-f839-4729-b8ca-9ea3aba42ef0": {
+  "t": "icy",
+  "url": "https://media-ssl.musicradio.com/RivieraRadioMP3"
+ },
+ "dc6d7b62-7712-4f3a-bd6e-2051434c4d6f": {
+  "t": "icy",
+  "url": "https://radiomonaco.ice.infomaniak.ch/radiomonaco-128.mp3"
+ },
+ "a6370b08-0cd4-4a13-9936-e7e6fb06898c": {
+  "t": "azura",
+  "url": "https://stream.radioparkies.com/api/nowplaying/parkies"
+ },
+ "9382fe1e-dfc8-4736-aa64-ce52b087e12e": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a82714"
+ },
+ "f27af422-8ec6-48eb-aa62-f73a1d629eb3": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a24346"
+ },
+ "1a5bf21a-e67a-44ee-82ea-b9ac2376ef2b": {
+  "t": "icy",
+  "url": "https://uksoutha.streaming.broadcast.radio/thecatcloud?1769875744264="
+ },
+ "0df2b943-49bb-4843-9f07-c73f0fa30e50": {
+  "t": "icy",
+  "url": "https://ods-rock.ice.infomaniak.ch/ods-rock.mp3"
+ },
+ "ad43b48e-4ba6-455d-8146-282823fc0142": {
+  "t": "icy",
+  "url": "https://live.aftech.ro/radio/8010/radio.mp3"
+ },
+ "db54091f-44f3-42dd-b492-8cc83451c996": {
+  "t": "icy",
+  "url": "https://stream2.radiotransilvania.ro/Zalau"
+ },
+ "c9dd280a-f680-4bd0-aeed-20d89a378d17": {
+  "t": "icy",
+  "url": "https://stream10.xdevel.com/audio0s977742-2209/stream/icecast.audio"
+ },
+ "28406d8e-711e-4495-868e-17f68a62b1d3": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s4aaec47cd/status"
+ },
+ "cfbf5d28-34a7-468f-b6f4-2c73f83867f9": {
+  "t": "icecast",
+  "url": "https://radio.brecilia.com/status-json.xsl#/live.mp3"
+ },
+ "1e255d42-ef19-4060-aaa5-a0f2f0c2a2d7": {
+  "t": "radioking",
+  "url": "https://api.radioking.io/widget/radio/radio-rocher/track/current"
+ },
+ "e67315b3-c82d-4bf4-b158-fa9022d7743a": {
+  "t": "azura",
+  "url": "https://stream.perspektiveausland.app/api/nowplaying/fumba_town_radio"
+ },
+ "41084b4e-ec96-4a68-bc4f-4e1214deabed": {
+  "t": "shoutcast",
+  "url": "https://masservidor.net:7180/stats?sid=1&json=1"
+ },
+ "703bc723-0209-4b55-80aa-4db99c98fe22": {
+  "t": "icecast",
+  "url": "https://geshou.s02.radio-tochka.com:5005/status-json.xsl#/stream"
+ },
+ "4a1c7503-b670-4e20-ae86-2e0db9ab8b0b": {
+  "t": "icecast",
+  "url": "https://complex.in.ua/status-json.xsl#/Yavir"
+ },
+ "a4289fab-f9dd-4fa5-80d6-f196d708b0a9": {
+  "t": "shoutcast",
+  "url": "https://radio123-gecko.radioca.st/stats?sid=1&json=1"
+ },
+ "3df1506c-ce3b-4a93-be37-88a54d141705": {
+  "t": "icy",
+  "url": "https://radio.molnarkft.hu/rabakozradio"
+ },
+ "2ae7474d-ee79-49c3-8281-9622cf404995": {
+  "t": "azura",
+  "url": "https://vm65162.streamerr.co/api/nowplaying/radioyaadein"
+ },
+ "cc71aeb0-fe7e-458c-aa5e-c58ff9158b7a": {
+  "t": "icy",
+  "url": "https://c18.radioboss.fm:8529/stream"
+ },
+ "ae3dcdb6-0770-447d-bbb1-2e2c224aa1ff": {
+  "t": "icy",
+  "url": "https://stream4.vestaradio.com/RadioUnivers"
+ },
+ "69b90092-2a26-4ed3-acf3-2ca6b142be26": {
+  "t": "icecast",
+  "url": "https://radio.ericade.net/status-json.xsl#/sc/stream/2/"
+ },
+ "1b4b461f-b90c-496b-8677-24ddd9aa4f9e": {
+  "t": "azura",
+  "url": "https://radiobot.radioslibres.info/api/nowplaying/radio_almaina"
+ },
+ "8976f995-ea6d-4dce-b695-5ac611f1c45a": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s1226d636a/status"
+ },
+ "f27ad1be-1fc9-4e60-9064-ad4c6ca6348d": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a01413"
+ },
+ "bcc48b8c-a1e7-4f42-ac6c-aedf03c15760": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a00893"
+ },
+ "657a496b-312d-4cca-a541-28fc92c07f95": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a48254"
+ },
+ "2d988799-6b98-471b-ae3d-8a4ca0dbe168": {
+  "t": "icy",
+  "url": "https://stream3.rcast.net/71613"
+ },
+ "c9a9a5cb-fa53-449d-a00b-16165a67544a": {
+  "t": "icecast",
+  "url": "https://kcmu.broadcasttool.stream/status-json.xsl#/play"
+ },
+ "e158255a-e32e-400b-894b-11e59df94000": {
+  "t": "azura",
+  "url": "https://azura-3892.az-streamingserver.com/api/nowplaying/vybz_up_and_up_radio"
+ },
+ "acaa47f6-959d-46a1-a4d4-aa68696e3e73": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s9ccc1e3bd/status"
+ },
+ "ef6a7f1e-ac16-482f-b88d-1ff75363ab18": {
+  "t": "icy",
+  "url": "https://az03.streaminghd.net.ar/8078/stream"
+ },
+ "51b081ca-c2d6-402e-bc23-a54b8f616e20": {
+  "t": "icecast",
+  "url": "https://streaming.switchfm.com.au:8000/status-json.xsl#/SweetFM"
+ },
+ "4349863c-f45c-4ac6-a1d3-78a3f25457a0": {
+  "t": "icy",
+  "url": "https://axentedeteo.ddns.net/radio/8000/radio.mp3"
+ },
+ "f9268d2d-16c7-4613-90bf-01e86c906834": {
+  "t": "azura",
+  "url": "https://olesnica.beatcity.pl/api/nowplaying/radio"
+ },
+ "41b2174d-c79d-40aa-9db8-eb17066f7e82": {
+  "t": "icy",
+  "url": "https://stream2.radiotransilvania.ro/Medias"
+ },
+ "fb2d2d97-d9a0-456f-8a44-982fc0fa3a55": {
+  "t": "azura",
+  "url": "https://lta-radio.ideasdevops.com/api/nowplaying/lta"
+ },
+ "ee24029a-cb9c-454f-936a-ec69969b51ee": {
+  "t": "icy",
+  "url": "https://c16.radioboss.fm:8398/stream"
+ },
+ "e1b6081d-eefc-4683-bde5-6dbe356028be": {
+  "t": "icecast",
+  "url": "https://reynosonika.online:8020/status-json.xsl#/radio.mp3"
+ },
+ "344a1b0b-b751-42b8-af4d-cd8e76e35c1a": {
+  "t": "icecast",
+  "url": "https://a6.asurahosting.com:7680/status-json.xsl#/radio.mp3"
+ },
+ "654b4587-c4d5-44cb-a7bb-86120d6debbf": {
+  "t": "azura",
+  "url": "https://stream.radiometeor.si/api/nowplaying/meteor"
+ },
+ "605f6497-7938-4da5-acdd-d2477f2256af": {
+  "t": "icy",
+  "url": "https://radio.kenshiroshuko.com/listen/france-kyushu/radio.mp3"
+ },
+ "a0a4e88b-2cb4-48d6-b3cf-cc5887aa0f0b": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a74298"
+ },
+ "3efdd9b1-a63f-4c8b-807e-74cf17a374d0": {
+  "t": "icy",
+  "url": "https://kixp-3d2b3e7e.radiocult.fm/stream"
+ },
+ "0e189a61-c128-4e9e-926f-6d2222183102": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/sf0581b682/status"
+ },
+ "12c25025-f962-48dc-b7af-714a3853a98b": {
+  "t": "icecast",
+  "url": "https://complex.in.ua/status-json.xsl#/zhudachiv"
+ },
+ "9c51b488-eab3-4cbe-b26f-c6256b7bd695": {
+  "t": "azura",
+  "url": "https://cast.up-station.com/api/nowplaying/up-station"
+ },
+ "2b6ff6bc-753e-4d92-a05d-3b5080f625d1": {
+  "t": "icy",
+  "url": "https://online.sputnik107.ru/sputnik107?v=1715804319955"
+ },
+ "866bbebe-56e1-4db9-9299-6e477e6f1754": {
+  "t": "icy",
+  "url": "https://hermitage.hostingradio.ru/hermitage128.mp3"
+ },
+ "a076db99-edf0-45fb-b325-1ad9e064f278": {
+  "t": "azura",
+  "url": "https://stream.newageradio.gr/api/nowplaying/hq"
+ },
+ "c29e0d15-ca39-447a-ae90-cb169712dfba": {
+  "t": "icy",
+  "url": "https://edge19.live-sm.absolutradio.de/absolut-relax/stream/aacp"
+ },
+ "02279184-b44e-47db-857d-06bd4c53a6ae": {
+  "t": "icecast",
+  "url": "https://ambientartsound.skydesignltd.com:8000/status-json.xsl#/radio.mp3"
+ },
+ "737c84ae-4529-40cc-970c-bcd1ec561068": {
+  "t": "azura",
+  "url": "https://public.isekoi-radio.com/api/nowplaying/ambient"
+ },
+ "fea0fb4b-cba0-419d-b1c2-a128bfa210a6": {
+  "t": "icy",
+  "url": "https://www.hodlharmony.com/radio/meditation.mp3"
+ },
+ "7da6eca0-6561-49ea-bc60-4a85e9fd1296": {
+  "t": "icy",
+  "url": "https://media-ssl.musicradio.com/RivieraRelaxMP3"
+ },
+ "b7126702-9470-4eb5-99a5-11b8d00abf15": {
+  "t": "icecast",
+  "url": "https://ec6.yesstreaming.net:3615/status-json.xsl#/stream"
+ },
+ "15f7772e-efc9-4655-9d2b-55914a69e7ed": {
+  "t": "icy",
+  "url": "https://nl4.mystreaming.net/uber/calmsmooth/icecast.audio"
+ },
+ "e4cf1428-a5fa-459f-b84d-be5b1ccf2d63": {
+  "t": "icy",
+  "url": "https://malaimare.eu/listen/aria_ambient_radio/radio.mp3"
+ },
+ "0ce03dd5-747b-4afe-ae0f-f9456b17d9be": {
+  "t": "icy",
+  "url": "https://s2.we4stream.com/listen/loca_chill_out/live"
+ },
+ "d7a0a800-b461-44f0-a444-058e10f27e7c": {
+  "t": "azura",
+  "url": "https://az1.mediacp.eu/api/nowplaying/radiodimensionerelax"
+ },
+ "4fb07744-2b1e-4a0c-88fd-073684b4cd71": {
+  "t": "azura",
+  "url": "https://stream.it4radio.com/api/nowplaying/spa105"
+ },
+ "a5ebab51-dadf-41bc-8068-770aaa46db10": {
+  "t": "icecast",
+  "url": "https://player.streamhosting.ch/status-json.xsl#/lounge64.aac"
+ },
+ "b9b3b1a7-68f8-4daa-922d-229e723a1113": {
+  "t": "azura",
+  "url": "https://audio.social3.hr/api/nowplaying/antena_love"
+ },
+ "31466e7d-87aa-4d84-a49c-74a4095d07d0": {
+  "t": "icy",
+  "url": "https://ais-sa2.cdnstream1.com/2210_128.mp3"
+ },
+ "38811956-0e66-4659-9aeb-ec57af5f4b2c": {
+  "t": "icy",
+  "url": "https://c15.radioboss.fm:8152/stream"
+ },
+ "bca4ba45-2a49-4d08-90b2-6b2dccaa845b": {
+  "t": "icy",
+  "url": "https://voiceofitaly.stream.laut.fm/voiceofitaly"
+ },
+ "01af51fb-0570-4ea2-9dd9-bb3a5ad7d1bc": {
+  "t": "icy",
+  "url": "https://nl4.mystreaming.net/er/bread/icecast.audio"
+ },
+ "c05c144d-85e1-40df-be63-8f76f6ba3616": {
+  "t": "icy",
+  "url": "https://listen.radioking.com/radio/421816/stream/475126"
+ },
+ "a312aef2-2231-4f85-850f-d2e4fdeeb7f5": {
+  "t": "icecast",
+  "url": "https://stream.mmgmoldova.md:8443/status-json.xsl#/lovefm"
+ },
+ "b4b6aaa3-c2ad-4c6c-864c-6cee9704d415": {
+  "t": "laut",
+  "url": "https://api.laut.fm/station/only-romantic-radio/current_song"
+ },
+ "a14c1c19-6722-495a-b57e-5c825277d19a": {
+  "t": "icecast",
+  "url": "https://ec6.yesstreaming.net:4365/status-json.xsl#/stream"
+ },
+ "040fa36f-0ddf-4a56-95eb-73af08bd509c": {
+  "t": "azura",
+  "url": "https://stream.newageradio.gr/api/nowplaying/classical"
+ },
+ "8aff55cb-c54c-4f12-8581-9d1b2a9432d4": {
+  "t": "icy",
+  "url": "https://lyttradio.no/live.mp3"
+ },
+ "77257628-c51f-43ca-94b4-52f4ac0296db": {
+  "t": "icecast",
+  "url": "https://stream.rthits.no/status-json.xsl#/rthits192"
+ },
+ "55031be4-02fe-4914-88cb-81e5a1ee7786": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/se776fab22/status"
+ },
+ "1c0271b4-bdae-4cc0-8a67-29a5196d86bd": {
+  "t": "azura",
+  "url": "https://stream.cfyt.ca/api/nowplaying/stream"
+ },
+ "56963e07-ab34-4a52-9149-b4a6ee37fbe3": {
+  "t": "icy",
+  "url": "https://stream.darhanradio.com/live"
+ },
+ "01d60203-d360-4695-9496-97ee1300aead": {
+  "t": "icy",
+  "url": "https://cdn.radioplayer.kg:8443/obondoru64"
+ },
+ "b7360bff-4ce0-4d37-b173-72369a707d45": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=XHSROFM&numberToFetch=1&eventType=track"
+ },
+ "970e27a1-ca89-4e76-9343-96de20702a89": {
+  "t": "icy",
+  "url": "https://radio12.shoutcast.net.au:2020/stream/2MBS-ICE"
+ },
+ "93b7ad6f-abdc-4a24-a947-f87dec018269": {
+  "t": "azura",
+  "url": "https://radio.dripfeed.net/api/nowplaying/radiolantau"
+ },
+ "b6bbe537-fa30-4269-b4aa-f09d3fd58444": {
+  "t": "icy",
+  "url": "https://bimradio.hostingradio.ru/bimradio128.mp3"
+ },
+ "71f7e107-499c-4002-b47e-3b749c308144": {
+  "t": "icy",
+  "url": "https://online.rockarsenal.ru/rockarsenal_aacplus"
+ },
+ "d39ab442-6c34-4097-afd0-e298ac21e50c": {
+  "t": "icy",
+  "url": "https://streaming.nrjaudio.fm/oua8a3w2dqao?origine=playernostalgie&aw_0_req.userConsentV2=&aw_0_1st.station="
+ },
+ "ecfd9b84-8d6d-4d67-908b-6ec836cafb02": {
+  "t": "icy",
+  "url": "https://streaming.nrjaudio.fm/ou5k6tirv93h"
+ },
+ "31044e47-bc49-47d4-9b17-5262a88cb113": {
+  "t": "icy",
+  "url": "https://cafe-roma-lounge.stream.laut.fm/cafe-roma-lounge"
+ },
+ "e723f7f8-0db1-4bc5-a64c-64d8377f9f9a": {
+  "t": "icecast",
+  "url": "https://orf-live.ors-shoutcast.at/status-json.xsl#/oe3-q2a"
+ },
+ "f9e99aae-d4cc-47e3-ac1a-cecc842343a1": {
+  "t": "icy",
+  "url": "https://streaming.nrjaudio.fm/ouvfydoarp52"
+ },
+ "3a1acfc6-9002-427f-8532-aa10612cbc87": {
+  "t": "shoutcast",
+  "url": "https://live.radyositesihazir.com:10997/stats?sid=1&json=1"
+ },
+ "4f48dc0f-2fe0-4350-8c88-bdf2ebcb2d18": {
+  "t": "icy",
+  "url": "https://c14.radioboss.fm:8369/stream"
+ },
+ "4433ce8a-e642-4e2a-91ba-0cd9f4666949": {
+  "t": "icy",
+  "url": "https://strmreg.1.fm/bombaybeats_mobile_mp3"
+ },
+ "29d7cb02-09b2-4f60-b385-e620bda2497e": {
+  "t": "icecast",
+  "url": "https://radio.gowayaband.com/status-json.xsl#/live.mp3"
+ },
+ "87de9acd-570e-4e52-9896-2ef9722f3aec": {
+  "t": "icy",
+  "url": "https://radio.radiosotak.com/sotak_128"
+ },
+ "feddd190-e5ff-4a0a-93c2-90068dd04608": {
+  "t": "azura",
+  "url": "https://work.radiowayak.org/api/nowplaying/live"
+ },
+ "4e98fd49-4a3b-4b9a-b9ad-ec28914a3951": {
+  "t": "icecast",
+  "url": "https://radio.nessradio.net:8212/status-json.xsl#/nessradio-hd"
+ },
+ "3c7211bd-8bf4-4c58-a241-496125597c07": {
+  "t": "icy",
+  "url": "https://streaming.live365.com/a62613"
+ },
+ "a52d77f4-3f81-4c34-a987-c3459fa0f793": {
+  "t": "azura",
+  "url": "https://streaming.thevolumecontrol.com/api/nowplaying/nyc_212_fm"
+ },
+ "af02f80e-dc61-4de4-acb8-908aad9b9d99": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=SAM07AAC094&numberToFetch=1&eventType=track"
+ },
+ "2d0403e9-2d8f-4a6a-8a55-0720bb80bfb8": {
+  "t": "icecast",
+  "url": "https://kathy.torontocast.com:2695/status-json.xsl#/stream"
+ },
+ "b449c3c0-db5f-4f01-a81e-3bc1c769e188": {
+  "t": "azura",
+  "url": "https://r.bgp.rodeo/api/nowplaying/west_coast"
+ },
+ "0d8544fd-3bc4-4771-a473-1dbdc8331e2b": {
+  "t": "radioco",
+  "url": "https://public.radio.co/stations/s9d87b5894/status"
+ },
+ "d95ad5e2-417c-4969-a533-c2d9c696d58c": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=XEJP_AM&numberToFetch=1&eventType=track"
+ },
+ "9c62a188-6155-486c-adb9-6b1744b32cc0": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=ACIR22_S01&numberToFetch=1&eventType=track"
+ },
+ "a72034fb-0bf5-4411-87c6-1573d968b05a": {
+  "t": "triton",
+  "url": "https://np.tritondigital.com/public/nowplaying?mountName=ACIR13_S01&numberToFetch=1&eventType=track"
+ }
+}
