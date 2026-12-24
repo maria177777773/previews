@@ -9,10 +9,10 @@
 <meta name="description" content="Тысяча радиостанций со всей планеты в прямом эфире. Выберите точку на планете и слушайте.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305070d'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%234d7fb8'/%3E%3Ccircle cx='19' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="dannye/stancii.json?1798087801" as="fetch" crossorigin fetchpriority="low">
-<link rel="stylesheet" href="style.css?1798087801">
+<link rel="preload" href="dannye/stancii.json?1798090752" as="fetch" crossorigin fetchpriority="low">
+<link rel="stylesheet" href="style.css?1798090752">
 </head>
-<body class="vhod pred" data-v="1798087801" data-l="304949">
+<body class="vhod pred" data-v="1798090752" data-l="304949">
 <i id="iskra" aria-hidden="true"></i>
 <div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
   <canvas id="zemlya" aria-hidden="true"></canvas>
@@ -22,12 +22,13 @@
 <div id="metka" aria-hidden="true" hidden></div>
 
 <header>
-  <p class="logo">Слышно Землю</p>
+  <button type="button" class="logo" data-o aria-label="Слышно Землю, о проекте">Слышно Землю<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.1"/></svg></button>
   <p id="mod" hidden><span id="modT"></span><button type="button" id="modO" hidden>Открытка</button><button type="button" id="modX">Выйти</button></p>
   <p id="ruk" hidden><video id="rukV" muted playsinline disablepictureinpicture aria-hidden="true" tabindex="-1"></video><span id="rukT" role="status"></span><button type="button" id="rukX">Выключить</button></p>
   <nav aria-label="Главное">
     <button type="button" id="bPoisk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/></svg><span>Найти</span></button>
     <button type="button" id="bMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="m15.500 8.500-2 5-5 2 2-5z"/></svg><span>Куда полетим</span></button>
+    <button type="button" id="bO" data-o><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.1"/></svg><span>О проекте</span></button>
   </nav>
 </header>
 
@@ -56,7 +57,7 @@
   <div class="gF"><img id="gFoto" alt=""></div>
   <div class="gO" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i></div>
   <button id="gNaz" class="kn" type="button">Назад к Земле</button>
-  <div class="gB"><h2 id="gT"></h2><p class="gS"><img id="gFl" alt="" width="28" height="21"><span id="gStr"></span><span id="gVr"></span></p><p id="gFr"></p>
+  <div class="gB"><h2 id="gT"></h2><p class="gS"><img id="gFl" alt="" width="28" height="21"><span id="gStr"></span><span id="gVr"><span id="gVt"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path id="gVz"/></svg><span id="gVs"></span></span></p><p id="gFr"></p>
     <div class="gR"><button id="gPlay" class="kn gl" type="button"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Пауза</span></button><p id="gSt" aria-live="polite"></p></div><p id="gAvt"></p></div>
 </section>
 <div id="poisk" class="okno" role="dialog" aria-modal="true" aria-label="Поиск станции" hidden><div class="list">
@@ -69,9 +70,9 @@
   <div id="mesta">
     <button type="button" data-m="otk" id="mOtk" hidden><b>Открытка путешествия</b><i></i></button>
     <h3 hidden>Какое у вас настроение?</h3><div id="nas"></div>
+    <h3 hidden>Маршруты</h3><div id="mar"></div>
     <h3 id="vrH">Планета в руке</h3><div id="vr"><button type="button" data-m="naklon" aria-pressed="false">Наклонять телефон</button><button type="button" data-m="ruka" aria-pressed="false">Крутить рукой</button></div>
     <p id="vrO">Чтобы крутить рукой, нужна камера. Видео не покидает ваше устройство и нигде не сохраняется. В первый раз загрузится около 12&nbsp;МБ.</p>
-    <h3 hidden>Маршруты</h3><div id="mar"></div>
     <button type="button" data-m="utro"><b>Где сейчас утро</b><i>Станции, у которых от 6 до 9 утра</i></button>
     <button type="button" data-m="noch"><b>Где полночь</b><i>Что играет, когда город засыпает</i></button>
     <button type="button" data-m="krug"><b>Кругосветка</b><i>24 страны подряд на восток, по полминуты</i></button>
@@ -91,7 +92,7 @@
   <div class="oF"><img id="oI" alt="Мария Варламова" width="1200" height="1200" decoding="async"><button type="button" class="kn gl zak-o">Назад к Земле</button></div>
   <div class="oP"><i class="oS" aria-hidden="true"></i><div class="oR">
     <h2>Путешествуйте по&nbsp;миру, вращайте глобус и&nbsp;заряжайтесь атмосферой</h2>
-    <p>Мне захотелось сделать интересный и&nbsp;атмосферный проект. Сейчас границы для нас во&nbsp;многом закрыты, а&nbsp;путешествовать очень хочется. Хотя&nbsp;бы так: повернуть Землю, выбрать далёкий город и&nbsp;услышать, чем он живёт.</p>
+    <p>Представляю вам свой проект. Мне захотелось создать что-то интересное и&nbsp;атмосферное. Сейчас границы для нас во&nbsp;многом закрыты, а&nbsp;путешествовать очень хочется. Хотя&nbsp;бы так: повернуть Землю, выбрать далёкий город и&nbsp;услышать, чем он живёт.</p>
     <p>За&nbsp;каждым огоньком настоящая радиостанция. Нажмите на&nbsp;него, и&nbsp;зазвучит прямой эфир.</p>
     <p class="oN"><b>Мария Варламова</b>разработчик</p>
   </div>
@@ -118,6 +119,6 @@
   setTimeout(window.__zast, Math.max(0, (k ? 1100 : 2900) - performance.now()));
   $('prop').onclick = () => { C.add('srazu'); window.__zast(); }; $('sl').onclick = () => { window.__rano = 1; $('slT').textContent = 'Подключаю'; }; })();
 </script>
-<script src="app.js?1798087801" defer fetchpriority="high"></script>
+<script src="app.js?1798090752" defer fetchpriority="high"></script>
 </body>
 </html>
