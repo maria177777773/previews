@@ -13,9 +13,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="f/c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="g/start.webp" as="image" fetchpriority="high">
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='js'</script>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.className='js'
+for(const s of['pageswap','pagereveal'])addEventListener(s,e=>{const v=e.viewTransition;if(v)for(const k of['ready','finished','updateCallbackDone'])v[k].catch(()=>{})})</script>
 <link rel="stylesheet" href="style.css">
-<noscript><style>#zayavka{--ink:#fff;background:#0b0838;color:#fff}#shapka .kn{background:#fff;color:#0b0838}#shapka{position:absolute}</style></noscript>
+<noscript><style>#shapka .kn{background:#fff;color:#0b0838}#shapka{position:absolute}</style></noscript>
 </head>
 <body data-mesto="nachalo">
 <canvas id="shar" aria-hidden="true"></canvas>
@@ -54,7 +55,7 @@
 <section id="baikal" class="ost" data-m="baikal">
   <div class="kadr">
     <div class="sh"></div>
-    <div class="foto"><div class="sloy led" data-fon="k/led-w.webp"></div><div class="sloy vid"><picture><source media="(max-width:700px)" srcset="k/baikal-s.webp"><img src="k/baikal-w.webp" width="1440" height="900" alt="Прозрачный лёд Байкала с трещинами, за ним снежные горы" loading="lazy" decoding="async"></picture></div></div>
+    <div class="foto"><div class="sloy led" aria-hidden="true" data-fon="k/led-w.webp"></div><div class="sloy vid"><img src="k/baikal-w.webp" width="1440" height="900" alt="Прозрачный лёд Байкала с трещинами, за ним снежные горы" loading="lazy" decoding="async"></div></div>
     <div class="tekst"><p class="chas">Сегодня полдень здесь в <time>07:50</time> по Москве</p><h2>Байкал</h2><p class="lid">Семь дней на зимнем льду: юрты, нерпы и погружение с сертификатом.</p><p class="kns"><a class="kn kn-g" href="../elkina-baikal-2312/" data-tur="baikal">Открыть тур</a></p></div>
   </div>
 </section>
@@ -63,7 +64,7 @@
   <div class="kadr">
     <div class="sh"></div>
     <div class="foto"><div class="sloy vid"><img src="k/afrika-w.webp" width="1920" height="1299" alt="Баобабы на закате, небо отражается в воде" loading="lazy" decoding="async"></div></div>
-    <div class="obl o1" data-fon="k/obl1.webp"></div><div class="obl o2" data-fon="k/obl2.webp"></div>
+    <div class="obl o1" aria-hidden="true" data-fon="k/obl1.webp"></div><div class="obl o2" aria-hidden="true" data-fon="k/obl2.webp"></div>
     <div class="tekst"><p class="chas">Сегодня полдень здесь в <time>12:40</time> по Москве</p><h2>Африка</h2><p class="lid">Двадцать один день: Танзания, Кения, водопад Виктория, Намибия и Мадагаскар.</p><p class="kns"><a class="kn kn-g" href="../elkina-afrika-2312/" data-tur="afrika">Открыть тур</a></p></div>
   </div>
 </section>
@@ -71,7 +72,7 @@
 <section id="viktoriya" class="ost prav" data-m="viktoriya">
   <div class="kadr">
     <div class="sh"></div>
-    <div class="foto"><div class="sloy vid"><picture><source media="(max-width:700px)" srcset="k/vik-s.webp"><img src="k/vik-w.webp" width="1600" height="900" alt="Водопад Виктория, на переднем плане папоротники" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-v="v/vik" aria-hidden="true" tabindex="-1"></video></div></div>
+    <div class="foto"><div class="sloy vid"><picture><source media="(max-width:700px)" srcset="k/vik-m.webp"><img src="k/vik-w.webp" width="1600" height="900" alt="Водопад Виктория, на переднем плане папоротники" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-v="v/vik" aria-hidden="true" tabindex="-1"></video></div></div>
     <div class="tekst"><p class="chas">Сегодня полдень здесь в <time>13:17</time> по Москве</p><h2>Виктория</h2><p class="lid">Водопад шириной 1 708 метров. Вода падает с высоты до 108 метров.</p><p class="kns"><button class="kn kn-g" type="button" data-kino="zimbabwe-day">Смотреть в 4K</button><a class="kn kn-g kn-b" href="../elkina-afrika-2312/" data-tur="afrika">Он есть в туре по Африке</a></p></div>
   </div>
 </section>
@@ -79,8 +80,8 @@
 <section id="rio" class="ost prav" data-m="rio">
   <div class="kadr">
     <div class="sh"></div>
-    <div class="foto"><div class="sloy vid"><picture><source media="(max-width:700px)" srcset="k/rio-s.webp"><img src="k/rio-w.webp" width="1600" height="900" alt="Статуя Христа над Рио-де-Жанейро и заливом" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-v="v/rio" aria-hidden="true" tabindex="-1"></video></div>
-    <div class="sloy vecher"><picture><source media="(max-width:700px)" srcset="k/rio-v-s.webp"><img src="k/rio-v-w.webp" width="1600" height="900" alt="Та же статуя при низком солнце, залив золотой" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-v="v/rio-v" aria-hidden="true" tabindex="-1"></video></div></div>
+    <div class="foto"><div class="sloy vid"><picture><source media="(max-width:700px)" srcset="k/rio-m.webp"><img src="k/rio-w.webp" width="1600" height="900" alt="Статуя Христа над Рио-де-Жанейро и заливом" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-v="v/rio" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="sloy vecher"><picture><source media="(max-width:700px)" srcset="k/rio-v-m.webp"><img src="k/rio-v-w.webp" width="1600" height="900" alt="Та же статуя при низком солнце, залив золотой" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-v="v/rio-v" aria-hidden="true" tabindex="-1"></video></div></div>
     <div class="tekst"><p class="chas">Сегодня полдень здесь в <time>17:53</time> по Москве</p><h2>Рио-де-<br>Жанейро</h2><p class="lid">Христос стоит на горе Корковаду, наверх ходит поезд. Готового тура сюда нет, маршрут собираем по заявке.</p><p class="kns"><button class="kn kn-g" type="button" data-kino="rio-day">Смотреть в 4K</button><button class="kn kn-g kn-b" type="button" id="vecher" aria-pressed="false">Показать вечер</button><a class="kn kn-g kn-b" href="#zayavka" data-vybor="Рио-де-Жанейро">Оставить заявку</a></p></div>
   </div>
 </section>
@@ -89,7 +90,7 @@
   <div class="kadr">
     <div class="sh"></div>
     <div class="foto"><div class="sloy vid"><img src="k/ant-w.webp" width="1536" height="1024" alt="Красное экспедиционное судно среди льдин у ледника" loading="lazy" decoding="async"></div></div>
-    <div class="sneg s1" data-fon="k/sneg.webp"></div><div class="sneg s2" data-fon="k/sneg.webp"></div>
+    <div class="sneg s1" aria-hidden="true" data-fon="k/sneg.webp"></div><div class="sneg s2" aria-hidden="true" data-fon="k/sneg.webp"></div>
     <div class="tekst"><p class="chas">Сегодня полдень здесь в <time>19:16</time> по Москве</p><h2>Антарк&shy;тида</h2><p class="lid">Одиннадцать дней на судне: из Ушуайи к Антарктическому полуострову.</p><p class="kns"><a class="kn kn-g" href="../elkina-antarktida-2312/" data-tur="antarktida">Открыть тур</a></p></div>
   </div>
 </section>
@@ -101,7 +102,7 @@
     <p id="mesyac" aria-hidden="true">Март</p>
     <p id="sovet" class="lid" aria-live="polite">Байкал: прозрачный лёд до середины месяца. Виктория: большая вода. Антарктида: последние рейсы.</p></div>
     <label class="god"><span class="nev">Месяц поездки</span><input id="god" type="range" min="1" max="12" step="1" value="3" aria-valuetext="Март"></label>
-    <div class="bukvy" aria-hidden="true"><span>Янв</span><span>Фев</span><span>Мар</span><span>Апр</span><span>Май</span><span>Июн</span><span>Июл</span><span>Авг</span><span>Сен</span><span>Окт</span><span>Ноя</span><span>Дек</span></div>
+    <div class="bukvy" aria-hidden="true"><span>Я<i>нв</i></span><span>Ф<i>ев</i></span><span>М<i>ар</i></span><span>А<i>пр</i></span><span>М<i>ай</i></span><span>И<i>юн</i></span><span>И<i>юл</i></span><span>А<i>вг</i></span><span>С<i>ен</i></span><span>О<i>кт</i></span><span>Н<i>оя</i></span><span>Д<i>ек</i></span></div>
   </div>
 </section>
 
