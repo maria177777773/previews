@@ -215,3 +215,5 @@
 .bt-pult{gap:10px}.bt-kn{flex:1;width:auto}
 }
 @media(prefers-reduced-motion:reduce){.bt *,.bt *::before,.bt *::after{animation:none!important;transition:none!important}}
+/* сцена со своей тенью рисуется поверх обычных соседей: кнопки поднимаем над ней */
+.bt-pult{position:relative;z-index:1}

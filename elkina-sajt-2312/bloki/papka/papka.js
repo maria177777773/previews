@@ -9,7 +9,7 @@ const F=$('.pap-f'),stol=$('.pap-stol'),papka=$('.pap-papka'),pered=$('.pap-pere
 const RAB=[
  {n:'Сайт',s:'сайт',img:'sajt'},{n:'Плакаты',s:'плакаты',img:'plakaty'},{n:'Бот',s:'бот',img:'bot'},
  {n:'Автоматизация',s:'автоматизация',img:'avtomatizaciya'},{n:'Фирменный стиль',s:'фирменный стиль',img:'stil'},{n:'Приложение',s:'приложение',img:'prilozhenie'},
- {n:'Игра',s:'игра',img:'igra'},{n:'ИИ-инструмент',s:'ИИ-инструмент',img:'ii'},{n:'Пока не знаю',s:'совет'}];
+ {n:'Игра',s:'игра',img:'igra'},{n:'ИИ-сервис',s:'ИИ-сервис',img:'ii'},{n:'Пока не знаю',s:'совет'}];
 const yaz=$('.pap-yaz'),YAZ=yaz.textContent;let yazT=0;
 function yazyk(s,ms){clearTimeout(yazT);if(!yaz.style.minWidth)yaz.style.minWidth=yaz.offsetWidth+'px';yaz.textContent=s||YAZ;if(ms)yazT=setTimeout(()=>yaz.textContent=YAZ,ms);}
 let faza='stol',mx=0,my=0,cx=0,cy=0,id=0,zanyat=false,nomer=0;
