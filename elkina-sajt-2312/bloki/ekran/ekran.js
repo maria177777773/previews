@@ -46,7 +46,7 @@ const chat=(uzel,sc)=>{
     sob.forEach((s,i)=>{if(s.est0)return;const n=s.r.ya!=null?s.a:s.b,x=vyh(otr(tt,n,n+300));uzly[i].style.transform=x<1?`translateY(${(1-x)*14}px)`:'';});
   };kadrChata.period=period;kadrChata.sob=sob;return kadrChata;};
 const SC={
- kp:{imya:'Бот КП',srazu:4,nachalo:1500,repliki:[{ya:'КП на Кулинарный баттл, 100 чел'},{b:'Логистика 20К, ок?'},{ya:'ок'},{b:'Персональная скидка?'},{ya:'Пропустить'},{fajl:'КП Кулинарный баттл.pdf',itog:'ИТОГО: 352 000 руб.',dumaet:1500}]}};
+ kp:{imya:'Бот КП',srazu:4,nachalo:1500,repliki:[{ya:'КП на Формулу 1, 100 чел'},{b:'Логистика 20К, ок?'},{ya:'ок'},{b:'Персональная скидка?'},{ya:'Пропустить'},{fajl:'КП Формула 1.pdf',itog:'ИТОГО: 352 000 руб.',dumaet:1500}]}};
 
 const dpr=()=>Math.min(2,devicePixelRatio||1);
 const img=(f,w,h,c)=>{const i=new Image(w,h);i.decoding='async';i.alt='';i.src=BAZA+f;if(c)i.className=c;return i;};

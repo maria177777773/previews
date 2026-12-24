@@ -2,7 +2,7 @@
 @property --glb-svet{syntax:"<color>";inherits:true;initial-value:#d02b30}
 .glb,.glb *{box-sizing:border-box}
 .glb [hidden]{display:none!important}
-.glb{--glb-fon:#1c0306;--glb-pov:#3b0c10;--glb-svet:#d02b30;--glb-akc:#ffa098;position:relative;isolation:isolate;overflow-x:clip;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center;gap:0 clamp(24px,4vw,64px);min-height:min(100svh,940px);padding:72px max(clamp(20px,4vw,64px),calc((100% - 1392px)/2));font-family:Geologica,"Segoe UI",system-ui,sans-serif;transition:--glb-svet 1.4s}
+.glb{--glb-fon:#1c0306;--glb-pov:#3b0c10;--glb-svet:#d02b30;--glb-akc:#ffa098;position:relative;isolation:isolate;overflow-x:clip;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center;gap:0 clamp(24px,4vw,64px);min-height:min(100svh,940px);padding:72px max(clamp(20px,5vw,72px),calc((100% - 1392px)/2));font-family:Geologica,"Segoe UI",system-ui,sans-serif;transition:--glb-svet 1.4s}
 .glb .glb-t1{position:relative;z-index:1;min-width:0}
 .glb h2{margin:0 0 0 -.04em;color:#fff;font-weight:500;font-size:clamp(68px,8.3vw,132px);line-height:.94;letter-spacing:-.045em;white-space:nowrap}
 .glb .glb-p{margin:24px 0 0;max-width:25em;font-size:20px;line-height:1.45;font-weight:380;color:#fff;text-wrap:pretty}
@@ -24,8 +24,7 @@
 .glb .glb-grom input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,80%),rgba(255,255,255,.28) 0)}
 .glb .glb-grom input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff}
 .glb .glb-grom input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}
-.glb .glb-kn.glb-vse{margin:10px 0 0;background:rgba(255,255,255,.14);color:#fff}
-.glb .glb-kn.glb-vse:hover{background:rgba(255,255,255,.24)}
+.glb .glb-kn.glb-vse{margin:10px 0 0}
 .glb .glb-planeta{position:relative;aspect-ratio:1;width:104%;margin:0 0 0 -4%;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .glb .glb-planeta.glb-t{cursor:grabbing}
 /* широкий свет страны вокруг планеты: гаснет до нуля раньше своего края */
@@ -35,11 +34,11 @@
 .glb .glb-nebo{position:absolute;left:0;top:-180px;width:100%;height:calc(100% + 360px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
 .glb.glb-zhiv .glb-nebo{opacity:1}.glb.glb-zhiv .glb-planeta img{opacity:0;transition:opacity .6s .3s}
 @media(max-width:899px){
- .glb{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:84px 16px 56px}
+ .glb{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:84px 20px 56px}
  .glb .glb-t1{display:contents}
  .glb h2{order:1;position:relative;z-index:1;font-size:min(20.5vw,140px)}
  .glb .glb-p{order:2;margin:16px 0 0;font-size:18px;position:relative;z-index:1}
- .glb .glb-planeta{order:3;width:min(100vw,600px);align-self:center;margin:28px -16px 32px}
+ .glb .glb-planeta{order:3;width:min(100vw,600px);align-self:center;margin:28px -20px 32px}
  .glb .glb-gr{order:4;margin:0;max-width:none;position:relative;z-index:1}
  .glb .glb-kto{gap:16px;min-height:46px}.glb .glb-fl{width:60px;height:44px}
  .glb .glb-str{font-size:40px}.glb .glb-st{font-size:26px}.glb .glb-kn{min-height:60px;font-size:18px}

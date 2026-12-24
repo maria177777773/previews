@@ -11,7 +11,7 @@
 /* крупное место под ролик */
 .bt-rolik{position:relative;margin-top:clamp(28px,3.4vw,52px);aspect-ratio:16/9;border-radius:clamp(26px,2.800vw,44px);overflow:hidden;background:#1a0f6b;box-shadow:0 34px 70px rgba(8,4,60,.45);opacity:.999}
 .bt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.bt-rolik .bt-stop{position:absolute;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#fff;color:#140c56;display:grid;place-items:center}
+.bt-rolik .bt-stop{position:absolute;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;background:#140c56;color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.85);display:grid;place-items:center}
 .bt-stop svg,.bt-kn svg{width:24px;height:24px;fill:currentColor;flex:none}
 
 /* переключатель */

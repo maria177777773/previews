@@ -193,7 +193,7 @@ const kadr=()=>{gid=0;const q=zv&&zv.duration?zv.currentTime/zv.duration:0,f=FR[
  play.style.setProperty('--che-gr',zv&&!zv.paused?(f.o[Math.min(47,Math.floor(q*48))]||0).toFixed(2):0);
  if(zv&&!zv.paused)gid=requestAnimationFrame(kadr);};
 const stop=()=>{pleer.classList.remove('che-igraet');play.setAttribute('aria-label','Послушай Че');podp.textContent='Послушай';cancelAnimationFrame(gid);kadr();};
-const igrat=async()=>{const f=FR[fi],src=BAZA+'audio/'+f.i+'.mp3';
+const igrat=async()=>{const f=FR[fi],src='https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/'+f.i+'.mp3';
  if(!zv){zv=new Audio();zv.preload='none';zv.addEventListener('pause',stop);zv.addEventListener('ended',()=>{zv.currentTime=0;stop();});
   zv.addEventListener('playing',()=>{pleer.classList.add('che-igraet');play.setAttribute('aria-label','Пауза');podp.textContent='Пауза';if(!gid)gid=requestAnimationFrame(kadr);});S.cheZvuk=zv;}
  if(zv.src!==src)zv.src=src;try{await zv.play();}catch(e){if(e.name!=='AbortError'){stop();ru.textContent=f.ru+' (звук не загрузился, нажмите ещё раз)';}}};

@@ -71,7 +71,7 @@
 .dlg .dlg-vvod{margin-top:14px}
 .dlg-foto{position:relative;flex:1;min-height:0;perspective:1200px;container-type:size}
 .dlg .dlg-foto{margin-top:clamp(20px,3svh,36px)}
-.dlg-foto>i,.dlg-foto>span{position:absolute;left:0;bottom:0;width:min(100cqw,100cqh);height:min(100cqh,116cqw);border-radius:36px;transition:transform .5s ease-out}
+.dlg-foto>i,.dlg-foto>span{position:absolute;left:0;bottom:0;width:min(100cqw,100cqh);height:min(100cqw,100cqh);border-radius:36px;transition:transform .5s ease-out}
 .dlg-foto>i{background:linear-gradient(140deg,#ff2f92,#8a3cf5 55%,#2f8bff);box-shadow:0 34px 80px rgba(8,4,60,.42);transform:rotateZ(calc(4deg + var(--dlg-mx,0)*2deg)) rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg)) scale(.97)}
 .dlg-foto>span{overflow:hidden;transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg))}
 /* очки нарисованы отдельным слоем в координатах кадра: slice повторяет object-fit:cover, поэтому держатся на глазах при любой рамке */

@@ -203,7 +203,7 @@ if (!tiho.matches) {
 const rolik = (img, roditel) => {
   const v = document.createElement('video');
   v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-  v.src = img.getAttribute('src').replace('-m.webp', '.mp4'); roditel.append(v); return v;
+  v.src = 'https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/' + img.getAttribute('src').split('/').pop().replace('-m.webp', '.mp4'); roditel.append(v); return v;
 };
 const igrat = v => v.play().catch(() => {});
 const vs = vse.find(s => s.img.hasAttribute('data-video'));

@@ -175,7 +175,7 @@
   .rb-ryad figcaption{margin-top:16px}
   .rb-dva{grid-template-columns:1fr;gap:52px}
   .rb-panel figcaption{display:block}.rb-kn{margin-top:20px;width:100%}
-  .rb-podpis-kn{grid-template-columns:1fr}.rb-kns{gap:12px;margin-top:20px}.rb-kns .rb-kn{margin-top:0;padding:0 10px}
+  .rb-podpis-kn{grid-template-columns:1fr}.rb-kns{gap:12px;margin-top:26px}.rb-kns .rb-kn{margin-top:0;padding:0 10px}
   .rb .rb-mob{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1);padding:0 var(--rb-kraj) 56px;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
   .rb-mob::-webkit-scrollbar{display:none}
   .rb-mob li{flex:none;width:min(82vw,400px);scroll-snap-align:start}.rb-mob.rb-zhdet li .rb-tel{transform:translateY(70px) scale(.88)}.rb-tel{margin-bottom:24px;box-shadow:0 14px 34px rgba(8,4,60,.5)}
