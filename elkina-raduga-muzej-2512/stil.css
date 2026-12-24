@@ -1,0 +1,146 @@
+@font-face{font-family:Geologica;src:url(f/geologica-300-800-cyrillic.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(f/geologica-300-800-latin.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:#0d070b}
+html,body{height:100%;overflow:hidden}
+body{font:380 20px/1.45 Geologica,system-ui,sans-serif;color:#fff}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.45)}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+svg{display:block;width:100%;height:100%;fill:currentColor}
+:focus-visible{outline:3px solid #ffe2ad;outline-offset:4px}
+:focus:not(:focus-visible){outline:none}
+[hidden]{display:none!important}
+
+/* ---------- комната: размеры даёт zal.js (--W --H --P --polY --hw --verh) ---------- */
+.scena{position:fixed;inset:0;overflow:hidden;perspective:var(--P);perspective-origin:50% 50%;background:#0d070b;user-select:none;-webkit-user-select:none}
+.kamera{position:absolute;inset:0;transform-style:preserve-3d}
+.stena,.otrazhenie,.potolok,.pol,.bok{position:absolute;pointer-events:none}
+.stena{left:calc(var(--W)/2 - var(--hw));width:calc(var(--hw)*2);top:var(--verh);height:calc(var(--polY) - var(--verh));
+  background:
+    repeating-linear-gradient(90deg,transparent 0 calc(var(--shov) - 3px),rgba(255,235,240,.07) calc(var(--shov) - 3px) calc(var(--shov) - 2px),rgba(8,3,6,.7) calc(var(--shov) - 2px) var(--shov)) var(--faza) 0/calc(100% + var(--shov)*2) 100%,
+    url(zal/stena.webp) 0 0/820px}
+.svet{position:absolute;inset:0;
+  background:
+    radial-gradient(calc(var(--H)*.95) calc(var(--H)*.72) at calc(var(--kx) + var(--hw) - var(--W)/2) calc(var(--ky) - var(--verh) - var(--H)*.06),rgba(255,214,190,.34),rgba(255,206,190,.13) 46%,transparent 74%),
+    radial-gradient(calc(var(--H)*1.5) calc(var(--H)*1.02) at calc(var(--kx) + var(--hw) - var(--W)/2) calc(var(--ky) - var(--verh)),transparent 34%,rgba(14,6,11,.6) 78%,rgba(12,5,9,.86))}
+.liniya{position:absolute;left:0;right:0;bottom:0;height:4px;background:#fff0d6;box-shadow:0 0 16px 3px rgba(255,226,186,.75),0 -14px 70px 18px rgba(255,206,160,.26)}
+.potolok{left:calc(var(--W)/2 - var(--hw));top:var(--verh);width:calc(var(--hw)*2);height:var(--dlina);transform-origin:50% 0;transform:rotateX(-90deg) scaleY(-1);
+  background:linear-gradient(#22161d,#0d070b 60%)}
+.bok{top:var(--verh);height:calc(var(--polY) - var(--verh));width:var(--dlina);background:linear-gradient(90deg,rgba(12,6,10,.25),rgba(9,4,7,.92) 62%),url(zal/stena.webp) 0 0/820px}
+.bok-l{left:calc(var(--W)/2 - var(--hw));transform-origin:0 50%;transform:rotateY(-90deg)}
+.bok-p{left:calc(var(--W)/2 + var(--hw));transform-origin:0 50%;transform:rotateY(-90deg)}
+/* пол вдвое мельче и растянут: меньше памяти и ряби вдали */
+.pol{left:calc(var(--W)/2 - var(--hw));top:var(--polY);width:var(--hw);height:calc(var(--dlina)/2);transform-origin:0 0;transform:rotateX(-90deg) scale3d(2,-2,1);opacity:.86;
+  background:
+    linear-gradient(rgba(255,222,180,.34),rgba(255,214,176,.05) 7%,transparent 16%),
+    radial-gradient(calc(var(--H)*.6) calc(var(--H)*.5) at calc((var(--kx) + var(--hw) - var(--W)/2)/2) 0,transparent,rgba(10,4,7,.5) 70%,rgba(10,4,7,.86)),
+    linear-gradient(rgba(22,11,15,.22),rgba(22,11,15,.22)),
+    url(zal/pol.webp) 0 0/300px}
+.otrazhenie{left:calc(var(--W)/2 - var(--hw));width:calc(var(--hw)*2);top:var(--polY);height:calc(var(--H)*1.1);overflow:hidden;background:#3a2831}
+.otr-kartina{position:absolute;filter:blur(3px) brightness(.9);transform:scaleY(-1)}
+.otr-kartina img{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- развеска ---------- */
+.razveska{position:absolute;left:0;top:0;width:var(--W);height:var(--polY);display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:clamp(36px,calc(var(--W)*.042),84px);padding-bottom:calc(var(--H)*.02)}
+.kartina{position:relative;width:var(--ramaW);aspect-ratio:var(--ramaK);transform:translateZ(0)}
+.ten{position:absolute;inset:3% 1% -4%;background:#070205;filter:blur(24px);opacity:.8}
+.rama{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.polotno{position:absolute;overflow:hidden;background:#8d9a97;cursor:pointer;-webkit-touch-callout:none}
+.polotno img,.polotno canvas,.polotno video{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;object-fit:cover}
+.polotno canvas,.polotno video,.polotno .vblizi{opacity:0}
+.polotno .vblizi{transition:opacity .5s}.polotno .vblizi.vidno{opacity:1}
+.polotno img{will-change:transform}
+.polotno::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 5px 14px rgba(0,0,0,.5),inset 0 0 5px rgba(0,0,0,.45);transition:opacity .8s}
+.igrat{position:absolute;left:50%;top:50%;width:var(--knopka);height:var(--knopka);margin:calc(var(--knopka)/-2) 0 0 calc(var(--knopka)/-2);border-radius:50%;color:#fff;background:rgba(28,14,22,.5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85),0 10px 40px rgba(20,8,14,.35);transition:transform .45s cubic-bezier(.2,1.4,.4,1),background .25s,color .25s,opacity .4s,visibility .4s}
+.igrat svg{width:52%;height:52%;margin:0 auto}
+.igrat::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.6);opacity:0}
+.kartina:hover .igrat,.igrat:focus-visible{transform:scale(1.16);background:#fff;color:#2a1721}
+.kartina:hover .igrat::before{animation:krug 1.7s ease-out infinite}
+.igrat:active{transform:scale(1.04)!important}
+@keyframes krug{0%{opacity:.8;transform:none}100%{opacity:0;transform:scale(1.55)}}
+
+.tablichka{transition:opacity .7s,visibility .7s}
+.tablichka h1{font-size:var(--imya);font-weight:500;letter-spacing:-.045em;line-height:1;margin:0 0 .24em -.05em}
+.tablichka .avtor{font-size:clamp(26px,calc(var(--W)*.0225),42px);font-weight:450;letter-spacing:-.02em;line-height:1.15;margin-bottom:.6em}
+.tablichka p{max-width:15.5em;color:#f0e4e9}
+.knopki{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.belaya{height:64px;padding:0 32px;border-radius:32px;background:#fff;color:#2a1721;font-size:21px;font-weight:500;letter-spacing:-.01em;transition:background .25s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+@media(hover:hover){.belaya:hover{background:#ffe2ad;transform:scale(1.04)}}
+
+.tma{position:absolute;inset:0;background:#080406;pointer-events:none;opacity:0;transition:opacity 2.4s cubic-bezier(.4,0,.3,1)}
+.scena.temno .tma{opacity:1;transition-duration:.45s}
+.scena.bez-sveta .svet{opacity:.25}.svet{transition:opacity 2.6s .3s}
+
+/* ---------- состояния ---------- */
+.scena:not([data-sost=zal]) .tablichka{opacity:0;visibility:hidden}
+.scena:not([data-sost=zal]) .igrat{opacity:0;visibility:hidden}
+.scena[data-sost=igra] .polotno::after,.scena[data-sost=istoriya] .polotno::after{opacity:.35}
+.scena[data-sost=igra]{cursor:none}.scena[data-sost=igra] .polotno{cursor:inherit}
+.scena[data-sost=igra].pult-viden,.scena[data-sost=igra].pult-viden .polotno{cursor:pointer}
+.scena[data-sost=igra]{touch-action:none}
+
+.pult{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:12px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.pult button,.ist-niz button,.zaly button,.krest{width:64px;height:64px;padding:14px;border-radius:50%;background:rgba(28,14,22,.72);transition:background .25s,color .25s,opacity .25s}
+.pult-viden .pult{opacity:1;visibility:visible}
+@media(hover:hover){.pult button:hover,.ist-niz button:not(:disabled):hover,.zaly button:hover,.krest:hover{background:#fff;color:#2a1721}}
+.volny,.net,.krest path,.ist-niz path,.zaly path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+#zvuk[aria-pressed=true] .net,#zvuk[aria-pressed=false] .volny{display:none}
+
+/* ---------- история ---------- */
+/* .999: иначе Chrome считает, что непрозрачная панель закрывает больше стены, чем на деле, и обрывает полотно над ней */
+.istoriya{opacity:.999;position:absolute;right:0;top:0;bottom:0;width:var(--panel);background:#24151d;display:flex;flex-direction:column;padding:28px 44px 36px 48px;transform:translateX(102%);visibility:hidden;transition:transform .9s cubic-bezier(.6,0,.1,1),visibility .9s}
+[data-sost=istoriya] .istoriya{transform:none;visibility:visible}
+.krest{align-self:flex-end;margin-right:-16px;flex:none}
+.ist-telo{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;scrollbar-width:thin;scrollbar-color:#7a5b69 transparent;user-select:text;-webkit-user-select:text;outline:none}
+.ist-kadr{margin:auto 0;padding:8px 0}
+.ist-kadr>*{animation:vhod .7s cubic-bezier(.2,.8,.2,1) both}
+.ist-kadr>*:nth-child(2){animation-delay:.08s}.ist-kadr>*:nth-child(3){animation-delay:.16s}.ist-kadr>*:nth-child(4){animation-delay:.24s}
+@keyframes vhod{from{opacity:0;transform:translateY(22px)}}
+.ist-kadr h2{font-size:clamp(46px,calc(var(--W)*.042),76px);font-weight:500;letter-spacing:-.04em;line-height:1;margin:0 0 .42em -.04em}
+.ist-kadr p{font-size:22px;line-height:1.45;margin-bottom:.8em}
+.ist-kadr blockquote{margin:28px 0 0;font-size:25px;line-height:1.34;letter-spacing:-.01em;color:#ffdca6}
+.ist-kadr cite{display:block;margin-top:12px;font-style:normal;font-size:18px;color:#d9c6cf;letter-spacing:0}
+.ist-kadr details{margin-top:20px;font-size:18px;color:#e6d8de}
+.ist-kadr summary{cursor:pointer;width:max-content;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.ist-kadr details p{font-size:18px;margin:8px 0 0}
+.ist-niz{flex:none;display:flex;align-items:center;gap:12px;margin:24px 0 0 -8px}
+.ist-niz button{background:#432b37}
+.ist-niz button:disabled{opacity:.35;cursor:default}
+.hod{display:flex;gap:8px;margin-left:auto}
+.hod i{width:26px;height:4px;border-radius:2px;background:#5a3f4c;transition:background .4s}
+.hod i.est{background:#ffdca6}
+
+/* ---------- субтитры ---------- */
+.titry{position:absolute;left:0;right:0;bottom:0;padding:90px 24px max(34px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(12,5,9,.84) 46%);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s;pointer-events:none}
+[data-sost=rasskaz] .titry{opacity:1;visibility:visible}
+.fraza{font-size:clamp(23px,calc(var(--W)*.0225),36px);line-height:1.3;font-weight:450;letter-spacing:-.01em;max-width:28em;margin:0 auto;min-height:2.6em;display:grid;align-items:end;text-wrap:balance}
+.pometka{margin-top:14px;font-size:18px;color:#e2d2d9}
+.zaly{position:absolute;inset:auto 24px 28px auto;display:flex;gap:12px}
+.scena:not([data-sost=zal]) .zaly{visibility:hidden}
+
+/* ---------- стоя ---------- */
+@media(max-aspect-ratio:11/10){
+  .razveska{grid-template-columns:auto;align-content:center;justify-items:center;gap:calc(var(--H)*.034)}
+  .tablichka{width:min(100%,var(--ramaW));padding:0 14px}
+  .tablichka .avtor{font-size:26px}
+  .tablichka p{max-width:none}
+  .knopki{margin-top:22px}
+  .belaya{flex:1 0 auto;height:62px}
+  .istoriya{left:0;right:0;top:auto;width:auto;height:var(--panel);padding:14px 22px 18px;transform:translateY(102%)}
+  .krest{position:absolute;right:12px;top:12px;width:52px;height:52px;padding:11px;margin:0;background:#432b37;z-index:3}
+  .ist-kadr{margin:0;padding:10px 0 4px}
+  .ist-kadr h2{font-size:42px;padding:6px 60px 10px 0;margin-bottom:8px;position:sticky;top:0;background:#24151d;z-index:1}
+  .ist-kadr p{font-size:19px}
+  .ist-kadr blockquote{font-size:20px;margin-top:16px}
+  .ist-niz{margin:12px 0 0}
+  .ist-niz button{width:56px;height:56px;padding:12px}
+}
+@media(max-height:560px) and (min-aspect-ratio:11/10){
+  .istoriya{padding:10px 24px 12px 28px}.krest{position:absolute;right:12px;top:10px;margin:0;width:52px;height:52px;padding:11px}
+  .ist-kadr{margin:0}.ist-kadr h2{font-size:36px;padding-right:56px}.ist-kadr p{font-size:18px}.ist-kadr blockquote{font-size:19px;margin-top:12px}
+  .ist-niz{margin-top:8px}.ist-niz button{width:52px;height:52px;padding:11px}
+  body{font-size:17px;line-height:1.3}.belaya{height:52px;font-size:19px;padding:0 24px}.knopki{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+}
