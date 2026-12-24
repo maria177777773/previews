@@ -1,7 +1,7 @@
-@font-face{font-family:HlyupKist;src:url(kist.woff2) format("woff2");font-display:swap}
-@font-face{font-family:HlyupHan;src:url(han.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Golos;src:url(fonts/golos-cyr.woff2) format("woff2");font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
-@font-face{font-family:Golos;src:url(fonts/golos-lat.woff2) format("woff2");font-weight:400 900;unicode-range:U+0020-007E,U+00A0,U+00AB,U+00BB,U+00D7,U+2212;font-display:swap}
+@font-face{font-family:HlyupKist;src:url(kist.woff2) format("woff2");font-display:block}
+@font-face{font-family:HlyupHan;src:url(han.woff2) format("woff2");font-display:block}
+@font-face{font-family:Golos;src:url(fonts/golos-cyr.woff2) format("woff2");font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:block}
+@font-face{font-family:Golos;src:url(fonts/golos-lat.woff2) format("woff2");font-weight:400 900;unicode-range:U+0020-007E,U+00A0,U+00AB,U+00BB,U+00D7,U+2212;font-display:block}
 :root{--krem:#fff1d6;--tem:#2a0905;--sin:#1626b8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:#ff4314;-webkit-text-size-adjust:100%}
@@ -58,7 +58,7 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .live #padayut li{position:absolute;left:2.4vw;transform-origin:0 100%}
 .live #padayut li b{display:block;font-size:min(13.2vw,30vh)}
 .live #padayut li:nth-child(1){top:7vh}.live #padayut li:nth-child(2){top:38vh}.live #padayut li:nth-child(3){top:69vh;left:calc(3vw + 530px)}
-.live #podpisi p{position:absolute;width:52vw;font-weight:600;font-size:clamp(16px,1.4vw,20px);line-height:1.3}
+.live #podpisi p{position:absolute;width:52vw;font-weight:600;font-size:clamp(17px,1.4vw,20px);line-height:1.3}
 .live #podpisi p{left:0;top:0}.live #podpisi p:nth-child(3){width:26vw;min-width:330px}
 
 .live #tvoya{position:absolute;left:0;right:0;top:3vh;text-align:center;color:var(--sin);font-size:19vw}
@@ -103,7 +103,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .live #kverhu{left:124px;right:14px;bottom:14px;min-height:58px;padding:0 8px;font-size:18px}
  .live #sloi li{width:34vw}
  .live #sloi b{font-size:calc(4.6*var(--e))}
- .live #sloi span{font-size:15px;margin-top:5px;line-height:1.2}
+ .live #sloi span{font-size:17px;margin-top:5px;line-height:1.2}
  .live .tekst{left:20px!important;right:20px!important;max-width:none!important}
  .live #t-bulon{bottom:156px}
  .live #tyani{font-size:calc(34*var(--e))}
@@ -122,15 +122,15 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .live #tvoya{font-size:calc(22.5*var(--e));top:56px}
  .live .pods{left:20px;right:20px;width:auto;top:calc(60px + 22*var(--e));bottom:auto;font-size:17px;text-align:center}
  .live .ingr{left:10px;right:10px;top:auto;bottom:238px;grid-template-columns:repeat(4,1fr);gap:0 2px}
- .live .ingr .kin{font-size:16px}
+ .live .ingr .kin{font-size:17px}
  .live .ingr .kin span{display:block;margin:0}
- .live .von{font-size:16px;top:calc(100% - 4px)}
+ .live .von{font-size:17px;top:calc(100% - 4px)}
  .live .ostro{left:128px;right:16px;width:auto;top:auto;bottom:80px}
  .live .itog{left:124px;right:14px;width:auto;bottom:14px}.itog .knopka{min-height:58px}
  .ostro label{font-size:18px}
  input[type=range]{height:46px}
  .live #podval{left:20px;right:20px;bottom:0;grid-template-columns:1fr;gap:12px}.live #podval .knopka{margin-left:104px;min-height:58px}
- .live footer{flex-direction:column;gap:2px;font-size:15px;line-height:1.3;margin-left:104px;min-height:52px;padding-bottom:8px}
+ .live footer{flex-direction:column;gap:2px;font-size:17px;line-height:1.3;margin-left:104px;min-height:52px;padding-bottom:8px}
 }
 
 /* ---------- повар, его реплики и звук ---------- */
@@ -140,11 +140,6 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 #rech.vid{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 #rech .zh{font:400 27px/1.2 HlyupHan,"PingFang SC","Noto Sans SC",sans-serif;color:#b3140a}
 #rech .ru{font-weight:700;font-size:19px;line-height:1.25;margin-top:4px;text-wrap:balance}
-#zvuk{position:fixed;z-index:7;right:1.6vw;top:18px;display:flex;flex-direction:column;gap:6px}
-#zvuk button{min-height:48px;min-width:138px;padding:0 16px;border:0;border-radius:6px;background:var(--tem);color:var(--krem);font:700 17px/1 Golos,sans-serif;cursor:pointer}
-#zvuk button::after{content:" выкл";font-weight:500}
-#zvuk button[aria-pressed=true]{background:var(--krem);color:var(--tem)}#zvuk button[aria-pressed=true]::after{content:" вкл"}
-#zvuk button:focus-visible{outline-color:var(--krem);box-shadow:0 0 0 4px var(--tem)}
 #tvoya i{display:inline-block;font-style:normal}
 @media (prefers-reduced-motion:no-preference){#tvoya .vzyal{animation:vzyal .3s cubic-bezier(.2,1.6,.4,1)}#tvoya .hlop{animation:hlop .5s cubic-bezier(.2,1.5,.4,1)}#tvoya .uleg{animation:uleg .4s ease-out}}
 @keyframes vzyal{from{transform:translateY(16%) rotate(-3deg)}}
@@ -155,11 +150,10 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 @media (max-aspect-ratio:1/1){
  #povar{left:2px;width:116px;height:116px}
  #rech{left:112px;bottom:10px;max-width:calc(100vw - 122px);padding:9px 14px 11px}
- #rech .zh{font-size:20px}#rech .ru{font-size:16px}
+ #rech .zh{font-size:20px}#rech .ru{font-size:17px}
  .vnizu #rech{left:14px;bottom:140px;max-width:min(340px,92vw)}
  .vkonce #rech{bottom:250px}
  .vforme #rech{left:14px;bottom:152px;max-width:calc(100vw - 28px);padding:7px 14px 9px;border-radius:18px 18px 18px 4px}
- #zvuk{right:8px;left:8px;top:8px;flex-direction:row;justify-content:space-between}#zvuk button{min-height:44px;font-size:16px;padding:0 12px}
 }
 
 /* ---------- спокойный режим: без WebGL или с отключённым движением ---------- */
@@ -179,9 +173,9 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static #razlet{background:#ff9ec4;display:grid;grid-template-columns:1fr 1fr;padding:6vh 8vw;column-gap:4vw}
 .static #razlet .kadr i{width:100%;aspect-ratio:1100/1990;background-image:url(t/stolb.webp)}
 @media (max-aspect-ratio:1/1) and (max-height:700px){
- .live #sloi span{font-size:14px;line-height:1.1;margin-top:3px}
- .live #podpisi p{font-size:15px;line-height:1.15}
- .live .pods{font-size:15px;line-height:1.2;left:8px;right:8px}
+ .live #sloi span{font-size:17px;line-height:1.1;margin-top:3px}
+ .live #podpisi p{font-size:17px;line-height:1.15}
+ .live .pods{font-size:17px;line-height:1.2;left:8px;right:8px}
 }
 @media (max-aspect-ratio:1/1) and (min-width:600px){
  .live #sloi span,.live #podpisi p{font-size:21px}
@@ -232,7 +226,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static #podval{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-top:auto}
 .static #vse{font:800 clamp(24px,2.5vw,40px)/1.05 Golos}
 .static footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;font-weight:600}
-@media (max-height:500px) and (min-width:561px){.static #podpisi p{width:11.5em;font-size:16px}}
+@media (max-height:500px) and (min-width:561px){.static #podpisi p{width:11.5em;font-size:17px}}
 @media (max-width:760px){
  .static #imya,.static #konecslovo{font-size:32vw;top:3vh;line-height:1;white-space:nowrap}.static #imya{top:62px}
  .static #verh .miska{width:112vw;bottom:19.5vh}
@@ -242,7 +236,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .static #razlet{min-height:0;padding:8vh 16px;grid-template-columns:58% 1fr;column-gap:10px}
  .static #razlet .pered{height:600px}.static #razlet .kadr{align-self:center;margin-left:-8vw;width:calc(100% + 8vw)}
  .static #sloi li:nth-child(1){--t:7%}.static #sloi li:nth-child(2){--t:23%}.static #sloi li:nth-child(3){--t:39%}.static #sloi li:nth-child(4){--t:55%}.static #sloi li:nth-child(5){--t:71%}.static #sloi li:nth-child(6){--t:87%}
- .static #sloi b{font-size:4.7vw}.static #sloi span{font-size:15px;line-height:1.2;margin-top:4px}
+ .static #sloi b{font-size:4.7vw}.static #sloi span{font-size:17px;line-height:1.2;margin-top:4px}
  .static #bulon{padding:20px;min-height:90vh}.static #bulon .tekst{padding:24px}
  .static #lapsha{min-height:100vh}
  .static #tyani{font-size:40vw}
@@ -250,20 +244,20 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
  .static .pryad{height:74vh;top:4vh;transform:translateX(-36%);-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
  .static #lapsha .pered{left:20px;right:20px;bottom:5vh}
  .static #yajco{height:128vw}.static .bolshoe{width:215vw}
- .static #yajco .pered{width:72vw}.static .chas{font-size:20vw}.static #t-yajco h2{font-size:22px}.static #t-yajco h2+p{font-size:16px;margin-top:8px}
+ .static #yajco .pered{width:72vw}.static .chas{font-size:20vw}.static #t-yajco h2{font-size:22px}.static #t-yajco h2+p{font-size:17px;margin-top:8px}
  .static #sverhu .pered{position:relative;inset:auto}
  .static #sverhu{padding:6vh 16px}
  .static #padayut li{height:78vw;align-items:flex-start}.static #padayut b{font-size:13.1vw}
  .static #padayut li:nth-child(2) b{font-size:22vw}.static #padayut li:nth-child(3) b{font-size:28vw}
  .static .tri i{width:56vw;left:auto;right:10px}.static .s1{top:calc(6vh + 8vw)}.static .s2{top:calc(6vh + 88vw)}.static .s3{top:calc(6vh + 170vw)}
  .static #sverhu .pered{position:absolute;left:16px;top:6vh;right:auto;bottom:auto}
- .static #podpisi p{height:78vw;width:36vw;margin:0;font-size:16px;line-height:1.25;padding-bottom:9vw}
+ .static #podpisi p{height:78vw;width:36vw;margin:0;font-size:17px;line-height:1.25;padding-bottom:9vw}
  .static #tvoya{font-size:23vw}
  .static .svoya{width:100%}.static .itog{display:flex;align-items:center;gap:16px}.static .itog .knopka{flex:1;margin:0;width:auto}
- .static #forma{grid-template-columns:1fr}.static .ingr{grid-row:auto;gap:4px}.static .ingr .kin{font-size:16px}.static .ingr .kin span{display:block;margin:0}
+ .static #forma{grid-template-columns:1fr}.static .ingr{grid-row:auto;gap:4px}.static .ingr .kin{font-size:17px}.static .ingr .kin span{display:block;margin:0}
  .static .pustaya{width:86vw;margin-top:-4vw}
  .static #podval{grid-template-columns:1fr;margin-top:24px}
- .static footer{flex-direction:column;gap:4px;font-size:16px}
+ .static footer{flex-direction:column;gap:4px;font-size:17px}
 }
 @media (min-aspect-ratio:1/1){.live #podpisi p:nth-child(3){width:25vw}}
 
@@ -272,3 +266,12 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 @media (max-width:760px){.static #podval{padding-left:0}}
 @media (prefers-reduced-motion:no-preference){.net .kin i{animation:net .34s ease-out}}
 @keyframes net{20%{transform:translateX(-9px) rotate(-4deg)}55%{transform:translateX(7px) rotate(3deg)}100%{transform:none}}
+
+/* загрузка: пока не готовы шрифты и сцена, на экране только цвет и три точки */
+.gruz body>*{opacity:0!important;pointer-events:none}
+.gruz body::after{content:"";position:fixed;z-index:9;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--krem);box-shadow:-30px 0 var(--krem),30px 0 var(--krem);animation:gruz .8s ease-in-out infinite alternate}
+@keyframes gruz{to{opacity:.3;transform:scale(.7)}}
+#holst{transition:opacity .4s}.live:not(.gotovo) #holst{opacity:0}
+@media (prefers-reduced-motion:reduce){.gruz body::after{animation:none}}
+/* пока грузится сцена, картинки из стилей не занимают канал: сначала шрифты и скрипт */
+.gruz [data-k] i,.gruz .s0,.gruz #povar i{background-image:none!important}

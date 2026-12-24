@@ -13,8 +13,12 @@
 <meta name="theme-color" content="#ff4314">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preload" href="kist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="han.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>(function(){var h=document.documentElement,q=matchMedia('(prefers-reduced-motion: reduce),(max-height:500px) and (orientation:landscape)').matches,ok=false;try{var c=document.createElement('canvas');ok=!!c.getContext('webgl2')}catch(e){}h.className=(ok&&!q)?'live':'static'})()</script>
+<style>html{background:#ff4314}</style>
+<script>(function(){var h=document.documentElement,q=matchMedia('(prefers-reduced-motion: reduce),(max-height:500px) and (orientation:landscape)').matches,ok=false;try{var c=document.createElement('canvas');ok=!!c.getContext('webgl2')}catch(e){}h.className=(ok&&!q)?'live gruz':'static gruz';var f=0;function p(){if(f&&h.classList.contains('gruz')&&(h.classList.contains('stoit')||h.classList.contains('gotovo')||h.classList.contains('static')))h.classList.remove('gruz')}function d(){f=1;p()}if(document.fonts)Promise.all([document.fonts.load('800 100px Golos','хлюп 18:30'),document.fonts.load('100px HlyupKist','хлюп'),document.fonts.load('100px HlyupHan','汤')]).then(d,d);else d();new MutationObserver(p).observe(h,{attributes:true,attributeFilter:['class']});setTimeout(function(){h.classList.remove('gruz')},25000)})()</script>
 </head>
 <body>
 <div id="fon" aria-hidden="true"></div>
@@ -89,13 +93,12 @@
   <div class="zad"><p class="slovo" id="konecslovo" aria-label="Хлюп."><span aria-hidden="true"><i class="pol">хл</i><i class="pol">юп</i></span></p></div>
   <div class="kadr" aria-hidden="true"><i class="miska pustaya"></i></div>
   <div class="pered"><div id="podval"><p id="vse">Доел? Можно ещё одну.</p><a class="knopka" href="#sobrat">Собрать ещё</a>
-  <footer><p>Концепция сайта. <a href="https://maria177777773.github.io/previews/elkina-sajt-2212/">Мария&nbsp;Элькина</a></p><p>Музыка: <a href="https://incompetech.com/music/royalty-free/music.html" rel="noopener">Shenyang, Kevin&nbsp;MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC&nbsp;BY&nbsp;4.0</a></p></footer></div></div>
+  <footer><p><a href="o-proekte.html">Проект Марии&nbsp;Элькиной</a></p></footer></div></div>
 </section>
 </main>
 
-<div id="zvuk" role="group" aria-label="Звук"><button type="button" id="k-golos" aria-pressed="false">Голос</button><button type="button" id="k-muzyka" aria-pressed="false">Музыка</button></div>
 <div id="rech" aria-live="polite"><p class="zh" lang="zh-CN"></p><p class="ru"></p></div>
 <button type="button" id="povar" aria-label="Повар, поговорить"><i aria-hidden="true"></i></button>
-<script src="main.js" defer></script>
+<script src="main.js" defer onerror="document.documentElement.className='static'"></script>
 </body>
 </html>
