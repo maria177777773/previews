@@ -2,7 +2,7 @@
 (()=>{'use strict';
 const ft=document.getElementById('futer');if(!ft)return;
 const $=s=>ft.querySelector(s),tiho=matchMedia('(prefers-reduced-motion:reduce)'),myshka=matchMedia('(hover:hover)');
-const put=$('.ft-kraj path'),foto=$('.ft-foto'),plasty=[...foto.querySelectorAll(':scope>i,:scope>img')],rama=$('.ft-rama'),imya=$('.ft-imya'),slova=[...imya.children];
+const put=$('.ft-kraj path'),foto=$('.ft-foto'),plasty=foto?[...foto.querySelectorAll(':scope>i,:scope>img')]:[],rama=$('.ft-rama'),imya=$('.ft-imya'),slova=[...imya.children];
 imya.setAttribute('role','text');
 const bukvy=slova.flatMap(s=>{const t=s.textContent;s.textContent='';return[...t].map(c=>{const b=document.createElement('b');b.textContent=c;s.append(b);return b;});});
 let mesta=[],vidno=false,id=0,kx=-1e4,ky=-1e4,sila=0,cel=0;
@@ -29,7 +29,7 @@ const kadr=t=>{kraj(t);visit(t);plasty.forEach((p,i)=>{p.style.clipPath=kontur(t
   bukvy.forEach((b,i)=>{const v=.5+.5*Math.sin(t/900-i*.55),m=mesta[i],d=Math.hypot(m[0]-kx,m[1]-ky),u=Math.exp(-d*d/(r*r*.5)),k=v*(1-sila)+u*sila;b.style.fontWeight=Math.round(TOL[0]+(TOL[1]-TOL[0])*k);});};
 const shag=t=>{id=0;kadr(t);if(vidno&&!tiho.matches)id=requestAnimationFrame(shag);};
 const pusk=()=>{if(tiho.matches){kraj(0);plasty.forEach((p,i)=>{p.style.clipPath=kontur(0,i);});bukvy.forEach(b=>{b.style.fontWeight=500;});}else if(vidno&&!id)id=requestAnimationFrame(shag);};
-ft.addEventListener('pointermove',e=>{if(!myshka.matches)return;const r=foto.getBoundingClientRect(),z=v=>Math.max(-1,Math.min(1,v));cry=9*z((e.clientX-r.left-r.width/2)/(innerWidth*.5));crx=-7*z((e.clientY-r.top-r.height/2)/(innerHeight*.5));});
+ft.addEventListener('pointermove',e=>{if(!foto||!myshka.matches)return;const r=foto.getBoundingClientRect(),z=v=>Math.max(-1,Math.min(1,v));cry=9*z((e.clientX-r.left-r.width/2)/(innerWidth*.5));crx=-7*z((e.clientY-r.top-r.height/2)/(innerHeight*.5));});
 ft.addEventListener('pointerleave',()=>{crx=cry=0;});
 imya.addEventListener('pointermove',e=>{if(!myshka.matches)return;const o=ft.getBoundingClientRect();kx=e.clientX-o.left;ky=e.clientY-o.top;cel=1;});
 imya.addEventListener('pointerleave',()=>{cel=0;});
