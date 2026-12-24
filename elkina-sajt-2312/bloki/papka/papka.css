@@ -71,7 +71,7 @@
 .pap .pap-vvod{margin-top:16px}
 .pap .pap-stol{position:absolute;left:0;bottom:0;width:calc(100% - var(--pap-pw) - 40px);top:var(--pap-st,230px)}
 
-.pap-karta{position:absolute;left:0;top:0;width:var(--pap-kw,220px);z-index:4;cursor:grab;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pap-karta{position:absolute;left:0;top:0;width:var(--pap-kw,220px);z-index:4;cursor:grab;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;will-change:transform;-webkit-tap-highlight-color:transparent}
 .pap-karta.pap-beru{cursor:grabbing}
 .pap .pap-karta input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}
 .pap-lico{display:block;border-radius:inherit;overflow:hidden;background:#fff;color:#140c56;box-shadow:0 24px 44px rgba(8,4,60,.4),0 3px 9px rgba(8,4,60,.25);transition:box-shadow .3s}
@@ -91,16 +91,23 @@
 .pap-zad b{position:absolute;left:0;bottom:calc(100% - 1px);display:flex;align-items:center;gap:10px;height:48px;padding:4px 46px 0 22px;font-weight:520;font-size:18px;line-height:1.3;background:#d6107a;clip-path:polygon(0 14px,4px 4px,14px 0,calc(100% - 38px) 0,calc(100% - 24px) 6px,100% 100%,0 100%)}
 .pap-schet{display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:rgba(255,255,255,.24);font-style:normal;font-variant-numeric:tabular-nums;transition:background-color .25s,color .25s}
 .pap-schet.pap-est{background:#ffe27a;color:#140c56}
-/* показ: карточку будто нажали */
-.pap-tap .pap-lico{animation:pap-nazh .56s ease both}
-.pap-tap::after{content:"";position:absolute;left:50%;top:42%;width:64px;height:64px;margin:-32px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px #2430e8;pointer-events:none;animation:pap-kolco .56s ease-out both}
-@keyframes pap-nazh{45%{scale:.93}}
-@keyframes pap-kolco{0%{scale:1.7;opacity:0}45%{scale:.8;opacity:1}100%{scale:2.2;opacity:0}}
+/* показ: карточку взяли и держат всю дорогу */
+.pap-tap .pap-lico{animation:pap-nazh .4s ease both}
+.pap-tap::after{content:"";position:absolute;left:50%;top:42%;width:64px;height:64px;margin:-32px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px #2430e8;pointer-events:none;animation:pap-kolco .4s ease-out both}
+@keyframes pap-nazh{to{scale:.96}}
+@keyframes pap-kolco{0%{scale:1.8;opacity:0}100%{scale:.9;opacity:1}}
 .pap-pered{--pap-tx:#140c56;--pap-osh:#b3123a;--pap-pf:#eef1fd;--pap-pk:#6b74b8;--pap-ph:#5a6196;--pap-fokus:#2430e8;color:var(--pap-tx);position:relative;z-index:3;display:grid;gap:12px;padding:24px 28px 28px;border-radius:26px 26px 30px 30px;background:#fff;box-shadow:0 -10px 26px rgba(20,12,86,.22);transform-origin:50% 100%;transition:transform .45s var(--pap-plav)}
 .pap-pered>*{min-width:0}
 .pap-pered .pap-sv-t input:checked+span{background:var(--pap-sin);color:#fff}
 .pap-pered .pap-sogl input:checked+i{box-shadow:none}
-.pap-zhdet .pap-pered{transform:perspective(1300px) rotateX(-13deg)}
+/* --pap-ot 0..1: насколько близко карточка, настолько папка приоткрыта */
+.pap-zhdet{--pap-ot:1}
+.pap-pered{transform:perspective(1300px) rotateX(calc(var(--pap-ot,0)*-15deg))}
+.pap-tyanut .pap-pered{transition-duration:.14s}
+.pap-yaz{display:block;text-align:center}
+.pap-iskra{position:absolute;z-index:4;left:0;top:0;width:7px;height:30px;margin:-15px -3px;border-radius:4px;background:#ffe27a;pointer-events:none}
+.pap-palcem{display:none}
+@media (pointer:coarse){.pap-palcem{display:inline}}
 .pap-chto{font-weight:520;font-size:22px;line-height:1.25;letter-spacing:-.015em;min-height:2.5em;display:grid;align-content:center;text-wrap:balance;overflow-wrap:anywhere}
 .pap .pap-pered>.pap-osh{padding-top:0;margin-top:-6px}
 .pap-sv .pap-osh,.pap-sg .pap-osh{padding-top:6px}

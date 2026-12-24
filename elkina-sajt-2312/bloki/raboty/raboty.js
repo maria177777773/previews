@@ -63,10 +63,18 @@ document.querySelectorAll('.rb-ekran').forEach((ek,nomer)=>{
   const palec=document.createElement('i');palec.className='rb-palec';palec.setAttribute('aria-hidden','true');ek.append(palec);
   let shag=0,vidno=false,taimer=0,idet=[];
   const stop=()=>{clearTimeout(taimer);taimer=0;idet.forEach(a=>a.cancel());idet=[];kadry.forEach((k,i)=>k.classList.toggle('rb-tut',i===shagi[shag][0]));};
-  const zhdat=ms=>{taimer=setTimeout(nazhat,ms);};
+  const zhdat=ms=>{taimer=setTimeout(dalee,ms);};
+  // снимок с data-dlinnyj выше экрана: сам прокручивается вниз и обратно к шапке, затем касание
+  function dalee(){
+    const k=kadry[shagi[shag][0]],put=k.naturalWidth?k.naturalHeight/k.naturalWidth-1300/600:0;
+    if(!('dlinnyj' in k.dataset)||put<=0)return nazhat();
+    const v={objectPosition:'50% 0%',easing:'cubic-bezier(.45,0,.3,1)'},n={objectPosition:'50% 100%'};
+    const a=k.animate([v,{...n,offset:.42},{...n,offset:.66,easing:'cubic-bezier(.45,0,.3,1)'},v],{duration:5200});
+    idet=[a];a.onfinish=()=>{idet=[];taimer=setTimeout(nazhat,300);};
+  }
   function nazhat(){
     const [tut,x,y]=shagi[shag],dalshe=(shag+1)%shagi.length,novyj=kadry[shagi[dalshe][0]];
-    if(!novyj.complete||!novyj.naturalWidth){novyj.loading='eager';return zhdat(400);}
+    if(!novyj.complete||!novyj.naturalWidth){novyj.loading='eager';taimer=setTimeout(nazhat,400);return;}
     palec.style.left=x+'%';palec.style.top=y+'%';
     const a=palec.animate([{opacity:0,transform:'translate(26px,44px) scale(1.25)'},{opacity:1,transform:'none',offset:.5},{opacity:1,transform:'scale(.7)',offset:.72},{opacity:0,transform:'scale(1.7)'}],{duration:950,easing:'ease-in-out'});
     idet=[a];

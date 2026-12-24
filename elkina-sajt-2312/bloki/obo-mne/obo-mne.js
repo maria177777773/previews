@@ -1,185 +1,278 @@
-/* Блок «Обо мне»: щит из трёхгранных планок. На гранях сейчас, следующее и предыдущее изображение.
-   Нажал направление или щит: по планкам идёт волна от точки нажатия. Потянул: волна идёт за рукой. Провёл мышью: планки качаются и встают на место. */
+/* Блок «Обо мне»: стол со снимками. От 1200 px снимки лежат россыпью: их берут, бросают, стрелками двигают с клавиатуры;
+   быстрая мышь шевелит бумагу. Уже 1200 px те же снимки собраны в колоду, листается пальцем вбок, страница крутится вверх-вниз.
+   Нажатие открывает снимок крупно. */
 (() => {
 const blok = document.getElementById('obo-mne');
 if (!blok) return;
-const shit = blok.querySelector('.om-shit'), knopki = [...blok.querySelectorAll('.om-kn')], slova = [...blok.querySelectorAll('.om-slova p')];
-const BAZA = blok.dataset.img || 'img/', IMENA = ['maria', 'sajty', 'boty', 'ii', 'paneli', 'avto', 'igry'], N = IMENA.length;
-const uzkQ = matchMedia('(max-width:760px)'), tiho = matchMedia('(prefers-reduced-motion:reduce)');
-const q = new URLSearchParams(location.search), stoit = q.has('om-g') ? +q.get('om-g') : null; // съёмка: ?om-g=0..1&om-n=3
-const krug = n => ((n % N) + N) % N, ogr = (x, a, b) => Math.max(a, Math.min(b, x));
-const plavno = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const okno = blok.querySelector('.om-okno'), krupno = okno.querySelector('.om-krupno');
+const shirQ = matchMedia('(min-width:1200px)'), tiho = matchMedia('(prefers-reduced-motion:reduce)');
+const ogr = (x, a, b) => Math.max(a, Math.min(b, x));
+let z = 10, id = 0, pt = 0;
 
-const pole = document.createElement('div');
-pole.className = 'om-planki';
-pole.setAttribute('aria-hidden', 'true');
-shit.append(pole);
-
-let pl = [], shag = 0, R = 0;            // планки, ширина планки, радиус вписанной окружности
-let tek = 0, cel = 0, napr = -1, osn = 0; // что на щите, куда едем, сторона поворота, целые трети оборота
-let g = 0, ot = 0, W = 1;                 // ход волны 0..1, планка, от которой она идёт
-let anim = null, tyan = null, rano = null, id = 0, pt = 0, vid = false, gotov = false, pokazan = false, ozhid = null;
-
-const url = n => `url("${BAZA}${uzkQ.matches ? 'uzk' : 'shir'}-${IMENA[krug(n)]}.webp?v=2")`;
-const gran = s => (((-osn + s) % 3) + 3) % 3; // s: 0 перед, 1 справа, 2 слева
-const nakleit = (s, n) => { const u = url(n), f = gran(s); if (pl[0] && pl[0].u[f] === u) return; for (const p of pl) { p.f[f].style.backgroundImage = u; p.u[f] = u; } };
-const sosedi = () => { nakleit(0, tek); nakleit(1, tek + 1); nakleit(2, tek - 1); };
-
-const postroit = () => {
-  W = shit.clientWidth;
-  const H = shit.clientHeight, n = uzkQ.matches ? 10 : ogr(Math.round(W / 60), 14, 24);
-  shag = W / n; R = shag / (2 * Math.sqrt(3));
-  pole.style.perspective = Math.round(W * 1.5) + 'px';
-  pole.textContent = '';
-  pl = Array.from({ length: n }, (_, i) => {
-    // края планок по целым пикселям, чтобы между ними не было щелей
-    const x0 = Math.round(i * shag), x1 = Math.round((i + 1) * shag), w = x1 - x0, r = w / (2 * Math.sqrt(3));
-    const d = document.createElement('div'), f = [0, 1, 2].map(k => {
-      const e = document.createElement('i');
-      e.style.cssText = `background-size:${W}px ${H}px;background-position:${-x0}px 0;transform:rotateY(${k * 120}deg) translateZ(${r}px)`;
-      d.append(e); return e;
-    });
-    d.className = 'om-pl'; d.style.left = x0 + 'px'; d.style.width = w + 'px';
-    pole.append(d);
-    return { d, f, r, u: [], a: 0, v: 0, bylo: null, ten: [-1, -1, -1] };
-  });
-  sosedi(); if (anim || tyan && tyan.s) nastroit(cel, napr); // размер сменился на ходу
-  risuy();
-};
-
-const hod = i => { const m = Math.max(ot, pl.length - 1 - ot) || 1; return plavno(ogr(g * 2.1 - 1.1 * Math.abs(i - ot) / m, 0, 1)); };
-const risuy = () => pl.forEach((p, i) => {
-  const u = osn * 120 + napr * 120 * hod(i) + p.a;
-  if (u === p.bylo || g && p.bylo !== null && Math.abs(u - p.bylo) < .01) return; // в покое угол ставим точно
-  p.bylo = u;
-  p.d.style.transform = `translateZ(${-p.r}px) rotateY(${u}deg)`;
-  for (let k = 0; k < 3; k++) {
-    const c = Math.cos((u + k * 120) * Math.PI / 180), s = Math.sin((u + k * 120) * Math.PI / 180);
-    const t = c <= -.3 ? 1 : Math.round(ogr((1 - c) * .85 + s * .16, 0, .9) * 100) / 100;
-    if (t !== p.ten[k]) { p.ten[k] = t; p.f[k].style.setProperty('--om-t', t); }
-  }
+const stoly = [...blok.querySelectorAll('.om-stol')].map(el => ({ el, pole: el.querySelector('.om-pole'), sn: [], verh: 0 }));
+const vse = [];
+for (const st of stoly) st.pole.querySelectorAll('.om-sn').forEach(el => {
+  const s = { el, st, i: st.sn.length, n: vse.length, list: el.firstElementChild, kn: el.querySelector('.om-kadr'), img: el.querySelector('img'),
+    x: 0, y: 0, r: 0, m: 1, vx: 0, vy: 0, vr: 0, cx: 0, cy: 0, cr: 0, beg: false, pod: el.querySelector('figcaption').textContent };
+  st.sn.push(s); vse.push(s);
 });
 
-const podpisi = n => {
-  slova.forEach((s, i) => s.classList.toggle('om-vidno', i === n));
-  knopki.forEach(k => k.setAttribute('aria-pressed', String(+k.dataset.omN === n)));
-};
-// поворот закончен: новая сторона становится передней, на две скрытые клеим соседей
-const vstal = () => { osn += napr; tek = cel; g = 0; anim = null; sosedi(); dalshe(); };
-const dalshe = () => { if (ozhid) { const o = ozhid; ozhid = null; poehali(o.n, o.ot, o.st); } };
-// что будет на щите, когда всё остановится
-const itog = () => ozhid ? ozhid.n : anim && anim.b ? cel : tek;
-const nastroit = (n, storona) => { cel = krug(n); napr = storona; nakleit(storona < 0 ? 1 : 2, cel); };
-const poehali = (n, otkuda, st = 0) => { // st: сторона поворота, 0 = решить по порядку работ
-  n = krug(n);
-  if (tyan) return;
-  podpisi(n);
-  if (!gotov) { tek = n; return; }
-  if (anim) { ozhid = n === (anim.b ? cel : tek) ? null : { n, ot: otkuda, st }; return; }
-  if (n === tek) return;
-  if (tiho.matches || !vid) { tek = n; sosedi(); risuy(); return; }
-  ot = ogr(otkuda, 0, pl.length - 1);
-  nastroit(n, st || (n > tek ? -1 : 1));
-  anim = { a: 0, b: 1, t: 0, ms: 1500 }; zapusk();
-};
+const polozhit = s => { s.el.style.setProperty('--px', s.x.toFixed(1) + 'px'); s.el.style.setProperty('--py', s.y.toFixed(1) + 'px'); s.el.style.setProperty('--pr', s.r.toFixed(2) + 'deg'); s.el.style.setProperty('--pm', s.m.toFixed(3)); };
+const naverh = s => { if (shirQ.matches) s.el.style.zIndex = ++z; };
 
+/* ---- движение: на столе бросок с трением, в колоде пружина к месту */
+let tyan = null;
+const predely = s => { // снимок не улетает дальше края стола
+  const W = s.st.pole.clientWidth, H = s.st.pole.clientHeight, e = s.el, k = 24;
+  return [-e.offsetLeft - k, W - e.offsetLeft - e.offsetWidth + k, -e.offsetTop - k, H - e.offsetTop - e.offsetHeight + k];
+};
 const kadr = now => {
   id = 0;
-  if (!vid || document.hidden || stoit !== null) { pt = 0; return; }
-  const d = Math.min(40, now - (pt || now - 16)); pt = now;
+  const d = Math.min(32, now - (pt || now - 16)) / 1000; pt = now;
   let zhiv = false;
-  if (anim) {
-    anim.t += d;
-    const k = ogr(anim.t / anim.ms, 0, 1);
-    g = anim.a + (anim.b - anim.a) * k; zhiv = true;
-    if (k === 1) { if (anim.b === 1) vstal(); else { anim = null; g = 0; podpisi(tek); dalshe(); } }
+  for (const s of vse) {
+    const moj = tyan && tyan.s === s && tyan.edet;
+    if (!s.beg && !moj) continue;
+    const kr = moj ? ogr(tyan.vx * .012, -14, 14) : s.cr;
+    s.vr += ((kr - s.r) * 130 - s.vr * 11) * d; s.r += s.vr * d;
+    s.m += ((moj ? 1.05 : 1) - s.m) * Math.min(1, d * 14);
+    if (moj) { tyan.vx *= Math.exp(-d * 9); tyan.vy *= Math.exp(-d * 9); }
+    else if (shirQ.matches) {
+      const t = Math.exp(-d * 4.5); s.vx *= t; s.vy *= t; s.x += s.vx * d; s.y += s.vy * d;
+      if (s.vx || s.vy) {
+        const [a, b, c, e] = predely(s);
+        if (s.x < a || s.x > b) { s.x = ogr(s.x, a, b); s.vx *= -.4; }
+        if (s.y < c || s.y > e) { s.y = ogr(s.y, c, e); s.vy *= -.4; }
+        if (Math.hypot(s.vx, s.vy) < 6) s.vx = s.vy = 0;
+      }
+    } else {
+      s.vx += ((s.cx - s.x) * 150 - s.vx * 21) * d; s.x += s.vx * d;
+      s.vy += ((s.cy - s.y) * 150 - s.vy * 21) * d; s.y += s.vy * d;
+      if (Math.abs(s.cx - s.x) + Math.abs(s.cy - s.y) < .4 && Math.abs(s.vx) + Math.abs(s.vy) < 4) { s.x = s.cx; s.y = s.cy; s.vx = s.vy = 0; }
+    }
+    if (!moj && !s.vx && !s.vy && Math.abs(s.r - s.cr) < .05 && Math.abs(s.vr) < .5 && Math.abs(s.m - 1) < .002) { s.r = s.cr; s.vr = 0; s.m = 1; s.beg = false; }
+    polozhit(s); zhiv = true;
   }
-  for (const p of pl) if (p.a || p.v) {
-    p.v += (-p.a * 90 - p.v * 7) * d / 1000; p.a += p.v * d / 1000;
-    if (Math.abs(p.a) < .05 && Math.abs(p.v) < .6) p.a = p.v = 0; else zhiv = true;
-  }
-  risuy();
-  if (zhiv || tyan || anim) id = requestAnimationFrame(kadr); else pt = 0;
+  if (zhiv) id = requestAnimationFrame(kadr); else pt = 0;
 };
-const zapusk = () => { if (!id) id = requestAnimationFrame(kadr); };
+const pusk = s => { s.beg = true; if (!id) id = requestAnimationFrame(kadr); };
+const srazu = s => { s.x = s.cx; s.y = s.cy; s.r = s.cr; s.m = 1; s.vx = s.vy = s.vr = 0; s.beg = false; polozhit(s); };
 
-const nomer = x => ogr(Math.floor((x - shit.getBoundingClientRect().left) / shag), 0, pl.length - 1);
-let px = null;
-shit.addEventListener('pointerdown', e => {
-  if (!gotov || e.button || !e.isPrimary) return;
-  shit.setPointerCapture(e.pointerId);
-  const t = { x: e.clientX, id: e.pointerId, n: nomer(e.clientX), s: 0 };
-  if (anim) { rano = t; return; } // щит ещё крутится: жест не теряем, подхватим, когда встанет
-  tyan = t; ot = t.n; g = 0;
-});
-shit.addEventListener('pointermove', e => {
-  if (!gotov || tiho.matches) return;
-  if (rano && !anim) { tyan = rano; rano = null; tyan.x = e.clientX; ot = tyan.n = nomer(e.clientX); g = 0; }
-  if (rano) return;
-  if (tyan) {
-    const dx = e.clientX - tyan.x;
-    if (!tyan.s && Math.abs(dx) < 6) return;
-    shit.classList.add('om-tyanut');
-    const s = dx < 0 ? -1 : 1;
-    if (s !== tyan.s) { tyan.s = s; nastroit(tek - s, s); }
-    g = ogr(Math.abs(dx) / (W * .62), 0, 1);
-    zapusk(); return;
+/* ---- колода */
+const MESTA = [[0, 0, 0], [15, 4, 4], [-15, 6, -4.5], [7, 11, 1.5]];
+let blizko = false; // верх колоды грузим заранее, но не раньше, чем до блока осталось полтора экрана
+const koloda = (st, tik) => {
+  const N = st.sn.length;
+  st.sn.forEach(s => {
+    const g = (s.i - st.verh + N) % N, m = MESTA[Math.min(g, 3)], bylo = +s.el.style.zIndex;
+    s.el.inert = g > 0; s.el.style.zIndex = N - g; s.el.style.opacity = g < 4 ? 1 : 0;
+    if (g < 4 && blizko) s.img.loading = 'eager';
+    s.cx = m[0]; s.cy = m[1]; s.cr = m[2] - parseFloat(s.el.style.getPropertyValue('--r')) * (g ? 1 : .6);
+    if (tik || tiho.matches) srazu(s); else pusk(s);
+  });
+  st.schet.textContent = `${st.verh + 1} из ${N}`;
+};
+const listat = (st, sh, brosok) => {
+  const N = st.sn.length, s = st.sn[st.verh], fokus = s.el.contains(document.activeElement);
+  st.verh = (st.verh + sh + N) % N;
+  if (tiho.matches) koloda(st, true);
+  else {
+    // верхний снимок улетает вбок и ложится под низ колоды
+    const w = s.el.offsetWidth * 1.25 * -sh;
+    const kuda = brosok || s.x;
+    const kopiya = s.el.cloneNode(true); kopiya.inert = true; kopiya.setAttribute('aria-hidden', 'true');
+    kopiya.style.zIndex = N + 5; st.pole.append(kopiya);
+    kopiya.animate([{ translate: '0 0', rotate: '0deg', opacity: 1 }, { translate: `${w - kuda * .3}px 30px`, rotate: `${-sh * 16}deg`, opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.3,.5,.6,1)' }).finished.catch(() => {}).then(() => kopiya.remove());
+    koloda(st); srazu(s);
+    const v = st.sn[st.verh]; v.el.classList.remove('om-nadel'); void v.el.offsetWidth; v.el.classList.add('om-nadel');
   }
-  // мышь проходит по щиту и раскачивает планки, как занавеску
-  if (e.pointerType !== 'mouse') return;
-  const x = e.clientX, v = px === null ? 0 : ogr(x - px, -60, 60); px = x;
-  if (!v) return;
-  const c = (x - shit.getBoundingClientRect().left) / shag - .5;
-  pl.forEach((p, i) => { const b = Math.exp(-Math.pow((i - c) / 1.5, 2)); if (b > .03) p.v = ogr(p.v + v * b * 7, -330, 330); });
-  zapusk();
+  if (fokus) st.sn[st.verh].kn.focus({ preventScroll: true });
+};
+for (const st of stoly) {
+  const n = document.createElement('div');
+  n.className = 'om-listat';
+  n.innerHTML = '<p aria-live="polite"></p><div class="om-knopki"><button class="om-kn" type="button">Назад</button><button class="om-kn" type="button">Дальше</button></div>';
+  st.el.append(n); st.schet = n.firstChild;
+  n.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => listat(st, i ? 1 : -1)));
+}
+const razlozhit = () => {
+  tyan = null;
+  for (const st of stoly) {
+    st.el.classList.toggle('om-koloda', !shirQ.matches);
+    if (!shirQ.matches) { koloda(st, true); continue; }
+    st.sn.forEach(s => { s.el.inert = false; s.el.style.zIndex = s.el.style.opacity = ''; s.cx = s.cy = s.cr = 0; srazu(s); });
+  }
+};
+razlozhit();
+shirQ.addEventListener('change', razlozhit);
+let sh0 = innerWidth;
+addEventListener('resize', () => { // стол сжался: сдвиги сжимаются вместе с ним
+  if (innerWidth === sh0) return; const k = innerWidth / sh0; sh0 = innerWidth;
+  if (shirQ.matches) for (const s of vse) if (s.x || s.y) { s.x *= k; s.y *= k; polozhit(s); }
 });
-shit.addEventListener('pointerleave', () => px = null);
+
+/* ---- рука */
+let glotat = false;
+for (const s of vse) {
+  s.el.addEventListener('pointerdown', e => {
+    if (e.button || !e.isPrimary) return;
+    glotat = false; s.vx = s.vy = 0;
+    tyan = { s, id: e.pointerId, x: e.clientX, y: e.clientY, x0: s.x, y0: s.y, px: e.clientX, py: e.clientY, t: e.timeStamp, vx: 0, vy: 0, edet: false };
+  });
+  s.kn.addEventListener('click', e => { if (glotat) { glotat = false; return; } otkryt(s.n); });
+  s.el.querySelector('figcaption').addEventListener('click', () => { if (glotat) glotat = false; else otkryt(s.n); });
+  s.kn.addEventListener('focus', () => { if (s.kn.matches(':focus-visible')) naverh(s); });
+  s.kn.addEventListener('keydown', e => {
+    const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!k || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!shirQ.matches) { if (k[0]) { e.preventDefault(); listat(s.st, k[0]); } return; }
+    e.preventDefault(); naverh(s);
+    const [a, b, c, d] = predely(s); s.x = ogr(s.x + k[0] * 40, a, b); s.y = ogr(s.y + k[1] * 40, c, d);
+    if (!tiho.matches) { s.vr += k[0] * 60; pusk(s); } polozhit(s);
+  });
+  s.el.addEventListener('dragstart', e => e.preventDefault());
+}
+addEventListener('pointermove', e => {
+  if (!tyan) return shoroh(e);
+  if (e.pointerId !== tyan.id) return;
+  const s = tyan.s, dx = e.clientX - tyan.x, dy = e.clientY - tyan.y;
+  if (!tyan.edet) {
+    if (Math.hypot(dx, dy) < 7) return;
+    if (e.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx)) { tyan = null; return; } // палец крутит страницу
+    tyan.edet = true; glotat = true; s.el.setPointerCapture(e.pointerId); s.el.classList.add('om-tyanut'); naverh(s);
+  }
+  const dt = Math.max(4, e.timeStamp - tyan.t) / 1000;
+  tyan.vx += ((e.clientX - tyan.px) / dt - tyan.vx) * .4; tyan.vy += ((e.clientY - tyan.py) / dt - tyan.vy) * .4;
+  if (shirQ.matches && !tiho.matches) for (const d of s.st.sn) if (d !== s) { // соседние листы шевелятся под рукой
+    const w = d.el.offsetWidth, a = Math.hypot(d.el.offsetLeft + d.x - s.el.offsetLeft - s.x, d.el.offsetTop + d.y - s.el.offsetTop - s.y) / w;
+    if (a < .8) { d.vr = ogr(d.vr + (e.clientX - tyan.px) * (.8 - a) * 2.2, -50, 50); pusk(d); }
+  }
+  tyan.px = e.clientX; tyan.py = e.clientY; tyan.t = e.timeStamp;
+  if (shirQ.matches) { const [a, b, c, d] = predely(s); s.x = ogr(tyan.x0 + dx, a, b); s.y = ogr(tyan.y0 + dy, c, d); } else { s.x = tyan.x0 + dx; s.y = tyan.y0 + dy * .25; }
+  if (tiho.matches) polozhit(s); else pusk(s);
+});
 const otpustil = e => {
-  if (rano) { // весь жест прошёл, пока щит крутился: листаем следом
-    const t = rano, dx = e.clientX - t.x; rano = null;
-    if (e.type !== 'pointercancel' && Math.abs(dx) > W * .15) poehali(itog() - Math.sign(dx), t.n, Math.sign(dx));
-    return;
-  }
-  if (!tyan) return;
-  const t = tyan, dx = e.clientX - t.x; tyan = null; shit.classList.remove('om-tyanut');
-  if (e.type === 'pointercancel' && !t.s) return;
-  if (!t.s) { const s = Math.abs(dx) > 30 ? Math.sign(dx) : -1; poehali(tek - s, t.n, s); return; } // без анимации протягивание тоже листает
-  const da = g > .24;
-  anim = { a: g, b: da ? 1 : 0, t: 0, ms: 200 + 900 * (da ? 1 - g : g) };
-  if (da) podpisi(cel);
-  zapusk();
+  if (!tyan || e.pointerId !== tyan.id) return;
+  const { s, vx, vy, edet, t } = tyan; tyan = null;
+  if (!edet) return;
+  s.el.classList.remove('om-tyanut');
+  setTimeout(() => glotat = false, 60);
+  const svezho = e.timeStamp - t < 80 ? 1 : 0;
+  if (shirQ.matches) { if (!tiho.matches) { s.vx = ogr(vx, -2600, 2600) * svezho; s.vy = ogr(vy, -2600, 2600) * svezho; pusk(s); } return; }
+  const put = s.x - s.cx + vx * .12 * svezho;
+  if (e.type !== 'pointercancel' && Math.abs(put) > 70) listat(s.st, put < 0 ? 1 : -1, s.x);
+  else if (tiho.matches) srazu(s); else pusk(s);
 };
-shit.addEventListener('pointerup', otpustil);
-shit.addEventListener('pointercancel', otpustil);
-// повторное нажатие на выбранное направление возвращает фото
-knopki.forEach(k => k.addEventListener('click', () => {
-  const n = +k.dataset.omN, b = k.getBoundingClientRect();
-  poehali(n === itog() ? 0 : n, shag ? nomer(b.left + b.width / 2) : 0);
-}));
+addEventListener('pointerup', otpustil); addEventListener('pointercancel', otpustil);
+// мышь быстро прошла над столом: бумага качнулась
+let mx = null;
+const shoroh = e => {
+  if (e.pointerType !== 'mouse' || !shirQ.matches || tiho.matches) return;
+  const v = mx === null ? 0 : e.clientX - mx; mx = e.clientX;
+  const el = Math.abs(v) > 5 && e.target.closest && e.target.closest('.om-sn'); if (!el || okno.open) return;
+  const s = vse.find(a => a.el === el); if (s) { s.vr = ogr(s.vr + ogr(v, -40, 40) * .9, -45, 45); pusk(s); }
+};
 
-const zagruzit = async () => {
-  const vse = IMENA.map((_, n) => { const i = new Image(); i.src = url(n).slice(5, -2); return i.decode().catch(() => {}); });
-  await Promise.all([vse[0], vse[N - 1], vse[1]]);
+/* ---- снимки падают на стол, следом надеваются очки */
+const upal = (s, zad) => {
+  const el = s.el;
+  if (tiho.matches || !el.classList.contains('om-zhdet')) { el.classList.remove('om-zhdet', 'om-bez'); return; }
+  const st = s.n % 2 ? 1 : -1;
+  setTimeout(() => {
+    el.classList.remove('om-zhdet');
+    s.list.animate([{ opacity: 0, transform: `translate(${st * 160}px,-260px) rotate(${st * 38}deg) scale(1.55)` }, { opacity: 1, offset: .3 }, { transform: 'translate(0,4px) rotate(-1.5deg) scale(.985)', offset: .8 }, { transform: 'none' }], { duration: 780, easing: 'cubic-bezier(.25,.6,.3,1)' });
+    setTimeout(() => { el.classList.remove('om-bez'); el.classList.add('om-nadel'); setTimeout(() => el.classList.remove('om-nadel'), 800); }, 640);
+  }, zad);
 };
-let nachato = false;
-const nachat = async () => {
-  if (nachato) return; nachato = true;
-  await zagruzit();
-  // щит приезжает с работой на планках и один раз переворачивается на фото
-  if (stoit !== null) { cel = tek = krug(+(q.get('om-n') || 0)); podpisi(tek); }
-  else if (!tiho.matches && tek === 0) tek = N - 1;
-  gotov = true; postroit(); shit.classList.add('om-gotov');
-  if (stoit !== null) { ot = Math.round(pl.length * .3); nastroit(tek + 1, -1); g = stoit; risuy(); blok.dataset.omGotov = ''; return; }
-  povorotNaFoto();
+const podhod = new IntersectionObserver(e => {
+  if (!e.some(z => z.isIntersecting)) return;
+  podhod.disconnect(); blizko = true;
+  vse.forEach(s => { if ((s.i - s.st.verh + s.st.sn.length) % s.st.sn.length < 4) s.img.loading = 'eager'; });
+}, { rootMargin: '150% 0px' });
+podhod.observe(blok);
+if (!tiho.matches) {
+  vse.forEach(s => s.el.classList.add('om-zhdet', 'om-bez'));
+  const o = new IntersectionObserver(zz => {
+    let k = 0;
+    for (const e of zz) if (e.isIntersecting) { const s = vse.find(a => a.el === e.target); o.unobserve(e.target); upal(s, shirQ.matches ? 110 * k++ : 90 * Math.max(0, 3 - (s.i - s.st.verh + s.st.sn.length) % s.st.sn.length)); }
+  }, { threshold: .12 });
+  vse.forEach(s => o.observe(s.el));
+}
+
+/* ---- ролик играет, только пока виден */
+const rolik = (img, roditel) => {
+  const v = document.createElement('video');
+  v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+  v.src = img.getAttribute('src').replace('-m.webp', '.mp4'); roditel.append(v); return v;
 };
-const povorotNaFoto = () => {
-  if (pokazan || !gotov || !vid) return;
-  pokazan = true;
-  if (tek === N - 1 && !anim) setTimeout(() => { if (tek === N - 1 && !anim && !tyan && slova[0].classList.contains('om-vidno')) { ot = 0; nastroit(0, -1); anim = { a: 0, b: 1, t: 0, ms: 2100 }; zapusk(); } }, 450);
+const igrat = v => v.play().catch(() => {});
+const vs = vse.find(s => s.img.hasAttribute('data-video'));
+if (vs && !tiho.matches) {
+  let v = null, vidno = false;
+  const reshit = () => { const g = vidno && !document.hidden && !okno.open && !vs.el.inert; if (g) { v = v || rolik(vs.img, vs.kn); igrat(v); } else if (v) v.pause(); };
+  new IntersectionObserver(e => { vidno = e[e.length - 1].isIntersecting; reshit(); }, { threshold: .2 }).observe(vs.el);
+  new MutationObserver(reshit).observe(vs.el, { attributes: true, attributeFilter: ['inert'] });
+  document.addEventListener('visibilitychange', reshit); okno.addEventListener('close', reshit); vs.reshit = reshit;
+}
+
+/* ---- крупно */
+const tekst = okno.querySelector('.om-tekst'), schet = okno.querySelector('.om-schet');
+let tek = 0, bol = null, zakr = false;
+const bolshoj = n => {
+  const s = vse[n], d = document.createElement('div'), v = document.createElement('div');
+  const src = s.img.getAttribute('src'), i = new Image();
+  d.className = 'om-bol'; v.style.backgroundImage = `url("${s.img.currentSrc || s.img.src}")`; i.alt = s.pod; i.draggable = false; i.src = src.replace('-m.', '-b.');
+  v.append(i); d.append(v);
+  if (s === vs) { const r = rolik(s.img, v); if (tiho.matches) { r.controls = true; r.style.pointerEvents = 'auto'; } else igrat(r); }
+  const o = s.kn.querySelector('svg'); if (o) { v.append(o.cloneNode(true)); if (!tiho.matches) d.classList.add('om-nadel'); }
+  d.dataset.ar = s.img.width / s.img.height; return d;
 };
-new IntersectionObserver((e, o) => { if (e[e.length - 1].isIntersecting) { o.disconnect(); nachat(); } }, { rootMargin: '700px' }).observe(shit);
-new IntersectionObserver(e => { vid = e[e.length - 1].intersectionRatio >= .35; if (vid) { povorotNaFoto(); zapusk(); } }, { threshold: [0, .35, .6] }).observe(shit);
-document.addEventListener('visibilitychange', () => { if (!document.hidden && gotov) zapusk(); });
-let rid = 0;
-addEventListener('resize', () => { cancelAnimationFrame(rid); rid = requestAnimationFrame(() => { if (gotov && shit.clientWidth !== W) postroit(); }); });
+const razmer = d => {
+  const W = krupno.clientWidth - 24, H = krupno.clientHeight - 24, a = +d.dataset.ar, w = Math.min(W, H * a, 960);
+  d.style.setProperty('--bw', w + 24 + 'px'); d.style.setProperty('--bh', w / a + 24 + 'px');
+};
+const podpis = n => { tekst.textContent = vse[n].pod; schet.textContent = `${n + 1} из ${vse.length}`; };
+const otkryt = n => {
+  tek = n; zakr = false; podpis(n); okno.showModal(); document.documentElement.style.overscrollBehavior = 'none';
+  krupno.textContent = ''; bol = bolshoj(n); krupno.append(bol); razmer(bol); vs && vs.reshit && vs.reshit();
+  if (tiho.matches) return;
+  const a = vse[n].el.getBoundingClientRect(), b = bol.getBoundingClientRect(); // снимок поднимается со своего места
+  bol.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) rotate(${getComputedStyle(vse[n].el).getPropertyValue('--r')}) scale(${a.width / b.width})` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  okno.animate([{ backgroundColor: 'rgba(13,7,62,0)' }, { backgroundColor: 'rgba(13,7,62,.985)' }], 300);
+  okno.querySelector('.om-ryadom').animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'ease-out' });
+};
+const dalshe = (sh, ot = 0) => {
+  const star = bol; tek = (tek + sh + vse.length) % vse.length;
+  podpis(tek); bol = bolshoj(tek); krupno.prepend(bol); razmer(bol);
+  [1, -1].forEach(k => { new Image().src = vse[(tek + k + vse.length) % vse.length].img.src.replace('-m.', '-b.'); });
+  if (tiho.matches) { star.remove(); return; }
+  star.animate([{ transform: `translateX(${ot}px) rotate(${ot * .03}deg)`, opacity: 1 }, { transform: `translate(${-sh * Math.max(420, innerWidth * .6)}px,60px) rotate(${-sh * 22}deg)`, opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.4,.2,.7,1)', fill: 'forwards' }).finished.catch(() => {}).then(() => star.remove());
+  bol.animate([{ transform: `rotate(${sh * 6}deg) scale(.86)`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
+};
+const zakryt = () => {
+  if (zakr) return; zakr = true;
+  if (tiho.matches) return okno.close();
+  okno.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'none' }).finished.catch(() => {}).then(() => okno.close());
+};
+okno.addEventListener('cancel', e => { e.preventDefault(); zakryt(); });
+okno.addEventListener('close', () => {
+  document.documentElement.style.overscrollBehavior = ''; krupno.textContent = '';
+  const s = vse[tek]; if (!shirQ.matches) { s.st.verh = s.i; koloda(s.st, true); } s.kn.focus({ preventScroll: true });
+});
+okno.querySelector('.om-zakryt').addEventListener('click', zakryt);
+okno.querySelectorAll('[data-om-shag]').forEach(b => b.addEventListener('click', () => dalshe(+b.dataset.omShag)));
+okno.addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); dalshe(k); } });
+okno.addEventListener('wheel', e => e.preventDefault(), { passive: false });
+let sv = null;
+okno.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary || e.target.closest('button,video')) return; sv = { x: e.clientX, id: e.pointerId, v: krupno.contains(e.target), mimo: !e.target.closest('.om-bol,.om-ryadom') }; if (sv.v) krupno.setPointerCapture(e.pointerId); });
+okno.addEventListener('pointermove', e => { if (sv && sv.v && e.pointerId === sv.id && !tiho.matches) { const d = e.clientX - sv.x; bol.style.transform = `translateX(${d}px) rotate(${d * .03}deg)`; } });
+okno.addEventListener('pointerup', e => {
+  if (!sv || e.pointerId !== sv.id) return; const d = e.clientX - sv.x, { v, mimo } = sv; sv = null;
+  bol.style.transform = '';
+  if (v && Math.abs(d) > 60) return dalshe(d < 0 ? 1 : -1, d);
+  if (v && d && !tiho.matches) bol.animate([{ transform: `translateX(${d}px) rotate(${d * .03}deg)` }, { transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  if (mimo && Math.abs(d) < 6) zakryt();
+});
+okno.addEventListener('pointercancel', () => { sv = null; if (bol) bol.style.transform = ''; });
+addEventListener('resize', () => { if (okno.open && bol) razmer(bol); });
 })();

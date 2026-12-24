@@ -74,6 +74,12 @@
 .dlg-foto>i,.dlg-foto>span{position:absolute;left:0;bottom:0;width:min(100cqw,100cqh);height:min(100cqh,116cqw);border-radius:36px;transition:transform .5s ease-out}
 .dlg-foto>i{background:linear-gradient(140deg,#ff2f92,#8a3cf5 55%,#2f8bff);box-shadow:0 34px 80px rgba(8,4,60,.42);transform:rotateZ(calc(4deg + var(--dlg-mx,0)*2deg)) rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg)) scale(.97)}
 .dlg-foto>span{overflow:hidden;transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg))}
+/* очки нарисованы отдельным слоем в координатах кадра: slice повторяет object-fit:cover, поэтому держатся на глазах при любой рамке */
+.dlg-ochki{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.dlg-stekla{fill:#ff2f92;fill-opacity:.3}
+.dlg-oprava{stroke:#ff2f92;stroke-width:15}
+.dlg-blik{stroke:#fff;stroke-width:7;opacity:.92}
+.dlg-oprava path,.dlg-blik path{stroke-dasharray:1}
 .dlg-foto img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
 .dlg-podp{position:absolute;left:18px;bottom:18px;padding:12px 22px 13px;border-radius:999px;background:#fff;color:#140c56;font-size:clamp(16px,1.3vw,20px);font-weight:500;line-height:1.25;letter-spacing:-.015em}
 .dlg-p{display:flex;flex-direction:column;min-height:0;gap:22px}
@@ -123,7 +129,7 @@
 .dlg-ne{grid-column:1/-1}
 @media (max-width:900px){
   /* высоту первого шага запоминает dialog.js, чтобы страница под блоком не прыгала */
-  .dlg{height:auto;min-height:var(--dlg-mh,0);padding-block:44px;font-size:17px}
+  .dlg{height:auto;min-height:var(--dlg-mh,0);padding-block:74px 40px;font-size:17px}
   .dlg-set{display:flex;flex-direction:column;gap:18px;height:auto}
   .dlg-l{flex:none;display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
   .dlg-zag{grid-column:2;font-size:clamp(30px,8.6vw,54px)}
@@ -137,12 +143,13 @@
   .dlg-lenta{gap:12px}.dlg-lenta p{font-size:clamp(20px,5.5vw,28px)}.dlg .dlg-lenta .dlg-primer{font-size:17px}
   .dlg .dlg-otvet{font-size:19px;min-height:50px;padding:10px 18px 11px;gap:10px;max-width:94%}
   .dlg .dlg-otvet:has(img){padding:7px 16px 7px 7px}.dlg-otvet img{width:84px;border-radius:12px}
-  .dlg-plitki{gap:8px}.dlg .dlg-plitki{margin-bottom:10px}
+  .dlg-plitki{gap:6px}.dlg .dlg-plitki{margin-bottom:10px}
   .dlg .dlg-plitka{border-radius:16px}.dlg-plitka img{height:auto;aspect-ratio:16/9}
-  .dlg-plitka span{font-size:clamp(11px,3.4vw,18px);padding:6px 0 9px;letter-spacing:-.03em}
+  .dlg-plitka span{font-size:clamp(14.8px,3.84vw,18px);padding:6px 0 9px;letter-spacing:-.058em;font-weight:470}
   .dlg-stroka,.dlg-pult-4{grid-template-columns:minmax(0,1fr);gap:10px}
   .dlg-kn{min-height:60px}
   .dlg .dlg-pult .dlg-kn{width:100%}
   .dlg .dlg-pult-3:has(.dlg-osh:not(:empty)) .dlg-kn{margin:0}
 }
+@media (max-width:384px){.dlg-plitki{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.dlg,.dlg *,.dlg ::before,.dlg ::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

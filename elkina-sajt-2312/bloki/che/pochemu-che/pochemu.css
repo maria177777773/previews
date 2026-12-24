@@ -12,20 +12,15 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 .pch :focus-visible{outline:3px solid #fff;outline-offset:4px}
 .pch-nazad{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin:18px var(--kraj) 0;font-size:17px;font-weight:560;text-decoration:none}
 .pch-nazad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-/* первый экран: ярко-зелёный, Че крупно слева, рассказ и снимок справа */
-.pch-verh{display:grid;grid-template-columns:minmax(0,44vw) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(40px,5vw,104px);overflow:clip;background:#c6ff1a;color:#111}
-.pch-verh :focus-visible{outline-color:#111}
-.pch-nazad{grid-area:1/1/2/3;justify-self:start}
-.pch-verh h1{grid-area:2/1/3/3;position:relative;z-index:1;padding:clamp(20px,2.4vw,44px) var(--kraj) 0;font-size:clamp(46px,6.6vw,128px);line-height:.98;font-weight:640;letter-spacing:-.05em;text-wrap:balance}
-.pch-krup{grid-area:3/1/5/2;align-self:end;position:relative}
-.pch-krup::before{content:"";position:absolute;left:20%;top:3%;width:74%;aspect-ratio:1;border-radius:50%;background:#ff2e88}
-.pch-krup img{position:relative;display:block;width:100%;height:auto}
-.pch-slova{grid-area:3/2;padding:clamp(32px,3.6vw,68px) var(--kraj) 0 0}
-.pch-slova p{font-size:clamp(18px,1.4vw,25px);line-height:1.5;margin-bottom:16px;text-wrap:pretty}
-.pch-slova .pch-lid{font-size:clamp(23px,2vw,36px);line-height:1.24;font-weight:600;letter-spacing:-.02em;margin-bottom:20px}
-.pch-foto{grid-area:4/2;margin:clamp(20px,2vw,40px) 0 0;padding:0 var(--kraj) clamp(48px,4.6vw,88px) 0}
-.pch-foto img{display:block;width:100%;max-width:750px;height:auto}
-.pch-foto figcaption{padding-top:12px;font-size:16px;line-height:1.4}
+/* первый экран: заголовок и рассказ слева, снимок у правого края */
+.pch-verh{display:grid;grid-template-columns:minmax(0,1fr) min(52vw,860px);grid-template-rows:auto 1fr;column-gap:clamp(36px,4.4vw,88px);align-items:start;margin-top:22px}
+.pch-verh h1{grid-area:1/1/2/3;position:relative;z-index:1;padding-left:var(--kraj);font-size:clamp(72px,11.6vw,220px);line-height:.8;font-weight:640;letter-spacing:-.065em;margin-bottom:.34em}
+.pch-foto{grid-area:2/2}
+.pch-foto img{display:block;width:100%;height:auto}
+.pch-foto figcaption{padding:14px var(--kraj) 0 0;font-size:16px;line-height:1.4}
+.pch-slova{grid-area:2/1;padding:0 0 0 var(--kraj)}
+.pch-slova p{font-size:clamp(18px,1.48vw,24px);line-height:1.5;margin-bottom:16px;text-wrap:pretty}
+.pch-slova .pch-lid{font-size:clamp(23px,1.95vw,32px);line-height:1.24;font-weight:560;letter-spacing:-.02em;margin-bottom:20px}
 /* раскрытая тетрадь с фактами */
 .pch-tetr{position:relative;margin:clamp(64px,8vw,120px) var(--kraj) 0;padding:clamp(40px,4.4vw,72px) clamp(24px,4.6vw,76px) clamp(30px,3.4vw,56px);border-radius:10px;color:#17104f;box-shadow:0 3px 0 #d9d0bb,0 6px 0 #fbf7ec,0 9px 0 #d9d0bb,0 34px 60px rgba(6,3,46,.5);
   background:linear-gradient(90deg,transparent calc(50% - 46px),rgba(23,16,79,.17) 50%,transparent calc(50% + 46px)),linear-gradient(rgba(40,90,220,.15) 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,rgba(40,90,220,.15) 1px,transparent 1px) -1px 0/24px 24px,#fbf7ec}
@@ -47,14 +42,14 @@ body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;-we
 .pch-avtor a{text-underline-offset:4px}
 @media(hover:hover){.pch .pch-kn:hover{background:#ffe600;color:#111}}
 @media(max-width:1000px){
-  .pch-verh{display:flex;flex-direction:column;align-items:stretch}
-  .pch-nazad{align-self:flex-start}
-  .pch-verh h1{font-size:clamp(42px,11.4vw,88px)}
-  .pch-krup{order:3;align-self:center;width:min(100%,640px);margin-top:14px}
-  .pch-slova{padding:26px var(--kraj) 0;max-width:720px}
-  .pch-foto{padding:0 var(--kraj)}
+  .pch-verh{display:block;margin-top:14px}
+  .pch-verh h1{font-size:clamp(52px,17vw,150px);margin-bottom:.24em}
+  .pch-foto{margin:0}.pch-foto figcaption{padding:12px var(--kraj) 0}
+  .pch-slova{padding:32px var(--kraj) 0;max-width:720px}
   .pch-tetr{margin-left:10px;margin-right:10px;background:linear-gradient(rgba(40,90,220,.15) 1px,transparent 1px) 0 -1px/24px 24px,linear-gradient(90deg,rgba(40,90,220,.15) 1px,transparent 1px) -1px 0/24px 24px,#fbf7ec}
   .pch-tetr h2{max-width:none}.pch-tetr ul{grid-template-columns:1fr}
   .pch-kn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.pch *{transition:none!important}}
+/* длинный заголовок держится внутри полей */
+.pch h1,main h1{font-size:clamp(38px,7vw,150px);text-wrap:balance}

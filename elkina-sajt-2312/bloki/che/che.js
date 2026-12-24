@@ -7,7 +7,7 @@ const tiho=matchMedia('(prefers-reduced-motion:reduce)'),odna=matchMedia('(max-w
 const ogr=(x,a,b)=>Math.min(b,Math.max(a,x)),gl=x=>{x=ogr(x,0,1);return x*x*(3-2*x);},zhdu=ms=>new Promise(r=>setTimeout(r,ms));
 
 // ---- содержание книги ----
-const P={b1:'Читай как Чегевара',b9:'Аста ла виста, скука',b13:'Берет не выдаём. Книги да',b16:'Че читаем?',b17:'Устрой переворот страницы',b18:'Банк клуба Че: 5 песо за главу',b19:'Вива ла книга!',b20:'Вызов принят',b21:'Хочешь изменить мир? Начни с оглавления',b23:'Аста ла глава, сьемпре!',b24:'Не листай ленту, листай книгу',b26:'Непрочитанная глава? Значит, расстрел взглядом',b25:'Книга на 400 страниц? Вызов принят',b27:'Вся власть читателям',b28:'Книжный суп',
+const P={b1:'Читай как Чегевара',b9:'Аста ла виста, скука',b13:'Берет не выдаём. Книги да',b16:'Че читаем?',b17:'Устрой переворот страницы',b18:'Банк клуба Че: 5 песо за главу',b19:'Вива ла книга!',b20:'Вызов принят',b21:'Хочешь изменить мир? Начни с оглавления',b23:'Аста ла глава, сьемпре!',b24:'Не листай ленту, листай книгу',b25:'Книга на 400 страниц? Вызов принят',b27:'Вся власть читателям',b28:'Книжный суп',
  v2:'Товарищ! Вступай в книжный клуб',v3:'Увидимся в книжном клубе',v4:'Вступай в книжный клуб!',v6:'Книжный клуб ищет читателей',v7:'Книжный клуб Че открыт',v8:'Книжный клуб Че открыт. Вступай!',v9:'Вступай в клуб и получи карту банка Че',v10:'Всё это ты прочитаешь',v11:'Вступай в клуб и получи чёрную карту Че',
  g3:'Чегевара. Читай до победы!',g4:'Революция начинается с одной страницы',g11:'Корешки, кореша по книгам',g15:'А ты читаешь?',g16:'Читай! Книжный клуб Чегевара',g17:'Вести книжного клуба',g18:'Чегевара, книжный клуб',g20:'Вождь смотрит, что ты читаешь'};
 const p=i=>({t:'p',i}),a=(i,slovo,fon,cv)=>({t:'a',i,slovo,fon,cv}),G=(i,fon)=>({G:1,i,fon});
@@ -18,7 +18,7 @@ const RAZV=[
  [p('b23'),p('b20')],[a('vstrecha','Встреча','#ffe600'),p('v6')],G('g11','#1f46ff'),
  [p('b25'),p('b13')],[{t:'s',i:['g3','g16']},p('b16')],[a('glavnaya','Вызовы','#d2231c','#fff'),p('v9')],G('g17','#f0eadb'),
  [p('b27'),a('nagrady','Награды','#6a2cf5','#fff')],G('g15','#111')];
-const STENA=[['b9',-1.335,-.34,-3],['v2',-1.79,0,2],['v11',-1.335,.34,3],['v8',1.335,-.34,3],['v3',1.79,0,-2],['v7',1.335,.34,-3]];// по три с каждой стороны, без перекрытий: ширина плаката .37
+const STENA=[['b9',-1.42,-.36,-8],['v2',-1.83,.02,5],['v11',-1.38,.42,7],['v8',1.42,-.37,7],['v3',1.85,.03,-6],['v7',1.4,.43,-8]];
 const EKR={golosa:'голосование за книгу',kniga:'чтение книги по главам',vstrecha:'встреча клуба по сценарию',glavnaya:'вызов недели',nagrady:'песо и коллекция портретов'};
 const imya=o=>o.t==='a'?'Экран клуба: '+EKR[o.i]:o.t==='s'?o.i.map(imya0).join('. '):o.t==='0'?'':imya0(o.i),imya0=i=>'Плакат «'+P[i]+'»';
 let KN=[];// [{l,r}]
@@ -46,7 +46,7 @@ const sc=$('.che-scena'),mir=el('div','che-mir'),kn=el('div','che-kniga');
 const doskL=el('div','che-dosk che-dosk-l'),doskP=el('div','che-dosk che-dosk-p'),obL=el('div','che-obrez che-obrez-l'),obP=el('div','che-obrez che-obrez-p'),
  stL=el('div','che-st che-st-l'),stP=el('div','che-st che-st-p'),tL=el('div','che-ten che-ten-l'),tP=el('div','che-ten che-ten-p');
 kn.append(doskL,doskP,obL,obP,stL,stP,tL,tP);
-for(const[i,x,y,r]of STENA){const e=el('button','che-plakat');e.type='button';e.style.cssText=`--che-x:${x};--che-y:${y};--che-r:${r}deg`;e.setAttribute('aria-label','Увеличить плакат «'+P[i]+'»');mir.append(e);e.dataset.i=i;}
+for(const[i,x,y,r]of STENA){const e=el('div','che-plakat');e.style.cssText=`--che-x:${x};--che-y:${y};--che-r:${r}deg`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
 mir.append(kn);sc.append(mir);
 const schet=$('.che-schet'),chtec=$('.che-chtec');
 let W=0,H=0,s=0,hod=null,intro=null,otkryta=false;
@@ -141,7 +141,7 @@ const vylet=async()=>{const ya=intro={anim:0};
 
 // ---- управление ----
 S.querySelectorAll('[data-che]').forEach(b=>b.addEventListener('click',()=>idti(+b.dataset.che)));
-let tyan=null,vidno=false,tyanuli=0;
+let tyan=null,vidno=false;
 sc.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;tyan={x:e.clientX,y:e.clientY,x1:e.clientX,t1:e.timeStamp,v:0,h:null};});
 sc.addEventListener('pointermove',e=>{const t=tyan;if(!t){myshka(e);return;}const dx=e.clientX-t.x,dy=e.clientY-t.y;
  if(!t.h){if(Math.abs(dx)<7||Math.abs(dx)<Math.abs(dy))return;if(tiho.matches){tyan=null;idti(dx<0?1:-1);return;}
@@ -149,8 +149,8 @@ sc.addEventListener('pointermove',e=>{const t=tyan;if(!t){myshka(e);return;}cons
   nachat(dx<0?1:-1);t.h=hod;hod.tyan=1;t.x=e.clientX;sc.classList.add('che-tyanet');}
  if(hod!==t.h)return;const dt=e.timeStamp-t.t1;if(dt>0)t.v=.6*(e.clientX-t.x1)/dt+.4*t.v;t.x1=e.clientX;t.t1=e.timeStamp;
  const put=ogr(-(e.clientX-t.x)*t.h.d/(W*(odna.matches?.95:1.7)),0,1);t.h.p=t.h.d>0?put:1-put;risuj();});
-const otpustil=(e,otmena)=>{const t=tyan;tyan=null;sc.classList.remove('che-tyanet');if(!t)return;if(t.h)tyanuli=e.timeStamp;
- if(!t.h){if(otmena||e.target.closest('.che-plakat')||Math.hypot(e.clientX-t.x,e.clientY-t.y)>8)return;const r=kn.getBoundingClientRect(),x=e.clientX-(odna.matches?innerWidth*.3:sc.getBoundingClientRect().left+sc.clientWidth/2);
+const otpustil=(e,otmena)=>{const t=tyan;tyan=null;sc.classList.remove('che-tyanet');if(!t)return;
+ if(!t.h){if(otmena||Math.hypot(e.clientX-t.x,e.clientY-t.y)>8)return;const r=kn.getBoundingClientRect(),x=e.clientX-(odna.matches?innerWidth*.3:sc.getBoundingClientRect().left+sc.clientWidth/2);
   if(!odna.matches&&Math.abs(x)>W*1.05)return;idti(x<0?-1:1);return;}
  if(hod!==t.h)return;const put=t.h.d>0?t.h.p:1-t.h.p,sk=e.timeStamp-t.t1<90?-t.v*t.h.d:0,da=!otmena&&(put>.3&&sk>-.3||sk>.35);
  dovesti(da,ogr(620*(da?1-put:put)+160,200,700));};
@@ -163,38 +163,6 @@ let mx=0,my=0,cx=0,cy=0,mid=0;
 const kach=()=>{mid=0;cx+=(mx-cx)*.09;cy+=(my-cy)*.09;if(otkryta&&!intro)polozh(0,0,0,5-cy*3,cx*5,0,0);if(Math.abs(mx-cx)+Math.abs(my-cy)>.004)mid=requestAnimationFrame(kach);};
 const myshka=e=>{if(e.pointerType!=='mouse'||tiho.matches)return;const r=sc.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;if(!mid)mid=requestAnimationFrame(kach);};
 sc.addEventListener('pointerleave',()=>{if(tyan)return;mx=my=0;if(!mid)mid=requestAnimationFrame(kach);});
-
-// ---- плакат на весь экран: клик, Esc, стрелки, свайп ----
-const imyaF=f=>f.startsWith('a-')?'Экран клуба: '+EKR[f.slice(2)]:imya0(f);
-let lb=null;
-const sozdat=()=>{const d=el('dialog','che-lb'),kadr=el('div','che-lb-kadr'),pod=el('p','che-lb-pod'),kn=(c,n,put,f)=>{const b=el('button','che-lb-kn '+c);b.type='button';b.setAttribute('aria-label',n);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+put+'"/></svg>';b.addEventListener('click',f);d.append(b);return b;};
- pod.setAttribute('aria-live','polite');d.append(kadr);
- const o={d,sp:[],n:0,otkuda:null,nomer:0};
- const nz=kn('che-lb-naz','Предыдущий','M15 4 7 12l8 8',()=>o.list(-1)),vp=kn('che-lb-vper','Следующий','m9 4 8 8-8 8',()=>o.list(1)),zk=kn('che-lb-zakr','Закрыть','M5 5l14 14M19 5 5 19',()=>d.close());d.append(pod);S.append(d);
- o.pokaz=async(napr,rect)=>{const m=++o.nomer,f=o.sp[o.n],i=kart(f,imyaF(f));pod.textContent=imyaF(f)+(o.sp.length>1?'. '+(o.n+1)+' из '+o.sp.length:'');
-  await i.decode().catch(()=>{});if(m!==o.nomer)return;kadr.style.translate='';kadr.replaceChildren(i);
-  if(o.sp.length>1)for(const k of[1,-1])gruz(o.sp[(o.n+k+o.sp.length)%o.sp.length]);
-  if(tiho.matches)return;const r=i.getBoundingClientRect();
-  if(rect&&rect.width&&r.width)i.animate([{transform:`translate(${rect.left+rect.width/2-r.left-r.width/2}px,${rect.top+rect.height/2-r.top-r.height/2}px) scale(${rect.width/r.width})`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
-  else if(napr)i.animate([{transform:`translateX(${napr*90}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});};
- o.list=k=>{if(o.sp.length<2)return;o.n=(o.n+k+o.sp.length)%o.sp.length;o.pokaz(k);};
- d.addEventListener('keydown',e=>{e.stopPropagation();const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();o.list(k);}else if(/^(Arrow|Page|Home|End)/.test(e.key))e.preventDefault();});
- d.addEventListener('wheel',e=>{if(!e.ctrlKey)e.preventDefault();},{passive:false});
- let t=null,sv=false;
- d.addEventListener('pointerdown',e=>{sv=false;t=e.isPrimary&&!e.button&&!e.target.closest('button')?{x:e.clientX,y:e.clientY}:null;});
- d.addEventListener('pointermove',e=>{if(t&&e.isPrimary)kadr.style.translate=(e.clientX-t.x)+'px';});
- const kon=e=>{if(!t||!e.isPrimary)return;const x=e.clientX-t.x,y=e.clientY-t.y;t=null;sv=Math.hypot(x,y)>8;if(e.type==='pointerup'&&Math.abs(x)>50&&Math.abs(x)>Math.abs(y)&&o.sp.length>1)o.list(x<0?1:-1);else kadr.style.translate='';};
- d.addEventListener('pointerup',kon);d.addEventListener('pointercancel',kon);d.addEventListener('dragstart',e=>e.preventDefault());
- d.addEventListener('click',e=>{if(!sv&&!e.target.closest('button,img'))d.close();});
- d.addEventListener('close',()=>{o.nomer++;kadr.replaceChildren();if(o.otkuda)o.otkuda.focus({preventScroll:true});});
- o.otkr=(sp,n,ot,rect)=>{o.sp=sp;o.n=n;o.otkuda=ot;nz.hidden=vp.hidden=sp.length<2;kadr.replaceChildren();d.setAttribute('aria-label','Просмотр плакатов');d.showModal();zk.focus({preventScroll:true});o.pokaz(0,rect);};
- return o;};
-const uvel=(sp,n,ot,rect)=>(lb=lb||sozdat()).otkr(sp,n,ot,rect);
-mir.querySelectorAll('.che-plakat').forEach((b,n)=>b.addEventListener('click',e=>{if(e.timeStamp-tyanuli<350)return;uvel(STENA.map(x=>x[0]),n,b,b.getBoundingClientRect());}));
-const polosa=[...S.querySelectorAll('[data-uv]')];
-polosa.forEach((b,n)=>b.addEventListener('click',()=>uvel(polosa.map(x=>x.dataset.uv),n,b,b.getBoundingClientRect())));
-$('.che-uvel').addEventListener('click',e=>{if(intro)prervat();if(!otkryta)srazu();dosrochno();
- const sp=[...new Set(KN.flatMap(k=>[...fajly(k.l),...fajly(k.r)]))],f=[...fajly(KN[s].l),...fajly(KN[s].r)][0];uvel(sp,sp.indexOf(f),e.currentTarget);});
 
 // ---- запуск ----
 KN=sobrat();mer();for(const e of[doskL,doskP,obL,obP,stL,stP])e.classList.add('che-net');podpis();
@@ -239,7 +207,7 @@ vybor(0);
 (()=>{'use strict';
 const S=document.querySelector('section.che'),T=S&&S.querySelector('.che-tetr');if(!T)return;
 const baza=S.dataset.baza;
-if(baza){S.querySelectorAll('.che-ist img,.che-ryad img').forEach(i=>{i.src=baza+'img/'+i.getAttribute('src').split('/').pop();});S.querySelector('.che-rasskaz .che-otkr').href=baza+'pochemu-che/';}
+if(baza){S.querySelector('.che-foto img').src=baza+'img/che-gazeta-1961.webp';S.querySelector('.che-rasskaz .che-otkr').href=baza+'pochemu-che/';}
 const L=T.querySelector('.che-listy'),z=[...T.querySelectorAll('.che-zap')],k=[...T.querySelectorAll('.che-bukvy button')],tiho=matchMedia('(prefers-reduced-motion:reduce)');
 let n=0,uhod=null;
 const snyat=e=>{// лист переворачивается вокруг пружины и исчезает

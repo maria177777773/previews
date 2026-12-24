@@ -10,26 +10,26 @@
 <meta name="description" content="Мария Элькина разрабатывает сайты, ботов и ИИ-инструменты: от разбора задачи до запуска.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="bloki/ekran/fon.css?v=e1a1fa">
-<link rel="stylesheet" href="bloki/ekran/ekran.css?v=3863de">
-<link rel="stylesheet" href="bloki/che/che.css?v=47f49b">
-<link rel="stylesheet" href="bloki/raboty/raboty.css?v=d24dff">
-<link rel="stylesheet" href="bloki/dialog/dialog.css?v=00b463">
-<link rel="stylesheet" href="bloki/boty/boty.css?v=562a58">
-<link rel="stylesheet" href="bloki/kalendar/kalendar.css?v=1d2dd7">
-<link rel="stylesheet" href="bloki/polet/polet.css?v=46ed8f">
-<link rel="stylesheet" href="bloki/brending/brending.css?v=d78496">
-<link rel="stylesheet" href="bloki/tigry/tigry.css?v=7fa4a4">
-<link rel="stylesheet" href="bloki/volki/volki.css?v=0d7834">
-<link rel="stylesheet" href="bloki/globus/globus.css?v=e0fd76">
-<link rel="stylesheet" href="bloki/obo-mne/obo-mne.css?v=1df080">
-<link rel="stylesheet" href="bloki/papka/papka.css?v=121f83">
-<link rel="stylesheet" href="bloki/futer/futer.css?v=baa758">
+<link rel="stylesheet" href="bloki/ekran/fon.css?v=5f091e">
+<link rel="stylesheet" href="bloki/ekran/ekran.css?v=67791c">
+<link rel="stylesheet" href="bloki/che/che.css?v=5ab789">
+<link rel="stylesheet" href="bloki/raboty/raboty.css?v=2c0063">
+<link rel="stylesheet" href="bloki/dialog/dialog.css?v=c49f60">
+<link rel="stylesheet" href="bloki/boty/boty.css?v=36dcb3">
+<link rel="stylesheet" href="bloki/polet/polet.css?v=e93338">
+<link rel="stylesheet" href="bloki/brending/brending.css?v=e23934">
+<link rel="stylesheet" href="bloki/tigry/tigry.css?v=36b922">
+<link rel="stylesheet" href="bloki/volki/volki.css?v=5382f5">
+<link rel="stylesheet" href="bloki/globus/globus.css?v=ba1454">
+<link rel="stylesheet" href="bloki/obo-mne/obo-mne.css?v=82cc31">
+<link rel="stylesheet" href="bloki/papka/papka.css?v=9b4d3f">
+<link rel="stylesheet" href="bloki/futer/futer.css?v=ff195a">
+<link rel="stylesheet" href="bloki/shlejf/shlejf.css?v=c2048b">
 <style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */
 /* стыки: воздух между соседними блоками, как у остальных */
 #klub-che{margin-top:clamp(48px,6vw,96px)}#dialog{margin-top:clamp(40px,5vw,84px)}
 #polet{margin-top:clamp(72px,6vw,96px)}
-#tigry{margin-top:clamp(56px,6vw,96px)}/* кнопки HR-панели не липнут к чёрной полосе «Тигров» */
+#volki{margin-top:clamp(56px,6vw,96px)}#tigry{margin-top:clamp(56px,6vw,96px)}
 @media(max-width:600px){.rb-hr-palitra{gap:4px}}/* под подсказками вакансий не меньше 16 px */</style>
 </head>
 <body>
@@ -40,9 +40,9 @@
     <div class="ek-scena" aria-hidden="true"></div>
     <div class="ek-slova">
       <h1>Мария <span>Варламова</span></h1>
-      <p>Разрабатываю сайты, ботов и&nbsp;<span class="ek-nb">ИИ-инструменты</span></p>
+      <p>Делаю сайты, ботов и&nbsp;<span class="ek-nb">ИИ-штуки</span>, которые работают вместо&nbsp;вас</p>
       <div class="ek-knopki">
-        <a class="ek-kn ek-kn-svet" href="#raboty">Смотреть работы</a>
+        <a class="ek-kn ek-kn-svet" href="#raboty" aria-label="Чё умею: смотреть работы">Чё умею</a>
         <a class="ek-kn ek-kn-steklo" href="#dialog">Написать</a>
       </div>
     </div>
@@ -57,17 +57,17 @@
   <button class="ek-m-kn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i></button>
   <dialog class="ek-m" aria-label="Меню">
     <canvas aria-hidden="true"></canvas>
-    <div class="ek-m-kl" aria-hidden="true"></div>
+    <div class="ek-m-kl" aria-hidden="true">
+      <div class="ek-sc ek-sc-kejsy"><img loading="lazy" data-src="m-chel-plakat.webp" width="560" height="350" alt="" decoding="sync"><img loading="lazy" data-src="m-multik-pech.webp" width="560" height="350" alt="" decoding="sync"><img loading="lazy" data-src="m-che-ochki.webp" width="560" height="350" alt="" decoding="sync"><img loading="lazy" data-src="m-che-stena.webp" width="560" height="350" alt="" decoding="sync"></div>
+      <div class="ek-sc ek-sc-igry"><div class="ek-sc-eda"><i></i><i></i><i></i><i></i></div><div class="ek-sc-shar"><canvas width="380" height="380"></canvas></div><b class="ek-sc-tigr"></b><img loading="lazy" hidden data-src="m-zemlya.webp" width="1024" height="512" alt="" decoding="sync"><img loading="lazy" hidden data-src="igra-tigr.png" width="320" height="40" alt="" decoding="sync"><img loading="lazy" hidden data-src="igra-eda.webp" width="680" height="136" alt="" decoding="sync"></div>
+      <div class="ek-sc ek-sc-mariya"><img loading="lazy" data-src="m-kanny.webp" width="720" height="720" alt="" decoding="sync"><i class="ek-sc-luch"></i><svg viewBox="0 0 100 100"><path pathLength="1" d="M31 27.5 26.5 22.5"/><path pathLength="1" d="M39 20.5 37.2 14"/><path pathLength="1" d="M61 19.5 63.8 13.5"/><path pathLength="1" d="M30 86.5C40 83.5 55 82 70 82.5 59 84 50 85.5 43 88.5 52 87.5 59 87 65 87.5"/></svg><span>Мария</span></div>
+      <div class="ek-sc ek-sc-kot"><img loading="lazy" data-src="m-kot.webp" width="820" height="547" alt="" decoding="sync"><span><b>Погнали?</b></span></div>
+    </div>
     <ul class="ek-m-sp">
-      <li><a style="--n:0" href="#polet" data-foto="l-stena.webp">Кейсы</a></li>
-      <li><a style="--n:1" href="#klub-che" data-foto="l-ekrany.webp">Клуб</a></li>
-      <li><a style="--n:2" href="#cheloveki" data-foto="l-propuska.webp">Человеки</a></li>
-      <li><a style="--n:3" href="#tender" data-foto="tp-pech.webp">Тендер-Печь</a></li>
-      <li><a style="--n:4" href="#tender" data-tochno="hr-panel" data-foto="l-hr-panel.webp">HR-панель</a></li>
-      <li><a style="--n:5" href="#boty" data-foto="bot-dogovor.webp">Боты</a></li>
-      <li><a style="--n:6" href="#tigry" data-foto="l-tigry.webp">Игры</a></li>
-      <li><a style="--n:7" href="#obo-mne" data-foto="m-obo-mne.webp">Обо мне</a></li>
-      <li><a class="ek-m-gl" style="--n:8" href="#dialog" data-foto="l3.webp">Заявка</a></li>
+      <li><a style="--n:0" href="#polet">Кейсы</a></li>
+      <li><a style="--n:1" href="#globus">Игры</a></li>
+      <li><a style="--n:2" href="#obo-mne">Обо&nbsp;мне</a></li>
+      <li><a class="ek-m-gl" style="--n:3" href="#dialog">Написать</a></li>
     </ul>
     <button class="ek-m-kn ek-m-zakr" type="button" aria-label="Закрыть меню"><i></i></button>
   </dialog>
@@ -85,7 +85,6 @@
       <button class="che-kn" type="button" data-che="-1" aria-label="Предыдущий разворот"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
       <span class="che-schet" aria-hidden="true"></span>
       <button class="che-kn" type="button" data-che="1" aria-label="Следующий разворот"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
-      <button class="che-kn che-uvel" type="button" aria-label="Увеличить страницу книги"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
       <span class="che-chtec" aria-live="polite"></span>
     </div>
     <div class="che-pleer" role="group" aria-labelledby="che-pl">
@@ -103,26 +102,15 @@
     </div>
   </div>
   </div>
-  <div class="che-pol">
-    <h3>Плакаты клуба</h3>
-    <ul class="che-ryad">
-      <li><button type="button" data-uv="b1" aria-label="Увеличить плакат «Читай как Чегевара»"><img src="bloki/che/img/b1.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
-      <li><button type="button" data-uv="b26" aria-label="Увеличить плакат «Непрочитанная глава? Значит, расстрел взглядом»"><img src="bloki/che/img/b26.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
-      <li><button type="button" data-uv="b19" aria-label="Увеличить плакат «Вива ла книга!»"><img src="bloki/che/img/b19.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
-      <li><button type="button" data-uv="b23" aria-label="Увеличить плакат «Аста ла глава, сьемпре!»"><img src="bloki/che/img/b23.webp" width="864" height="1152" alt="" loading="lazy" decoding="async" data-ui-snimok></button></li>
-    </ul>
-  </div>
   <div class="che-ist">
-    <h3 class="che-pochemu">Почему книжный клуб называется «Че»</h3>
-    <div class="che-krup"><img src="bloki/che/img/che-krupno.svg" width="1092" height="1400" alt="Че Гевара в берете, рисунок с плаката клуба" loading="lazy" decoding="async"></div>
-    <div class="che-rasskaz">
-      <p class="che-lid">Че Гевара не&nbsp;ждал спокойного времени для чтения. Поэтому клуб для занятых команд носит его имя.</p>
-      <p>Мальчишкой Эрнесто часами читал, запершись в&nbsp;ванной. В&nbsp;17&nbsp;лет завёл тетрадь и&nbsp;стал записывать туда каждую прочитанную книгу. По&nbsp;алфавиту.</p>
-      <p>В&nbsp;Боливии, в&nbsp;джунглях, за&nbsp;11&nbsp;месяцев он&nbsp;внёс в&nbsp;список 60&nbsp;книг. А&nbsp;в&nbsp;рюкзаке носил стихи, переписанные от&nbsp;руки: библиотеку на&nbsp;себе не&nbsp;унесёшь.</p>
-      <p>Отсюда и&nbsp;наше правило: читаем, чтобы действовать. А&nbsp;на&nbsp;любую толстую книгу ответ один: «Вызов принят».</p>
-      <a class="che-otkr" href="bloki/che/pochemu-che/">Вся история Че</a>
-    </div>
     <figure class="che-foto"><img src="bloki/che/img/che-gazeta-1961.webp" width="750" height="637" alt="Че Гевара сидит за столом и читает газету" loading="lazy" decoding="async"><figcaption>Команданте Че читает газету La&nbsp;Nación. <span style="white-space:nowrap">Пунта-дель-Эсте</span>, Уругвай, август&nbsp;1961</figcaption></figure>
+    <div class="che-rasskaz">
+      <h3>Человек действия со&nbsp;стихами в&nbsp;рюкзаке</h3>
+      <p>Мальчишкой Эрнесто Гевара часами читал, запершись в&nbsp;ванной. В&nbsp;17&nbsp;лет завёл тетрадь и&nbsp;стал записывать туда каждую прочитанную книгу. По&nbsp;алфавиту.</p>
+      <p>В&nbsp;Боливии, в&nbsp;джунглях, за&nbsp;11&nbsp;месяцев он&nbsp;внёс в&nbsp;список 60&nbsp;книг. А&nbsp;в&nbsp;рюкзаке носил стихи, переписанные от&nbsp;руки: библиотеку на&nbsp;себе не&nbsp;унесёшь.</p>
+      <p>Спокойного времени для чтения он&nbsp;не&nbsp;ждал. Поэтому героем клуба стал Че. Отсюда и&nbsp;наше правило: читаем, чтобы действовать. А&nbsp;на&nbsp;любую толстую книгу ответ один: «Вызов принят».</p>
+      <a class="che-otkr" href="bloki/che/pochemu-che/">Почему Че</a>
+    </div>
     <div class="che-tetr" role="group" aria-label="Тетрадь о Че по алфавиту">
       <div class="che-listy" aria-live="polite">
         <div class="che-zap"><h4>Астма</h4><p>Из-за неё читать Эрнесто учила мама, дома.</p></div>
@@ -155,162 +143,21 @@
   </ul>
 </section>
 
-<section class="rb rb-chel" id="cheloveki" aria-labelledby="rb-z1">
-  <h2 class="rb-zag" id="rb-z1">«Человеки»</h2>
-  <p class="rb-vvod">Корпоративный сервис, в&nbsp;котором агентство заказывает BTL-персонал на&nbsp;мероприятия. Весь комплект проекта: сайт, платформа, фирменный стиль, фильм и&nbsp;презентация.</p>
-  <div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/film-krestnaya.mp4" data-dl="119.1">
-    <video preload="none" playsinline disablepictureinpicture></video>
-    <img class="rb-oblozhka" src="bloki/raboty/img/film.webp" width="1280" height="720" alt="Кадр из фильма: Крёстная в кресле с белым котом" loading="lazy" decoding="async">
-    <button class="rb-pusk" type="button" data-k="pusk"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>Смотреть фильм</span></button>
-    <div class="rb-pult">
-      <button type="button" data-k="pauza" aria-pressed="false" aria-label="Смотреть"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-      <input type="range" data-k="polz" min="0" max="119.1" step="0.1" value="0" aria-label="Перемотка">
-      <span class="rb-chasy" data-k="chasy"></span>
-      <button type="button" data-k="zvuk" aria-pressed="false" aria-label="Выключить звук"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM14.5 8a4.5 4.5 0 0 1 0 8v-2.2a2.6 2.6 0 0 0 0-3.6zM14.5 3.6a8.7 8.7 0 0 1 0 16.8v-2.1a6.7 6.7 0 0 0 0-12.6z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.4 13.6 9.8l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2-1.4-1.4-2.2 2.2z"/></svg></button>
-      <button type="button" data-k="ves" aria-pressed="false" aria-label="Во весь экран"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
-    </div>
-    <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
-  </div>
-  <div class="rb-podpis"><h3 class="rb-imya">Фильм «Крёстная мать»</h3><div><p class="rb-pro">Ролик сделан для презентации проекта внутри компании. Задача: чтобы сотрудники знали, что BTL-персонал теперь можно заказать у&nbsp;себя, в&nbsp;приложении «Человеки».</p><p class="rb-pro rb-rol">В&nbsp;ролике снялась главный HR компании, Анастасия Андреевна Баринова.</p></div></div>
-  <!-- плакат «Человеков»: лучший из трёх, остальные два только в отдельном просмотре (?ch=2, ?ch=3) -->
-  <figure class="rb-panel rb-plakat"><div class="rb-ten"><img src="bloki/raboty/img/chel-plakat-1.webp" width="1600" height="900" alt="Малиновый плакат «Человеки»: промо, официант и Дед Мороз" loading="lazy" decoding="async"></div>
-    <figcaption><div><b class="rb-imya">Плакат</b><p class="rb-pro">Промо, официант и&nbsp;Дед Мороз: кого можно заказать в&nbsp;сервисе</p></div></figcaption></figure>
-  <div class="rb-ryad">
-    <figure style="--r:1.600"><div class="rb-ten"><img src="bloki/raboty/img/chel-sajt.webp" width="1600" height="1000" alt="Главная страница сайта «Человеки»" loading="lazy" decoding="async"></div>
-      <figcaption><b class="rb-imya">Сайт</b><p class="rb-pro">Команда на ивент одной заявкой: от хостес до ведущего</p></figcaption></figure>
-    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-slajd-m.webp" width="1092" height="1092"><img src="bloki/raboty/img/chel-slajd.webp" width="1600" height="1000" alt="Первый слайд презентации «Человеки»: персонал на мероприятие в одном приложении и список проблем" loading="lazy" decoding="async"></picture></div>
-      <figcaption><b class="rb-imya">Презентация</b><p class="rb-pro">Первый слайд: какую проблему решаем</p></figcaption></figure>
-  </div>
-  <div class="rb-ryad">
-    <figure style="--r:1.774"><div class="rb-ten"><img src="bloki/raboty/img/chel-propuska.webp" width="1400" height="789" alt="Пропуска в фирменном стиле «Человеки»" loading="lazy" decoding="async"></div>
-      <figcaption><b class="rb-imya">Фирменный стиль</b><p class="rb-pro">Плакаты, пропуска, футболки и обложки соцсетей</p></figcaption></figure>
-    <figure style="--r:1.774"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-platforma-m.webp" width="1175" height="1175"><img src="bloki/raboty/img/chel-platforma.webp" width="1560" height="879" alt="Калькулятор смены на платформе «Человеки»: люди, часы и сумма для клиента" loading="lazy" decoding="async"></picture></div>
-      <figcaption><b class="rb-imya">Платформа</b><p class="rb-pro">Калькулятор: набираешь смену и&nbsp;сразу видишь стоимость</p></figcaption></figure>
-  </div>
-</section>
-
-<section class="dlg" id="dialog" aria-labelledby="dlg-zag">
-  <div class="dlg-set">
-    <div class="dlg-l">
-      <h2 class="dlg-zag" id="dlg-zag">Оформите заказ</h2>
-      <p class="dlg-vvod">Это форма заказа. Ответьте на&nbsp;три вопроса, и&nbsp;заявка готова.</p>
-      <div class="dlg-foto"><i aria-hidden="true"></i><span><img src="bloki/dialog/img/maria-ochki.webp" width="1000" height="1000" alt=""></span><p class="dlg-podp">Мария Элькина, <span class="dlg-nb">IT-разработчик</span></p></div>
-    </div>
-    <div class="dlg-p">
-      <div class="dlg-log" role="log" tabindex="0" aria-label="Переписка"></div>
-      <form class="dlg-pult" novalidate></form>
-    </div>
-  </div>
-  <noscript><p>Чтобы оставить заявку, включите JavaScript.</p></noscript>
-</section>
-
-<section class="rb rb-tender" id="tender" aria-labelledby="rb-z2">
-  <h2 class="rb-zag" id="rb-z2">«Тендер-Печь»</h2>
-  <p class="rb-vvod">Программа для тендерного отдела собирает черновик сметы по&nbsp;тендерному заданию, менеджер проверяет и&nbsp;дополняет.</p>
-  <div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/multik-tender-pech.mp4" data-dl="139.8">
-    <video preload="none" playsinline disablepictureinpicture></video>
-    <img class="rb-oblozhka" src="bloki/raboty/img/multik.webp" width="1280" height="720" alt="Кадр из мультика: царевна с котом летит на печи над Москвой" loading="lazy" decoding="async">
-    <button class="rb-pusk" type="button" data-k="pusk"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>Смотреть мультик</span></button>
-    <div class="rb-pult">
-      <button type="button" data-k="pauza" aria-pressed="false" aria-label="Смотреть"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-      <input type="range" data-k="polz" min="0" max="139.8" step="0.1" value="0" aria-label="Перемотка">
-      <span class="rb-chasy" data-k="chasy"></span>
-      <button type="button" data-k="zvuk" aria-pressed="false" aria-label="Выключить звук"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM14.5 8a4.5 4.5 0 0 1 0 8v-2.2a2.6 2.6 0 0 0 0-3.6zM14.5 3.6a8.7 8.7 0 0 1 0 16.8v-2.1a6.7 6.7 0 0 0 0-12.6z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.4 13.6 9.8l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2-1.4-1.4-2.2 2.2z"/></svg></button>
-      <button type="button" data-k="ves" aria-pressed="false" aria-label="Во весь экран"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
-    </div>
-    <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
-  </div>
-  <div class="rb-podpis rb-podpis-kn"><h3 class="rb-imya">Мультик-презентация для сотрудников компании о&nbsp;том, как «Тендер-Печь» помогла отделу сократить подготовку тендера с&nbsp;7&nbsp;дней до&nbsp;15&nbsp;минут</h3><a class="rb-kn" href="kejsy/#tender-pech" aria-label="Подробнее о «Тендер-Печи»">Подробнее</a></div>
-  <div class="rb-ryad">
-    <figure style="--r:1.600"><div class="rb-ten" data-ui-snimok><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/tp-zadanie-m.webp" width="1080" height="1296"><img src="bloki/raboty/img/tp-zadanie.webp" width="1600" height="1000" alt="Окно загрузки: выбран файл с заданием и кнопка «Загрузить и разобрать»" loading="lazy" decoding="async"></picture></div>
-      <figcaption><b class="rb-imya">Загрузка задания</b><p class="rb-pro">Word, Excel или PDF, дальше разбирает ИИ</p></figcaption></figure>
-    <figure style="--r:1.600"><div class="rb-ten" data-ui-snimok><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/tp-chernovik-m.webp" width="1080" height="1296"><img src="bloki/raboty/img/tp-chernovik.webp" width="1600" height="1000" alt="Черновик сметы: позиции, количество, цены и суммы по разделам" loading="lazy" decoding="async"></picture></div>
-      <figcaption><b class="rb-imya">Черновик сметы</b><p class="rb-pro">Позиции разложены по&nbsp;разделам<span class="rb-shiroko">, количество и&nbsp;цены на&nbsp;местах</span></p></figcaption></figure>
-  </div>
-</section>
-
-<section class="bt" id="boty" aria-labelledby="bt-z">
-  <h2 class="bt-zag" id="bt-z">Боты</h2>
-  <p class="bt-vvod">Пишешь пару слов в&nbsp;чат и&nbsp;забираешь готовый документ.</p>
-  <div class="bt-rolik" data-rolik="kp" data-v16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-16x9.mp4" data-p16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-16x9.webp" data-v9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-9x16.mp4" data-p9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-9x16.webp" aria-label="Ролик: бот собирает коммерческое предложение из одной фразы" hidden></div>
-  <div class="bt-tabs" role="tablist" aria-label="Чем занят бот">
-    <button class="bt-tab" type="button" role="tab" id="bt-t-kp" data-s="kp" aria-controls="bt-scena" aria-selected="true" tabindex="0"><span>КП</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-dogovor" data-s="dogovor" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Договоры</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-smeta" data-s="smeta" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Сметы</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-zayavka" data-s="zayavka" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Заявки</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-otklik" data-s="otklik" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отклики</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-nalog" data-s="nalog" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Налоги</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-otchet" data-s="otchet" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отчёты</span><i aria-hidden="true"></i></button>
-    <button class="bt-tab" type="button" role="tab" id="bt-t-publ" data-s="publ" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Публикации</span><i aria-hidden="true"></i></button>
-  </div>
-  <div class="bt-scena" id="bt-scena" role="tabpanel" aria-labelledby="bt-t-kp" data-s="kp" data-rolik="dogovor" data-v16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-16x9.mp4" data-p16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-16x9.webp" data-v9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-9x16.mp4" data-p9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-9x16.webp">
-    <img src="bloki/boty/img/1f389-s.webp" data-koren hidden alt="">
-    <div class="bt-svet" aria-hidden="true"></div>
-    <div class="bt-prosto">
-      <div class="bt-pro bt-on" data-s="kp"><h3 class="bt-imya">Коммерческие предложения</h3><p class="bt-txt">3&nbsp;минуты сейчас занимает предложение: короткий диалог, на&nbsp;выходе PDF.</p></div>
-      <div class="bt-pro" data-s="dogovor"><h3 class="bt-imya">Договоры и&nbsp;счета</h3><p class="bt-txt">3-5&nbsp;минут диалога, и&nbsp;готовы договор и&nbsp;счёт.</p></div>
-      <div class="bt-pro" data-s="smeta"><h3 class="bt-imya">Сметы корпоративов</h3><p class="bt-txt">Услуги отмечаешь галочками, правишь голосом, на&nbsp;выходе PDF и&nbsp;Excel.</p></div>
-      <div class="bt-pro" data-s="zayavka"><h3 class="bt-imya">Заявки с&nbsp;сайта</h3><p class="bt-txt">Спрашивает число гостей и&nbsp;дату, берёт контакт и&nbsp;передаёт менеджеру.</p></div>
-      <div class="bt-pro" data-s="otklik"><h3 class="bt-imya">Отклики кандидатов</h3><p class="bt-txt">ИИ&nbsp;оценивает отклик, бот приглашает и&nbsp;записывает на&nbsp;интервью.</p></div>
-      <div class="bt-pro" data-s="nalog"><h3 class="bt-imya">Налоги</h3><p class="bt-txt">Считает, готовит платёжку и&nbsp;напоминает: за&nbsp;месяц, две недели, неделю и&nbsp;в&nbsp;день срока.</p></div>
-      <div class="bt-pro" data-s="otchet"><h3 class="bt-imya">Отчёты по&nbsp;сайту</h3><p class="bt-txt">Каждый день в&nbsp;9:00 присылает в&nbsp;Telegram, откуда пришли люди и&nbsp;заявки.</p></div>
-      <div class="bt-pro" data-s="publ"><h3 class="bt-imya">Публикации</h3><p class="bt-txt">Бот присылает ссылки на&nbsp;вышедшие материалы и&nbsp;собирает оценки.</p></div>
-    </div>
-    <div class="bt-emo" aria-hidden="true"></div>
-    <div class="bt-tel" role="group" aria-label="Переписка с ботом">
-      <div class="bt-ek">
-        <div class="bt-shap"><b></b><div><strong></strong><small>бот</small></div></div>
-        <div class="bt-lenta"></div>
-        <div class="bt-vvodka"><div class="bt-pole"><span></span></div><div class="bt-otpr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11.500l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-        <div class="bt-klav" aria-hidden="true"></div>
-        <div class="bt-palec" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="bt-dok"></div>
-    <div class="bt-salut" aria-hidden="true"></div>
-  </div>
-  <div class="bt-pult">
-    <button class="bt-kn" type="button" data-d="pauza"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-i="pauza" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path data-i="pusk" d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg><span>Пауза</span></button>
-    <button class="bt-kn" type="button" data-d="povtor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M4.500 3.500v4.200h4.200" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повтор</span></button>
-  </div>
-</section>
-
-<section class="kl" id="kalendar" aria-labelledby="kl-z">
-  <h2 class="kl-zag" id="kl-z">Календарь в&nbsp;amoCRM</h2>
-  <p class="kl-vvod">Интеграция с&nbsp;amoCRM: удобный календарь, в&nbsp;котором менеджеры видят все мероприятия. Открывается одним нажатием прямо поверх сделок.</p>
-  <div class="kl-scena">
-    <div class="kl-ekran" data-shiroko="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm.mp4" data-telefon="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/kalendar-amocrm-telefon.mp4">
-      <video muted loop playsinline preload="none" disablepictureinpicture aria-label="Ролик: менеджер открывает календарь, выбирает декабрь, включает фильтры и переходит в сделку"></video>
-      <picture><source media="(max-width:760px)" srcset="bloki/kalendar/img/rolik-m.webp"><img src="bloki/kalendar/img/rolik.webp" width="1920" height="1080" alt="Декабрь в календаре: открыта карточка мероприятия на 180 человек" loading="lazy" decoding="async"></picture>
-      <button class="kl-knopka" type="button" aria-label="Включить ролик"><svg data-b="pusk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="pauza" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
-    </div>
-  </div>
-  <div class="kl-snimki">
-    <figure class="kl-god">
-      <picture><source media="(max-width:760px)" srcset="bloki/kalendar/img/god-m.webp" width="1000" height="878"><img src="bloki/kalendar/img/god.webp" width="2200" height="1238" alt="Календарь мероприятий на год: месяцы карточками, дни с мероприятиями отмечены точками" loading="lazy" decoding="async"></picture>
-      <figcaption><h3 class="kl-imya">Весь год на одном экране</h3><p class="kl-pro">Точка на дне значит, что там мероприятие. Цвет показывает этап сделки.</p></figcaption>
-    </figure>
-    <figure class="kl-mesyac">
-      <picture><source media="(max-width:760px)" srcset="bloki/kalendar/img/mesyac-m.webp" width="900" height="1060"><img src="bloki/kalendar/img/mesyac.webp" width="1600" height="1212" alt="Декабрь: мероприятия по дням и карточка с числом гостей, площадкой и суммой" loading="lazy" decoding="async"></picture>
-      <figcaption><h3 class="kl-imya">Всё о мероприятии сразу</h3><p class="kl-pro">Сколько гостей, где, на какую сумму и&nbsp;кто ведёт. Отсюда же открывается сделка. Фильтры оставляют нужных менеджеров и&nbsp;этапы.</p></figcaption>
-    </figure>
-  </div>
-</section>
-
 <section class="polet" id="polet" data-img="bloki/polet/img/" aria-labelledby="pl-z">
   <div class="pl-shapka">
     <h2 id="pl-z">Кейсы</h2>
-    <p>Уже решили, что создать для вас? Плакаты, сайт, мультик, бот. Нажмите на&nbsp;работу.</p>
+    <p>Листай, лети, тапай на&nbsp;то, что зацепило.</p>
   </div>
 </section>
 
 <section class="br" id="brending" data-ui-snimok data-img="bloki/brending/img/" aria-labelledby="br-z">
   <div class="br-zag">
     <h2 id="br-z">Примерьте свой бренд</h2>
-    <p>Сервис примерки брендинга прямо на&nbsp;сайте. Напишите название поверх больших букв или загрузите логотип.</p>
+    <p>Впиши своё название прямо в&nbsp;эти буквы или закинь логотип. Кресло тут&nbsp;же переоденется.</p>
   </div>
   <div class="br-slovo">
-    <textarea class="br-pole" rows="1" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Ваше название" aria-label="Ваше название, до 40 знаков">Сонный кит</textarea>
+    <textarea class="br-pole" rows="1" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Ваш бренд" aria-label="Ваше название, до 40 знаков">Ваш бренд</textarea>
+    <span class="br-kursor" aria-hidden="true"></span>
     <canvas class="br-znak" aria-hidden="true" hidden></canvas>
   </div>
   <div class="br-scena" role="group" aria-label="Кресло-мешок: стрелки влево и вправо поворачивают, пробел останавливает"><div class="br-naklon"><canvas class="br-holst" role="img" aria-label="Кресло-мешок с надписью"></canvas></div></div>
@@ -342,10 +189,111 @@
   <p class="br-fraza">Я сделала примерку для стенда на&nbsp;выставке: участники примеряли свой брендинг прямо на&nbsp;месте. Потом она стала блоком для&nbsp;сайта.</p>
 </section>
 
+<section class="bt" id="boty" aria-labelledby="bt-z">
+  <h2 class="bt-zag" id="bt-z">Боты</h2>
+  <p class="bt-vvod">Пишешь, братишка, боту то, что нужно. Он отвечает и&nbsp;сразу отдаёт готовый документ.</p>
+  <div class="bt-rolik" data-rolik="kp" data-v16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-16x9.mp4" data-p16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-16x9.webp" data-v9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-9x16.mp4" data-p9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-kp-2312/kp-9x16.webp" aria-label="Ролик: бот собирает коммерческое предложение из одной фразы" hidden></div>
+  <div class="bt-tabs" role="tablist" aria-label="Чем занят бот">
+    <button class="bt-tab" type="button" role="tab" id="bt-t-kp" data-s="kp" aria-controls="bt-scena" aria-selected="true" tabindex="0"><span>КП</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-dogovor" data-s="dogovor" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Договоры</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-smeta" data-s="smeta" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Сметы</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-zayavka" data-s="zayavka" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Заявки</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-otklik" data-s="otklik" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отклики</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-nalog" data-s="nalog" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Налоги</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-otchet" data-s="otchet" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отчёты</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-publ" data-s="publ" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Публикации</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="bt-scena" id="bt-scena" role="tabpanel" aria-labelledby="bt-t-kp" data-s="kp" data-rolik="dogovor" data-v16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-16x9.mp4" data-p16="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-16x9.webp" data-v9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-9x16.mp4" data-p9="https://cdn.kp-catalyst.ru/previews/elkina-rolik-dogovor-2312/dogovor-nemoj-9x16.webp">
+    <img loading="lazy" src="bloki/boty/img/koty/boss.webp" data-koren hidden alt="">
+    <div class="bt-svet" aria-hidden="true"></div>
+    <div class="bt-prosto">
+      <div class="bt-pro bt-on" data-s="kp"><h3 class="bt-imya">Коммерческие предложения</h3><p class="bt-txt">Три минуты болтаешь с&nbsp;ботом, на&nbsp;выходе красивое КП в&nbsp;PDF.</p></div>
+      <div class="bt-pro" data-s="dogovor"><h3 class="bt-imya">Договоры и&nbsp;счета</h3><p class="bt-txt">3-5&nbsp;минут диалога, и&nbsp;договор со&nbsp;счётом готовы. Без «а&nbsp;где у&nbsp;нас шаблон?»</p></div>
+      <div class="bt-pro" data-s="smeta"><h3 class="bt-imya">Сметы корпоративов</h3><p class="bt-txt">Галочками отметил, голосом поправил, забрал PDF и&nbsp;Excel.</p></div>
+      <div class="bt-pro" data-s="zayavka"><h3 class="bt-imya">Заявки с&nbsp;сайта</h3><p class="bt-txt">Клиент пишет ночью, бот не&nbsp;спит: спросит дату и&nbsp;число гостей, возьмёт контакт, передаст менеджеру.</p></div>
+      <div class="bt-pro" data-s="otklik"><h3 class="bt-imya">Отклики кандидатов</h3><p class="bt-txt">ИИ&nbsp;читает отклики, бот сам зовёт на&nbsp;собеседование и&nbsp;записывает на&nbsp;время.</p></div>
+      <div class="bt-pro" data-s="nalog"><h3 class="bt-imya">Налоги</h3><p class="bt-txt">Считает, готовит платёжку и&nbsp;пилит заранее: за&nbsp;месяц, две недели, неделю и&nbsp;в&nbsp;тот самый день.</p></div>
+      <div class="bt-pro" data-s="otchet"><h3 class="bt-imya">Отчёты по&nbsp;сайту</h3><p class="bt-txt">Каждое утро в&nbsp;9:00 докладывает в&nbsp;Telegram, откуда пришли люди и&nbsp;заявки.</p></div>
+      <div class="bt-pro" data-s="publ"><h3 class="bt-imya">Публикации</h3><p class="bt-txt">Присылает ссылки на&nbsp;вышедшие материалы и&nbsp;собирает оценки.</p></div>
+    </div>
+    <div class="bt-emo" aria-hidden="true"></div>
+    <div class="bt-zhiv" aria-hidden="true"></div>
+    <div class="bt-tel" role="group" aria-label="Переписка с ботом">
+      <div class="bt-ek">
+        <div class="bt-shap"><b></b><div><strong></strong><small>бот</small></div></div>
+        <div class="bt-lenta"></div>
+        <div class="bt-vvodka"><div class="bt-pole"><span></span></div><div class="bt-otpr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11.500l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="bt-klav" aria-hidden="true"></div>
+        <div class="bt-palec" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="bt-dok"></div>
+    <div class="bt-salut" aria-hidden="true"></div>
+  </div>
+  <div class="bt-pult">
+    <button class="bt-kn" type="button" data-d="pauza"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-i="pauza" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path data-i="pusk" d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg><span>Пауза</span></button>
+    <button class="bt-kn" type="button" data-d="povtor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M4.500 3.500v4.200h4.200" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повтор</span></button>
+  </div>
+</section>
+
+<section class="glb" id="globus" data-img="bloki/globus/img/" aria-labelledby="glb-z">
+  <canvas class="glb-nebo" aria-hidden="true"></canvas>
+  <div class="glb-t1">
+    <h2 id="glb-z">Волна FM</h2>
+    <p class="glb-p">Радиостанции всего мира. Крути Землю и&nbsp;слушай, что играет в&nbsp;Лиме или в&nbsp;Токио прямо сейчас.</p>
+    <div class="glb-gr">
+      <div aria-live="polite">
+        <div class="glb-kto"><img loading="lazy" class="glb-fl" src="bloki/globus/img/flagi/pe.svg" width="72" height="52" alt=""><h3 class="glb-str">Перу</h3></div>
+        <p class="glb-st">Moderna Radio Papá</p>
+      </div>
+      <p class="glb-gde">Лима</p>
+      <p class="glb-ef" role="status"></p>
+      <div class="glb-para"><button class="glb-kn glb-naz" type="button">Назад</button><button class="glb-kn glb-pusk" type="button">Слушать</button><button class="glb-kn glb-dal" type="button">Дальше<span class="glb-dl">&nbsp;летим</span></button></div>
+      <label class="glb-grom">Громкость<input type="range" min="0" max="100" value="80"></label>
+      <a class="glb-kn glb-vse" href="https://maria177777773.github.io/previews/elkina-globus-2312/" target="_blank" rel="noopener">Открыть большой глобус</a>
+    </div>
+  </div>
+  <div class="glb-planeta" data-ui-snimok><img src="bloki/globus/img/planeta.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Планета Земля, на ней светятся точки радиостанций"></div>
+</section>
+
+<section class="rb rb-chel" id="cheloveki" aria-labelledby="rb-z1">
+  <h2 class="rb-zag" id="rb-z1">«Человеки»</h2>
+  <p class="rb-vvod">Сервис, где агентство заказывает людей на&nbsp;мероприятия: хостес, официантов, Деда Мороза. Сделала всё: сайт, платформу, стиль, фильм и&nbsp;презентацию.</p>
+  <div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/film-krestnaya.mp4" data-dl="119.1">
+    <video preload="none" playsinline disablepictureinpicture></video>
+    <img class="rb-oblozhka" src="bloki/raboty/img/film.webp" width="1280" height="720" alt="Кадр из фильма: Крёстная в кресле с белым котом" loading="lazy" decoding="async">
+    <button class="rb-pusk" type="button" data-k="pusk"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>Смотреть фильм</span></button>
+    <div class="rb-pult">
+      <button type="button" data-k="pauza" aria-pressed="false" aria-label="Смотреть"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <input type="range" data-k="polz" min="0" max="119.1" step="0.1" value="0" aria-label="Перемотка">
+      <span class="rb-chasy" data-k="chasy"></span>
+      <button type="button" data-k="zvuk" aria-pressed="false" aria-label="Выключить звук"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM14.5 8a4.5 4.5 0 0 1 0 8v-2.2a2.6 2.6 0 0 0 0-3.6zM14.5 3.6a8.7 8.7 0 0 1 0 16.8v-2.1a6.7 6.7 0 0 0 0-12.6z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.4 13.6 9.8l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2-1.4-1.4-2.2 2.2z"/></svg></button>
+      <button type="button" data-k="ves" aria-pressed="false" aria-label="Во весь экран"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
+    </div>
+    <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
+  </div>
+  <div class="rb-podpis"><h3 class="rb-imya">Фильм «Крёстная мать»</h3><div><p class="rb-pro">Ролик для презентации проекта внутри холдинга на&nbsp;400&nbsp;человек. Чтобы все знали: людей на&nbsp;мероприятие теперь заказывают у&nbsp;своих, в&nbsp;«Человеках».</p><p class="rb-pro rb-rol">В&nbsp;ролике снялась главный HR компании, Анастасия Андреевна Баринова.</p></div></div>
+  <!-- плакат «Человеков»: лучший из трёх, остальные два только в отдельном просмотре (?ch=2, ?ch=3) -->
+  <figure class="rb-panel rb-plakat"><div class="rb-ten"><img src="bloki/raboty/img/chel-plakat-1.webp" width="1600" height="900" alt="Малиновый плакат «Человеки»: промо, официант и Дед Мороз" loading="lazy" decoding="async"></div>
+    <figcaption><div><b class="rb-imya">Плакат</b><p class="rb-pro">Промо, официант и&nbsp;Дед Мороз: кого можно заказать в&nbsp;сервисе</p></div></figcaption></figure>
+  <div class="rb-ryad">
+    <figure style="--r:1.600"><div class="rb-ten"><img src="bloki/raboty/img/chel-sajt.webp" width="1600" height="1000" alt="Главная страница сайта «Человеки»" loading="lazy" decoding="async"></div>
+      <figcaption><b class="rb-imya">Сайт</b><p class="rb-pro">Команда на ивент одной заявкой: от хостес до ведущего</p></figcaption></figure>
+    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-slajd-m.webp" width="1092" height="1092"><img src="bloki/raboty/img/chel-slajd.webp" width="1600" height="1000" alt="Первый слайд презентации «Человеки»: персонал на мероприятие в одном приложении и список проблем" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Презентация</b><p class="rb-pro">Первый слайд: какую проблему решаем</p></figcaption></figure>
+  </div>
+  <div class="rb-ryad">
+    <figure style="--r:1.774"><div class="rb-ten"><img src="bloki/raboty/img/chel-propuska.webp" width="1400" height="789" alt="Пропуска в фирменном стиле «Человеки»" loading="lazy" decoding="async"></div>
+      <figcaption><b class="rb-imya">Фирменный стиль</b><p class="rb-pro">Плакаты, пропуска, футболки и обложки соцсетей</p></figcaption></figure>
+    <figure style="--r:1.774"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-platforma-m.webp" width="1175" height="1175"><img src="bloki/raboty/img/chel-platforma.webp" width="1560" height="879" alt="Калькулятор смены на платформе «Человеки»: люди, часы и сумма для клиента" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Платформа</b><p class="rb-pro">Калькулятор: набираешь смену и&nbsp;сразу видишь стоимость</p></figcaption></figure>
+  </div>
+</section>
+
 <section class="rb" aria-labelledby="rb-hr-z">
   <div class="rb-hr-blok" id="hr-panel">
   <h2 class="rb-zag" id="rb-hr-z">HR-панель</h2>
-  <p class="rb-vvod">Благодаря этой панели компания увеличила доходимость кандидатов до&nbsp;собеседования в&nbsp;5&nbsp;раз. Вырос и&nbsp;найм.</p>
+  <p class="rb-vvod">Все отклики, оценка кандидатов и&nbsp;запись на&nbsp;собеседование в&nbsp;одном окне. До&nbsp;собеседования стало доходить в&nbsp;5&nbsp;раз больше кандидатов.</p>
   <figure class="rb-panel"><div class="rb-ten">
     <form class="rb-hr" data-t="6" autocomplete="off" novalidate aria-label="Новая вакансия">
       <canvas aria-hidden="true"></canvas>
@@ -355,8 +303,94 @@
         <div class="rb-hr-idei"><button type="button">Администратор</button><button type="button">Координатор</button><button type="button">Менеджер продаж</button></div></div>
       <div class="rb-hr-palitra"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.2-1.2 1.6-2.3-.8-1.5.1-3.2 1.9-3.2H18a3 3 0 0 0 3-3C21 7 17 3 12 3z"/><circle cx="7.6" cy="11.6" r=".9" fill="currentColor"/><circle cx="10.6" cy="7.4" r=".9" fill="currentColor"/><circle cx="15.6" cy="8" r=".9" fill="currentColor"/></svg>Цвета можно менять</p><div class="rb-hr-cveta" role="group" aria-label="Цвет панели"></div></div>
     </form></div>
-    <figcaption><p class="rb-imya">Вакансия в&nbsp;одну строку, в&nbsp;той&nbsp;же панели отклики и&nbsp;расписание</p><div class="rb-kns"><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener">Открыть демо</a><a class="rb-kn" href="kejsy/#hr-panel" aria-label="Подробнее об HR-панели">Подробнее</a></div></figcaption></figure>
+    <figcaption><div class="rb-dovolny"><img loading="lazy" class="rb-kot" src="bloki/raboty/img/kot-hr.webp" alt=""><p class="rb-imya">Эйчары остались мега довольны.</p></div><div class="rb-kns"><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener" aria-label="Жмяк, это демо: HR-панель">Жмяк, это демо</a><a class="rb-kn" href="kejsy/#hr-panel" aria-label="Чё там: HR-панель">Чё там</a></div></figcaption></figure>
+  <div class="rb-zapis">
+    <div>
+      <h3 class="rb-imya">Кандидат сам выбирает время</h3>
+      <p class="rb-pro">У каждого кандидата своя индивидуальная ссылка, рекрутер не переписывается о времени.</p>
+    </div>
+    <a class="rb-kn" href="zapis-demo/index.html" target="_blank" rel="noopener">Открыть страницу записи</a>
   </div>
+  </div>
+</section>
+
+<section class="vlk" id="volki" aria-labelledby="vlk-zag">
+  <div class="vlk-luchi" aria-hidden="true"></div>
+  <div class="vlk-ek">
+    <div class="vlk-lev">
+      <h2 class="vlk-zag" id="vlk-zag">Тренажёр кросс-продаж</h2>
+      <p class="vlk-tx">Обучающая платформа для отдела продаж. До&nbsp;70&nbsp;менеджеров играют и&nbsp;запоминают, что предложить клиенту вместе с&nbsp;заказом.</p>
+      <div class="vlk-geroi" aria-hidden="true">
+        <div class="vlk-g vlk-gk"><div class="vlk-pol"><i></i></div><div class="vlk-fig"><div class="vlk-tel"><img class="vlk-a" src="bloki/volki/img/klient.webp" width="960" height="598" loading="lazy" decoding="async" alt=""><img class="vlk-b" src="bloki/volki/img/klient-ura.webp" width="960" height="598" loading="lazy" decoding="async" alt=""></div></div><span class="vlk-kto">Клиент</span></div>
+        <div class="vlk-g vlk-gm"><div class="vlk-pol"><i></i></div><div class="vlk-fig"><div class="vlk-tel"><img class="vlk-a" src="bloki/volki/img/menedzher.webp" width="960" height="598" loading="lazy" decoding="async" alt=""><img class="vlk-b" src="bloki/volki/img/menedzher-ura.webp" width="960" height="598" loading="lazy" decoding="async" alt=""></div></div><span class="vlk-kto">Это вы</span></div>
+      </div>
+    </div>
+
+    <div class="vlk-pan">
+      <div class="vlk-verh">
+        <div class="vlk-zak">
+          <p class="vlk-mal"></p>
+          <div class="vlk-zk"><img loading="lazy" src="bloki/volki/img/shater.webp" alt="" decoding="async"></div>
+          <p class="vlk-zn"></p>
+        </div>
+        <div class="vlk-tab">
+          <h3 class="vlk-vop">Что предложить вместе?</h3>
+          <ol class="vlk-mesta"></ol>
+        </div>
+      </div>
+      <div class="vlk-rech">
+        <span class="vlk-ava" aria-hidden="true"><img loading="lazy" src="bloki/volki/img/klient.webp" alt="" decoding="async"></span>
+        <div><p class="vlk-r1"></p><p class="vlk-r2"></p></div>
+      </div>
+      <div class="vlk-pl" role="group" aria-label="Что предложить клиенту"></div>
+      <div class="vlk-niz">
+        <span class="vlk-zh"><span class="vlk-zhp">Попытки</span> <i></i><i></i><i></i></span>
+        <span class="vlk-och">Очки <b>0</b></span>
+        <button class="vlk-dal" type="button">Следующий звонок</button>
+      </div>
+    </div>
+  </div>
+  <div class="vlk-sklad" hidden><img data-v="stul" src="bloki/volki/img/stul.webp" loading="lazy" alt=""><img data-v="svet" src="bloki/volki/img/svet.webp" loading="lazy" alt=""><img data-v="obogrev" src="bloki/volki/img/obogrev.webp" loading="lazy" alt=""><img data-v="kolonka" src="bloki/volki/img/kolonka.webp" loading="lazy" alt=""><img data-v="generator" src="bloki/volki/img/generator.webp" loading="lazy" alt=""><img data-v="dorozhka" src="bloki/volki/img/dorozhka.webp" loading="lazy" alt=""><img data-v="pled" src="bloki/volki/img/pled.webp" loading="lazy" alt=""><img data-v="veshalka" src="bloki/volki/img/veshalka.webp" loading="lazy" alt=""><img data-v="skatert" src="bloki/volki/img/skatert.webp" loading="lazy" alt=""><img data-v="tarelki" src="bloki/volki/img/tarelki.webp" loading="lazy" alt=""><img data-v="bokaly" src="bloki/volki/img/bokaly.webp" loading="lazy" alt=""><img data-v="chehol" src="bloki/volki/img/chehol.webp" loading="lazy" alt=""><img data-v="podushka" src="bloki/volki/img/podushka.webp" loading="lazy" alt=""><img data-v="shater" src="bloki/volki/img/shater.webp" loading="lazy" alt=""><img data-v="stol" src="bloki/volki/img/stol.webp" loading="lazy" alt=""><img data-v="menedzher" src="bloki/volki/img/menedzher.webp" loading="lazy" alt=""><img data-v="menedzher-ura" src="bloki/volki/img/menedzher-ura.webp" loading="lazy" alt=""><img data-v="klient" src="bloki/volki/img/klient.webp" loading="lazy" alt=""><img data-v="klient-ura" src="bloki/volki/img/klient-ura.webp" loading="lazy" alt=""></div>
+  <p class="vlk-tih" role="status" aria-live="polite"></p>
+</section>
+
+<section class="rb rb-tender" id="tender" aria-labelledby="rb-z2">
+  <h2 class="rb-zag" id="rb-z2">«Тендер-Печь»</h2>
+  <p class="rb-vvod">Кидаешь в&nbsp;печь тендерное задание, достаёшь черновик сметы. Менеджер проверяет и&nbsp;дополняет.</p>
+  <div class="rb-kino" data-src="https://cdn.kp-catalyst.ru/previews/elkina-portfolio/multik-tender-pech.mp4" data-dl="139.8">
+    <video preload="none" playsinline disablepictureinpicture></video>
+    <img class="rb-oblozhka" src="bloki/raboty/img/multik.webp" width="1280" height="720" alt="Кадр из мультика: царевна с котом летит на печи над Москвой" loading="lazy" decoding="async">
+    <button class="rb-pusk" type="button" data-k="pusk"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></i><span>Смотреть мультик</span></button>
+    <div class="rb-pult">
+      <button type="button" data-k="pauza" aria-pressed="false" aria-label="Смотреть"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <input type="range" data-k="polz" min="0" max="139.8" step="0.1" value="0" aria-label="Перемотка">
+      <span class="rb-chasy" data-k="chasy"></span>
+      <button type="button" data-k="zvuk" aria-pressed="false" aria-label="Выключить звук"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM14.5 8a4.5 4.5 0 0 1 0 8v-2.2a2.6 2.6 0 0 0 0-3.6zM14.5 3.6a8.7 8.7 0 0 1 0 16.8v-2.1a6.7 6.7 0 0 0 0-12.6z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM15 8.4 13.6 9.8l2.2 2.2-2.2 2.2 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4-2.2-2.2 2.2-2.2-1.4-1.4-2.2 2.2z"/></svg></button>
+      <button type="button" data-k="ves" aria-pressed="false" aria-label="Во весь экран"><svg data-b="net" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg><svg data-b="da" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg></button>
+    </div>
+    <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
+  </div>
+  <div class="rb-podpis rb-podpis-kn"><h3 class="rb-imya">Мультик-презентация для сотрудников компании о&nbsp;том, как «Тендер-Печь» помогла отделу сократить подготовку тендера с&nbsp;7&nbsp;дней до&nbsp;15&nbsp;минут</h3><a class="rb-kn" href="kejsy/#tender-pech" aria-label="Чё там: «Тендер-Печь»">Чё там</a></div>
+  <div class="rb-ryad">
+    <figure style="--r:1.600"><div class="rb-ten" data-ui-snimok><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/tp-zadanie-m.webp" width="1080" height="1296"><img src="bloki/raboty/img/tp-zadanie.webp" width="1600" height="1000" alt="Окно загрузки: выбран файл с заданием и кнопка «Загрузить и разобрать»" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Загрузка задания</b><p class="rb-pro">Word, Excel или PDF, дальше разбирает ИИ</p></figcaption></figure>
+    <figure style="--r:1.600"><div class="rb-ten" data-ui-snimok><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/tp-chernovik-m.webp" width="1080" height="1296"><img src="bloki/raboty/img/tp-chernovik.webp" width="1600" height="1000" alt="Черновик сметы: позиции, количество, цены и суммы по разделам" loading="lazy" decoding="async"></picture></div>
+      <figcaption><b class="rb-imya">Черновик сметы</b><p class="rb-pro">Позиции разложены по&nbsp;разделам<span class="rb-shiroko">, количество и&nbsp;цены на&nbsp;местах</span></p></figcaption></figure>
+  </div>
+</section>
+
+<section class="rb rb-mobilnye" id="mobilnye" aria-labelledby="rb-z5">
+  <h2 class="rb-zag" id="rb-z5">Приложения</h2>
+  <p class="rb-vvod">Живут в&nbsp;телефоне, просятся в&nbsp;руки.</p>
+  <!-- data-shagi: «кадр x y» через запятую: какой снимок показан и куда на нём нажимают, в процентах экрана -->
+  <ul class="rb-mob" data-ui-snimok data-vert-ok="ekrany-prilozheniya">
+    <li><div class="rb-tel rb-tel-l"><div class="rb-ekran" data-shagi="0 50 96,1 30 96,2 70 96,3 90 96,4 10 96"><img src="bloki/raboty/img/klub-glavnaya.webp" width="600" height="1305" alt="Книжный клуб на телефоне: вызов недели, голосование, книга, встреча и награды" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-golosa.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-kniga.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-vstrecha.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-nagrady.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"></div></div>
+      <h3 class="rb-imya">Книжный клуб</h3><p class="rb-pro">Корпоративный книжный клуб, в&nbsp;котором команда читает деловые книги</p><a class="rb-kn" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener" aria-label="Тапай, откроется: Книжный клуб">Тапай, откроется</a></li>
+    <li><div class="rb-tel "><div class="rb-ekran" data-shagi="0 33 94.3,1 67 94.3,2 78 94.3,0 50 71,3 82 9.8,4 15 9.8"><img src="bloki/raboty/img/mob-hr-farfor.webp" width="600" height="1300" alt="HR-панель на телефоне: новая вакансия, смена цвета, черновик и расписание" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-myata.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-sakura.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-chernovik.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-raspisanie.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"></div></div>
+      <h3 class="rb-imya">HR-панель</h3><p class="rb-pro">Вакансия, отклики и&nbsp;расписание собеседований с&nbsp;телефона</p><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener" aria-label="Тапай, откроется: HR-панель">Тапай, откроется</a></li>
+    <li><div class="rb-tel rb-tel-p"><div class="rb-ekran" data-shagi="0 64 95,1 64 95,2 64 85"><img src="bloki/raboty/img/mob-hlyup-start.webp" width="600" height="1300" alt="«Хлюп» на телефоне: рамен в синей миске, сборка своей порции и финал" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hlyup-miska.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hlyup-finish.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"></div></div>
+      <h3 class="rb-imya">Хлюп</h3><p class="rb-pro">Промо рамен-бара: кидаешь в&nbsp;миску яйцо и&nbsp;нори, крутишь остроту, повар ворчит</p><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-ramen-2312/" target="_blank" rel="noopener" aria-label="Тапай, откроется: Хлюп">Тапай, откроется</a></li>
+  </ul>
 </section>
 
 <section class="tgr" id="tigry" aria-labelledby="tgr-zag">
@@ -416,127 +450,23 @@
   <p class="tgr-tih" role="status" aria-live="polite"></p>
 </section>
 
-<section class="vlk" id="volki" aria-labelledby="vlk-zag">
-  <div class="vlk-luchi" aria-hidden="true"></div>
-  <div class="vlk-ek">
-    <div class="vlk-lev">
-      <p class="vlk-kom">Команда «Турбо-Волки»</p>
-      <h2 class="vlk-zag" id="vlk-zag">Тигры кросс-продаж</h2>
-      <p class="vlk-tx">Обучающая платформа для менеджеров проката. Играешь и запоминаешь, что предложить клиенту вместе с заказом.</p>
-      <div class="vlk-geroi" aria-hidden="true">
-        <div class="vlk-g vlk-gt"><img src="bloki/volki/img/tigr.webp" width="476" height="760" loading="lazy" decoding="async" alt=""></div>
-        <div class="vlk-g vlk-gv"><img src="bloki/volki/img/volk.webp" width="440" height="760" loading="lazy" decoding="async" alt=""></div>
-      </div>
-    </div>
-
-    <div class="vlk-pan">
-      <div class="vlk-verh">
-        <div class="vlk-zak">
-          <p class="vlk-mal"></p>
-          <div class="vlk-zk"><img src="bloki/volki/img/shater.webp" alt="" decoding="async"></div>
-          <p class="vlk-zn"></p>
-        </div>
-        <div class="vlk-tab">
-          <h3 class="vlk-vop">Что чаще берут вместе?</h3>
-          <ol class="vlk-mesta"></ol>
-        </div>
-      </div>
-      <div class="vlk-rech">
-        <span class="vlk-ava" aria-hidden="true"><img src="bloki/volki/img/tigr.webp" alt="" decoding="async"></span>
-        <div><p class="vlk-r1"></p><p class="vlk-r2"></p></div>
-      </div>
-      <div class="vlk-pl" role="group" aria-label="Что предложить клиенту"></div>
-      <div class="vlk-niz">
-        <span class="vlk-zh"><span class="vlk-zhp">Попытки</span> <i></i><i></i><i></i></span>
-        <span class="vlk-och">Очки <b>0</b></span>
-        <button class="vlk-dal" type="button">Следующий звонок</button>
-      </div>
-      <p class="vlk-uch">Учебный пример: цифры в раундах вымышлены</p>
-    </div>
-  </div>
-  <div class="vlk-sklad" hidden>
-    <img data-v="stul" src="bloki/volki/img/stul.webp" loading="lazy" alt=""><img data-v="svet" src="bloki/volki/img/svet.webp" loading="lazy" alt=""><img data-v="obogrev" src="bloki/volki/img/obogrev.webp" loading="lazy" alt=""><img data-v="kolonka" src="bloki/volki/img/kolonka.webp" loading="lazy" alt=""><img data-v="generator" src="bloki/volki/img/generator.webp" loading="lazy" alt=""><img data-v="dorozhka" src="bloki/volki/img/dorozhka.webp" loading="lazy" alt=""><img data-v="pled" src="bloki/volki/img/pled.webp" loading="lazy" alt=""><img data-v="veshalka" src="bloki/volki/img/veshalka.webp" loading="lazy" alt=""><img data-v="skatert" src="bloki/volki/img/skatert.webp" loading="lazy" alt=""><img data-v="tarelki" src="bloki/volki/img/tarelki.webp" loading="lazy" alt=""><img data-v="bokaly" src="bloki/volki/img/bokaly.webp" loading="lazy" alt=""><img data-v="chehol" src="bloki/volki/img/chehol.webp" loading="lazy" alt=""><img data-v="podushka" src="bloki/volki/img/podushka.webp" loading="lazy" alt=""><img data-v="shater" src="bloki/volki/img/shater.webp" loading="lazy" alt=""><img data-v="stol" src="bloki/volki/img/stol.webp" loading="lazy" alt=""><img data-v="tigr" src="bloki/volki/img/tigr.webp" loading="lazy" alt=""><img data-v="volk" src="bloki/volki/img/volk.webp" loading="lazy" alt="">
-  </div>
-  <p class="vlk-tih" role="status" aria-live="polite"></p>
-</section>
-
-<section class="glb" id="globus" data-img="bloki/globus/img/" aria-labelledby="glb-z">
-  <div class="glb-t1">
-    <h2 id="glb-z"><span>Слышно</span> <span>Землю</span></h2>
-    <p class="glb-p">Тысяча радиостанций со&nbsp;всей планеты в&nbsp;прямом эфире. Нажмите «Дальше», и&nbsp;планета повернётся к&nbsp;следующей стране.</p>
-    <div class="glb-gr">
-      <div aria-live="polite">
-        <div class="glb-kto"><img class="glb-fl" src="bloki/globus/img/flagi/be.svg" width="56" height="42" alt=""><h3 class="glb-str">Бельгия</h3></div>
-        <p class="glb-st">Kiosk Radio</p>
-      </div>
-      <p class="glb-gde">Брюссель</p>
-      <div class="glb-para"><a class="glb-kn glb-sl" href="https://maria177777773.github.io/previews/elkina-globus-2312/" target="_blank" rel="noopener">Слушать</a><button class="glb-kn glb-dal" type="button">Дальше</button></div>
-    </div>
-  </div>
-  <div class="glb-planeta" data-ui-snimok><img src="bloki/globus/img/planeta.webp" width="900" height="900" loading="lazy" decoding="async" alt="Планета Земля, на ней светятся точки радиостанций"><canvas aria-hidden="true"></canvas></div>
-</section>
-
-<section class="rb rb-mobilnye" id="mobilnye" aria-labelledby="rb-z5">
-  <h2 class="rb-zag" id="rb-z5">Мобильные приложения</h2>
-  <p class="rb-vvod">Мобильные приложения тоже делаю. Эти три открываются на&nbsp;телефоне по&nbsp;ссылке.</p>
-  <!-- data-shagi: «кадр x y» через запятую: какой снимок показан и куда на нём нажимают, в процентах экрана -->
-  <ul class="rb-mob" data-ui-snimok data-vert-ok="ekrany-prilozheniya">
-    <li><div class="rb-tel rb-tel-l"><div class="rb-ekran" data-shagi="0 50 96,1 30 96,2 70 96,3 90 96,4 10 96"><img src="bloki/raboty/img/klub-glavnaya.webp" width="600" height="1305" alt="Книжный клуб на телефоне: вызов недели, голосование, книга, встреча и награды" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-golosa.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-kniga.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-vstrecha.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/klub-nagrady.webp" width="600" height="1305" alt="" loading="lazy" decoding="async"></div></div>
-      <h3 class="rb-imya">Книжный клуб</h3><p class="rb-pro">Корпоративный книжный клуб, в&nbsp;котором команда читает деловые книги</p><a class="rb-kn" href="https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&amp;mode=member&amp;tab=home" target="_blank" rel="noopener" aria-label="Открыть: Книжный клуб">Открыть</a></li>
-    <li><div class="rb-tel "><div class="rb-ekran" data-shagi="0 33 94.3,1 67 94.3,2 78 94.3,0 50 71,3 82 9.8,4 15 9.8"><img src="bloki/raboty/img/mob-hr-farfor.webp" width="600" height="1300" alt="HR-панель на телефоне: новая вакансия, смена цвета, черновик и расписание" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-myata.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-sakura.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-chernovik.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-hr-raspisanie.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"></div></div>
-      <h3 class="rb-imya">HR-панель</h3><p class="rb-pro">Вакансия, отклики и&nbsp;расписание собеседований с&nbsp;телефона</p><a class="rb-kn" href="https://maria177777773.github.io/previews/elkina-hr-panel-2212/" target="_blank" rel="noopener" aria-label="Открыть: HR-панель">Открыть</a></li>
-    <li><div class="rb-tel rb-tel-p"><div class="rb-ekran" data-shagi="0 50 73.3,1 70 4.8,2 50 93"><img src="bloki/raboty/img/mob-tigry-start.webp" width="600" height="1300" alt="«Голодные тигры» на телефоне: первый экран, день похода и дневник" class="rb-tut" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-tigry-den.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"><img src="bloki/raboty/img/mob-tigry-dnevnik.webp" width="600" height="1300" alt="" loading="lazy" decoding="async"></div></div>
-      <h3 class="rb-imya">«Голодные тигры»</h3><p class="rb-pro">Персональный трекер питания: считает белки, жиры и&nbsp;углеводы</p><a class="rb-kn" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener" aria-label="Открыть: «Голодные тигры»">Открыть</a></li>
-  </ul>
-</section>
-
-<section class="om" id="obo-mne" data-img="bloki/obo-mne/img/" aria-labelledby="om-h">
-  <div class="om-nutro">
-    <div class="om-verh">
-      <h2 id="om-h">Обо мне</h2>
-      <div class="om-slova" aria-live="polite">
-        <p class="om-vidno">Меня зовут Мария. Больше 10&nbsp;лет я&nbsp;занимаюсь фронтенд- и&nbsp;бэкенд-разработкой. Могу помочь вам с&nbsp;сайтами, Telegram-ботами и&nbsp;небольшими сервисами, которые убирают ручную работу. Я&nbsp;всегда стараюсь вникнуть в&nbsp;бизнес клиента и&nbsp;сделать то, что вам действительно нужно: что&nbsp;сэкономит время и&nbsp;сделает бизнес эффективнее.</p>
-        <p><b>Сайт проката оборудования.</b> Категории, поиск, готовые наборы и&nbsp;заявка со&nbsp;сметой.</p>
-        <p><b>Бот договоров и&nbsp;счетов.</b> Договор и&nbsp;счёт собираются за&nbsp;3-5&nbsp;минут диалога в&nbsp;Telegram.</p>
-        <p><b>«Тендер-Печь».</b> ИИ&nbsp;разбирает техзадание, подбирает позиции и&nbsp;отдаёт таблицу для&nbsp;правки.</p>
-        <p><b>HR-панель.</b> Отклики, оценка кандидатов&nbsp;ИИ и&nbsp;запись на&nbsp;интервью в&nbsp;одном окне.</p>
-        <p><b>Сметы корпоративов.</b> Услуги выбирают галочками, на&nbsp;выходе PDF и&nbsp;Excel с&nbsp;живыми формулами.</p>
-        <p><b>«Голодные тигры».</b> Игра-дневник питания: ИИ&nbsp;разбирает надиктованную фразу, за&nbsp;серии дней даются бейджи.</p>
-      </div>
-    </div>
-    <div class="om-korob">
-      <div class="om-shit">
-        <picture><source media="(max-width:760px)" srcset="bloki/obo-mne/img/uzk-maria.webp?v=2"><img src="bloki/obo-mne/img/shir-maria.webp?v=2" width="2016" height="896" loading="lazy" decoding="async" alt="Мария Элькина в нарисованных жёлтых очках" draggable="false"></picture>
-      </div>
-    </div>
-    <div class="om-knopki" role="group" aria-label="Что я делаю">
-      <button class="om-kn" type="button" data-om-n="1" aria-pressed="false">Сайты</button>
-      <button class="om-kn" type="button" data-om-n="2" aria-pressed="false">Боты</button>
-      <button class="om-kn" type="button" data-om-n="3" aria-pressed="false">ИИ-инструменты</button>
-      <button class="om-kn" type="button" data-om-n="4" aria-pressed="false">Панели</button>
-      <button class="om-kn" type="button" data-om-n="5" aria-pressed="false">Автоматизация</button>
-      <button class="om-kn" type="button" data-om-n="6" aria-pressed="false">Игры</button>
-    </div>
-  </div>
-</section>
-
 <section class="pap" id="papka" aria-labelledby="pap-zag">
   <form class="pap-f" novalidate>
     <div class="pap-t">
-      <h2 class="pap-zag" id="pap-zag">Соберите свой проект</h2>
-      <p class="pap-vvod">Нажмите на&nbsp;карточки с&nbsp;тем, что вам нужно: они лягут в&nbsp;папку, и&nbsp;получится заявка. На&nbsp;сайте только часть работ, проектов намного больше. Можно провести бесплатную <span class="pap-nb">15-минутную</span> консультацию.</p>
+      <h2 class="pap-zag" id="pap-zag">Давайте вам <span class="pap-nb">что-нибудь</span> новое накодим</h2>
+      <p class="pap-vvod">Перетащите карточку в&nbsp;папку, и&nbsp;она попадёт в&nbsp;заявку. Передумали? Вытащите обратно. <span class="pap-palcem">Прижмите карточку пальцем и&nbsp;тащите. </span>Консультация <span class="pap-nb">15 минут</span> бесплатно.</p>
     </div>
     <fieldset class="pap-stol"><legend class="pap-chtec">Что нужно</legend></fieldset>
     <div class="pap-papka">
-      <div class="pap-zad" aria-hidden="true"><b>Моя заявка<i class="pap-schet">0</i></b></div>
+      <div class="pap-zad" aria-hidden="true"><b><span class="pap-yaz">Моя заявка</span><i class="pap-schet">0</i></b></div>
       <div class="pap-pered">
-        <p class="pap-chto" aria-live="polite">Нажмите на карточку, и она ляжет в папку</p>
+        <p class="pap-chto" aria-live="polite">Перетащите сюда карточку</p>
         <p class="pap-osh pap-chto-o"></p>
         <label class="pap-chtec" for="pap-imya">Имя</label><input class="pap-pole" id="pap-imya" name="given-name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="40">
         <p class="pap-osh pap-imya-o"></p>
         <div class="pap-sv"></div>
         <div class="pap-sg"></div>
-        <button class="pap-kn pap-kn-sin" type="submit">Отправить папку</button>
+        <button class="pap-kn pap-kn-sin" type="submit" aria-label="Лови заявку: закончить форму">Лови заявку</button>
         <p class="pap-osh pap-ne"></p>
       </div>
       <div class="pap-itog" tabindex="-1" hidden></div>
@@ -545,50 +475,175 @@
   <noscript><p>Чтобы оставить заявку, включите JavaScript.</p></noscript>
 </section>
 
+<section class="dlg" id="dialog" aria-labelledby="dlg-zag">
+  <div class="dlg-set">
+    <div class="dlg-l">
+      <h2 class="dlg-zag" id="dlg-zag">Оформите заказ</h2>
+      <p class="dlg-vvod">Это форма заказа. Ответьте на&nbsp;три вопроса, и&nbsp;заявка готова.</p>
+      <div class="dlg-foto"><i aria-hidden="true"></i><span><img loading="lazy" src="bloki/dialog/img/maria-nebo.webp" width="590" height="590" alt=""><svg class="dlg-ochki" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(403 455) rotate(-34.7)"><g class="dlg-stekla"><path d="M-75-54C-43-56-20-33-19 0C-18 34-42 58-76 57C-109 56-131 32-130-1C-129-32-107-53-75-54Z"/><path d="M76-55C109-55 131-31 131 1C131 34 107 58 74 57C42 56 19 33 20 0C21-32 45-55 76-55Z"/></g><g class="dlg-oprava"><path pathLength="1" d="M-62-57C-98-63-131-36-133-1C-135 35-108 62-73 60C-39 58-15 32-17-3C-19-37-48-60-84-54"/><path pathLength="1" d="M-19-9C-10-24 10-25 20-10"/><path pathLength="1" d="M62-55C96-64 131-39 134-3C137 33 110 61 75 60C41 59 16 35 18-1C20-35 47-60 83-56"/><path pathLength="1" d="M133-8C152 12 170 52 184 100"/><path pathLength="1" d="M-133-6C-143-4-150 4-156 16"/></g><g class="dlg-blik"><path pathLength="1" d="M-108 6C-104-14-95-26-80-33"/><path pathLength="1" d="M-93 22C-90 10-85 0-76-8"/><path pathLength="1" d="M44 6C48-14 57-26 72-33"/><path pathLength="1" d="M59 22C62 10 67 0 76-8"/></g></g></svg></span><p class="dlg-podp">Мария Элькина, <span class="dlg-nb">IT-разработчик</span></p></div>
+    </div>
+    <div class="dlg-p">
+      <div class="dlg-log" role="log" tabindex="0" aria-label="Переписка"></div>
+      <form class="dlg-pult" novalidate></form>
+    </div>
+  </div>
+  <noscript><p>Чтобы оставить заявку, включите JavaScript.</p></noscript>
+</section>
+
+<section class="om" id="obo-mne" aria-labelledby="om-h">
+  <div class="om-nutro">
+    <div class="om-verh">
+      <h2 id="om-h">Обо мне</h2>
+      <div class="om-slova">
+        <p>Меня зовут Мария. Больше 10&nbsp;лет я&nbsp;занимаюсь фронтенд- и&nbsp;бэкенд-разработкой. Могу помочь вам с&nbsp;сайтами, Telegram-ботами и&nbsp;небольшими сервисами, которые убирают ручную работу. Я&nbsp;всегда стараюсь вникнуть в&nbsp;бизнес клиента и&nbsp;сделать то, что вам действительно нужно: что&nbsp;сэкономит время и&nbsp;сделает бизнес эффективнее.</p>
+        <p>А&nbsp;ещё я&nbsp;много путешествую и&nbsp;постоянно учусь.</p>
+      </div>
+    </div>
+    <div class="om-stol om-stol-prof" role="group" aria-labelledby="om-prof">
+      <div class="om-shapka">
+        <h3 id="om-prof">Прокачиваюсь</h3>
+        <p class="om-sovet">Фестивали, лекции и&nbsp;бизнес-школа, куда я&nbsp;хожу ради профессии. Снимки можно двигать, а&nbsp;по&nbsp;нажатию рассмотреть крупно.</p>
+      </div>
+      <div class="om-pole">
+        <!-- stol: из _src/sobrat-foto.py -->
+        <figure class="om-sn" style="--x:58.5;--y:0;--w:21.5;--r:-3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Красная дорожка Cannes Lions, фестиваль креативных индустрий. Канны, Франция, 2026"><img src="bloki/obo-mne/img/dorozhka-m.webp" width="520" height="679" loading="lazy" decoding="async" draggable="false" alt="Красная дорожка Cannes Lions, фестиваль креативных индустрий. Канны, Франция, 2026"></button>
+          <figcaption>Красная дорожка Cannes Lions, фестиваль креативных индустрий. Канны, Франция, 2026</figcaption>
+        </div></figure>
+        <figure class="om-sn om-zh" style="--x:81.6;--y:5;--w:18.2;--r:4deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: С Марией Шараповой. Cannes Lions, 2026"><img src="bloki/obo-mne/img/sharapova-m.webp" width="520" height="737" loading="lazy" decoding="async" draggable="false" alt="С Марией Шараповой. Cannes Lions, 2026"><svg class="om-ochki" viewBox="0 0 720 1020" aria-hidden="true"><g transform="translate(276.0 496.8) rotate(-11.1) scale(65.2)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.900 -0.050C-0.917 -0.053 -0.967 -0.070 -1.000 -0.065C-1.033 -0.060 -1.083 -0.028 -1.100 -0.020" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.900 -0.050C-0.917 -0.053 -0.967 -0.070 -1.000 -0.065C-1.033 -0.060 -1.083 -0.028 -1.100 -0.020" fill="none" stroke="#ffe01b" stroke-width="0.07"/><path d="M0.900 -0.050C0.917 -0.053 0.967 -0.070 1.000 -0.065C1.033 -0.060 1.083 -0.028 1.100 -0.020" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.900 -0.050C0.917 -0.053 0.967 -0.070 1.000 -0.065C1.033 -0.060 1.083 -0.028 1.100 -0.020" fill="none" stroke="#ffe01b" stroke-width="0.07"/><path d="M-0.100 -0.030C-0.088 -0.042 -0.053 -0.088 -0.030 -0.100C-0.007 -0.112 0.018 -0.112 0.040 -0.100C0.062 -0.088 0.090 -0.042 0.100 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.100 -0.030C-0.088 -0.042 -0.053 -0.088 -0.030 -0.100C-0.007 -0.112 0.018 -0.112 0.040 -0.100C0.062 -0.088 0.090 -0.042 0.100 -0.030" fill="none" stroke="#ffe01b" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M0.408 0.009C0.407 0.074 0.383 0.133 0.346 0.188C0.309 0.244 0.244 0.307 0.186 0.342C0.128 0.377 0.064 0.397 -0.001 0.397C-0.066 0.398 -0.145 0.378 -0.204 0.345C-0.262 0.313 -0.321 0.261 -0.353 0.203C-0.384 0.146 -0.395 0.063 -0.394 -0.002C-0.392 -0.068 -0.376 -0.134 -0.345 -0.190C-0.315 -0.246 -0.268 -0.302 -0.209 -0.336C-0.150 -0.371 -0.061 -0.397 0.009 -0.397C0.078 -0.396 0.151 -0.365 0.208 -0.333C0.266 -0.300 0.323 -0.257 0.356 -0.200C0.389 -0.143 0.410 -0.056 0.408 0.009Z" fill="#ffe01b" fill-opacity="0.2"/><path d="M0.408 0.009C0.407 0.074 0.383 0.133 0.346 0.188C0.309 0.244 0.244 0.307 0.186 0.342C0.128 0.377 0.064 0.397 -0.001 0.397C-0.066 0.398 -0.145 0.378 -0.204 0.345C-0.262 0.313 -0.321 0.261 -0.353 0.203C-0.384 0.146 -0.395 0.063 -0.394 -0.002C-0.392 -0.068 -0.376 -0.134 -0.345 -0.190C-0.315 -0.246 -0.268 -0.302 -0.209 -0.336C-0.150 -0.371 -0.061 -0.397 0.009 -0.397C0.078 -0.396 0.151 -0.365 0.208 -0.333C0.266 -0.300 0.323 -0.257 0.356 -0.200C0.389 -0.143 0.410 -0.056 0.408 0.009Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.408 0.009C0.407 0.074 0.383 0.133 0.346 0.188C0.309 0.244 0.244 0.307 0.186 0.342C0.128 0.377 0.064 0.397 -0.001 0.397C-0.066 0.398 -0.145 0.378 -0.204 0.345C-0.262 0.313 -0.321 0.261 -0.353 0.203C-0.384 0.146 -0.395 0.063 -0.394 -0.002C-0.392 -0.068 -0.376 -0.134 -0.345 -0.190C-0.315 -0.246 -0.268 -0.302 -0.209 -0.336C-0.150 -0.371 -0.061 -0.397 0.009 -0.397C0.078 -0.396 0.151 -0.365 0.208 -0.333C0.266 -0.300 0.323 -0.257 0.356 -0.200C0.389 -0.143 0.410 -0.056 0.408 0.009Z" fill="none" stroke="#ffe01b" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M0.392 0.013C0.392 0.077 0.370 0.148 0.336 0.201C0.302 0.254 0.242 0.300 0.188 0.331C0.135 0.361 0.078 0.381 0.014 0.382C-0.050 0.383 -0.136 0.368 -0.196 0.337C-0.256 0.305 -0.312 0.249 -0.348 0.195C-0.383 0.140 -0.407 0.075 -0.409 0.009C-0.410 -0.057 -0.390 -0.144 -0.358 -0.202C-0.325 -0.261 -0.273 -0.315 -0.213 -0.344C-0.154 -0.374 -0.071 -0.378 -0.003 -0.379C0.066 -0.379 0.140 -0.381 0.197 -0.349C0.254 -0.316 0.307 -0.241 0.340 -0.181C0.372 -0.121 0.393 -0.051 0.392 0.013Z" fill="#ffe01b" fill-opacity="0.2"/><path d="M0.392 0.013C0.392 0.077 0.370 0.148 0.336 0.201C0.302 0.254 0.242 0.300 0.188 0.331C0.135 0.361 0.078 0.381 0.014 0.382C-0.050 0.383 -0.136 0.368 -0.196 0.337C-0.256 0.305 -0.312 0.249 -0.348 0.195C-0.383 0.140 -0.407 0.075 -0.409 0.009C-0.410 -0.057 -0.390 -0.144 -0.358 -0.202C-0.325 -0.261 -0.273 -0.315 -0.213 -0.344C-0.154 -0.374 -0.071 -0.378 -0.003 -0.379C0.066 -0.379 0.140 -0.381 0.197 -0.349C0.254 -0.316 0.307 -0.241 0.340 -0.181C0.372 -0.121 0.393 -0.051 0.392 0.013Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.392 0.013C0.392 0.077 0.370 0.148 0.336 0.201C0.302 0.254 0.242 0.300 0.188 0.331C0.135 0.361 0.078 0.381 0.014 0.382C-0.050 0.383 -0.136 0.368 -0.196 0.337C-0.256 0.305 -0.312 0.249 -0.348 0.195C-0.383 0.140 -0.407 0.075 -0.409 0.009C-0.410 -0.057 -0.390 -0.144 -0.358 -0.202C-0.325 -0.261 -0.273 -0.315 -0.213 -0.344C-0.154 -0.374 -0.071 -0.378 -0.003 -0.379C0.066 -0.379 0.140 -0.381 0.197 -0.349C0.254 -0.316 0.307 -0.241 0.340 -0.181C0.372 -0.121 0.393 -0.051 0.392 0.013Z" fill="none" stroke="#ffe01b" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>С&nbsp;Марией Шараповой. Cannes Lions, 2026</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:0;--y:19;--w:18.5;--r:-5deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: День выступления Опры Уинфри. Cannes Lions, 2026"><img src="bloki/obo-mne/img/opra-m.webp" width="520" height="722" loading="lazy" decoding="async" draggable="false" alt="День выступления Опры Уинфри. Cannes Lions, 2026"><svg class="om-ochki" viewBox="0 0 540 750" aria-hidden="true"><g transform="translate(310.3 333.5) rotate(-1.3) scale(42.6)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.920 -0.040C-0.937 -0.043 -0.987 -0.060 -1.020 -0.055C-1.053 -0.050 -1.103 -0.018 -1.120 -0.010" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.920 -0.040C-0.937 -0.043 -0.987 -0.060 -1.020 -0.055C-1.053 -0.050 -1.103 -0.018 -1.120 -0.010" fill="none" stroke="#fff" stroke-width="0.07"/><path d="M0.920 -0.040C0.937 -0.043 0.987 -0.060 1.020 -0.055C1.053 -0.050 1.103 -0.018 1.120 -0.010" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.920 -0.040C0.937 -0.043 0.987 -0.060 1.020 -0.055C1.053 -0.050 1.103 -0.018 1.120 -0.010" fill="none" stroke="#fff" stroke-width="0.07"/><path d="M-0.080 -0.030C-0.072 -0.042 -0.050 -0.088 -0.030 -0.100C-0.010 -0.112 0.022 -0.112 0.040 -0.100C0.058 -0.088 0.073 -0.042 0.080 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.080 -0.030C-0.072 -0.042 -0.050 -0.088 -0.030 -0.100C-0.010 -0.112 0.022 -0.112 0.040 -0.100C0.058 -0.088 0.073 -0.042 0.080 -0.030" fill="none" stroke="#fff" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M0.442 0.004C0.443 0.023 0.434 0.036 0.423 0.053C0.412 0.070 0.392 0.090 0.376 0.104C0.360 0.119 0.331 0.122 0.325 0.138C0.320 0.154 0.339 0.180 0.341 0.201C0.343 0.222 0.341 0.246 0.336 0.264C0.331 0.282 0.326 0.296 0.313 0.309C0.300 0.322 0.280 0.335 0.260 0.341C0.241 0.347 0.214 0.346 0.194 0.343C0.174 0.340 0.153 0.316 0.139 0.323C0.124 0.330 0.119 0.368 0.106 0.384C0.093 0.401 0.078 0.412 0.060 0.421C0.041 0.431 0.014 0.442 -0.005 0.442C-0.024 0.442 -0.035 0.433 -0.052 0.423C-0.069 0.412 -0.094 0.395 -0.107 0.378C-0.121 0.362 -0.119 0.329 -0.133 0.323C-0.148 0.317 -0.171 0.341 -0.192 0.344C-0.214 0.347 -0.244 0.345 -0.264 0.341C-0.283 0.336 -0.300 0.329 -0.312 0.315C-0.324 0.302 -0.329 0.279 -0.334 0.260C-0.339 0.241 -0.343 0.220 -0.341 0.200C-0.339 0.180 -0.314 0.157 -0.322 0.141C-0.330 0.124 -0.371 0.115 -0.388 0.101C-0.404 0.086 -0.414 0.071 -0.422 0.053C-0.430 0.036 -0.438 0.013 -0.438 -0.005C-0.437 -0.023 -0.427 -0.040 -0.419 -0.055C-0.410 -0.071 -0.402 -0.087 -0.387 -0.100C-0.372 -0.114 -0.335 -0.122 -0.328 -0.139C-0.321 -0.156 -0.340 -0.183 -0.343 -0.202C-0.345 -0.222 -0.348 -0.237 -0.342 -0.256C-0.336 -0.275 -0.322 -0.301 -0.308 -0.316C-0.293 -0.331 -0.275 -0.341 -0.257 -0.345C-0.239 -0.348 -0.220 -0.341 -0.200 -0.338C-0.179 -0.335 -0.149 -0.320 -0.133 -0.328C-0.118 -0.336 -0.116 -0.369 -0.104 -0.383C-0.092 -0.398 -0.077 -0.408 -0.060 -0.417C-0.044 -0.427 -0.025 -0.438 -0.005 -0.440C0.014 -0.441 0.040 -0.434 0.059 -0.425C0.078 -0.416 0.094 -0.402 0.108 -0.385C0.122 -0.368 0.125 -0.329 0.141 -0.321C0.156 -0.313 0.180 -0.336 0.200 -0.338C0.220 -0.340 0.240 -0.340 0.259 -0.335C0.278 -0.330 0.301 -0.323 0.314 -0.310C0.327 -0.297 0.334 -0.275 0.338 -0.258C0.343 -0.240 0.343 -0.223 0.342 -0.203C0.340 -0.183 0.322 -0.155 0.329 -0.138C0.335 -0.120 0.367 -0.112 0.382 -0.099C0.397 -0.086 0.409 -0.079 0.419 -0.061C0.430 -0.044 0.441 -0.015 0.442 0.004Z" fill="#ffb800" fill-opacity="0.26"/><path d="M0.442 0.004C0.443 0.023 0.434 0.036 0.423 0.053C0.412 0.070 0.392 0.090 0.376 0.104C0.360 0.119 0.331 0.122 0.325 0.138C0.320 0.154 0.339 0.180 0.341 0.201C0.343 0.222 0.341 0.246 0.336 0.264C0.331 0.282 0.326 0.296 0.313 0.309C0.300 0.322 0.280 0.335 0.260 0.341C0.241 0.347 0.214 0.346 0.194 0.343C0.174 0.340 0.153 0.316 0.139 0.323C0.124 0.330 0.119 0.368 0.106 0.384C0.093 0.401 0.078 0.412 0.060 0.421C0.041 0.431 0.014 0.442 -0.005 0.442C-0.024 0.442 -0.035 0.433 -0.052 0.423C-0.069 0.412 -0.094 0.395 -0.107 0.378C-0.121 0.362 -0.119 0.329 -0.133 0.323C-0.148 0.317 -0.171 0.341 -0.192 0.344C-0.214 0.347 -0.244 0.345 -0.264 0.341C-0.283 0.336 -0.300 0.329 -0.312 0.315C-0.324 0.302 -0.329 0.279 -0.334 0.260C-0.339 0.241 -0.343 0.220 -0.341 0.200C-0.339 0.180 -0.314 0.157 -0.322 0.141C-0.330 0.124 -0.371 0.115 -0.388 0.101C-0.404 0.086 -0.414 0.071 -0.422 0.053C-0.430 0.036 -0.438 0.013 -0.438 -0.005C-0.437 -0.023 -0.427 -0.040 -0.419 -0.055C-0.410 -0.071 -0.402 -0.087 -0.387 -0.100C-0.372 -0.114 -0.335 -0.122 -0.328 -0.139C-0.321 -0.156 -0.340 -0.183 -0.343 -0.202C-0.345 -0.222 -0.348 -0.237 -0.342 -0.256C-0.336 -0.275 -0.322 -0.301 -0.308 -0.316C-0.293 -0.331 -0.275 -0.341 -0.257 -0.345C-0.239 -0.348 -0.220 -0.341 -0.200 -0.338C-0.179 -0.335 -0.149 -0.320 -0.133 -0.328C-0.118 -0.336 -0.116 -0.369 -0.104 -0.383C-0.092 -0.398 -0.077 -0.408 -0.060 -0.417C-0.044 -0.427 -0.025 -0.438 -0.005 -0.440C0.014 -0.441 0.040 -0.434 0.059 -0.425C0.078 -0.416 0.094 -0.402 0.108 -0.385C0.122 -0.368 0.125 -0.329 0.141 -0.321C0.156 -0.313 0.180 -0.336 0.200 -0.338C0.220 -0.340 0.240 -0.340 0.259 -0.335C0.278 -0.330 0.301 -0.323 0.314 -0.310C0.327 -0.297 0.334 -0.275 0.338 -0.258C0.343 -0.240 0.343 -0.223 0.342 -0.203C0.340 -0.183 0.322 -0.155 0.329 -0.138C0.335 -0.120 0.367 -0.112 0.382 -0.099C0.397 -0.086 0.409 -0.079 0.419 -0.061C0.430 -0.044 0.441 -0.015 0.442 0.004Z" fill="none" stroke="#17103f" stroke-width="0.185"/><path d="M0.442 0.004C0.443 0.023 0.434 0.036 0.423 0.053C0.412 0.070 0.392 0.090 0.376 0.104C0.360 0.119 0.331 0.122 0.325 0.138C0.320 0.154 0.339 0.180 0.341 0.201C0.343 0.222 0.341 0.246 0.336 0.264C0.331 0.282 0.326 0.296 0.313 0.309C0.300 0.322 0.280 0.335 0.260 0.341C0.241 0.347 0.214 0.346 0.194 0.343C0.174 0.340 0.153 0.316 0.139 0.323C0.124 0.330 0.119 0.368 0.106 0.384C0.093 0.401 0.078 0.412 0.060 0.421C0.041 0.431 0.014 0.442 -0.005 0.442C-0.024 0.442 -0.035 0.433 -0.052 0.423C-0.069 0.412 -0.094 0.395 -0.107 0.378C-0.121 0.362 -0.119 0.329 -0.133 0.323C-0.148 0.317 -0.171 0.341 -0.192 0.344C-0.214 0.347 -0.244 0.345 -0.264 0.341C-0.283 0.336 -0.300 0.329 -0.312 0.315C-0.324 0.302 -0.329 0.279 -0.334 0.260C-0.339 0.241 -0.343 0.220 -0.341 0.200C-0.339 0.180 -0.314 0.157 -0.322 0.141C-0.330 0.124 -0.371 0.115 -0.388 0.101C-0.404 0.086 -0.414 0.071 -0.422 0.053C-0.430 0.036 -0.438 0.013 -0.438 -0.005C-0.437 -0.023 -0.427 -0.040 -0.419 -0.055C-0.410 -0.071 -0.402 -0.087 -0.387 -0.100C-0.372 -0.114 -0.335 -0.122 -0.328 -0.139C-0.321 -0.156 -0.340 -0.183 -0.343 -0.202C-0.345 -0.222 -0.348 -0.237 -0.342 -0.256C-0.336 -0.275 -0.322 -0.301 -0.308 -0.316C-0.293 -0.331 -0.275 -0.341 -0.257 -0.345C-0.239 -0.348 -0.220 -0.341 -0.200 -0.338C-0.179 -0.335 -0.149 -0.320 -0.133 -0.328C-0.118 -0.336 -0.116 -0.369 -0.104 -0.383C-0.092 -0.398 -0.077 -0.408 -0.060 -0.417C-0.044 -0.427 -0.025 -0.438 -0.005 -0.440C0.014 -0.441 0.040 -0.434 0.059 -0.425C0.078 -0.416 0.094 -0.402 0.108 -0.385C0.122 -0.368 0.125 -0.329 0.141 -0.321C0.156 -0.313 0.180 -0.336 0.200 -0.338C0.220 -0.340 0.240 -0.340 0.259 -0.335C0.278 -0.330 0.301 -0.323 0.314 -0.310C0.327 -0.297 0.334 -0.275 0.338 -0.258C0.343 -0.240 0.343 -0.223 0.342 -0.203C0.340 -0.183 0.322 -0.155 0.329 -0.138C0.335 -0.120 0.367 -0.112 0.382 -0.099C0.397 -0.086 0.409 -0.079 0.419 -0.061C0.430 -0.044 0.441 -0.015 0.442 0.004Z" fill="none" stroke="#fff" stroke-width="0.13"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M0.435 0.006C0.435 0.024 0.429 0.043 0.419 0.058C0.409 0.074 0.392 0.087 0.377 0.099C0.363 0.112 0.337 0.115 0.332 0.131C0.326 0.148 0.343 0.176 0.344 0.197C0.345 0.219 0.345 0.240 0.338 0.260C0.332 0.279 0.320 0.301 0.306 0.314C0.293 0.327 0.274 0.331 0.255 0.336C0.236 0.340 0.212 0.341 0.192 0.340C0.172 0.339 0.149 0.324 0.134 0.331C0.119 0.337 0.114 0.361 0.101 0.377C0.087 0.394 0.071 0.419 0.053 0.429C0.035 0.440 0.013 0.441 -0.005 0.440C-0.024 0.439 -0.041 0.435 -0.057 0.425C-0.074 0.416 -0.091 0.401 -0.104 0.384C-0.117 0.368 -0.120 0.334 -0.135 0.328C-0.150 0.321 -0.171 0.343 -0.193 0.344C-0.215 0.345 -0.246 0.339 -0.264 0.334C-0.283 0.328 -0.292 0.321 -0.305 0.310C-0.318 0.299 -0.336 0.284 -0.342 0.265C-0.349 0.247 -0.345 0.223 -0.342 0.201C-0.338 0.178 -0.314 0.148 -0.321 0.132C-0.328 0.117 -0.366 0.119 -0.384 0.107C-0.402 0.095 -0.418 0.076 -0.428 0.059C-0.438 0.041 -0.445 0.020 -0.443 0.002C-0.442 -0.016 -0.432 -0.033 -0.421 -0.050C-0.410 -0.068 -0.393 -0.088 -0.378 -0.102C-0.363 -0.117 -0.335 -0.123 -0.329 -0.139C-0.323 -0.155 -0.340 -0.178 -0.342 -0.198C-0.345 -0.217 -0.349 -0.237 -0.344 -0.255C-0.339 -0.273 -0.323 -0.293 -0.310 -0.308C-0.297 -0.322 -0.281 -0.336 -0.263 -0.342C-0.246 -0.348 -0.225 -0.347 -0.204 -0.344C-0.183 -0.342 -0.154 -0.321 -0.138 -0.327C-0.121 -0.332 -0.118 -0.361 -0.104 -0.378C-0.089 -0.395 -0.068 -0.417 -0.051 -0.427C-0.034 -0.438 -0.019 -0.444 -0.001 -0.443C0.017 -0.441 0.041 -0.428 0.058 -0.418C0.074 -0.407 0.086 -0.393 0.099 -0.379C0.111 -0.365 0.116 -0.337 0.133 -0.332C0.150 -0.326 0.180 -0.343 0.201 -0.344C0.222 -0.346 0.238 -0.345 0.256 -0.340C0.274 -0.334 0.293 -0.324 0.307 -0.311C0.321 -0.298 0.332 -0.279 0.338 -0.261C0.344 -0.242 0.347 -0.221 0.344 -0.200C0.341 -0.180 0.315 -0.156 0.321 -0.140C0.327 -0.124 0.361 -0.117 0.377 -0.102C0.394 -0.087 0.412 -0.070 0.422 -0.052C0.431 -0.034 0.436 -0.013 0.435 0.006Z" fill="#ffb800" fill-opacity="0.26"/><path d="M0.435 0.006C0.435 0.024 0.429 0.043 0.419 0.058C0.409 0.074 0.392 0.087 0.377 0.099C0.363 0.112 0.337 0.115 0.332 0.131C0.326 0.148 0.343 0.176 0.344 0.197C0.345 0.219 0.345 0.240 0.338 0.260C0.332 0.279 0.320 0.301 0.306 0.314C0.293 0.327 0.274 0.331 0.255 0.336C0.236 0.340 0.212 0.341 0.192 0.340C0.172 0.339 0.149 0.324 0.134 0.331C0.119 0.337 0.114 0.361 0.101 0.377C0.087 0.394 0.071 0.419 0.053 0.429C0.035 0.440 0.013 0.441 -0.005 0.440C-0.024 0.439 -0.041 0.435 -0.057 0.425C-0.074 0.416 -0.091 0.401 -0.104 0.384C-0.117 0.368 -0.120 0.334 -0.135 0.328C-0.150 0.321 -0.171 0.343 -0.193 0.344C-0.215 0.345 -0.246 0.339 -0.264 0.334C-0.283 0.328 -0.292 0.321 -0.305 0.310C-0.318 0.299 -0.336 0.284 -0.342 0.265C-0.349 0.247 -0.345 0.223 -0.342 0.201C-0.338 0.178 -0.314 0.148 -0.321 0.132C-0.328 0.117 -0.366 0.119 -0.384 0.107C-0.402 0.095 -0.418 0.076 -0.428 0.059C-0.438 0.041 -0.445 0.020 -0.443 0.002C-0.442 -0.016 -0.432 -0.033 -0.421 -0.050C-0.410 -0.068 -0.393 -0.088 -0.378 -0.102C-0.363 -0.117 -0.335 -0.123 -0.329 -0.139C-0.323 -0.155 -0.340 -0.178 -0.342 -0.198C-0.345 -0.217 -0.349 -0.237 -0.344 -0.255C-0.339 -0.273 -0.323 -0.293 -0.310 -0.308C-0.297 -0.322 -0.281 -0.336 -0.263 -0.342C-0.246 -0.348 -0.225 -0.347 -0.204 -0.344C-0.183 -0.342 -0.154 -0.321 -0.138 -0.327C-0.121 -0.332 -0.118 -0.361 -0.104 -0.378C-0.089 -0.395 -0.068 -0.417 -0.051 -0.427C-0.034 -0.438 -0.019 -0.444 -0.001 -0.443C0.017 -0.441 0.041 -0.428 0.058 -0.418C0.074 -0.407 0.086 -0.393 0.099 -0.379C0.111 -0.365 0.116 -0.337 0.133 -0.332C0.150 -0.326 0.180 -0.343 0.201 -0.344C0.222 -0.346 0.238 -0.345 0.256 -0.340C0.274 -0.334 0.293 -0.324 0.307 -0.311C0.321 -0.298 0.332 -0.279 0.338 -0.261C0.344 -0.242 0.347 -0.221 0.344 -0.200C0.341 -0.180 0.315 -0.156 0.321 -0.140C0.327 -0.124 0.361 -0.117 0.377 -0.102C0.394 -0.087 0.412 -0.070 0.422 -0.052C0.431 -0.034 0.436 -0.013 0.435 0.006Z" fill="none" stroke="#17103f" stroke-width="0.185"/><path d="M0.435 0.006C0.435 0.024 0.429 0.043 0.419 0.058C0.409 0.074 0.392 0.087 0.377 0.099C0.363 0.112 0.337 0.115 0.332 0.131C0.326 0.148 0.343 0.176 0.344 0.197C0.345 0.219 0.345 0.240 0.338 0.260C0.332 0.279 0.320 0.301 0.306 0.314C0.293 0.327 0.274 0.331 0.255 0.336C0.236 0.340 0.212 0.341 0.192 0.340C0.172 0.339 0.149 0.324 0.134 0.331C0.119 0.337 0.114 0.361 0.101 0.377C0.087 0.394 0.071 0.419 0.053 0.429C0.035 0.440 0.013 0.441 -0.005 0.440C-0.024 0.439 -0.041 0.435 -0.057 0.425C-0.074 0.416 -0.091 0.401 -0.104 0.384C-0.117 0.368 -0.120 0.334 -0.135 0.328C-0.150 0.321 -0.171 0.343 -0.193 0.344C-0.215 0.345 -0.246 0.339 -0.264 0.334C-0.283 0.328 -0.292 0.321 -0.305 0.310C-0.318 0.299 -0.336 0.284 -0.342 0.265C-0.349 0.247 -0.345 0.223 -0.342 0.201C-0.338 0.178 -0.314 0.148 -0.321 0.132C-0.328 0.117 -0.366 0.119 -0.384 0.107C-0.402 0.095 -0.418 0.076 -0.428 0.059C-0.438 0.041 -0.445 0.020 -0.443 0.002C-0.442 -0.016 -0.432 -0.033 -0.421 -0.050C-0.410 -0.068 -0.393 -0.088 -0.378 -0.102C-0.363 -0.117 -0.335 -0.123 -0.329 -0.139C-0.323 -0.155 -0.340 -0.178 -0.342 -0.198C-0.345 -0.217 -0.349 -0.237 -0.344 -0.255C-0.339 -0.273 -0.323 -0.293 -0.310 -0.308C-0.297 -0.322 -0.281 -0.336 -0.263 -0.342C-0.246 -0.348 -0.225 -0.347 -0.204 -0.344C-0.183 -0.342 -0.154 -0.321 -0.138 -0.327C-0.121 -0.332 -0.118 -0.361 -0.104 -0.378C-0.089 -0.395 -0.068 -0.417 -0.051 -0.427C-0.034 -0.438 -0.019 -0.444 -0.001 -0.443C0.017 -0.441 0.041 -0.428 0.058 -0.418C0.074 -0.407 0.086 -0.393 0.099 -0.379C0.111 -0.365 0.116 -0.337 0.133 -0.332C0.150 -0.326 0.180 -0.343 0.201 -0.344C0.222 -0.346 0.238 -0.345 0.256 -0.340C0.274 -0.334 0.293 -0.324 0.307 -0.311C0.321 -0.298 0.332 -0.279 0.338 -0.261C0.344 -0.242 0.347 -0.221 0.344 -0.200C0.341 -0.180 0.315 -0.156 0.321 -0.140C0.327 -0.124 0.361 -0.117 0.377 -0.102C0.394 -0.087 0.412 -0.070 0.422 -0.052C0.431 -0.034 0.436 -0.013 0.435 0.006Z" fill="none" stroke="#fff" stroke-width="0.13"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>День выступления Опры Уинфри. Cannes Lions, 2026</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:19.5;--y:16;--w:19.5;--r:3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Канны, перерыв между лекциями"><img src="bloki/obo-mne/img/pereryv-m.webp" width="520" height="744" loading="lazy" decoding="async" draggable="false" alt="Канны, перерыв между лекциями"><svg class="om-ochki" viewBox="0 0 720 1030" aria-hidden="true"><g transform="translate(261.0 366.0) rotate(-12.4) scale(102.4)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.920 -0.120C-0.937 -0.122 -0.987 -0.140 -1.020 -0.135C-1.053 -0.130 -1.103 -0.098 -1.120 -0.090" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.920 -0.120C-0.937 -0.122 -0.987 -0.140 -1.020 -0.135C-1.053 -0.130 -1.103 -0.098 -1.120 -0.090" fill="none" stroke="#ff2d3f" stroke-width="0.07"/><path d="M0.920 -0.120C0.937 -0.122 0.987 -0.140 1.020 -0.135C1.053 -0.130 1.103 -0.098 1.120 -0.090" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.920 -0.120C0.937 -0.122 0.987 -0.140 1.020 -0.135C1.053 -0.130 1.103 -0.098 1.120 -0.090" fill="none" stroke="#ff2d3f" stroke-width="0.07"/><path d="M-0.140 -0.030C-0.122 -0.042 -0.060 -0.088 -0.030 -0.100C0.000 -0.112 0.012 -0.112 0.040 -0.100C0.068 -0.088 0.123 -0.042 0.140 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.140 -0.030C-0.122 -0.042 -0.060 -0.088 -0.030 -0.100C0.000 -0.112 0.012 -0.112 0.040 -0.100C0.068 -0.088 0.123 -0.042 0.140 -0.030" fill="none" stroke="#ff2d3f" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M0.005 -0.110C0.007 -0.110 0.001 -0.131 0.005 -0.147C0.008 -0.164 0.011 -0.188 0.028 -0.210C0.045 -0.232 0.076 -0.263 0.106 -0.280C0.136 -0.296 0.173 -0.311 0.208 -0.311C0.244 -0.312 0.284 -0.300 0.318 -0.282C0.352 -0.264 0.391 -0.237 0.411 -0.204C0.432 -0.171 0.442 -0.123 0.441 -0.083C0.439 -0.043 0.422 -0.000 0.403 0.038C0.384 0.077 0.358 0.112 0.327 0.150C0.295 0.187 0.251 0.228 0.215 0.262C0.179 0.296 0.143 0.323 0.112 0.353C0.081 0.384 0.047 0.421 0.029 0.446C0.012 0.470 0.016 0.488 0.010 0.500C0.004 0.512 -0.004 0.519 -0.006 0.518C-0.009 0.518 0.001 0.510 -0.003 0.498C-0.006 0.485 -0.011 0.465 -0.029 0.442C-0.047 0.419 -0.081 0.388 -0.111 0.359C-0.142 0.329 -0.179 0.300 -0.213 0.266C-0.246 0.232 -0.283 0.191 -0.315 0.153C-0.347 0.116 -0.385 0.079 -0.405 0.041C-0.425 0.002 -0.433 -0.037 -0.435 -0.078C-0.437 -0.119 -0.434 -0.170 -0.415 -0.205C-0.396 -0.240 -0.355 -0.271 -0.320 -0.290C-0.286 -0.310 -0.245 -0.323 -0.209 -0.322C-0.172 -0.321 -0.128 -0.302 -0.101 -0.283C-0.073 -0.265 -0.058 -0.233 -0.042 -0.210C-0.027 -0.188 -0.016 -0.165 -0.008 -0.148C-0.000 -0.132 0.003 -0.110 0.005 -0.110Z" fill="#ff2d3f" fill-opacity="0.2"/><path d="M0.005 -0.110C0.007 -0.110 0.001 -0.131 0.005 -0.147C0.008 -0.164 0.011 -0.188 0.028 -0.210C0.045 -0.232 0.076 -0.263 0.106 -0.280C0.136 -0.296 0.173 -0.311 0.208 -0.311C0.244 -0.312 0.284 -0.300 0.318 -0.282C0.352 -0.264 0.391 -0.237 0.411 -0.204C0.432 -0.171 0.442 -0.123 0.441 -0.083C0.439 -0.043 0.422 -0.000 0.403 0.038C0.384 0.077 0.358 0.112 0.327 0.150C0.295 0.187 0.251 0.228 0.215 0.262C0.179 0.296 0.143 0.323 0.112 0.353C0.081 0.384 0.047 0.421 0.029 0.446C0.012 0.470 0.016 0.488 0.010 0.500C0.004 0.512 -0.004 0.519 -0.006 0.518C-0.009 0.518 0.001 0.510 -0.003 0.498C-0.006 0.485 -0.011 0.465 -0.029 0.442C-0.047 0.419 -0.081 0.388 -0.111 0.359C-0.142 0.329 -0.179 0.300 -0.213 0.266C-0.246 0.232 -0.283 0.191 -0.315 0.153C-0.347 0.116 -0.385 0.079 -0.405 0.041C-0.425 0.002 -0.433 -0.037 -0.435 -0.078C-0.437 -0.119 -0.434 -0.170 -0.415 -0.205C-0.396 -0.240 -0.355 -0.271 -0.320 -0.290C-0.286 -0.310 -0.245 -0.323 -0.209 -0.322C-0.172 -0.321 -0.128 -0.302 -0.101 -0.283C-0.073 -0.265 -0.058 -0.233 -0.042 -0.210C-0.027 -0.188 -0.016 -0.165 -0.008 -0.148C-0.000 -0.132 0.003 -0.110 0.005 -0.110Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.005 -0.110C0.007 -0.110 0.001 -0.131 0.005 -0.147C0.008 -0.164 0.011 -0.188 0.028 -0.210C0.045 -0.232 0.076 -0.263 0.106 -0.280C0.136 -0.296 0.173 -0.311 0.208 -0.311C0.244 -0.312 0.284 -0.300 0.318 -0.282C0.352 -0.264 0.391 -0.237 0.411 -0.204C0.432 -0.171 0.442 -0.123 0.441 -0.083C0.439 -0.043 0.422 -0.000 0.403 0.038C0.384 0.077 0.358 0.112 0.327 0.150C0.295 0.187 0.251 0.228 0.215 0.262C0.179 0.296 0.143 0.323 0.112 0.353C0.081 0.384 0.047 0.421 0.029 0.446C0.012 0.470 0.016 0.488 0.010 0.500C0.004 0.512 -0.004 0.519 -0.006 0.518C-0.009 0.518 0.001 0.510 -0.003 0.498C-0.006 0.485 -0.011 0.465 -0.029 0.442C-0.047 0.419 -0.081 0.388 -0.111 0.359C-0.142 0.329 -0.179 0.300 -0.213 0.266C-0.246 0.232 -0.283 0.191 -0.315 0.153C-0.347 0.116 -0.385 0.079 -0.405 0.041C-0.425 0.002 -0.433 -0.037 -0.435 -0.078C-0.437 -0.119 -0.434 -0.170 -0.415 -0.205C-0.396 -0.240 -0.355 -0.271 -0.320 -0.290C-0.286 -0.310 -0.245 -0.323 -0.209 -0.322C-0.172 -0.321 -0.128 -0.302 -0.101 -0.283C-0.073 -0.265 -0.058 -0.233 -0.042 -0.210C-0.027 -0.188 -0.016 -0.165 -0.008 -0.148C-0.000 -0.132 0.003 -0.110 0.005 -0.110Z" fill="none" stroke="#ff2d3f" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M-0.004 -0.108C-0.003 -0.106 -0.007 -0.122 -0.001 -0.140C0.004 -0.158 0.010 -0.192 0.029 -0.217C0.049 -0.242 0.084 -0.272 0.115 -0.288C0.145 -0.305 0.178 -0.317 0.213 -0.316C0.247 -0.316 0.289 -0.307 0.321 -0.287C0.353 -0.267 0.384 -0.230 0.403 -0.197C0.422 -0.165 0.434 -0.129 0.433 -0.090C0.433 -0.052 0.419 -0.008 0.400 0.034C0.381 0.075 0.352 0.123 0.320 0.160C0.288 0.196 0.245 0.219 0.208 0.253C0.172 0.287 0.133 0.332 0.103 0.364C0.073 0.396 0.046 0.419 0.029 0.443C0.012 0.466 0.008 0.490 0.003 0.503C-0.002 0.517 -0.001 0.526 -0.003 0.526C-0.004 0.526 -0.000 0.517 -0.005 0.503C-0.009 0.489 -0.012 0.468 -0.030 0.442C-0.047 0.416 -0.083 0.380 -0.112 0.349C-0.141 0.319 -0.167 0.290 -0.203 0.259C-0.239 0.227 -0.293 0.197 -0.327 0.160C-0.361 0.124 -0.389 0.083 -0.406 0.041C-0.424 -0.000 -0.433 -0.050 -0.434 -0.089C-0.434 -0.129 -0.428 -0.164 -0.410 -0.197C-0.392 -0.229 -0.360 -0.263 -0.328 -0.283C-0.295 -0.302 -0.254 -0.314 -0.217 -0.313C-0.179 -0.312 -0.134 -0.293 -0.103 -0.277C-0.072 -0.260 -0.046 -0.234 -0.030 -0.213C-0.015 -0.191 -0.014 -0.167 -0.010 -0.149C-0.005 -0.132 -0.006 -0.109 -0.004 -0.108Z" fill="#ff2d3f" fill-opacity="0.2"/><path d="M-0.004 -0.108C-0.003 -0.106 -0.007 -0.122 -0.001 -0.140C0.004 -0.158 0.010 -0.192 0.029 -0.217C0.049 -0.242 0.084 -0.272 0.115 -0.288C0.145 -0.305 0.178 -0.317 0.213 -0.316C0.247 -0.316 0.289 -0.307 0.321 -0.287C0.353 -0.267 0.384 -0.230 0.403 -0.197C0.422 -0.165 0.434 -0.129 0.433 -0.090C0.433 -0.052 0.419 -0.008 0.400 0.034C0.381 0.075 0.352 0.123 0.320 0.160C0.288 0.196 0.245 0.219 0.208 0.253C0.172 0.287 0.133 0.332 0.103 0.364C0.073 0.396 0.046 0.419 0.029 0.443C0.012 0.466 0.008 0.490 0.003 0.503C-0.002 0.517 -0.001 0.526 -0.003 0.526C-0.004 0.526 -0.000 0.517 -0.005 0.503C-0.009 0.489 -0.012 0.468 -0.030 0.442C-0.047 0.416 -0.083 0.380 -0.112 0.349C-0.141 0.319 -0.167 0.290 -0.203 0.259C-0.239 0.227 -0.293 0.197 -0.327 0.160C-0.361 0.124 -0.389 0.083 -0.406 0.041C-0.424 -0.000 -0.433 -0.050 -0.434 -0.089C-0.434 -0.129 -0.428 -0.164 -0.410 -0.197C-0.392 -0.229 -0.360 -0.263 -0.328 -0.283C-0.295 -0.302 -0.254 -0.314 -0.217 -0.313C-0.179 -0.312 -0.134 -0.293 -0.103 -0.277C-0.072 -0.260 -0.046 -0.234 -0.030 -0.213C-0.015 -0.191 -0.014 -0.167 -0.010 -0.149C-0.005 -0.132 -0.006 -0.109 -0.004 -0.108Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.004 -0.108C-0.003 -0.106 -0.007 -0.122 -0.001 -0.140C0.004 -0.158 0.010 -0.192 0.029 -0.217C0.049 -0.242 0.084 -0.272 0.115 -0.288C0.145 -0.305 0.178 -0.317 0.213 -0.316C0.247 -0.316 0.289 -0.307 0.321 -0.287C0.353 -0.267 0.384 -0.230 0.403 -0.197C0.422 -0.165 0.434 -0.129 0.433 -0.090C0.433 -0.052 0.419 -0.008 0.400 0.034C0.381 0.075 0.352 0.123 0.320 0.160C0.288 0.196 0.245 0.219 0.208 0.253C0.172 0.287 0.133 0.332 0.103 0.364C0.073 0.396 0.046 0.419 0.029 0.443C0.012 0.466 0.008 0.490 0.003 0.503C-0.002 0.517 -0.001 0.526 -0.003 0.526C-0.004 0.526 -0.000 0.517 -0.005 0.503C-0.009 0.489 -0.012 0.468 -0.030 0.442C-0.047 0.416 -0.083 0.380 -0.112 0.349C-0.141 0.319 -0.167 0.290 -0.203 0.259C-0.239 0.227 -0.293 0.197 -0.327 0.160C-0.361 0.124 -0.389 0.083 -0.406 0.041C-0.424 -0.000 -0.433 -0.050 -0.434 -0.089C-0.434 -0.129 -0.428 -0.164 -0.410 -0.197C-0.392 -0.229 -0.360 -0.263 -0.328 -0.283C-0.295 -0.302 -0.254 -0.314 -0.217 -0.313C-0.179 -0.312 -0.134 -0.293 -0.103 -0.277C-0.072 -0.260 -0.046 -0.234 -0.030 -0.213C-0.015 -0.191 -0.014 -0.167 -0.010 -0.149C-0.005 -0.132 -0.006 -0.109 -0.004 -0.108Z" fill="none" stroke="#ff2d3f" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>Канны, перерыв между лекциями</figcaption>
+        </div></figure>
+        <figure class="om-sn om-ro" style="--x:39.5;--y:19;--w:19.5;--r:-2deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Новые подруги в Каннах. Cannes Lions, 2026"><img src="bloki/obo-mne/img/podrugi-m.webp" width="520" height="751" loading="lazy" decoding="async" draggable="false" alt="Новые подруги в Каннах. Cannes Lions, 2026"><svg class="om-ochki" viewBox="0 0 720 1040" aria-hidden="true"><g transform="translate(259.2 526.5) rotate(-9.2) scale(81.5)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-1.000 -0.360C-1.017 -0.362 -1.067 -0.380 -1.100 -0.375C-1.133 -0.370 -1.183 -0.337 -1.200 -0.330" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-1.000 -0.360C-1.017 -0.362 -1.067 -0.380 -1.100 -0.375C-1.133 -0.370 -1.183 -0.337 -1.200 -0.330" fill="none" stroke="#c226ff" stroke-width="0.07"/><path d="M1.000 -0.360C1.017 -0.362 1.067 -0.380 1.100 -0.375C1.133 -0.370 1.183 -0.337 1.200 -0.330" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M1.000 -0.360C1.017 -0.362 1.067 -0.380 1.100 -0.375C1.133 -0.370 1.183 -0.337 1.200 -0.330" fill="none" stroke="#c226ff" stroke-width="0.07"/><path d="M-0.160 -0.030C-0.138 -0.042 -0.063 -0.088 -0.030 -0.100C0.003 -0.112 0.008 -0.112 0.040 -0.100C0.072 -0.088 0.140 -0.042 0.160 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.160 -0.030C-0.138 -0.042 -0.063 -0.088 -0.030 -0.100C0.003 -0.112 0.008 -0.112 0.040 -0.100C0.072 -0.088 0.140 -0.042 0.160 -0.030" fill="none" stroke="#c226ff" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M0.366 -0.094C0.345 -0.152 0.279 -0.226 0.200 -0.255C0.120 -0.284 -0.017 -0.247 -0.110 -0.267C-0.203 -0.287 -0.285 -0.342 -0.361 -0.375C-0.436 -0.408 -0.542 -0.498 -0.563 -0.465C-0.583 -0.431 -0.519 -0.271 -0.485 -0.174C-0.450 -0.077 -0.416 0.042 -0.355 0.118C-0.295 0.195 -0.201 0.260 -0.119 0.284C-0.038 0.307 0.060 0.292 0.134 0.261C0.208 0.230 0.287 0.154 0.326 0.095C0.365 0.036 0.387 -0.035 0.366 -0.094Z" fill="#ff5fd2" fill-opacity="0.2"/><path d="M0.366 -0.094C0.345 -0.152 0.279 -0.226 0.200 -0.255C0.120 -0.284 -0.017 -0.247 -0.110 -0.267C-0.203 -0.287 -0.285 -0.342 -0.361 -0.375C-0.436 -0.408 -0.542 -0.498 -0.563 -0.465C-0.583 -0.431 -0.519 -0.271 -0.485 -0.174C-0.450 -0.077 -0.416 0.042 -0.355 0.118C-0.295 0.195 -0.201 0.260 -0.119 0.284C-0.038 0.307 0.060 0.292 0.134 0.261C0.208 0.230 0.287 0.154 0.326 0.095C0.365 0.036 0.387 -0.035 0.366 -0.094Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.366 -0.094C0.345 -0.152 0.279 -0.226 0.200 -0.255C0.120 -0.284 -0.017 -0.247 -0.110 -0.267C-0.203 -0.287 -0.285 -0.342 -0.361 -0.375C-0.436 -0.408 -0.542 -0.498 -0.563 -0.465C-0.583 -0.431 -0.519 -0.271 -0.485 -0.174C-0.450 -0.077 -0.416 0.042 -0.355 0.118C-0.295 0.195 -0.201 0.260 -0.119 0.284C-0.038 0.307 0.060 0.292 0.134 0.261C0.208 0.230 0.287 0.154 0.326 0.095C0.365 0.036 0.387 -0.035 0.366 -0.094Z" fill="none" stroke="#c226ff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M-0.365 -0.091C-0.346 -0.150 -0.284 -0.215 -0.207 -0.246C-0.131 -0.277 -0.005 -0.252 0.092 -0.275C0.188 -0.298 0.291 -0.353 0.370 -0.386C0.449 -0.418 0.545 -0.505 0.563 -0.471C0.581 -0.437 0.514 -0.280 0.479 -0.180C0.444 -0.081 0.415 0.051 0.354 0.127C0.293 0.202 0.196 0.253 0.112 0.275C0.028 0.296 -0.077 0.283 -0.150 0.255C-0.222 0.228 -0.286 0.166 -0.322 0.108C-0.358 0.050 -0.385 -0.032 -0.365 -0.091Z" fill="#ff5fd2" fill-opacity="0.2"/><path d="M-0.365 -0.091C-0.346 -0.150 -0.284 -0.215 -0.207 -0.246C-0.131 -0.277 -0.005 -0.252 0.092 -0.275C0.188 -0.298 0.291 -0.353 0.370 -0.386C0.449 -0.418 0.545 -0.505 0.563 -0.471C0.581 -0.437 0.514 -0.280 0.479 -0.180C0.444 -0.081 0.415 0.051 0.354 0.127C0.293 0.202 0.196 0.253 0.112 0.275C0.028 0.296 -0.077 0.283 -0.150 0.255C-0.222 0.228 -0.286 0.166 -0.322 0.108C-0.358 0.050 -0.385 -0.032 -0.365 -0.091Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.365 -0.091C-0.346 -0.150 -0.284 -0.215 -0.207 -0.246C-0.131 -0.277 -0.005 -0.252 0.092 -0.275C0.188 -0.298 0.291 -0.353 0.370 -0.386C0.449 -0.418 0.545 -0.505 0.563 -0.471C0.581 -0.437 0.514 -0.280 0.479 -0.180C0.444 -0.081 0.415 0.051 0.354 0.127C0.293 0.202 0.196 0.253 0.112 0.275C0.028 0.296 -0.077 0.283 -0.150 0.255C-0.222 0.228 -0.286 0.166 -0.322 0.108C-0.358 0.050 -0.385 -0.032 -0.365 -0.091Z" fill="none" stroke="#c226ff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>Новые подруги в&nbsp;Каннах. Cannes Lions, 2026</figcaption>
+        </div></figure>
+        <figure class="om-sn om-go" style="--x:60.5;--y:37.8;--w:18.5;--r:5deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Cannes Lions: Make History"><img src="bloki/obo-mne/img/history-m.webp" width="520" height="670" loading="lazy" decoding="async" draggable="false" alt="Cannes Lions: Make History"><svg class="om-ochki" viewBox="0 0 660 850" aria-hidden="true"><g transform="translate(321.7 377.0) rotate(0.0) scale(30.6)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.920 -0.100C-0.937 -0.103 -0.987 -0.120 -1.020 -0.115C-1.053 -0.110 -1.103 -0.078 -1.120 -0.070" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.920 -0.100C-0.937 -0.103 -0.987 -0.120 -1.020 -0.115C-1.053 -0.110 -1.103 -0.078 -1.120 -0.070" fill="none" stroke="#19e3ff" stroke-width="0.07"/><path d="M0.920 -0.100C0.937 -0.103 0.987 -0.120 1.020 -0.115C1.053 -0.110 1.103 -0.078 1.120 -0.070" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.920 -0.100C0.937 -0.103 0.987 -0.120 1.020 -0.115C1.053 -0.110 1.103 -0.078 1.120 -0.070" fill="none" stroke="#19e3ff" stroke-width="0.07"/><path d="M-0.200 -0.030C-0.172 -0.042 -0.070 -0.088 -0.030 -0.100C0.010 -0.112 0.002 -0.112 0.040 -0.100C0.078 -0.088 0.173 -0.042 0.200 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.200 -0.030C-0.172 -0.042 -0.070 -0.088 -0.030 -0.100C0.010 -0.112 0.002 -0.112 0.040 -0.100C0.078 -0.088 0.173 -0.042 0.200 -0.030" fill="none" stroke="#19e3ff" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M-0.038 -0.550L0.151 -0.253L0.505 -0.211L0.281 0.074L0.361 0.432L0.018 0.296L-0.286 0.476L-0.267 0.116L-0.552 -0.129L-0.181 -0.226Z" fill="#19e3ff" fill-opacity="0.24"/><path d="M-0.038 -0.550L0.151 -0.253L0.505 -0.211L0.281 0.074L0.361 0.432L0.018 0.296L-0.286 0.476L-0.267 0.116L-0.552 -0.129L-0.181 -0.226Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.038 -0.550L0.151 -0.253L0.505 -0.211L0.281 0.074L0.361 0.432L0.018 0.296L-0.286 0.476L-0.267 0.116L-0.552 -0.129L-0.181 -0.226Z" fill="none" stroke="#19e3ff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M0.038 -0.547L0.180 -0.215L0.535 -0.136L0.280 0.104L0.295 0.477L-0.024 0.289L-0.372 0.433L-0.292 0.061L-0.529 -0.221L-0.153 -0.238Z" fill="#19e3ff" fill-opacity="0.24"/><path d="M0.038 -0.547L0.180 -0.215L0.535 -0.136L0.280 0.104L0.295 0.477L-0.024 0.289L-0.372 0.433L-0.292 0.061L-0.529 -0.221L-0.153 -0.238Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.038 -0.547L0.180 -0.215L0.535 -0.136L0.280 0.104L0.295 0.477L-0.024 0.289L-0.372 0.433L-0.292 0.061L-0.529 -0.221L-0.153 -0.238Z" fill="none" stroke="#19e3ff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>Cannes Lions: Make History</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:80.5;--y:38.6;--w:19.5;--r:-3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Браслеты со всех площадок Cannes Lions"><img src="bloki/obo-mne/img/braslety-m.webp" width="520" height="693" loading="lazy" decoding="async" draggable="false" alt="Браслеты со всех площадок Cannes Lions" data-video></button>
+          <figcaption>Браслеты со&nbsp;всех площадок Cannes Lions</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:1;--y:53;--w:35;--r:2deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Astro Night: первый в России полёт к лунному затмению, 7 сентября 2025. С космонавтами Андреем Бабкиным, Олегом Кононенко, Константином Борисовым и Дмитрием Петелиным"><img src="bloki/obo-mne/img/astro-m.webp" width="760" height="754" loading="lazy" decoding="async" draggable="false" alt="Astro Night: первый в России полёт к лунному затмению, 7 сентября 2025. С космонавтами Андреем Бабкиным, Олегом Кононенко, Константином Борисовым и Дмитрием Петелиным"></button>
+          <figcaption>Astro Night: первый в&nbsp;России полёт к&nbsp;лунному затмению, 7&nbsp;сентября 2025. С&nbsp;космонавтами Андреем Бабкиным, Олегом Кононенко, Константином Борисовым и&nbsp;Дмитрием Петелиным</figcaption>
+        </div></figure>
+        <figure class="om-sn om-zh" style="--x:37.5;--y:54.8;--w:20.5;--r:-4deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Перед вылетом Astro Night"><img src="bloki/obo-mne/img/vylet-m.webp" width="520" height="693" loading="lazy" decoding="async" draggable="false" alt="Перед вылетом Astro Night"><svg class="om-ochki" viewBox="0 0 600 800" aria-hidden="true"><g transform="translate(230.0 291.5) rotate(-7.3) scale(86.7)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.870 -0.040C-0.887 -0.043 -0.937 -0.060 -0.970 -0.055C-1.003 -0.050 -1.053 -0.018 -1.070 -0.010" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.870 -0.040C-0.887 -0.043 -0.937 -0.060 -0.970 -0.055C-1.003 -0.050 -1.053 -0.018 -1.070 -0.010" fill="none" stroke="#a58bff" stroke-width="0.07"/><path d="M0.870 -0.040C0.887 -0.043 0.937 -0.060 0.970 -0.055C1.003 -0.050 1.053 -0.018 1.070 -0.010" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.870 -0.040C0.887 -0.043 0.937 -0.060 0.970 -0.055C1.003 -0.050 1.053 -0.018 1.070 -0.010" fill="none" stroke="#a58bff" stroke-width="0.07"/><path d="M-0.130 -0.030C-0.113 -0.042 -0.058 -0.088 -0.030 -0.100C-0.002 -0.112 0.013 -0.112 0.040 -0.100C0.067 -0.088 0.115 -0.042 0.130 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.130 -0.030C-0.113 -0.042 -0.058 -0.088 -0.030 -0.100C-0.002 -0.112 0.013 -0.112 0.040 -0.100C0.067 -0.088 0.115 -0.042 0.130 -0.030" fill="none" stroke="#a58bff" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M0.376 0.006C0.375 0.066 0.354 0.124 0.320 0.175C0.287 0.227 0.228 0.283 0.175 0.315C0.122 0.347 0.060 0.365 -0.001 0.365C-0.061 0.366 -0.133 0.347 -0.188 0.317C-0.242 0.287 -0.295 0.239 -0.325 0.186C-0.355 0.133 -0.366 0.059 -0.365 -0.002C-0.365 -0.062 -0.349 -0.125 -0.320 -0.176C-0.291 -0.228 -0.245 -0.279 -0.191 -0.311C-0.137 -0.342 -0.058 -0.365 0.006 -0.365C0.070 -0.364 0.138 -0.338 0.191 -0.308C0.245 -0.278 0.297 -0.236 0.327 -0.183C0.358 -0.131 0.377 -0.053 0.376 0.006Z" fill="#d8ccff" fill-opacity="0.2"/><path d="M0.376 0.006C0.375 0.066 0.354 0.124 0.320 0.175C0.287 0.227 0.228 0.283 0.175 0.315C0.122 0.347 0.060 0.365 -0.001 0.365C-0.061 0.366 -0.133 0.347 -0.188 0.317C-0.242 0.287 -0.295 0.239 -0.325 0.186C-0.355 0.133 -0.366 0.059 -0.365 -0.002C-0.365 -0.062 -0.349 -0.125 -0.320 -0.176C-0.291 -0.228 -0.245 -0.279 -0.191 -0.311C-0.137 -0.342 -0.058 -0.365 0.006 -0.365C0.070 -0.364 0.138 -0.338 0.191 -0.308C0.245 -0.278 0.297 -0.236 0.327 -0.183C0.358 -0.131 0.377 -0.053 0.376 0.006Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.376 0.006C0.375 0.066 0.354 0.124 0.320 0.175C0.287 0.227 0.228 0.283 0.175 0.315C0.122 0.347 0.060 0.365 -0.001 0.365C-0.061 0.366 -0.133 0.347 -0.188 0.317C-0.242 0.287 -0.295 0.239 -0.325 0.186C-0.355 0.133 -0.366 0.059 -0.365 -0.002C-0.365 -0.062 -0.349 -0.125 -0.320 -0.176C-0.291 -0.228 -0.245 -0.279 -0.191 -0.311C-0.137 -0.342 -0.058 -0.365 0.006 -0.365C0.070 -0.364 0.138 -0.338 0.191 -0.308C0.245 -0.278 0.297 -0.236 0.327 -0.183C0.358 -0.131 0.377 -0.053 0.376 0.006Z" fill="none" stroke="#a58bff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/><g transform="rotate(-16)"><path d="M-0.360 -0.060C-0.382 -0.047 -0.483 -0.008 -0.490 0.020C-0.497 0.048 -0.482 0.087 -0.400 0.110C-0.318 0.133 -0.133 0.163 0.000 0.160C0.133 0.157 0.318 0.118 0.400 0.090C0.482 0.062 0.497 0.017 0.490 -0.010C0.483 -0.037 0.382 -0.060 0.360 -0.070" fill="none" stroke="#17103f" stroke-width="0.095"/><path d="M-0.360 -0.060C-0.382 -0.047 -0.483 -0.008 -0.490 0.020C-0.497 0.048 -0.482 0.087 -0.400 0.110C-0.318 0.133 -0.133 0.163 0.000 0.160C0.133 0.157 0.318 0.118 0.400 0.090C0.482 0.062 0.497 0.017 0.490 -0.010C0.483 -0.037 0.382 -0.060 0.360 -0.070" fill="none" stroke="#a58bff" stroke-width="0.04"/></g></g><g transform="translate(0.5 0)"><path d="M0.365 0.009C0.364 0.068 0.344 0.135 0.313 0.184C0.282 0.234 0.227 0.278 0.177 0.307C0.126 0.335 0.070 0.353 0.010 0.354C-0.050 0.355 -0.127 0.340 -0.182 0.311C-0.237 0.282 -0.289 0.231 -0.321 0.180C-0.354 0.129 -0.375 0.067 -0.376 0.007C-0.377 -0.054 -0.359 -0.131 -0.329 -0.185C-0.298 -0.239 -0.249 -0.289 -0.195 -0.316C-0.140 -0.344 -0.065 -0.351 -0.002 -0.352C0.061 -0.352 0.130 -0.350 0.183 -0.319C0.235 -0.289 0.285 -0.225 0.316 -0.170C0.346 -0.115 0.365 -0.050 0.365 0.009Z" fill="#d8ccff" fill-opacity="0.2"/><path d="M0.365 0.009C0.364 0.068 0.344 0.135 0.313 0.184C0.282 0.234 0.227 0.278 0.177 0.307C0.126 0.335 0.070 0.353 0.010 0.354C-0.050 0.355 -0.127 0.340 -0.182 0.311C-0.237 0.282 -0.289 0.231 -0.321 0.180C-0.354 0.129 -0.375 0.067 -0.376 0.007C-0.377 -0.054 -0.359 -0.131 -0.329 -0.185C-0.298 -0.239 -0.249 -0.289 -0.195 -0.316C-0.140 -0.344 -0.065 -0.351 -0.002 -0.352C0.061 -0.352 0.130 -0.350 0.183 -0.319C0.235 -0.289 0.285 -0.225 0.316 -0.170C0.346 -0.115 0.365 -0.050 0.365 0.009Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.365 0.009C0.364 0.068 0.344 0.135 0.313 0.184C0.282 0.234 0.227 0.278 0.177 0.307C0.126 0.335 0.070 0.353 0.010 0.354C-0.050 0.355 -0.127 0.340 -0.182 0.311C-0.237 0.282 -0.289 0.231 -0.321 0.180C-0.354 0.129 -0.375 0.067 -0.376 0.007C-0.377 -0.054 -0.359 -0.131 -0.329 -0.185C-0.298 -0.239 -0.249 -0.289 -0.195 -0.316C-0.140 -0.344 -0.065 -0.351 -0.002 -0.352C0.061 -0.352 0.130 -0.350 0.183 -0.319C0.235 -0.289 0.285 -0.225 0.316 -0.170C0.346 -0.115 0.365 -0.050 0.365 0.009Z" fill="none" stroke="#a58bff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/><g transform="rotate(-16)"><path d="M-0.360 -0.060C-0.382 -0.047 -0.483 -0.008 -0.490 0.020C-0.497 0.048 -0.482 0.087 -0.400 0.110C-0.318 0.133 -0.133 0.163 0.000 0.160C0.133 0.157 0.318 0.118 0.400 0.090C0.482 0.062 0.497 0.017 0.490 -0.010C0.483 -0.037 0.382 -0.060 0.360 -0.070" fill="none" stroke="#17103f" stroke-width="0.095"/><path d="M-0.360 -0.060C-0.382 -0.047 -0.483 -0.008 -0.490 0.020C-0.497 0.048 -0.482 0.087 -0.400 0.110C-0.318 0.133 -0.133 0.163 0.000 0.160C0.133 0.157 0.318 0.118 0.400 0.090C0.482 0.062 0.497 0.017 0.490 -0.010C0.483 -0.037 0.382 -0.060 0.360 -0.070" fill="none" stroke="#a58bff" stroke-width="0.04"/></g></g></g></g></svg></button>
+          <figcaption>Перед вылетом Astro Night</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:58.5;--y:67.6;--w:20.5;--r:-3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: С Михаилом Гребенюком. Бизнес-школа «Горки»"><img src="bloki/obo-mne/img/grebenyuk-m.webp" width="520" height="809" loading="lazy" decoding="async" draggable="false" alt="С Михаилом Гребенюком. Бизнес-школа «Горки»"><svg class="om-ochki" viewBox="0 0 720 1120" aria-hidden="true"><g transform="translate(264.5 646.5) rotate(1.6) scale(109.0)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.890 -0.180C-0.907 -0.182 -0.957 -0.200 -0.990 -0.195C-1.023 -0.190 -1.073 -0.158 -1.090 -0.150" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.890 -0.180C-0.907 -0.182 -0.957 -0.200 -0.990 -0.195C-1.023 -0.190 -1.073 -0.158 -1.090 -0.150" fill="none" stroke="#ff6a13" stroke-width="0.07"/><path d="M0.890 -0.180C0.907 -0.182 0.957 -0.200 0.990 -0.195C1.023 -0.190 1.073 -0.158 1.090 -0.150" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.890 -0.180C0.907 -0.182 0.957 -0.200 0.990 -0.195C1.023 -0.190 1.073 -0.158 1.090 -0.150" fill="none" stroke="#ff6a13" stroke-width="0.07"/><path d="M-0.110 -0.030C-0.097 -0.042 -0.055 -0.088 -0.030 -0.100C-0.005 -0.112 0.017 -0.112 0.040 -0.100C0.063 -0.088 0.098 -0.042 0.110 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.110 -0.030C-0.097 -0.042 -0.055 -0.088 -0.030 -0.100C-0.005 -0.112 0.017 -0.112 0.040 -0.100C0.063 -0.088 0.098 -0.042 0.110 -0.030" fill="none" stroke="#ff6a13" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M-0.374 -0.254C-0.365 -0.307 -0.391 -0.313 -0.330 -0.325C-0.270 -0.337 -0.120 -0.328 -0.010 -0.327C0.100 -0.325 0.263 -0.327 0.329 -0.315C0.396 -0.303 0.378 -0.308 0.387 -0.255C0.397 -0.201 0.389 -0.079 0.385 0.006C0.382 0.092 0.379 0.207 0.365 0.258C0.350 0.310 0.363 0.303 0.301 0.314C0.239 0.324 0.093 0.322 -0.006 0.321C-0.105 0.320 -0.236 0.315 -0.294 0.305C-0.352 0.296 -0.339 0.315 -0.354 0.264C-0.369 0.212 -0.380 0.083 -0.383 -0.003C-0.386 -0.090 -0.383 -0.200 -0.374 -0.254Z" fill="#ffc296" fill-opacity="0.18"/><path d="M-0.374 -0.254C-0.365 -0.307 -0.391 -0.313 -0.330 -0.325C-0.270 -0.337 -0.120 -0.328 -0.010 -0.327C0.100 -0.325 0.263 -0.327 0.329 -0.315C0.396 -0.303 0.378 -0.308 0.387 -0.255C0.397 -0.201 0.389 -0.079 0.385 0.006C0.382 0.092 0.379 0.207 0.365 0.258C0.350 0.310 0.363 0.303 0.301 0.314C0.239 0.324 0.093 0.322 -0.006 0.321C-0.105 0.320 -0.236 0.315 -0.294 0.305C-0.352 0.296 -0.339 0.315 -0.354 0.264C-0.369 0.212 -0.380 0.083 -0.383 -0.003C-0.386 -0.090 -0.383 -0.200 -0.374 -0.254Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.374 -0.254C-0.365 -0.307 -0.391 -0.313 -0.330 -0.325C-0.270 -0.337 -0.120 -0.328 -0.010 -0.327C0.100 -0.325 0.263 -0.327 0.329 -0.315C0.396 -0.303 0.378 -0.308 0.387 -0.255C0.397 -0.201 0.389 -0.079 0.385 0.006C0.382 0.092 0.379 0.207 0.365 0.258C0.350 0.310 0.363 0.303 0.301 0.314C0.239 0.324 0.093 0.322 -0.006 0.321C-0.105 0.320 -0.236 0.315 -0.294 0.305C-0.352 0.296 -0.339 0.315 -0.354 0.264C-0.369 0.212 -0.380 0.083 -0.383 -0.003C-0.386 -0.090 -0.383 -0.200 -0.374 -0.254Z" fill="none" stroke="#ff6a13" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M-0.385 -0.251C-0.376 -0.305 -0.400 -0.302 -0.337 -0.316C-0.275 -0.330 -0.121 -0.333 -0.008 -0.335C0.105 -0.337 0.273 -0.338 0.340 -0.326C0.407 -0.313 0.385 -0.315 0.393 -0.261C0.401 -0.207 0.396 -0.088 0.389 -0.000C0.383 0.088 0.370 0.216 0.354 0.267C0.338 0.317 0.352 0.297 0.292 0.305C0.231 0.313 0.089 0.313 -0.010 0.315C-0.109 0.318 -0.243 0.329 -0.302 0.318C-0.361 0.308 -0.347 0.304 -0.362 0.252C-0.378 0.201 -0.391 0.094 -0.395 0.010C-0.399 -0.074 -0.395 -0.196 -0.385 -0.251Z" fill="#ffc296" fill-opacity="0.18"/><path d="M-0.385 -0.251C-0.376 -0.305 -0.400 -0.302 -0.337 -0.316C-0.275 -0.330 -0.121 -0.333 -0.008 -0.335C0.105 -0.337 0.273 -0.338 0.340 -0.326C0.407 -0.313 0.385 -0.315 0.393 -0.261C0.401 -0.207 0.396 -0.088 0.389 -0.000C0.383 0.088 0.370 0.216 0.354 0.267C0.338 0.317 0.352 0.297 0.292 0.305C0.231 0.313 0.089 0.313 -0.010 0.315C-0.109 0.318 -0.243 0.329 -0.302 0.318C-0.361 0.308 -0.347 0.304 -0.362 0.252C-0.378 0.201 -0.391 0.094 -0.395 0.010C-0.399 -0.074 -0.395 -0.196 -0.385 -0.251Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.385 -0.251C-0.376 -0.305 -0.400 -0.302 -0.337 -0.316C-0.275 -0.330 -0.121 -0.333 -0.008 -0.335C0.105 -0.337 0.273 -0.338 0.340 -0.326C0.407 -0.313 0.385 -0.315 0.393 -0.261C0.401 -0.207 0.396 -0.088 0.389 -0.000C0.383 0.088 0.370 0.216 0.354 0.267C0.338 0.317 0.352 0.297 0.292 0.305C0.231 0.313 0.089 0.313 -0.010 0.315C-0.109 0.318 -0.243 0.329 -0.302 0.318C-0.361 0.308 -0.347 0.304 -0.362 0.252C-0.378 0.201 -0.391 0.094 -0.395 0.010C-0.399 -0.074 -0.395 -0.196 -0.385 -0.251Z" fill="none" stroke="#ff6a13" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>С&nbsp;Михаилом Гребенюком. Бизнес-школа «Горки»</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:34.6;--y:94;--w:24;--r:3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Лекция Максима Орешкина, заместителя руководителя Администрации Президента"><img src="bloki/obo-mne/img/oreshkin-m.webp" width="520" height="527" loading="lazy" decoding="async" draggable="false" alt="Лекция Максима Орешкина, заместителя руководителя Администрации Президента"></button>
+          <figcaption>Лекция Максима Орешкина, заместителя руководителя Администрации Президента</figcaption>
+        </div></figure>
+        <figure class="om-sn om-go" style="--x:59.5;--y:106.4;--w:18.5;--r:-3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Zoom с Михаилом Токовининым. Бизнес-школа"><img src="bloki/obo-mne/img/zoom-m.webp" width="520" height="672" loading="lazy" decoding="async" draggable="false" alt="Zoom с Михаилом Токовининым. Бизнес-школа"></button>
+          <figcaption>Zoom с&nbsp;Михаилом Токовининым. Бизнес-школа</figcaption>
+        </div></figure>
+        <figure class="om-sn om-ro" style="--x:80;--y:101.2;--w:19.5;--r:-4deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Влад Ситников, легенда рекламы"><img src="bloki/obo-mne/img/sitnikov-m.webp" width="520" height="780" loading="lazy" decoding="async" draggable="false" alt="Влад Ситников, легенда рекламы"></button>
+          <figcaption>Влад Ситников, легенда рекламы</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:5.5;--y:101.8;--w:23;--r:4deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Тетрадь бизнес-школы «Горки»: бизнес-модель"><img src="bloki/obo-mne/img/tetrad-m.webp" width="520" height="596" loading="lazy" decoding="async" draggable="false" alt="Тетрадь бизнес-школы «Горки»: бизнес-модель"></button>
+          <figcaption>Тетрадь бизнес-школы «Горки»:&nbsp;бизнес-модель</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:80;--y:72.2;--w:19.5;--r:5deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Тестирую новые технологии"><img src="bloki/obo-mne/img/shlem-m.webp" width="520" height="614" loading="lazy" decoding="async" draggable="false" alt="Тестирую новые технологии"></button>
+          <figcaption>Тестирую новые технологии</figcaption>
+        </div></figure>
+        <!-- stol: конец -->
+      </div>
+    </div>
+    <div class="om-stol om-stol-vne" role="group" aria-labelledby="om-vne">
+      <div class="om-shapka"><h3 id="om-vne">Вне работы</h3></div>
+      <div class="om-pole">
+        <!-- vne: из _src/sobrat-foto.py -->
+        <figure class="om-sn" style="--x:43;--y:0;--w:26;--r:-3deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Развиваю креативность. Анненкирхе, Петербург"><img src="bloki/obo-mne/img/annenkirhe-m.webp" width="520" height="650" loading="lazy" decoding="async" draggable="false" alt="Развиваю креативность. Анненкирхе, Петербург"><svg class="om-ochki" viewBox="0 0 960 1200" aria-hidden="true"><g transform="translate(393.0 417.0) rotate(-7.1) scale(96.7)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.930 -0.160C-0.947 -0.163 -0.997 -0.180 -1.030 -0.175C-1.063 -0.170 -1.113 -0.138 -1.130 -0.130" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.930 -0.160C-0.947 -0.163 -0.997 -0.180 -1.030 -0.175C-1.063 -0.170 -1.113 -0.138 -1.130 -0.130" fill="none" stroke="#d8ff1f" stroke-width="0.07"/><path d="M0.930 -0.160C0.947 -0.163 0.997 -0.180 1.030 -0.175C1.063 -0.170 1.113 -0.138 1.130 -0.130" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.930 -0.160C0.947 -0.163 0.997 -0.180 1.030 -0.175C1.063 -0.170 1.113 -0.138 1.130 -0.130" fill="none" stroke="#d8ff1f" stroke-width="0.07"/><path d="M-0.120 -0.030C-0.105 -0.042 -0.057 -0.088 -0.030 -0.100C-0.003 -0.112 0.015 -0.112 0.040 -0.100C0.065 -0.088 0.107 -0.042 0.120 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.120 -0.030C-0.105 -0.042 -0.057 -0.088 -0.030 -0.100C-0.003 -0.112 0.015 -0.112 0.040 -0.100C0.065 -0.088 0.107 -0.042 0.120 -0.030" fill="none" stroke="#d8ff1f" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M0.386 -0.194C0.370 -0.263 0.286 -0.278 0.200 -0.295C0.114 -0.312 -0.033 -0.305 -0.130 -0.297C-0.227 -0.288 -0.329 -0.287 -0.381 -0.245C-0.433 -0.203 -0.445 -0.123 -0.443 -0.045C-0.440 0.034 -0.416 0.152 -0.365 0.226C-0.313 0.300 -0.213 0.375 -0.135 0.398C-0.058 0.421 0.029 0.410 0.101 0.364C0.172 0.317 0.246 0.214 0.294 0.121C0.341 0.028 0.402 -0.124 0.386 -0.194Z" fill="#3df2ff" fill-opacity="0.2"/><path d="M0.386 -0.194C0.370 -0.263 0.286 -0.278 0.200 -0.295C0.114 -0.312 -0.033 -0.305 -0.130 -0.297C-0.227 -0.288 -0.329 -0.287 -0.381 -0.245C-0.433 -0.203 -0.445 -0.123 -0.443 -0.045C-0.440 0.034 -0.416 0.152 -0.365 0.226C-0.313 0.300 -0.213 0.375 -0.135 0.398C-0.058 0.421 0.029 0.410 0.101 0.364C0.172 0.317 0.246 0.214 0.294 0.121C0.341 0.028 0.402 -0.124 0.386 -0.194Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M0.386 -0.194C0.370 -0.263 0.286 -0.278 0.200 -0.295C0.114 -0.312 -0.033 -0.305 -0.130 -0.297C-0.227 -0.288 -0.329 -0.287 -0.381 -0.245C-0.433 -0.203 -0.445 -0.123 -0.443 -0.045C-0.440 0.034 -0.416 0.152 -0.365 0.226C-0.313 0.300 -0.213 0.375 -0.135 0.398C-0.058 0.421 0.029 0.410 0.101 0.364C0.172 0.317 0.246 0.214 0.294 0.121C0.341 0.028 0.402 -0.124 0.386 -0.194Z" fill="none" stroke="#d8ff1f" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M-0.385 -0.191C-0.368 -0.258 -0.290 -0.267 -0.207 -0.286C-0.125 -0.305 0.012 -0.310 0.112 -0.305C0.211 -0.300 0.335 -0.298 0.390 -0.256C0.445 -0.213 0.448 -0.130 0.443 -0.051C0.438 0.028 0.411 0.144 0.359 0.220C0.308 0.296 0.212 0.384 0.134 0.407C0.056 0.429 -0.034 0.403 -0.108 0.355C-0.182 0.306 -0.263 0.206 -0.310 0.115C-0.356 0.024 -0.402 -0.124 -0.385 -0.191Z" fill="#3df2ff" fill-opacity="0.2"/><path d="M-0.385 -0.191C-0.368 -0.258 -0.290 -0.267 -0.207 -0.286C-0.125 -0.305 0.012 -0.310 0.112 -0.305C0.211 -0.300 0.335 -0.298 0.390 -0.256C0.445 -0.213 0.448 -0.130 0.443 -0.051C0.438 0.028 0.411 0.144 0.359 0.220C0.308 0.296 0.212 0.384 0.134 0.407C0.056 0.429 -0.034 0.403 -0.108 0.355C-0.182 0.306 -0.263 0.206 -0.310 0.115C-0.356 0.024 -0.402 -0.124 -0.385 -0.191Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.385 -0.191C-0.368 -0.258 -0.290 -0.267 -0.207 -0.286C-0.125 -0.305 0.012 -0.310 0.112 -0.305C0.211 -0.300 0.335 -0.298 0.390 -0.256C0.445 -0.213 0.448 -0.130 0.443 -0.051C0.438 0.028 0.411 0.144 0.359 0.220C0.308 0.296 0.212 0.384 0.134 0.407C0.056 0.429 -0.034 0.403 -0.108 0.355C-0.182 0.306 -0.263 0.206 -0.310 0.115C-0.356 0.024 -0.402 -0.124 -0.385 -0.191Z" fill="none" stroke="#d8ff1f" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>Развиваю креативность. Анненкирхе, Петербург</figcaption>
+        </div></figure>
+        <figure class="om-sn om-ro" style="--x:70.5;--y:5;--w:29;--r:4deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Футболка «Верю»"><img src="bloki/obo-mne/img/veryu-m.webp" width="520" height="542" loading="lazy" decoding="async" draggable="false" alt="Футболка «Верю»"><svg class="om-ochki" viewBox="0 0 960 1000" aria-hidden="true"><g transform="translate(388.0 347.0) rotate(2.5) scale(92.1)"><g class="om-op" stroke-linecap="round" stroke-linejoin="round"><path d="M-0.920 -0.120C-0.937 -0.122 -0.987 -0.140 -1.020 -0.135C-1.053 -0.130 -1.103 -0.098 -1.120 -0.090" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M-0.920 -0.120C-0.937 -0.122 -0.987 -0.140 -1.020 -0.135C-1.053 -0.130 -1.103 -0.098 -1.120 -0.090" fill="none" stroke="#fff" stroke-width="0.07"/><path d="M0.920 -0.120C0.937 -0.122 0.987 -0.140 1.020 -0.135C1.053 -0.130 1.103 -0.098 1.120 -0.090" fill="none" stroke="#17103f" stroke-width="0.125"/><path d="M0.920 -0.120C0.937 -0.122 0.987 -0.140 1.020 -0.135C1.053 -0.130 1.103 -0.098 1.120 -0.090" fill="none" stroke="#fff" stroke-width="0.07"/><path d="M-0.080 -0.030C-0.072 -0.042 -0.050 -0.088 -0.030 -0.100C-0.010 -0.112 0.022 -0.112 0.040 -0.100C0.058 -0.088 0.073 -0.042 0.080 -0.030" fill="none" stroke="#17103f" stroke-width="0.130"/><path d="M-0.080 -0.030C-0.072 -0.042 -0.050 -0.088 -0.030 -0.100C-0.010 -0.112 0.022 -0.112 0.040 -0.100C0.058 -0.088 0.073 -0.042 0.080 -0.030" fill="none" stroke="#fff" stroke-width="0.075"/><g transform="translate(-0.5 0)"><path d="M-0.413 -0.262L0.420 -0.296L0.398 0.274L0.119 0.296L-0.423 0.266Z" fill="#ff2338" fill-opacity="0.36"/><path d="M-0.413 -0.262L0.420 -0.296L0.398 0.274L0.119 0.296L-0.423 0.266Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.413 -0.262L0.420 -0.296L0.398 0.274L0.119 0.296L-0.423 0.266Z" fill="none" stroke="#fff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g><g transform="translate(0.5 0)"><path d="M-0.427 -0.279L0.411 -0.265L0.410 0.254L-0.108 0.283L-0.407 0.269Z" fill="#1f6bff" fill-opacity="0.36"/><path d="M-0.427 -0.279L0.411 -0.265L0.410 0.254L-0.108 0.283L-0.407 0.269Z" fill="none" stroke="#17103f" stroke-width="0.140"/><path d="M-0.427 -0.279L0.411 -0.265L0.410 0.254L-0.108 0.283L-0.407 0.269Z" fill="none" stroke="#fff" stroke-width="0.085"/><path d="M-0.200 -0.020C-0.188 -0.038 -0.158 -0.102 -0.130 -0.130C-0.102 -0.158 -0.047 -0.180 -0.030 -0.190M.05 -.2l.012 -.004" fill="none" stroke="#fff" stroke-width=".04"/></g></g></g></svg></button>
+          <figcaption>Футболка «Верю»</figcaption>
+        </div></figure>
+        <figure class="om-sn" style="--x:2;--y:15;--w:38;--r:2deg"><div class="om-list">
+          <button class="om-kadr" type="button" aria-haspopup="dialog" aria-label="Рассмотреть: Петербург, велосипед"><img src="bloki/obo-mne/img/velosiped-m.webp" width="520" height="433" loading="lazy" decoding="async" draggable="false" alt="Петербург, велосипед"></button>
+          <figcaption>Петербург, велосипед</figcaption>
+        </div></figure>
+        <!-- vne: конец -->
+      </div>
+    </div>
+  </div>
+  <dialog class="om-okno" aria-label="Снимок крупно">
+    <div class="om-krupno"></div>
+    <div class="om-ryadom">
+      <p class="om-tekst" aria-live="polite"></p>
+      <p class="om-schet"></p>
+      <div class="om-knopki">
+        <button class="om-kn" type="button" data-om-shag="-1">Назад</button>
+        <button class="om-kn" type="button" data-om-shag="1">Дальше</button>
+      </div>
+    </div>
+    <button class="om-zakryt" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </dialog>
+</section>
+
 <footer class="ft" id="futer">
   <svg class="ft-kraj" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V70C240 10 480 130 720 70S1200 10 1440 70V150Z"/></svg>
   <div class="ft-telo">
     <div class="ft-verh">
       <div>
         <p class="ft-fraza">Разрабатываю сайты, <span class="ft-nb">Telegram-боты</span> и&nbsp;небольшие сервисы, которые убирают ручную работу</p>
-        <a class="ft-kn" href="#dialog">Обсудить проект</a>
+        <a class="ft-kn" href="#dialog">Написать</a>
         <nav aria-label="Разделы">
           <ul class="ft-razdely">
             <li><a href="#polet">Кейсы</a></li>
-            <li><a href="#klub-che">Клуб</a></li>
-            <li><a href="#cheloveki">Человеки</a></li>
-            <li><a href="#tender">Тендер-Печь</a></li>
-            <li><a href="#hr-panel">HR-панель</a></li>
-            <li><a href="#boty">Боты</a></li>
-            <li><a href="#tigry">Игры</a></li>
+            <li><a href="#globus">Игры</a></li>
             <li><a href="#obo-mne">Обо мне</a></li>
           </ul>
         </nav>
       </div>
-      <div class="ft-foto"><i></i><i></i><img src="bloki/futer/img/masha.webp" width="800" height="1000" alt="Мария Элькина" loading="lazy" decoding="async"></div>
+      <div class="ft-foto"><i></i><i></i><img src="bloki/futer/img/foto-futer.webp" width="800" height="1000" alt="Мария Элькина" loading="lazy" decoding="async"></div>
     </div>
     <p class="ft-imya" aria-label="Мария Элькина"><span>Мария</span> <span>Элькина</span></p>
-    <p class="ft-rol">IT-разработчик</p>
-    <p style="margin:14px 0 0;font-size:14px;color:#fff">3D-модель пуфа: <a style="color:#fff" href="https://sketchfab.com/3d-models/bean-bag-2461c404fef444e186403b72e2d73c4d" target="_blank" rel="noopener">Bean Bag</a>, Pixion, <a style="color:#fff" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, с&nbsp;изменениями. Живые смайлы: <a style="color:#fff" href="https://googlefonts.github.io/noto-emoji-animation/" target="_blank" rel="noopener">Noto Emoji Animation</a>, Google, CC BY 4.0, с&nbsp;изменениями</p>
+    <div class="ft-niz">
+      <p class="ft-rol">IT-разработчик</p>
+      <a class="ft-avtory" href="bloki/futer/avtory/index.html">Авторы</a>
+    </div>
   </div>
 </footer>
 </main>
-<script src="bloki/ekran/ekran.js?v=285757" defer></script>
+<script src="bloki/ekran/ekran.js?v=f9f56b" defer></script>
 <script src="bloki/polet/fon-obshchij.js?v=e774b9" defer></script>
 <script src="bloki/formy-obshee.js?v=9ca5c8" defer></script>
-<script src="bloki/che/che.js?v=b1104b" defer></script>
-<script src="bloki/raboty/raboty.js?v=1c024e" defer></script>
-<script src="bloki/dialog/dialog.js?v=28e54e" defer></script>
-<script src="bloki/boty/boty.js?v=44b77a" defer></script>
-<script src="bloki/kalendar/kalendar.js?v=2dc71f" defer></script>
-<script src="bloki/polet/polet.js?v=fb37f5" defer></script>
-<script src="bloki/brending/brending.js?v=9fca07" defer></script>
+<script src="bloki/che/che.js?v=a81e59" defer></script>
+<script src="bloki/raboty/raboty.js?v=11c6e8" defer></script>
+<script src="bloki/dialog/dialog.js?v=8e35dc" defer></script>
+<script src="bloki/boty/boty.js?v=14c327" defer></script>
+<script src="bloki/polet/polet.js?v=24b5a3" defer></script>
+<script src="bloki/brending/brending.js?v=0ad83d" defer></script>
 <script src="bloki/tigry/tigry.js?v=6b79ba" defer></script>
-<script src="bloki/volki/volki.js?v=33eb49" defer></script>
-<script src="bloki/globus/globus.js?v=b911cb" defer></script>
-<script src="bloki/obo-mne/obo-mne.js?v=60b935" defer></script>
-<script src="bloki/papka/papka.js?v=41183f" defer></script>
+<script src="bloki/volki/volki.js?v=308df6" defer></script>
+<script src="bloki/globus/globus.js?v=94c003" defer></script>
+<script src="bloki/obo-mne/obo-mne.js?v=7da186" defer></script>
+<script src="bloki/papka/papka.js?v=ab2172" defer></script>
 <script src="bloki/futer/futer.js?v=0c7d58" defer></script>
+<script src="bloki/shlejf/shlejf.js?v=512f86" defer></script>
 <style>
 .vyb{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;color:#140c56;font:600 17px/1.2 Geologica,Arial,sans-serif}
 .vyb div{display:flex;align-items:center;gap:10px}.vyb span{min-width:9.6em}

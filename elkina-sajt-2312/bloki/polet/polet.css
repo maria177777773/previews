@@ -45,15 +45,19 @@
 .pl-cvet{position:absolute;inset:0;opacity:.999} /* не 1: без видеокарты Chrome рисует под сплошной заливкой чёрную полосу на холсте фона */
 .pl-krupno{position:absolute;z-index:2;border-radius:20px;overflow:hidden;transform-origin:0 0;box-shadow:0 34px 80px rgba(10,4,40,.34)}
 .pl-krupno img{width:100%;height:100%;object-fit:cover}
+.polet .pl-knopki .pl-sajt{display:grid;place-items:center;color:var(--pl-ink);text-decoration:none;grid-column:1/-1}.polet .pl-knopki .pl-sajt[hidden]{display:none}
+.pl-lico img.pl-smena,.pl-krupno img.pl-smena{position:absolute;inset:0;opacity:0;transition:none;animation:pl-smena 12s linear infinite}
+@keyframes pl-smena{0%{opacity:0}3%,29%{opacity:1}32%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.pl-smena{display:none}}
 .pl-tekst{position:absolute;z-index:3}
 .polet .pl-tekst h3{font-weight:500;font-size:clamp(30px,min(3.5vw,7svh),58px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance;outline:none}
 .polet .pl-tekst p{margin-top:clamp(10px,2svh,20px);font-size:clamp(18px,1.5vw,23px);line-height:1.42;text-wrap:pretty}
 .pl-knopki{display:grid;gap:12px;margin-top:clamp(18px,3.6svh,36px)}
-.polet .pl-knopki button{min-height:60px;padding:0 22px;border-radius:999px;border:2px solid var(--pl-ink);font-weight:500;font-size:19px;line-height:1.2;transition:background-color .2s,color .2s}
+.polet .pl-knopki :is(button,a){min-height:60px;padding:0 22px;border-radius:999px;border:2px solid var(--pl-ink);font-weight:500;font-size:19px;line-height:1.2;transition:background-color .2s,color .2s}
 .polet .pl-srazu button{transition:none!important}
 .polet .pl-knopki .pl-hochu{background:var(--pl-ink);color:var(--pl-paper)}
-@media (hover:hover){.polet .pl-knopki .pl-dalshe:hover{background:var(--pl-ink);color:var(--pl-paper)}.polet .pl-knopki .pl-hochu:hover{background:var(--pl-paper);color:var(--pl-ink)}}
-.polet .pl-knopki button:focus-visible{outline:3px solid var(--pl-ink);outline-offset:4px}
+@media (hover:hover){.polet .pl-knopki :is(.pl-dalshe,.pl-sajt):hover{background:var(--pl-ink);color:var(--pl-paper)}.polet .pl-knopki .pl-hochu:hover{background:var(--pl-paper);color:var(--pl-ink)}}
+.polet .pl-knopki :is(button,a):focus-visible{outline:3px solid var(--pl-ink);outline-offset:4px}
 .polet .pl-nazad{position:absolute;z-index:4;left:var(--pl-kraj);top:20px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 14px;border-radius:999px;background:#0f0b3d;color:#fff;font-weight:500;font-size:18px}
 @media (hover:hover){.polet .pl-nazad:hover{background:#2b3df0}}
 .pl-golos{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -64,8 +68,8 @@
   .pl-desk{display:none}.pl-mob{display:inline}
   .polet .pl-nazad{top:14px}
 }
-@media (max-width:900px) and (orientation:portrait){.pl-knopki{grid-template-columns:1fr 1fr;gap:10px}.polet .pl-knopki button{padding:0 8px;font-size:18px}}
-@media (max-height:480px){.polet .pl-knopki button{min-height:48px}.pl-knopki{gap:8px;margin-top:14px}}
+@media (max-width:900px) and (orientation:portrait){.pl-knopki{grid-template-columns:1fr 1fr;gap:10px}.polet .pl-knopki :is(button,a){padding:0 8px;font-size:18px}}
+@media (max-height:480px){.polet .pl-knopki :is(button,a){min-height:48px}.pl-knopki{gap:8px;margin-top:14px}}
 
 /* без движения: обычная лента, прокрутка вбок, работа открывается сразу */
 .polet.pl-tiho{height:auto}

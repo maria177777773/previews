@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: авторы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../ekran/fon.css">
+<link rel="stylesheet" href="../../shlejf/shlejf.css">
+<style>
+.av{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:clamp(20px,2.4vw,40px) clamp(20px,5vw,72px) clamp(40px,5vw,72px)}
+.av-nazad{align-self:flex-start;display:inline-flex;align-items:center;min-height:56px;padding:0 30px;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:19px;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.av-nazad:hover{transform:scale(1.05);background:#ffe14a}
+.av h1{margin:clamp(28px,4vw,64px) 0 clamp(28px,3.4vw,54px);font-weight:500;font-size:clamp(76px,15vw,230px);line-height:1;letter-spacing:-.05em}
+.av h1 b{display:inline-block;font-weight:500;animation:av-volna 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.32s)}
+@keyframes av-volna{0%,100%{transform:none}50%{transform:translateY(-.06em) rotate(-2deg)}}
+.av-ryad{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px)}
+.av-k{display:flex;flex-direction:column;padding:clamp(26px,3vw,48px);border-radius:clamp(28px,3vw,48px);background:#ffe14a;color:#140c56;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.av-k+.av-k{background:#8fe3ff}
+.av-k:hover{transform:rotate(-1.2deg) scale(1.01)}.av-k+.av-k:hover{transform:rotate(1.2deg) scale(1.01)}
+.av-k p{margin:0;font-size:clamp(18px,1.4vw,21px)}
+.av-k h2{margin:.35em 0 .6em;font-weight:500;font-size:clamp(38px,4.6vw,74px);line-height:1.04;letter-spacing:-.045em}
+.av-k p:last-child{margin-top:auto}
+.av-k a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.16em}
+.av-k p a{display:inline-block;padding:8px 0}
+.av-k a:hover{text-decoration-thickness:4px}
+.av :focus-visible{outline:3px solid #ff3d8b;outline-offset:4px;border-radius:8px}
+@media (max-width:760px){.av-ryad{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.av *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<main class="av">
+  <a class="av-nazad" href="../../../#futer">На сайт</a>
+  <h1 aria-label="Авторы"><b aria-hidden="true">А</b><b aria-hidden="true">в</b><b aria-hidden="true">т</b><b aria-hidden="true">о</b><b aria-hidden="true">р</b><b aria-hidden="true">ы</b></h1>
+  <div class="av-ryad">
+    <section class="av-k">
+      <p>3D-модель пуфа</p>
+      <h2><a href="https://sketchfab.com/3d-models/bean-bag-2461c404fef444e186403b72e2d73c4d" target="_blank" rel="noopener">Bean Bag</a></h2>
+      <p>Pixion, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, с&nbsp;изменениями</p>
+    </section>
+    <section class="av-k">
+      <p>Рукописный шрифт</p>
+      <h2><a href="https://fonts.google.com/specimen/Caveat" target="_blank" rel="noopener">Caveat</a></h2>
+      <p>The Caveat Project Authors, <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL OFL 1.1</a></p>
+    </section>
+    <section class="av-k">
+      <p>Пиксельные значки в&nbsp;игре</p>
+      <h2><a href="https://github.com/googlefonts/noto-emoji" target="_blank" rel="noopener">Noto Emoji</a></h2>
+      <p>Google, <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache 2.0</a>, с&nbsp;изменениями</p>
+    </section>
+  </div>
+</main>
+<script>document.querySelectorAll('.av h1 b').forEach((b,i)=>b.style.setProperty('--i',i));</script>
+<script src="../../../kejsy/fon.js" defer></script>
+<script src="../../shlejf/shlejf.js" defer></script>
+</body>
+</html>

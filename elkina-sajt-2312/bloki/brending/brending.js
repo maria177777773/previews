@@ -619,6 +619,7 @@ var UZORY = ['p-cabana', 'p-cherry', 'p-vichy-pink', 'p-wave', 'p-daisy', 'p-pyj
 var sost = { izd: 'kreslo', shrift: 0, tekst: '', logo: null, odnim: false };
 
 var slovo = $('.br-slovo'), pole = $('.br-pole'), znak = $('.br-znak'), scena = $('.br-scena'), holst = $('.br-holst');
+var kursor = $('.br-kursor'), tronuto = false;
 var fajl = $('.br-fajl'), stat = $('.br-status'), perekl = $('.br-odnim'), galka = perekl.querySelector('input');
 var PODSKAZKA = stat.textContent, NA_MESTE = 'Логотип на месте. Он остаётся в\u00a0вашем браузере.';
 sost.tekst = pole.value;
@@ -690,10 +691,24 @@ function pishi() {
     siluet(znak.getContext('2d'), a, (W - a.width * m) / 2 * k, (H - a.height * m) / 2 * k, a.width * m * k, a.height * m * k);
     zahod(a.height * m / 2); return;
   }
-  var r = razlozhi(sost.tekst || pole.placeholder, W * 0.985, H * 0.92, f), rz = Math.floor(r.razmer * 10) / 10;
+  var r = razlozhi(sost.tekst || pole.placeholder, W * 0.955, H * 0.92, f), rz = Math.floor(r.razmer * 10) / 10;
   pole.style.fontFamily = '"' + f.family + '",Arial,sans-serif'; pole.style.fontWeight = f.weight;
   pole.style.fontSize = rz + 'px'; pole.style.height = Math.ceil(rz * (MEZH * r.stroki.length + 0.4)) + 'px';
   pole.scrollTop = 0; zahod(r.niz);
+  // свой курсор стоит за последней буквой: видно, что сюда можно писать
+  var posl = r.stroki[r.stroki.length - 1], n = r.stroki.length;
+  zamer.font = Mockup.fontCss(f, 100);
+  var pusto = !sost.tekst, sh = zamer.measureText(posl).width / 100 * rz, tol = Math.max(4, rz * 0.045);
+  kursor.style.width = tol + 'px'; kursor.style.height = rz * 0.86 + 'px';
+  kursor.style.left = Math.min(W - 6 - tol, W / 2 + (pusto ? -sh / 2 - tol * 2 : sh / 2 + rz * 0.05)) + 'px';
+  kursor.style.top = H / 2 + (n - 1) / 2 * rz * MEZH - rz * 0.43 + 'px';
+  gdeKursor();
+}
+// пока пишут в конце слова, виден наш крупный курсор; в середине и при выделении работает обычный
+function gdeKursor() {
+  var f = document.activeElement === pole, d = pole.value.length;
+  var nash = !sost.logo && (!f || (pole.selectionStart === d && pole.selectionEnd === d));
+  slovo.classList.toggle('br-nash', nash);
 }
 function siluet(g, a, x, y, w, h, cvet) {
   var t = document.createElement('canvas'); t.width = a.width; t.height = a.height;
@@ -943,7 +958,7 @@ function obnovi(skok) {
       holst.setAttribute('aria-label', podpis());
       sek.dataset.gotov = n;
       if (skok && !tiho.matches && holst.animate) holst.animate([{ transform: 'translateY(26px) scale(.9)', opacity: 0.2 }, { transform: 'translateY(-10px) scale(1.03)', opacity: 1, offset: 0.55 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      clearTimeout(taj); taj = setTimeout(miniatyury, 350);
+      clearTimeout(taj); taj = setTimeout(function () { pauza(miniatyury); }, 350);
     });
   }).catch(function () { if (n === nomer) skazhi('Фото не загрузилось. Проверьте интернет и нажмите на изделие ещё раз.', true); });
 }
@@ -954,7 +969,13 @@ function podpis() {
 }
 
 // ---- миниатюры: все изделия сразу с вашим брендом ----
-var minN = 0;
+var minN = 0, krutili = 0;
+addEventListener('scroll', function () { krutili = performance.now(); }, { passive: true });
+// миниатюры режутся, когда страницу не листают; если листают без остановки, каждая ждёт не дольше 1,5 с
+function pauza(f) {
+  var s = performance.now();
+  setTimeout(function zhdi() { var t = performance.now(); if (t - krutili < 220 && t - s < 1500) setTimeout(zhdi, 80); else f(); }, 16);
+}
 function miniatyury() {
   var n = ++minN, ocher = Mockup.ITEMS.map(function (i) { return i.id; });
   (function dalshe() {
@@ -962,15 +983,15 @@ function miniatyury() {
     if (!id || n !== minN) { if (!id) sek.dataset.mini = n; return; }
     var c = $('.br-mini[data-id="' + id + '"] canvas'), g = c.getContext('2d');
     if (naPufe(id)) {
-      naryad(); g.clearRect(0, 0, c.width, c.height); puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); return setTimeout(dalshe, 16);
+      naryad(); g.clearRect(0, 0, c.width, c.height); puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); return pauza(dalshe);
     }
     Promise.all([dvM.render(opcii(id)), maska(id)]).then(function (k) {
       if (n !== minN) return;
       vyrezh(dvM, k[1], vyrezM);
       g.clearRect(0, 0, c.width, c.height);
       polozhi(g, vyrezM, k[1], id, 16, 14, c.width - 32, c.height - 28);
-      setTimeout(dalshe, 16);
-    }).catch(function () { setTimeout(dalshe, 16); });
+      pauza(dalshe);
+    }).catch(function () { pauza(dalshe); });
   })();
 }
 
@@ -1037,10 +1058,18 @@ function sdvig(n) {
 function skazhi(t, beda) { stat.textContent = t; stat.classList.toggle('br-beda', !!beda); }
 function kNazvaniyu() { sost.logo = null; sost.odnim = false; skazhi(PODSKAZKA); sverka(); }
 pole.addEventListener('input', function () {
+  zatronuto();
   if (/[\r\n]/.test(pole.value)) pole.value = pole.value.replace(/\s*[\r\n]+\s*/g, ' ');
   sost.tekst = pole.value.replace(/\s+/g, ' ').trim(); pishi(); skoro();
 });
 pole.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); pole.blur(); } });
+
+// до первой правки слово зовёт рамкой, а нажатие выделяет его целиком: печатаешь сразу своё
+function zatronuto() { tronuto = true; slovo.classList.remove('br-zovet'); }
+slovo.classList.add('br-zovet');
+pole.addEventListener('click', function () { if (!tronuto && pole.selectionStart === pole.selectionEnd) pole.select(); gdeKursor(); });
+['focus', 'blur', 'keyup', 'select'].forEach(function (s) { pole.addEventListener(s, gdeKursor); });
+document.addEventListener('selectionchange', function () { if (document.activeElement === pole) gdeKursor(); });
 
 function vzyat(f) {
   if (!f) return;

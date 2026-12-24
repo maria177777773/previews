@@ -4,56 +4,59 @@
 const V=document.querySelector('.polet');if(!V)return;
 const RAB=/*DANNYE*/[
 {"k":"che-chitay","w":780,"h":1040,"z":1,"c":"#c6ff2e","n":"Плакат «Читай как Чегевара»","t":"Зовёт сотрудников в книжный клуб: навёл камеру на плакат и записался."},
-{"k":"chel-plakat","w":1040,"h":650,"z":1,"c":"#ff2e93","n":"Плакат «Человеки»","t":"Сразу видно, кого можно позвать на мероприятие."},
-{"k":"timbilding","w":880,"h":495,"z":1,"c":"#0aa757","n":"Сайт агентства","t":"Каталог программ с ценами и корзиной. Чат-помощник отвечает на всех 150 страницах."},
-{"k":"che-chitaem","w":780,"h":1040,"z":1,"c":"#ffe100","n":"Плакат «Че читаем?»","t":"Объясняет клуб за минуту: книга в месяц, встречи с командой, песо за главы."},
-{"k":"tigry","w":880,"h":495,"z":1,"c":"#ffdb3c","n":"Игра «Голодные тигры»","t":"Надиктовали, что съели, и ИИ посчитал калории, белки, жиры и углеводы."},
 {"k":"multik-balet","w":1040,"h":585,"z":1,"c":"#b4501e","n":"Мультфильм про Тендер-Печь","t":"Рассказывает, как печь помогла тендерному отделу."},
-{"k":"hr-panel","w":1040,"h":587,"z":1,"c":"#d9d4ff","n":"HR-панель","t":"Вакансия создаётся из одной строки. Отклики и расписание в той же панели."},
-{"k":"koreshki","w":900,"h":506,"z":0,"c":"#1f3cff","n":"Обложка «Корешки»","t":"У клуба Че есть свои герои: книги, с которыми дружат."},
-{"k":"film-lyudi","w":900,"h":319,"z":0,"c":"#e6006e","n":"Кадр «Кого позвать»","t":"Показывает на защите проекта, кого можно заказать на праздник."},
-{"k":"prokat","w":1040,"h":490,"z":1,"c":"#a9e4df","n":"Сайт проката","t":"Готовые наборы для праздника и заявка сразу со сметой."},
-{"k":"che-vyzov","w":864,"h":779,"z":0,"c":"#ff3524","n":"Плакат «Вызов принят»","t":"Ставит команде понятную цель: три главы до пятницы."},
-{"k":"chel-sajt","w":1040,"h":650,"z":1,"c":"#ff2e93","n":"Сайт «Человеки»","t":"Команда на мероприятие одной заявкой, от хостес до ведущего."},
-{"k":"bot-kp","w":900,"h":737,"z":0,"c":"#cfe0ec","n":"Бот для предложений","t":"Короткий диалог, и коммерческое предложение готово в PDF."},
-{"k":"che-ryad","w":1040,"h":585,"z":1,"c":"#ff2e93","n":"Обложка «Книжный клуб»","t":"Узнаваемое лицо клуба Че для экрана и чата."},
-{"k":"multik-nachalo","w":900,"h":506,"z":0,"c":"#a8561c","n":"Героиня мультфильма","t":"Тендерный отдел в старинной избе: рассказ о сметах смотрят как сказку."},
-{"k":"stend","w":662,"h":747,"z":0,"c":"#f43c9c","n":"Примерка логотипа","t":"Гость выставки сразу видит свой логотип на мебели."},
-{"k":"che-asta","w":864,"h":779,"z":0,"c":"#ff5aa8","n":"Плакат «Аста ла глава»","t":"С юмором напоминает дочитать книгу до последней главы."},
-{"k":"tender","w":1040,"h":601,"z":1,"c":"#1c36d6","n":"«Тендер-Печь»","t":"Смета по тендерному заданию за 15 минут, а не за несколько дней."},
-{"k":"chel-propuska","w":900,"h":507,"z":0,"c":"#ffc6de","n":"Пропуска «Человеки»","t":"Имя и роль: видно, кто пришёл на смену."},
-{"k":"che-ekrany","w":880,"h":495,"z":1,"c":"#1f1fff","n":"Приложение клуба Че","t":"Голосование за книгу, вызовы недели и награды в телефоне."},
-{"k":"bot-dogovor","w":900,"h":737,"z":0,"c":"#cfe0ec","n":"Бот для договоров","t":"Договор и счёт за 3-5 минут диалога."},
-{"k":"che-ochki","w":900,"h":506,"z":0,"c":"#ff8a00","n":"Обложка «Читай до победы»","t":"Клуб для тех, кто меняет правила: идея понятна с первого взгляда."},
-{"k":"komandnaya","w":590,"h":720,"z":0,"c":"#ffd42e","n":"Командная игра","t":"Учит менеджера предлагать клиенту сопутствующие услуги."},
-{"k":"film-kot","w":900,"h":506,"z":0,"c":"#c9853c","n":"Кадр фильма «Человеки»","t":"Крёстная с белым котом представляет проект на защите."},
-{"k":"che-karta","w":864,"h":847,"z":0,"c":"#ff5aa8","n":"Карта клуба Че","t":"Поощряет за чтение: кешбэк 5 песо за каждую главу."},
+{"k":"chel-plakat","w":1040,"h":650,"z":1,"c":"#ff2e93","n":"Плакат «Человеки»","t":"Сразу видно, кого можно позвать на мероприятие."},
+{"k":"noonward","w":1040,"h":608,"z":1,"c":"#ff9a3c","n":"Сайт путешествий Noonward","t":"Летишь вслед за полуднем: шесть мест, живое время и кино на весь экран.","f":4,"u":"https://maria177777773.github.io/previews/elkina-travel-2212/"},
 {"k":"timbilding-gorod","w":1040,"h":650,"z":1,"c":"#0aa757","n":"Первый экран агентства","t":"Программа видна сразу, рядом расчёт стоимости и подбор."},
-{"k":"hr-sakura","w":900,"h":504,"z":0,"c":"#ffc2dc","n":"HR-панель, тема «Сакура»","t":"Написали, кого ищете, и вакансия уже создаётся."},
-{"k":"che-lenta","w":864,"h":779,"z":0,"c":"#7436ff","n":"Плакат «Листай книгу»","t":"Сторис живут сутки, хорошая книга вечна."},
-{"k":"chel-girlyanda","w":900,"h":428,"z":0,"c":"#ff2e93","n":"Баннер «Человеки»","t":"Пять ролей в одном кадре: клиент сразу видит выбор."},
-{"k":"multik-pech","w":900,"h":506,"z":0,"c":"#b4501e","n":"Печь из мультфильма","t":"Объясняет сервис для смет без схем и терминов."},
-{"k":"totalizator","w":701,"h":537,"z":0,"c":"#bdf0d2","n":"Тотализатор баннеров","t":"Команда угадывает лучшие баннеры ещё до запуска."},
+{"k":"tender","w":1040,"h":601,"z":1,"c":"#1c36d6","n":"«Тендер-Печь»","t":"Смета по тендерному заданию за 15 минут, а не за несколько дней."},
+{"k":"che-chitaem","w":780,"h":1040,"z":1,"c":"#ffe100","n":"Плакат «Че читаем?»","t":"Объясняет клуб за минуту: книга в месяц, встречи с командой, песо за главы."},
+{"k":"film-kot","w":900,"h":506,"z":0,"c":"#c9853c","n":"Кадр фильма «Человеки»","t":"Крёстная с белым котом представляет проект на защите."},
+{"k":"che-ryad","w":1040,"h":585,"z":1,"c":"#ff2e93","n":"Обложка «Книжный клуб»","t":"Узнаваемое лицо клуба Че для экрана и чата."},
+{"k":"timbilding","w":880,"h":495,"z":1,"c":"#0aa757","n":"Сайт агентства","t":"Каталог программ с ценами и корзиной. Чат-помощник отвечает на всех 150 страницах."},
+{"k":"chel-sajt","w":1040,"h":650,"z":1,"c":"#ff2e93","n":"Сайт «Человеки»","t":"Команда на мероприятие одной заявкой, от хостес до ведущего."},
+{"k":"koreshki","w":900,"h":506,"z":0,"c":"#1f3cff","n":"Обложка «Корешки»","t":"У клуба Че есть свои герои: книги, с которыми дружат."},
+{"k":"multik-nachalo","w":900,"h":506,"z":0,"c":"#a8561c","n":"Героиня мультфильма","t":"Тендерный отдел в старинной избе: рассказ о сметах смотрят как сказку."},
+{"k":"che-vyzov","w":864,"h":779,"z":0,"c":"#ff3524","n":"Плакат «Вызов принят»","t":"Ставит команде понятную цель: три главы до пятницы."},
+{"k":"tigry","w":880,"h":495,"z":1,"c":"#ffdb3c","n":"Игра «Голодные тигры»","t":"Надиктовали, что съели, и ИИ посчитал калории, белки, жиры и углеводы."},
+{"k":"prokat","w":1040,"h":490,"z":1,"c":"#a9e4df","n":"Сайт проката","t":"Готовые наборы для праздника и заявка сразу со сметой."},
 {"k":"che-vozhd","w":1040,"h":585,"z":1,"c":"#ffe600","n":"Обложка «Вождь смотрит»","t":"Шутка, после которой неловко не открыть книгу."},
+{"k":"film-lyudi","w":900,"h":319,"z":0,"c":"#e6006e","n":"Кадр «Кого позвать»","t":"Показывает на защите проекта, кого можно заказать на праздник."},
+{"k":"che-ekrany","w":880,"h":495,"z":1,"c":"#1f1fff","n":"Приложение клуба Че","t":"Голосование за книгу, вызовы недели и награды в телефоне."},
+{"k":"multik-pech","w":900,"h":506,"z":0,"c":"#b4501e","n":"Печь из мультфильма","t":"Объясняет сервис для смет без схем и терминов."},
+{"k":"che-asta","w":864,"h":779,"z":0,"c":"#ff5aa8","n":"Плакат «Аста ла глава»","t":"С юмором напоминает дочитать книгу до последней главы."},
+{"k":"chel-girlyanda","w":900,"h":428,"z":0,"c":"#ff2e93","n":"Баннер «Человеки»","t":"Пять ролей в одном кадре: клиент сразу видит выбор."},
+{"k":"che-ochki","w":900,"h":506,"z":0,"c":"#ff8a00","n":"Обложка «Читай до победы»","t":"Клуб для тех, кто меняет правила: идея понятна с первого взгляда."},
+{"k":"hr-panel","w":1040,"h":587,"z":1,"c":"#d9d4ff","n":"HR-панель","t":"Вакансия создаётся из одной строки. Отклики и расписание в той же панели."},
 {"k":"chel-ne-personal","w":1040,"h":579,"z":1,"c":"#d4ff3a","n":"«Не персонал. Человеки»","t":"Главная мысль сервиса в трёх словах."},
-{"k":"bot-nalog","w":900,"h":900,"z":0,"c":"#cfe0ec","n":"Налоговый бот","t":"Считает налоги, готовит платёжку и напоминает о сроках."},
-{"k":"che-sup","w":864,"h":779,"z":0,"c":"#fff1dc","n":"Плакат «Книжный суп»","t":"Делает из корпоративного чтения вкусную историю."},
-{"k":"prokat-katalog","w":850,"h":376,"z":0,"c":"#ffe3b0","n":"Каталог проката","t":"Нужный раздел находится по картинке, без долгого поиска."},
+{"k":"che-karta","w":864,"h":847,"z":0,"c":"#ff5aa8","n":"Карта клуба Че","t":"Поощряет за чтение: кешбэк 5 песо за каждую главу."},
+{"k":"stend","w":662,"h":747,"z":0,"c":"#f43c9c","n":"Примерка логотипа","t":"Гость выставки сразу видит свой логотип на мебели."},
+{"k":"chel-propuska","w":900,"h":507,"z":0,"c":"#ffc6de","n":"Пропуска «Человеки»","t":"Имя и роль: видно, кто пришёл на смену."},
+{"k":"che-lenta","w":864,"h":779,"z":0,"c":"#7436ff","n":"Плакат «Листай книгу»","t":"Сторис живут сутки, хорошая книга вечна."},
+{"k":"komandnaya","w":590,"h":720,"z":0,"c":"#ffd42e","n":"Командная игра","t":"Учит менеджера предлагать клиенту сопутствующие услуги."},
+{"k":"che-stena","w":900,"h":506,"z":0,"c":"#ff8a00","n":"Обложка «А ты читаешь?»","t":"Один вопрос, на который хочется ответить «да»."},
 {"k":"chel-stikery","w":900,"h":501,"z":0,"c":"#ff2e93","n":"Стикеры «Человеки»","t":"Исполнители отвечают на смену стикером: «Беру смену!»"},
-{"k":"che-stena","w":900,"h":506,"z":0,"c":"#ff8a00","n":"Обложка «А ты читаешь?»","t":"Один вопрос, на который хочется ответить «да»."}
+{"k":"che-sup","w":864,"h":779,"z":0,"c":"#fff1dc","n":"Плакат «Книжный суп»","t":"Делает из корпоративного чтения вкусную историю."},
+{"k":"hr-sakura","w":900,"h":504,"z":0,"c":"#ffc2dc","n":"HR-панель, тема «Сакура»","t":"Написали, кого ищете, и вакансия уже создаётся."},
+{"k":"prokat-katalog","w":850,"h":376,"z":0,"c":"#ffe3b0","n":"Каталог проката","t":"Нужный раздел находится по картинке, без долгого поиска."},
+{"k":"bot-kp","w":900,"h":737,"z":0,"c":"#cfe0ec","n":"Бот для предложений","t":"Короткий диалог, и коммерческое предложение готово в PDF."},
+{"k":"bot-dogovor","w":900,"h":737,"z":0,"c":"#cfe0ec","n":"Бот для договоров","t":"Договор и счёт за 3-5 минут диалога."},
+{"k":"bot-nalog","w":900,"h":900,"z":0,"c":"#cfe0ec","n":"Налоговый бот","t":"Считает налоги, готовит платёжку и напоминает о сроках."},
+{"k":"totalizator","w":701,"h":537,"z":0,"c":"#bdf0d2","n":"Тотализатор баннеров","t":"Команда угадывает лучшие баннеры ещё до запуска."}
 ]/*KONETS*/;
 const N=RAB.length,mod=(a,n)=>((a%n)+n)%n,zazh=(a,b,c)=>Math.max(b,Math.min(c,a));
 const tihoM=matchMedia('(prefers-reduced-motion:reduce)'),BAZA=V.dataset.img||'img/',PLAV='cubic-bezier(.2,.75,.2,1)';
 const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e;};
 const strelka=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const put=(i,m)=>BAZA+RAB[i].k+(m?'-m':'')+'.webp';
+const put=(i,m,n)=>BAZA+RAB[i].k+(n?'-'+n:'')+(m?'-m':'')+'.webp';
+/* живой снимок: кадры одного сайта сменяют друг друга, у работы их число в поле f */
+const smena=(i,m,kuda)=>{const n=RAB[i].f;if(!n||tiho)return;for(let j=1;j<n;j++){const x=el('img','pl-smena');x.alt='';x.decoding='async';x.draggable=false;x.style.animationDelay=(j*3-.9)+'s';x.src=put(i,m,j+1);kuda.append(x);}};
 
 /* разметка: заголовок уже в HTML, остальное собираем здесь */
 const shapka=V.querySelector('.pl-shapka'),scena=el('div','pl-scena'),mir=el('div','pl-mir'),kor=el('div','pl-koridor'),pult=el('div','pl-pult'),okno=el('div','pl-okno'),golos=el('p','pl-golos');
 kor.setAttribute('role','group');kor.setAttribute('aria-label','Снимки работ, листайте стрелками влево и вправо');golos.setAttribute('aria-live','polite');
 pult.innerHTML=`<button type="button" aria-label="Лететь назад">${strelka('M15 5l-7 7 7 7')}</button><p><span class="pl-desk">Листайте или тяните, нажмите на снимок</span><span class="pl-mob">Листайте вбок<br>и нажмите на снимок</span></p><button type="button" aria-label="Лететь вперёд">${strelka('M9 5l7 7-7 7')}</button>`;
 okno.setAttribute('role','group');okno.setAttribute('aria-labelledby','pl-imya');
-okno.innerHTML=`<button class="pl-nazad" type="button">${strelka('M15 5l-7 7 7 7')}<span>Назад в полёт</span></button><div class="pl-tekst"><h3 id="pl-imya" tabindex="-1"></h3><p></p><div class="pl-knopki"><button class="pl-dalshe" type="button">Дальше</button><button class="pl-hochu" type="button">Хочу похожее</button></div></div>`;
+okno.innerHTML=`<button class="pl-nazad" type="button">${strelka('M15 5l-7 7 7 7')}<span>Назад в полёт</span></button><div class="pl-tekst"><h3 id="pl-imya" tabindex="-1"></h3><p></p><div class="pl-knopki"><button class="pl-dalshe" type="button">Дальше</button><button class="pl-hochu" type="button">Хочу похожее</button><a class="pl-sajt" target="_blank" rel="noopener" hidden>Открыть сайт</a></div></div>`;
 const K=RAB.map((r,i)=>{
   const b=el('button','pl-karta'),l=el('span','pl-lico'),im=el('img');
   b.type='button';b.tabIndex=-1;b.setAttribute('aria-label',r.n);b.style.setProperty('--pl-r',r.w+'/'+r.h);l.style.background=r.c;
@@ -62,7 +65,7 @@ const K=RAB.map((r,i)=>{
   return{b,im,z:null,vid:null,o:-1};
 });
 mir.append(kor);scena.append(shapka,mir,pult,okno,golos);V.append(scena);
-const[kNazad,kVpered]=pult.querySelectorAll('button'),tekst=okno.querySelector('.pl-tekst'),h3=tekst.querySelector('h3'),stroka=tekst.querySelector('p'),bDalshe=tekst.querySelector('.pl-dalshe'),bHochu=tekst.querySelector('.pl-hochu'),bVyhod=okno.querySelector('.pl-nazad');
+const[kNazad,kVpered]=pult.querySelectorAll('button'),tekst=okno.querySelector('.pl-tekst'),h3=tekst.querySelector('h3'),stroka=tekst.querySelector('p'),bDalshe=tekst.querySelector('.pl-dalshe'),bHochu=tekst.querySelector('.pl-hochu'),bSajt=tekst.querySelector('.pl-sajt'),bVyhod=okno.querySelector('.pl-nazad');
 
 let W=0,H=0,uz=false,P=1100,S=330,L=N*S,BL=550;   // экран, перспектива, шаг, длина круга, где снимок остаётся позади
 let sv=0,pos=0,id=0,pt=0,ryadom=false,vidno=false,otkr=-1,fig=null,cvet=null,tyan=null,svoy=0,mx=0,my=0,cx=0,cy=0,samo=0,fokI=0,tiho=tihoM.matches,verh=0,letit=0;
@@ -87,7 +90,7 @@ const HOD=()=>V.offsetHeight-H;
 const vklad=()=>verh<0?-verh*(uz?4.2:4):-verh*1.4;
 function prokrutka(){verh=zazh(V.getBoundingClientRect().top,-HOD()-H,H);mir.classList.toggle('pl-kromka',!tiho&&(verh>2||verh<-HOD()-2));}
 const glub=(i,p=pos)=>mod(i*S-p+BL,L)-BL;           // расстояние от камеры до работы i
-const gruz=(i,m)=>{const k=K[i];if(!k.zagr){k.zagr=true;k.im.src=put(i,m);}};
+const gruz=(i,m)=>{const k=K[i];if(!k.zagr){k.zagr=true;k.im.src=put(i,m);if(RAB[i].f)k.im.addEventListener('load',()=>smena(i,m,k.im.parentNode),{once:true});}};
 
 function kadr(t){
   id=0;if(tiho)return;
@@ -190,11 +193,11 @@ function vnutr(i){ // наполнить окно работой i: новый �
   /* цвет ставим и на сами строки с кнопками: после закончившейся анимации Chrome иногда оставляет им прежний унаследованный цвет.
      pl-srazu на это время выключает плавную смену цвета кнопок: она нужна только наведению */
   tekst.classList.add('pl-srazu');
-  [okno,h3,stroka,bDalshe.parentNode,bDalshe,bHochu].forEach(x=>{x.style.setProperty('--pl-ink',temn?'#100b33':'#ffffff');x.style.setProperty('--pl-paper',temn?'#ffffff':'#100b33');});
-  h3.textContent=r.n;stroka.textContent=r.t;void tekst.offsetHeight;tekst.classList.remove('pl-srazu');
+  [okno,h3,stroka,bDalshe.parentNode,bDalshe,bHochu,bSajt].forEach(x=>{x.style.setProperty('--pl-ink',temn?'#100b33':'#ffffff');x.style.setProperty('--pl-paper',temn?'#ffffff':'#100b33');});
+  bSajt.hidden=!r.u;if(r.u)bSajt.href=r.u;h3.textContent=r.n;stroka.textContent=r.t;void tekst.offsetHeight;tekst.classList.remove('pl-srazu');
   const c=el('div','pl-cvet'),f=el('div','pl-krupno'),im=el('img');c.style.background=f.style.background=r.c;im.alt='Снимок работы: '+r.n;
   im.src=put(i,uz); // на телефоне тот же файл, что и в полёте: уже загружен
-  f.append(im);okno.append(c,f);const st=[cvet,fig];cvet=c;fig=f;otkr=i;return st;
+  f.append(im);smena(i,uz,f);okno.append(c,f);const st=[cvet,fig];cvet=c;fig=f;otkr=i;return st;
 }
 const poyav=(zad)=>[...tekst.querySelectorAll('h3,p,.pl-knopki')].forEach((x,n)=>x.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:480,delay:zad+n*70,easing:PLAV,fill:'backwards'}));
 const ubrat=a=>a.forEach(x=>x&&x.remove());
@@ -244,7 +247,7 @@ bHochu.addEventListener('click',()=>{
   const p=document.getElementById('papka');if(p)p.scrollIntoView({behavior:tiho?'auto':'smooth'});else golos.textContent='Работа отмечена: '+r.n;
 });
 /* палец вбок внутри работы листает работы */
-let zh0=null;okno.addEventListener('pointerdown',q=>{zh0=q.pointerType==='mouse'||q.target.closest('button')?null:{x:q.clientX,y:q.clientY};});
+let zh0=null;okno.addEventListener('pointerdown',q=>{zh0=q.pointerType==='mouse'||q.target.closest('button,a')?null:{x:q.clientX,y:q.clientY};});
 okno.addEventListener('pointerup',q=>{if(!zh0||otkr<0)return;const d=q.clientX-zh0.x;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(q.clientY-zh0.y)*1.4)sled(d<0?1:-1);zh0=null;});
 okno.style.touchAction='pan-y pinch-zoom';
 

@@ -70,3 +70,92 @@ pol.addEventListener('input',()=>{const v=+pol.value;let i=0;m.forEach((x,n)=>{i
   pol.setAttribute('aria-valuetext',m[i][0]+', в Москве около '+chas(m[i][1]));});
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();kad.forEach(k=>$('img',k).loading='eager');}},{rootMargin:'400px'}).observe(pol);}
 })();
+
+/* новые кейсы: календарь, игра, брендинг, глобус */
+(function(){
+  var tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ekran=document.querySelector('.kj-ekran');
+  if(ekran){
+    var v=ekran.querySelector('video'),kn=ekran.querySelector('.kj-pauza'),vidno=false,stop=tiho;
+    var rolik=function(){
+      if(vidno&&!stop){
+        if(!v.getAttribute('src'))v.src=ekran.dataset[matchMedia('(max-width:760px)').matches?'telefon':'shiroko'];
+        var p=v.play();if(p)p.catch(function(){stop=true;kn.textContent='Смотреть ролик';});
+      }else v.pause();
+      kn.textContent=stop?'Смотреть ролик':'Пауза';
+    };
+    v.addEventListener('playing',function(){ekran.classList.add('kj-igraet');});
+    kn.hidden=false;
+    kn.addEventListener('click',function(){stop=!stop;vidno=true;rolik();});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(e){vidno=e[0].isIntersecting;rolik();},{threshold:.25}).observe(ekran);
+  }
+  var nov=document.querySelectorAll('.kj-nov,.kj-igra');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      e.target.classList.toggle('kj-vidno',e.isIntersecting);
+      if(e.isIntersecting&&!tiho)e.target.classList.add('kj-byl');
+    });},{rootMargin:'0px 0px -12% 0px'});
+    nov.forEach(function(s){io.observe(s);});
+  }else nov.forEach(function(s){s.classList.add('kj-vidno');});
+
+  var igra=document.querySelector('.kj-igra');
+  if(igra){
+    var pary=igra.querySelectorAll('.kj-para'),rech=igra.querySelector('.kj-rech'),est=0;
+    var otkryt=function(b){b.querySelector('b').textContent=b.dataset.top?'берут':'мимо';b.classList.add(b.dataset.top?'kj-da':'kj-net');};
+    pary.forEach(function(b){b.addEventListener('click',function(){
+      if(b.classList.contains('kj-da')||b.classList.contains('kj-net'))return;
+      otkryt(b);
+      if(b.dataset.top)est++;
+      var t=(b.dataset.top?'Точно! «'+b.dataset.f+'» ':'Мимо. '+b.dataset.f+' ')+'Найдено '+est+' из 3.';
+      if(est===3){pary.forEach(otkryt);t+=' Шатёр собран!';}
+      rech.textContent=t;
+    });});
+    igra.querySelector('.kj-snova').addEventListener('click',function(){
+      est=0;rech.textContent='Найдено 0 из 3.';
+      pary.forEach(function(b){b.classList.remove('kj-da','kj-net');b.querySelector('b').textContent='';});
+    });
+  }
+
+  var stend=document.querySelector('.kj-stend');
+  if(stend){
+    var foto=stend.querySelector('img'),hol=stend.querySelector('canvas'),slovo=stend.querySelector('.kj-slovo span'),
+      pole=document.querySelector('.kj-pole input'),tkani=document.querySelectorAll('.kj-tkani button'),
+      S=800,dannye=null,zhdet=false,cvet='#6c2bd9',chern='#c6f400';
+    var rgb=function(h){var n=parseInt(h.slice(1),16);return[n>>16,n>>8&255,n&255];};
+    var chtenie=function(im){var c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d');x.drawImage(im,0,0,S,S);return x.getImageData(0,0,S,S).data;};
+    var risuj=function(){
+      zhdet=false;if(!dannye)return;
+      var t=document.createElement('canvas');t.width=t.height=S;var x=t.getContext('2d'),nazv=pole.value.trim(),kegl=78;
+      x.translate(445,612);x.rotate(-.04);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';
+      do{x.font='700 '+kegl+'px Geologica, sans-serif';kegl-=2;}while(kegl>24&&x.measureText(nazv).width>250);
+      x.fillText(nazv,0,0);
+      var bukvy=x.getImageData(0,0,S,S).data,ctx=hol.getContext('2d'),out=ctx.createImageData(S,S),o=out.data,
+        a=rgb(cvet),b=rgb(chern),f=dannye.f,m=dannye.m,ref=dannye.ref;
+      for(var p=0;p<o.length;p+=4){
+        if(!m[p])continue;
+        var k=(.299*f[p]+.587*f[p+1]+.114*f[p+2])/ref,w=bukvy[p+3]/255;
+        o[p]=(a[0]*(1-w)+b[0]*w)*k;o[p+1]=(a[1]*(1-w)+b[1]*w)*k;o[p+2]=(a[2]*(1-w)+b[2]*w)*k;o[p+3]=m[p];
+      }
+      ctx.putImageData(out,0,0);hol.hidden=false;foto.hidden=true;
+    };
+    var snova=function(){if(!zhdet){zhdet=true;requestAnimationFrame(risuj);}};
+    var zagruzka=function(src){return new Promise(function(ok,no){var im=new Image();im.onload=function(){ok(im);};im.onerror=no;im.src=src;});};
+    var nachat=function(){
+      Promise.all([zagruzka(foto.getAttribute('src')),zagruzka(foto.dataset.maska)]).then(function(k){
+        var f=chtenie(k[0]),m=chtenie(k[1]),sum=0,n=0;
+        for(var p=0;p<m.length;p+=4)if(m[p]>128){sum+=.299*f[p]+.587*f[p+1]+.114*f[p+2];n++;}
+        dannye={f:f,m:m,ref:sum/n||1};
+        (document.fonts?document.fonts.load('700 60px Geologica','Ая'):Promise.resolve()).then(snova,snova);
+      }).catch(function(){});
+    };
+    pole.addEventListener('input',function(){slovo.textContent=pole.value;snova();});
+    tkani.forEach(function(b){b.addEventListener('click',function(){
+      cvet=b.dataset.c;chern=b.dataset.i;
+      tkani.forEach(function(o){o.setAttribute('aria-pressed',o===b);});snova();
+    });});
+    if('IntersectionObserver' in window){
+      var od=new IntersectionObserver(function(e){if(e[0].isIntersecting){od.disconnect();nachat();}},{rootMargin:'400px'});
+      od.observe(stend);
+    }else nachat();
+  }
+})();
