@@ -5,12 +5,12 @@ const BAZA=S.dataset.baza||new URL('.',document.currentScript.src).href;
 const O=window.ElkinaFormy.dlya(S,'dlg-'),{$,$$,el,tiho}=O;
 const log=$('.dlg-log'),pult=$('.dlg-pult'),foto=$('.dlg-foto'),len=el('div','lenta');log.append(len);
 const RAB=[
- {n:'Сайт',s:'сайт',nu:'нужен',img:'sajt'},
- {n:'Бот',s:'бот',nu:'нужен',img:'bot'},
- {n:'ИИ-сервис',s:'ИИ-сервис',nu:'нужен',img:'ii'},
- {n:'Приложение',s:'приложение',nu:'нужно',img:'prilozhenie'},
- {n:'Автоматизация',s:'автоматизация',nu:'нужна',img:'avtomatizaciya'},
- {n:'Игра',s:'игра',nu:'нужна',img:'igra'}];
+ {n:'Сайт',s:'сайт',nu:'нужен',img:'f2-sajt'},
+ {n:'Бот',s:'бот',nu:'нужен',img:'f2-bot'},
+ {n:'ИИ-сервис',s:'ИИ-сервис',nu:'нужен',img:'f2-ii'},
+ {n:'Приложение',s:'приложение',nu:'нужно',img:'f2-prilozhenie'},
+ {n:'Автоматизация',s:'автоматизация',nu:'нужна',img:'f2-avtomatizaciya'},
+ {n:'Игра',s:'игра',nu:'нужна',img:'f2-igra'}];
 const KAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 17 .8-3.8L13.5 3.5l3 3-9.7 9.7z"/></svg>';
 const pauza=ms=>O.zhdu(tiho.matches?0:ms),uzk=()=>innerWidth<=900;
 let shag=0,prav=null,zanyat=true,otv=[],repl=[],pan=[],chto=null,nom,sv,sg,stoit=true;

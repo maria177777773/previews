@@ -116,7 +116,7 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
   const st={rod:start,otk:0,hoch:0,k:0,flip:null,ry:0,vy:.55,rx:.04,tx:0,ty:0,vsp:0,drag:null,pokoj:0,osh:0,kadr:0,shag:0};let avt=avto;const RT=5.0;
   const ty=matchMedia('(prefers-reduced-motion:reduce)').matches;if(ty){st.rod=RT;avt=false;st.vy=0}
   const fon=v=>fonEl.style.setProperty('--fon',v),soobsh=()=>naSmenu({otkryta:!!st.hoch,k:st.k,rod:st.rod>=RT});
-  function obl(v){const a=art[v];mF.uniforms.art.value=a[0];mB.uniforms.art.value=a[1];mS.uniforms.art.value=a[2];for(const m of foil)m.uniforms.noch.value=v==2?1:0;st.vsp=Math.max(st.vsp,.5)}
+  function obl(v){const a=art[v];mF.uniforms.art.value=a[0];mB.uniforms.art.value=a[1];mS.uniforms.art.value=a[2];for(const m of foil)m.uniforms.noch.value=v==2?1:0;st.vsp=Math.max(st.vsp,.2)}
   const polyot=()=>vybros(SOB[st.k].v,SOB[st.k].c,SOB[st.k].v=='iskry'?240:150);
   function otkryt(){if(st.rod<RT||st.hoch)return;st.hoch=1;st.ry=((st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;fon(SOB[st.k].bg);st.jd=true;soobsh()}
   function zakryt(){if(!st.hoch||st.flip)return;st.hoch=0;fon('transparent');soobsh()}
@@ -133,13 +133,13 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
     if(KG.visible){const g=Math.min(1,K.aspect/1.1),RR=2.15*(.62+.38*g);KG.rotation.y=(1-io(cl((r-2.1)/1.7)))*(r*1.1+.4);KG.rotation.x=.22*(1-ss(2.4,3.6,r));for(const m of karty){const{d,z,i}=m.userData,a=back(cl((r-i*.014)/.95)),q=io(cl((r-2.15-i*.017)/1.05));const s=mix(cl(a,.001,1.2)*.29,1,q);const vih=Math.sin(PI*q)*.9;
         m.position.set(d.x*RR*a*(1-q)+Math.cos(q*7+i)*vih*.5,d.y*RR*a*(1-q)+Math.sin(q*7+i)*vih*.4,mix(d.z*RR*a,z,q)+vih*.6);m.scale.setScalar(s);
         const A=Math.atan2(d.x,d.z);m.rotation.set(-d.y*.7*(1-q),A*(1-q)+(1-q)*q*5,(1-q)*q*2)}}
-    if(r>4.45&&!st.hlop){st.hlop=1;st.vsp=1;st.ry=0;vybros('konfetti',['#ff2f87','#ffe14a','#29e0c8','#6a4bff','#ff8a2f','#fff'],220,1.55)}
+    if(r>4.45&&!st.hlop){st.hlop=1;st.vsp=.22;st.ry=0;vybros('konfetti',['#ff2f87','#ffe14a','#29e0c8','#6a4bff','#ff8a2f','#fff'],130,.85)}
     const sl=r<4.45?1-Math.pow(cl((r-3.9)/.55),3):0;
     // открытие
     const cel=st.hoch&&Math.abs(st.ry)<.05?1:0;st.osh=cl(st.osh+(cel?dt/1.5:-dt/1.25));const o=st.otk=io(st.osh);if(st.jd&&o>.93){st.jd=false;polyot()}
     if(st.flip){const f=st.flip;f.t+=dt/1.05;const t=cl(f.t);if(t>=1){bR.top.material.map=bL.top.material.map=tr[f.b];l1.visible=l2.visible=false;st.flip=null;polyot()}}
     const kk=st.flip?mix(st.flip.a,st.flip.b,io(cl(st.flip.t))):st.k,hl=T*mix(.24,.72,kk/(SOB.length-1)),hr=T-hl;if(st.flip)list(st.flip.d>0?cl(st.flip.t):1-cl(st.flip.t),hr,hl);
-    const a=-PI/2-PI/2*o,b=-PI*o;gS.position.set(0,0,-T/2);gS.rotation.y=a;gB.position.set(0,0,-T/2-sl*2.2);gF.position.set(T*Math.cos(a),0,-T/2-T*Math.sin(a)+sl*2.6);gF.rotation.y=b;gS.position.x=-sl*2.5;
+    const a=-PI/2-PI/2*o,b=-PI*o;gS.position.set(0,0,-T/2);gS.rotation.y=a;gB.position.set(0,0,-T/2-sl*2.2);gF.position.set(T*Math.cos(a),0,-T/2-T*Math.sin(a)+sl*2.6);gF.rotation.y=b;gS.position.x=-sl*.7;
     bR.set(hr,o,-T/2*o,1);bL.set(hl,o,-T/2*o,-1);
     // поворот
     if(st.hoch){st.ry*=Math.exp(-dt*5);if(Math.abs(st.ry)<.002)st.ry=0}

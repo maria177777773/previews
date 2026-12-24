@@ -244,9 +244,12 @@ function video(el,krug){
   var v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=!!krug;v.preload=krug?'none':'auto';v.setAttribute('muted','');v.setAttribute('playsinline','');v.disablePictureInPicture=true;v.poster=adres(el,'p');v.src=adres(el,'v');return v;
 }
 async function pokazRolik(){
-  var v=video(scena,false);v.setAttribute('aria-label','Ролик: бот готовит договор и счёт');scena.appendChild(v);idetRolik=v;
-  await new Promise(function(r){v.onended=r;v.onerror=r;anim(v,[{transform:'scale(1.080)'},{transform:'none'}],{duration:500});if(idet())v.play().catch(function(){});ochered.push({t:chas+30000,r:r})});
-  if(idetRolik===v)idetRolik=null;v.remove();
+  var v=video(scena,false);v.setAttribute('aria-label','Ролик: бот готовит договор и счёт');
+  /* ролик виден целиком и стоит на нижнем крае сцены; место над ним продолжает верхнюю кромку кадра */
+  var o=document.createElement('div'),c=document.createElement('canvas'),x=c.getContext('2d');o.className='bt-rv';c.width=32;c.height=4;c.setAttribute('aria-hidden','true');o.appendChild(c);o.appendChild(v);scena.appendChild(o);idetRolik=v;
+  (function kraj(){if(!o.isConnected)return;if(v.readyState>1&&x)x.drawImage(v,0,0,v.videoWidth,v.videoHeight*.04,0,0,32,4);requestAnimationFrame(kraj)})();
+  await new Promise(function(r){v.onended=r;v.onerror=r;anim(o,[{transform:'scale(1.080)'},{transform:'none'}],{duration:500});if(idet())v.play().catch(function(){});ochered.push({t:chas+30000,r:r})});
+  if(idetRolik===v)idetRolik=null;o.remove();
 }
 (function(){
   var el=q('.bt-rolik');if(!adres(el,'v'))return;
@@ -263,7 +266,7 @@ async function pokazRolik(){
 PORYADOK.forEach(function(k){var i=document.createElement('i'),c=SC[k].cv;'abcd'.split('').forEach(function(x,n){i.style.setProperty('--'+x,c[n])});i.dataset.s=k;svet.appendChild(i)});
 function podgotov(n){
   ochered=[];tek=n;var k=PORYADOK[n],s=SC[k];
-  if(idetRolik){idetRolik.remove();idetRolik=null}
+  if(idetRolik){idetRolik.parentNode.remove();idetRolik=null}
   taby.forEach(function(t,i){var on=i==n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.lastElementChild.style.transform=''});
   var lt=taby[n].parentNode;if(lt.scrollWidth>lt.clientWidth)lt.scrollTo({left:taby[n].offsetLeft-lt.offsetLeft-lt.clientWidth/2+63,behavior:tiho?'auto':'smooth'});
   scena.dataset.s=k;scena.setAttribute('aria-labelledby',taby[n].id);scena.classList.remove('bt-gotovo','bt-pish','bt-schitaet');zhiv.innerHTML='';zhiv.classList.remove('bt-vsyo');
