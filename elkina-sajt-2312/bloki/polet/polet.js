@@ -60,7 +60,7 @@ okno.innerHTML=`<button class="pl-nazad" type="button">${strelka('M15 5l-7 7 7 7
 const K=RAB.map((r,i)=>{
   const b=el('button','pl-karta'),l=el('span','pl-lico'),im=el('img');
   b.type='button';b.tabIndex=-1;b.setAttribute('aria-label',r.n);b.style.setProperty('--pl-r',r.w+'/'+r.h);l.style.background=r.c;
-  im.alt='';im.width=r.w;im.height=r.h;im.decoding='async';im.draggable=false;im.addEventListener('load',()=>im.classList.add('pl-est'));
+  im.dataset.uiSnimok='';im.alt='';im.width=r.w;im.height=r.h;im.decoding='async';im.draggable=false;im.addEventListener('load',()=>im.classList.add('pl-est'));
   l.append(im,el('b','',r.n));b.append(l);kor.append(b);
   return{b,im,z:null,vid:null,o:-1};
 });

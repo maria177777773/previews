@@ -44,7 +44,7 @@ function zamer(){
   const W=stol.clientWidth,uzk=innerWidth<=640,shir=shirok();
   if(faza==='stol'){
     let kw=uzk?W*.47:Math.min(W*.35,400);
-    if(shir)kw=Math.min(kw,((stol.clientHeight+48)/3-46)*16/9);
+    if(shir)kw=Math.min(kw,((stol.clientHeight-44)/3-46)*16/9);
     F.style.setProperty('--pap-kw',Math.round(kw)+'px');
     const h=K[0].l.offsetHeight;
     if(!shir)F.style.setProperty('--pap-sh',Math.round(uzk?h*4+4*18+82:h*3+70)+'px');
