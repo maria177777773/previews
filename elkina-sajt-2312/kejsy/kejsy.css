@@ -226,7 +226,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj .kj-obl img{width:100%;height:0;flex:1 1 0;min-height:0;object-fit:cover;object-position:50% 25%}
 .kj-verh{grid-template-columns:1fr;padding-top:84px;gap:22px}
 .kj-menu{grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.kj-sc{padding-block:52px}
+.kj-sc{padding-block:52px;scroll-margin-top:44px}
 .kj-che{display:block;min-height:0;padding-block:0}
 .kj-che-t{padding:48px 0 0}
 .kj-sten{position:relative;inset:auto;width:calc(100% + 80px);height:430px;margin:44px -40px 0;gap:10px;overflow:hidden;transform:none;grid-template-columns:repeat(3,1fr)}
