@@ -55,7 +55,7 @@ void main(){
   // облака клубятся крупно: само небо переливается вслед ветру, у краёв холста и у моря сходит на нет
   float kraj=smoothstep(0.,110.,p.x)*smoothstep(0.,110.,R.x-p.x)*smoothstep(0.,90.,p.y);
   vec2 ob=vec2(ns(p*.0075-vec2(t*.23,t*.03)),ns(p*.0075+vec2(5.3-t*.23,9.1+t*.04)))-.5;
-  D+=ob*vec2(78.,54.)*a*kraj*(1.-more)*mix(1.,.12,F2.r);
+  D+=ob*vec2(78.,54.)*a*kraj*(1.-more)*mix(1.,.12,F2.r)*mix(.3,1.,smoothstep(230.,430.,p.x));
   vec2 q=p-D;
   // одно течение: направление берётся из самих мазков, скорость растёт к зрителю
   vec2 nap=F1.rg*2.-1.;float sk=mix(36.,13.+40.*d,more)*mix(1.,.1,F2.r);
@@ -93,7 +93,7 @@ void main(){
   c=mix(c,tc,a*tm*.10*al);
   // радуга разгорается своими же красками
   float rd=F1.b*a*(.55+.45*sin(t*.36-.6));vec3 rs=textureLod(kart,p/R,mip-2.).rgb;
-  c+=rd*((rs-L(rs))*mix(.45,1.15,smoothstep(150.,360.,p.y)*(1.-.6*smoothstep(430.,560.,p.y)))+.03);
+  c+=rd*((rs-L(rs))*mix(.45,1.15,smoothstep(150.,360.,p.y)*(1.-.85*smoothstep(400.,540.,p.y)))+.03);
   // порывы света
   c*=1.+a*mix(.10,.05,more)*(fb(p*.0038-vec2(t*.15,0.))-.47)*2.;
   // подпись художника стоит на месте, как краска на холсте
@@ -191,7 +191,7 @@ function risuj() {
 function kadr(n) {
   raf = 0; const shag = Math.min(.25, Math.max(0, (n - posl) / 1000)), dt = Math.min(.05, shag); posl = Math.max(n, posl);
   // слабая видеокарта: холст сам становится мельче, движение остаётся ровным
-  if (a > .1) { sred += (shag - sred) * .06; if (sred > .042 && mash > .63) { mash *= .8; sred = .016; razmer(); } }
+  if (a > .1) { sred += (Math.min(shag, .08) - sred) * .03; if (sred > .042 && mash > .63) { mash *= .8; sred = .016; razmer(); } }
   a += (cel - a) * (1 - Math.exp(-shag / (cel > a ? .9 : .75)));
   if (Math.abs(cel - a) < .004) a = cel;
   a = Math.max(0, a); t += dt * Math.sqrt(a);
