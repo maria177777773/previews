@@ -245,7 +245,7 @@ function video(el,krug){
 }
 async function pokazRolik(){
   var v=video(scena,false);v.setAttribute('aria-label','Ролик: бот готовит договор и счёт');scena.appendChild(v);idetRolik=v;
-  await new Promise(function(r){v.onended=r;v.onerror=r;anim(v,[{opacity:0,transform:'scale(1.080)'},{opacity:1,transform:'none'}],{duration:600});if(idet())v.play().catch(function(){});ochered.push({t:chas+30000,r:r})});
+  await new Promise(function(r){v.onended=r;v.onerror=r;anim(v,[{transform:'scale(1.080)'},{transform:'none'}],{duration:500});if(idet())v.play().catch(function(){});ochered.push({t:chas+30000,r:r})});
   if(idetRolik===v)idetRolik=null;v.remove();
 }
 (function(){
@@ -271,24 +271,27 @@ function podgotov(n){
   lenta.innerHTML='';dok.innerHTML='';salut.innerHTML='';emo.innerHTML='';pole.textContent='';otpr.classList.remove('bt-nazh');qq('.bt-klr .bt-nazh').forEach(function(e){e.classList.remove('bt-nazh')});
   q('.bt-shap b').textContent=s.z;q('.bt-shap strong').textContent=s.bot;
   if(k!='dogovor'&&k!='smeta')vyjti(s.e[0]);
+  if(s.s[0].b)dobav('bt-m',s.s[0].b,1);/* первое сообщение сразу: экран телефона не бывает пустым */
   return s;
 }
+var ROL=14400;
 async function pusk(n){
-  var s=podgotov(n),k=PORYADOK[n],rol=k=='dogovor'&&adres(scena,'v'),dl=s.s.map(dlit),dd=DOK[k].length*LIST;
-  vsego=dl.reduce(function(a,b){return a+b},0)+400+dd+(rol?18300:0);
+  var s=podgotov(n),k=PORYADOK[n],rol=k=='dogovor'&&adres(scena,'v'),dl=s.s.map(function(x,i){return !i&&x.b?chitat(x.b):dlit(x)}),dd=DOK[k].length*LIST;
+  vsego=dl.reduce(function(a,b){return a+b},0)+400+dd+(rol?ROL:0);
   function et(ot,d){etap={ot:ot,do_:d,t0:chas}}
-  if(!tiho)anim(q('.bt-pro.bt-on'),[{opacity:0,transform:'translateY(50px)'},{opacity:1,transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
-  et(0,400);hod();await zhdat(400);
-  var ot=400;
-  for(var i=0;i<s.s.length;i++){et(ot,dl[i]);await shag(s.s[i]);ot+=dl[i]}
+  if(!tiho)anim(q('.bt-pro.bt-on'),[{transform:'translateY(50px)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
+  var ot=0;
+  if(rol){et(0,ROL);hod();await pokazRolik();if(tek!=n)return;ot=ROL}
+  et(ot,400);hod();await zhdat(400);ot+=400;
+  for(var i=0;i<s.s.length;i++){et(ot,dl[i]);await(!i&&s.s[0].b?zhdat(dl[0]):shag(s.s[i]));ot+=dl[i]}
   et(ot,dd);await raskryt(k);ot+=dd;
-  if(rol){et(ot,18300);await pokazRolik();if(tek!=n)return}
   pusk((n+1)%PORYADOK.length);
 }
 /* без движения: сразу итог */
 function itog(n){
   var s=podgotov(n),k=PORYADOK[n];
-  s.s.forEach(function(x){
+  s.s.forEach(function(x,i){
+    if(!i&&x.b)return;
     if(x.j||x.t)dobav('bt-m bt-ya',x.j||x.t,1);else if(x.jf)dobav('bt-m bt-ya bt-fl',fajl(x.jf),1);else if(x.b)dobav('bt-m',x.b,1);else if(x.g){var o=spisok(x.g,1);x.g.forEach(function(_,i){o.otm(i)});o.nalog()}
     else if(x.k){var d=knopki({k:x.k,w:x.w,bystro:1});[].concat(x.n).forEach(function(i){d.children[i].classList.add('bt-nazh')})}
     else if(x.f)x.f.forEach(function(f){dobav('bt-m bt-fl',fajl(f),1)});

@@ -7,7 +7,7 @@
 .che-shapka{display:grid;grid-template-columns:1fr minmax(320px,470px);gap:24px 56px;align-items:end;padding:0 var(--che-kraj)}
 .che-zag{font-size:clamp(42px,5.2vw,96px);line-height:.96;font-weight:600;letter-spacing:-.045em;text-wrap:balance}
 .che-opis{font-size:18px;line-height:1.5}
-.che .che-otkr{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;padding:0 24px;border-radius:12px;background:#fff;color:#17104f;font-size:16px;line-height:1.2;font-weight:560;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.che .che-otkr{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:14px;padding:0 24px;border-radius:999px;background:#fff;color:#17104f;font-size:16px;line-height:1.2;font-weight:560;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
 
 /* сцена */
 .che-scena{position:relative;height:calc(var(--che-h) + 28px);margin:32px 0 30px;perspective:2400px;perspective-origin:50% 42%;

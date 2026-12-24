@@ -97,7 +97,7 @@ function gotov(povtor){if(pech!==null||tiho.matches||shag||prav!=null||!repl[0]|
 function dopechatat(){if(!pech)return;const p=pech;pech=false;clearTimeout(p.id);if(repl[0])repl[0].textContent=p.t;S.classList.remove('dlg-zhdet');log.removeAttribute('aria-live');
   kuski().forEach(x=>x.getAnimations().forEach(a=>a.finish()));}
 function karty(){pech.karty=false;S.classList.remove('dlg-zhdet');
-  kuski().forEach((x,i)=>dvig(x,[{opacity:0,transform:`translateY(56px) scale(.6) rotate(${i%2?7:-7}deg)`},{opacity:1,offset:.45},{opacity:1,transform:'none'}],{duration:640,delay:i*150,easing:'cubic-bezier(.3,1.65,.5,1)',fill:'backwards'}));}
+  kuski().forEach((x,i)=>dvig(x,[{transform:'none'},{transform:`translateY(-16px) scale(1.05) rotate(${i%2?3:-3}deg)`,offset:.4},{transform:'none'}],{duration:560,delay:i*150,easing:'cubic-bezier(.3,1.65,.5,1)',fill:'backwards'}));}
 function pechatat(){const p=pech;if(!p)return;p.n++;p.a.textContent=p.t.slice(0,p.n);p.b.textContent=p.t.slice(p.n);
   const c=p.t[p.n-1],tochka=/[.!?]/.test(c);if(p.karty&&tochka)karty();
   if(p.n<p.t.length)p.id=setTimeout(pechatat,tochka?430:c===','?210:(c===' '?45:26)+Math.random()*44);

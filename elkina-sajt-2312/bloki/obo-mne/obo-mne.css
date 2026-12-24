@@ -39,7 +39,7 @@
   .om-stol-prof .om-shapka{position:absolute;left:0;top:0;width:56cqw}
   .om-stol-vne .om-shapka{position:absolute;left:0;top:0}
   .om-stol-prof .om-pole{height:137.5cqw}
-  .om-stol-vne .om-pole{height:50cqw}
+  .om-stol-vne .om-pole{height:46.5cqw}
   .om-sn{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw)}
   .om figcaption{font-size:max(16px,1.32cqw)}
 }
