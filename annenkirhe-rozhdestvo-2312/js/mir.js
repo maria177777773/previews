@@ -55,7 +55,7 @@ void main(){vec3 N=normalize(vN);if(!gl_FrontFacing)N=-N;vec3 V=normalize(camera
  #ifdef UL
  #ifdef CER
  {float nv=max(.22,abs(dot(N,V)));vec3 G=vP-V*5./nv;float pt=shum(vec2(G.x*.32+3.,G.y*.4))*.65+shum(vec2(G.x*.9,G.y*.7+5.))*.35;
-  float sten=shum(vP.xy*vec2(5.,3.))*.12;c*=mix(vec3(.62,.5,.4),vec3(1.12,1.1,1.05),smoothstep(.2,.78,pt))*(.9+sten)*mix(1.12,.78,smoothstep(1.2,5.2,vP.y));}
+  float sten=shum(vP.xy*vec2(5.,3.))*.12;c*=mix(vec3(.40,.27,.17),vec3(1.38,1.3,1.16),smoothstep(.25,.72,pt))*(.9+sten)*mix(.62,1.12,smoothstep(1.,4.6,vP.y));}
  #else
  if(abs(N.y)<.5){float bok=step(.5,abs(N.x)),nv=max(.22,abs(dot(N,V)));vec3 G=vP-V*2.4/nv,Z=vP-V*.16/nv;
   float ax=mix(vP.x,vP.z,bok),gx=mix(G.x,G.z,bok),zx=mix(Z.x,Z.z,bok);vec2 kv=vec2(gx/2.3,G.y/3.1),ki=floor(kv),kf=fract(kv)-vec2(.5,.62);float r=h2(ki+7.);
