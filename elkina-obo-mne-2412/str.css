@@ -84,3 +84,13 @@ a{color:inherit;text-underline-offset:4px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* подзаголовок не заезжает под снимки третьей колонки */
 @media (min-width:1200px){.om .om-stol-prof .om-shapka{width:47cqw}}
+
+/* зазор между кнопками и воздух перед фотографиями */
+.ge-knopki{gap:18px}
+@media (max-width:1199px){.om{padding-top:110px}}
+/* заголовок над россыпью в одну строку с подписью, низ колонок ровный */
+@media (min-width:1200px){
+  .om .om-stol-prof .om-shapka{position:static;width:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:3cqw}
+  .om .om-stol-prof .om-sovet{max-width:22em;margin:0!important}
+  .om .om-stol-vne .om-pole{height:48.5cqw}
+}

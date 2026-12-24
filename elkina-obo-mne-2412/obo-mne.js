@@ -203,7 +203,7 @@ if (!tiho.matches) {
 const rolik = (img, roditel) => {
   const v = document.createElement('video');
   v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-  v.src = img.getAttribute('src').replace('-m.webp', '.mp4'); roditel.append(v); return v;
+  v.src = img.dataset.b.replace('-b.webp', '.mp4'); roditel.append(v); return v;
 };
 const igrat = v => v.play().catch(() => {});
 const vs = vse.find(s => s.img.hasAttribute('data-video'));
@@ -220,12 +220,12 @@ const tekst = okno.querySelector('.om-tekst'), schet = okno.querySelector('.om-s
 let tek = 0, bol = null, zakr = false;
 const bolshoj = n => {
   const s = vse[n], d = document.createElement('div'), v = document.createElement('div');
-  const src = s.img.getAttribute('src'), i = new Image();
-  d.className = 'om-bol'; v.style.backgroundImage = `url("${s.img.currentSrc || s.img.src}")`; i.alt = s.pod; i.draggable = false; i.src = src.replace('-m.', '-b.');
+  const i = new Image();
+  d.className = 'om-bol'; v.style.backgroundImage = `url("${s.img.currentSrc || s.img.src}")`; i.alt = s.pod; i.draggable = false; i.src = s.img.dataset.b;
   v.append(i); d.append(v);
   if (s === vs) { const r = rolik(s.img, v); if (tiho.matches) { r.controls = true; r.style.pointerEvents = 'auto'; } else igrat(r); }
   const o = s.kn.querySelector('svg'); if (o) { v.append(o.cloneNode(true)); if (!tiho.matches) d.classList.add('om-nadel'); }
-  d.dataset.ar = s.img.width / s.img.height; return d;
+  d.dataset.ar = s.img.dataset.ar; return d;
 };
 const razmer = d => {
   const W = krupno.clientWidth - 24, H = krupno.clientHeight - 24, a = +d.dataset.ar, w = Math.min(W, H * a, 960);
@@ -244,7 +244,7 @@ const otkryt = n => {
 const dalshe = (sh, ot = 0) => {
   const star = bol; tek = (tek + sh + vse.length) % vse.length;
   podpis(tek); bol = bolshoj(tek); krupno.prepend(bol); razmer(bol);
-  [1, -1].forEach(k => { new Image().src = vse[(tek + k + vse.length) % vse.length].img.src.replace('-m.', '-b.'); });
+  [1, -1].forEach(k => { new Image().src = vse[(tek + k + vse.length) % vse.length].img.dataset.b; });
   if (tiho.matches) { star.remove(); return; }
   star.animate([{ transform: `translateX(${ot}px) rotate(${ot * .03}deg)`, opacity: 1 }, { transform: `translate(${-sh * Math.max(420, innerWidth * .6)}px,60px) rotate(${-sh * 22}deg)`, opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.4,.2,.7,1)', fill: 'forwards' }).finished.catch(() => {}).then(() => star.remove());
   bol.animate([{ transform: `rotate(${sh * 6}deg) scale(.86)`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.9,.3,1.15)' });
