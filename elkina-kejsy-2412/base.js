@@ -29,6 +29,7 @@ var pr=$('[data-par]'),cv=$('.cov');if(pr&&!rm&&matchMedia('(hover:hover)').matc
 $$('.film').forEach(function(f){$('button',f).onclick=function(){var v=el('video');v.controls=true;v.playsInline=true;v.preload='none';v.src=tel.matches&&f.dataset.m||f.dataset.v;v.setAttribute('aria-label',f.dataset.t);f.classList.add('on');f.appendChild(v);v.focus();var p=v.play();if(p)p.catch(function(){})}});
 /* живой продукт */
 $$('.live').forEach(function(f){var r=$('.ramka',f),p=$('.pusk',f);p.onclick=function(){var i=el('iframe');i.src=f.dataset.u;i.title=f.dataset.t;i.allow='autoplay; microphone';r.appendChild(i);p.hidden=true;p.style.display='none';f.classList.add('on')};
+r.addEventListener('click',function(){if(!f.classList.contains('on'))p.click()});
 $('.sv',f).onclick=function(){var i=$('iframe',r);if(i)i.remove();p.style.display='';p.hidden=false;f.classList.remove('on');p.focus()}});
 /* диалог с ботом */
 var rub=function(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0₽'};
@@ -50,7 +51,7 @@ ok.disabled=!tm||zan[di].indexOf(tm)>-1;ras.textContent='';var l=zan[di].map(fun
 D0.forEach(function(b,i){b.onclick=function(){di=i;tm='';ris()}});C0.forEach(function(b){b.onclick=function(){tm=b.textContent;ris()}});
 ok.onclick=function(){mine=[di,tm];sy.textContent='Готово: '+day+' в '+tm+'. Встреча уже в расписании рекрутера.';tm='';ris()};ris()});
 /* команда */
-$$('.team').forEach(function(c){var ru=$$('.rol',c),go=$('.sbor',c),l=$('.lyu',c),so=$('.sob',c),im={'хостес':['Лиза','Вика','Соня','Рита'],'официант':['Денис','Кирилл','Артём','Тимур'],'промоутер':['Ира','Майя','Ася','Олег'],'Дед Мороз':['Глеб','Фёдор','Борис','Семён']},run=0;
+$$('.team').forEach(function(c){var ru=$$('.rol',c),go=$('.sbor',c),l=$('.lyu',c),so=$('.sob',c),im={'хостес':['Соня','Рита','Алина','Настя'],'официант':['Денис','Кирилл','Артём','Тимур'],'промоутер':['Лиза','Майя','Ася','Олег'],'Дед Мороз':['Глеб','Фёдор','Борис','Семён']},run=0;
 ru.forEach(function(r){var o=$('output',r),b=$$('button',r);b[0].onclick=function(){o.value=Math.max(0,+o.value-1)};b[1].onclick=function(){o.value=Math.min(3,+o.value+1)}});
 go.onclick=function(){var m=++run,q=[];l.textContent='';ru.forEach(function(r){for(var i=0;i<+$('output',r).value;i++)q.push([im[r.dataset.r][i],r.dataset.r])});
 if(!q.length){so.textContent='Добавьте хотя бы одного человека';return}so.textContent='Бот пишет людям...';delete c.dataset.gotov;
@@ -60,7 +61,7 @@ setTimeout(function(){if(m!=run)return;var e=li[z];e.className='da';$('span',e).
 /* тигр */
 $$('.tig').forEach(function(c){var b=$$('.fr .btn[data-p]',c),r=$('.sht p',c);function sch(kto){var p=0,k=0;b.forEach(function(x){if(x.classList.contains('on')){p+=+x.dataset.p;k+=+x.dataset.k}});
 $('b[data-b]',c).textContent=String(Math.round(p*10)/10).replace('.',',')+' г';$('b[data-k]',c).textContent=Math.round(k)+' ккал';$('.shk.b',c).style.setProperty('--p',Math.min(100,p)+'%');$('.shk.k',c).style.setProperty('--p',Math.min(100,k/20)+'%');
-r.textContent=!k?'Пустая тарелка? Смешно. Положи что-нибудь.':kto&&kto.dataset.sh&&p<25?kto.dataset.sh:p<16?'И это всё? Я тигр, а не хомяк.':p<45?'Нормально. Тигр сыт, тигр не рычит.':p<90?'Вот это тарелка. Даже придраться не к чему, а я старался.':'День закрыт. Тигр сыт, тигр спокоен, тигр спит.'}
+r.textContent=!k?'Пустая тарелка? Смешно. Положи что-нибудь.':kto&&kto.dataset.sh&&p<25?kto.dataset.sh:p<16?'И это всё? Я тигр, а не хомяк.':p<45?'Уже еда. Но до нормы ещё охотиться и охотиться.':p<90?'Вот это тарелка. Ещё немного, и норма твоя.':'День закрыт. Тигр сыт, тигр спокоен, тигр спит.'}
 b.forEach(function(x){x.setAttribute('aria-pressed',false);x.onclick=function(){x.classList.toggle('on');x.setAttribute('aria-pressed',x.classList.contains('on'));sch(x)}});$('.nz',c).onclick=function(){b.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed',false)});sch()};sch()});
 /* повтори цифры */
 $$('.dig').forEach(function(c){var e=$('.ek',c),kl=$$('.kl button',c),go=$('.nach',c),q=[],o=[],len=4,m=0;
