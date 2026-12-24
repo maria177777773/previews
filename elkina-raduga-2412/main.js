@@ -41,7 +41,7 @@ ${OBSHEE}
 float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*1.7+p.y);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){float s=0.,k=.5;for(int i=0;i<4;i++){s+=k*ns(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;k*=.5;}return s;}
-vec3 P0(vec2 p){return texture(podl,p/R).rgb;}
+vec3 P0(vec2 p){return texture(podl,p/R,-.6).rgb;}
 float L(vec3 c){return dot(c,vec3(.3,.59,.11));}
 vec2 nazad(vec2 p,vec2 c,vec4 q){vec2 d=p-c-q.xy;float s=sin(-q.z),k=cos(q.z);return c+mat2(k,s,-s,k)*d;}
 void main(){
@@ -52,9 +52,13 @@ void main(){
   vec3 v=volna(p,t);
   // вода и небо стоят на одной волне: выше горизонта она плавно сходит на нет
   vec2 D=vec2(v.y,v.x)*smoothstep(w-230.,w+60.,p.y)*zhiv*(.82+.36*g)*a;
+  // облака клубятся крупно: само небо переливается вслед ветру, у краёв холста и у моря сходит на нет
+  float kraj=smoothstep(0.,110.,p.x)*smoothstep(0.,110.,R.x-p.x)*smoothstep(0.,90.,p.y);
+  vec2 ob=vec2(ns(p*.0075-vec2(t*.23,t*.03)),ns(p*.0075+vec2(5.3-t*.23,9.1+t*.04)))-.5;
+  D+=ob*vec2(78.,54.)*a*kraj*(1.-more)*mix(1.,.12,F2.r);
   vec2 q=p-D;
   // одно течение: направление берётся из самих мазков, скорость растёт к зрителю
-  vec2 nap=F1.rg*2.-1.;float sk=mix(17.,13.+40.*d,more)*mix(1.,.1,F2.r);
+  vec2 nap=F1.rg*2.-1.;float sk=mix(36.,13.+40.*d,more)*mix(1.,.1,F2.r);
   nap=mix(normalize(vec2(1.,-.12)),nap,.35+.65*more);
   float ph=t/7.5+1.6*ns(p/210.)+.7*ns(p/90.+9.);
   float f1=fract(ph),f2=fract(ph+.5),k=abs(2.*f1-1.);k=k*k*(3.-2.*k);
@@ -73,25 +77,25 @@ void main(){
   float plesk=a*smoothstep(.34,.78,ns(vec2(p.x/34.-t*.9,p.y/26.+t*.35))+.24*sin(p.x/70.-t*1.25));
   as*=1.-plesk*.85*texture(pole,vec2(ks.x/R.x,.5+.5*ks.y/R.y)).g;
   float sm=1.-plesk*.9*texture(pole,vec2(ls.x/R.x,.5+.5*ls.y/R.y)).g;al*=sm;kr*=sm;
-  c=mix(c,texture(kart,ks/R).rgb,as);
+  c=mix(c,texture(kart,ks/R,-.6).rgb,as);
   vec2 cc=vec2(203.,265.),cs=p-cc-a*vec2(15.*sin(t*.42),8.*sin(t*.63+1.)-3.);
   float ug=a*.16*sin(t*.42+1.3);cs=mat2(cos(ug),-sin(ug),sin(ug),cos(ug))*cs;cs.y-=a*abs(cs.x)*.22*sin(t*3.1)*smoothstep(-.3,.6,sin(t*.5));cs+=cc;
-  c=mix(c,texture(kart,cs/R).rgb,texture(mask,cs/R).b);
+  c=mix(c,texture(kart,cs/R,-.6).rgb,texture(mask,cs/R).b);
   // туман и водяная пыль: цвет берётся из самой картины
   float z=1./(d+.45);
-  float tm=fb(vec2(p.x*.0052*mix(1.,z*.8,more)-t*.085,p.y*.0085-t*.012)+.7*fb(p*.006+vec2(-t*.05,t*.03)));
+  float tm=fb(vec2(p.x*.0052*mix(1.,z*.8,more)-t*.15,p.y*.0085-t*.016)+.7*fb(p*.006+vec2(-t*.05,t*.03)));
   float gde=smoothstep(0.,w-60.,p.y)*(1.-.72*smoothstep(w+20.,w+230.,p.y));
-  tm=smoothstep(.42,.86,tm)*(.35+.65*gde)*(.55+.6*g);
+  tm=smoothstep(.40,.84,tm)*(.55+.45*gde)*(.55+.6*g);
   vec3 tc=textureLod(kart,p/R,mip+.6).rgb;tc=mix(tc,vec3(L(tc)),.12)*1.05+.045;
-  c=mix(c,tc,a*tm*.72*(1.-.45*al));
+  c=mix(c,tc,a*tm*.80*(1.-.45*al));
   // у кромки переносится только разница с подложкой, вода вокруг тел не тащится следом
-  vec3 tl=texture(kart,ls/R).rgb;vec3 cv=c+min(tl-P0(ls),0.)*kr;c=mix(cv,mix(min(tl,cv+.015),tl,smoothstep(.955,.995,lm)),al);
+  vec3 tl=texture(kart,ls/R,-.6).rgb;vec3 cv=c+min(tl-P0(ls),0.)*kr;c=mix(cv,mix(min(tl,cv+.015),tl,smoothstep(.955,.995,lm)),al);
   c=mix(c,tc,a*tm*.10*al);
   // радуга разгорается своими же красками
   float rd=F1.b*a*(.55+.45*sin(t*.36-.6));vec3 rs=textureLod(kart,p/R,mip-2.).rgb;
-  c+=rd*((rs-L(rs))*mix(.45,1.4,smoothstep(150.,360.,p.y))+.03);
+  c+=rd*((rs-L(rs))*mix(.45,1.15,smoothstep(150.,360.,p.y)*(1.-.6*smoothstep(430.,560.,p.y)))+.03);
   // порывы света
-  c*=1.+a*.05*(fb(p*.0035-vec2(t*.11,0.))-.47)*2.;
+  c*=1.+a*mix(.10,.05,more)*(fb(p*.0038-vec2(t*.15,0.))-.47)*2.;
   // подпись художника стоит на месте, как краска на холсте
   float pd=smoothstep(.955,.97,u.x)*smoothstep(.94,.962,u.y);
   if(pd>0.)c*=1.-a*pd*clamp((L(textureLod(kart,u,mip-1.).rgb)-L(texture(kart,u).rgb)-.03)*3.6,0.,.8);
@@ -165,8 +169,9 @@ function stroim() {
   gl.uniform1f(U.mip, Math.log2(im[0].width / 1000 * 32)); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   razmer();
 }
+let mash = 1; // доля полного размера холста
 function razmer() {
-  const b = pol.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), w = Math.round(Math.min(b.width * k, uzko.matches ? 1100 : 1700)), h = Math.round(w * b.height / b.width);
+  const b = pol.getBoundingClientRect(), k = Math.max(1, Math.min(Math.max(devicePixelRatio || 1, 1.6), 2) * mash), w = Math.round(Math.min(b.width * k, uzko.matches ? 1100 : 1700)), h = Math.round(w * b.height / b.width);
   if (gl && w && (holst.width !== w || holst.height !== h)) { holst.width = w; holst.height = h; gl.viewport(0, 0, w, h); if (gotovo && a > .001) risuj(); }
 }
 const kren = (x, y, r, t) => Math.atan2(volna(x + r, y, t) - volna(x - r, y, t), 2 * r);
@@ -174,7 +179,7 @@ function telo(x, y, r, t, k, m) { // тело на волне: высота и �
   const s = (.82 + .36 * poryv(t)) * a;
   return [2.2 * k * Math.sin(t * .92 + x) * s * .5, volna(x, y, t) * k * s, kren(x, y, r, t) * m * s, 0];
 }
-let a = 0, t = 3, cel = 0, posl = 0, raf = 0, ruka = false;
+let a = 0, t = 3, cel = 0, posl = 0, raf = 0, ruka = false, sred = .016;
 function risuj() {
   const g = poryv(t), L = telo(432, 640, 130, t, 1, 1.05), K = telo(655, 500, 95, t, 1.25, 1.5);
   gl.disable(gl.BLEND); gl.bindVertexArray(vao); gl.useProgram(pr);
@@ -184,8 +189,10 @@ function risuj() {
   holst.style.opacity = Math.min(1, a / .06);
 }
 function kadr(n) {
-  raf = 0; const dt = Math.min(.05, Math.max(0, (n - posl) / 1000)); posl = Math.max(n, posl);
-  a += (cel - a) * (1 - Math.exp(-dt / (cel > a ? .9 : .75)));
+  raf = 0; const shag = Math.min(.25, Math.max(0, (n - posl) / 1000)), dt = Math.min(.05, shag); posl = Math.max(n, posl);
+  // слабая видеокарта: холст сам становится мельче, движение остаётся ровным
+  if (a > .1) { sred += (shag - sred) * .06; if (sred > .042 && mash > .63) { mash *= .8; sred = .016; razmer(); } }
+  a += (cel - a) * (1 - Math.exp(-shag / (cel > a ? .9 : .75)));
   if (Math.abs(cel - a) < .004) a = cel;
   a = Math.max(0, a); t += dt * Math.sqrt(a);
   risuj(); zvukKadr();
@@ -256,7 +263,7 @@ pol.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') 
 
 /* ---------- когда оживает ---------- */
 let nad = false, fokus = false, vidna = false;
-function reshit() { cel = !tiho.matches && (nad || fokus || (!mysh.matches && vidna)) ? 1 : 0; if (cel) { zagruzka(); poprobovat(); } if (bezGL) zvukKadr(); pusk(); }
+function reshit() { cel = !tiho.matches && (nad || fokus || (!mysh.matches && vidna)) ? 1 : 0; if (tiho.matches && !zvali && (nad || fokus || (!mysh.matches && vidna))) { zvali = true; skazat(mysh.matches ? 'Щёлкните, и море зазвучит' : 'Коснитесь, и море зазвучит', 4500); } if (cel) { zagruzka(); poprobovat(); } if (bezGL) zvukKadr(); pusk(); }
 pol.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { nad = true; reshit(); } });
 pol.addEventListener('pointerleave', () => { nad = false; reshit(); });
 pol.addEventListener('focus', () => { fokus = pol.matches(':focus-visible'); reshit(); });
