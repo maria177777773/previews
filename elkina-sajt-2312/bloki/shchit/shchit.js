@@ -20,7 +20,7 @@ let tek = 0, cel = 0, napr = -1, osn = 0; // что на щите, куда ед
 let g = 0, ot = 0, W = 1;                 // ход волны 0..1, планка, от которой она идёт
 let anim = null, tyan = null, rano = null, id = 0, pt = 0, vid = false, gotov = false, pokazan = false, ozhid = null;
 
-const url = n => `url("${BAZA}${uzkQ.matches ? 'uzk' : 'shir'}-${IMENA[krug(n)]}.webp?v=2")`;
+const url = n => `url("${BAZA}${uzkQ.matches ? 'uzk' : 'shir'}-${IMENA[krug(n)]}.webp?v=3")`;
 const gran = s => (((-osn + s) % 3) + 3) % 3; // s: 0 перед, 1 справа, 2 слева
 const nakleit = (s, n) => { const u = url(n), f = gran(s); if (pl[0] && pl[0].u[f] === u) return; for (const p of pl) { p.f[f].style.backgroundImage = u; p.u[f] = u; } };
 const sosedi = () => { nakleit(0, tek); nakleit(1, tek + 1); nakleit(2, tek - 1); };
