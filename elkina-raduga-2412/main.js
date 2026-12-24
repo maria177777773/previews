@@ -284,3 +284,5 @@ window.__raduga = {
   get a() { return a; }, get t() { return t; }, get gotovo() { return gotovo; }, get zvuk() { return { sost: ac && ac.state, vkl, grom: obsh && obsh.gain.value, skrip: nk }; }
 };
 })();
+// подвал встаёт по левому краю рамы
+(()=>{const k=document.getElementById('kartina'),f=document.querySelector('.istochniki'),v=()=>f.style.setProperty('--lev',Math.round(k.getBoundingClientRect().left+k.offsetWidth*.015)+'px');new ResizeObserver(v).observe(document.body);v();document.fonts?.ready.then(v)})();
