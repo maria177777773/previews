@@ -52,33 +52,18 @@ var Mockup = (function (window) {
     { id: 'g-flame',  g: 'grad', name: 'Пламя',    grad: ['#f0c330', '#ff6a00', '#c8292f'] },
     { id: 'g-pastel', g: 'grad', name: 'Пастель',  grad: ['#b7a3e8', '#e8b4b8', '#ffd3a5'] },
     { id: 'g-rainbow',g: 'grad', name: 'Радуга',   grad: ['#ff2d95', '#ff6a00', '#f0c330', '#c6f400', '#1aa3b8', '#6c2bd9'] },
-    { id: 'p-pink',      g: 'pat', name: 'Розовая полоска',   pat: 'stripes', a: '#f0eee9', b: '#f4a7c0', p: 34 },
-    { id: 'p-pyjama',    g: 'pat', name: 'Пижамная полоска',  pat: 'stripes', a: '#f0eee9', b: '#7393dc', p: 28, k: 0.36 },
-    { id: 'p-cabana',    g: 'pat', name: 'Маркиза',           pat: 'stripes', a: '#f0eee9', b: '#e8288a', p: 64 },
-    { id: 'p-tonal',     g: 'pat', name: 'Полоска тон в тон', pat: 'stripes', a: '#cfae98', b: '#a47864', p: 40 },
-    { id: 'p-ombre',     g: 'pat', name: 'Омбре',             pat: 'bands', bands: [['#fde2e4', 9], ['#f8b4c4', 9], ['#f07fa0', 9], ['#e2456f', 9], ['#f07fa0', 9], ['#f8b4c4', 9]] },
-    { id: 'p-ticking',   g: 'pat', name: 'Тикинг',            pat: 'bands', bands: [['#f0eee9', 15], ['#2f3f73', 3], ['#f0eee9', 3], ['#2f3f73', 3]] },
-    { id: 'p-mixed',     g: 'pat', name: 'Тонкая и толстая',  pat: 'bands', bands: [['#f0eee9', 10], ['#b3152a', 14], ['#f0eee9', 6], ['#b3152a', 3]] },
-    { id: 'p-wave',      g: 'pat', name: 'Волна',             pat: 'wave', a: '#f0eee9', b: '#c8553d' },
-    { id: 'p-zebra',     g: 'pat', name: 'Зебра',             pat: 'zebra', a: '#f0eee9', b: '#1c1c1c' },
-    { id: 'p-cherry',    g: 'pat', name: 'Вишнёвый горох',    pat: 'dots', a: '#f0eee9', b: '#b3152a', p: 34 },
-    { id: 'p-rose',      g: 'pat', name: 'Крупный горох',     pat: 'dots', a: '#2b1a20', b: '#f4a7c0', p: 52, r: 0.25 },
-    { id: 'p-mint',      g: 'pat', name: 'Мятный мини-горох', pat: 'dots', a: '#79d1a9', b: '#ffffff', p: 20, r: 0.2 },
-    { id: 'p-vichy-pink',g: 'pat', name: 'Розовая виши',      pat: 'gingham', a: '#f0eee9', b: '#f4a7c0', p: 60 },
-    { id: 'p-vichy-butter', g: 'pat', name: 'Масляная виши',  pat: 'gingham', a: '#f0eee9', b: '#efcf5c', p: 60 },
-    { id: 'p-wavychess', g: 'pat', name: 'Волнистая шахматка', pat: 'wavychess', a: '#f0eee9', b: '#a47864' },
-    { id: 'p-cow',       g: 'pat', name: 'Коровий принт',     pat: 'cow', a: '#f0eee9', b: '#1c1c1c' },
-    { id: 'p-daisy',     g: 'pat', name: 'Ромашки',           pat: 'daisy', a: '#f4a7c0', b: '#ffffff', c: '#efcf5c' },
-    { id: 'p-clover',    g: 'pat', name: 'Клевер',            pat: 'clover', a: '#f0eee9', b: '#4c9a5f' },
-    { id: 'ny-snow-red', g: 'pat', name: 'Снежинки на красном',   pat: 'snow', a: '#e4122f', b: '#ffffff', t: 2.4, R: 19 },
-    { id: 'ny-snow-green', g: 'pat', name: 'Снежинки на зелёном', pat: 'snow', a: '#0e9f4e', b: '#ffffff', t: 2.4, R: 19 },
-    { id: 'ny-santa',    g: 'pat', name: 'Дед Мороз на тёмно-зелёном', pat: 'santa', a: '#0b7a3e', b: '#ffffff' },
-    { id: 'ny-santa-green', g: 'pat', name: 'Дед Мороз на зелёном', pat: 'santa', a: '#12b04f', b: '#ffffff' },
-    { id: 'ny-trees-red',g: 'pat', name: 'Ёлочки на красном',     pat: 'trees', a: '#e4122f', b: '#1fb85a', c: '#ffd23f' },
-    { id: 'ny-trees-green', g: 'pat', name: 'Ёлочки на зелёном',  pat: 'trees', a: '#0e9f4e', b: '#ffffff', c: '#e4122f' },
-    { id: 'ny-deer-red', g: 'pat', name: 'Олени на красном',      pat: 'deer', a: '#e4122f', b: '#ffffff', c: '#1c1c1c' },
-    { id: 'ny-deer-green', g: 'pat', name: 'Олени на зелёном',    pat: 'deer', a: '#0b7a3e', b: '#ffffff', c: '#e4122f' },
-    { id: 'ny-snowman',  g: 'pat', name: 'Снеговики на зелёном',  pat: 'snowman', a: '#0e9f4e', b: '#ffffff', c: '#ff7a00' }
+    { id: 'u-telefon', g: 'pat', name: 'Алло, это успех', pat: 'foto', a: '#c8325a', b: '#e0a040', w: 706 },
+    { id: 'u-pomada', g: 'pat', name: 'Помада войны', pat: 'foto', a: '#d0305c', b: '#e08a50', w: 706 },
+    { id: 'u-zonty', g: 'pat', name: 'Дождь по расписанию', pat: 'foto', a: '#0f3a24', b: '#1d2914', w: 353 },
+    { id: 'u-buldog', g: 'pat', name: 'Сэр Гав', pat: 'foto', a: '#e0a010', b: '#bd8c2b', w: 706 },
+    { id: 'u-karty', g: 'pat', name: 'Туз в подкладке', pat: 'foto', a: '#69204e', b: '#69304e', w: 353 },
+    { id: 'u-glenchek', g: 'pat', name: 'Ваше высочество', pat: 'foto', a: '#7e7785', b: '#7e7785', w: 353 },
+    { id: 'u-yolochka', g: 'pat', name: 'Профессор в загуле', pat: 'foto', a: '#b78364', b: '#b78364', w: 353 },
+    { id: 'u-tartan', g: 'pat', name: 'Без килта', pat: 'foto', a: '#8a2434', b: '#712e39', w: 353 },
+    { id: 'u-kruassan', g: 'pat', name: 'Круассан по любви', pat: 'foto', a: '#c8141c', b: '#d22727', w: 706 },
+    { id: 'u-beret', g: 'pat', name: 'Берет и не отдаёт', pat: 'foto', a: '#ea578f', b: '#ea578f', w: 706 },
+    { id: 'u-bashnya', g: 'pat', name: 'Башню снесло', pat: 'foto', a: '#2a2aa8', b: '#332e9d', w: 706 },
+    { id: 'u-lapka', g: 'pat', name: 'Лапки прочь', pat: 'foto', a: '#d6507a', b: '#d6507a', w: 353 }
   ];
   var SIZE = 800;
   function hexToRgb(h) {
@@ -241,10 +226,19 @@ var Mockup = (function (window) {
     }
   };
   var tileCache = {};
+  function plitka(c, k) {
+    var S = Math.max(2, Math.round(c.w * k)), cv = document.createElement('canvas'), g, d, s = [0, 0, 0], i;
+    cv.width = cv.height = S; g = cv.getContext('2d', { willReadFrequently: true });
+    g.imageSmoothingQuality = 'high'; g.drawImage(c.img, 0, 0, S, S); d = g.getImageData(0, 0, S, S).data;
+    for (i = 0; i < d.length; i += 4) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; }
+    cv.avg = s.map(function (v) { return v / (S * S); });
+    return cv;
+  }
   function tile(c, k) {
     var key = c.id + '@' + k;
     if (tileCache[key]) return tileCache[key];
     var A = c.a ? hexToRgb(c.a) : null, B = c.b ? hexToRgb(c.b) : null, Cc = c.c ? hexToRgb(c.c) : null;
+    if (c.pat === 'foto') return (tileCache[key] = plitka(c, k));
     var t = PAT[c.pat](c, A, B, Cc);
     var W = Math.max(2, Math.round(t.w * k)), H = Math.max(2, Math.round(t.h * k)), SS = 4;
     var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
@@ -351,9 +345,15 @@ var Mockup = (function (window) {
       avg = gradAvg(c.grad);
     } else {
       var t = tile(c, item.ps || 1);
-      g.translate(z.x, z.y); g.rotate(zoneAngle(z) + (c.rot || 0) * Math.PI / 180);
-      g.fillStyle = g.createPattern(t, 'repeat');
-      g.fillRect(-SIZE * 1.5, -SIZE * 1.5, SIZE * 3, SIZE * 3);
+      (item.pl || [{ m: [Math.cos(zoneAngle(z)), Math.sin(zoneAngle(z)), -Math.sin(zoneAngle(z)), Math.cos(zoneAngle(z)), z.x, z.y] }]).forEach(function (p) {
+        g.save();
+        if (p.k) { g.beginPath(); p.k.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.clip(); }
+        if (p.o) { g.beginPath(); g.ellipse(p.o[0], p.o[1], p.o[2], p.o[3], 0, 0, 7); g.clip(); }
+        g.transform.apply(g, p.m);
+        g.fillStyle = g.createPattern(t, 'repeat');
+        g.fillRect(-SIZE * 4, -SIZE * 4, SIZE * 8, SIZE * 8);
+        g.restore();
+      });
       avg = t.avg;
     }
     var keys = Object.keys(this.tex);
@@ -611,11 +611,24 @@ var RAMKI = { kreslo: [82, 104, 717, 689], podushka: [87, 105, 711, 694], koktej
 var SHRIFTY = Mockup.FONTS.map(function (f) { return { name: f.name, family: 'br-' + f.family, weight: f.weight }; });
 // у каждого изделия своя ткань и свой цвет надписи
 var vid = {
-  kreslo: { c: 'lime', ink: '#6c2bd9' }, podushka: { c: 'fuchsia', ink: '#c6f400' }, koktejl: { c: 'g-sunset', ink: '#ffffff' },
-  stol: { c: 'p-cherry', ink: null }, krug: { c: 'orange', ink: '#2b4cff' }, svis: { c: 'p-vichy-pink', ink: null },
-  pled: { c: 'electric', ink: '#c6f400' }, shezlong: { c: 'p-cabana', ink: null }
+  kreslo: { c: 'u-telefon', ink: null }, podushka: { c: 'u-buldog', ink: null }, koktejl: { c: 'u-pomada', ink: null },
+  stol: { c: 'u-bashnya', ink: null }, krug: { c: 'u-lapka', ink: null }, svis: { c: 'u-tartan', ink: null },
+  pled: { c: 'u-glenchek', ink: null }, shezlong: { c: 'u-beret', ink: null }
 };
-var UZORY = ['p-cabana', 'p-cherry', 'p-vichy-pink', 'p-wave', 'p-daisy', 'p-pyjama', 'p-vichy-butter'];
+// как узор лежит на изделии: ps крупность, pl плоскости (k контур или o овал, m наклон ткани), zone место надписи
+var LEZHIT = {
+  podushka: { ps: 0.8 },
+  koktejl: { ps: 0.62, pl: [{ m: [1, 0, 0, 1, 398, 300] }, { o: [399, 133, 194, 30], m: [1, 0, 0, 0.22, 398, 133] }] },
+  stol: { ps: 0.5, pl: [{ m: [0.988, -0.153, 0, 1, 460, 358] }, { k: [[0, 230], [212, 336], [200, 800], [0, 800]], m: [0.75, 0.28, 0, 1, 140, 400] },
+    { k: [[60, 284], [580, 220], [740, 253], [212, 336]], m: [0.988, -0.153, 0.62, 0.23, 400, 280] }] },
+  krug: { ps: 0.5, zone: { x: 400, y: 162, w: 280, h: 165, sy: 0.33 }, pl: [{ m: [1, 0, 0, 0.36, 400, 162] }] },
+  svis: { ps: 0.6, zone: { x: 552, y: 316, w: 250, h: 84, lh: 92, m: [0.961, -0.276, 0, 1] }, pl: [{ m: [0.961, -0.276, 0, 1, 552, 316] }, { k: [[0, 100], [394, 304], [394, 800], [0, 800]], m: [0.961, 0.276, 0, 1, 240, 320] },
+    { k: [[108, 222], [406, 150], [700, 222], [394, 304]], m: [0.961, -0.256, 0.9, 0.258, 400, 228] }] },
+  pled: { ps: 0.55, zone: { x: 352, y: 408, w: 270, h: 130, rot: 24 }, pl: [{ m: [0.914, 0.407, -0.5, 0.8, 365, 420] }] },
+  shezlong: { ps: 0.62, pl: [{ m: [1, -0.026, 0.3, 0.95, 312, 250] }] }
+};
+Mockup.ITEMS.forEach(function (i) { for (var k in LEZHIT[i.id]) i[k] = LEZHIT[i.id][k]; });
+var UZORY = Mockup.COLORS.filter(function (c) { return c.g === 'pat'; }).map(function (c) { return c.id; });
 var sost = { izd: 'kreslo', shrift: 0, tekst: '', logo: null, odnim: false };
 
 var slovo = $('.br-slovo'), pole = $('.br-pole'), znak = $('.br-znak'), scena = $('.br-scena'), holst = $('.br-holst');
@@ -625,6 +638,12 @@ var PODSKAZKA = stat.textContent, NA_MESTE = 'Логотип на месте. О
 sost.tekst = pole.value;
 
 function tkan(id) { return Mockup.COLORS.filter(function (c) { return c.id === id; })[0]; }
+// плитка узора подгружается, когда понадобилась
+function fotoUzora(c) { return baza + c.id.replace('u-', 'uzor-') + '.webp'; }
+function gotovaTkan(id) {
+  var c = tkan(vid[id].c);
+  return !c.pat || c.img ? Promise.resolve() : Mockup.loadImage(fotoUzora(c)).then(function (i) { c.img = i; });
+}
 function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 function sred(c) {
   var s = c.grad ? c.grad.map(function (h) { return [h, 1]; }) : c.bands ? c.bands : c.a ? [[c.a, 3], [c.b, 2]] : [[c.hex || '#1aa3b8', 1]];
@@ -947,7 +966,7 @@ function obnovi(skok) {
   return shriftGotov().then(function () {
     if (n !== nomer) return;
     pishi();
-    return (id === 'kreslo' ? pufGotov : Promise.resolve()).then(function () {
+    return Promise.all([gotovaTkan(id), id === 'kreslo' && pufGotov]).then(function () {
       return naPufe(id) ? null : Promise.all([dv.render(opcii(id)), maska(id)]);
     }).then(function (k) {
       if (n !== nomer) return;
@@ -983,9 +1002,12 @@ function miniatyury() {
     if (!id || n !== minN) { if (!id) sek.dataset.mini = n; return; }
     var c = $('.br-mini[data-id="' + id + '"] canvas'), g = c.getContext('2d');
     if (naPufe(id)) {
-      naryad(); g.clearRect(0, 0, c.width, c.height); puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); return pauza(dalshe);
+      return gotovaTkan(id).then(function () {
+        if (n !== minN) return;
+        naryad(); g.clearRect(0, 0, c.width, c.height); puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); pauza(dalshe);
+      }).catch(function () { pauza(dalshe); });
     }
-    Promise.all([dvM.render(opcii(id)), maska(id)]).then(function (k) {
+    gotovaTkan(id).then(function () { return Promise.all([dvM.render(opcii(id)), maska(id)]); }).then(function (k) {
       if (n !== minN) return;
       vyrezh(dvM, k[1], vyrezM);
       g.clearRect(0, 0, c.width, c.height);
@@ -1006,8 +1028,8 @@ function stroj() {
   Object.keys(GRUPPY).forEach(function (g) {
     var p = $('#br-p-' + g + ' .br-obr');
     Mockup.COLORS.filter(GRUPPY[g]).forEach(function (c) {
-      var l = radio('br-' + g, c.id, c.name, 'br-krug'), f = document.createElement('i');
-      f.style.background = c.hex || (c.g ? 'url(' + Mockup.swatch(c, 96) + ') center/cover' : '#1aa3b8');
+      var l = radio('br-' + g, c.id, c.name, c.pat ? 'br-krug br-obrazec' : 'br-krug'), f = document.createElement('i');
+      f.style.background = c.hex || (c.pat ? 'url(' + baza + c.id.replace('u-', 'obr-') + '.webp) center/cover' : c.g ? 'url(' + Mockup.swatch(c, 96) + ') center/cover' : '#1aa3b8');
       l.append(f); p.append(l);
     });
     p.addEventListener('change', function (e) { vid[sost.izd] = { c: e.target.value, ink: null }; sverka(); obnovi(); });

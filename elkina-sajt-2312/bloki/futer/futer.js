@@ -38,3 +38,26 @@ let sh=0;new ResizeObserver(()=>{if(ft.clientWidth===sh)return;sh=ft.clientWidth
 document.fonts?.load('600 40px Geologica','Мария').then(()=>{razmer();pusk();}).catch(()=>{});
 tiho.addEventListener('change',pusk);
 })();
+
+// Мультяшная Мария: меняет позы, поворачивается к курсору; без курсора слегка покачивается. Стоит, когда футера не видно
+(()=>{'use strict';
+const ft=document.getElementById('futer'),m=ft&&ft.querySelector('.ft-m');if(!m)return;
+const telo=m.querySelector('.ft-m-telo'),pozy=[...m.querySelectorAll('.ft-m-poza')],tab=m.querySelector('.ft-m-tab'),tiho=matchMedia('(prefers-reduced-motion:reduce)'),myshka=matchMedia('(hover:hover)');
+const DOLGO=[3400,3000,1700]; // машет, показывает на табличку, подмигивает
+let id=0,taimer=0,n=0,vidno=false,x=0,y=0,cx=0,cy=0,kursor=false,nadTab=false;
+const poza=k=>{if(k===n)return;n=k;
+  Promise.all([...pozy[k].querySelectorAll('img')].map(i=>{i.loading='eager';return i.decode().catch(()=>{});})).then(()=>{if(n===k)pozy.forEach((p,i)=>p.classList.toggle('ft-m-est',i===k));});
+  if(!tiho.matches)telo.animate([{scale:'1 1'},{scale:'1.012 .985'},{scale:'.996 1.01'},{scale:'1 1'}],{duration:420,easing:'ease-out'});};
+const dalshe=()=>{clearTimeout(taimer);if(!vidno||tiho.matches)return;taimer=setTimeout(()=>{if(!nadTab)poza((n+1)%pozy.length);dalshe();},DOLGO[n]);};
+const kadr=t=>{id=0;const q=Math.sin(t/1700);x+=((kursor?cx:q*.45)-x)*.07;y+=((kursor?cy:0)-y)*.07;
+  telo.style.transform=`translateX(${(x*1.1).toFixed(2)}%) rotateY(${(x*9).toFixed(2)}deg) rotateX(${(-y*3).toFixed(2)}deg)`;
+  if(vidno&&!tiho.matches)id=requestAnimationFrame(kadr);};
+const pusk=()=>{if(tiho.matches){clearTimeout(taimer);telo.style.transform='';poza(0);return;}if(vidno&&!id)id=requestAnimationFrame(kadr);dalshe();};
+addEventListener('pointermove',e=>{if(!vidno||!myshka.matches||e.pointerType==='touch')return;const r=m.getBoundingClientRect(),z=v=>Math.max(-1,Math.min(1,v));
+  kursor=true;cx=z((e.clientX-r.left-r.width/2)/(innerWidth*.5));cy=z((e.clientY-r.top-r.height*.35)/(innerHeight*.6));},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{kursor=false;});
+const nad=v=>()=>{nadTab=v;if(v&&!tiho.matches)poza(1);dalshe();};
+tab.addEventListener('pointerenter',nad(true));tab.addEventListener('pointerleave',nad(false));tab.addEventListener('focus',nad(true));tab.addEventListener('blur',nad(false));
+new IntersectionObserver(z=>{vidno=z[z.length-1].isIntersecting;pusk();},{threshold:.15}).observe(m);
+tiho.addEventListener('change',pusk);
+})();

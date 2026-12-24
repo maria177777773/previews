@@ -203,17 +203,23 @@ if (!tiho.matches) {
 const rolik = (img, roditel) => {
   const v = document.createElement('video');
   v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-  v.src = 'https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/' + img.dataset.b.split('/').pop().replace('-b.webp', '.mp4'); roditel.append(v); return v;
+  v.src = 'https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/' + img.dataset.b.split('/').pop().replace('-b.webp', '.mp4'); v.style.objectPosition = `50% ${img.dataset.y || '50%'}`; roditel.append(v); return v;
 };
 const igrat = v => v.play().catch(() => {});
-const vs = vse.find(s => s.img.hasAttribute('data-video'));
-if (vs && !tiho.matches) {
-  let v = null, vidno = false;
-  const reshit = () => { const g = vidno && !document.hidden && !okno.open && !vs.el.inert; if (g) { v = v || rolik(vs.img, vs.kn); igrat(v); } else if (v) v.pause(); };
-  new IntersectionObserver(e => { vidno = e[e.length - 1].isIntersecting; reshit(); }, { threshold: .2 }).observe(vs.el);
-  new MutationObserver(reshit).observe(vs.el, { attributes: true, attributeFilter: ['inert'] });
-  document.addEventListener('visibilitychange', reshit); okno.addEventListener('close', reshit); vs.reshit = reshit;
-}
+const rolikov = vse.filter(s => s.img.hasAttribute('data-video'));
+const resheniya = [];
+if (!tiho.matches) rolikov.forEach(s => {
+  let v = null, vidno = false, zhdet = 0; // сначала видно фото, потом ролик
+  const reshit = () => {
+    const g = vidno && !document.hidden && !okno.open && !s.el.inert;
+    if (!g) { clearTimeout(zhdet); zhdet = 0; if (v) v.pause(); return; }
+    if (v) return igrat(v);
+    if (!zhdet) zhdet = setTimeout(() => { zhdet = 0; v = rolik(s.img, s.kn); igrat(v); }, +s.img.dataset.video || 0);
+  };
+  new IntersectionObserver(e => { vidno = e[e.length - 1].isIntersecting; reshit(); }, { threshold: .2 }).observe(s.el);
+  new MutationObserver(reshit).observe(s.el, { attributes: true, attributeFilter: ['inert'] });
+  document.addEventListener('visibilitychange', reshit); okno.addEventListener('close', reshit); resheniya.push(reshit);
+});
 
 /* ---- крупно */
 const tekst = okno.querySelector('.om-tekst'), schet = okno.querySelector('.om-schet');
@@ -223,7 +229,7 @@ const bolshoj = n => {
   const i = new Image();
   d.className = 'om-bol'; v.style.backgroundImage = `url("${s.img.currentSrc || s.img.src}")`; i.alt = s.pod; i.draggable = false; i.src = s.img.dataset.b;
   v.append(i); d.append(v);
-  if (s === vs) { const r = rolik(s.img, v); if (tiho.matches) { r.controls = true; r.style.pointerEvents = 'auto'; } else igrat(r); }
+  if (rolikov.includes(s)) { const r = rolik(s.img, v); if (tiho.matches) { r.controls = true; r.style.pointerEvents = 'auto'; } else igrat(r); }
   const o = s.kn.querySelector('svg'); if (o) { v.append(o.cloneNode(true)); if (!tiho.matches) d.classList.add('om-nadel'); }
   d.dataset.ar = s.img.dataset.ar; return d;
 };
@@ -234,7 +240,7 @@ const razmer = d => {
 const podpis = n => { tekst.textContent = vse[n].pod; schet.textContent = `${n + 1} из ${vse.length}`; };
 const otkryt = n => {
   tek = n; zakr = false; podpis(n); okno.showModal(); document.documentElement.style.overscrollBehavior = 'none';
-  krupno.textContent = ''; bol = bolshoj(n); krupno.append(bol); razmer(bol); vs && vs.reshit && vs.reshit();
+  krupno.textContent = ''; bol = bolshoj(n); krupno.append(bol); razmer(bol); resheniya.forEach(f => f());
   if (tiho.matches) return;
   const a = vse[n].el.getBoundingClientRect(), b = bol.getBoundingClientRect(); // снимок поднимается со своего места
   bol.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) rotate(${getComputedStyle(vse[n].el).getPropertyValue('--r')}) scale(${a.width / b.width})` }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' });

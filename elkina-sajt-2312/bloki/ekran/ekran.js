@@ -256,7 +256,7 @@ const plKadr=n=>{plId=0;const d=Math.min(50,n-(plT||n));plT=n;let est1=false;for
 const plGo=()=>{if(tiho.matches||plStoit!==null){for(const p of zhivie)p.f(plStoit!==null?plStoit:p.konec);return;}if(!plId){plT=0;plId=requestAnimationFrame(plKadr);}};
 const plGl=new IntersectionObserver(e=>{for(const x of e){const p=x.target.ekPl;x.target.classList.toggle('ek-zh',x.isIntersecting);if(p){p.vid=x.isIntersecting;}const vd=x.target.ekVd;if(vd){if(x.isIntersecting&&!tiho.matches)vd.play().catch(()=>{});else vd.pause();}}plGo();});
 // плитки с роликом: играет, только пока плитка на экране
-const VIDEO={kniga:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/kniga.mp4',lev:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/lev.mp4'};
+const VIDEO={kniga:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/kniga-2.mp4',lev:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/lev.mp4',antarktida:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/antarktida.mp4'};
 const plitka=(f,t,scn)=>{const li=el('li'),o=el('div','ek-pl');
   if(scn==='video'){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp`});vd.setAttribute('aria-label',t);vd.src=VIDEO[f];o.append(vd);o.ekVd=vd;}
   else if(scn){const v=el('div','ek-pl-v ek-pl-'+f);o.append(v);o.setAttribute('aria-hidden','true');const s=SCENY[scn](v);o.ekPl={t:0,vid:false,...s};zhivie.add(o.ekPl);s.f(0);}
@@ -264,7 +264,7 @@ const plitka=(f,t,scn)=>{const li=el('li'),o=el('div','ek-pl');
   plGl.observe(o);li.append(o,el('p','',t));return li;};
 
 // ---------- бегущие строки
-const LENTA=[["volna-fm","Планета «Волна FM»"],["kniga","Живая книга","video"],["tigry","Игра «Голодные тигры»","tigry"],["antarktida","Антарктида: сайт экспедиции"],["propuska","«Человеки»: персонал на ивенты"],["tender","«Тендер-Печь»: из задания в смету","tp"+TP],["afrika","Африка: сайт путешествия"],["ekrany","Корпоративный книжный клуб"],["dzhentlmeny","«Джентльмены»: путеводитель по сериалу"],["bot-kp","Бот делает КП из одной фразы"],["baikal","Байкал: зимний тур"],["stena","Плакаты книжного клуба Че"],["byuro","Бюро путешествий"],["hr-panel","HR-панель"],["trenazher","Игра: тренажёр продаж"],["dogovor","Бот собирает договор и счёт из переписки","dogovor"],["prokat-2","Каталог оборудования"]];
+const LENTA=[["volna-fm","Планета «Волна FM»"],["kniga","Живая книга","video"],["tigry","Игра «Голодные тигры»","tigry"],["dzhentlmeny","«Джентльмены»: путеводитель по сериалу"],["antarktida","Антарктида: сайт экспедиции","video"],["propuska","«Человеки»: персонал на ивенты"],["tender","«Тендер-Печь»: из задания в смету","tp"+TP],["lev","Африка: сайт путешествия","video"],["ekrany","Корпоративный книжный клуб"],["bot-kp","Бот делает КП из одной фразы"],["baikal","Байкал: зимний тур"],["stena","Плакаты книжного клуба Че"],["byuro","Бюро путешествий"],["hr-panel","HR-панель"],["trenazher","Игра: тренажёр продаж"],["dogovor","Бот собирает договор и счёт из переписки","dogovor"],["prokat-2","Каталог оборудования"]];
 // бегущие строки: первый элемент уходит в конец, копий нет
 $('.ek-lenta-raboty ul').append(...LENTA.map(x=>plitka(...x)));
 tiho.addEventListener('change',plGo);document.addEventListener('visibilitychange',plGo);

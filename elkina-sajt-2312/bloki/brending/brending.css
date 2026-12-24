@@ -19,7 +19,7 @@
   position:relative;isolation:isolate;overflow:clip;border-radius:56px;background-color:var(--br-fon);transition:background-color .6s ease;color:#fff;font-size:18px;line-height:1.45;
   min-height:clamp(860px,106svh,1060px);padding:clamp(56px,8svh,88px) clamp(20px,5vw,72px) 30px;display:grid;justify-content:center;column-gap:32px;
   grid-template-columns:330px minmax(0,816px) 350px;grid-template-rows:var(--br-sl) auto auto 1fr auto;
-  grid-template-areas:"slovo slovo slovo" "zag scena pravo" "dej scena pravo" "fraza scena pravo" "fraza lenta lenta"}
+  grid-template-areas:"slovo slovo slovo" "zag scena pravo" "dej scena pravo" ". scena pravo" "lenta lenta lenta"}
 .br::before,.br::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .br::before{background:radial-gradient(46% 52% at 50% 60%,rgba(255,255,255,.34),transparent 72%),linear-gradient(transparent 55%,rgba(12,6,58,.3))}
 .br::after{opacity:.2;mix-blend-mode:overlay;background:var(--br-mask)}
@@ -55,7 +55,8 @@
 .br-holst{display:block;width:100%;height:100%}
 
 .br-zag{grid-area:zag;padding-top:44px}
-.br .br-zag h2{font-size:clamp(40px,3.15vw,50px);font-weight:560;line-height:1.02;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.br .br-zag h2{font-size:37px;font-weight:560;line-height:1.02;letter-spacing:-.045em;color:#fff;text-wrap:balance}
+.br-ne{white-space:nowrap}
 .br .br-zag p{margin-top:14px;text-wrap:pretty}
 .br-dej{grid-area:dej;padding-top:20px}
 .br-kn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -67,7 +68,6 @@
 .br-odnim input{appearance:none;-webkit-appearance:none;flex:none;width:56px;height:32px;margin:0;border-radius:99px;background:rgba(12,6,58,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);cursor:pointer;position:relative;transition:background-color .2s}
 .br-odnim input::after{content:"";position:absolute;left:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s,background-color .2s}
 .br-odnim input:checked{background:#fff}.br-odnim input:checked::after{transform:translateX(24px);background:#140c56}
-.br .br-fraza{grid-area:fraza;align-self:end;font-size:17px;line-height:1.42;text-wrap:pretty}
 
 .br-pravo{grid-area:pravo;padding-top:22px;position:relative;z-index:2}
 .br .br-izd{font-size:30px;font-weight:560;line-height:1.1;letter-spacing:-.03em}
@@ -83,6 +83,12 @@
 .br-krug input,.br-mini input,.br-sh input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
 .br-krug:has(:checked) i{transform:scale(.78);outline:3px solid #fff;outline-offset:3px}
 .br-krug:has(:focus-visible),.br-mini:has(:focus-visible),.br-sh:has(:focus-visible){outline:3px dashed #fff;outline-offset:4px;border-radius:18px}
+/* образцы узоров крупные: рисунок виден сразу */
+#br-p-uzor .br-obr{grid-template-columns:repeat(3,1fr);gap:9px}
+.br-obrazec{width:auto;height:80px;border-radius:20px}
+.br-obrazec i{border-radius:20px;box-shadow:none}
+.br-obrazec:hover i{transform:scale(1.03)}
+.br-obrazec:has(:checked) i{transform:none;outline:none;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #140c56}
 .br-shr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .br-sh{position:relative;display:grid;place-items:center;height:56px;border-radius:18px;background:rgba(12,6,58,.4);overflow:clip}
 .br-shi{font-size:21px;line-height:1;white-space:nowrap}
@@ -98,16 +104,17 @@
 .br-tashchat{box-shadow:inset 0 0 0 6px #fff}
 
 @media (max-width:1180px){
-  .br{--br-sl:clamp(150px,21vw,230px);--br-zah:10px;min-height:0;border-radius:44px;padding-top:72px;padding-bottom:44px;grid-template-columns:minmax(0,720px);grid-template-rows:none;grid-template-areas:"zag" "slovo" "scena" "lenta" "pravo" "dej" "fraza"}
+  .br{--br-sl:clamp(150px,21vw,230px);--br-zah:10px;min-height:0;border-radius:44px;padding-top:72px;padding-bottom:44px;grid-template-columns:minmax(0,720px);grid-template-rows:none;grid-template-areas:"zag" "slovo" "scena" "lenta" "pravo" "dej"}
   .br-zag{padding-top:0}.br .br-zag h2{font-size:clamp(40px,7vw,56px)}
   .br-slovo{height:var(--br-sl);margin-top:34px}
   .br-scena{height:clamp(256px,58vw,480px)}
-  .br .br-fraza{margin-top:18px;font-size:18px}
   .br-obr{grid-template-columns:repeat(auto-fill,48px);gap:12px}
+  #br-p-uzor .br-obr{grid-template-columns:repeat(4,1fr);gap:12px}
+  .br-obrazec{height:auto;aspect-ratio:4/3}
 }
 @media (max-width:640px){
   .br{font-size:17px;border-radius:36px;padding:64px 20px 36px}
-  .br .br-zag h2{font-size:40px}.br .br-zag p{margin-top:10px}
+  .br .br-zag h2{font-size:min(39px,9.8vw)}.br .br-zag p{margin-top:10px}
   .br-naklon{inset:calc(var(--br-zah)*-1) -20px 0}.br-scena{height:300px}
   .br-lenta,.br-obr{margin:0 -20px;padding:4px 20px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}
   .br-lenta::-webkit-scrollbar,.br-obr::-webkit-scrollbar{display:none}
@@ -119,5 +126,7 @@
   .br-vk{margin-top:10px}.br-pan{margin-top:12px}
   .br-obr{grid-template-columns:none;grid-template-rows:repeat(2,48px);grid-auto-flow:column;grid-auto-columns:48px;justify-content:start;gap:10px}
   .br-krug{width:48px;height:48px}
+  #br-p-uzor .br-obr{grid-template-columns:none;grid-template-rows:repeat(2,104px);grid-auto-columns:132px;gap:10px}
+  .br-obrazec{width:132px;height:104px;aspect-ratio:auto}
 }
 @media (prefers-reduced-motion:reduce){.br,.br *{transition:none!important}.br-nash .br-kursor{animation:none}.br-zovet:not(:has(:focus))::after{animation:none;opacity:.6}.br-naklon{transform:none}}

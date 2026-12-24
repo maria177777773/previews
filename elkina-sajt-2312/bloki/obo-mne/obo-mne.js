@@ -7,19 +7,24 @@
   const tiho = matchMedia('(prefers-reduced-motion: reduce)');
   let vidno = false, zanyato = false, nachalo = null;
 
-  const img = stopka.querySelector('img[data-video]');
-  let video = null;
+  const roliki = new Map(); // снимок -> его ролик; сначала видно фото, потом ролик
+  let zhdet = 0;
   const rolik = () => {
-    const sverhu = img && img.closest('.om-k') === por[0];
-    if (!sverhu || !vidno || tiho.matches) { if (video) video.pause(); return; }
-    if (!video) {
-      video = document.createElement('video');
+    clearTimeout(zhdet);
+    const img = por[0].querySelector('img[data-video]');
+    const idet = img && vidno && !tiho.matches;
+    roliki.forEach((v, k) => { if (k !== img || !idet) v.pause(); });
+    if (!idet) return;
+    if (roliki.has(img)) { roliki.get(img).play().catch(() => {}); return; }
+    zhdet = setTimeout(() => {
+      const video = document.createElement('video');
       video.muted = video.loop = video.playsInline = true;
       video.setAttribute('aria-hidden', 'true');
+      video.style.objectPosition = `50% ${img.dataset.y || '50%'}`;
       video.src = 'https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/' + img.getAttribute('src').split('/').pop().replace('-m.webp', '.mp4');
-      img.after(video);
-    }
-    video.play().catch(() => {});
+      img.after(video); roliki.set(img, video);
+      video.play().catch(() => {});
+    }, +img.dataset.video || 0);
   };
   const razlozhit = () => {
     por.forEach((k, i) => { k.style.setProperty('--i', Math.min(i, 4)); k.style.setProperty('--z', por.length - i); k.setAttribute('aria-hidden', i ? 'true' : 'false'); });
