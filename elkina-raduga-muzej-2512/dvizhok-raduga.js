@@ -216,12 +216,12 @@ function sozdat() {
   const s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopEnd = (n - 9000) / ac.sampleRate;
   fVeter = ac.createBiquadFilter(); fVeter.type = 'bandpass'; fVeter.frequency.value = 420; fVeter.Q.value = .9;
   gVeter = ac.createGain(); gVeter.gain.value = .3; s.connect(fVeter).connect(gVeter).connect(obsh); s.start();
-  bufer(o.puti + 'more.mp3').then(b => { // два прохода внахлёст, стык не слышен
+  bufer((o.zvuk || o.puti) + 'more.mp3').then(b => { // два прохода внахлёст, стык не слышен
     const D = b.duration, N = 3; let k = ac.currentTime + .05;
     const prohod = () => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.connect(g).connect(gMore); g.gain.setValueAtTime(0, k); g.gain.linearRampToValueAtTime(1, k + N); g.gain.setValueAtTime(1, k + D - N); g.gain.linearRampToValueAtTime(0, k + D); s.start(k); s.onended = prohod; k += D - N; };
     prohod(); prohod();
   }).catch(() => {});
-  bufer(o.puti + 'skrip.mp3').then(b => { bSkrip = b; }).catch(() => {});
+  bufer((o.zvuk || o.puti) + 'skrip.mp3').then(b => { bSkrip = b; }).catch(() => {});
 }
 function zvukKadr() {
   if (!ac || ac.state !== 'running') return;

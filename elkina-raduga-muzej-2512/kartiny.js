@@ -1,7 +1,7 @@
 /* Картины музея. Новая картина = новая запись в этом массиве, зал строится по ней сам.
    Две записи и больше: появляются стрелки между залами. Одна: стрелок нет.
 
-   zhivaya   { dvizhok: 'raduga' }  живое полотно, код в dvizhok-<имя>.js
+   zhivaya   { dvizhok: 'raduga' }  живое полотно, код в dvizhok-<имя>.js; zvuk: папка с more.mp3 и skrip.mp3 (публикатор mp3 в превью не кладёт)
              { video: 'путь.mp4' }  ролик поверх полотна
              null                   неподвижная картина, без кнопки запуска
    mesto     [x, y, shirina]: точка полотна в долях и сколько полотна по ширине видно (1.3 = с рамой);
@@ -19,7 +19,7 @@ window.KARTINY = [{
     bolshaya: { fail: 'rama.webp', w: 1800, h: 1490, sverhu: .1305, sboku: .108 },
     malaya: { fail: 'rama-m.webp', w: 1300, h: 1060, sverhu: .0995, sboku: .081 }
   },
-  zhivaya: { dvizhok: 'raduga' },
+  zhivaya: { dvizhok: 'raduga', zvuk: 'https://maria177777773.github.io/previews/elkina-raduga-2412/' },
   put: [[.43, .7], [.66, .5]], // куда смотрит камера, когда полотно шире экрана
   istoriya: [
     { imya: '1873 год', mesto: [.5, .5, 1.34],
