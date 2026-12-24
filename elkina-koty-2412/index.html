@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Мария Элькина: боты, выбор картинок</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="boty.css">
+<style>
+@font-face{font-family:Geologica;src:url(fonts/geologica-cyrillic.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(fonts/geologica-latin.woff2) format("woff2");font-weight:200 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+*{margin:0}html{background:#0b0838;-webkit-text-size-adjust:100%}
+body{color:#fff;font:380 18px/1.55 Geologica,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
+body::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(38vw 70vh at 80vw 30vh,#1b62d8,transparent 70%) 0 0/100% 100vh no-repeat,radial-gradient(40vw 70vh at 48vw 34vh,#5a22c8,transparent 72%) 0 0/100% 110vh no-repeat,radial-gradient(60% 40% at 82% 30%,#1c36c4,transparent 72%) 0 100vh/100% 220vh,radial-gradient(60% 40% at 14% 70%,#4a1fae,transparent 72%) 0 100vh/100% 220vh,#0f0b4a}
+.gl body::before{display:none}
+#fon{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:none;pointer-events:none}.gl #fon{display:block}
+main{overflow-x:clip;padding-bottom:120px}
+</style>
+<style>
+.vy{position:fixed;z-index:30;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:8px 12px;background:rgba(11,8,56,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.vy a{display:grid;place-items:center;height:48px;border-radius:999px;background:#2a1f86;color:#fff;font-size:20px;font-weight:500;text-decoration:none}
+.vy a[aria-current]{background:#fff;color:#140c56}
+.vy a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body{padding-top:64px}
+@media(min-width:1300px){
+body{padding-top:0}
+.vy{right:auto;top:50%;transform:translateY(-50%);left:8px;width:52px;grid-template-columns:1fr;gap:8px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.vy a{width:52px;height:52px}
+.bt{padding-left:76px;padding-right:76px}
+.bt-scena{height:clamp(800px,calc(100vh - 104px),860px)}
+}
+.ryad{max-width:1640px;margin:40px auto 0;padding:0 clamp(20px,5vw,72px);box-sizing:border-box;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px)}
+@media(min-width:1300px){.ryad{padding:0 76px}}
+@media(max-width:760px){.ryad{grid-template-columns:1fr 1fr}}
+.ryad figure{margin:0;text-align:center}
+.ryad img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.ryad figcaption{margin-top:10px;font-size:18px;font-weight:500}
+/* снимки целиком: карточка со скруглением */
+[data-v="1"] .bt-kot img,[data-v="2"] .bt-kot img,[data-v="4"] .bt-kot img,[data-v="7"] .bt-kot img,[data-v="1"] .bt-lapa img,[data-v="2"] .bt-lapa img,[data-v="4"] .bt-lapa img,[data-v="7"] .bt-lapa img{aspect-ratio:1;border-radius:30px;filter:none;box-shadow:0 22px 44px rgba(10,0,55,.5)}
+[data-v="1"] .ryad img,[data-v="2"] .ryad img,[data-v="4"] .ryad img,[data-v="7"] .ryad img{border-radius:30px}
+[data-v="3"] .bt-kot img,[data-v="3"] .bt-lapa img,[data-v="3"] .ryad img{aspect-ratio:1;border-radius:50%;filter:none}
+[data-v="3"] .bt-kot img,[data-v="3"] .bt-lapa img{box-shadow:0 0 0 10px #140c56,0 22px 44px 8px rgba(10,0,55,.5)}
+[data-v="1"] .bt-kot,[data-v="2"] .bt-kot,[data-v="3"] .bt-kot,[data-v="4"] .bt-kot,[data-v="7"] .bt-kot{bottom:26px;right:4%}
+/* снимки в переписке и салюте */
+[data-v] .bt-salut>img{object-fit:contain}
+[data-v="1"] .bt-salut>img,[data-v="2"] .bt-salut>img,[data-v="4"] .bt-salut>img,[data-v="7"] .bt-salut>img{border-radius:22%}
+[data-v="3"] .bt-salut>img{border-radius:50%}
+.bt-kv img{object-fit:cover;border-radius:22%}
+/* своё движение у набора */
+[data-v="6"] .bt-kot img{animation:vy-par 2.6s ease-in-out infinite alternate}
+@keyframes vy-par{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-18px) rotate(4deg)}}
+[data-v="7"] .bt-kot img{animation:vy-zhele 1.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes vy-zhele{0%,55%,100%{transform:none}63%{transform:skewX(-5deg) scale(1.03,.96)}73%{transform:skewX(4deg) scale(.98,1.03)}83%{transform:skewX(-2deg)}}
+@media(max-width:760px){
+.bt-scena{height:890px}
+.bt-kot,.bt-kot-spit,.bt-kot-chek{width:136px;right:28px!important;bottom:602px!important}
+.bt-lapa{width:140px;bottom:602px;right:28px}
+[data-v="6"] .bt-kot img{animation-name:vy-par-m}
+[data-v] .bt-kot img{border-width:0;box-shadow:0 10px 22px rgba(10,0,55,.45)}
+[data-v="5"] .bt-kot img,[data-v="6"] .bt-kot img{box-shadow:none}
+[data-v="1"] .bt-kot img,[data-v="2"] .bt-kot img,[data-v="4"] .bt-kot img,[data-v="7"] .bt-kot img{border-radius:18px}
+}
+@keyframes vy-par-m{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-6px) rotate(3deg)}}
+/* на большом экране заголовок выше, чтобы картинка не закрывала текст */
+@media(min-width:761px){[data-v] .bt-prosto{margin-top:-96px}[data-v] .bt-schitaet .bt-prosto{margin-top:0}}
+@media(prefers-reduced-motion:reduce){[data-v] .bt-kot img{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fon" aria-hidden="true"></canvas>
+<nav class="vy" aria-label="Варианты"><a href="?v=1" data-n="1">1</a><a href="?v=2" data-n="2">2</a><a href="?v=3" data-n="3">3</a><a href="?v=4" data-n="4">4</a><a href="?v=5" data-n="5">5</a><a href="?v=6" data-n="6">6</a><a href="?v=7" data-n="7">7</a></nav>
+<main>
+<section class="bt" id="boty" aria-labelledby="bt-z">
+  <h2 class="bt-zag" id="bt-z">Боты</h2>
+  <p class="bt-vvod">Пишешь, братишка, боту то, что нужно. Он отвечает и&nbsp;сразу отдаёт готовый документ.</p>
+  <div class="bt-rolik" data-rolik="kp" data-v16="" data-p16="" data-v9="" data-p9="" aria-label="Ролик: бот собирает коммерческое предложение из одной фразы" hidden></div>
+  <div class="bt-tabs" role="tablist" aria-label="Чем занят бот">
+    <button class="bt-tab" type="button" role="tab" id="bt-t-kp" data-s="kp" aria-controls="bt-scena" aria-selected="true" tabindex="0"><span>КП</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-dogovor" data-s="dogovor" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Договоры</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-smeta" data-s="smeta" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Сметы</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-zayavka" data-s="zayavka" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Заявки</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-otklik" data-s="otklik" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отклики</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-nalog" data-s="nalog" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Налоги</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-otchet" data-s="otchet" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Отчёты</span><i aria-hidden="true"></i></button>
+    <button class="bt-tab" type="button" role="tab" id="bt-t-publ" data-s="publ" aria-controls="bt-scena" aria-selected="false" tabindex="-1"><span>Публикации</span><i aria-hidden="true"></i></button>
+  </div>
+  <div class="bt-scena" id="bt-scena" role="tabpanel" aria-labelledby="bt-t-kp" data-s="kp" data-rolik="dogovor" data-v16="" data-p16="" data-v9="" data-p9="">
+    <img data-vert-ok src="img/dogovor.webp" data-koren hidden alt="" loading="lazy">
+    <div class="bt-svet" aria-hidden="true"></div>
+    <div class="bt-prosto">
+      <div class="bt-pro bt-on" data-s="kp"><h3 class="bt-imya">Коммерческие предложения</h3><p class="bt-txt">Три минуты болтаешь с&nbsp;ботом, на&nbsp;выходе красивое КП в&nbsp;PDF.</p></div>
+      <div class="bt-pro" data-s="dogovor"><h3 class="bt-imya">Договоры и&nbsp;счета</h3><p class="bt-txt">3-5&nbsp;минут диалога, и&nbsp;договор со&nbsp;счётом готовы. Без «а&nbsp;где у&nbsp;нас шаблон?»</p></div>
+      <div class="bt-pro" data-s="smeta"><h3 class="bt-imya">Сметы корпоративов</h3><p class="bt-txt">Галочками отметил, голосом поправил, забрал PDF и&nbsp;Excel.</p></div>
+      <div class="bt-pro" data-s="zayavka"><h3 class="bt-imya">Заявки с&nbsp;сайта</h3><p class="bt-txt">Клиент пишет ночью, бот не&nbsp;спит: спросит дату и&nbsp;число гостей, возьмёт контакт, передаст менеджеру.</p></div>
+      <div class="bt-pro" data-s="otklik"><h3 class="bt-imya">Отклики кандидатов</h3><p class="bt-txt">ИИ&nbsp;читает отклики, бот сам зовёт на&nbsp;собеседование и&nbsp;записывает на&nbsp;время.</p></div>
+      <div class="bt-pro" data-s="nalog"><h3 class="bt-imya">Налоги</h3><p class="bt-txt">Считает, готовит платёжку и&nbsp;пилит заранее: за&nbsp;месяц, две недели, неделю и&nbsp;в&nbsp;тот самый день.</p></div>
+      <div class="bt-pro" data-s="otchet"><h3 class="bt-imya">Отчёты по&nbsp;сайту</h3><p class="bt-txt">Каждое утро в&nbsp;9:00 докладывает в&nbsp;Telegram, откуда пришли люди и&nbsp;заявки.</p></div>
+      <div class="bt-pro" data-s="publ"><h3 class="bt-imya">Публикации</h3><p class="bt-txt">Присылает ссылки на&nbsp;вышедшие материалы и&nbsp;собирает оценки.</p></div>
+    </div>
+    <div class="bt-emo" aria-hidden="true"></div>
+    <div class="bt-zhiv" aria-hidden="true"></div>
+    <div class="bt-tel" role="group" aria-label="Переписка с ботом">
+      <div class="bt-ek">
+        <div class="bt-shap"><b></b><div><strong></strong><small>бот</small></div></div>
+        <div class="bt-lenta"></div>
+        <div class="bt-vvodka"><div class="bt-pole"><span></span></div><div class="bt-otpr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 11.500l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <div class="bt-klav" aria-hidden="true"></div>
+        <div class="bt-palec" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="bt-dok"></div>
+    <div class="bt-salut" aria-hidden="true"></div>
+  </div>
+  <div class="bt-pult">
+    <button class="bt-kn" type="button" data-d="pauza"><svg viewBox="0 0 24 24" aria-hidden="true"><path data-i="pauza" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path data-i="pusk" d="M7 4.500v15a1 1 0 0 0 1.500.9l12-7.500a1 1 0 0 0 0-1.800l-12-7.500A1 1 0 0 0 7 4.500z"/></svg><span>Пауза</span></button>
+    <button class="bt-kn" type="button" data-d="povtor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.300-5.200M4.500 3.500v4.200h4.200" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Повтор</span></button>
+  </div>
+</section>
+<div class="ryad"></div>
+</main>
+<script>
+(function(){
+var P=new URLSearchParams(location.search),v=/^[1-7]$/.test(P.get('v'))?P.get('v'):'1';
+document.body.dataset.v=v;
+var roli={kp:'Бот КП',dogovor:'Бот договоров',nalog:'Налоговый бот',zayavka:'Заявки с сайта'},r=document.querySelector('.ryad');
+Object.keys(roli).forEach(function(k){var f=document.createElement('figure'),i=new Image(),c=document.createElement('figcaption');i.src='img/v'+v+'-'+k+'.webp';i.alt=roli[k];c.textContent=roli[k];f.append(i,c);r.append(f)});
+document.querySelectorAll('.vy a').forEach(function(a){
+  if(a.dataset.n===v)a.setAttribute('aria-current','page');
+  a.addEventListener('click',function(){var t=document.querySelector('.bt-tab[aria-selected=true]');a.href='?v='+a.dataset.n+(t?'&s='+t.dataset.s:'')});
+});
+/* сразу к блоку: переключатель ботов и сцена в одном экране */
+history.scrollRestoration='manual';
+function k(){var t=document.querySelector('.bt-tabs');scrollTo(0,t.getBoundingClientRect().top+scrollY-(innerWidth>=1300?12:76))}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(k);
+})();
+</script>
+<script src="fon.js" defer></script>
+<script src="boty.js" defer></script>
+</body>
+</html>
