@@ -1,0 +1,49 @@
+/* Блок «Календарь в amoCRM». Все классы с приставкой kl-, стили действуют только внутри .kl */
+.kl,.kl *,.kl *::before,.kl *::after{box-sizing:border-box}
+.kl{isolation:isolate;position:relative;max-width:1640px;margin:0 auto;padding:clamp(72px,10vw,160px) clamp(20px,5vw,72px) 0;color:#fff;font-size:18px;line-height:1.55}
+.kl h2,.kl h3,.kl p,.kl figure{margin:0}
+.kl img,.kl video{display:block}
+.kl :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.kl .kl-zag{font-weight:500;font-size:clamp(42px,5vw,80px);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
+.kl .kl-vvod{margin-top:clamp(18px,1.8vw,28px);max-width:44em;font-size:clamp(18px,1.4vw,22px);line-height:1.5;color:#e6eaff;text-wrap:pretty}
+
+/* экран с роликом: лежит под углом и выпрямляется при прокрутке (--kl-n: 1 лежит, 0 стоит ровно) */
+.kl-scena{position:relative;margin-top:clamp(32px,4vw,64px);perspective:1800px}
+.kl-scena::before{content:"";position:absolute;z-index:-1;inset:-12% -8%;background:radial-gradient(50% 50% at 62% 42%,rgba(73,180,255,.5),transparent 72%),radial-gradient(46% 50% at 28% 66%,rgba(140,70,255,.5),transparent 72%);pointer-events:none}
+/* opacity .999 не убирать: без неё Chrome не дорисовывает фон страницы и на месте экрана остаётся чёрный прямоугольник */
+.kl-ekran{position:relative;opacity:.999;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#05060d;box-shadow:0 40px 90px rgba(8,4,60,.5),0 5px 14px rgba(8,4,60,.28);transform-origin:50% 100%;transform:rotateX(calc(var(--kl-n,0)*24deg)) scale(calc(1 - var(--kl-n,0)*.08))}
+.kl-ekran video,.kl-ekran picture,.kl-ekran picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.kl-ekran picture{transition:opacity .5s}
+.kl-idet picture{opacity:0}
+.kl-knopka{position:absolute;z-index:2;right:clamp(12px,1.6vw,24px);bottom:clamp(12px,1.6vw,24px);display:grid;place-items:center;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:#fff;color:#140c56;cursor:pointer;box-shadow:0 8px 24px rgba(4,2,26,.5);transition:background-color .2s,transform .2s}
+.kl-knopka:hover{background:#dbe4ff}.kl-knopka:active{transform:scale(.95)}
+.kl .kl-knopka:focus-visible{outline-color:#49b4ff}
+.kl-knopka svg{grid-area:1/1;width:26px;height:26px;fill:currentColor}
+.kl-knopka [data-b=pauza],.kl-igraet .kl-knopka [data-b=pusk]{display:none}.kl-igraet .kl-knopka [data-b=pauza]{display:block}
+
+/* снимки: год позади, месяц впереди, при прокрутке расходятся по глубине (--kl-s: от -1 до 1) */
+.kl-snimki{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(64px,8vw,130px)}
+.kl-snimki figure{grid-row:1;position:relative}
+.kl-god{grid-column:1/11}
+.kl .kl-mesyac{grid-column:7/13;z-index:1;margin-top:clamp(150px,19vw,330px)}
+.kl-snimki img{width:100%;height:auto;border-radius:22px;box-shadow:0 34px 70px rgba(8,4,60,.5),0 5px 14px rgba(8,4,60,.3)}
+.kl-mesyac img{box-shadow:0 44px 100px rgba(3,2,30,.8),0 0 0 1px rgba(110,160,255,.35)}
+.kl-god img{transform:translateY(calc(var(--kl-s,0)*18px))}
+.kl-mesyac img{transform:translateY(calc(var(--kl-s,0)*-46px))}
+.kl-god figcaption{max-width:calc(60% - 40px);margin-top:44px}
+.kl-mesyac figcaption{margin-top:72px}
+.kl .kl-imya{font-weight:500;font-size:clamp(21px,1.6vw,26px);line-height:1.3;letter-spacing:-.01em}
+.kl .kl-pro{margin-top:6px;max-width:34em;font-size:17px;line-height:1.45;color:#e6eaff;text-wrap:pretty}
+
+@media (max-width:760px){
+  .kl{font-size:17px}
+  .kl-ekran{aspect-ratio:4/5;border-radius:20px}
+  .kl-snimki{display:block;margin-top:56px}
+  .kl-snimki img{border-radius:20px;transform:none}
+  .kl .kl-mesyac{margin-top:48px}
+  .kl .kl-snimki figcaption{max-width:none;margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kl-ekran,.kl-snimki img{transform:none}
+  .kl-ekran picture,.kl-knopka{transition:none}
+}
