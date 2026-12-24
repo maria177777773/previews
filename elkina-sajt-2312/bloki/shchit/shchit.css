@@ -38,7 +38,7 @@
   .shc h2{font-size:min(19vw,96px)}
   .shc-slova{justify-self:start}
   .shc-slova p{align-self:start;font-size:18px}
-  .shc-shit{aspect-ratio:350/460}
+  .shc-shit{aspect-ratio:1}
   .shc-korob{margin:0 -6px}
   .shc-knopki{grid-template-columns:repeat(2,minmax(0,1fr))}
   .shc-kn{padding:0 10px}
