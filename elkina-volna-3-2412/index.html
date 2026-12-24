@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0c18">
+<title>Планета на слух: радио со всего мира. Проект Марии Элькиной</title>
+<meta name="description" content="Крутите планету и слушайте радиостанции мира в прямом эфире.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://maria177777773.github.io/previews/elkina-volna-3-2412/">
+<meta property="og:title" content="Планета на слух: радио со всего мира"><meta property="og:description" content="Крутите планету и слушайте радиостанции мира в прямом эфире.">
+<meta property="og:image" content="https://maria177777773.github.io/previews/elkina-volna-3-2412/foto/oblozhka.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c18'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%235a6bff'/%3E%3Ccircle cx='19' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?1798137598">
+</head>
+<body class="vhod zast" data-v="1798137598">
+<div class="fon" aria-hidden="true"></div>
+<div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
+  <canvas id="zemlya" aria-hidden="true"></canvas>
+  <svg id="put" aria-hidden="true" hidden></svg>
+  <div id="goroda"></div>
+</div>
+<div id="metka" aria-hidden="true" hidden></div>
+<div class="ten" aria-hidden="true"></div>
+
+<h1 id="zast" aria-label="Я собрала все радиостанции мира"></h1>
+<script>
+(function(){var m=innerWidth<760,s=m?['Я собрала','все','радиостанции','мира']:['Я собрала','все радиостанции','мира'],h='',i=0;
+s.forEach(function(l){h+='<span class="str">';l.split('').forEach(function(c){h+=c===' '?'<i class="pr"></i>':'<span class="bk"><b style="--i:'+(i++)+'">'+c+'</b></span>'});h+='</span>'});
+var z=document.getElementById('zast');z.innerHTML='<span aria-hidden="true">'+h+'</span>';var W=innerWidth/2,H=innerHeight/2;z.querySelectorAll('b').forEach(function(b){var r=b.getBoundingClientRect(),x=(r.left+r.width/2-W)/W,y=(r.top+r.height/2-H)/H;b.style.setProperty('--x',(x*3.4).toFixed(2));b.style.setProperty('--y',(y*4.5).toFixed(2));b.style.setProperty('--r',Math.min(1,Math.hypot(x,y)).toFixed(2))})})();
+</script>
+
+<header>
+  <p class="logo">Планета <span>на слух</span></p>
+  <nav aria-label="Главное">
+    <button type="button" id="bIzb" aria-label="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg><span>Избранное</span></button>
+    <button type="button" id="bPoisk" aria-label="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/></svg><span>Найти</span></button>
+    <button type="button" id="bO"><span>О проекте</span></button>
+  </nav>
+</header>
+
+<main id="gr" data-st="zhdu">
+  <div class="txt">
+    <div id="priv"><h2 id="privT">Крутите планету</h2><p id="privP">Радио включится само и будет меняться от страны к стране.</p><p id="privN"></p></div>
+    <div id="efir"><div id="kto"><img id="fl" alt="" width="72" height="54"><h2 id="str" aria-live="polite"></h2></div>
+    <div id="stanR"><p id="stan" aria-live="polite"></p><button type="button" class="srd" id="srdS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div><p id="gde"></p></div>
+  </div>
+  <div class="upr"><div id="mod" hidden><button type="button" id="modP" aria-label="Весь маршрут"><span><b id="modT"></b><i id="modV"></i></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button type="button" id="modX">Выйти</button></div>
+  <button type="button" id="dal" class="kn">Маршруты</button>
+  <button type="button" id="play" class="kn"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Слушать</span></button></div>
+</main>
+
+<div id="gorod" role="dialog" aria-modal="true" aria-labelledby="gorN" tabindex="-1" hidden>
+  <div class="vid"><canvas id="pan" role="img" aria-label="Панорама города"></canvas></div>
+  <button type="button" class="zak" id="gorX" aria-label="Вернуться к планете"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <button type="button" id="gorF" class="srd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg><span id="gorFn"></span></button>
+  <button type="button" id="gorD" class="kn" hidden></button>
+  <div class="vnutri">
+    <div class="gorL"><p id="gorV"></p><h2 id="gorN"></h2><p id="gorP"></p></div>
+    <div id="gorR" data-st="stop"><button type="button" id="gorB"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><div aria-live="polite"><p id="gorI"></p><h3 id="gorT"></h3></div><button type="button" class="srd" id="srdG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div>
+    <canvas id="gorW" aria-hidden="true"></canvas>
+    <div id="gorS" role="group" aria-label="Радио города"></div>
+  </div>
+</div>
+
+<div id="soob" role="status" hidden><p id="soobT"></p><button type="button" id="soobB" hidden></button></div>
+
+<div id="poisk" class="okno" role="dialog" aria-modal="true" aria-label="Поиск станции" hidden><div class="list">
+  <div class="verh"><input id="pole" type="search" aria-label="Страна, город, язык или станция" placeholder="Страна, город, язык" autocomplete="off" spellcheck="false"><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="mesta"><button type="button" data-m="utro" aria-pressed="false">Где сейчас утро</button><button type="button" data-m="noch" aria-pressed="false">Где полночь</button><button type="button" data-m="put">Маршруты</button></div>
+  <div id="rez" aria-live="polite"></div>
+</div></div>
+
+<div id="izb" class="okno" role="dialog" aria-modal="true" aria-labelledby="izbT" hidden><div class="list">
+  <div class="verh"><h2 id="izbT">Избранное</h2><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div id="izbL" class="lenta"></div>
+</div></div>
+
+<div id="marsh" class="okno" role="dialog" aria-modal="true" aria-labelledby="marT" hidden><div class="list">
+  <div class="verh"><h2 id="marT">Маршруты</h2><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="lenta">
+    <section id="marN" hidden><h3 id="marNt"></h3><ol id="marNl"></ol></section>
+    <section class="mk"><p class="fl3"><img src="flagi/bb.svg" alt=""><img src="flagi/br.svg" alt=""><img src="flagi/gb.svg" alt=""></p><h3>Барбадос, <span class="nr">Сан-Паулу</span>, Лондон</h3><p>Послушайте, что сейчас происходит на Барбадосе, потом перенеситесь в Сан-Паулу и завершите в Лондоне.</p><button type="button" class="kn" data-put="gotov">Начать с Барбадоса</button></section>
+    <section class="mk"><h3>Кругосветка</h3><p id="krugP"></p><button type="button" class="kn" data-put="krug">Начать с Токио</button></section>
+    <section class="mk"><h3>Свой маршрут</h3><ol id="svoL"></ol><input id="svoI" type="search" aria-label="Город или страна" placeholder="Город или страна" autocomplete="off" spellcheck="false"><div id="svoR"></div><button type="button" class="kn" data-put="svoi" id="svoB" hidden></button></section>
+  </div>
+</div></div>
+
+<div id="o" class="okno" role="dialog" aria-modal="true" aria-labelledby="oT" hidden><div class="list oList">
+  <img src="foto/maria.webp" alt="Мария Элькина" width="720" height="1280" loading="lazy">
+  <div class="tekst"><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <h2 id="oT">Привет, меня зовут Мария</h2>
+  <p>Я занимаюсь разработкой. Сейчас путешествовать из&nbsp;России стало сложнее, и&nbsp;мне захотелось создать проект, чтобы мы могли путешествовать хотя&nbsp;бы виртуально.</p>
+  <p>Так появилась «Планета на&nbsp;слух». Крутите глобус, путешествуйте по&nbsp;миру, наслаждайтесь атмосферой того, что там происходит. <span id="oN"></span></p>
+  <p>Послушайте, что сейчас на&nbsp;Барбадосе, потом перенеситесь в&nbsp;Сан-Паулу и&nbsp;завершите в&nbsp;Лондоне. Или придумайте свой маршрут.</p>
+  <div class="oK"><button type="button" class="kn" data-put="gotov">На&nbsp;Барбадос</button><button type="button" class="kn vt" id="oM">Свой маршрут</button></div>
+  <p class="avt">Проект Марии Элькиной</p>
+  <p><a href="licenzii.html" target="_blank" rel="noopener">Источники и лицензии</a></p></div>
+</div></div>
+<noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#0a0c18;color:#fff;z-index:99">Чтобы крутить планету и слушать радио, включите JavaScript.</p></noscript>
+<script src="app.js?1798137598" defer></script>
+</body>
+</html>
