@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Экспедиция в Антарктиду на 11 дней. Noonward</title>
+<title>Экспедиция в Антарктиду на 11 дней</title>
 <meta name="description" content="Одиннадцать дней из Ушуайи к Антарктическому полуострову: пролив Дрейка, ледники, киты и пингвины.">
 <meta name="robots" content="noindex,nofollow">
-<meta property="og:title" content="Экспедиция в Антарктиду. Noonward">
+<meta property="og:title" content="Экспедиция в Антарктиду">
 <meta property="og:description" content="Ведите красное судно сквозь лёд: прокрутка раскалывает его прямо на странице.">
 <meta property="og:image" content="https://maria177777773.github.io/previews/elkina-antarktida-2312/kartochka.jpg">
 <meta property="og:type" content="website">
@@ -22,12 +22,12 @@
 <body>
 <a class="k-tekstu" href="#dni">К маршруту</a>
 <header id="shapka">
-  <a class="znak" href="#led">Noonward</a>
-  <button id="tishe" class="kn" type="button" hidden>Выключить звук</button>
+  <a class="znak" href="#led">Бюро путешествий</a>
+  <button id="tishe" class="kn" type="button" aria-pressed="false" aria-label="Включить звук" title="Включить звук"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h5l8-7v22l-8-7H4z" fill="currentColor"/><path class="v" d="M21 11.500q4 4.500 0 9M24.500 7.500q7 8.500 0 17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path class="x" d="M21.500 12.500l7 7m0-7l-7 7" stroke="currentColor" stroke-width="2.800" stroke-linecap="round"/></svg></button>
   <a class="kn kn-kr" href="#zayavka"><span class="nw-dl">Оставить заявку</span><span class="nw-kr" aria-hidden="true">Заявка</span></a>
 <!--nw--><button class="kn nw-kn" type="button" popovertarget="nw-menu"><span>Меню</span><i aria-hidden="true"></i></button><!--/nw--></header>
 <!--nw--><nav id="nw-menu" popover aria-label="Все путешествия">
-  <div class="nw-verh"><a class="nw-imya" href="../elkina-noonward-2312/">Noonward</a><button class="nw-zakryt" type="button" popovertarget="nw-menu" popovertargetaction="hide">Закрыть</button></div>
+  <div class="nw-verh"><a class="nw-imya" href="../elkina-noonward-2312/">Бюро путешествий</a><button class="nw-zakryt" type="button" popovertarget="nw-menu" popovertargetaction="hide">Закрыть</button></div>
   <ul data-lenis-prevent>
     <li><a href="../elkina-noonward-2312/" data-nw="glavnaya">Все путешествия</a></li>
     <li><a href="../elkina-baikal-2312/" data-nw="baikal">Байкал</a></li>
@@ -39,7 +39,7 @@
 </nav><script>addEventListener('pagehide',function(){try{sessionStorage.setItem('nw-iz','antarktida')}catch(e){}});document.querySelector('#nw-menu [aria-current]').addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();document.getElementById('nw-menu').hidePopover()})</script><!--/nw-->
 <main>
 
-<section id="led" class="led">
+<section id="led" data-z="led" class="led">
   <div class="lip">
     <img class="led-f" src="f/more.webp" width="1536" height="1024" alt="Красное экспедиционное судно идёт среди льдин у ледника" fetchpriority="high">
     <canvas id="more" aria-hidden="true"></canvas>
@@ -71,7 +71,7 @@
   </ul>
 </section>
 
-<section id="drejk" class="drejk">
+<section id="drejk" data-z="veter" class="drejk">
   <div class="lip">
     <div class="vod" data-v="volny" style="background-image:url(f/p-volny.webp)"></div>
     <h2 aria-label="Дрейк"><span>Д</span><span>Р</span><span>Е</span><span>Й</span><span>К</span></h2>
@@ -80,57 +80,69 @@
   </div>
 </section>
 
-<section id="dni" class="dni" tabindex="-1">
+<section id="dni" data-z="voda" class="dni" tabindex="-1">
   <div class="lip">
     <h2 class="dni-h">Маршрут по&nbsp;дням</h2>
     <div class="kolco" aria-hidden="true"></div>
     <ol>
-      <li data-d="1 1"><img src="f/m-ushuaia.webp" width="1200" height="900" loading="lazy" alt="Ушуайя: город у подножия снежных гор"><div><p class="kog">День 1</p><h3>Ушуайя</h3><p>Посадка днём, дальше пролив Бигл.</p></div></li>
-      <li data-d="2 3"><img src="f/m-drejk.webp" width="1200" height="900" loading="lazy" alt="Волны открытого океана"><div><p class="kog">Дни 2 и 3</p><h3>Пролив Дрейка</h3><p>Открытый океан. За кормой альбатросы и буревестники.</p></div></li>
-      <li data-d="4 7"><img src="f/m-led.webp" width="1200" height="900" loading="lazy" alt="Надувная лодка идёт к ледяному берегу"><div><p class="kog">Дни с 4 по 7</p><h3>Острова Мельхиор</h3><p>Отсюда идём к проливу Схолларт и дальше вдоль полуострова.</p></div></li>
-      <li data-d="4 7"><img src="f/m-neko.webp" width="1200" height="900" loading="lazy" alt="Ледник спускается к воде в Неко-Харборе"><div><p class="kog">Дни с 4 по 7</p><h3>Неко-Харбор</h3><p>На лодках к берегу, высадка под огромными ледниками.</p></div></li>
-      <li data-d="4 7"><img src="f/m-lokroj.webp" width="1200" height="900" loading="lazy" alt="Порт-Локрой: домики на скале у воды"><div><p class="kog">Дни с 4 по 7</p><h3>Порт-Локрой</h3><p>Проходим канал Неймайер. На берегу музей и почта.</p></div></li>
-      <li data-d="8 8"><img src="f/m-desepshen.webp" width="1200" height="900" loading="lazy" alt="Остров Десепшен: старая китобойная станция на берегу"><div><p class="kog">День 8</p><h3>Остров Десепшен</h3><p>Остров-вулкан. На берегу заброшенная китобойная станция.</p></div></li>
-      <li data-d="9 11"><img src="f/m-aisberg.webp" width="1200" height="900" loading="lazy" alt="Бирюзовые айсберги на воде, за ними снежные горы"><div><p class="kog">Дни с 9 по 11</p><h3>Обратно</h3><p>Снова Дрейк. На одиннадцатый день сходим в Ушуайе.</p></div></li>
+      <li data-d="1 1"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-ush-u.webp"><img src="f/d-ush.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Старый корабль у берега Ушуайи отражается в спокойной воде"></picture><div><p class="kog">День 1</p><h3>Ушуайя</h3><p>Посадка днём, дальше пролив Бигл.</p></div></li>
+      <li data-d="2 3"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-alb-u.webp"><img src="f/d-alb.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Альбатрос летит над самой водой"></picture><div><p class="kog">Дни 2 и 3</p><h3>Пролив Дрейка</h3><p>Открытый океан. За кормой альбатросы и буревестники.</p></div></li>
+      <li data-d="4 7"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-mel-u.webp"><img src="f/d-mel.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Спина кита у ледяного берега"></picture><div><p class="kog">Дни с 4 по 7</p><h3>Острова Мельхиор</h3><p>Отсюда идём к проливу Схолларт и дальше вдоль полуострова.</p></div></li>
+      <li data-d="4 7"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-neko-u.webp"><img src="f/d-neko.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Ледник обрывается в воду в Неко-Харборе"></picture><div><p class="kog">Дни с 4 по 7</p><h3>Неко-Харбор</h3><p>На лодках к берегу, высадка под огромными ледниками.</p></div></li>
+      <li data-d="4 7"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-lok-u.webp"><img src="f/d-lok.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Чёрный домик с красной дверью в Порт-Локрое, вокруг пингвины"></picture><div><p class="kog">Дни с 4 по 7</p><h3>Порт-Локрой</h3><p>Проходим канал Неймайер. На берегу музей и почта.</p></div></li>
+      <li data-d="8 8"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-dec-u.webp"><img src="f/d-dec.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Красные скалы вулкана со снегом на острове Десепшен"></picture><div><p class="kog">День 8</p><h3>Остров Десепшен</h3><p>Остров-вулкан. На берегу заброшенная китобойная станция.</p></div></li>
+      <li data-d="9 11"><picture><source media="(max-width:899px),(max-aspect-ratio:1/1)" srcset="f/d-obr-u.webp"><img src="f/d-obr.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="Красные суда в порту Ушуайи на закате"></picture><div><p class="kog">Дни с 9 по 11</p><h3>Обратно</h3><p>Снова Дрейк. На одиннадцатый день сходим в Ушуайе.</p></div></li>
     </ol>
     <div class="dni-k"><button class="kr" type="button" data-sh="-1" aria-label="Предыдущая остановка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button class="kr" type="button" data-sh="1" aria-label="Следующая остановка"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button><p>Порядок высадок меняют лёд и погода</p></div>
   </div>
 </section>
 
-<section id="kity" class="kity">
+<section id="kity" data-z="kit" class="kity">
   <div class="lip">
     <div class="vod" data-v="kit" style="background-image:url(f/p-kit.webp)"></div>
     <div class="ki-t"><h2>Пять минут, и&nbsp;он снова наверху</h2><p>Летом горбатый кит редко ныряет дольше. Возвращаются они сюда в декабре.</p><button class="kn" type="button" id="poet">Послушать кита</button></div>
-    <div class="kos"><div class="vod" data-v="kosatkib" style="background-image:url(f/p-kosatki.webp)"></div><div class="ki-t"><h2>Косатки разгоняются до&nbsp;56&nbsp;км/ч</h2></div></div>
+    <div class="kos"><div class="vod" data-v="kosatki" style="background-image:url(f/p-kosatki.webp)"></div><div class="ki-t"><h2>Косатки разгоняются до&nbsp;56&nbsp;км/ч</h2></div></div>
   </div>
 </section>
 
-<section id="lodka" class="lodka">
+<section id="lodka" data-z="voda" class="lodka">
   <div class="lip">
     <div class="bereg"></div><canvas class="sled" aria-hidden="true"></canvas><div class="lod" aria-hidden="true"></div>
     <div class="lo-t"><h2>На берег идём на&nbsp;лодках</h2><p>На каждые двадцать гостей один гид, не меньше.</p></div>
   </div>
 </section>
 
-<section id="pyat" class="pyat">
+<section id="pyat" data-z="veter" class="pyat">
   <div class="lip">
     <div class="sneg"></div>
     <div class="ping" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="py-t"><h2>Замрите</h2><p class="py-p">Не двигайтесь, и пингвины подойдут.</p></div>
+    <div class="py-t"><h2>Замрите</h2><p class="py-p">Не двигайтесь, и пингвины подойдут.</p></div>
     <p class="metr" aria-hidden="true"><b>14</b> м</p>
-    <div class="okno"><div class="vod" data-v="pingvinb" style="background-image:url(f/p-pingvinb.webp)"></div><div class="ok-t"><h2>Пингвины<br>подходят<br>сами</h2><p>Людям к&nbsp;животным на&nbsp;берегу нельзя подходить ближе пяти метров. Пингвины могут подойти и&nbsp;ближе.</p><button class="kn" type="button" id="esche">Показать ещё раз</button></div></div>
+    <div class="okno"><div class="vod" data-v="krylya" style="background-image:url(f/p-krylya.webp)"></div><div class="ok-t"><h2>Пингвины<br>подходят<br>сами</h2><p>Людям к&nbsp;животным на&nbsp;берегу нельзя подходить ближе пяти метров. Пингвины могут подойти и&nbsp;ближе.</p><button class="kn" type="button" id="esche">Показать ещё раз</button></div></div>
   </div>
 </section>
 
-<section id="vecher" class="vecher">
+<section id="staya" class="staya" data-z="pingviny" aria-label="Пингвины">
+  <div class="lip">
+    <div class="st" data-g="idut" data-zz="pingviny" style="--c:#0b57c9"><div class="vod" style="background-image:url(f/p-idut.webp)"></div><div class="st-t"><h2>Пингвины <b>идут</b></h2><p>Пингвины Адели на кромке льда</p></div></div>
+    <div class="st" data-g="pryg" data-zz="voda" style="--c:#0a2bd6"><div class="vod" style="background-image:url(f/p-pryg.webp)"></div><div class="st-t"><p class="h2"><span aria-hidden="true">Пингвины </span><b>прыгают</b></p><p>Адели прыгают с льдины в воду</p></div></div>
+    <div class="st" data-g="plyv" data-zz="voda" style="--c:#04124a"><div class="vod" style="background-image:url(f/p-plyv.webp)"></div><div class="st-t"><p class="h2"><span aria-hidden="true">Пингвины </span><b>плывут</b></p><p>Императорские пингвины в океане</p></div></div>
+    <div class="st" data-g="vereni" data-zz="veter" style="--c:#0072e5"><div class="vod" style="background-image:url(f/p-vereni.webp)"></div><div class="st-t"><p class="h2"><span aria-hidden="true">Пингвины </span><b>скользят</b></p><p>На животе вдоль ледяной стены</p></div></div>
+    <div class="st" data-g="ptenec" data-zz="pingviny" style="--c:#00839e"><div class="vod" style="background-image:url(f/p-ptenec.webp)"></div><div class="st-t"><p class="h2"><span aria-hidden="true">Пингвины </span><b>ждут</b></p><p>Птенец императорского пингвина</p></div></div>
+    <div class="st" data-g="malysh" data-zz="pingviny" style="--c:#b9210a"><div class="vod" style="background-image:url(f/p-malysh.webp)"></div><div class="st-t"><p class="h2"><span aria-hidden="true">Пингвины </span><b>растут</b></p><p>Пингвины Адели с птенцом</p></div></div>
+    <div class="st-k" role="group" aria-label="Видео с пингвинами"><button type="button" aria-label="Пингвины идут"><img src="f/k-idut.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" aria-label="Пингвины прыгают"><img src="f/k-pryg.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" aria-label="Пингвины плывут"><img src="f/k-plyv.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" aria-label="Пингвины скользят"><img src="f/k-vereni.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" aria-label="Пингвины ждут"><img src="f/k-ptenec.webp" width="160" height="160" loading="lazy" alt=""></button><button type="button" aria-label="Пингвины растут"><img src="f/k-malysh.webp" width="160" height="160" loading="lazy" alt=""></button></div>
+  </div>
+</section>
+
+<section id="vecher" data-z="veter" class="vecher">
   <div class="lip">
     <div class="den"></div><div class="noch"></div>
     <div class="ve-t"><h2>Летом светло больше двадцати часов в&nbsp;сутки</h2></div>
-    <label class="polz"><span>Полдень</span><input type="range" min="0" max="100" value="0" aria-label="Время суток: от полудня до заката"><span>Закат</span></label>
+    <label class="polz"><span>Полдень</span><input type="range" min="0" max="100" value="0" aria-label="Время суток: от полудня до полуночи"><span>Полночь</span></label>
   </div>
 </section>
 
-<section id="kogda" class="kogda">
+<section id="kogda" data-z="led" class="kogda">
   <h2>Когда плыть</h2>
   <div class="mf" aria-hidden="true"><i style="--b:url(f/mg-nov.webp);--s:url(f/mg-nov-s.webp);background-position:50% 62%"></i><i style="--b:url(f/mg-dek.webp);--s:url(f/mg-dek-s.webp);background-position:50% 42%"></i><i style="--b:url(f/mg-yan.webp);--s:url(f/mg-yan-s.webp);background-position:50% 86%"></i><i style="--b:url(f/mg-fev.webp);--s:url(f/mg-fev-s.webp);background-position:50% 62%"></i><i style="--b:url(f/mg-mar.webp);--s:url(f/mg-mar-s.webp);background-position:50% 60%"></i></div>
   <div class="mes">
@@ -142,7 +154,7 @@
   </div>
 </section>
 
-<section id="zayavka" class="zayavka">
+<section id="zayavka" data-z="voda" class="zayavka">
   <canvas class="sled" aria-hidden="true"></canvas><div class="sud" aria-hidden="true"></div>
   <div class="za-t">
     <h2>Место на&nbsp;борту</h2>
@@ -156,12 +168,9 @@
       <p id="otvet" role="status" tabindex="-1"></p>
     </form>
   </div>
-  <footer><!--nw--><nav class="nw-f" aria-label="Другие путешествия"><a href="../elkina-noonward-2312/">Все путешествия</a><a href="../elkina-baikal-2312/">Байкал</a><a href="../elkina-afrika-2312/">Африка</a></nav><!--/nw-->    <p>Концепция сайта. Агентство вымышлено, тур не продаётся. Дизайн и код: Мария Элькина.</p>
-    <details><summary>Съёмка и авторы</summary>
-      <p>Фото: Ушуайя, <a href="https://commons.wikimedia.org/wiki/File:Ushuaia_panorama_feb_2015.JPG">Gastón Cuello</a>, CC BY-SA 4.0. Неко-Харбор и Десепшен, <a href="https://commons.wikimedia.org/wiki/File:00_2195_Neko_Harbour_-_Antarctic_Peninsula.jpg">W. Bulach</a>, <a href="https://commons.wikimedia.org/wiki/File:Deception_Islands_-_Whalers_Bay.jpg">CC BY-SA 4.0</a>. Порт-Локрой, <a href="https://commons.wikimedia.org/wiki/File:Port_Lockroy.JPG">Shimmy Berkley</a>, CC BY-SA 3.0. Ноябрь и январь, <a href="https://commons.wikimedia.org/wiki/File:Iceberg_in_Paradise_Harbour,_Antarctica_(6087379161).jpg">Liam Quinn</a>, <a href="https://commons.wikimedia.org/wiki/File:Ad%C3%A9lie_Penguin_chick_asking_for_food_(5917129919).jpg">CC BY-SA 2.0</a>, фон расширен. Декабрь, <a href="https://commons.wikimedia.org/wiki/File:Wilhelmina_Bay_Antarctica_Humpback_Whale_6_(46421727295).jpg">Gary Bembridge</a>, CC BY 2.0, цвет усилен. Февраль и март, <a href="https://commons.wikimedia.org/wiki/File:Una_Peaks_Of_Lemaire_Channel.jpg">owamux</a>, <a href="https://commons.wikimedia.org/wiki/File:Stunning_Lemaire_Channel.jpg">CC BY 2.0</a>. Снимки обрезаны, цвет усилен.</p>
-      <p>Видео: Pexels, <a href="https://www.pexels.com/video/11279748/">горбатый кит</a>, <a href="https://www.pexels.com/video/5607993/">косатки</a>, <a href="https://www.pexels.com/video/6299731/">пингвин</a>, <a href="https://www.pexels.com/video/37259189/">волны</a>, <a href="https://www.pexels.com/video/6299771/">айсберги</a>, <a href="https://www.pexels.com/video/6299773/">лодка у ледника</a>.</p>
-      <p>Песня горбатого кита: <a href="https://www.fisheries.noaa.gov/national/science-data/sounds-ocean-mammals">NOAA Fisheries</a>. Судно, лёд и звери в сцене с ледовым каналом нарисованы нейросетью.</p>
-    </details>
+  <footer><!--nw--><nav class="nw-f" aria-label="Другие путешествия"><a href="../elkina-noonward-2312/">Все путешествия</a><a href="../elkina-baikal-2312/">Байкал</a><a href="../elkina-afrika-2312/">Африка</a></nav><!--/nw-->
+    <p>Проект Марии Элькиной</p>
+    <p><a class="avt" href="avtory.html">Фото, видео и звуки</a></p>
   </footer>
 </section>
 </main>
