@@ -29,7 +29,7 @@ a{color:inherit;text-underline-offset:4px}
 .ge-foto img{display:block;width:100%;height:auto;border-radius:46% 46% 34px 34px;box-shadow:-22px 22px 0 #ff2e88,0 50px 90px -30px rgba(3,0,30,.9);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(2deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 
 /* заголовки стола той же величины, что и на всей странице */
-.om{padding-top:clamp(40px,6vw,90px)}
+.om{padding-top:clamp(56px,8vw,120px);padding-bottom:0}
 .om .om-stol-prof{margin-top:0}
 .om .om-shapka h2{font-weight:500;font-size:clamp(46px,6.4vw,100px);line-height:.95;letter-spacing:-.055em;margin-left:-.04em;white-space:nowrap}
 @media (min-width:1200px){
@@ -43,6 +43,8 @@ a{color:inherit;text-underline-offset:4px}
 .uch-vysshee li:hover{transform:rotate(-1.2deg) scale(1.015)}
 .uch-vysshee li:nth-child(even):hover{transform:rotate(1.2deg) scale(1.015)}
 .uch-vysshee strong{font-weight:600;font-size:clamp(34px,4.6vw,76px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.uch-vysshee i{font-style:normal;white-space:nowrap}
+.uch{padding-top:clamp(56px,7vw,104px)}
 .uch-vysshee span{font-size:clamp(18px,1.5vw,22px);font-weight:500}
 .uch-lime{--c:#d8ff1f}.uch-pink{--c:#ff9fd6}.uch-yellow{--c:#ffe600}.uch-orange{--c:#ffa347}
 .uch-podp{margin:clamp(56px,7vw,100px) 0 30px;max-width:22em;font-size:clamp(26px,3vw,46px);font-weight:500;line-height:1.16;letter-spacing:-.025em}
@@ -92,5 +94,5 @@ a{color:inherit;text-underline-offset:4px}
 @media (min-width:1200px){
   .om .om-stol-prof .om-shapka{position:static;width:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:48px;margin-bottom:3cqw}
   .om .om-stol-prof .om-sovet{max-width:22em;margin:0!important}
-  .om .om-stol-vne .om-pole{height:48.5cqw}
+  .om .om-stol-vne .om-pole{height:46cqw}
 }
