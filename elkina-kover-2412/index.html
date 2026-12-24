@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ночной Петербург на ковре</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Рыжий кот в жёлтых очках летит на ковре над Невой, Исаакием и крышами Петербурга.">
+<meta name="theme-color" content="#0b0838"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0838'/%3E%3Crect x='4' y='12' width='11' height='8' rx='1' fill='none' stroke='%23ffc400' stroke-width='3'/%3E%3Crect x='17' y='12' width='11' height='8' rx='1' fill='none' stroke='%23ffc400' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="shrift/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geologica;src:url(shrift/geologica-cyrillic.woff2)format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(shrift/geologica-latin.woff2)format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0b0838;color:#fff;font:500 18px/1.4 Geologica,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#mir{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity 1.2s}.gotovo #mir{opacity:1}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#zast{position:fixed;left:clamp(20px,6vw,96px);top:0;bottom:0;width:min(600px,44vw);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:26px;pointer-events:none;transition:opacity .6s,visibility .6s}
+.igra #zast{opacity:0;visibility:hidden}
+h1{font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.98;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 30px #0b083899}
+#zast p{font-size:clamp(18px,1.5vw,22px);max-width:24em;text-shadow:0 1px 14px #0b0838cc}
+#poletel{pointer-events:auto;background:#ffc400;color:#0b0838;font-weight:750;font-size:24px;min-height:68px;padding:0 44px;border-radius:14px;transition:background .2s,transform .15s}#poletel:hover{background:#ffd84d}#poletel:active{transform:scale(.97)}#poletel:disabled{opacity:0;visibility:hidden}
+#polosa{width:min(320px,70vw);height:6px;border-radius:3px;background:#ffffff2e;overflow:hidden}#polosa i{display:block;height:100%;background:#ffc400;transform:scaleX(0);transform-origin:0 0;transition:transform .3s}.gotovo #polosa{display:none}
+.panel{position:fixed;display:flex;gap:8px;opacity:0;transition:opacity .6s}.gotovo .panel{opacity:1}
+#rez{right:24px;top:24px}.panel button{min-height:52px;background:#0b0838b8;border-radius:12px;font-size:17px;transition:background .2s}
+#rez button{width:148px}.panel button:hover{background:#1c1670}#rez button[aria-pressed=true]{background:#fff;color:#0b0838}
+#malo{right:24px;bottom:24px}#malo button{height:52px;padding:0 20px}#zvuk{width:52px;padding:0!important;display:grid;place-items:center}#zvuk[aria-pressed=false] .volna{display:none}#zvuk[aria-pressed=true] .net{display:none}
+#nadpis{position:fixed;left:50%;top:104px;transform:translate(-50%,-12px);max-width:min(720px,calc(100vw - 32px));width:max-content;text-align:center;background:#0b0838c7;border-radius:14px;padding:14px 24px;font-size:20px;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}#nadpis.vid{opacity:1;transform:translate(-50%,0)}
+#dj{position:fixed;width:132px;height:132px;margin:-66px;border-radius:50%;border:2px solid #ffffff80;background:#0b083833;pointer-events:none}#dj i{position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:#ffc400}
+#bystro{display:none}[hidden]{display:none!important}
+dialog{margin:auto;border:0;border-radius:18px;background:#fff;color:#0b0838;padding:32px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#0b0838a6}dialog h2{font-size:28px;line-height:1.1;margin-bottom:14px}dialog p{margin-bottom:12px}dialog a{color:#2a1fb0}#izz{background:#0b0838;color:#fff;min-height:52px;padding:0 28px;border-radius:12px;margin-top:8px}
+@media(pointer:coarse){.igra #bystro{display:block;position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom));height:72px;padding:0 26px;background:#ffc400;color:#0b0838;font-weight:750;font-size:20px;border-radius:14px;touch-action:none}}
+@media(max-width:820px){#zast{left:20px;right:20px;width:auto;justify-content:flex-start;padding-top:calc(84px + env(safe-area-inset-top));gap:14px}h1{font-size:clamp(40px,12vw,64px)}
+#poletel{position:fixed;left:20px;right:20px;bottom:calc(88px + env(safe-area-inset-bottom))}#polosa{position:fixed;left:20px;right:20px;width:auto;bottom:120px}
+#rez{left:12px;right:12px;top:calc(12px + env(safe-area-inset-top))}#rez button{flex:1;width:auto;font-size:16px;padding:0 4px;white-space:nowrap}#malo{left:20px;right:auto;bottom:calc(24px + env(safe-area-inset-bottom))}.igra #izk{display:none}#nadpis{top:calc(84px + env(safe-area-inset-top));font-size:18px;padding:12px 18px}}
+@media(max-height:520px){#zast{gap:12px;width:46vw}h1{font-size:36px}#poletel{min-height:52px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="mir" tabindex="-1" aria-label="Полёт на ковре над Петербургом"></canvas>
+<main id="zast"><h1>Ночной Петербург на ковре</h1><p>Рыжий кот знает, где в городе спрятаны пять сюрпризов.</p><div id="polosa" role="progressbar" aria-label="Загрузка"><i></i></div><p id="oshibka" hidden>Не получилось открыть город. Обнови страницу или зайди из другого браузера.</p><button id="poletel" disabled>Полетели</button></main>
+<nav class="panel" id="rez" aria-label="Время"><button data-r="noch">Ночь</button><button data-r="belaya">Белая ночь</button><button data-r="zima">Зимний день</button></nav>
+<div class="panel" id="malo"><button id="izk">Кто помог</button><button id="zvuk" aria-pressed="true" aria-label="Звук"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v6h4l6 5V5L8 10z" fill="currentColor"/><path class="volna" d="M18 9.5a5 5 0 0 1 0 7M21 6.5a9.500 9.500 0 0 1 0 13"/><path class="net" d="M18 10l6 6M24 10l-6 6"/></svg></button></div>
+<button id="bystro">Быстрее</button><div id="dj" hidden><i></i></div><div id="nadpis" role="status"></div>
+<dialog id="iz" aria-labelledby="izh"><h2 id="izh">Кто помог коту</h2><p>Улицы и дома: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a>, лицензия ODbL.</p><p>Музыка: Kevin MacLeod, <a href="https://incompetech.com" target="_blank" rel="noopener">incompetech.com</a>, лицензия <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Dreamer, Gymnopedie No 1, Dance of the Sugar Plum Fairy.</p><p><a href="LICENSE.md" target="_blank">Все лицензии</a></p><button id="izz">Закрыть</button></dialog>
+<script type="module" src="igra.js"></script></body></html>
