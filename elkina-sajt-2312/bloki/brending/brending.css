@@ -85,7 +85,10 @@
 .br-krug:has(:focus-visible),.br-mini:has(:focus-visible),.br-sh:has(:focus-visible){outline:3px dashed #fff;outline-offset:4px;border-radius:18px}
 /* образцы узоров крупные: рисунок виден сразу */
 #br-p-uzor .br-obr{grid-template-columns:repeat(3,1fr);gap:9px}
-.br-obrazec{width:auto;height:80px;border-radius:20px}
+/* высота страницы не меняется при переходе на вкладку «Узор» */
+.br-obrazec{width:auto;height:64px;border-radius:20px}
+@media (min-width:1181px){.br-pravo{min-height:455px}}
+@media (min-width:1181px) and (min-height:900px){.br-obrazec{height:74px}.br-pravo{min-height:495px}}
 .br-obrazec i{border-radius:20px;box-shadow:none}
 .br-obrazec:hover i{transform:scale(1.03)}
 .br-obrazec:has(:checked) i{transform:none;outline:none;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #140c56}

@@ -18,7 +18,7 @@ const RAZV=[
  [p('b23'),p('b20')],[a('vstrecha','Встреча','#ffe600'),p('v6')],G('g11','#1f46ff'),
  [p('b25'),p('b13')],[{t:'s',i:['g3','g16']},p('b16')],[a('glavnaya','Вызовы','#d2231c','#fff'),p('v9')],G('g17','#f0eadb'),
  [p('b27'),a('nagrady','Награды','#6a2cf5','#fff')],G('g15','#111')];
-const STENA=[['b9',-1.42,-.36,-8],['v2',-1.83,.02,5],['v11',-1.38,.42,7],['v8',1.42,-.37,7],['v3',1.85,.03,-6],['v7',1.4,.43,-8]];
+const STENA=[['b9',-1,-.42,-8,.86],['v2',-1,.03,5,.42],['v11',-1,.47,7,.82],['v8',1,-.43,7,.86],['v3',1,.02,-6,.42],['v7',1,.46,-8,.82]];// плакат, сторона, высота, наклон, отступ от края экрана
 const EKR={golosa:'голосование за книгу',kniga:'чтение книги по главам',vstrecha:'встреча клуба по сценарию',glavnaya:'вызов недели',nagrady:'песо и коллекция портретов'};
 const imya=o=>o.t==='a'?'Экран клуба: '+EKR[o.i]:o.t==='s'?o.i.map(imya0).join('. '):o.t==='0'?'':imya0(o.i),imya0=i=>'Плакат «'+P[i]+'»';
 let KN=[];// [{l,r}]
@@ -46,7 +46,7 @@ const sc=$('.che-scena'),mir=el('div','che-mir'),kn=el('div','che-kniga');
 const doskL=el('div','che-dosk che-dosk-l'),doskP=el('div','che-dosk che-dosk-p'),obL=el('div','che-obrez che-obrez-l'),obP=el('div','che-obrez che-obrez-p'),
  stL=el('div','che-st che-st-l'),stP=el('div','che-st che-st-p'),tL=el('div','che-ten che-ten-l'),tP=el('div','che-ten che-ten-p');
 kn.append(doskL,doskP,obL,obP,stL,stP,tL,tP);
-for(const[i,x,y,r]of STENA){const e=el('div','che-plakat');e.style.cssText=`--che-x:${x};--che-y:${y};--che-r:${r}deg`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
+for(const[i,x,y,r,k]of STENA){const e=el('div','che-plakat');e.style.cssText=`--che-x:${x};--che-y:${y};--che-r:${r}deg;--che-k:${k}`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
 mir.append(kn);sc.append(mir);
 const schet=$('.che-schet'),chtec=$('.che-chtec');
 let W=0,H=0,s=0,hod=null,intro=null,otkryta=false;

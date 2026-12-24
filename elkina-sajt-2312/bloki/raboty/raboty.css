@@ -183,7 +183,7 @@
   .rb-beda{top:12px;transform:translateX(-50%);padding:10px 16px;font-size:17px;line-height:1.4}
   .rb-pult{gap:0;padding:30px 4px 2px}.rb-pult input{margin:0 4px}
 }
-@media (prefers-reduced-motion:reduce){.rb *,.rb *::before,.rb *::after{transition:none!important;animation-duration:3s!important}}
+@media (prefers-reduced-motion:reduce){.rb *,.rb *::before,.rb *::after{transition:none!important;animation-duration:3s!important}.rb .rb-klub-karta *{animation:none!important}}
 
 /* стикер-кот рядом с «мега довольны» */
 
@@ -194,7 +194,10 @@
 .rb-dovolny .rb-imya{text-wrap:balance}
 
 /* Клуб в телефоне: отдельный большой проект, своя светлая карточка и веер из телефонов */
-.rb .rb-klub-karta{--kk:#14121c;position:relative;overflow:hidden;margin-top:clamp(80px,9vw,150px);padding:clamp(40px,5vw,80px) clamp(20px,3.4vw,56px) clamp(44px,5vw,72px);border-radius:clamp(30px,3.6vw,52px);color:var(--kk);background:#12c2ff}
+.rb .rb-klub-karta{--kk:#14121c;position:relative;margin-top:clamp(80px,9vw,150px);padding:clamp(40px,5vw,80px) clamp(20px,3.4vw,56px) clamp(44px,5vw,72px);border-radius:clamp(30px,3.6vw,52px);color:var(--kk);background:#ff9ac6 linear-gradient(104deg,#ffe600 8%,#ffa02e 28%,#ff6fb3 50%,#b79bff 72%,#12c2ff 92%) var(--cv,50%) 0/460% 100%}
+/* цвет карточки: длинная лента цветов плакатов медленно едет туда и обратно, место --cv ставит raboty.js. Голубого рядом с жёлтым нет: там был бы зелёный.
+   Отдельного слоя и маски тут нарочно нет: с ними страница рисовалась вдвое медленнее */
+#klub-ekrany{overflow-x:clip}
 .rb-klub-verh{display:none}
 .rb .rb-klub-karta .rb-zag{font-size:clamp(48px,8.4vw,136px);font-weight:600;line-height:.96;letter-spacing:-.055em}
 .rb .rb-klub-lid{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;margin-top:clamp(22px,2.4vw,36px)}
@@ -207,9 +210,35 @@
 .rb-ekrany li:nth-child(1){transform:translateY(54px) rotate(-6deg)}.rb-ekrany li:nth-child(2){transform:translateY(16px) rotate(-3deg)}
 .rb-ekrany li:nth-child(4){transform:translateY(16px) rotate(3deg)}.rb-ekrany li:nth-child(5){transform:translateY(54px) rotate(6deg)}
 .rb-ekrany a{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--kk);text-decoration:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.rb-ekrany b{order:1;padding:9px 20px;border-radius:999px;background:#14121c;color:var(--f);font-size:18px;font-weight:560;line-height:1.3;white-space:nowrap}
 .rb-ekrany img{order:2;width:100%;height:auto;margin-top:16px;border:6px solid #15141b;border-radius:34px;background:#15141b;box-shadow:0 26px 44px rgba(0,40,90,.34)}
-.rb .rb-ekrany span{order:3;margin-top:16px;font-size:17px;line-height:1.4;text-wrap:balance}
+/* новый плакат пришёл: от среднего телефона к крайним бежит волна. Между волнами телефоны стоят и ничего не стоят процессору */
+.rb-volna-a li:not(.rb-zvuk){animation:rb-hop-a .8s cubic-bezier(.3,.7,.3,1)}.rb-volna-b li:not(.rb-zvuk){animation:rb-hop-b .8s cubic-bezier(.3,.7,.3,1)}
+.rb .rb-ekrany li:nth-child(1),.rb .rb-ekrany li:nth-child(5){animation-delay:.13s}
+@keyframes rb-hop-a{35%{translate:0 -26px;rotate:-2.5deg}70%{translate:0 5px;rotate:.8deg}}
+@keyframes rb-hop-b{35%{translate:0 -26px;rotate:2.5deg}70%{translate:0 5px;rotate:-.8deg}}
+.rb-klub-stoit .rb-ekrany li,.rb-klub-stoit .rb-ekrany *{animation-play-state:paused}
+/* средний телефон: плакаты и дорожки */
+.rb-ekrany .rb-zvuk{flex-grow:1.24;display:flex;flex-direction:column;align-items:center}
+.rb-zv{container-type:inline-size;order:2;display:flex;flex-direction:column;width:100%;aspect-ratio:600/1305;margin-top:16px;border:6px solid #15141b;border-radius:38px;overflow:hidden;background:#15141b;box-shadow:0 30px 54px rgba(20,10,60,.42)}
+.rb-zv-ekv{flex:none;display:flex;align-items:center;justify-content:center;gap:1.6cqw;height:13cqw}
+.rb-zv-ekv i{width:1.8cqw;height:7cqw;border-radius:9px;background:var(--rb-c,#ffe600);transform:scaleY(var(--v,.25))}
+.rb-zv-stena{position:relative;flex:none;width:100%;aspect-ratio:760/688;overflow:hidden;background:#15141b}
+.rb .rb-ekrany .rb-zv-stena img{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;object-fit:cover;visibility:hidden;scale:calc(1 + var(--gr,0)*.07)}
+.rb .rb-ekrany .rb-zv-stena .rb-tut{z-index:2;visibility:visible;animation:rb-pl-vhod .75s cubic-bezier(.2,1.2,.35,1) backwards}
+.rb .rb-ekrany .rb-zv-stena .rb-ushel{z-index:1;visibility:visible;animation:rb-pl-uhod .75s ease-in both}
+@keyframes rb-pl-vhod{from{transform:translateY(108%) rotate(-16deg)}to{transform:none}}
+@keyframes rb-pl-uhod{to{transform:translateY(-40%) rotate(9deg) scale(.8)}}
+.rb-zv-dor{flex:1;min-height:0;display:flex;flex-direction:column}
+.rb-zv-dor button{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:4cqw;width:100%;padding:0 6cqw 0 5cqw;border:0;border-radius:0;background:var(--c);color:var(--t);cursor:pointer;transition:flex-grow .5s cubic-bezier(.3,1.3,.5,1)}
+.rb-zv-dor button.rb-tut{flex-grow:1.55}
+.rb .rb-zv-dor button:focus-visible{outline-color:currentColor;outline-offset:-6px}
+.rb-zv-dor svg{flex:none;width:13cqw;height:13cqw;padding:3cqw;border-radius:50%;background:var(--t);fill:var(--c)}
+.rb-zv-dor .rb-p2,.rb-igraet .rb-tut .rb-p1{display:none}.rb-igraet .rb-tut .rb-p2{display:inline}
+.rb-zv-volna{flex:1;min-width:0;display:flex;align-items:center;gap:1cqw;height:62%}
+.rb-zv-volna i{flex:1;min-width:0;height:var(--h);border-radius:9px;background:currentColor;opacity:.5}
+.rb-tut .rb-zv-volna i{opacity:1}
+.rb-igraet .rb-tut .rb-zv-volna i{opacity:.35}.rb-igraet .rb-tut .rb-zv-volna .rb-byl{opacity:1;transform:scaleY(1.2)}
+@media(hover:hover){.rb-zv-dor button:hover{flex-grow:1.55}}
 @media(hover:hover){.rb-ekrany a:hover{transform:translateY(-22px) scale(1.05)}}
 .rb-ekrany a:focus-visible{transform:translateY(-22px)}
 .rb-ekrany.rb-zhdet li:nth-child(1){transform:translate(200%,90px) scale(.82)}.rb-ekrany.rb-zhdet li:nth-child(2){transform:translate(100%,90px) scale(.86)}
@@ -244,6 +273,8 @@
   .rb .rb-ekrany{align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:14px calc(50% - min(30vw,130px)) 40px;scrollbar-width:none;overscroll-behavior-x:contain}
   .rb-ekrany::-webkit-scrollbar{display:none}
   .rb .rb-ekrany li{flex:none;width:min(60vw,260px);scroll-snap-align:center;transform:none}
+  .rb-ekrany li{animation:none!important}
+  .rb .rb-ekrany .rb-zvuk{width:min(68vw,290px)}
   .rb-klub-karta .rb-tochki{margin-top:-14px}.rb-klub-karta .rb-tochki i{background:rgba(20,18,28,.25)}.rb-klub-karta .rb-tochki i.rb-tut{background:#14121c}
   .rb .rb-mob{grid-template-columns:minmax(0,1fr);gap:18px;margin-inline:calc(12px - var(--rb-kraj))}
   .rb .rb-mob li{padding:32px 20px 28px}

@@ -41,33 +41,19 @@
 
 .ft-nb{white-space:nowrap}
 
-/* мультяшная Мария с табличкой: выглядывает из круга. Все размеры в долях сцены, снимок 1254×1254 */
-.ft-m{position:relative;width:100%;aspect-ratio:1;container-type:inline-size}
-.ft-m-krug{position:absolute;left:6.1%;top:11.2%;width:87.7%;height:87.7%;border-radius:50%;background:radial-gradient(circle at 50% 34%,#ff7ab4,#ff2e88 62%)}
-.ft-m-okno{position:absolute;inset:0;perspective:1200px;clip-path:polygon(-10% -20%,110% -20%,110% 97.8%,51.5% 97.8%,51.0% 97.8%,47.6% 97.8%,44.3% 97.8%,40.9% 97.8%,37.5% 97.1%,34.1% 95.9%,30.7% 94.4%,27.3% 92.6%,23.9% 90.3%,24% 100%,-10% 100%)}
-.ft-m-telo{position:absolute;inset:0;transform-origin:50% 100%}
-/* позы меняются мгновенно, без наложения (иначе видны три руки); новую картинку futer.js декодирует заранее */
-.ft-m-poza{position:absolute;inset:0;opacity:0;transform-origin:50% 100%}
-.ft-m-poza.ft-m-est{opacity:1;z-index:1}
-.ft-m-poza img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ft-m .ft-m-ruka{transform-origin:12.5% 71.2%}
-.ft-m-tab{position:absolute;z-index:2;left:52%;top:55.6%;width:37%;height:41.9%;color:#140c56;text-decoration:none;text-align:center;border-radius:3.6cqw}
-.ft-m-qr{position:absolute;left:8%;top:6%;width:77%;height:auto;fill:#140c56;background:#fff;box-shadow:0 0 0 1.2cqw #fff}
-.ft-m-slova{position:absolute;inset:auto 0 0;height:25%;display:flex;flex-wrap:wrap;gap:0 .28em;place-content:center;align-items:center;font-weight:600;font-size:max(17px,3.5cqw);line-height:1.05;letter-spacing:-.03em}
-.ft-m-slova>span{white-space:nowrap}
-.ft-m-sam{display:none}
-@media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(380px,42vw,640px);gap:clamp(24px,3vw,56px)}.ft-m{margin-top:clamp(-150px,-9vw,-60px)}}
-/* телефон и планшет: сканировать нечем, табличка сама кнопка */
+/* QR-код и «Написать мне»: одна большая кнопка */
+.ft-qr{display:grid;gap:clamp(14px,1.4vw,22px);justify-items:center;width:100%;padding:clamp(22px,2vw,32px) clamp(22px,2vw,32px) clamp(18px,1.6vw,26px);border-radius:clamp(28px,2.6vw,42px);background:#fff;color:#140c56;font-weight:600;font-size:clamp(22px,2vw,32px);line-height:1.1;letter-spacing:-.03em;text-align:center;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.ft-qr:hover{transform:rotate(-2deg) scale(1.03);background:#ffe14a}
+.ft .ft-qr:focus-visible{border-radius:clamp(28px,2.6vw,42px)}
+.ft-qr-kod{display:block;width:100%;height:auto;fill:#140c56}
+.ft-qr-sam{display:none}
+@media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(260px,24vw,380px);gap:clamp(24px,5vw,90px)}}
+/* телефон и планшет: сканировать нечем, остаётся одна кнопка с самолётиком */
 @media (max-width:999px),(hover:none){
-  .ft-m-qr{display:none}
-  .ft-m-tab::before{content:"";position:absolute;inset:6%;border-radius:3cqw;background:#4a17e0;box-shadow:0 5px 0 #2b0a96;transition:transform .15s,box-shadow .15s}
-  .ft-m-tab:active::before{transform:translateY(4px);box-shadow:0 1px 0 #2b0a96}
-  .ft-m-slova{inset:auto 0 14%;height:auto;flex-direction:column;color:#fff;font-size:max(18px,5.2cqw)}
-  .ft-m-sam{display:block;position:absolute;left:33%;top:16%;width:34%;fill:#ffe14a}
+  .ft-qr-kod{display:none}
+  .ft-qr-sam{display:block;width:clamp(44px,8vw,64px);fill:#ff2e88}
 }
-@media (max-width:760px){.ft-m{order:-1;width:min(100%,430px);margin:-46px auto -6px}}
-.ft[data-idet] .ft-m-poza{animation:ft-dysh 3.6s ease-in-out infinite}
-.ft[data-idet] .ft-m-ruka{animation:ft-mashet .62s ease-in-out infinite alternate}
-@keyframes ft-dysh{50%{transform:scale(1.004,1.014)}}
-@keyframes ft-mashet{from{transform:rotate(-9deg)}to{transform:rotate(7deg)}}
-@media (prefers-reduced-motion:reduce){.ft-m *{animation:none!important;transition:none!important}}
+@media (max-width:760px){
+  .ft-verh{gap:26px}.ft-qr{grid-template-columns:auto auto;align-items:center;justify-content:center;min-height:84px;padding:16px 24px}
+  .ft-qr-sam{width:34px}.ft-kn{display:none}
+}

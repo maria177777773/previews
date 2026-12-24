@@ -46,8 +46,13 @@
 .pl-krupno{position:absolute;z-index:2;border-radius:20px;overflow:hidden;transform-origin:0 0;box-shadow:0 34px 80px rgba(10,4,40,.34)}
 .pl-krupno img{width:100%;height:100%;object-fit:cover}
 .polet .pl-knopki .pl-sajt{display:grid;place-items:center;color:var(--pl-ink);text-decoration:none;grid-column:1/-1}.polet .pl-knopki .pl-sajt[hidden]{display:none}
-.pl-lico img.pl-smena,.pl-krupno img.pl-smena{position:absolute;inset:0;opacity:0;transition:none;animation:pl-smena 12s linear infinite}
-@keyframes pl-smena{0%{opacity:0}3%,29%{opacity:1}32%,100%{opacity:0}}
+.pl-lico img.pl-smena,.pl-krupno img.pl-smena{position:absolute;inset:0;opacity:0;transition:none;animation:pl-smena4 12s linear infinite}
+@keyframes pl-smena4{0%{opacity:0}3%,29%{opacity:1}32%,100%{opacity:0}}
+@keyframes pl-smena6{0%{opacity:0}3%,19%{opacity:1}22%,100%{opacity:0}}
+/* ролик и живые волны лежат поверх снимка и проявляются, когда пошли */
+.pl-zhiv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s}.pl-zhiv.pl-est{opacity:1}
+.polet .pl-zhiv :is(canvas,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1}
+.pl-tiho .pl-zhiv{display:none}
 @media (prefers-reduced-motion:reduce){.pl-smena{display:none}}
 .pl-tekst{position:absolute;z-index:3}
 .polet .pl-tekst h3{font-weight:500;font-size:clamp(30px,min(3.5vw,7svh),58px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance;outline:none}

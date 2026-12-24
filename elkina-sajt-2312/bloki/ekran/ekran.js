@@ -192,6 +192,21 @@ const rub=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0'),puh=x
 const sm=(n,x,y,s=1,r=0,o=1)=>{n.style.transform=`translate(${x}cqw,${y}cqw) rotate(${r}deg) scale(${s})`;n.style.opacity=o;};
 const duga=(a,b,h,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)-h*4*k*(1-k)];
 const SCENY={
+// HR-панель: те же три ленты, что в живой панели (raboty.js, frame), палитра «Фарфор», холст мельче
+hr:v=>{
+  const c=document.createElement('canvas'),W=c.width=440,H=c.height=248,g=c.getContext('2d'),B=g.createImageData(W,H),b=B.data,F=new Uint32Array(b.buffer),pole=el('div','ek-hr-pole','менеджер продаж'),kn=el('div','ek-hr-kn','Создать вакансию'),zag=el('div','ek-hr-zag');
+  zag.append(el('span','','Новая вакансия'),el('b','','Кого ищем?'));pole.append(el('i'));v.append(c,zag,pole,kn);
+  const L=W*.29,R=W-L,cy=H/2,S=Math.min(W*.53,H),C=[[0x5c,0xbd,0xdd,0x8b,0x95,0xfa],[0x8b,0x95,0xfa,0xfb,0x96,0xcc],[0xfb,0x96,0xcc,0xfd,0x93,0x51]],sin=Math.sin,PI2=Math.PI;
+  const line=(x,y,r,bl,cr,cg,cb,al)=>{const q=r+2.35*bl,z=Math.min(H,Math.ceil(y+q));for(let j=Math.max(0,Math.floor(y-q)),k=4*(j*W+x);j<z;j++,k+=W*4){const u=(j-y)/Math.max(r,.01),d=Math.max(0,(Math.abs(j-y)-r)/bl),e=d*d,o=al/(1+e*(1.9+e*(1.65+e*1.3))),n=1-o,w=o*(5+35*Math.max(0,Math.min(1,-u-.12)));b[k]=n*b[k]+cr*o+w;b[k+1]=n*b[k+1]+cg*o+w;b[k+2]=n*b[k+2]+cb*o+w;}};
+  let bylo=-99;const end=Math.ceil(L+(R-L)*.26);
+  const f=ms=>{if(ms&&ms-bylo<33&&ms>bylo)return;bylo=ms;const t=2+ms*.00085;F.fill(0xfffcf8f4);
+    for(let x=0;x<end;x++){const q=x/L,s=Math.min(1,q),u=1-s,dy=.044*sin(t*1.56)*sin(s*PI2),r=S*(.025+.027*u*u+.005*sin(t*1.22-s*4)),bl=S*(.009+.116*u*u+.002*sin(t+s*6)),op=Math.min(1,Math.max(0,(end-x)/(end-L)))*(.8+.18*s);
+      for(let i=0;i<3;i++){const c=C[i],val=i===0?-.295-.105*sin(s*4.6+.35+sin(t*.72)*1.42)-.039*sin(t*1.25+s*5):i===1?-.129+.19*Math.cos(s*5.25+.12+sin(t*.73)*1.14)+.035*sin(t*1.44):.295+.137*sin(s*5.12+.38-sin(t*.7)*1.28)+.037*sin(t*1.43-s*5),
+        y=cy+S*(dy+val*(1-s*s)*(1-.18*s)*(i===1?.96:1)+(i-1)*s*.024),m=i===1?.5+.48*sin(4.65*s-1.42+.4*sin(t)):s*s,cr=c[0]+(c[3]-c[0])*m,cg=c[1]+(c[4]-c[1])*m,cb=c[2]+(c[5]-c[2])*m,d=(s-((t*.58+i/3)%1.6-.32))/.18,gl=40/(1+d*d);
+        line(x,y,r*1.1,bl+S*.069,cr,cg,cb,.16*op);line(x,y,r,bl,cr+gl,cg+gl,cb+gl,op);}}
+    for(let x=Math.round(R);x<W;x++){const u=(x-R)/(W-R);line(x,cy,S*.009,S*(.002+u*u*.048),139,149,250,(.82-.8*u)*.94);line(x,cy,0,S*(.026+u*.062),139,149,250,.35);}
+    g.putImageData(B,0,0);};
+  return{f,konec:0};},
 // переписка собирает договор: каждый ответ открывает следующую часть листа, в конце прилетают договор и счёт
 dogovor:v=>{
   const ch=el('div','ek-db-chat'),list=img('bot-dogovor.webp',560,792,'ek-db-dog'),sch=el('div','ek-db-sch');
@@ -255,18 +270,38 @@ const zhivie=new Set();let plId=0,plT=0;
 const plKadr=n=>{plId=0;const d=Math.min(50,n-(plT||n));plT=n;let est1=false;for(const p of zhivie)if(p.vid){p.t+=d;p.f(p.t);est1=true;}if(est1&&!document.hidden&&!tiho.matches&&plStoit===null)plId=requestAnimationFrame(plKadr);};
 const plGo=()=>{if(tiho.matches||plStoit!==null){for(const p of zhivie)p.f(plStoit!==null?plStoit:p.konec);return;}if(!plId){plT=0;plId=requestAnimationFrame(plKadr);}};
 const plGl=new IntersectionObserver(e=>{for(const x of e){const p=x.target.ekPl;x.target.classList.toggle('ek-zh',x.isIntersecting);if(p){p.vid=x.isIntersecting;}const vd=x.target.ekVd;if(vd){if(x.isIntersecting&&!tiho.matches)vd.play().catch(()=>{});else vd.pause();}}plGo();});
-// плитки с роликом: играет, только пока плитка на экране
-const VIDEO={kniga:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/kniga-2.mp4',lev:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/lev.mp4',antarktida:'https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/antarktida.mp4'};
-const plitka=(f,t,scn)=>{const li=el('li'),o=el('div','ek-pl');
-  if(scn==='video'){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp?v=2`});vd.setAttribute('aria-label',t);vd.src=VIDEO[f];o.append(vd);o.ekVd=vd;}
-  else if(scn){const v=el('div','ek-pl-v ek-pl-'+f);o.append(v);o.setAttribute('aria-hidden','true');const s=SCENY[scn](v);o.ekPl={t:0,vid:false,...s};zhivie.add(o.ekPl);s.f(0);}
-  else{const im=new Image(880,495);im.loading='lazy';im.decoding='async';im.src=`${BAZA}l-${f}.webp`;im.alt=t;im.draggable=false;im.dataset.uiSnimok='';o.append(im);}
+const CDN='https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/';
+// f: имя картинки img/l-<f>.webp, t: подпись, vid1: чем живёт плитка (см. LENTA), n: номер по порядку
+const plitka=([f,t,vid1],n)=>{const li=el('li'),o=el('div','ek-pl'),rolik=/\.mp4$/.test(vid1||'')&&vid1;if(n%2)o.classList.add('ek-pl-proezd');
+  if(rolik){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp?v=4`});vd.setAttribute('aria-label',t);vd.src=/^https?:/.test(rolik)?rolik:CDN+rolik;o.append(vd);o.ekVd=vd;}
+  else if(SCENY[vid1]){const v=el('div','ek-pl-v ek-pl-'+f);o.append(v);o.setAttribute('aria-hidden','true');const s=SCENY[vid1](v);o.ekPl={t:0,vid:false,...s};zhivie.add(o.ekPl);s.f(0);}
+  else{if(vid1==='stoit')o.classList.add('ek-pl-stoit');const im=new Image(880,495);im.loading='lazy';im.decoding='async';im.src=`${BAZA}l-${f}.webp`;im.alt=t;im.draggable=false;im.dataset.uiSnimok='';o.append(im);}
   plGl.observe(o);li.append(o,el('p','',t));return li;};
 
 // ---------- бегущие строки
-const LENTA=[["volna-fm","Планета «Волна FM»"],["kniga","Живая книга","video"],["tigry","Игра «Голодные тигры»","tigry"],["dzhentlmeny","«Джентльмены»: путеводитель по сериалу"],["antarktida","Антарктида: сайт экспедиции","video"],["propuska","«Человеки»: персонал на ивенты"],["tender","«Тендер-Печь»: из задания в смету","tp"+TP],["lev","Африка: сайт путешествия","video"],["ekrany","Корпоративный книжный клуб"],["bot-kp","Бот делает КП из одной фразы"],["baikal","Байкал: зимний тур"],["stena","Плакаты книжного клуба Че"],["byuro","Бюро путешествий"],["hr-panel","HR-панель"],["trenazher","Игра: тренажёр продаж"],["dogovor","Бот собирает договор и счёт из переписки","dogovor"],["prokat-2","Каталог оборудования"]];
+// новая плитка = одна строка: ['имя','Подпись','чем живёт']; картинка 16:9 лежит в img/l-<имя>.webp
+// чем живёт: пусто = снимок с медленным наездом; 'stoit' = снимок целиком, без наезда; 'x.mp4' = ролик с CDN (или полный адрес), картинка служит обложкой; имя из SCENY = живая сцена
+// лента едет вправо: сначала видны первые строки, следом слева входят последние
+const LENTA=[
+['lev','Африка: сайт путешествия','lev.mp4'],
+['volna-fm','Планета «Волна FM»'],
+['kniga','Живая книга','kniga-4.mp4'],
+['tigry','Игра «Голодные тигры»','tigry'],
+['dzhentlmeny','«Джентльмены»: путеводитель по сериалу'],
+['antarktida','Антарктида: сайт экспедиции','antarktida.mp4'],
+['propuska','«Человеки»: персонал на ивенты'],
+['tender','«Тендер-Печь»: из задания в смету','tp'+TP],
+['ekrany','Корпоративный книжный клуб'],
+['bot-kp','Бот делает КП из одной фразы'],
+['baikal','Байкал: зимний тур'],
+['stena','Книжный клуб Че'],
+['trenazher','Игра: тренажёр продаж'],
+['dogovor','Бот собирает договор и счёт из переписки','dogovor'],
+['prokat','Каталог оборудования','stoit'],
+['hr-panel','HR-панель','hr'],
+];
 // бегущие строки: первый элемент уходит в конец, копий нет
-$('.ek-lenta-raboty ul').append(...LENTA.map(x=>plitka(...x)));
+$('.ek-lenta-raboty ul').append(...LENTA.map(plitka));
 tiho.addEventListener('change',plGo);document.addEventListener('visibilitychange',plGo);
 blok.querySelectorAll('.ek-lenta').forEach(l=>{
   const u=l.firstElementChild,v0=+l.dataset.skorost;let x=0,v=v0,navel=false,fok=false,tyan=null,vid=false,id=0,t0=0;
@@ -293,7 +328,8 @@ const SLOI=['#ff3d8b','#ffd21a','#38e1ff','#4a17e0'],ZAD=95,DL=760,VSEGO=DL+ZAD*
 let W,H,X,Y,R,m=0,nap=0,id=0,t0=0,cel=null,vr=0,sm2=0,akt=-1;
 const sceny=[...kl.querySelectorAll('.ek-sc')],GOT=[],shar=kl.querySelector('.ek-sc-shar canvas');
 // картинки сцены: скачать и раскодировать заранее; клякса показывает только готовую сцену
-const gruz=i=>GOT[i]||(GOT[i]=Promise.all([...[...sceny[i].querySelectorAll('img')].map(s=>{s.src=BAZA+s.dataset.src;return s.decode().catch(()=>{});}),...(i>1&&document.fonts?[document.fonts.load('700 40px EkRuka','Мария?').catch(()=>{})]:[])]).then(()=>{if(i===1)zemlya();sceny[i].gotova=true;}));
+// loading='eager' обязателен: сборка ставит всем картинкам lazy, а скрытая (hidden) ленивая картинка не грузится никогда, и сцена «Игры» не наступала
+const gruz=i=>GOT[i]||(GOT[i]=Promise.all([...[...sceny[i].querySelectorAll('img')].map(s=>{s.loading='eager';s.src=BAZA+s.dataset.src;return s.decode().catch(()=>{});}),...(i>1&&document.fonts?[document.fonts.load('700 40px EkRuka','Мария?').catch(()=>{})]:[])]).then(()=>{if(i===1)zemlya();sceny[i].gotova=true;}));
 const zaranee=()=>sceny.forEach((_,i)=>gruz(i));
 {const f=()=>setTimeout(zaranee,600);document.readyState==='complete'?f():addEventListener('load',f,{once:true});for(const n of['pointerenter','touchstart','focus'])kn.addEventListener(n,zaranee,{once:true,passive:true});}
 // Земля: настоящая карта, натянутая на шар, крутится под лапами тигра
@@ -305,10 +341,10 @@ const zemlya=()=>{try{const s=sceny[1].querySelector('img'),w=1024,h=512,c=docum
 const NS='http://www.w3.org/2000/svg',cherty=ssyl.map(a=>{const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('class','ek-m-ch');s.setAttribute('aria-hidden','true');p.setAttribute('pathLength','1');s.append(p);a.append(s);return p;});
 const cherta=t=>{const a=ssyl[akt];if(!a)return;const w=a.offsetWidth,h=Math.max(12,Math.min(26,w*.05)),n=Math.max(6,Math.round(w/46)),s=w/n;let d='';for(let i=0;i<=n;i++){const x=i*s,y=h/2+h*.3*Math.sin(i*1.25+t/210)*(.55+.45*Math.sin(i*.6-t/530));d+=i?`Q${(x-s/2).toFixed(1)} ${(y+h*.16*Math.sin(i*2.1+t/300)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`:`M0 ${y.toFixed(1)}`;}
   const v=cherty[akt].parentNode;v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.style.height=h+'px';cherty[akt].setAttribute('d',d);};
-// клякса стоит вплотную к словам: слева от неё список, на узком экране список сверху
+// слева список, справа от него с воздухом клякса; на узком экране список сверху
 const mesto=()=>{const s=sp.getBoundingClientRect(),st=kl.style,uz=W<=900&&W<H;let r,x,y;
   if(uz){const niz=ssyl.at(-1).offsetTop+ssyl.at(-1).offsetHeight,ost=H-niz;r=Math.min(W*1.04,ost*1.12);x=(W-r)/2;y=niz+(ost-r)/2+r*.015;}
-  else{const pr=s.left+Math.max(...ssyl.map(a=>a.offsetLeft+a.offsetWidth));r=Math.min(H*1.02,(W-pr)*1.06);x=pr-r*.045;y=(H-r)/2;}
+  else{const pr=s.left+Math.max(...ssyl.map(a=>a.offsetLeft+a.offsetWidth)),zaz=Math.max(34,Math.min(120,W*.05)),ost=W-pr-zaz;r=Math.min(H*1.02,ost*.98);x=pr+zaz+(ost-r)/2;y=(H-r)/2;}
   st.left=x+'px';st.top=y+'px';st.width=r+'px';};
 const razmer=()=>{const d=Math.min(1.5,dpr());W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);const r=kn.getBoundingClientRect();X=r.left+r.width/2;Y=r.top+r.height/2;R=Math.hypot(Math.max(X,W-X),Math.max(Y,H-Y));};
 const klyaksa=(c,p,n)=>{if(p<=0)return;const e=vhvyh(p),r0=mix(kn.offsetWidth*.42,R*1.3,e),A=.3*Math.sin(Math.PI*Math.min(1,p*1.04))*(p<1?1:0),N=84,P=[];g.fillStyle=c;

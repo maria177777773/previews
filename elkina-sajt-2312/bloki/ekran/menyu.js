@@ -9,7 +9,8 @@ const SLOI=['#ff3d8b','#ffd21a','#38e1ff','#4a17e0'],ZAD=95,DL=760,VSEGO=DL+ZAD*
 let W,H,X,Y,R,m=0,nap=0,id=0,t0=0,cel=null,vr=0,sm2=0,akt=-1;
 const sceny=[...kl.querySelectorAll('.ek-sc')],GOT=[],shar=kl.querySelector('.ek-sc-shar canvas');
 // картинки сцены: скачать и раскодировать заранее; клякса показывает только готовую сцену
-const gruz=i=>GOT[i]||(GOT[i]=Promise.all([...[...sceny[i].querySelectorAll('img')].map(s=>{s.src=BAZA+s.dataset.src;return s.decode().catch(()=>{});}),...(i>1&&document.fonts?[document.fonts.load('700 40px EkRuka','Мария?').catch(()=>{})]:[])]).then(()=>{if(i===1)zemlya();sceny[i].gotova=true;}));
+// loading='eager' обязателен: сборка ставит всем картинкам lazy, а скрытая (hidden) ленивая картинка не грузится никогда, и сцена «Игры» не наступала
+const gruz=i=>GOT[i]||(GOT[i]=Promise.all([...[...sceny[i].querySelectorAll('img')].map(s=>{s.loading='eager';s.src=BAZA+s.dataset.src;return s.decode().catch(()=>{});}),...(i>1&&document.fonts?[document.fonts.load('700 40px EkRuka','Мария?').catch(()=>{})]:[])]).then(()=>{if(i===1)zemlya();sceny[i].gotova=true;}));
 const zaranee=()=>sceny.forEach((_,i)=>gruz(i));
 {const f=()=>setTimeout(zaranee,600);document.readyState==='complete'?f():addEventListener('load',f,{once:true});for(const n of['pointerenter','touchstart','focus'])kn.addEventListener(n,zaranee,{once:true,passive:true});}
 // Земля: настоящая карта, натянутая на шар, крутится под лапами тигра
@@ -21,10 +22,10 @@ const zemlya=()=>{try{const s=sceny[1].querySelector('img'),w=1024,h=512,c=docum
 const NS='http://www.w3.org/2000/svg',cherty=ssyl.map(a=>{const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');s.setAttribute('class','ek-m-ch');s.setAttribute('aria-hidden','true');p.setAttribute('pathLength','1');s.append(p);a.append(s);return p;});
 const cherta=t=>{const a=ssyl[akt];if(!a)return;const w=a.offsetWidth,h=Math.max(12,Math.min(26,w*.05)),n=Math.max(6,Math.round(w/46)),s=w/n;let d='';for(let i=0;i<=n;i++){const x=i*s,y=h/2+h*.3*Math.sin(i*1.25+t/210)*(.55+.45*Math.sin(i*.6-t/530));d+=i?`Q${(x-s/2).toFixed(1)} ${(y+h*.16*Math.sin(i*2.1+t/300)).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`:`M0 ${y.toFixed(1)}`;}
   const v=cherty[akt].parentNode;v.setAttribute('viewBox',`0 0 ${w} ${h}`);v.style.height=h+'px';cherty[akt].setAttribute('d',d);};
-// клякса стоит вплотную к словам: слева от неё список, на узком экране список сверху
+// слева список, справа от него с воздухом клякса; на узком экране список сверху
 const mesto=()=>{const s=sp.getBoundingClientRect(),st=kl.style,uz=W<=900&&W<H;let r,x,y;
   if(uz){const niz=ssyl.at(-1).offsetTop+ssyl.at(-1).offsetHeight,ost=H-niz;r=Math.min(W*1.04,ost*1.12);x=(W-r)/2;y=niz+(ost-r)/2+r*.015;}
-  else{const pr=s.left+Math.max(...ssyl.map(a=>a.offsetLeft+a.offsetWidth));r=Math.min(H*1.02,(W-pr)*1.06);x=pr-r*.045;y=(H-r)/2;}
+  else{const pr=s.left+Math.max(...ssyl.map(a=>a.offsetLeft+a.offsetWidth)),zaz=Math.max(34,Math.min(120,W*.05)),ost=W-pr-zaz;r=Math.min(H*1.02,ost*.98);x=pr+zaz+(ost-r)/2;y=(H-r)/2;}
   st.left=x+'px';st.top=y+'px';st.width=r+'px';};
 const razmer=()=>{const d=Math.min(1.5,dpr());W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);const r=kn.getBoundingClientRect();X=r.left+r.width/2;Y=r.top+r.height/2;R=Math.hypot(Math.max(X,W-X),Math.max(Y,H-Y));};
 const klyaksa=(c,p,n)=>{if(p<=0)return;const e=vhvyh(p),r0=mix(kn.offsetWidth*.42,R*1.3,e),A=.3*Math.sin(Math.PI*Math.min(1,p*1.04))*(p<1?1:0),N=84,P=[];g.fillStyle=c;

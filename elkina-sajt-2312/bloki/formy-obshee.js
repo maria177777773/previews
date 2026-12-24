@@ -7,9 +7,13 @@ const zhdu=ms=>new Promise(r=>setTimeout(r,ms));
 /* ТОЧКА ПОДКЛЮЧЕНИЯ ОТПРАВКИ, одна на обе формы.
    zayavka = {forma:'dialog'|'papka', nuzhno:['сайт',…], primery:['Клуб Че',…], imya:'Анна', svyaz:{vid:'tg'|'max'|'tel', znachenie:'@nik' или '+7 (916) …'}}
    vid 'max': ответить в Max на этот номер; 'tel': позвонить.
-   Сейчас это пауза, данные никуда не уходят, поэтому primer:true и на экране успеха написано, что это пример.
+   Приём: https://maria-works.ru/zayavka (Hetzner, служба maria-zayavki, исходник ~/projects/maria-works/zayavki).
    Когда утвердят адрес: отправить zayavka сюда и вернуть {}. Не дошло: бросить ошибку, форма сама попросит повторить, введённое останется. */
-async function otpravit(zayavka){await zhdu(1700);return{primer:true};}
+async function otpravit(zayavka){
+  const st=new AbortController(),t=setTimeout(()=>st.abort(),20000);
+  try{const [r]=await Promise.all([fetch('https://maria-works.ru/zayavka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(zayavka),signal:st.signal}),zhdu(700)]);
+    if(!r.ok)throw new Error(r.status);return{};}finally{clearTimeout(t);}
+}
 
 /* Маска: шаблон виден всегда, цифры встают на места при вводе, вставке, автозаполнении и удалении */
 const SH='+7 (___) ___-__-__',P=[4,5,6,9,10,11,13,14,16,17];

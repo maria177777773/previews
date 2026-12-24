@@ -11,7 +11,7 @@ new IntersectionObserver(e=>sten.classList.toggle('kj-mimo',!e[0].isIntersecting
 {const kn=$$('.kj-roli button'),scena=$('.kj-lyudi'),lyudi=$$('img',scena),st=$('.kj-status');
 const ris=()=>{const n=kn.filter(b=>b.getAttribute('aria-pressed')==='true').length;
   lyudi.forEach(m=>m.classList.toggle('kj-tut',kn[m.dataset.r].getAttribute('aria-pressed')==='true'));
-  st.textContent=n===6?'Вся команда собрана одной заявкой':n?`В заявке ${n} из 6, позовите остальных`:'Заявка пустая, выберите, кто нужен';};
+  st.textContent=n===6?'Вся команда в заявке':`В заявке ${n} из 6`;};
 const nazh=i=>{kn[i].setAttribute('aria-pressed',String(kn[i].getAttribute('aria-pressed')!=='true'));ris();};
 kn.forEach((b,i)=>b.onclick=()=>nazh(i));
 // рамки вырезок перекрываются, поэтому человека ищем по месту нажатия: x в точках исходного снимка
@@ -56,8 +56,14 @@ $$('.kj-prez').forEach(k=>{
 });
 
 // HR-панель: три экрана
-{const kn=$$('.kj-vkl button'),ek=$$('.kj-ekr picture');
-kn.forEach((b,i)=>b.onclick=()=>{kn.forEach((x,n)=>{x.setAttribute('aria-pressed',String(n===i));ek[n].hidden=n!==i;});});}
+{const kn=$$('.kj-vkl button'),ok=$$('.kj-ekr,.kj-ttel');
+kn.forEach((b,i)=>b.onclick=()=>{kn.forEach((x,n)=>x.setAttribute('aria-pressed',String(n===i)));ok.forEach(o=>[...o.children].forEach((e,n)=>e.hidden=n!==i));});}
+
+// «Антарктида»: просили меньше движения, остаётся постер
+if(tiho.matches){const v=$('.kj-antv');v.autoplay=false;v.pause();}
+
+// клуб и «Джентльмены»: цвет и кадры меняются, только пока блок виден
+$$('.kj-che,.kj-dz').forEach(s=>new IntersectionObserver(e=>s.classList.toggle('kj-zhiv',e[0].isIntersecting)).observe(s));
 
 })();
 

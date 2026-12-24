@@ -52,18 +52,18 @@ var Mockup = (function (window) {
     { id: 'g-flame',  g: 'grad', name: 'Пламя',    grad: ['#f0c330', '#ff6a00', '#c8292f'] },
     { id: 'g-pastel', g: 'grad', name: 'Пастель',  grad: ['#b7a3e8', '#e8b4b8', '#ffd3a5'] },
     { id: 'g-rainbow',g: 'grad', name: 'Радуга',   grad: ['#ff2d95', '#ff6a00', '#f0c330', '#c6f400', '#1aa3b8', '#6c2bd9'] },
-    { id: 'u-telefon', g: 'pat', name: 'Алло, это успех', pat: 'foto', a: '#c8325a', b: '#e0a040', w: 706 },
-    { id: 'u-pomada', g: 'pat', name: 'Помада войны', pat: 'foto', a: '#d0305c', b: '#e08a50', w: 706 },
-    { id: 'u-zonty', g: 'pat', name: 'Дождь по расписанию', pat: 'foto', a: '#0f3a24', b: '#1d2914', w: 353 },
-    { id: 'u-buldog', g: 'pat', name: 'Сэр Гав', pat: 'foto', a: '#e0a010', b: '#bd8c2b', w: 706 },
-    { id: 'u-karty', g: 'pat', name: 'Туз в подкладке', pat: 'foto', a: '#69204e', b: '#69304e', w: 353 },
-    { id: 'u-glenchek', g: 'pat', name: 'Ваше высочество', pat: 'foto', a: '#7e7785', b: '#7e7785', w: 353 },
-    { id: 'u-yolochka', g: 'pat', name: 'Профессор в загуле', pat: 'foto', a: '#b78364', b: '#b78364', w: 353 },
-    { id: 'u-tartan', g: 'pat', name: 'Без килта', pat: 'foto', a: '#8a2434', b: '#712e39', w: 353 },
-    { id: 'u-kruassan', g: 'pat', name: 'Круассан по любви', pat: 'foto', a: '#c8141c', b: '#d22727', w: 706 },
-    { id: 'u-beret', g: 'pat', name: 'Берет и не отдаёт', pat: 'foto', a: '#ea578f', b: '#ea578f', w: 706 },
-    { id: 'u-bashnya', g: 'pat', name: 'Башню снесло', pat: 'foto', a: '#2a2aa8', b: '#332e9d', w: 706 },
-    { id: 'u-lapka', g: 'pat', name: 'Лапки прочь', pat: 'foto', a: '#d6507a', b: '#d6507a', w: 353 }
+    { id: 'u-leopard', g: 'pat', name: 'Кошка на работе', pat: 'foto', a: '#915c25', b: '#915c25', w: 706, meh: 0.07 },
+    { id: 'u-svirl', g: 'pat', name: 'Семидесятые до утра', pat: 'foto', a: '#c97a70', b: '#c97a70', w: 706 },
+    { id: 'u-lapka', g: 'pat', name: 'Лапки прочь', pat: 'foto', a: '#d86e90', b: '#d86e90', w: 353 },
+    { id: 'u-zebra', g: 'pat', name: 'Не всё чёрно-белое', pat: 'foto', a: '#a29c92', b: '#a29c92', w: 706, meh: 0.055 },
+    { id: 'u-shahmat', g: 'pat', name: 'Шах и поплыл', pat: 'foto', a: '#a69dac', b: '#a69dac', w: 706 },
+    { id: 'u-meh', g: 'pat', name: 'Гладить можно', pat: 'foto', a: '#ede9de', b: '#ede9de', w: 706, meh: 0.1 },
+    { id: 'u-bukle', g: 'pat', name: 'Петля за петлёй', pat: 'foto', a: '#c56a7e', b: '#c56a7e', w: 353, rel: 5 },
+    { id: 'u-gibiskus', g: 'pat', name: 'Отпуск не кончился', pat: 'foto', a: '#c84940', b: '#c84940', w: 706 },
+    { id: 'u-loskut', g: 'pat', name: 'Всё лучшее сразу', pat: 'foto', a: '#a77175', b: '#a77175', w: 706, rel: 2.5 },
+    { id: 'u-yolochka', g: 'pat', name: 'Профессор в загуле', pat: 'foto', a: '#be9c81', b: '#be9c81', w: 353 },
+    { id: 'u-dzhins', g: 'pat', name: 'Карманы полны', pat: 'foto', a: '#586a84', b: '#586a84', w: 706, rel: 2.5 },
+    { id: 'u-polosy', g: 'pat', name: 'Шезлонг занят', pat: 'foto', a: '#ec8b88', b: '#ec8b88', w: 706 }
   ];
   var SIZE = 800;
   function hexToRgb(h) {
@@ -611,9 +611,9 @@ var RAMKI = { kreslo: [82, 104, 717, 689], podushka: [87, 105, 711, 694], koktej
 var SHRIFTY = Mockup.FONTS.map(function (f) { return { name: f.name, family: 'br-' + f.family, weight: f.weight }; });
 // у каждого изделия своя ткань и свой цвет надписи
 var vid = {
-  kreslo: { c: 'u-telefon', ink: null }, podushka: { c: 'u-buldog', ink: null }, koktejl: { c: 'u-pomada', ink: null },
-  stol: { c: 'u-bashnya', ink: null }, krug: { c: 'u-lapka', ink: null }, svis: { c: 'u-tartan', ink: null },
-  pled: { c: 'u-glenchek', ink: null }, shezlong: { c: 'u-beret', ink: null }
+  kreslo: { c: 'fuchsia', ink: null }, podushka: { c: 'u-leopard', ink: null }, koktejl: { c: 'u-gibiskus', ink: null },
+  stol: { c: 'u-shahmat', ink: null }, krug: { c: 'u-svirl', ink: null }, svis: { c: 'u-loskut', ink: null },
+  pled: { c: 'u-yolochka', ink: null }, shezlong: { c: 'u-polosy', ink: null }
 };
 // как узор лежит на изделии: ps крупность, pl плоскости (k контур или o овал, m наклон ткани), zone место надписи
 var LEZHIT = {
@@ -643,6 +643,14 @@ function fotoUzora(c) { return baza + c.id.replace('u-', 'uzor-') + '.webp'; }
 function gotovaTkan(id) {
   var c = tkan(vid[id].c);
   return !c.pat || c.img ? Promise.resolve() : Mockup.loadImage(fotoUzora(c)).then(function (i) { c.img = i; });
+}
+// в ленте изделия мелкие: им хватает маленькой плитки, большая грузится только при выборе
+function melkaya(id) {
+  var c = tkan(vid[id].c);
+  if (!c.pat) return Promise.resolve(c);
+  if (!c.m) c.m = Mockup.loadImage(fotoUzora(c).replace('.webp', '-m.webp')).then(function (i) { return Object.assign({}, c, { id: c.id + '-m', img: i }); });
+  c.m.catch(function () { c.m = null; });
+  return c.m;
 }
 function rgb(h) { var n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 function sred(c) {
@@ -782,34 +790,51 @@ var PECH = [3, 1.5];                       // поле печати на сте�
 function Puf(baza) {
   var cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: true });
   if (!gl || !gl.getExtension('OES_standard_derivatives')) return null;
-  var self = this, an = gl.getExtension('EXT_texture_filter_anisotropic'), n = 0, prog, pol, buf, ram, mesto = {}, tex = {};
+  var self = this, an = gl.getExtension('EXT_texture_filter_anisotropic'), n = 0, prog, progM, pol, buf, ram, mesto = {}, tex = {};
   cv.width = cv.height = 4;
-  self.cv = cv; self.ugol = -0.42; self.zhiv = false;
+  self.cv = cv; self.ugol = -0.42; self.zhiv = false; self.per = 1; self.sloi = 14;
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.zhiv = false; });
   cv.addEventListener('webglcontextrestored', function () { pusk(); if (self.vernut) self.vernut(); });
   var OBSH = 'uniform mat4 M;uniform mat3 R;uniform vec4 F;';
-  var VS = 'attribute vec4 p;attribute vec3 n;attribute vec2 u;attribute vec4 s;' + OBSH +
+  // ворс: сетка рисуется слоями, каждый слой чуть дальше от ткани, на нём остаются только волоски
+  var VS = 'attribute vec4 p;attribute vec3 n;attribute vec2 u;attribute vec4 s;uniform float sl,dl,per;uniform vec2 rost;' + OBSH +
     'varying vec3 N,V;varying vec2 U;varying vec4 S;varying float B,Y;' +
-    'void main(){vec3 q=p.xyz/20000.;U=u/5000.;S=s/127.;B=p.w;Y=(q.y+.94)/1.6;N=R*n;vec4 c=M*vec4(q,1.);V=vec3(0.,0.,6.4)-vec3(c.x,c.y,c.z);' +
+    'void main(){vec3 q=p.xyz/20000.;U=u/5000.;S=s/127.;B=p.w;Y=(q.y+.94)/1.6;float o=mix(rost.x,rost.y,1.-smoothstep(per-.16,per,Y));q+=(normalize(n)*sl-vec3(0.,.45*sl*sl,0.))*dl*o;q.y=max(q.y,-.94);N=R*n;vec4 c=M*vec4(q,1.);V=vec3(0.,0.,6.4)-vec3(c.x,c.y,c.z);' +
     'float w=6.4-c.z;gl_Position=vec4(c.x*F.x+F.z*w,c.y*F.y+F.w*w,(w-6.4)*.2*w,w);}';
-  var FS = '#extension GL_OES_standard_derivatives:enable\nprecision highp float;uniform mat3 R;uniform sampler2D tk,rl,cv,pc;uniform float vid;uniform vec2 pole;' +
+  var FS = '#extension GL_OES_standard_derivatives:enable\nprecision highp float;uniform mat3 R;uniform sampler2D tk,rl,cv,cs,pc,vo;uniform float vid,vid2,per,rel,sl,dl;uniform vec2 pole,rost;' +
     'varying vec3 N,V;varying vec2 U;varying vec4 S;varying float B,Y;' +
     'vec3 lin(vec3 c){return pow(c,vec3(2.2));}' +
-    'void main(){vec3 n=normalize(N),v=normalize(V);' +
-    'vec3 px=dFdx(V),py=dFdy(V);vec2 ux=dFdx(U),uy=dFdy(U);vec3 a=cross(py,n),b=cross(n,px);' +
-    'vec3 T=a*ux.x+b*uy.x,K=a*ux.y+b*uy.y;float q=inversesqrt(max(max(dot(T,T),dot(K,K)),1e-12));' +
-    'vec3 r=texture2D(rl,U*1.5).xyz*2.-1.;n=normalize(n-(T*r.x+K*r.y)*q*.38);' +
-    'vec3 c=vid<.5?texture2D(cv,vec2(.5,clamp(Y,.02,.98))).rgb:texture2D(cv,U/3.7+.5).rgb;c=lin(c);' +
-    'float f=texture2D(tk,U*.42).g;' +
-    'vec2 w=(U-vec2(0.,.07))/pole+.5;if(B>.5&&w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.){vec4 t=texture2D(pc,w);c=mix(c,lin(t.rgb/max(t.a,.004)),t.a);}' +
-    'c*=.82+.36*f/.62;' +
-    'vec3 L=normalize(vec3(-.5,.78,.72)),L2=normalize(vec3(.9,.25,.55));' +
+    'vec3 kr(sampler2D t,float w,vec2 u){return lin(w<.5?texture2D(t,vec2(.5,clamp(Y,.02,.98))).rgb:texture2D(t,u/3.7+.5).rgb);}' +
+    // новая ткань поднимается снизу волной
+    'float nov(){return 1.-smoothstep(per-.05,per,Y+.03*sin(U.x*5.));}' +
+    'vec3 krasit(vec2 u){float m=nov();vec3 c=m<.99?kr(cs,vid2,u):vec3(0.);if(m>.01)c=mix(c,kr(cv,vid,u),m);' +
+    'vec2 w=(u-vec2(0.,.07))/pole+.5;if(B>.5&&w.x>0.&&w.x<1.&&w.y>0.&&w.y<1.){vec4 t=texture2D(pc,w);c=mix(c,lin(t.rgb/max(t.a,.004)),t.a);}return c;}' +
+    'vec3 svet(vec3 c,vec3 n,vec3 v,float mg){vec3 L=normalize(vec3(-.5,.78,.72)),L2=normalize(vec3(.9,.25,.55));' +
     'float ao=clamp(S.x*1.9,0.,1.);ao=mix(ao*ao,ao,.45);' +
     'vec3 lo=L*R,l2=L2*R;float t1=clamp((S.x+dot(S.yzw,lo))*1.15-.12,0.,1.),t2=clamp(S.x+dot(S.yzw,l2),0.,1.);' +
-    'float d=max(dot(n,L)*.88+.12,0.)*t1,e=max(dot(n,L2),0.)*t2,k=pow(1.-max(dot(n,v),0.),3.);' +
-    'vec3 o=c*(vec3(.30,.31,.36)*ao*(.72+.28*n.y)+vec3(1.02,.98,.93)*d+vec3(.20,.21,.27)*e)+(c*.5+.03)*k*.28*ao;' +
-    'o=mix(o,1.-exp(-o*1.25),smoothstep(.55,1.3,max(o.r,max(o.g,o.b))));' +
-    'gl_FragColor=vec4(pow(clamp(o,0.,1.),vec3(1./2.2)),1.);}';
+    'float d=max(dot(n,L)*(.88-mg)+.12+mg,0.)*t1,e=max(dot(n,L2),0.)*t2,k=pow(1.-max(dot(n,v),0.),3.);' +
+    'vec3 o=c*(vec3(.30,.31,.36)*ao*(.72+.28*n.y)+vec3(1.02,.98,.93)*d+vec3(.20,.21,.27)*e)+(c*.5+.03)*k*(.28+mg)*ao;' +
+    'return mix(o,1.-exp(-o*1.25),smoothstep(.55,1.3,max(o.r,max(o.g,o.b))));}' +
+    '\n#ifdef MEH\n' +
+    // волосок сходит к кончику, у корня темнее, прядь ложится вниз и чуть в сторону
+    'void main(){vec4 p=texture2D(vo,U*.45);vec2 u=U+vec2((p.b-.5)*1.3,.75)*dl*sl*sl;' +
+    'vec4 t=texture2D(vo,u*1.7);float h=t.r*(.62+.6*p.b),a=smoothstep(sl-.02,sl+.13,h);if(a<.04)discard;' +
+    'vec3 n=normalize(N),v=normalize(V);n=normalize(n+vec3((p.b-.5)*.9,(t.g-.5)*.35,0.));' +
+    'vec3 c=krasit(u)*(.8+.45*t.g)*mix(.42,1.16,smoothstep(0.,.75,sl));' +
+    'vec3 o=svet(c,n,v,.16);gl_FragColor=vec4(pow(clamp(o,0.,1.),vec3(1./2.2))*a,a);}' +
+    '\n#else\n' +
+    'void main(){vec3 n=normalize(N),v=normalize(V);float m=nov(),mh=mix(rost.x,rost.y,m);' +
+    'vec3 px=dFdx(V),py=dFdy(V);vec2 ux=dFdx(U),uy=dFdy(U);vec3 a=cross(py,n),b=cross(n,px);' +
+    'vec3 T=a*ux.x+b*uy.x,K=a*ux.y+b*uy.y;float q=inversesqrt(max(max(dot(T,T),dot(K,K)),1e-12));' +
+    'vec3 r=texture2D(rl,U*1.5).xyz*2.-1.;' +
+    // рельеф узора: петли, стёжка и швы ловят свет
+    'if(rel>0.&&m>.5){vec2 g=U/3.7+.5;const vec3 l=vec3(.3,.59,.11);const float e=.0022;float z=dot(texture2D(cv,g).rgb,l);' +
+    'r.xy+=vec2(dot(texture2D(cv,g+vec2(e,0.)).rgb,l)-z,dot(texture2D(cv,g+vec2(0.,e)).rgb,l)-z)*rel;}' +
+    'n=normalize(n-(T*r.x+K*r.y)*q*.38*(1.-mh));' +
+    'vec3 c=krasit(U);float f=texture2D(tk,U*.42).g;' +
+    'c*=mix(.82+.36*f/.62,.4,mh);' +
+    'gl_FragColor=vec4(pow(clamp(svet(c,n,v,0.),0.,1.),vec3(1./2.2)),1.);}' +
+    '\n#endif\n';
   // мягкая тень на полу под пуфом
   var VP = 'attribute vec2 p;' + OBSH + 'varying vec2 X;varying vec3 E;void main(){X=p;vec4 c=M*vec4(p.x,-.935,p.y,1.);float w=6.4-c.z;gl_Position=vec4(c.x*F.x+F.z*w,c.y*F.y+F.w*w,.0,w);E=gl_Position.xyw;}';
   var FP = 'precision highp float;varying vec2 X;varying vec3 E;void main(){vec2 e=E.xy/E.z;vec2 d=abs(X)-.72;float r=length(max(d,0.));float a=.62*pow(clamp(1.-r/.95,0.,1.),2.2);a*=(1.-smoothstep(.8,.99,abs(e.x)))*smoothstep(-.99,-.86,e.y);gl_FragColor=vec4(vec3(.04,.02,.2)*a,a);}';
@@ -817,11 +842,12 @@ function Puf(baza) {
   function pr(v, f, at) {
     var o = gl.createProgram(); gl.attachShader(o, sh(gl.VERTEX_SHADER, v)); gl.attachShader(o, sh(gl.FRAGMENT_SHADER, f));
     at.forEach(function (x, i) { gl.bindAttribLocation(o, i, x); }); gl.linkProgram(o);
-    var u = {}; ['M', 'R', 'F', 'tk', 'rl', 'cv', 'pc', 'vid', 'pole'].forEach(function (x) { u[x] = gl.getUniformLocation(o, x); });
+    var u = {}; ['M', 'R', 'F', 'tk', 'rl', 'cv', 'pc', 'vid', 'pole', 'cs', 'vo', 'vid2', 'per', 'rel', 'sl', 'dl', 'rost'].forEach(function (x) { u[x] = gl.getUniformLocation(o, x); });
     return { o: o, u: u };
   }
+  var MESTA = { tk: 0, rl: 1, cv: 2, pc: 3, cs: 4, vo: 5 }, OSI = ['p', 'n', 'u', 's'];
   function tx(imya, ist, povtor) {
-    var i = { tk: 0, rl: 1, cv: 2, pc: 3 }[imya];
+    var i = MESTA[imya];
     if (!tex[imya]) tex[imya] = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[imya]);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, imya === 'pc');
@@ -833,7 +859,7 @@ function Puf(baza) {
   var dan;
   function pusk() {
     tex = {}; var m = new DataView(dan[0]).getUint32(0, true); n = new DataView(dan[0]).getUint32(4, true);
-    prog = pr(VS, FS, ['p', 'n', 'u', 's']); pol = pr(VP, FP, ['p']);
+    prog = pr(VS, FS, OSI); progM = null; mesto = {}; self.per = 1; pol = pr(VP, FP, ['p']);
     buf = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer(), m];
     gl.bindBuffer(gl.ARRAY_BUFFER, buf[0]); gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(dan[0], 8, m * 20), gl.STATIC_DRAW);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf[1]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(dan[0], 8 + m * 20, n), gl.STATIC_DRAW);
@@ -858,8 +884,33 @@ function Puf(baza) {
   self.gotov = Promise.all([fetch(baza + 'puf.bin').then(function (r) { if (!r.ok) throw Error('puf'); return r.arrayBuffer(); }),
     Mockup.loadImage(baza + 'puf-tkan.webp'), Mockup.loadImage(baza + 'puf-rel.webp')]).then(function (d) { dan = d; ramka(); pusk(); });
 
+  // карта ворса: высота волоска, его оттенок и завиток пряди. Считается один раз, когда выбран мех
+  function vorsinki() {
+    var S = 512, c = document.createElement('canvas'), z = 7, g, im, d, i, x, y, r, zr = function () { z = (z * 16807) % 2147483647; return z / 2147483647; };
+    c.width = c.height = S; g = c.getContext('2d'); im = g.createImageData(S, S); d = im.data;
+    var vol = []; for (i = 0; i < 7; i++) vol.push([Math.round(zr() * 6 - 3), Math.round(zr() * 6 - 3) || 2, zr() * 6.28]);
+    for (i = 0, y = 0; y < S; y++) for (x = 0; x < S; x++, i += 4) {
+      for (var v = 0, j = 0; j < 7; j++) v += Math.sin((x * vol[j][0] + y * vol[j][1]) / S * 6.2832 + vol[j][2]);
+      d[i + 2] = Math.max(0, Math.min(255, 128 + v * 34)); d[i + 3] = 255;
+    }
+    for (i = 0; i < 9000; i++) {
+      var X = zr() * S, Y = zr() * S, vys = 0.45 + 0.55 * zr(), ton = zr() * 255; r = 3 + zr() * 2.4;
+      for (y = Math.floor(Y - r); y <= Y + r; y++) for (x = Math.floor(X - r); x <= X + r; x++) {
+        var h = (1 - Math.sqrt((x - X) * (x - X) + (y - Y) * (y - Y)) / r) * vys * 330, q = (((y + S) % S) * S + (x + S) % S) * 4;
+        if (h > d[q]) { d[q] = Math.min(255, h); d[q + 1] = ton; }
+      }
+    }
+    g.putImageData(im, 0, 0); return c;
+  }
+
   // ткань: цвет, градиент снизу вверх или узор
   self.tkan = function (c) {
+    if (mesto.id === c.id) return;
+    self.per = mesto.id ? 0 : 1;
+    var st = tex.cs; tex.cs = tex.cv; tex.cv = st; mesto.vid2 = mesto.vid; mesto.meh2 = mesto.meh; mesto.dl2 = mesto.dl;
+    if (tex.cs) { gl.activeTexture(gl.TEXTURE0 + MESTA.cs); gl.bindTexture(gl.TEXTURE_2D, tex.cs); }
+    mesto.id = c.id; mesto.meh = c.meh ? 1 : 0; mesto.dl = c.meh || mesto.dl2 || 0; mesto.rel = c.rel || 0;
+    if (c.meh && !progM) { progM = pr(VS, FS.replace('precision', '#define MEH\nprecision'), OSI); tx('vo', vorsinki(), true); }
     var k = document.createElement('canvas'), g; k.width = k.height = c.pat ? 1024 : 64; g = k.getContext('2d');
     if (c.grad) { var l = g.createLinearGradient(0, 64, 0, 0); c.grad.forEach(function (h, i) { l.addColorStop(i / (c.grad.length - 1), h); }); g.fillStyle = l; }
     else if (c.pat) { g.translate(512, 512); g.rotate((c.rot || 0) * Math.PI / 180); g.fillStyle = g.createPattern(Mockup.tile(c, 1.45), 'repeat'); g.translate(-512, -512); g.fillRect(-512, -512, 2048, 2048); }
@@ -876,19 +927,25 @@ function Puf(baza) {
     var R = mat(a), M = [R[0], R[1], R[2], 0, R[3], R[4], R[5], 0, R[6], R[7], R[8], 0, 0, 0, 0, 1];
     var m = Math.min(w / (ram[0] * 2.12), h / ((ram[2] - ram[1]) * 1.07)), fx = 2 * m / w, fy = 2 * m / h;
     var F = [fx, fy, 0, -1 + 0.4 * (h - (ram[2] - ram[1]) * m) / h - ram[1] * fy];   // пятая часть свободного места остаётся под пуфом
-    [pol, prog].forEach(function (p, i) {
+    var pushist = progM && (mesto.meh || (mesto.meh2 && self.per < 1));
+    [pol, prog].concat(pushist ? progM : []).forEach(function (p, i) {
       gl.useProgram(p.o); gl.uniformMatrix4fv(p.u.M, false, M); if (p.u.R) gl.uniformMatrix3fv(p.u.R, false, R); gl.uniform4fv(p.u.F, F);
       for (var j = 0; j < 4; j++) gl[i || !j ? 'enableVertexAttribArray' : 'disableVertexAttribArray'](j);
       if (!i) {
         gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.bindBuffer(gl.ARRAY_BUFFER, buf[2]); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return;
       }
-      gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+      gl.enable(gl.DEPTH_TEST); if (i < 2) gl.disable(gl.BLEND); else gl.enable(gl.BLEND);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf[0]); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buf[1]);
       gl.vertexAttribPointer(0, 4, gl.SHORT, false, 0, 0); gl.vertexAttribPointer(1, 3, gl.BYTE, false, 4, buf[3] * 8);
       gl.vertexAttribPointer(2, 2, gl.SHORT, false, 4, buf[3] * 12); gl.vertexAttribPointer(3, 4, gl.BYTE, false, 4, buf[3] * 16);
       gl.uniform1i(p.u.tk, 0); gl.uniform1i(p.u.rl, 1); gl.uniform1i(p.u.cv, 2); gl.uniform1i(p.u.pc, 3); gl.uniform1f(p.u.vid, mesto.vid); gl.uniform2fv(p.u.pole, PECH);
-      gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0);
+      gl.uniform1i(p.u.cs, MESTA.cs); gl.uniform1i(p.u.vo, MESTA.vo); gl.uniform1f(p.u.vid2, mesto.vid2 || 0); gl.uniform1f(p.u.per, self.per * 1.25); gl.uniform1f(p.u.rel, mesto.rel);
+      gl.uniform1f(p.u.dl, mesto.dl); gl.uniform2f(p.u.rost, mesto.meh2 || 0, mesto.meh); gl.uniform1f(p.u.sl, 0);
+      if (i < 2) return gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0);
+      gl.depthMask(false);
+      for (j = 1; j <= self.sloi; j++) { gl.uniform1f(p.u.sl, j / self.sloi); gl.drawElements(gl.TRIANGLES, n, gl.UNSIGNED_SHORT, 0); }
+      gl.depthMask(true);
     });
   };
   self.polozhi = function (g, x, y, w, h, k, a) {
@@ -897,6 +954,7 @@ function Puf(baza) {
   };
 }
 var puf = null, pufGotov = Promise.resolve(false), pufKl = null, vidno = true, stoit = false, inerc = 0, tyanut = null, tik = 0, bylo = 0, medl = 0, plotn = 2, UGOL0 = -0.42;
+var LEGCHE = [[1.5, 9], [1, 7], [1, 5]], legche = 0;   // [плотность точек, слоёв меха]: шаг вниз, если кадры идут реже 40 в секунду
 function naPufe(id) { return id === 'kreslo' && !!puf && puf.zhiv; }
 // ткань и печать пуфа: название или логотип рисуются на отдельном прозрачном листе, лист ложится на каждую стенку
 function naryad() {
@@ -931,11 +989,12 @@ function shag(t) {
   if (!mozhno()) return;
   var dt = bylo ? Math.min(0.1, (t - bylo) / 1000) : 0.016, sam = stoit || tiho.matches ? 0 : 0.42;
   // слабая видеокарта: рисуем в меньшей плотности
-  if (bylo && plotn > 1) { medl = t - bylo > 34 ? medl + 1 : Math.max(0, medl - 1); if (medl > 12) { plotn = 1; medl = 0; } }
+  if (bylo && legche < LEGCHE.length) { medl = t - bylo > 26 ? medl + 1 : Math.max(0, medl - 1); if (medl > 10) { var ur = LEGCHE[legche++]; plotn = ur[0]; puf.sloi = ur[1]; medl = 0; } }
   bylo = t;
   if (!tyanut) { inerc += (sam - inerc) * Math.min(1, dt * 1.8); if (tiho.matches) inerc = 0; puf.ugol += inerc * dt; }
+  if (puf.per < 1) puf.per = tiho.matches ? 1 : Math.min(1, puf.per + dt / 0.9);
   risuj();
-  if (tyanut || Math.abs(inerc) > 0.004 || sam) tik = requestAnimationFrame(shag);
+  if (tyanut || Math.abs(inerc) > 0.004 || sam || puf.per < 1) tik = requestAnimationFrame(shag);
 }
 function list() { var c = document.createElement('canvas'); c.width = c.height = 800; return c; }
 
@@ -958,7 +1017,7 @@ function risuj() {
   polozhi(g, vyrez, tekM, tekId, pol, 4, W - pol * 2, H - 30, 0.8);
 }
 // skok: предмет сменился, показываем его с прыжком
-function obnovi(skok) {
+function obnovi(skok, odno) {
   if (!gotov) return;
   if (stat.classList.contains('br-beda')) skazhi(sost.logo ? NA_MESTE : PODSKAZKA);
   var id = sost.izd, n = ++nomer;
@@ -977,7 +1036,7 @@ function obnovi(skok) {
       holst.setAttribute('aria-label', podpis());
       sek.dataset.gotov = n;
       if (skok && !tiho.matches && holst.animate) holst.animate([{ transform: 'translateY(26px) scale(.9)', opacity: 0.2 }, { transform: 'translateY(-10px) scale(1.03)', opacity: 1, offset: 0.55 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      clearTimeout(taj); taj = setTimeout(function () { pauza(miniatyury); }, 350);
+      clearTimeout(taj); taj = setTimeout(function () { pauza(function () { miniatyury(odno); }); }, 350);
     });
   }).catch(function () { if (n === nomer) skazhi('Фото не загрузилось. Проверьте интернет и нажмите на изделие ещё раз.', true); });
 }
@@ -995,8 +1054,10 @@ function pauza(f) {
   var s = performance.now();
   setTimeout(function zhdi() { var t = performance.now(); if (t - krutili < 220 && t - s < 1500) setTimeout(zhdi, 80); else f(); }, 16);
 }
-function miniatyury() {
-  var n = ++minN, ocher = Mockup.ITEMS.map(function (i) { return i.id; });
+var zhdut = {};   // какие миниатюры ещё не перерисованы
+function miniatyury(odno) {
+  Mockup.ITEMS.forEach(function (i) { if (!odno || i.id === odno) zhdut[i.id] = 1; });
+  var n = ++minN, ocher = Object.keys(RAMKI).filter(function (id) { return zhdut[id]; });
   (function dalshe() {
     var id = ocher.shift();
     if (!id || n !== minN) { if (!id) sek.dataset.mini = n; return; }
@@ -1004,14 +1065,17 @@ function miniatyury() {
     if (naPufe(id)) {
       return gotovaTkan(id).then(function () {
         if (n !== minN) return;
-        naryad(); g.clearRect(0, 0, c.width, c.height); puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); pauza(dalshe);
+        naryad(); g.clearRect(0, 0, c.width, c.height);
+        var per = puf.per; puf.per = 1; puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); puf.per = per;
+        delete zhdut[id]; pauza(dalshe);
       }).catch(function () { pauza(dalshe); });
     }
-    gotovaTkan(id).then(function () { return Promise.all([dvM.render(opcii(id)), maska(id)]); }).then(function (k) {
+    melkaya(id).then(function (t) { var o = opcii(id); o.color = t; return Promise.all([dvM.render(o), maska(id)]); }).then(function (k) {
       if (n !== minN) return;
       vyrezh(dvM, k[1], vyrezM);
       g.clearRect(0, 0, c.width, c.height);
       polozhi(g, vyrezM, k[1], id, 16, 14, c.width - 32, c.height - 28);
+      delete zhdut[id];
       pauza(dalshe);
     }).catch(function () { pauza(dalshe); });
   })();
@@ -1138,6 +1202,7 @@ $('[data-d=meshaj]').addEventListener('click', function () {
   sverka(true); obnovi(true);
 });
 function kartinka() {
+  if (puf) puf.per = 1;
   var c = document.createElement('canvas'), g = c.getContext('2d'), S = 1600; c.width = c.height = S;
   g.fillStyle = fonDlya(tkan(vid[sost.izd].c)); g.fillRect(0, 0, S, S);
   var s = g.createRadialGradient(S / 2, 980, 0, S / 2, 980, 860); s.addColorStop(0, 'rgba(255,255,255,.3)'); s.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = s; g.fillRect(0, 0, S, S);
@@ -1187,6 +1252,7 @@ scena.addEventListener('pointermove', function (e) {
   if (!tyanut) return;
   var d = (e.clientX - tyanut.x) * 4.4 / Math.max(320, scena.clientWidth), dt = Math.max(1, e.timeStamp - tyanut.t) / 1000;
   tyanut.v = tyanut.v * 0.6 + d / dt * 0.4; tyanut.x = e.clientX; tyanut.t = e.timeStamp; tyanut.put += Math.abs(d);
+  if (tyanut.put > 0.03) hvatit();
   puf.ugol += d; krutit();
 });
 function otpustil(e, klik) {
@@ -1218,18 +1284,40 @@ sek.addEventListener('pointermove', function (e) {
   scena.style.setProperty('--br-ny', ((e.clientY - r.top) / r.height - 0.5) * -6 + 'deg');
 });
 
+// ---- автопоказ: пуф сам меняет наряд, пока посетитель ничего не тронул ----
+var POKAZ = ['fuchsia', 'powder', 'coral', 'g-sunset', 'g-aurora', 'u-lapka'], KADR = 4000, nomerP = 0, pokaz = !tiho.matches, tajP = 0, naEkrane = false;
+var SHIROKO = matchMedia('(min-width:1181px)');   // на узком экране вкладку не переключаем: страница под пальцем не прыгает
+function zavod() {
+  clearTimeout(tajP);
+  if (pokaz && gotov && tekM && naEkrane && !document.hidden) tajP = setTimeout(smena, KADR);
+}
+function smena() {
+  if (!pokaz || !naEkrane || tiho.matches) return;
+  vid.kreslo = { c: POKAZ[++nomerP], ink: null };
+  if (nomerP === POKAZ.length - 1) pokaz = false;
+  else if (nomerP === POKAZ.length - 2) { var u = tkan(POKAZ[nomerP + 1]); Mockup.loadImage(fotoUzora(u)).then(function (i) { u.img = i; }, function () {}); }
+  sverka(SHIROKO.matches); obnovi(false, 'kreslo').then(zavod);
+}
+function hvatit() { pokaz = false; clearTimeout(tajP); }
+['click', 'input', 'change', 'drop'].forEach(function (s) { sek.addEventListener(s, hvatit, true); });
+sek.addEventListener('keydown', function (e) { if (e.key !== 'Tab') hvatit(); }, true);
+document.addEventListener('visibilitychange', zavod);
+
 function start0() {
   if (gotov) return;
   gotov = true;
   dv = new Mockup(document.createElement('canvas'), baza); dvM = new Mockup(document.createElement('canvas'), baza);
   dvM.cache = dv.cache; dvM.tex = dv.tex = {};
   try { puf = {}; if (Puf.call(puf, baza) === null) puf = null; } catch (_) { puf = null; }
+  if (puf && matchMedia('(pointer:coarse)').matches) puf.sloi = 10;
   if (puf) {
     pufGotov = puf.gotov.then(function () { return true; }, function () { puf = null; return false; });
     puf.vernut = function () { pufKl = null; if (sost.izd === 'kreslo') obnovi(); };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { vidno = z[z.length - 1].isIntersecting; krutit(); }).observe(scena);
   }
-  stroj(); sverka(true); obnovi(true);
+  stroj(); sverka(true); obnovi(true).then(zavod);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { naEkrane = z[z.length - 1].isIntersecting; zavod(); }, { threshold: 0.5 }).observe(scena);
+  else naEkrane = true;
 }
 pishi();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(pishi);

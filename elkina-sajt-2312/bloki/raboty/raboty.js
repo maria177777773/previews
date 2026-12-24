@@ -191,3 +191,52 @@ document.querySelectorAll('.rb-hr').forEach(form=>{
  document.addEventListener('visibilitychange',pusk);
 });
 })();
+
+// Клуб в телефоне: цвет карточки плавно меняется, средний экран, где плакаты меняются вместе с дорожками голоса Че
+(()=>{'use strict';
+const S=document.querySelector('#klub-ekrany'),Z=S&&S.querySelector('.rb-zv');if(!Z)return;
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},tiho=matchMedia('(prefers-reduced-motion: reduce)');
+const lenta=S.querySelector('.rb-ekrany');
+// звук лежит там же, где голос большого блока Че
+const ZVUK='https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/';
+const D=[
+ {i:'hola',ru:'Привет, товарищ! Добро пожаловать в клуб!',c:'#ff2c1c',t:'#ffe600',v:'sptm105uozorro50000000000lyqrsqqqmrm100000000000'},
+ {i:'venceremos',ru:'Мы победим! Страница за страницей!',c:'#ffe600',t:'#15141b',v:'ytostrtmoa0000000000izltppvpyiwqqn40000000000000'},
+ {i:'r-buena-pregunta',ru:'Хороший вопрос! Думай дальше!',c:'#ff4fa3',t:'#15141b',v:'rwvvvuxtszg200000000008gxwtxrvzuut50000000000000'},
+ {i:'desafio',ru:'Вызов принят! Погнали на полную!',c:'#6a2cf5',t:'#ffe600',v:'tppmqnlphzuro60000000000ksnnosmuorl1000000000000'}];
+const pl=[...Z.querySelectorAll('.rb-zv-stena img')],ekv=Z.querySelector('.rb-zv-ekv'),dor=Z.querySelector('.rb-zv-dor'),N=24;
+for(let i=0;i<13;i++)ekv.append(el('i'));
+let n=0,zv=null,kadr=0,taimer=0,vidno=false;
+const kn=D.map((d,i)=>{const b=el('button');b.type='button';b.style.cssText=`--c:${d.c};--t:${d.t}`;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="rb-p1" d="M7 3v18l15-9z"/><path class="rb-p2" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>';
+ d.o=[...d.v].map(c=>parseInt(c,36)/35);const w=el('span','rb-zv-volna');
+ for(let j=0;j<N;j++){const x=el('i');x.style.cssText=`--h:${Math.max(9,Math.max(d.o[j*2],d.o[j*2+1])*100)}%;--n:${j}`;w.append(x);}
+ b.append(w);b.addEventListener('click',()=>{if(i===n&&igraet())zv.pause();else igrat(i);});dor.append(b);return b;});
+const igraet=()=>!!zv&&!zv.paused&&!zv.ended;
+const podpisi=()=>kn.forEach((b,i)=>b.setAttribute('aria-label',(i===n&&igraet()?'Пауза: ':'Послушать: ')+D[i].ru));
+const stavit=i=>{if(i!==n){pl.forEach(p=>p.classList.remove('rb-ushel'));pl[n].classList.replace('rb-tut','rb-ushel');pl[i].classList.add('rb-tut');n=i;const v=lenta.classList.contains('rb-volna-a');lenta.classList.toggle('rb-volna-a',!v);lenta.classList.toggle('rb-volna-b',v);}
+ kn.forEach((b,j)=>b.classList.toggle('rb-tut',j===i));ekv.style.setProperty('--rb-c',D[i].c==='#6a2cf5'?'#a98bff':D[i].c);podpisi();};
+const risuj=()=>{if(!igraet())return;const q=zv.duration?zv.currentTime/zv.duration:0,g=D[n].o[Math.min(47,Math.floor(q*48))]||0;
+ pl[n].style.setProperty('--gr',tiho.matches?0:g.toFixed(2));[...kn[n].lastChild.children].forEach((x,j)=>x.classList.toggle('rb-byl',j/N<=q));
+ kadr=requestAnimationFrame(risuj);};
+const stoj=()=>{cancelAnimationFrame(kadr);Z.classList.remove('rb-igraet');pl.forEach(p=>p.style.removeProperty('--gr'));Z.querySelectorAll('.rb-byl').forEach(x=>x.classList.remove('rb-byl'));podpisi();krutit();};
+const igrat=async i=>{clearTimeout(taimer);const che=document.querySelector('section.che');if(che&&che.cheZvuk)che.cheZvuk.pause();
+ if(!zv){zv=new Audio();zv.addEventListener('pause',()=>{if(!zv.ended)stoj();});
+  zv.addEventListener('ended',()=>{if(n<D.length-1)igrat(n+1);else stoj();});
+  zv.addEventListener('playing',()=>{Z.classList.add('rb-igraet');podpisi();cancelAnimationFrame(kadr);risuj();});}
+ Z.querySelectorAll('.rb-byl').forEach(x=>x.classList.remove('rb-byl'));stavit(i);
+ const u=ZVUK+D[i].i+'.mp3';if(zv.src!==u)zv.src=u;
+ try{await zv.play();}catch(e){if(e.name!=='AbortError')stoj();}};
+// без звука плакаты сменяют друг друга сами
+const krutit=()=>{clearTimeout(taimer);if(!vidno||tiho.matches||igraet())return;taimer=setTimeout(()=>{stavit((n+1)%D.length);krutit();},3400);};
+// редкий такт на всё медленное: цвет карточки и столбики сверху. За шаг цвет сдвигается незаметно для глаза, а рисовать надо в разы реже
+const karta=S.querySelector('.rb-klub-karta');let takt=0,shag=0;
+const cvet=()=>karta.style.setProperty('--cv',(50-50*Math.cos(shag/400*Math.PI+1.1)).toFixed(2)+'%');
+const tik=()=>{shag++;if(shag%3===0)cvet();const ig=igraet(),g=ig&&zv.duration?D[n].o[Math.min(47,Math.floor(zv.currentTime/zv.duration*48))]||0:.45;
+ [...ekv.children].forEach((x,j)=>x.style.setProperty('--v',(.15+g*(.3+.7*Math.abs(Math.sin(shag*(ig?1.1:.32)+j*1.7)))).toFixed(2)));};
+const hod=()=>{clearInterval(takt);if(vidno&&!tiho.matches)takt=setInterval(tik,120);};
+cvet();S.classList.add('rb-klub-stoit');stavit(0);
+new IntersectionObserver(e=>{vidno=e[e.length-1].isIntersecting;S.classList.toggle('rb-klub-stoit',!vidno);if(!vidno&&igraet())zv.pause();krutit();hod();},{rootMargin:'80px'}).observe(S);
+// на телефоне лента открывается на среднем экране
+const seredina=()=>{const l=Z.parentElement;if(lenta.scrollWidth>lenta.clientWidth+4)lenta.scrollLeft=l.offsetLeft-lenta.offsetLeft-(lenta.clientWidth-l.offsetWidth)/2;};
+seredina();addEventListener('load',seredina,{once:true});
+})();

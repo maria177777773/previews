@@ -3,46 +3,47 @@
 (()=>{'use strict';
 const V=document.querySelector('.polet');if(!V)return;
 const RAB=/*DANNYE*/[
-{"k":"dzhentlmeny","w":880,"h":495,"z":1,"c":"#e2a51f","n":"«Джентльмены»","t":"Досье на героев и поместье в разрезе: сверху газон, снизу ферма."},
+{"k":"dzhentlmeny","w":880,"h":495,"z":1,"c":"#e2a51f","n":"«Джентльмены»","t":"Сайт о сериале с досье на каждого героя."},
 {"k":"che-chitay","w":780,"h":1040,"z":1,"c":"#c6ff2e","n":"Плакат «Читай как Чегевара»","t":"Зовёт сотрудников в книжный клуб: навёл камеру на плакат и записался."},
 {"k":"multik-balet","w":1040,"h":585,"z":1,"c":"#b4501e","n":"Мультфильм про Тендер-Печь","t":"Рассказывает, как печь помогла тендерному отделу."},
 {"k":"antarktida","w":1040,"h":585,"z":1,"c":"#1450e0","n":"Сайт экспедиции в Антарктиду","t":"Листаете вниз, лёд расступается, и корабль идёт к пингвинам.","u":"https://maria177777773.github.io/previews/elkina-antarktida-2312/"},
 {"k":"chel-plakat","w":1040,"h":650,"z":1,"c":"#ff2e93","n":"Плакат «Человеки»","t":"Сразу видно, кого можно позвать на мероприятие."},
 {"k":"volna-fm","w":880,"h":495,"z":1,"c":"#3a2be0","n":"Планета «Волна FM»","t":"Радиостанции всего мира: повернули планету, нажали на точку и слушаете."},
 {"k":"noonward","w":1040,"h":608,"z":1,"c":"#ff9a3c","n":"Бюро путешествий","t":"Летим вслед за полуднем: туры на Байкал, в Африку и Антарктиду.","f":4,"u":"https://maria177777773.github.io/previews/elkina-noonward-2312/"},
-{"k":"afrika","w":880,"h":495,"z":1,"c":"#e08a2c","n":"Сайт путешествия в Африку","t":"Лев идёт прямо на вас, дальше маршрут на 21 день."},
+{"k":"afrika","w":880,"h":496,"z":1,"c":"#e08a2c","n":"Сайт путешествия в Африку","t":"Лев идёт прямо на вас, дальше маршрут на 21 день.","v":"https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/lev.mp4"},
 {"k":"tender","w":1040,"h":601,"z":1,"c":"#1c36d6","n":"«Тендер-Печь»","t":"Смета по тендерному заданию за 15 минут, а не за несколько дней."},
 {"k":"che-chitaem","w":780,"h":1040,"z":1,"c":"#ffe100","n":"Плакат «Че читаем?»","t":"Объясняет клуб за минуту: книга в месяц, встречи с командой, песо за главы."},
 {"k":"kniga","w":880,"h":495,"z":1,"c":"#ff7a26","n":"Живая книга","t":"Листается прямо на сайте, и цвет страницы меняется вместе с историей."},
 {"k":"film-kot","w":900,"h":506,"z":0,"c":"#c9853c","n":"Кадр фильма «Человеки»","t":"Крёстная с белым котом представляет проект на защите."},
 {"k":"che-ryad","w":1040,"h":585,"z":1,"c":"#ff2e93","n":"Обложка «Книжный клуб»","t":"Узнаваемое лицо клуба Че для экрана и чата."},
 {"k":"baikal","w":880,"h":495,"z":1,"c":"#2f5f7d","n":"Зимний тур на Байкал","t":"Семь дней тура за три минуты: лёд, юрты, нерпы и погружение."},
+{"k":"ant-pingviny","w":1040,"h":585,"z":1,"c":"#ee3f1a","n":"Антарктида: пингвины","t":"Пингвины прыгают в воду прямо на странице, и хочется поехать.","u":"https://maria177777773.github.io/previews/elkina-antarktida-2312/"},
 {"k":"chel-sajt","w":1040,"h":650,"z":1,"c":"#ff2e93","n":"Сайт «Человеки»","t":"Команда на мероприятие одной заявкой, от хостес до ведущего."},
 {"k":"koreshki","w":900,"h":506,"z":0,"c":"#1f3cff","n":"Обложка «Корешки»","t":"У клуба Че есть свои герои: книги, с которыми дружат."},
 {"k":"hlyup","w":880,"h":495,"z":1,"c":"#ff4a17","n":"Раменная «Хлюп»","t":"Гость сам собирает миску рамена и сразу видит её на экране."},
 {"k":"multik-nachalo","w":900,"h":506,"z":0,"c":"#a8561c","n":"Героиня мультфильма","t":"Тендерный отдел в старинной избе: рассказ о сметах смотрят как сказку."},
-{"k":"che-vyzov","w":864,"h":779,"z":0,"c":"#ff3524","n":"Плакат «Вызов принят»","t":"Ставит команде понятную цель: три главы до пятницы."},
+{"k":"che-revolyuciya","w":900,"h":506,"z":0,"c":"#ffb000","n":"Плакат «Революция»","t":"«Начинается с одной страницы»: первый шаг в клуб совсем небольшой."},
 {"k":"tigry","w":880,"h":495,"z":1,"c":"#ffdb3c","n":"Игра «Голодные тигры»","t":"Надиктовали, что съели, и ИИ посчитал калории, белки, жиры и углеводы."},
-{"k":"prokat","w":1040,"h":490,"z":1,"c":"#a9e4df","n":"Сайт проката","t":"Готовые наборы для праздника и заявка сразу со сметой."},
+{"k":"pomestie","w":1040,"h":585,"z":1,"c":"#3a1430","n":"«Джентльмены»: поместье в разрезе","t":"Листаете вниз и проходите сквозь землю: сверху газон, снизу тайная ферма.","f":4},
 {"k":"che-vozhd","w":1040,"h":585,"z":1,"c":"#ffe600","n":"Обложка «Вождь смотрит»","t":"Шутка, после которой неловко не открыть книгу."},
 {"k":"film-lyudi","w":900,"h":319,"z":0,"c":"#e6006e","n":"Кадр «Кого позвать»","t":"Показывает на защите проекта, кого можно заказать на праздник."},
 {"k":"che-ekrany","w":880,"h":495,"z":1,"c":"#1f1fff","n":"Приложение клуба Че","t":"Голосование за книгу, вызовы недели и награды в телефоне."},
 {"k":"multik-pech","w":900,"h":506,"z":0,"c":"#b4501e","n":"Печь из мультфильма","t":"Объясняет сервис для смет без схем и терминов."},
-{"k":"che-asta","w":864,"h":779,"z":0,"c":"#ff5aa8","n":"Плакат «Аста ла глава»","t":"С юмором напоминает дочитать книгу до последней главы."},
+{"k":"che-neon","w":900,"h":506,"z":0,"c":"#b04a34","n":"Неоновая вывеска «Читай!»","t":"Зовёт в книжный клуб прямо с кирпичной стены."},
 {"k":"chel-girlyanda","w":900,"h":428,"z":0,"c":"#ff2e93","n":"Баннер «Человеки»","t":"Пять ролей в одном кадре: клиент сразу видит выбор."},
 {"k":"che-ochki","w":900,"h":506,"z":0,"c":"#ff8a00","n":"Обложка «Читай до победы»","t":"Клуб для тех, кто меняет правила: идея понятна с первого взгляда."},
-{"k":"hr-panel","w":1040,"h":587,"z":1,"c":"#d9d4ff","n":"HR-панель","t":"Вакансия создаётся из одной строки. Отклики и расписание в той же панели."},
-{"k":"chel-ne-personal","w":1040,"h":579,"z":1,"c":"#d4ff3a","n":"«Не персонал. Человеки»","t":"Главная мысль сервиса в трёх словах."},
-{"k":"che-karta","w":864,"h":847,"z":0,"c":"#ff5aa8","n":"Карта клуба Че","t":"Поощряет за чтение: кешбэк 5 песо за каждую главу."},
-{"k":"stend","w":662,"h":747,"z":0,"c":"#f43c9c","n":"Примерка логотипа","t":"Гость выставки сразу видит свой логотип на мебели."},
+{"k":"hr-panel","w":920,"h":518,"z":1,"c":"#d9d4ff","n":"HR-панель","t":"Вакансия создаётся из одной строки. Отклики и расписание в той же панели.","vl":"farfor"},
+{"k":"chel-moroz","w":1040,"h":529,"z":1,"c":"#e0185f","n":"Плакат «Человеки» к праздникам","t":"Дед Мороз, промо и официант: на праздник можно позвать всех сразу."},
+{"k":"che-polka","w":864,"h":806,"z":0,"c":"#fff1dc","n":"Плакат «Всё это ты прочитаешь»","t":"Показывает книжную полку клуба: сразу ясно, что будем читать."},
+{"k":"stend","w":1040,"h":880,"z":1,"c":"#ffd23f","n":"Примерка бренда","t":"Гость сразу видит своё название на мебели и меняет цвет, градиент и узор.","f":6},
 {"k":"chel-propuska","w":900,"h":507,"z":0,"c":"#ffc6de","n":"Пропуска «Человеки»","t":"Имя и роль: видно, кто пришёл на смену."},
-{"k":"che-lenta","w":864,"h":779,"z":0,"c":"#7436ff","n":"Плакат «Листай книгу»","t":"Сторис живут сутки, хорошая книга вечна."},
+{"k":"che-vesti","w":900,"h":506,"z":0,"c":"#e9e2d0","n":"Газета «Вести книжного клуба»","t":"Новости клуба подаются как экстренный выпуск."},
 {"k":"komandnaya","w":590,"h":720,"z":0,"c":"#ffd42e","n":"Командная игра","t":"Учит менеджера предлагать клиенту сопутствующие услуги."},
 {"k":"che-stena","w":900,"h":506,"z":0,"c":"#ff8a00","n":"Обложка «А ты читаешь?»","t":"Один вопрос, на который хочется ответить «да»."},
 {"k":"chel-stikery","w":900,"h":501,"z":0,"c":"#ff2e93","n":"Стикеры «Человеки»","t":"Исполнители отвечают на смену стикером: «Беру смену!»"},
 {"k":"che-sup","w":864,"h":779,"z":0,"c":"#fff1dc","n":"Плакат «Книжный суп»","t":"Делает из корпоративного чтения вкусную историю."},
-{"k":"hr-sakura","w":900,"h":504,"z":0,"c":"#ffc2dc","n":"HR-панель, тема «Сакура»","t":"Написали, кого ищете, и вакансия уже создаётся."},
-{"k":"prokat-katalog","w":850,"h":376,"z":0,"c":"#ffe3b0","n":"Каталог проката","t":"Нужный раздел находится по картинке, без долгого поиска."},
+{"k":"hr-sakura","w":900,"h":507,"z":0,"c":"#ffc2dc","n":"HR-панель, тема «Сакура»","t":"Написали, кого ищете, и вакансия уже создаётся.","vl":"sakura"},
+{"k":"ant-marshrut","w":1040,"h":585,"z":1,"c":"#1238b8","n":"Антарктида: маршрут по дням","t":"Путешественник заранее видит, где окажется в каждый день экспедиции.","u":"https://maria177777773.github.io/previews/elkina-antarktida-2312/"},
 {"k":"bot-kp","w":900,"h":737,"z":0,"c":"#cfe0ec","n":"Бот для предложений","t":"Короткий диалог, и коммерческое предложение готово в PDF."},
 {"k":"bot-dogovor","w":900,"h":737,"z":0,"c":"#cfe0ec","n":"Бот для договоров","t":"Договор и счёт за 3-5 минут диалога."},
 {"k":"bot-nalog","w":900,"h":900,"z":0,"c":"#cfe0ec","n":"Налоговый бот","t":"Считает налоги, готовит платёжку и напоминает о сроках."},
@@ -53,8 +54,50 @@ const tihoM=matchMedia('(prefers-reduced-motion:reduce)'),BAZA=V.dataset.img||'i
 const el=(t,k,x)=>{const e=document.createElement(t);if(k)e.className=k;if(x!=null)e.textContent=x;return e;};
 const strelka=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const put=(i,m,n)=>BAZA+RAB[i].k+(n?'-'+n:'')+(m?'-m':'')+'.webp';
-/* живой снимок: кадры одного сайта сменяют друг друга, у работы их число в поле f */
-const smena=(i,m,kuda)=>{const n=RAB[i].f;if(!n||tiho)return;for(let j=1;j<n;j++){const x=el('img','pl-smena');x.alt='';x.decoding='async';x.draggable=false;x.style.animationDelay=(j*3-.9)+'s';x.src=put(i,m,j+1);kuda.append(x);}};
+/* живой снимок: кадры одной работы сменяют друг друга, их число в поле f; b с названием остаётся сверху */
+const poverh=(kuda,x)=>kuda.insertBefore(x,kuda.querySelector('b'));
+const smena=(i,m,kuda)=>{const n=RAB[i].f;if(!n||tiho)return;for(let j=1;j<n;j++){const x=el('img','pl-smena');x.alt='';x.decoding='async';x.draggable=false;x.style.animationName='pl-smena'+n;x.style.animationDuration=n*3+'s';x.style.animationDelay=(j*3-.09*n)+'s';x.src=put(i,m,j+1);poverh(kuda,x);}};
+/* ролик (поле v) и живые волны (поле vl). Идут только у работы, которую сейчас видно: остальные на паузе */
+const ZHIV=[];
+const zhivoe=(i,kuda,krupno)=>{
+  const r=RAB[i];if(tiho||!(r.v||r.vl))return;const z={i,krupno,idet:false,t:Math.random()*20};
+  if(r.v){const v=z.v=el('video','pl-zhiv');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.preload='none';v.tabIndex=-1;v.setAttribute('aria-hidden','true');v.disablePictureInPicture=true;v.addEventListener('playing',()=>v.classList.add('pl-est'),{once:true});v.src=r.v;z.e=v;}
+  else{const s=z.e=el('span','pl-zhiv'),c=el('canvas'),t=el('img');c.width=560;c.height=Math.round(560*r.h/r.w);z.x=c.getContext('2d');t.alt='';t.draggable=false;t.addEventListener('load',()=>{z.gotov=true;volna(z,0);s.classList.add('pl-est');dyshat();},{once:true});t.src=BAZA+r.k+'-t.webp';s.append(c,t);}
+  poverh(kuda,z.e);ZHIV.push(z);dyshat();
+};
+function dyshat(){
+  for(let n=ZHIV.length;n--;){
+    const z=ZHIV[n];if(!z.e.isConnected){if(z.v){z.v.pause();z.v.removeAttribute('src');z.v.load();}ZHIV.splice(n,1);continue;}
+    const d=z.krupno?0:glub(z.i),da=!tiho&&naEkrane&&!document.hidden&&(z.krupno||otkr<0&&K[z.i].vid&&d<9*S);
+    if(da===z.idet)continue;z.idet=da;
+    if(z.v){if(da)z.v.play().catch(()=>{z.idet=false;});else z.v.pause();}
+  }
+  if(!volnaId&&ZHIV.some(z=>z.x&&z.idet&&z.gotov))volnaId=requestAnimationFrame(volny);
+}
+let volnaId=0,volnaT=0,naEkrane=false;
+function volny(t){
+  volnaId=0;const zh=ZHIV.filter(z=>z.x&&z.idet&&z.gotov&&z.e.isConnected);if(!zh.length)return;volnaId=requestAnimationFrame(volny);
+  if(t-volnaT<38)return;const dt=Math.min(.09,(t-volnaT)/1000);volnaT=t;zh.forEach(z=>volna(z,dt));
+}
+/* рисунок лент тот же, что в самой панели (блок «Работы»): три ленты сходятся к полю, справа выходит луч */
+const TEMY={farfor:{f:[244,248,252],l:[139,149,250],c:[[92,189,221,139,149,250],[139,149,250,251,150,204],[251,150,204,253,147,81]]},sakura:{f:[255,240,244],l:[181,30,99],c:[[121,89,255,255,145,133],[240,98,174,174,57,170],[255,84,87,252,170,39]]}};
+function volna(z,dt){
+  const x=z.x,W=x.canvas.width,H=x.canvas.height,T=TEMY[RAB[z.i].vl],b=z.b||(z.b=x.createImageData(W,H)),d=b.data,sin=Math.sin,t=z.t+=dt*.85,L=W*.3152,R=W-L,cy=H/2,S=Math.min(W*.53,H);
+  new Uint32Array(d.buffer).fill((0xff000000|T.f[2]<<16|T.f[1]<<8|T.f[0])>>>0);
+  const line=(X,y,r,bl,c0,c1,c2,al)=>{const g=r+2.35*bl,a=Math.max(0,Math.floor(y-g)),q=Math.min(H,Math.ceil(y+g));
+    for(let j=a,k=4*(a*W+X);j<q;j++,k+=W*4){const u=(j-y)/Math.max(r,.01),D=Math.max(0,(Math.abs(j-y)-r)/bl),e=D*D,o=al/(1+e*(1.9+e*(1.65+e*1.3))),v=1-o,w=o*(5+35*zazh(-u-.12,0,1));d[k]=v*d[k]+c0*o+w;d[k+1]=v*d[k+1]+c1*o+w;d[k+2]=v*d[k+2]+c2*o+w;}};
+  const end=Math.ceil(L+(R-L)*.26);
+  for(let X=0;X<end;X++){
+    const f=X/L,g=Math.min(1,f),u=1-g,dy=.044*sin(t*1.56)*sin(g*Math.PI),r=S*(.025+.027*u*u+.005*sin(t*1.22-g*4)),bl=S*(.009+.116*u*u+.002*sin(t+g*6)),op=zazh((end-X)/(end-L),0,1)*(.8+.18*g);
+    for(let i=0;i<3;i++){
+      const c=T.c[i],val=i===0?-.295-.105*sin(g*4.6+.35+sin(t*.72)*1.42)-.039*sin(t*1.25+g*5):i===1?-.129+.19*Math.cos(g*5.25+.12+sin(t*.73)*1.14)+.035*sin(t*1.44):.295+.137*sin(g*5.12+.38-sin(t*.7)*1.28)+.037*sin(t*1.43-g*5);
+      const y=cy+S*(dy+val*(1-g*g)*(1-.18*g)*(i===1?.96:1)+(i-1)*g*.024),m=i===1?.5+.48*sin(4.65*g-1.42+.4*sin(t)):g*g,D=(g-((t*.58+i/3)%1.6-.32))/.18,bk=40/(1+D*D),A=c[0]*(1-m)+c[3]*m,B=c[1]*(1-m)+c[4]*m,C=c[2]*(1-m)+c[5]*m;
+      line(X,y,r*1.1,bl+S*.069,A,B,C,.16*op);line(X,y,r,bl,A+bk,B+bk,C+bk,op);
+    }
+  }
+  for(let X=Math.round(R);X<W;X++){const u=(X-R)/(W-R);line(X,cy,S*.009,S*(.002+u*u*.048),...T.l,(.82-.8*u)*.94);line(X,cy,0,S*(.026+u*.062),...T.l,.35);}
+  x.putImageData(b,0,0);
+}
 
 /* разметка: заголовок уже в HTML, остальное собираем здесь */
 const shapka=V.querySelector('.pl-shapka'),scena=el('div','pl-scena'),mir=el('div','pl-mir'),kor=el('div','pl-koridor'),pult=el('div','pl-pult'),okno=el('div','pl-okno'),golos=el('p','pl-golos');
@@ -95,7 +138,7 @@ const HOD=()=>V.offsetHeight-H;
 const vklad=()=>verh<0?-verh*(uz?4.2:4):-verh*1.4;
 function prokrutka(){verh=zazh(V.getBoundingClientRect().top,-HOD()-H,H);mir.classList.toggle('pl-kromka',!tiho&&(verh>2||verh<-HOD()-2));}
 const glub=(i,p=pos)=>mod(i*S-p+BL,L)-BL;           // расстояние от камеры до работы i
-const gruz=(i,m)=>{const k=K[i];if(!k.zagr){k.zagr=true;k.im.src=put(i,m);if(RAB[i].f)k.im.addEventListener('load',()=>smena(i,m,k.im.parentNode),{once:true});}};
+const gruz=(i,m)=>{const k=K[i];if(!k.zagr){k.zagr=true;k.im.src=put(i,m);if(RAB[i].f||RAB[i].v||RAB[i].vl)k.im.addEventListener('load',()=>{smena(i,m,k.im.parentNode);zhivoe(i,k.im.parentNode,false);},{once:true});}};
 
 function kadr(t){
   id=0;if(tiho)return;
@@ -121,6 +164,7 @@ function risovat(){
     if(Math.abs(k.o-o)>.004){k.o=o;k.b.style.opacity=o.toFixed(3);k.b.style.pointerEvents=o<.35?'none':'';}
     const z=5000-Math.round((d+pos)/S);if(k.z!==z){k.z=z;k.b.style.zIndex=z;}
   }
+  if(ZHIV.length)dyshat();
   let q=zazh((Math.max(0,-verh)/(H*.5)+Math.abs(sv-samoSv())/(S*7)),0,1);if(q>=1&&-verh<H*.4)proshlo=true;if(proshlo)q=1;
   shapka.style.opacity=(1-zazh((q-.15)/.6,0,1)).toFixed(3);shapka.style.transform=`scale(${(1+q*q*1.1).toFixed(3)})`;shapka.style.visibility=q>=.75?'hidden':'';
 }
@@ -202,7 +246,7 @@ function vnutr(i){ // наполнить окно работой i: новый �
   bSajt.hidden=!r.u;if(r.u)bSajt.href=r.u;h3.textContent=r.n;stroka.textContent=r.t;void tekst.offsetHeight;tekst.classList.remove('pl-srazu');
   const c=el('div','pl-cvet'),f=el('div','pl-krupno'),im=el('img');c.style.background=f.style.background=r.c;im.alt='Снимок работы: '+r.n;
   im.src=put(i,uz); // на телефоне тот же файл, что и в полёте: уже загружен
-  f.append(im);smena(i,uz,f);okno.append(c,f);const st=[cvet,fig];cvet=c;fig=f;otkr=i;return st;
+  f.append(im);smena(i,uz,f);okno.append(c,f);const st=[cvet,fig];cvet=c;fig=f;otkr=i;zhivoe(i,f,true);return st;
 }
 const poyav=(zad)=>[...tekst.querySelectorAll('h3,p,.pl-knopki')].forEach((x,n)=>x.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:480,delay:zad+n*70,easing:PLAV,fill:'backwards'}));
 const ubrat=a=>a.forEach(x=>x&&x.remove());
@@ -249,7 +293,10 @@ bVyhod.addEventListener('click',()=>zakryt(true));bDalshe.addEventListener('clic
 bHochu.addEventListener('click',()=>{
   const r=RAB[otkr];if(!r)return;
   dispatchEvent(new CustomEvent('elkina:rabota',{detail:{imya:r.n,img:new URL(put(otkr,uz),document.baseURI).href}}));
-  const p=document.getElementById('papka');if(p)p.scrollIntoView({behavior:tiho?'auto':'smooth'});else golos.textContent='Работа отмечена: '+r.n;
+  /* в форме «Диалог» на первом вопросе есть поле «Или своими словами»: кладём туда выбранную работу, чужой текст не затираем */
+  const p=document.getElementById('dialog'),s=document.getElementById('dlg-svoe');
+  if(s&&(!s.value.trim()||s.value.startsWith('Хочу похожее: '))){s.value='Хочу похожее: '+r.n;s.dispatchEvent(new Event('input',{bubbles:true}));}
+  if(p)p.scrollIntoView({behavior:tiho?'auto':'smooth'});else golos.textContent='Работа отмечена: '+r.n;
 });
 /* палец вбок внутри работы листает работы */
 let zh0=null;okno.addEventListener('pointerdown',q=>{zh0=q.pointerType==='mouse'||q.target.closest('button,a')?null:{x:q.clientX,y:q.clientY};});
@@ -264,9 +311,9 @@ function rezhim(){
 /* загрузка и движение только рядом с экраном */
 new IntersectionObserver(z=>{ryadom=z[z.length-1].isIntersecting;if(ryadom){if(tiho)RAB.forEach((_,i)=>gruz(i,uz));prokrutka();pusk();}},{rootMargin:'70% 0px'}).observe(V);
 let vpervye=true;
-new IntersectionObserver(z=>{const e=z[z.length-1];vidno=e.intersectionRatio>=.3;if(!e.isIntersecting&&proshlo){proshlo=false;samoPut=sv;}if(vidno&&vpervye){vpervye=false;if(!tiho&&otkr<0){samo=4.5;pusk();}}if(!e.isIntersecting&&otkr>=0)zakryt(false);},{threshold:[0,.3,.6]}).observe(scena);
+new IntersectionObserver(z=>{const e=z[z.length-1];vidno=e.intersectionRatio>=.3;naEkrane=e.isIntersecting;dyshat();if(!e.isIntersecting&&proshlo){proshlo=false;samoPut=sv;}if(vidno&&vpervye){vpervye=false;if(!tiho&&otkr<0){samo=4.5;pusk();}}if(!e.isIntersecting&&otkr>=0)zakryt(false);},{threshold:[0,.3,.6]}).observe(scena);
 addEventListener('scroll',()=>{if(!ryadom||tiho)return;prokrutka();if(otkr<0)pusk();},{passive:true});
-addEventListener('resize',razmer);document.addEventListener('visibilitychange',pusk);tihoM.addEventListener('change',rezhim);
+addEventListener('resize',razmer);document.addEventListener('visibilitychange',()=>{pusk();dyshat();});tihoM.addEventListener('change',rezhim);
 rezhim();
 window.ElkinaPolet={otkryt:k=>{const i=RAB.findIndex(r=>r.k===k);if(i>=0&&otkr<0)otkryt(i);},zakryt:()=>zakryt(false)};
 })();

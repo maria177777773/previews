@@ -76,7 +76,7 @@ pult.addEventListener('submit',async e=>{e.preventDefault();if(zanyat)return;con
     if(!r){otv.forEach(b=>b.disabled=false);zanyat=false;vid();return;}
     log.focus({preventScroll:true});plavno(()=>pult.replaceChildren());O.fon(4);
     $$('img,svg',foto).forEach(x=>dvig(x,[{scale:'1'},{scale:'1.05'},{scale:'1'}],{duration:1100}));
-    await skazat(`${nom.tekst}, спасибо! Вот и вся форма.`);if(r.primer)await skazat(O.PRIMER,null,'primer');
+    await skazat(`${nom.tekst}, спасибо! Заявка у меня, скоро отвечу.`);
     const z=el('button','kn','Заполнить заново');z.type='button';z.onclick=nachat;plavno(()=>pult.replaceChildren(z));dvig(z,[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],{duration:450});z.focus({preventScroll:true});}
 });
 /* без e: первый показ, всё стоит на месте и ждёт, пока блок въедет в экран */

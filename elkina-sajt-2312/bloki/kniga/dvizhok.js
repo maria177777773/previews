@@ -113,19 +113,19 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
   function vybros(v,c,n,sila=1,cx=0){const P=pi[v],col=new THREE.Color;P.a=[];for(let i=0;i<n;i++){const a=Math.random()*2*PI,r=Math.random();const isk=v=='iskry';P.a.push({x:cx+Math.cos(a)*r*1.3,y:Math.sin(a)*r*.7,z:.15,vx:Math.cos(a)*(isk?.5:2.3)*(.3+Math.random())*sila,vy:(Math.sin(a)*(isk?.4:1.7)*(.3+Math.random())+(isk?.7:.9))*sila,vz:(.8+Math.random()*2.2)*sila,g:isk?-.25:v=='kapli'?2.6:v=='pudra'?.12:1.5,t:0,l:(isk?2.6:1.7)*(.6+Math.random()*.7),s:.6+Math.random()*1.5,r:Math.random()*9});P.m.setColorAt(i,col.set(c[i%c.length]))}P.m.instanceColor.needsUpdate=true}
   function chast(dt){for(const k in pi){const P=pi[k];let j=0;for(const q of P.a){q.t+=dt;const d=Math.exp(-dt*1.5);q.vx*=d;q.vy=q.vy*d-q.g*dt;q.vz*=d;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const s=q.t>=q.l?0:q.s*ss(0,.12,q.t)*(1-ss(q.l*.6,q.l,q.t));dm.position.set(q.x,q.y,q.z);const pl=k=='iskry'||k=='kapli'||k=='pudra';dm.rotation.set(pl?0:q.r+q.t*5,pl?0:q.r*2+q.t*4,q.r);dm.scale.setScalar(k=='pudra'?s*(1+q.t*1.6):s);dm.updateMatrix();P.m.setMatrixAt(j++,dm.matrix)}P.m.count=j;P.m.instanceMatrix.needsUpdate=true}}
   // состояние
-  const st={rod:start,otk:0,hoch:0,k:0,flip:null,ry:0,vy:.55,rx:.04,tx:0,ty:0,vsp:0,drag:null,pokoj:0,osh:0,kadr:0,shag:0};let avt=avto;const RT=5.0;
+  const st={rod:start,otk:0,hoch:0,k:0,flip:null,ry:0,vy:.55,rx:.04,tx:0,ty:0,vsp:0,drag:null,pokoj:0,osh:0,kadr:0,shag:0,ob:null,fz:0,vz:1};const PO=.8,OB=7,PK=.7;let avt=avto;const RT=5.0;
   const ty=matchMedia('(prefers-reduced-motion:reduce)').matches;if(ty){st.rod=RT;avt=false;st.vy=0}
   const fon=v=>fonEl.style.setProperty('--fon',v),soobsh=()=>naSmenu({otkryta:!!st.hoch,k:st.k,rod:st.rod>=RT});
   function obl(v){const a=art[v];mF.uniforms.art.value=a[0];mB.uniforms.art.value=a[1];mS.uniforms.art.value=a[2];for(const m of foil)m.uniforms.noch.value=v==2?1:0;st.vsp=Math.max(st.vsp,.2)}
   const polyot=()=>vybros(SOB[st.k].v,SOB[st.k].c,SOB[st.k].v=='iskry'?240:150);
-  function otkryt(){if(st.rod<RT||st.hoch)return;st.hoch=1;st.ry=((st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;fon(SOB[st.k].bg);st.jd=true;soobsh()}
-  function zakryt(){if(!st.hoch||st.flip)return;st.hoch=0;fon('transparent');soobsh()}
+  function otkryt(){if(st.rod<RT||st.hoch)return;st.hoch=1;st.ry=((st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;st.fz=1;st.ob=null;st.jd=true;soobsh()}
+  function zakryt(){if(!st.hoch||st.flip)return;st.hoch=0;st.fz=0;fon('transparent');soobsh()}
   function list_(d){if(!st.hoch)return otkryt();if(st.flip||st.otk<.98)return;const n=st.k+d;if(n<0)return zakryt();if(n>=SOB.length)return zakryt();st.flip={d,t:0,a:st.k,b:n};const lo=Math.min(st.k,n);l1.material.map=tr[lo];l2.material.map=tr[lo+1];l1.visible=l2.visible=true;if(d>0)bR.top.material.map=tr[n];else bL.top.material.map=tr[n];st.k=n;fon(SOB[n].bg);soobsh()}
   function rozhd(){st.rod=0;st.hoch=st.otk=0;st.flip=null;l1.visible=l2.visible=false;st.k=0;bR.top.material.map=bL.top.material.map=tr[0];fon('transparent');st.hlop=0;soobsh()}
   let IW=0,IH=0;const razmer=()=>{const w=host.clientWidth,h=host.clientHeight;if(w==IW&&h==IH)return;IW=w;IH=h;R.setSize(w,h);K.aspect=w/h;K.updateProjectionMatrix()};
   function kadr(dt,ris=true){razmer();st.pokoj+=dt;
     if(st.rod<RT+.01){st.rod+=dt;if(st.rod>=RT)soobsh()}const r=st.rod;
-    if(avt&&r>RT&&!st.drag){st.shag+=dt;if(!st.hoch&&st.shag>zhdat){st.shag=0;otkryt()}else if(st.hoch&&st.otk>.98&&!st.flip&&st.shag>(st.k?3.4:4.6)){st.shag=0;list_(1);if(!st.hoch)st.shag=0}}
+    if(avt&&r>RT&&!st.drag){st.shag+=dt;if(st.hoch&&st.otk>.98&&!st.flip&&st.shag>(st.k?3.4:4.6)){st.shag=0;list_(1);if(!st.hoch)st.shag=0}}
     else if(avto&&!avt&&st.pokoj>14&&!ty){avt=true;st.shag=0}
     st.vsp*=Math.exp(-dt*2.6);for(const m of foil)m.uniforms.vsp.value=st.vsp;
     // рождение
@@ -142,8 +142,11 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
     const a=-PI/2-PI/2*o,b=-PI*o;gS.position.set(0,0,-T/2);gS.rotation.y=a;gB.position.set(0,0,-T/2-sl*2.2);gF.position.set(T*Math.cos(a),0,-T/2-T*Math.sin(a)+sl*2.6);gF.rotation.y=b;gS.position.x=-sl*.7;
     bR.set(hr,o,-T/2*o,1);bL.set(hl,o,-T/2*o,-1);
     // поворот
-    if(st.hoch){st.ry*=Math.exp(-dt*5);if(Math.abs(st.ry)<.002)st.ry=0}
-    else if(!st.drag&&o<.02&&r>4.45){st.ry+=st.vy*dt;st.vy+=((ty?0:.62)-st.vy)*Math.min(1,dt*1.2);}
+    if(st.hoch){st.ry*=Math.exp(-dt*5);if(Math.abs(st.ry)<.002)st.ry=0;if(st.fz&&Math.abs(st.ry)<.35){st.fz=0;fon(SOB[st.k].bg)}}
+    else if(avt&&!st.drag&&o<.02&&r>4.45){
+      if(!st.ob){const n=((st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;st.ob={t:0,a:n,d:OB*(2*PI-n)/(2*PI)}}
+      const q=st.ob;if(st.vz)q.t+=dt;const u=cl((q.t-PO)/q.d);st.ry=q.a+(2*PI-q.a)*u*u*(3-2*u);if(q.t>PO+q.d+PK){st.shag=0;otkryt()}}
+    else if(!st.drag&&o<.02&&r>4.45){st.ob=null;st.ry+=st.vy*dt;st.vy+=((ty?0:.62)-st.vy)*Math.min(1,dt*1.2);}
     st.rx+=((st.hoch?-.30:.05)-st.rx)*Math.min(1,dt*3);
     B.rotation.set(st.rx+st.ty*.10*(st.drag?0:1),st.ry+st.tx*.16*(st.hoch?1:.3),0);TELO.position.x=mix(-W/2,T/2,o);B.position.y=(st.hoch||r<RT?0:Math.sin(st.pokoj*1.3)*.03);
     const nw=mix(2.55,W*2+.55,o),nh=mix(3.25,3.05,o),tg=Math.tan(13*PI/180);const roj=1-ss(3.4,4.6,r),dist=Math.max(mix(nh,5.9,roj)/2/tg,mix(nw,3.7,roj)/2/tg/K.aspect)+.9;K.position.set(0,0,dist);K.lookAt(0,0,0);const[zx,zy,ox=0,oy=0]=sdvig(IW,IH);K.setViewOffset(IW,IH,-mix(zx,ox,o)*IW,-mix(zy,oy,o)*IH,IW,IH);
@@ -153,7 +156,7 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
   host.addEventListener('pointermove',e=>{const q=host.getBoundingClientRect();st.tx=((e.clientX-q.left)/q.width-.5)*2;st.ty=((e.clientY-q.top)/q.height-.5)*2;if(st.drag){const d=e.clientX-sx;sx=e.clientX;put+=Math.abs(d);st.sum+=d;if(!st.hoch){st.ry+=d*.009;st.vy=cl(d*.5,-7,7)}ruka()}});
   c.addEventListener('pointerdown',e=>{st.drag=1;st.sum=0;sx=e.clientX;put=0;c.setPointerCapture(e.pointerId)});
   const vverh=e=>{if(!st.drag)return;st.drag=null;ruka();if(e.type=='pointercancel')return;if(st.hoch){if(put<8){const q=c.getBoundingClientRect();list_(e.clientX>q.left+q.width/2?1:-1)}else if(Math.abs(st.sum)>40)list_(st.sum<0?1:-1)}else if(put<8)otkryt()};c.addEventListener('pointerup',vverh);c.addEventListener('pointercancel',vverh);
-  let vid=true;new IntersectionObserver(q=>vid=q[0].isIntersecting).observe(host);
+  let vid=true;new IntersectionObserver(q=>{const e=q[q.length-1];vid=e.isIntersecting;st.vz=e.intersectionRatio>=.45},{threshold:[0,.45,.5]}).observe(host);
   if(!ruchnoj){let p=performance.now();const krug=n=>{const d=Math.min(.05,(n-p)/1000);p=n;if(vid&&!document.hidden)kadr(d);requestAnimationFrame(krug)};requestAnimationFrame(krug)}
   soobsh();
   return{otkryt:()=>{ruka();otkryt()},zakryt:()=>{ruka();zakryt()},vpered:()=>{ruka();list_(1)},nazad:()=>{ruka();list_(-1)},zanovo:()=>{avt=avto&&!ty;st.shag=0;rozhd()},oblozhka:v=>{ruka();obl(v)},kadr,st}
