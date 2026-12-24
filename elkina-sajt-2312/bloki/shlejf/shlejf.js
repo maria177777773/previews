@@ -1,4 +1,5 @@
-// Звёздный шлейф: за мышью тянутся искры, на тач-экране разлетаются от касания.
+// Звёздный шлейф только в подвале (#futer, крупное «Мария Элькина»): выше него и на страницах без подвала искр нет.
+// За мышью тянутся искры, на тач-экране разлетаются от касания.
 // Нет искр: холст спрятан, кадры не запрашиваются. При reduced-motion выключен.
 (()=>{'use strict';
 const tiho=matchMedia('(prefers-reduced-motion:reduce)'),MAKS=110,R=32;
@@ -16,6 +17,9 @@ const zvezdy=['#ffffff','#ffe14a','#ff6fae','#8fe3ff'].map(cvet=>{
   k.fill();return s;});
 let iskry=[],id=0,bylo=0,m=1,okno=null,px=0,py=0,est=false,put=0,ekonom=1,gr=null;
 const sl=(a,b)=>a+Math.random()*(b-a);
+const podval=document.getElementById.bind(document,'futer');
+const vPodvale=e=>!!(e.target instanceof Element&&e.target.closest('#futer'));
+const verh=()=>{const f=podval();return f?f.getBoundingClientRect().top:Infinity;};
 const razmer=()=>{m=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(innerWidth*m);c.height=Math.round(innerHeight*m);gr=null;};
 const naverh=()=>{okno=document.querySelector('dialog[open]');if(sloj){if(c.matches(':popover-open'))c.hidePopover();c.showPopover();}};
 const pusk=()=>{
@@ -30,7 +34,8 @@ function kadr(t){
   ekonom+=((sh>30?.4:1)-ekonom)*.1; // страница занята: искр меньше
   g.setTransform(m,0,0,m,0,0);
   if(gr)g.clearRect(gr[0],gr[1],gr[2]-gr[0],gr[3]-gr[1]);gr=null;
-  iskry=iskry.filter(i=>(i.t+=dt)<i.zhizn);
+  const kraj=verh();
+  iskry=iskry.filter(i=>(i.t+=dt)<i.zhizn&&i.y-i.r>=kraj); // выше подвала искры гаснут
   if(!iskry.length){stop();return;}
   const tr=Math.exp(-2.6*dt);let a=1e9,b=1e9,d=-1e9,e=-1e9;
   for(const i of iskry){
@@ -47,6 +52,7 @@ function kadr(t){
 const vzryv=(x,y,n)=>{for(let i=0;i<n;i++){const u=i/n*6.283+sl(-.3,.3),v=sl(70,250);iskra(x,y,Math.cos(u)*v,Math.sin(u)*v-30,sl(7,17),sl(.45,.95));}pusk();};
 addEventListener('pointermove',e=>{
   if(tiho.matches)return;
+  if(!vPodvale(e)){est=false;return;}
   const x=e.clientX,y=e.clientY;
   if(!est){est=true;px=x;py=y;return;}
   const dx=x-px,dy=y-py,l=Math.hypot(dx,dy);
@@ -55,7 +61,7 @@ addEventListener('pointermove',e=>{
   if(n){put=0;for(let i=1;i<=n;i++){const k=i/n;iskra(px+dx*k+sl(-5,5),py+dy*k+sl(-5,5),dx*1.2+sl(-26,26),dy*1.2+sl(-26,26),sl(5,15),sl(.4,.95));}pusk();}
   px=x;py=y;
 },{passive:true,capture:true});
-addEventListener('pointerdown',e=>{if(tiho.matches)return;est=true;px=e.clientX;py=e.clientY;put=0;vzryv(px,py,e.pointerType==='mouse'?8:14);},{passive:true,capture:true});
+addEventListener('pointerdown',e=>{if(tiho.matches||!vPodvale(e))return;est=true;px=e.clientX;py=e.clientY;put=0;vzryv(px,py,e.pointerType==='mouse'?8:14);},{passive:true,capture:true});
 document.documentElement.addEventListener('pointerleave',()=>{est=false;});
 addEventListener('pointercancel',()=>{est=false;},{passive:true});
 addEventListener('resize',()=>{if(id)razmer();else bylo=0;},{passive:true});

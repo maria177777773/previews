@@ -55,7 +55,7 @@ document.querySelectorAll('.rb-tri,.rb-ekrany,.rb-mob').forEach(l=>{
 const tiho=matchMedia('(prefers-reduced-motion: reduce)');
 if(!tiho.matches){
   const io=new IntersectionObserver(z=>z.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('rb-zhdet');io.unobserve(e.target);}}),{threshold:.22});
-  document.querySelectorAll('.rb-plakat,.rb-tender .rb-ryad,.rb-mob').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rb-zhdet');io.observe(e);}});
+  document.querySelectorAll('.rb-plakat,.rb-tender .rb-ryad,.rb-mob,.rb-ekrany').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rb-zhdet');io.observe(e);}});
 }
 // телефоны: касание, затем следующий снимок. Порядок в data-shagi. За экраном и при спокойном режиме стоят
 document.querySelectorAll('.rb-ekran').forEach((ek,nomer)=>{

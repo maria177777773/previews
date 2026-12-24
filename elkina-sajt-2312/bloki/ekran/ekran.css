@@ -19,7 +19,16 @@
 .ek-knopki{display:grid;grid-template-columns:1fr 1fr;gap:calc(.9*var(--ek-u));margin-top:calc(2.5*var(--ek-u));width:calc(32*var(--ek-u));min-width:356px}
 .ek-kn{display:grid;place-items:center;min-height:max(56px,calc(4.6*var(--ek-u)));border-radius:999px;padding:0 12px;font-weight:500;font-size:max(17px,calc(1.28*var(--ek-u)));text-decoration:none;white-space:nowrap;transition:background-color .2s,color .2s,transform .2s}
 .ek-kn:active{transform:scale(.98)}
-.ek-kn-svet{background:#fff;color:#140c56}.ek-kn-svet:hover{background:#dbe4ff}
+.ek-kn-svet{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.45em;background:#fff;color:#140c56;font-weight:700;box-shadow:0 0 0 4px rgba(255,255,255,.2),0 12px 36px rgba(112,92,255,.65)}
+.ek-kn-svet i{flex:none;display:grid;place-items:center;width:1.85em;height:1.85em;border-radius:50%;background:linear-gradient(140deg,#5b46ff,#ff4f9a);color:#fff}
+.ek-kn-svet svg{width:62%;height:62%;animation:ek-strelka 1.8s ease-in-out infinite}
+.ek-kn-svet::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(122,104,255,.32),transparent);transform:translateX(-130%) skewX(-18deg);animation:ek-blik 4.2s ease-in-out infinite;pointer-events:none}
+.ek-kn-svet:hover{transform:translateY(-3px);box-shadow:0 0 0 5px rgba(255,255,255,.3),0 18px 46px rgba(132,108,255,.85)}
+@keyframes ek-strelka{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@keyframes ek-blik{0%,55%{transform:translateX(-130%) skewX(-18deg)}90%,100%{transform:translateX(320%) skewX(-18deg)}}
+/* на телефоне половинка узкая: стрелка не помещается, остаются слова */
+@media (max-width:600px){.ek-kn-svet i{display:none}.ek .ek-kn-svet{padding:0 4px;letter-spacing:-.02em}}
+@media (prefers-reduced-motion:reduce){.ek-kn-svet svg,.ek-kn-svet::after{animation:none}.ek-kn-svet:hover{transform:none}}
 .ek-kn-steklo{color:#fff;background:rgba(120,135,255,.26);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}.ek-kn-steklo:hover{background:rgba(150,165,255,.42)}
 
 /* чат бота (HERO.ek-chat): все размеры в em, размер задаёт font-size на .ek-chat */
@@ -66,10 +75,10 @@
 .ek-slova{inset:0;width:auto;max-width:none;margin:0;pointer-events:none}
 .ek-slova>*{position:absolute}
 .ek-slova a{pointer-events:auto}
-.ek h1{left:calc(var(--ek-x0) + 4.4*var(--ek-u));top:calc(2.7*var(--ek-u));margin:0;font-size:calc(10.9*var(--ek-u));line-height:1;letter-spacing:-.06em;white-space:nowrap}
+.ek h1{left:calc(var(--ek-x0) + 4.4*var(--ek-u));top:calc(2.7*var(--ek-u));margin:0;font-size:calc(12.8*var(--ek-u));line-height:1;letter-spacing:-.06em;white-space:nowrap}
 .ek h1 span{display:inline}
 .ek-slova>p{left:calc(var(--ek-x0) + 5*var(--ek-u));top:calc(18.6*var(--ek-u));margin:0;font-size:calc(2*var(--ek-u));line-height:1.3;max-width:20em}
-.ek-knopki{right:calc(var(--ek-x0) + 5*var(--ek-u));top:calc(18.7*var(--ek-u));margin:0;width:calc(34*var(--ek-u))}
+.ek-knopki{right:calc(var(--ek-x0) + 5*var(--ek-u));top:calc(18.7*var(--ek-u));margin:0;width:calc(38*var(--ek-u))}
 .ek-kn{min-height:max(56px,calc(4.9*var(--ek-u)));font-size:max(17px,calc(1.4*var(--ek-u)))}
 
 .ek-scena .ek-ryad{position:absolute}
@@ -122,7 +131,7 @@
   .ek-hero{height:max(100svh,790px)}
   .ek-slova{inset:58px var(--ek-kraj) auto;width:auto;max-width:none}
   .ek-slova>*{position:static}
-  .ek h1{font-size:min(17.9vw,17svh,190px);line-height:.86;letter-spacing:-.06em;margin-left:-.06em}
+  .ek h1{font-size:min(22.4vw,17svh,190px);line-height:.86;letter-spacing:-.06em;margin-left:-.06em}
   .ek h1 span{display:block}
   .ek-slova>p{font-size:clamp(19px,5vw,32px);line-height:1.28;margin-top:16px;max-width:none}
   .ek-knopki{width:100%;margin-top:16px}
@@ -264,10 +273,10 @@
 @keyframes ek-eda{0%{transform:rotate(128deg)}90%{transform:rotate(19deg);opacity:1}97%,100%{transform:rotate(9deg) scale(.3);opacity:0}}
 .ek-sc-mariya{background:#0b0838}
 .ek .ek-sc-mariya img{inset:0;width:100%;height:100%;object-fit:cover}
-.ek-sl .ek-sc-mariya.ek-da img{animation:ek-naezd 1.6s cubic-bezier(.2,.8,.2,1) backwards}
-@keyframes ek-naezd{from{transform:scale(1.14)}}
+.ek-sl .ek-sc-mariya.ek-da img{animation:ek-naezd-m 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ek-naezd-m{from{transform:scale(1.14)}}
 /* лучи ходят только по ночному небу, лицо закрыто маской */
-.ek-sc-luch{position:absolute;inset:0;overflow:hidden;filter:blur(.7cqw);mix-blend-mode:screen;-webkit-mask:radial-gradient(ellipse 27% 34% at 48% 42%,transparent 88%,#000 125%);mask:radial-gradient(ellipse 27% 34% at 48% 42%,transparent 88%,#000 125%)}
+.ek-sc-luch{position:absolute;inset:0;overflow:hidden;filter:blur(.7cqw);mix-blend-mode:screen;-webkit-mask:radial-gradient(ellipse 33% 40% at 49% 47%,transparent 88%,#000 125%);mask:radial-gradient(ellipse 33% 40% at 49% 47%,transparent 88%,#000 125%)}
 .ek-sc-luch::before,.ek-sc-luch::after{content:"";position:absolute;width:15cqw;height:120cqw;top:-52cqw;left:84cqw;transform-origin:50% 100%;clip-path:polygon(0 0,100% 0,54% 100%,46% 100%);background:linear-gradient(0deg,rgb(110 170 255/.55),rgb(110 120 255/0) 80%);transform:rotate(-46deg)}
 .ek-sc-luch::after{left:78cqw;transform:rotate(-18deg);background:linear-gradient(0deg,rgb(255 90 210/.5),rgb(255 90 210/0) 80%)}
 .ek-sl .ek-da .ek-sc-luch::before{animation:ek-luch 3.8s ease-in-out infinite alternate}.ek-sl .ek-da .ek-sc-luch::after{animation:ek-luch 5s ease-in-out -2s infinite alternate-reverse}
@@ -276,7 +285,7 @@
 .ek-sc-mariya path{fill:none;stroke:#ffe600;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2}
 .ek-sl .ek-da path{animation:ek-shtrih .3s ease-out .75s backwards}.ek-sl .ek-da path:nth-child(2){animation-delay:.87s}.ek-sl .ek-da path:nth-child(3){animation-delay:.99s}.ek-sl .ek-da path:nth-child(4){animation-duration:.6s;animation-delay:1.5s}
 @keyframes ek-shtrih{from{stroke-dashoffset:1.1;opacity:0}1%{opacity:1}}
-.ek-sc-mariya span{position:absolute;left:0;right:0;top:65cqw;text-align:center;font:700 21cqw/1 EkRuka,cursive;letter-spacing:-.03em;color:#ffe600;transform:rotate(-7deg);text-shadow:0 .3cqw 2.4cqw rgb(40 0 50/.55)}
+.ek-sc-mariya span{position:absolute;left:0;right:0;top:76cqw;text-align:center;font:700 14cqw/1 EkRuka,cursive;letter-spacing:-.03em;color:#ffe600;transform:rotate(-7deg);text-shadow:0 .3cqw 2.4cqw rgb(40 0 50/.55)}
 .ek-sl .ek-da span{animation:ek-ruka .85s cubic-bezier(.5,.1,.5,1) .8s backwards}
 @keyframes ek-ruka{from{clip-path:inset(-10% 80% -20% 18%)}to{clip-path:inset(-10% 0 -20% 0)}}
 .ek-sc-kot{background:#38e1ff}

@@ -261,7 +261,7 @@ const plitka=(f,t,scn)=>{const li=el('li'),o=el('div','ek-pl');
   plGl.observe(o);li.append(o,el('p','',t));return li;};
 
 // ---------- бегущие строки
-const LENTA=[["tigry","Игра «Голодные тигры»","tigry"],["propuska","«Человеки»: персонал на ивенты"],["tender","«Тендер-Печь»: из задания в смету","tp"+TP],["ekrany","Корпоративный книжный клуб"],["stena","Плакаты книжного клуба Че"],["hr-panel","HR-панель"],["agentstvo","Сайт агентства мероприятий"],["prokat-2","Каталог оборудования"],["dogovor","Бот собирает договор и счёт из переписки","dogovor"]];
+const LENTA=[["volna-fm","Планета «Волна FM»"],["tigry","Игра «Голодные тигры»","tigry"],["antarktida","Антарктида: сайт экспедиции"],["propuska","«Человеки»: персонал на ивенты"],["hlyup","«Хлюп»: сайт раменной"],["tender","«Тендер-Печь»: из задания в смету","tp"+TP],["afrika","Африка: сайт путешествия"],["ekrany","Корпоративный книжный клуб"],["dzhentlmeny","«Джентльмены»: путеводитель по сериалу"],["bot-kp","Бот делает КП из одной фразы"],["baikal","Байкал: зимний тур"],["stena","Плакаты книжного клуба Че"],["byuro","Бюро путешествий"],["hr-panel","HR-панель"],["trenazher","Игра: тренажёр продаж"],["agentstvo","Сайт агентства мероприятий"],["dogovor","Бот собирает договор и счёт из переписки","dogovor"],["prokat-2","Каталог оборудования"]];
 // бегущие строки: первый элемент уходит в конец, копий нет
 $('.ek-lenta-raboty ul').append(...LENTA.map(x=>plitka(...x)));
 tiho.addEventListener('change',plGo);document.addEventListener('visibilitychange',plGo);
@@ -328,8 +328,12 @@ const zakr=()=>{if(!dlg.open||nap<0)return;dlg.classList.remove('ek-est','ek-sl'
 kn.addEventListener('click',otkr);zk.addEventListener('click',zakr);
 dlg.addEventListener('cancel',e=>{e.preventDefault();zakr();});
 dlg.addEventListener('close',()=>{if(nap||m)konec();});
+// вернулись «назад» со страницы из меню: оно не должно остаться открытым
+addEventListener('pageshow',e=>{if(e.persisted&&dlg.open)konec();});
 ssyl.forEach((a,i)=>{a.addEventListener('pointerenter',()=>{sm2=0;pokaz(i);});a.addEventListener('focus',()=>{sm2=0;pokaz(i);});
-  a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const t=(a.dataset.tochno&&document.getElementById(a.dataset.tochno))||document.getElementById(a.hash.slice(1));
+  a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
+    if(!a.getAttribute('href').startsWith('#')){pokaz(i);a.classList.add('ek-klik');setTimeout(()=>location.assign(a.href),tiho.matches?0:320);return;}
+    const t=(a.dataset.tochno&&document.getElementById(a.dataset.tochno))||document.getElementById(a.hash.slice(1));
     if(t){t.scrollIntoView({behavior:'instant',block:'start'});try{history.pushState(null,'','#'+t.id);}catch(_){}cel=t;}pokaz(i);a.classList.add('ek-klik');tiho.matches?zakr():setTimeout(zakr,320);});});
 dlg.addEventListener('keydown',e=>{const n=[...ssyl,zk],i=n.indexOf(document.activeElement),k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();n[(i+k+n.length)%n.length].focus();}});
 // страница под меню стоит на месте

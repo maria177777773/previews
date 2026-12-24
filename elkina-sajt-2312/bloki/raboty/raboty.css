@@ -41,7 +41,7 @@
 .rb-pult input::-moz-range-track{height:5px;border-radius:5px;background:rgba(255,255,255,.36)}.rb-pult input::-moz-range-progress{height:5px;border-radius:5px;background:#fff}
 .rb-pult input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6.5px;border-radius:50%;background:#fff}
 .rb-pult input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff}
-.rb-chasy{flex:none;min-width:92px;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rb-chasy{flex:none;min-width:92px;font-size:17px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .rb-kino:fullscreen{border-radius:0;aspect-ratio:auto;width:100%;height:100%}
 .rb .rb-kino.rb-ves{margin:0;position:fixed;inset:0;z-index:9999;border-radius:0;aspect-ratio:auto;padding-bottom:env(safe-area-inset-bottom)}
 /* у .rb свой слой, поэтому растянутый на окно плеер поднимаем вместе с блоком (iPhone) */
@@ -117,7 +117,7 @@
 .rb .rb-hr-kn:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 86%,var(--ink))}.rb .rb-hr-kn:active{transform:scale(.976)}.rb-hr-kn:disabled{opacity:.48;cursor:default}
 .rb .rb-hr[data-t="6"] .rb-hr-kn{background:linear-gradient(104deg,#effdff,#fff 43%,#fff4fa) padding-box,linear-gradient(110deg,#13cde4,#8a92fa 39%,#fa86e0 68%,#ff9b47) border-box;color:#1a3352;border:2px solid transparent;box-shadow:inset 0 1px 1px #ffffffcc,0 5px 16px #91b7e936;font-weight:600}
 .rb-hr-idei{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
-.rb-hr-idei button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:30px;background:#ffffffab;font-size:15px;font-weight:440}
+.rb-hr-idei button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:30px;background:#ffffffab;font-size:17px;font-weight:440}
 .rb-hr-idei button:hover{background:var(--soft);color:var(--accent)}
 .rb-hr-palitra{position:absolute;right:2.8%;bottom:2.7%;display:flex;align-items:center;gap:16px}
 .rb .rb-hr-palitra p{display:flex;align-items:center;gap:9px;font-size:17px;line-height:1.2;font-weight:480;color:var(--ink);white-space:nowrap}.rb-hr-palitra svg{flex:none;width:28px;height:28px;color:var(--accent)}
@@ -130,17 +130,6 @@
 @keyframes rb-puls{to{scale:1.35;box-shadow:0 0 32px #fff,0 0 180px #fff}}
 
 /* экраны книжного клуба: пять цветных полос, под рукой раскрывается одна */
-.rb-klub-verh{display:flex;justify-content:space-between;align-items:end;gap:24px var(--rb-shag)}
-.rb .rb-ekrany{container-type:inline-size;display:flex;margin-top:clamp(32px,4vw,64px);border-radius:26px;overflow:hidden}
-.rb-ekrany li{flex:1 1 0;min-width:0;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
-.rb-ekrany a{position:relative;display:block;height:50cqw;padding:2cqw 1.5cqw;overflow:hidden;background:var(--f);color:var(--t);text-decoration:none}
-.rb .rb-ekrany a:focus-visible{outline-color:var(--t);outline-offset:-8px}
-.rb-ekrany b{display:block;font-weight:560;font-size:clamp(17px,1.6cqw,26px);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
-.rb-ekrany span{display:block;position:absolute;left:1.5cqw;top:calc(2cqw + 2.1em);width:33cqw;font-size:clamp(16px,1.2cqw,19px);line-height:1.35;opacity:0;transition:opacity .2s}
-.rb-ekrany img{position:absolute;left:50%;top:9.4cqw;width:26cqw;max-width:none;height:auto;border:.5cqw solid #111;border-radius:3cqw;background:#111;transform:translate(-50%,15.6cqw) scale(.5);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.rb-ekrany:not(:hover,:focus-within) li:first-child,.rb-ekrany:hover li:hover,.rb-ekrany:not(:hover) li:focus-within{flex-grow:2.3}
-:is(.rb-ekrany:not(:hover,:focus-within) li:first-child,.rb-ekrany:hover li:hover,.rb-ekrany:not(:hover) li:focus-within) img{transform:translate(-50%,0)}
-:is(.rb-ekrany:not(:hover,:focus-within) li:first-child,.rb-ekrany:hover li:hover,.rb-ekrany:not(:hover) li:focus-within) span{opacity:1;transition-delay:.2s}
 
 /* кнопки парой и подпись с кнопкой */
 .rb-kns{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}.rb .rb-panel figcaption>p{max-width:30em;text-wrap:balance}
@@ -154,17 +143,13 @@
 .rb-tender .rb-zhdet figure+figure{transform:translateX(-62%) rotate(-5deg) scale(.88);opacity:0}
 
 /* мобильные приложения: три телефона, внутри настоящие снимки сменяются по нажатиям */
-.rb .rb-mob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(32px,5vw,88px);margin-top:clamp(40px,5vw,80px);perspective:1800px}
-.rb-mob li{display:flex;flex-direction:column}
 /* корпус вместе с заголовком входит в экран: высота = (ширина - 20)*13/6 + 20 */
 .rb-tel{position:relative;width:clamp(236px,calc((100svh - 260px)*.4615 + 11px),min(100%,360px));margin:0 auto 32px;padding:10px;border-radius:38px;background:linear-gradient(135deg,#5b6284,#12142a 22%,#0a0b1c 74%,#444b6e);box-shadow:0 44px 80px rgba(8,4,60,.55),0 6px 16px rgba(8,4,60,.3);transition:transform 1.3s cubic-bezier(.2,.8,.2,1)}
-.rb-mob li>:not(.rb-tel){position:relative;z-index:1}
 .rb-ekran{position:relative;aspect-ratio:600/1300;border-radius:28px;overflow:hidden;background:#fff;isolation:isolate}
 .rb-ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;visibility:hidden}
 .rb-ekran img.rb-tut{visibility:visible}
 .rb-palec{position:absolute;z-index:3;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(20,12,86,.32);border:2px solid #fff;box-shadow:0 2px 14px rgba(8,4,60,.5);opacity:0;pointer-events:none}
 .rb-mob.rb-zhdet .rb-tel{transform:translateY(90px) rotateX(24deg) scale(.86)}.rb-mob.rb-zhdet .rb-tel-l{transform:translate(70%,60px) rotateY(38deg) rotateZ(-7deg) scale(.82)}.rb-mob.rb-zhdet .rb-tel-p{transform:translate(-70%,60px) rotateY(-38deg) rotateZ(7deg) scale(.82)}
-.rb-mob .rb-pro{margin-bottom:24px}.rb-mob .rb-kn{margin-top:auto;width:100%}
 
 @media (max-width:900px){
   .rb{font-size:17px}
@@ -176,9 +161,6 @@
   .rb-dva{grid-template-columns:1fr;gap:52px}
   .rb-panel figcaption{display:block}.rb-kn{margin-top:20px;width:100%}
   .rb-podpis-kn{grid-template-columns:1fr}.rb-kns{gap:12px;margin-top:26px}.rb-kns .rb-kn{margin-top:0;padding:0 10px}
-  .rb .rb-mob{display:flex;gap:20px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1);padding:0 var(--rb-kraj) 56px;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
-  .rb-mob::-webkit-scrollbar{display:none}
-  .rb-mob li{flex:none;width:min(82vw,400px);scroll-snap-align:start}.rb-mob.rb-zhdet li .rb-tel{transform:translateY(70px) scale(.88)}.rb-tel{margin-bottom:24px;box-shadow:0 14px 34px rgba(8,4,60,.5)}
   .rb-tri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1)!important;padding:0 var(--rb-kraj) 56px!important;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
   .rb-tri::-webkit-scrollbar{display:none}
   .rb-tochki{display:flex;justify-content:center;gap:10px;margin-top:-22px}
@@ -186,14 +168,7 @@
   .rb-tochki i.rb-tut{width:28px;background:#fff}
   .rb-tri li{flex:none;width:min(82vw,400px);scroll-snap-align:start}
   .rb-hr{aspect-ratio:auto;height:640px;min-height:0}
-  .rb-klub-verh{display:block}
-  .rb .rb-ekrany{container-type:normal;border-radius:0;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-inline:calc(var(--rb-kraj)*-1);padding:0 var(--rb-kraj) 56px;scroll-padding-inline:var(--rb-kraj);scrollbar-width:none;overscroll-behavior-x:contain}
-  .rb-ekrany::-webkit-scrollbar{display:none}
-  .rb .rb-ekrany li{flex:none;width:min(82vw,400px);scroll-snap-align:start}
-  .rb-ekrany a{height:min(150vw,720px);padding:22px;border-radius:22px}
-  .rb-ekrany b{font-size:24px}.rb .rb-ekrany span{position:static;width:auto;margin-top:4px;font-size:17px;opacity:1}
-  .rb .rb-ekrany li img{top:122px;width:calc(100% - 44px);border-width:5px;border-radius:28px;transform:translate(-50%,0)}
-  .rb-chasy{min-width:0;font-size:14px}
+  .rb-chasy{min-width:0;font-size:17px}
 }
 @media (max-width:600px){
   .rb-shiroko{display:none}
@@ -201,18 +176,83 @@
   .rb-hr{height:600px}.rb-hr-pole{width:65%;height:64px}.rb-hr .rb-hr-pole input{font-size:20px;padding:0 16px}
   .rb-hr-titul{top:10%}.rb-hr-dela{top:62%;gap:15px}.rb .rb-hr-kn{min-height:52px}
   .rb-hr-idei button{padding:0 12px}.rb-hr-idei button:last-child{display:none}
-  .rb-hr-palitra{right:auto;bottom:2.4%;flex-direction:column;gap:8px}.rb .rb-hr-palitra p{font-size:16px}.rb-hr-palitra svg{width:24px;height:24px}
+  .rb-hr-palitra{right:auto;bottom:2.4%;flex-direction:column;gap:8px}.rb .rb-hr-palitra p{font-size:17px}.rb-hr-palitra svg{width:24px;height:24px}
   .rb-pusk{min-height:56px;padding:0 20px 0 7px;gap:11px}.rb-pusk i{width:42px;height:42px}
   .rb-pusk span{white-space:nowrap}
   .rb-ryad .rb-ten>picture>img{aspect-ratio:1}
-  .rb-beda{top:12px;transform:translateX(-50%);padding:10px 16px;font-size:16px;line-height:1.4}
+  .rb-beda{top:12px;transform:translateX(-50%);padding:10px 16px;font-size:17px;line-height:1.4}
   .rb-pult{gap:0;padding:30px 4px 2px}.rb-pult input{margin:0 4px}
 }
 @media (prefers-reduced-motion:reduce){.rb *,.rb *::before,.rb *::after{transition:none!important;animation-duration:3s!important}}
 
 /* стикер-кот рядом с «мега довольны» */
-.rb-dovolny{display:flex;align-items:center;gap:20px}.rb-kot{flex:none;width:clamp(104px,10vw,150px);height:auto;transform:rotate(-5deg);transform-origin:50% 90%}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.rb-kot{transition:transform .5s cubic-bezier(.3,1.7,.5,1)}.rb-panel figcaption:hover .rb-kot{transform:rotate(6deg) scale(1.1)}}
 
 .rb .rb-zapis{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:clamp(32px,4vw,56px);padding-top:clamp(24px,3vw,40px);border-top:1px solid rgba(255,255,255,.28)}
 @media (max-width:900px){.rb .rb-zapis{display:block}}
+
+/* HR: итог строкой */
+.rb-dovolny .rb-imya{text-wrap:balance}
+
+/* Клуб в телефоне: отдельный большой проект, своя светлая карточка и веер из телефонов */
+.rb .rb-klub-karta{--kk:#14121c;position:relative;overflow:hidden;margin-top:clamp(80px,9vw,150px);padding:clamp(40px,5vw,80px) clamp(20px,3.4vw,56px) clamp(44px,5vw,72px);border-radius:clamp(30px,3.6vw,52px);color:var(--kk);background:radial-gradient(60% 50% at 12% 78%,#ffdd55 0,rgba(255,221,85,0) 70%),radial-gradient(52% 46% at 90% 66%,#ff9fd0 0,rgba(255,159,208,0) 70%),radial-gradient(46% 40% at 55% 100%,#8fd8ff 0,rgba(143,216,255,0) 70%),#f5f1e8}
+.rb-klub-verh{display:none}
+.rb .rb-klub-karta .rb-zag{font-size:clamp(48px,8.4vw,136px);font-weight:600;line-height:.96;letter-spacing:-.055em}
+.rb .rb-klub-lid{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;margin-top:clamp(22px,2.4vw,36px)}
+.rb .rb-klub-lid p{max-width:30em;font-size:clamp(19px,1.7vw,26px);line-height:1.4;text-wrap:pretty}
+.rb .rb-klub-lid .rb-kn{width:min(100%,300px);min-height:68px;font-size:20px;background:var(--kk);color:#fff}
+.rb .rb-klub-lid .rb-kn:hover{background:#3323c9}
+.rb .rb-klub-karta :focus-visible{outline-color:var(--kk)}
+.rb .rb-ekrany{display:flex;align-items:flex-start;gap:clamp(10px,1.4vw,24px);margin-top:clamp(40px,4.4vw,68px);padding:12px 0 56px}
+.rb-ekrany li{flex:1 1 0;min-width:0;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.rb-ekrany li:nth-child(1){transform:translateY(54px) rotate(-6deg)}.rb-ekrany li:nth-child(2){transform:translateY(16px) rotate(-3deg)}
+.rb-ekrany li:nth-child(4){transform:translateY(16px) rotate(3deg)}.rb-ekrany li:nth-child(5){transform:translateY(54px) rotate(6deg)}
+.rb-ekrany a{display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--kk);text-decoration:none;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.rb-ekrany b{order:1;padding:9px 20px;border-radius:999px;background:var(--f);color:var(--t);font-size:18px;font-weight:560;line-height:1.3;white-space:nowrap}
+.rb-ekrany img{order:2;width:100%;height:auto;margin-top:16px;border:6px solid #15141b;border-radius:34px;background:#15141b;box-shadow:0 30px 50px rgba(40,24,70,.28)}
+.rb .rb-ekrany span{order:3;margin-top:16px;font-size:17px;line-height:1.4;text-wrap:balance}
+@media(hover:hover){.rb-ekrany a:hover{transform:translateY(-22px) scale(1.05)}}
+.rb-ekrany a:focus-visible{transform:translateY(-22px)}
+.rb-ekrany.rb-zhdet li:nth-child(1){transform:translate(200%,90px) scale(.82)}.rb-ekrany.rb-zhdet li:nth-child(2){transform:translate(100%,90px) scale(.86)}
+.rb-ekrany.rb-zhdet li:nth-child(3){transform:translateY(90px) scale(.9)}.rb-ekrany.rb-zhdet li:nth-child(4){transform:translate(-100%,90px) scale(.86)}.rb-ekrany.rb-zhdet li:nth-child(5){transform:translate(-200%,90px) scale(.82)}
+
+/* Приложения: широкие карточки, у каждой свой цвет и своя кнопка */
+.rb .rb-mob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,32px);margin-top:clamp(36px,4.4vw,68px);perspective:1800px}
+.rb .rb-mob li{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,4vw,56px) clamp(20px,3vw,48px) clamp(28px,3vw,44px);border-radius:clamp(30px,3.2vw,48px)}
+.rb .rb-mob .rb-tel{width:min(100%,360px);margin-bottom:36px}
+.rb .rb-mob li .rb-imya{font-size:clamp(34px,3.4vw,54px);font-weight:600;line-height:1.05;letter-spacing:-.035em}
+.rb .rb-mob li .rb-pro{max-width:26em;margin:14px 0 26px;font-size:clamp(18px,1.4vw,21px);line-height:1.45;color:inherit;text-wrap:balance}
+.rb .rb-mob li .rb-kn{width:min(100%,320px);min-height:68px;margin-top:auto;font-size:20px}
+.rb .rb-mob .rb-app-klub{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;justify-items:start;align-items:center;column-gap:clamp(24px,4vw,64px);text-align:left;color:#fff;background:radial-gradient(58% 80% at 78% 40%,#5a2fd0 0,rgba(90,47,208,0) 72%),#121018}
+.rb .rb-mob .rb-app-klub .rb-tel{grid-column:2;grid-row:1/-1;width:min(100%,340px);margin:0;justify-self:end;margin-right:clamp(0px,3vw,56px)}
+.rb-tel-zad{position:absolute;width:min(20%,270px);height:auto;right:30%;bottom:-90px;border:6px solid #2a2836;border-radius:34px;transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+@media(hover:hover){.rb-app-klub:hover .rb-tel-zad{transform:rotate(-13deg) translate(-24px,-26px)}}
+.rb .rb-mob .rb-app-klub .rb-imya{grid-column:1;grid-row:2;align-self:end;font-size:clamp(44px,5.6vw,92px);line-height:.98;color:#e9ff5c;max-width:6em}
+.rb .rb-mob .rb-app-klub .rb-pro{grid-column:1;grid-row:3;max-width:19em;margin:24px 0 32px;font-size:clamp(19px,1.7vw,25px);text-wrap:pretty}
+.rb .rb-mob .rb-app-klub .rb-kn{grid-column:1;grid-row:4;margin:0;background:#e9ff5c;color:#121018}
+.rb .rb-mob .rb-app-hr{color:#17153a;background:radial-gradient(90% 60% at 50% 0,#c9d6ff 0,rgba(201,214,255,0) 75%),#f2f3fa}
+.rb .rb-mob .rb-app-hr .rb-kn{background:#17153a;color:#fff}
+.rb .rb-mob .rb-app-hlyup{color:#1d1503;background:radial-gradient(90% 60% at 50% 0,#fff0a8 0,rgba(255,240,168,0) 75%),#ffc93c}
+.rb .rb-mob .rb-app-hlyup .rb-kn{background:#1d1503;color:#fff}
+.rb .rb-mob li .rb-kn:hover{filter:brightness(1.25)}
+.rb .rb-mob li :focus-visible{outline-color:currentColor}
+
+@media (max-width:900px){
+  .rb .rb-klub-karta{margin-inline:calc(12px - var(--rb-kraj));padding:40px 20px 24px}
+  .rb .rb-klub-karta .rb-zag{font-size:min(16vw,88px)}
+  .rb .rb-klub-lid{display:block}
+  .rb .rb-klub-lid .rb-kn{width:100%;margin-top:24px}
+  .rb .rb-ekrany{align-items:flex-start;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin:28px -20px 0;padding:14px calc(50% - min(30vw,130px)) 40px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .rb-ekrany::-webkit-scrollbar{display:none}
+  .rb .rb-ekrany li{flex:none;width:min(60vw,260px);scroll-snap-align:center;transform:none}
+  .rb-klub-karta .rb-tochki{margin-top:-14px}.rb-klub-karta .rb-tochki i{background:rgba(20,18,28,.25)}.rb-klub-karta .rb-tochki i.rb-tut{background:#14121c}
+  .rb .rb-mob{grid-template-columns:minmax(0,1fr);gap:18px;margin-inline:calc(12px - var(--rb-kraj))}
+  .rb .rb-mob li{padding:32px 20px 28px}
+  .rb .rb-mob .rb-tel{width:min(100%,320px);margin-bottom:28px}
+  .rb .rb-mob li .rb-kn{width:100%}
+  .rb .rb-mob .rb-app-klub{display:flex;align-items:center;text-align:center}
+  .rb .rb-mob .rb-app-klub .rb-tel{order:-1;margin:0 0 28px;align-self:center}
+  .rb .rb-mob .rb-app-klub .rb-kn{margin-top:auto}
+  .rb .rb-mob .rb-app-klub .rb-imya{align-self:center}
+  .rb .rb-mob .rb-tel-zad{display:none}
+  .rb .rb-mobilnye .rb-tochki{display:none}
+}

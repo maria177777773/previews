@@ -124,8 +124,5 @@ O.vidno(srazu=>{
   if(srazu||foto.getBoundingClientRect().top>innerHeight-30||!uzk()){
     dvig($('i',foto),[{opacity:0,translate:'0 80px',rotate:'-14deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:1000,delay:80,fill:'backwards'});
     dvig($('span',foto),[{opacity:0,translate:'0 120px',scale:'.9'},{opacity:1,translate:'0 0',scale:'1'}],{duration:1000,delay:200,fill:'backwards'});
-    dvig($('.dlg-podp',foto),[{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:600,delay:780,fill:'backwards'});}
-  $$('.dlg-oprava path,.dlg-blik path',foto).forEach((x,i)=>dvig(x,[{strokeDashoffset:'1',opacity:0},{opacity:1,offset:.08},{strokeDashoffset:'0',opacity:1}],{duration:i<3?620:340,delay:1100+i*230,easing:'ease-in-out',fill:'backwards'}));
-  dvig($('.dlg-stekla',foto),[{opacity:0},{opacity:1}],{duration:500,delay:2300,fill:'backwards'});
-});
+    dvig($('.dlg-podp',foto),[{opacity:0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:600,delay:780,fill:'backwards'});}});
 })();

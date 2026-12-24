@@ -74,14 +74,8 @@
 .dlg-foto>i,.dlg-foto>span{position:absolute;left:0;bottom:0;width:min(100cqw,100cqh);height:min(100cqw,100cqh);border-radius:36px;transition:transform .5s ease-out}
 .dlg-foto>i{background:linear-gradient(140deg,#ff2f92,#8a3cf5 55%,#2f8bff);box-shadow:0 34px 80px rgba(8,4,60,.42);transform:rotateZ(calc(4deg + var(--dlg-mx,0)*2deg)) rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg)) scale(.97)}
 .dlg-foto>span{overflow:hidden;transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg))}
-/* очки нарисованы отдельным слоем в координатах кадра: slice повторяет object-fit:cover, поэтому держатся на глазах при любой рамке */
-.dlg-ochki{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.dlg-stekla{fill:#ff2f92;fill-opacity:.3}
-.dlg-oprava{stroke:#ff2f92;stroke-width:15}
-.dlg-blik{stroke:#fff;stroke-width:7;opacity:.92}
-.dlg-oprava path,.dlg-blik path{stroke-dasharray:1}
 .dlg-foto img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
-.dlg-podp{position:absolute;left:18px;bottom:18px;padding:12px 22px 13px;border-radius:999px;background:#fff;color:#140c56;font-size:clamp(16px,1.3vw,20px);font-weight:500;line-height:1.25;letter-spacing:-.015em}
+.dlg-podp{position:absolute;left:18px;bottom:18px;padding:12px 22px 13px;border-radius:999px;background:#fff;color:#140c56;font-size:clamp(17px,1.3vw,20px);font-weight:500;line-height:1.25;letter-spacing:-.015em}
 .dlg-p{display:flex;flex-direction:column;min-height:0;gap:22px}
 /* разговор прижат к пульту, старое уходит вверх */
 .dlg-log{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:clip;scrollbar-width:none;padding:6px;border-radius:18px}
@@ -136,7 +130,7 @@
   .dlg .dlg-foto{grid-area:1/1/3/2;container-type:normal;margin:0}
   .dlg-foto>i,.dlg-foto>span{width:136px;height:136px;border-radius:26px;bottom:auto;top:0}
   .dlg-foto>i{box-shadow:0 14px 30px rgba(8,4,60,.42)}
-  .dlg-podp{position:static;padding:0;background:none;color:inherit;font-size:16px;font-weight:450}.dlg .dlg-podp{margin-top:148px}
+  .dlg-podp{position:static;padding:0;background:none;color:inherit;font-size:17px;font-weight:450}.dlg .dlg-podp{margin-top:148px}
   .dlg-p{gap:16px}
   .dlg-log{flex:none;max-height:var(--dlg-lh,none)}
   .dlg-lenta{gap:12px}.dlg-lenta p{font-size:clamp(20px,5.5vw,28px)}.dlg .dlg-lenta .dlg-primer{font-size:17px}
@@ -144,11 +138,11 @@
   .dlg .dlg-otvet:has(img){padding:7px 16px 7px 7px}.dlg-otvet img{width:84px;border-radius:12px}
   .dlg-plitki{gap:6px}.dlg .dlg-plitki{margin-bottom:10px}
   .dlg .dlg-plitka{border-radius:16px}.dlg-plitka img{height:auto;aspect-ratio:16/9}
-  .dlg-plitka span{font-size:clamp(14.8px,3.84vw,18px);padding:6px 0 9px;letter-spacing:-.058em;font-weight:470}
+  .dlg-plitka span{font-size:18px;padding:7px 0 10px;letter-spacing:-.02em;font-weight:470}
   .dlg-stroka,.dlg-pult-4{grid-template-columns:minmax(0,1fr);gap:10px}
   .dlg-kn{min-height:60px}
   .dlg .dlg-pult .dlg-kn{width:100%}
   .dlg .dlg-pult-3:has(.dlg-osh:not(:empty)) .dlg-kn{margin:0}
 }
-@media (max-width:384px){.dlg-plitki{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.dlg-plitki{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.dlg,.dlg *,.dlg ::before,.dlg ::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

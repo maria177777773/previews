@@ -12,7 +12,7 @@
 .ft-razdely a{display:flex;align-items:center;min-height:46px;color:#fff;font-size:clamp(18px,1.4vw,21px);text-decoration:none;text-underline-offset:.3em;text-decoration-thickness:2px}
 .ft-razdely a:hover{color:#ffe14a;text-decoration-line:underline}
 .ft :focus-visible{outline:3px solid #ffe14a;outline-offset:4px;border-radius:6px}.ft .ft-kn:focus-visible{border-radius:999px}
-.ft-foto{position:relative;aspect-ratio:4/5}
+.ft-foto{position:relative;aspect-ratio:1}
 .ft-foto i,.ft-foto img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;clip-path:ellipse(48% 48%)}
 .ft-foto i:nth-child(1){background:#ff3d8b;transform:translate(-7%,4%) rotate(-9deg)}
 .ft-foto i:nth-child(2){background:#ffd21a;transform:translate(6%,-3%) rotate(12deg)}
@@ -21,11 +21,18 @@
 .ft-imya b{display:inline-block;font-weight:500;text-align:center;letter-spacing:0;white-space:nowrap}
 .ft-niz{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(4px,.6vw,10px)}
 .ft-rol{margin:0;font-size:clamp(18px,1.4vw,21px)}
-.ft-avtory{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
-.ft-avtory:hover{color:#ffe14a}
+.ft-lic{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.ft-lic:hover{color:#ffe14a}
+/* портрет в музейной раме: рама висит, качается, наклоняется за курсором; по золоту идёт блик */
+.ft-foto.ft-foto-rama{aspect-ratio:1040/1381;perspective:1100px}
+.ft-foto-rama i{inset:-8% -15%;width:130%;height:116%}
+.ft-rama{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 30px 28px #0d034599) drop-shadow(0 5px 5px #0d034580)}
+.ft-foto-rama .ft-rama img{clip-path:none}
+.ft-rama span{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,transparent 38%,#fff 50%,transparent 62%) calc(var(--ft-blik,.5)*100%) 0/320% 100%}
 @media (max-width:760px){
   .ft-verh{grid-template-columns:1fr;gap:34px}
   .ft-foto{order:-1;width:min(78vw,380px);margin:0 auto}
+  .ft-foto.ft-foto-rama{width:min(74vw,360px);margin:14px auto 12px}
   .ft-kn{width:100%}
   .ft-razdely{justify-content:space-between;gap:2px 16px}.ft-razdely a{min-height:50px;font-size:19px}
   .ft-imya{font-size:23vw;line-height:.98;margin-top:30px}.ft-imya>span{display:block;width:max-content}.ft-imya>span+span{margin-left:0}

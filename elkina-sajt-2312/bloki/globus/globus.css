@@ -1,48 +1,45 @@
-/* Блок «Волна FM». Приставка glb-, страницу вне блока не трогает. Цвета --glb-fon, pov, svet, akc ставит globus.js из флага страны. */
-@property --glb-svet{syntax:"<color>";inherits:true;initial-value:#d02b30}
+/* Блок «Волна FM». Приставка glb-, страницу вне блока не трогает. */
 .glb,.glb *{box-sizing:border-box}
 .glb [hidden]{display:none!important}
-.glb{--glb-fon:#1c0306;--glb-pov:#3b0c10;--glb-svet:#d02b30;--glb-akc:#ffa098;position:relative;isolation:isolate;overflow-x:clip;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);align-items:center;gap:0 clamp(24px,4vw,64px);min-height:min(100svh,940px);padding:72px max(clamp(20px,5vw,72px),calc((100% - 1392px)/2));font-family:Geologica,"Segoe UI",system-ui,sans-serif;transition:--glb-svet 1.4s}
+.glb{position:relative;isolation:isolate;overflow-x:clip;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:0 clamp(24px,4vw,64px);margin-top:clamp(72px,10vw,140px);min-height:min(100svh,880px);padding:48px max(clamp(20px,5vw,72px),calc((100% - 1392px)/2));font-family:Geologica,"Segoe UI",system-ui,sans-serif}
 .glb .glb-t1{position:relative;z-index:1;min-width:0}
-.glb h2{margin:0 0 0 -.04em;color:#fff;font-weight:500;font-size:clamp(68px,8.3vw,132px);line-height:.94;letter-spacing:-.045em;white-space:nowrap}
-.glb .glb-p{margin:24px 0 0;max-width:25em;font-size:20px;line-height:1.45;font-weight:380;color:#fff;text-wrap:pretty}
+.glb .glb-imya{display:inline-flex;align-items:center;gap:14px;margin:0;padding:12px 26px 12px 20px;border-radius:999px;background:#fff;color:#0f0b4a;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
+.glb .glb-imya i{display:flex;align-items:flex-end;gap:3px;height:22px}
+.glb .glb-imya b{width:4px;height:100%;border-radius:2px;background:#2b3df0;transform-origin:bottom;transform:scaleY(.35)}
+.glb .glb-imya b:nth-child(2){transform:scaleY(.8)}.glb .glb-imya b:nth-child(3){transform:scaleY(.55)}
+.glb.glb-igr .glb-imya b{animation:glb-eq .8s ease-in-out infinite alternate}
+.glb.glb-igr .glb-imya b:nth-child(2){animation-duration:.55s}.glb.glb-igr .glb-imya b:nth-child(3){animation-duration:.95s}.glb.glb-igr .glb-imya b:nth-child(4){animation-duration:.68s}
+@keyframes glb-eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.glb h2{margin:28px 0 0 -.03em;font-weight:650;font-size:clamp(56px,6.1vw,90px);line-height:.98;letter-spacing:-.04em;color:#8ff0ff;background:linear-gradient(100deg,#8ff0ff 10%,#e9fcff 55%,#8fb8ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;hyphens:manual;padding-bottom:.06em}
+.glb .glb-p{margin:22px 0 0;font-size:clamp(26px,2.5vw,36px);line-height:1.25;font-weight:450;letter-spacing:-.02em;color:#fff}
 .glb a,.glb button{font:inherit;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-.glb .glb-gr{margin:44px 0 0;max-width:580px}
-.glb .glb-kto{display:flex;align-items:center;gap:20px;min-height:62px}
-.glb .glb-fl{width:72px;height:52px;flex:none;border-radius:8px;object-fit:cover}
-.glb .glb-str{margin:0;color:#fff;font-size:clamp(40px,3.9vw,56px);line-height:1.08;font-weight:500;letter-spacing:-.035em}
-.glb .glb-st{margin:14px 0 0;color:#fff;font-size:30px;line-height:1.2;font-weight:450;letter-spacing:-.015em}
-.glb .glb-gde,.glb .glb-ef{margin:6px 0 0;color:#fff;font-size:18px;line-height:1.4;min-height:1.4em}
-.glb .glb-ef{margin:0}
-.glb .glb-para{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
-.glb .glb-kn{display:flex;align-items:center;justify-content:center;min-height:64px;padding:0 8px;border:0;border-radius:999px;background:#fff;color:#0f0b4a;font-size:19px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .24s,transform .24s}
-.glb .glb-kn:hover{background:#d9e4ff}.glb .glb-kn:active{transform:scale(.97)}
-.glb .glb-kn:focus-visible,.glb .glb-grom input:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.glb .glb-grom{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px;margin:14px 0 0;font-size:18px;min-height:44px}
-.glb .glb-grom input{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer;border-radius:22px}
-.glb .glb-grom input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,80%),rgba(255,255,255,.28) 0)}
-.glb .glb-grom input::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#fff var(--v,80%),rgba(255,255,255,.28) 0)}
-.glb .glb-grom input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff}
-.glb .glb-grom input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff}
-.glb .glb-kn.glb-vse{margin:10px 0 0}
-.glb .glb-planeta{position:relative;aspect-ratio:1;width:104%;margin:0 0 0 -4%;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.glb .glb-gr{margin:40px 0 0;max-width:580px}
+.glb .glb-seychas{min-height:132px;border-top:1px solid rgba(255,255,255,.28);padding-top:20px}
+.glb .glb-ef{margin:0;font-size:19px;line-height:1.4;color:#8ff0ff;font-weight:450}
+.glb .glb-st{margin:6px 0 0;font-size:30px;line-height:1.2;font-weight:500;letter-spacing:-.015em;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.glb .glb-gde{margin:4px 0 0;font-size:19px;line-height:1.4;min-height:1.4em}
+.glb .glb-para{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 0}
+.glb .glb-kn{display:flex;align-items:center;justify-content:center;min-height:68px;padding:0 10px;border:2px solid #fff;border-radius:999px;background:#fff;color:#0f0b4a;font-size:20px;font-weight:550;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background .24s,color .24s,transform .24s}
+.glb .glb-kn:hover{background:#d9f6ff;border-color:#d9f6ff}.glb .glb-kn:active{transform:scale(.97)}
+.glb .glb-kn.glb-vse{background:transparent;color:#fff}.glb .glb-kn.glb-vse:hover{background:#fff;border-color:#fff;color:#0f0b4a}
+.glb .glb-kn:focus-visible{outline:3px solid #8ff0ff;outline-offset:4px}
+.glb .glb-planeta{position:relative;aspect-ratio:1;width:100%;border-radius:50%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.glb .glb-planeta.glb-nad{cursor:pointer}
 .glb .glb-planeta.glb-t{cursor:grabbing}
-/* широкий свет страны вокруг планеты: гаснет до нуля раньше своего края */
-.glb .glb-planeta::before{content:"";position:absolute;inset:-42%;z-index:-2;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--glb-svet) 46%,transparent) 42%,color-mix(in srgb,var(--glb-svet) 20%,transparent) 62%,color-mix(in srgb,var(--glb-svet) 6%,transparent) 82%,transparent);opacity:.62;transition:opacity 1.2s}
-.glb.glb-igr .glb-planeta::before{opacity:1}
 .glb .glb-planeta img{position:absolute;left:-29.9%;top:-29.9%;width:159.8%;height:159.8%;max-width:none;display:block;pointer-events:none}
+.glb .glb-tip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 16px));max-width:320px;width:max-content;padding:9px 16px;border-radius:16px;background:#fff;color:#0f0b4a;font-size:17px;line-height:1.35;pointer-events:none;text-align:center}
 .glb .glb-nebo{position:absolute;left:0;top:-180px;width:100%;height:calc(100% + 360px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s}
 .glb.glb-zhiv .glb-nebo{opacity:1}.glb.glb-zhiv .glb-planeta img{opacity:0;transition:opacity .6s .3s}
 @media(max-width:899px){
- .glb{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;padding:84px 20px 56px}
+ .glb{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;margin-top:80px;padding:24px 20px 32px}
  .glb .glb-t1{display:contents}
- .glb h2{order:1;position:relative;z-index:1;font-size:min(20.5vw,140px)}
- .glb .glb-p{order:2;margin:16px 0 0;font-size:18px;position:relative;z-index:1}
- .glb .glb-planeta{order:3;width:min(100vw,600px);align-self:center;margin:28px -20px 32px}
- .glb .glb-gr{order:4;margin:0;max-width:none;position:relative;z-index:1}
- .glb .glb-kto{gap:16px;min-height:46px}.glb .glb-fl{width:60px;height:44px}
- .glb .glb-str{font-size:40px}.glb .glb-st{font-size:26px}.glb .glb-kn{min-height:60px;font-size:18px}
- .glb .glb-para{gap:8px}
+ .glb .glb-shapka{order:1;position:relative;z-index:1}
+ .glb .glb-imya{font-size:24px}
+ .glb h2{margin-top:22px;font-size:min(13vw,88px)}
+ .glb .glb-p{margin-top:16px}
+ .glb .glb-planeta{order:2;width:min(100vw - 24px,600px);align-self:center;margin:28px 0 28px}
+ .glb .glb-gr{order:3;margin:0;max-width:none;position:relative;z-index:1}
+ .glb .glb-st{font-size:26px}
+ .glb .glb-para{grid-template-columns:1fr;gap:10px}
 }
-@media(max-width:1199px){.glb .glb-dl{display:none}}
-@media(prefers-reduced-motion:reduce){.glb,.glb *,.glb *::before{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.glb,.glb *,.glb *::before{transition:none!important;animation:none!important}}
