@@ -53,12 +53,14 @@ void main(){
   // вода и небо стоят на одной волне: выше горизонта она плавно сходит на нет
   vec2 D=vec2(v.y,v.x)*smoothstep(w-230.,w+60.,p.y)*zhiv*(.82+.36*g)*a;
   // облака клубятся крупно: само небо переливается вслед ветру, у краёв холста и у моря сходит на нет
-  float kraj=smoothstep(0.,110.,p.x)*smoothstep(0.,110.,R.x-p.x)*smoothstep(0.,90.,p.y);
-  vec2 ob=vec2(ns(p*.0075-vec2(t*.23,t*.03)),ns(p*.0075+vec2(5.3-t*.23,9.1+t*.04)))-.5;
-  D+=ob*vec2(78.,54.)*a*kraj*(1.-more)*mix(1.,.12,F2.r)*mix(.3,1.,smoothstep(230.,430.,p.x));
+  float kraj=smoothstep(0.,170.,p.x)*smoothstep(0.,170.,R.x-p.x)*smoothstep(0.,150.,p.y);
+  vec2 mo=vec2(545.,235.),mn=vec2(165.,265.);float mh=length(p-mo-mn*clamp(dot(p-mo,mn)/dot(mn,mn),0.,1.)),tih=mix(.12,1.,smoothstep(50.,280.,mh));
+  tih*=mix(.05,1.,smoothstep(0.,230.,length(max(vec2(p.x-190.,170.-p.y),0.)))); // небо стихает к мачтам и к скале постепенно
+  vec2 ob=vec2(ns(p*.0048-vec2(t*.25,t*.03)),ns(p*.0048+vec2(5.3-t*.25,9.1+t*.04)))-.5;
+  D+=ob*vec2(74.,52.)*a*kraj*(1.-more)*tih;
   vec2 q=p-D;
   // одно течение: направление берётся из самих мазков, скорость растёт к зрителю
-  vec2 nap=F1.rg*2.-1.;float sk=mix(36.,13.+40.*d,more)*mix(1.,.1,F2.r);
+  vec2 nap=F1.rg*2.-1.;float sk=mix(36.*tih,(13.+40.*d)*mix(1.,.1,F2.r),more);
   nap=mix(normalize(vec2(1.,-.12)),nap,.35+.65*more);
   float ph=t/7.5+1.6*ns(p/210.)+.7*ns(p/90.+9.);
   float f1=fract(ph),f2=fract(ph+.5),k=abs(2.*f1-1.);k=k*k*(3.-2.*k);
