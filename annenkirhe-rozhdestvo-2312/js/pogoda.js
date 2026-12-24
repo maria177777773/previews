@@ -32,7 +32,7 @@ void main(){const vec3 R=vec3(34.,17.,34.);vec3 p=sd.xyz*R;float g=sd.w;
  float px=uPx*projectionMatrix[1][1]*r/d;float m=max(px,uDozhd>.5?5.:1.8);gl_PointSize=min(m,uDozhd>.5?220.:46.);
  bl=uDozhd>.5?0.:smoothstep(9.,34.,px);
  al=(uDozhd>.5?.30:.88)*min(1.,px*px/(m*m)+.25)*mix(1.,.42,bl)*smoothstep(.25,1.4,d)*(1.-smoothstep(17.,26.,d));
- float t=0.;vec3 L[5]=vec3[](vec3(-6.2,3.6,9.),vec3(6.2,3.6,9.),vec3(0.,2.,5.3),vec3(-14.5,3.6,17.3),vec3(15.,3.6,17.3));
+ float t=0.;vec3 L[5]=vec3[](vec3(-6.2,3.6,9.),vec3(6.2,3.6,9.),vec3(0.,2.,5.3),vec3(-19.,3.6,17.3),vec3(15.,3.6,17.3));
  for(int i=0;i<5;i++){vec3 a=w-L[i];t+=1./(1.+dot(a,a)*.55);}
  cv=uCvet+uS2*t*.34;}`,I=`uniform float uDozhd,uEk,uVid;varying vec3 cv;varying float al,bl;
 ${G}
