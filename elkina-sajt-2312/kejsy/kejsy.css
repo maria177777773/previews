@@ -365,3 +365,8 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 @media(prefers-reduced-motion:reduce){.kj-slovo span{padding-left:4%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kj *,.kj *::after{animation:none!important;transition:none!important}}
 .kj-vlkg h2{font-size:clamp(34px,4.3vw,76px);overflow-wrap:normal;hyphens:manual}
+
+/* кейс «Моя книга»: живой блок bloki/kniga и четыре колонки */
+.kj-m13{background:#ff2f87;color:#22000f}
+.kj-kng{background:#1a0f7a;color:#fff;padding-top:0}.kj-kng .kj-dva{margin-top:clamp(12px,2vw,32px)}.kj-kng .kj-dva h3{color:#ffd21f}
+.kj-kng .kn{margin:0 calc(-1*var(--kraj));--kn-kraj:var(--kraj)}

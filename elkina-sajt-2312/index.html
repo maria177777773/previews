@@ -16,6 +16,7 @@
 <link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bloki/ekran/fon.css?v=5f091e">
 <link rel="stylesheet" href="bloki/ekran/ekran.css?v=c0fe54">
+<link rel="stylesheet" href="bloki/kniga/kniga.css?v=badfa4">
 <link rel="stylesheet" href="bloki/che/che.css?v=0137bd">
 <link rel="stylesheet" href="bloki/raboty/raboty.css?v=baee9f">
 <link rel="stylesheet" href="bloki/dialog/dialog.css?v=c4a962">
@@ -24,7 +25,7 @@
 <link rel="stylesheet" href="bloki/brending/brending.css?v=e23934">
 <link rel="stylesheet" href="bloki/tigry/tigry.css?v=e7fe81">
 <link rel="stylesheet" href="bloki/volki/volki.css?v=5382f5">
-<link rel="stylesheet" href="bloki/globus/globus.css?v=34fdf3">
+<link rel="stylesheet" href="bloki/globus/globus.css?v=207136">
 <link rel="stylesheet" href="bloki/obo-mne/obo-mne.css?v=41f413">
 <link rel="stylesheet" href="bloki/papka/papka.css?v=9b4d3f">
 <link rel="stylesheet" href="bloki/futer/futer.css?v=51fe72">
@@ -81,6 +82,21 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
     <button class="ek-m-kn ek-m-zakr" type="button" aria-label="Закрыть меню"><i></i></button>
   </dialog>
 </div>
+
+<section class="kn" id="kniga" aria-labelledby="kn-z">
+  <div class="kn-holst" role="img" aria-label="Книга «Откуда берётся WOW?» Марии Элькиной в радужной фольге"></div>
+  <div class="kn-t">
+    <h2 id="kn-z">Моя книга</h2>
+    <p>«Откуда берётся WOW?»: 50&nbsp;главных событий мира глазами <span class="kn-nb">event-продюсера</span>. Придумала обложку в&nbsp;фольге и&nbsp;живые развороты.</p>
+  </div>
+  <div class="kn-pod" aria-hidden="true"></div>
+  <div class="kn-upr">
+    <button class="kn-str" type="button" data-k="nazad" aria-label="Предыдущее событие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="kn-gl" type="button" data-k="gl">Открыть книгу</button>
+    <a class="kn-kejs" href="kejsy/#kniga-kejs">Подробнее</a>
+    <button class="kn-str" type="button" data-k="vpered" aria-label="Следующее событие"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
 
 <section class="polet" id="polet" data-img="bloki/polet/img/" aria-labelledby="pl-z">
   <div class="pl-shapka">
@@ -254,11 +270,11 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
     <div class="glb-shapka">
       <p class="glb-imya"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Волна FM</p>
       <h2 id="glb-z">Все радио&shy;станции мира</h2>
-      <p class="glb-p">Выбери любую точку</p>
+      <p class="glb-p">Прямой эфир со&nbsp;всей планеты</p>
     </div>
     <div class="glb-gr">
       <div class="glb-seychas" aria-live="polite">
-        <p class="glb-ef" role="status">Крути планету или нажми на&nbsp;точку</p>
+        <p class="glb-ef" role="status"></p>
         <p class="glb-st"></p>
         <p class="glb-gde"></p>
       </div>
@@ -455,7 +471,7 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
       </div>
       <div>
         <p class="tgr-vtx">В полной игре тигр живёт в телефоне. Корми его каждый день: поход идёт 7, 21, 56 или 99 дней, а дневник хранит очки и звания.</p>
-        <a class="tgr-kn tgr-kr" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener"><span>Играть</span><small>Вся игра, новая вкладка</small></a>
+        <a class="tgr-kn tgr-kr" href="https://hr-bot.online/_s/golodnye-tigry/" target="_blank" rel="noopener"><span>Играть</span></a>
       </div>
     </div>
   </div>
@@ -466,13 +482,13 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
   <form class="pap-f" novalidate>
     <div class="pap-t">
       <h2 class="pap-zag" id="pap-zag">Давайте вам <span class="pap-nb">что-нибудь</span> новое накодим</h2>
-      <p class="pap-vvod">Перетащите карточку в&nbsp;папку, и&nbsp;она попадёт в&nbsp;заявку. Передумали? Вытащите обратно. <span class="pap-palcem">Прижмите карточку пальцем и&nbsp;тащите. </span>Консультация <span class="pap-nb">15 минут</span> бесплатно.</p>
+      <p class="pap-vvod">Консультация <span class="pap-nb">15 минут</span> бесплатно.</p>
     </div>
     <fieldset class="pap-stol"><legend class="pap-chtec">Что нужно</legend></fieldset>
     <div class="pap-papka">
       <div class="pap-zad" aria-hidden="true"><b><span class="pap-yaz">Моя заявка</span><i class="pap-schet">0</i></b></div>
       <div class="pap-pered">
-        <p class="pap-chto" aria-live="polite">Перетащите сюда карточку</p>
+        <p class="pap-chto" aria-live="polite">Пока пусто</p>
         <p class="pap-osh pap-chto-o"></p>
         <label class="pap-chtec" for="pap-imya">Имя</label><input class="pap-pole" id="pap-imya" name="given-name" autocomplete="given-name" placeholder="Как к вам обращаться" maxlength="40">
         <p class="pap-osh pap-imya-o"></p>
@@ -548,11 +564,12 @@ html #papka{margin-top:clamp(28px,6.4vw,92px)}html #dialog{margin-top:clamp(4px,
 <script src="bloki/ekran/ekran.js?v=0ecd73" defer></script>
 <script src="bloki/polet/fon-obshchij.js?v=e774b9" defer></script>
 <script src="bloki/formy-obshee.js?v=9ca5c8" defer></script>
+<script src="bloki/kniga/kniga.js?v=b7732b" defer></script>
 <script src="bloki/che/che.js?v=5ecc3e" defer></script>
 <script src="bloki/raboty/raboty.js?v=67c6b9" defer></script>
 <script src="bloki/dialog/dialog.js?v=51ee79" defer></script>
 <script src="bloki/boty/boty.js?v=bf1387" defer></script>
-<script src="bloki/polet/polet.js?v=3f341f" defer></script>
+<script src="bloki/polet/polet.js?v=2f2ab9" defer></script>
 <script src="bloki/brending/brending.js?v=0ad83d" defer></script>
 <script src="bloki/tigry/tigry.js?v=6b79ba" defer></script>
 <script src="bloki/volki/volki.js?v=308df6" defer></script>

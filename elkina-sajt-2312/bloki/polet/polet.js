@@ -54,7 +54,7 @@ const smena=(i,m,kuda)=>{const n=RAB[i].f;if(!n||tiho)return;for(let j=1;j<n;j++
 /* разметка: заголовок уже в HTML, остальное собираем здесь */
 const shapka=V.querySelector('.pl-shapka'),scena=el('div','pl-scena'),mir=el('div','pl-mir'),kor=el('div','pl-koridor'),pult=el('div','pl-pult'),okno=el('div','pl-okno'),golos=el('p','pl-golos');
 kor.setAttribute('role','group');kor.setAttribute('aria-label','Снимки работ, листайте стрелками влево и вправо');golos.setAttribute('aria-live','polite');
-pult.innerHTML=`<button type="button" aria-label="Лететь назад">${strelka('M15 5l-7 7 7 7')}</button><p><span class="pl-desk">Листайте или тяните, нажмите на снимок</span><span class="pl-mob">Листайте вбок<br>и нажмите на снимок</span></p><button type="button" aria-label="Лететь вперёд">${strelka('M9 5l7 7-7 7')}</button>`;
+pult.innerHTML=`<button type="button" aria-label="Лететь назад">${strelka('M15 5l-7 7 7 7')}</button><button type="button" aria-label="Лететь вперёд">${strelka('M9 5l7 7-7 7')}</button>`;
 okno.setAttribute('role','group');okno.setAttribute('aria-labelledby','pl-imya');
 okno.innerHTML=`<button class="pl-nazad" type="button">${strelka('M15 5l-7 7 7 7')}<span>Назад в полёт</span></button><div class="pl-tekst"><h3 id="pl-imya" tabindex="-1"></h3><p></p><div class="pl-knopki"><button class="pl-dalshe" type="button">Дальше</button><button class="pl-hochu" type="button">Хочу похожее</button><a class="pl-sajt" target="_blank" rel="noopener" hidden>Открыть сайт</a></div></div>`;
 const K=RAB.map((r,i)=>{

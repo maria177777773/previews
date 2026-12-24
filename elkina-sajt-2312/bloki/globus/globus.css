@@ -43,3 +43,4 @@
  .glb .glb-para{grid-template-columns:1fr;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.glb,.glb *,.glb *::before{transition:none!important;animation:none!important}}
+.glb-seychas:has(.glb-ef:empty):has(.glb-st:empty){border-color:transparent}
