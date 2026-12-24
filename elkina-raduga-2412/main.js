@@ -153,7 +153,7 @@ async function zagruzka() {
     if (!gl) { bezGL = true; zvukKadr(); return; }
     const m = uzko.matches ? '-m' : '';
     im = await Promise.all([`raduga${m}.webp`, `voda${m}.webp`, 'maski.webp', 'pole.webp'].map(kart));
-    stroim(); gotovo = true; pusk();
+    stroim(); gotovo = true; bezGL = false; pusk();
   } catch (e) { gruzim = false; bezGL = true; zvukKadr(); console.warn('Картина осталась неподвижной:', e.message); }
 }
 function stroim() {
@@ -273,7 +273,7 @@ mysh.addEventListener('change', reshit); tiho.addEventListener('change', () => {
 addEventListener('resize', razmer);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; if (ac) ac.suspend(); } else { if (ac && bylo) ac.resume(); pusk(); } });
 holst.addEventListener('webglcontextlost', e => { e.preventDefault(); gotovo = false; a = 0; if (raf) cancelAnimationFrame(raf); raf = 0; holst.style.opacity = 0; zvukKadr(); });
-holst.addEventListener('webglcontextrestored', () => { stroim(); gotovo = true; pusk(); });
+holst.addEventListener('webglcontextrestored', () => { stroim(); gotovo = true; bezGL = false; pusk(); });
 if (document.readyState === 'complete') zagruzka(); else addEventListener('load', () => setTimeout(zagruzka, 60));
 
 window.__raduga = {
