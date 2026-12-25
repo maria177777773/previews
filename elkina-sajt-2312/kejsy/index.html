@@ -10,8 +10,11 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3CradialGradient id='g' cx='.75' cy='.3'%3E%3Cstop stop-color='%2349b4ff'/%3E%3Cstop offset='.6' stop-color='%232b3df0'/%3E%3Cstop offset='1' stop-color='%23140c56'/%3E%3C/radialGradient%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="raboty.css">
-<link rel="stylesheet" href="kejsy.css?v=23">
+<link rel="stylesheet" href="kejsy.css?v=26">
+<link rel="stylesheet" href="kejsy-a.css?v=2">
 <link rel="stylesheet" href="hr-volny.css?v=1">
+<link rel="stylesheet" href="../bloki/globus/globus.css">
+<link rel="stylesheet" href="../bloki/brending/brending.css">
 <link rel="stylesheet" href="../bloki/shlejf/shlejf.css">
 <link rel="stylesheet" href="../bloki/kniga/kniga.css">
 <link rel="stylesheet" href="../bloki/ekran/menyu.css">
@@ -26,7 +29,7 @@
     <a class="kj-mg" href="#prilozheniya">Приложения</a><a href="#tender-pech" class="kj-m3">«Тендер-Печь»</a><a href="#hr-panel" class="kj-m4">HR-панель</a><a href="#globus" class="kj-m11">«Волна FM»</a>
     <a class="kj-mg" href="#sajty">Сайты</a><a href="#dzhentlmeny" class="kj-m14">«Джентльмены»</a><a href="#antarktida" class="kj-m15">Антарктида</a><a href="#kniga-kejs" class="kj-m13">Живая книга</a><a href="#brending" class="kj-m10">Брендинг</a>
     <a class="kj-mg" href="#platformy">Платформы</a><a href="#klub" class="kj-m1">Клуб Че</a><a href="#cheloveki" class="kj-m2">«Человеки»</a><a href="#volki" class="kj-m12">Тренажёр</a>
-    <a class="kj-mg" href="#igry">Игры</a><a href="#tigry" class="kj-m5">«Голодные тигры»</a>
+    <a class="kj-mg" href="#igry">Игры</a><a href="#kover" class="kj-m5">«Ковёр-самолёт»</a>
     <a class="kj-mg" href="#boty">Боты</a><a href="#boty" class="kj-m6">Четыре бота</a><a href="../" class="kj-m8">На&nbsp;главную</a>
   </nav>
 </header>
@@ -94,25 +97,40 @@
       <div class="rb-hr-palitra"><div class="rb-hr-cveta" role="group" aria-label="Цвет панели"></div></div>
     </form><img src="img/hr-2-m.webp" width="780" height="1688" alt="Экран «Отклики»: кандидаты и их статусы" draggable="false" loading="lazy" decoding="async" hidden><img src="img/hr-3-m.webp" width="780" height="1688" alt="Экран «Расписание»: встречи с кандидатами" draggable="false" loading="lazy" decoding="async" hidden></div></div>
 </section>
-<section class="kj-sc kj-nov kj-glb" id="globus" aria-labelledby="kj-z9">
-<div class="kj-glbg">
-<div>
-<h2 id="kj-z9">Волна FM</h2>
-<p class="kj-vv">Общественный проект. Тысяча радиостанций со всей планеты в&nbsp;прямом эфире, и&nbsp;планета поворачивается к&nbsp;стране, которая звучит.</p>
-<a class="kj-kn" href="https://maria177777773.github.io/previews/elkina-volna-2412/">Открыть глобус</a>
-</div>
-<div class="kj-mir"><i></i><i></i><i></i><img src="img/glb-planeta.webp" width="900" height="900" alt="Планета Земля, на ней светятся точки радиостанций" loading="lazy"></div>
-</div>
-<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Собрать радио всего мира, которое выбирают прямо на&nbsp;глобусе.</p></div><div><h3>Как было</h3><p>Радиостанции обычно ищут списком: по&nbsp;названию или по&nbsp;жанру.</p></div><div><h3>Что стало</h3><p>Тысяча радиостанций играет в&nbsp;прямом эфире прямо в&nbsp;браузере.</p></div></div>
+<div class="kj-sc kj-nov kj-glb">
+<section class="glb" id="globus" data-img="../bloki/globus/img/" aria-labelledby="glb-z">
+  <canvas class="glb-nebo" aria-hidden="true"></canvas>
+  <div class="glb-t1">
+    <div class="glb-shapka">
+      <p class="glb-imya"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Волна FM</p>
+      <h2 id="glb-z">Прямой эфир <span>со всей</span> <span>планеты</span></h2>
+      <p class="glb-p">Все радиостанции мира</p>
+    </div>
+    <div class="glb-gr">
+      <div class="glb-seychas">
+        <div class="glb-flag"><img src="../bloki/globus/img/flagi/it.svg" width="160" height="120" alt=""><canvas aria-hidden="true"></canvas></div>
+        <div class="glb-tx">
+          <p class="glb-ef" role="status">Сейчас в эфире</p>
+          <p class="glb-st">Radio Raheem</p>
+          <p class="glb-gde"><span class="glb-gorod">Милан, Италия</span> <span class="glb-vr"></span></p>
+        </div>
+        <canvas class="glb-ekv" aria-hidden="true"></canvas>
+      </div>
+      <div class="glb-para"><button class="glb-kn glb-pusk" type="button">Слушать</button><a class="glb-kn glb-vse" href="https://maria177777773.github.io/previews/elkina-volna-2412/" target="_blank" rel="noopener">Путешествовать</a></div>
+    </div>
+  </div>
+  <div class="glb-planeta" data-ui-snimok><img src="../bloki/globus/img/planeta.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Планета Земля, на ней светятся точки радиостанций"><span class="glb-tip" hidden></span></div>
 </section>
+<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Собрать радио всего мира, которое выбирают прямо на&nbsp;глобусе.</p></div><div><h3>Как было</h3><p>Радиостанции обычно ищут списком: по&nbsp;названию или по&nbsp;жанру.</p></div><div><h3>Что стало</h3><p>Больше тысячи радиостанций из&nbsp;167&nbsp;стран звучат в&nbsp;браузере в&nbsp;прямом эфире.</p></div></div>
+</div>
 
 <p class="kj-gr" id="sajty" role="heading" aria-level="2">Сайты</p>
 <section class="kj-sc kj-dz" id="dzhentlmeny" aria-labelledby="kj-dz-h">
-  <!-- Экраны сняты с версии 24.12. Сайт обновили: замените файлы img/dz-kadr-1..4.webp (1440x900), img/dz-1..3.webp (1440x900) и img/dz-1..3-m.webp (780x1688) под теми же именами, разметка не меняется -->
-  <div class="kj-hrt"><h2 id="kj-dz-h">«Джентльмены»</h2><p class="kj-vv">Фанатский сайт по&nbsp;первому сезону сериала. Листается как фильм.</p><a class="kj-kn" href="https://maria177777773.github.io/previews/elkina-dzhentlmeny-2412/">Открыть сайт</a></div>
-  <div class="kj-kino" data-ui-snimok><img src="img/dz-kadr-1.webp" width="1440" height="900" alt="Первый экран сайта «Джентльмены»" draggable="false" loading="lazy" decoding="async"><img src="img/dz-kadr-2.webp" width="1440" height="900" alt="" draggable="false" loading="lazy" decoding="async"><img src="img/dz-kadr-3.webp" width="1440" height="900" alt="" draggable="false" loading="lazy" decoding="async"><img src="img/dz-kadr-4.webp" width="1440" height="900" alt="" draggable="false" loading="lazy" decoding="async"></div>
-  <div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Рассказать сезон так, чтобы сайт смотрели как фильм.</p></div><div><h3>Как было</h3><p>О&nbsp;сериале обычно пишут списком: актёры, серии, пересказ.</p></div><div><h3>Что стало</h3><p>11&nbsp;героев выходят в&nbsp;своих сценах, 8&nbsp;серий идут по&nbsp;порядку, концовки закрыты от&nbsp;спойлеров.</p></div></div>
-  <div class="kj-ksr" data-ui-snimok><figure class="kj-ks kj-ks1"><b>Герои</b><img class="kj-ks-e" src="img/dz-1.webp" width="1440" height="900" alt="Сцена героя" draggable="false" loading="lazy" decoding="async"><img class="kj-ks-t" src="img/dz-1-m.webp" width="780" height="1688" alt="Сцена героя, телефон" draggable="false" loading="lazy" decoding="async"></figure><figure class="kj-ks kj-ks2"><b>Серии</b><img class="kj-ks-e" src="img/dz-2.webp" width="1440" height="900" alt="Экран серии" draggable="false" loading="lazy" decoding="async"><img class="kj-ks-t" src="img/dz-2-m.webp" width="780" height="1688" alt="Экран серии, телефон" draggable="false" loading="lazy" decoding="async"></figure><figure class="kj-ks kj-ks3"><b>Стена</b><img class="kj-ks-e" src="img/dz-3.webp" width="1440" height="900" alt="Оружейная стена с портретами героев" draggable="false" loading="lazy" decoding="async"><img class="kj-ks-t" src="img/dz-3-m.webp" width="780" height="1688" alt="Оружейная стена с портретами героев, телефон" draggable="false" loading="lazy" decoding="async"></figure></div>
+  <!-- Экраны второй версии: koncepty/dzhentlmeny-2/_gen/s -->
+  <div class="kj-hrt"><h2 id="kj-dz-h">«Джентльмены»</h2><p class="kj-vv">Фанатский сайт по&nbsp;первому сезону сериала. Листается как фильм.</p><a class="kj-kn" href="https://maria177777773.github.io/previews/elkina-dzhentlmeny-2-2412/">Открыть сайт</a></div>
+  <div class="kj-kino" data-ui-snimok><img src="img/dz2-kadr-1.webp" width="1440" height="900" alt="Первый экран сайта «Джентльмены»" draggable="false" loading="lazy" decoding="async"><img src="img/dz2-kadr-2.webp" width="1440" height="900" alt="" draggable="false" loading="lazy" decoding="async"><img src="img/dz2-kadr-3.webp" width="1440" height="900" alt="" draggable="false" loading="lazy" decoding="async"><img src="img/dz2-kadr-4.webp" width="1440" height="900" alt="" draggable="false" loading="lazy" decoding="async"></div>
+  <div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Рассказать сезон так, чтобы сайт смотрели как фильм.</p></div><div><h3>Как было</h3><p>О&nbsp;сериале обычно пишут списком: актёры, серии, пересказ.</p></div><div><h3>Что стало</h3><p>11&nbsp;героев собраны в&nbsp;портретной галерее, 8&nbsp;серий идут по&nbsp;порядку, концовки закрыты от&nbsp;спойлеров.</p></div></div>
+  <div class="kj-ksr" data-ui-snimok><figure class="kj-ks kj-ks1"><b>Герои</b><img class="kj-ks-e" src="img/dz2-1.webp" width="1440" height="900" alt="Портретная галерея" draggable="false" loading="lazy" decoding="async"><img class="kj-ks-t" src="img/dz2-1-m.webp" width="390" height="844" alt="Портретная галерея, телефон" draggable="false" loading="lazy" decoding="async"></figure><figure class="kj-ks kj-ks2"><b>Серии</b><img class="kj-ks-e" src="img/dz2-2.webp" width="1440" height="900" alt="Экран серии" draggable="false" loading="lazy" decoding="async"><img class="kj-ks-t" src="img/dz2-2-m.webp" width="390" height="844" alt="Экран серии, телефон" draggable="false" loading="lazy" decoding="async"></figure><figure class="kj-ks kj-ks3"><b>Ферма</b><img class="kj-ks-e" src="img/dz2-3.webp" width="1440" height="900" alt="Оранжерея под газоном" draggable="false" loading="lazy" decoding="async"><img class="kj-ks-t" src="img/dz2-3-m.webp" width="390" height="844" alt="Оранжерея под газоном, телефон" draggable="false" loading="lazy" decoding="async"></figure></div>
 </section>
 <section class="kj-sc kj-ant" id="antarktida" aria-labelledby="kj-ant-h">
   <div class="kj-hrt"><h2 id="kj-ant-h">Антарктида</h2><p class="kj-vv">Корабль раскалывает лёд и&nbsp;идёт к&nbsp;пингвинам.</p><a class="kj-kn" href="https://maria177777773.github.io/previews/elkina-antarktida-2312/">Открыть сайт</a></div>
@@ -136,25 +154,47 @@
 </div>
   <div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Оформить мою книгу так, чтобы WOW чувствовалось ещё с&nbsp;обложки.</p></div><div><h3>Как было</h3><p>Текст рассказывал о&nbsp;событиях словами, а&nbsp;увидеть их&nbsp;было нельзя.</p></div><div><h3>Что стало</h3><p>Книгу в&nbsp;радужной фольге можно покрутить, открыть и&nbsp;полистать прямо на&nbsp;сайте.</p></div></div>
 </section>
-<section class="kj-sc kj-nov kj-br" id="brending" aria-labelledby="kj-z11">
-<div class="kj-brg">
-<div class="kj-brt">
-<h2 id="kj-z11">Примерь свой бренд</h2>
-<p class="kj-vv">Сервис примерки брендинга прямо на&nbsp;сайте. Напишите название, и&nbsp;оно ляжет на&nbsp;кресло-мешок.</p>
-<label class="kj-pole">Ваше название<input type="text" maxlength="14" value="Ваш бренд" autocomplete="off" spellcheck="false"></label>
-<div class="kj-tkani" role="group" aria-label="Цвет ткани">
-<button type="button" data-c="#6c2bd9" data-i="#c6f400" style="--c:#6c2bd9" aria-pressed="true" aria-label="Фиолетовый"></button><button type="button" data-c="#ff2e93" data-i="#ffffff" style="--c:#ff2e93" aria-pressed="false" aria-label="Фуксия"></button><button type="button" data-c="#12a9b8" data-i="#ffffff" style="--c:#12a9b8" aria-pressed="false" aria-label="Бирюзовый"></button><button type="button" data-c="#ff6a1f" data-i="#140c56" style="--c:#ff6a1f" aria-pressed="false" aria-label="Оранжевый"></button>
-</div>
-<a class="kj-kn" href="../#brending">Посмотреть на главной</a>
-</div>
-<div class="kj-stend">
-<p class="kj-slovo" aria-hidden="true"><span>Ваш бренд</span></p>
-<img src="img/br-kreslo.webp" data-maska="img/br-kreslo-a.webp" width="800" height="800" alt="Кресло-мешок в брендированном чехле" loading="lazy">
-<canvas width="800" height="800" role="img" aria-label="Кресло-мешок с вашим названием" hidden></canvas>
-</div>
-</div>
-<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Дать человеку увидеть свой бренд на&nbsp;вещи прямо на&nbsp;месте.</p></div><div><h3>Как было</h3><p>Чтобы увидеть бренд на&nbsp;вещи, обычно сначала заказывают макет.</p></div><div><h3>Что стало</h3><p>Название или логотип ложится на&nbsp;вещь прямо на&nbsp;сайте.</p></div></div>
+<div class="kj-sc kj-nov kj-br">
+<section class="br" id="brending" data-img="../bloki/brending/img/" aria-labelledby="br-z">
+  <div class="br-zag">
+    <h2 id="br-z" lang="en">Online Branding <span class="br-ne">Try-On</span></h2>
+    <p>Эту интеграцию я&nbsp;сделала для&nbsp;выставки «Сцена». Потом раздел переехал на&nbsp;сайт клиента.</p>
+  </div>
+  <div class="br-slovo">
+    <textarea class="br-pole" rows="1" maxlength="40" spellcheck="false" autocomplete="off" enterkeyhint="done" placeholder="Ваш бренд" aria-label="Ваше название, до 40 знаков">Ваш бренд</textarea>
+    <span class="br-kursor" aria-hidden="true"></span>
+    <canvas class="br-znak" aria-hidden="true" hidden></canvas>
+  </div>
+  <div class="br-scena" role="group" aria-label="Кресло-мешок: стрелки влево и вправо поворачивают, пробел останавливает"><div class="br-naklon"><canvas class="br-holst" role="img" aria-label="Кресло-мешок с надписью"></canvas></div></div>
+  <div class="br-lenta" role="radiogroup" aria-label="Изделие"></div>
+  <div class="br-pravo">
+    <div class="br-imya"><p class="br-izd">Кресло-мешок</p><p class="br-tkan">Неоновая фуксия</p></div>
+    <div class="br-vk" role="tablist" aria-label="Что меняем">
+      <button type="button" role="tab" id="br-t-cvet" data-v="cvet" aria-controls="br-p-cvet" aria-selected="true">Цвет</button>
+      <button type="button" role="tab" id="br-t-grad" data-v="grad" aria-controls="br-p-grad" aria-selected="false" tabindex="-1">Градиент</button>
+      <button type="button" role="tab" id="br-t-uzor" data-v="uzor" aria-controls="br-p-uzor" aria-selected="false" tabindex="-1">Узор</button>
+      <button type="button" role="tab" id="br-t-shrift" data-v="shrift" aria-controls="br-p-shrift" aria-selected="false" tabindex="-1">Шрифт</button>
+    </div>
+    <div class="br-pan" role="tabpanel" id="br-p-cvet" aria-labelledby="br-t-cvet"><div class="br-obr" role="radiogroup" aria-label="Цвет ткани"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-grad" aria-labelledby="br-t-grad" hidden><div class="br-obr" role="radiogroup" aria-label="Градиент"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-uzor" aria-labelledby="br-t-uzor" hidden><div class="br-obr" role="radiogroup" aria-label="Узор"></div></div>
+    <div class="br-pan" role="tabpanel" id="br-p-shrift" aria-labelledby="br-t-shrift" hidden><div class="br-shr" role="radiogroup" aria-label="Шрифт надписи"></div></div>
+  </div>
+  <div class="br-dej">
+    <div class="br-kn">
+      <button type="button" data-d="nazvanie">Своё название</button>
+      <button type="button" data-d="logotip">Свой логотип</button>
+      <button type="button" data-d="meshaj">Перемешать</button>
+      <button type="button" data-d="skachat">Скачать</button>
+    </div>
+    <input class="br-fajl" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Файл логотипа" tabindex="-1" hidden>
+    <label class="br-odnim" hidden><input type="checkbox" role="switch"><span>Одним цветом</span></label>
+    <p class="br-status" role="status">PNG или JPG. Логотип остаётся в&nbsp;вашем браузере.</p>
+  </div>
 </section>
+<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Дать человеку увидеть свой бренд на&nbsp;вещи прямо на&nbsp;месте.</p></div><div><h3>Как было</h3><p>Чтобы увидеть бренд на&nbsp;вещи, обычно сначала заказывают макет.</p></div><div><h3>Что стало</h3><p>Название или логотип ложится на&nbsp;вещь прямо на&nbsp;сайте.</p></div></div>
+<p class="kj-lic">3D-модель пуфа: <a href="https://sketchfab.com/3d-models/bean-bag-2461c404fef444e186403b72e2d73c4d" target="_blank" rel="noopener">Bean Bag, Pixion</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.ru" target="_blank" rel="noopener">CC BY 4.0</a>, с&nbsp;изменениями</p>
+</div>
 
 <p class="kj-gr" id="platformy" role="heading" aria-level="2">Платформы</p>
 <section class="kj-sc kj-che" id="klub" aria-labelledby="kj-z1">
@@ -192,49 +232,54 @@
     <a class="kj-kn" href="../#cheloveki">Подробнее</a>
   </div>
 </section>
-<section class="kj-sc kj-nov kj-vlk" id="volki" aria-labelledby="kj-z10">
-<div class="kj-vlkg">
-<img class="kj-zver" src="img/vlk-klient.webp" width="960" height="598" alt="Клиент звонит менеджеру" loading="lazy">
-<div><h2 id="kj-z10">Тренажёр <span style="white-space:nowrap">кросс-продаж</span></h2><p class="kj-vv">Обучающая платформа для&nbsp;отдела продаж. До&nbsp;70&nbsp;менеджеров играют и&nbsp;запоминают, что&nbsp;предложить клиенту вместе с&nbsp;заказом.</p></div>
-<img class="kj-zver" src="img/vlk-menedzher.webp" width="960" height="598" alt="Менеджер принимает звонок" loading="lazy">
-</div>
-<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Помочь менеджерам запомнить, что&nbsp;предложить клиенту вместе с&nbsp;заказом.</p></div><div><h3>Как было</h3><p>Менеджер держал это в&nbsp;голове.</p></div><div><h3>Что стало</h3><p>Менеджер учит пары товаров в&nbsp;игре и&nbsp;сразу видит, что&nbsp;сказать клиенту.</p></div></div>
-<div class="kj-igra">
-<h3>Звонок! Клиент берёт шатёр.</h3>
-<p class="kj-igra-z">Найдите три вещи, которые чаще всего заказывают вместе с&nbsp;ним.</p>
-<div class="kj-pary">
-<button type="button" class="kj-para" data-f="Красиво, но берут не все."><img src="img/vlk-dorozhka.webp" alt="" loading="lazy"><span>Дорожка</span><b></b></button>
-<button type="button" class="kj-para" data-f="Сразу посчитаю стулья на всех гостей и пару запасных?" data-top="1"><img src="img/vlk-stul.webp" alt="" loading="lazy"><span>Стулья</span><b></b></button>
-<button type="button" class="kj-para" data-f="Музыку чаще привозит диджей."><img src="img/vlk-kolonka.webp" alt="" loading="lazy"><span>Колонка</span><b></b></button>
-<button type="button" class="kj-para" data-f="Вечером станет прохладно. Поставить обогреватели?" data-top="1"><img src="img/vlk-obogrev.webp" alt="" loading="lazy"><span>Обогреватели</span><b></b></button>
-<button type="button" class="kj-para" data-f="Приятная мелочь, вспоминают о ней редко."><img src="img/vlk-pled.webp" alt="" loading="lazy"><span>Пледы</span><b></b></button>
-<button type="button" class="kj-para" data-f="Стемнеет ещё до торта. Добавим гирлянды?" data-top="1"><img src="img/vlk-svet.webp" alt="" loading="lazy"><span>Гирлянды</span><b></b></button>
-<button type="button" class="kj-para" data-f="Нужен в поле, а в городе есть розетка."><img src="img/vlk-generator.webp" alt="" loading="lazy"><span>Генератор</span><b></b></button>
-<button type="button" class="kj-para" data-f="Летом гости приходят без пальто."><img src="img/vlk-veshalka.webp" alt="" loading="lazy"><span>Вешалка</span><b></b></button>
-</div>
-<p class="kj-rech" role="status">Найдено 0 из 3.</p>
-<div class="kj-rjad"><button type="button" class="kj-kn kj-snova">Начать раунд заново</button><a class="kj-kn" href="../#volki">Посмотреть на главной</a></div>
+<section class="kj-sc ka-sc ka-tre" id="volki" aria-labelledby="kj-z10">
+<div class="ka-shap"><h2 id="kj-z10">Тренажёр кросс-продаж</h2><p class="kj-vv">Обучающая платформа для&nbsp;отдела продаж, до&nbsp;70&nbsp;менеджеров.</p><a class="kj-kn" href="../#volki">Ответить на&nbsp;звонок</a></div>
+<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Помочь менеджерам запомнить, что&nbsp;предложить клиенту вместе с&nbsp;заказом.</p></div><div><h3>Как было</h3><p>Менеджер держал это в&nbsp;голове.</p></div><div><h3>Что стало</h3><p>Менеджер учится в&nbsp;игре: клиент звонит, просит шатёр и&nbsp;сразу отвечает, берёт или нет.</p></div></div>
+<div class="ka-set" data-ui-snimok>
+<div class="ka-k ka-k1 ka-c4"><p class="ka-sl">Звонок</p><picture><source media="(max-width:700px)" srcset="img/ka-tr-1k.webp"><img class="ka-e" src="img/ka-tr-1.webp" width="1440" height="900" alt="Клиент звонит и просит шатёр на свадьбу" loading="lazy" decoding="async"></picture><img class="ka-t" src="img/ka-tr-1m.webp" width="390" height="844" alt="Звонок клиента на телефоне" loading="lazy" decoding="async"></div>
+<div class="ka-k ka-c5"><p class="ka-sl">Беру!</p><picture><source media="(max-width:700px)" srcset="img/ka-tr-2k.webp"><img class="ka-e" src="img/ka-tr-2.webp" width="800" height="500" alt="Клиент согласился на обогреватели" loading="lazy" decoding="async"></picture><img class="ka-t" src="img/ka-tr-2m.webp" width="390" height="844" alt="Согласие клиента на телефоне" loading="lazy" decoding="async"></div>
+<div class="ka-k ka-c6"><p class="ka-sl">Очки</p><picture><source media="(max-width:700px)" srcset="img/ka-tr-3k.webp"><img class="ka-e" src="img/ka-tr-3.webp" width="740" height="462" alt="Заказ собран, очки начислены" loading="lazy" decoding="async"></picture><img class="ka-t" src="img/ka-tr-3m.webp" width="390" height="844" alt="Собранный заказ на телефоне" loading="lazy" decoding="async"></div>
 </div>
 </section>
 
 <p class="kj-gr" id="igry" role="heading" aria-level="2">Игры</p>
-<section class="kj-sc kj-tigr" id="tigry" aria-labelledby="kj-z5">
-  <div class="kj-tel" data-ui-snimok><img src="img/tigr-1.webp" width="780" height="1318" alt="Главный экран игры: тигр подсказывает, чем добрать белок" draggable="false" loading="lazy" decoding="async"><img src="img/tigr-2.webp" width="780" height="1318" alt="Дневник похода: белок, калории и вода" draggable="false" loading="lazy" decoding="async"></div>
-  <div><h2 id="kj-z5">«Голодные тигры»</h2><p class="kj-vv">Персональный трекер питания, который считает белки, жиры и&nbsp;углеводы.</p>
-  <div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Сделать подсчёт калорий занятием, к&nbsp;которому хочется возвращаться.</p></div><div><h3>Как было</h3><p>Каждый продукт надо взвесить, найти в&nbsp;таблице и&nbsp;вписать.</p></div><div><h3>Что стало</h3><p>Скажите «горсть орехов», и&nbsp;трекер посчитает сам.</p></div></div>
-  <a class="kj-kn" href="https://hr-bot.online/_s/golodnye-tigry/">Открыть игру</a></div>
+<section class="kj-sc ka-sc ka-kov" id="kover" aria-labelledby="kj-z5">
+<span class="ka-yak" id="tigry"></span>
+<div class="ka-shap"><h2 id="kj-z5">Ковёр-самолёт</h2><p class="kj-vv">Игра в&nbsp;браузере. Рыжий кот Барсик катает над&nbsp;ночным Петербургом.</p><a class="kj-kn" href="https://maria177777773.github.io/previews/elkina-kover-2412-3/">Полететь</a></div>
+<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Показать любимый Петербург с&nbsp;высоты.</p></div><div><h3>Как было</h3><p>Заказчика не&nbsp;было. Это собственный проект Марии из&nbsp;любви к&nbsp;городу.</p></div><div><h3>Что стало</h3><p>Город в&nbsp;3D, три маршрута, свободный полёт и&nbsp;музыка. Можно лететь ночью, в&nbsp;белую ночь и&nbsp;зимним днём.</p></div></div>
+<div class="ka-set" data-ui-snimok>
+<div class="ka-k ka-k1 ka-c1"><p class="ka-sl">Полёт</p><picture><source media="(max-width:700px)" srcset="img/ka-kv-1k.webp"><img class="ka-e" src="img/ka-kv-1.webp" width="1440" height="900" alt="Кот летит на ковре над Петербургом" loading="lazy" decoding="async"></picture><img class="ka-t" src="img/ka-kv-1m.webp" width="390" height="844" alt="Полёт на телефоне" loading="lazy" decoding="async"></div>
+<div class="ka-k ka-c2"><p class="ka-sl">Карта</p><picture><source media="(max-width:700px)" srcset="img/ka-kv-2k.webp"><img class="ka-e" src="img/ka-kv-2.webp" width="900" height="562" alt="Карта города с точками маршрута" loading="lazy" decoding="async"></picture><img class="ka-t" src="img/ka-kv-2m.webp" width="390" height="844" alt="Карта на телефоне" loading="lazy" decoding="async"></div>
+<div class="ka-k ka-c3"><p class="ka-sl">Зима</p><picture><source media="(max-width:700px)" srcset="img/ka-kv-3k.webp"><img class="ka-e" src="img/ka-kv-3.webp" width="900" height="562" alt="Зимний день над городом" loading="lazy" decoding="async"></picture><img class="ka-t" src="img/ka-kv-3m.webp" width="390" height="844" alt="Зимний день на телефоне" loading="lazy" decoding="async"></div>
+</div>
 </section>
 
-<section class="kj-sc kj-bot" id="boty" aria-labelledby="kj-z6">
-  <h2 id="kj-z6">Боты</h2><p class="kj-vv">Собирают документы и&nbsp;принимают заявки прямо в&nbsp;мессенджере.</p>
-  <div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Убрать ручную работу: предложения, договоры, сметы и&nbsp;заявки.</p></div><div><h3>Как было</h3><p>Документы собирали вручную, а&nbsp;сообщения из&nbsp;мессенджеров терялись.</p></div><div><h3>Что стало</h3><p>Документы собирает бот, а&nbsp;заявки приходят менеджеру одинаковой карточкой.</p></div></div>
-<ul class="kj-chaty" data-ui-snimok tabindex="0" aria-label="Четыре бота"><li><img src="img/bot-kp.webp" width="600" height="1340" alt="Диалог с ботом предложений" draggable="false" loading="lazy" decoding="async"><h3>Предложения</h3><dl><div><dt>Было</dt><dd>Менеджер собирал каждое предложение вручную.</dd></div><div><dt>Стало</dt><dd>Пишет заявку одной фразой и&nbsp;получает готовый PDF.</dd></div></dl></li><li><img src="img/bot-dogovor.webp" width="600" height="1340" alt="Диалог с ботом договоров" draggable="false" loading="lazy" decoding="async"><h3>Договоры и&nbsp;счета</h3><dl><div><dt>Было</dt><dd>Реквизиты и&nbsp;суммы переносили в&nbsp;договор и&nbsp;счёт руками.</dd></div><div><dt>Стало</dt><dd>Оба документа готовы за&nbsp;<span class="kj-nr">3-5&nbsp;минут</span> диалога.</dd></div></dl></li><li><img src="img/bot-smeta.webp" width="600" height="1340" alt="Диалог с ботом смет" draggable="false" loading="lazy" decoding="async"><h3>Сметы корпоративов</h3><dl><div><dt>Было</dt><dd>Смету из&nbsp;многих услуг сводили по&nbsp;строкам.</dd></div><div><dt>Стало</dt><dd>Услуги отмечают галочками, бот отдаёт PDF и&nbsp;Excel.</dd></div></dl></li><li><img src="img/bot-zayavki.webp" width="600" height="1340" alt="Диалог с ботом заявок" draggable="false" loading="lazy" decoding="async"><h3>Заявки</h3><dl><div><dt>Было</dt><dd>Сообщения из&nbsp;разных мессенджеров легко было потерять.</dd></div><div><dt>Стало</dt><dd>Заявки из&nbsp;Telegram, Max и&nbsp;Авито приходят одинаковой карточкой.</dd></div></dl></li></ul>
+<section class="kj-sc ka-sc ka-bot" id="boty" aria-labelledby="kj-z6">
+<div class="ka-shap"><h2 id="kj-z6">Боты</h2><p class="kj-vv">Собирают документы и&nbsp;принимают заявки прямо в&nbsp;мессенджере.</p></div>
+<div class="kj-dva kj-tri"><div><h3>Задача</h3><p>Убрать ручную работу: предложения, договоры, сметы и&nbsp;заявки.</p></div><div><h3>Как было</h3><p>Документы собирали вручную, а&nbsp;сообщения из&nbsp;мессенджеров терялись.</p></div><div><h3>Что стало</h3><p>Договор со&nbsp;счётом готовы за&nbsp;<span class="ka-nr">3-5&nbsp;минут</span> диалога, а&nbsp;заявки приходят одинаковой карточкой.</p></div></div>
+<div class="ka-set">
+<article class="ka-b ka-b1"><h3 class="ka-sl">КП</h3>
+<div class="ka-list"><small>Коммерческое предложение</small><strong>Кулинарный баттл</strong><p data-i="1">Гостей <b>100</b></p><p data-i="1">Дата <b>20&nbsp;декабря</b></p><p data-i="3">Логистика <b>20&nbsp;000&nbsp;₽</b></p><p class="ka-itog" data-i="6">Итого <b>352&nbsp;000&nbsp;₽</b></p></div>
+<div class="ka-tel"><p class="ka-imya">Бот КП</p><ul class="ka-chat"><li class="ka-ya">КП на&nbsp;Кулинарный баттл, 100&nbsp;чел, 20&nbsp;декабря</li><li>Логистика 20&nbsp;000&nbsp;₽, ок?</li><li class="ka-ya">Ок</li><li>Персональная скидка?</li><li class="ka-ya">Пропустить</li><li class="ka-fajl"><i>PDF</i>Кулинарный баттл</li></ul></div></article>
+<article class="ka-b ka-b2"><h3 class="ka-sl">Договор</h3>
+<div class="ka-list"><small>Договор и&nbsp;счёт</small><strong>Договор №&nbsp;1</strong><p data-i="2">Заказчик <b>ООО&nbsp;«Пример»</b></p><p data-i="4">Дата <b>20&nbsp;декабря</b></p><p data-i="6">Место <b>Лофт «Пример»</b></p><p data-i="8">Счёт <b>№&nbsp;1</b></p></div>
+<div class="ka-tel"><p class="ka-imya">Бот договоров</p><ul class="ka-chat"><li>Распознал реквизиты: ООО&nbsp;«Пример». Всё верно?</li><li class="ka-ya">Да</li><li>Дата мероприятия?</li><li class="ka-ya">20&nbsp;декабря</li><li>Место проведения?</li><li class="ka-ya">Лофт «Пример»</li><li class="ka-fajl"><i>DOCX</i>Договор №&nbsp;1</li><li class="ka-fajl"><i>PDF</i>Счёт №&nbsp;1</li></ul></div></article>
+<article class="ka-b ka-b3"><h3 class="ka-sl">Смета</h3>
+<div class="ka-list ka-smeta"><small>20&nbsp;декабря, 100&nbsp;гостей</small><strong>Корпоратив</strong><p data-i="2">Площадка <b>100&nbsp;000&nbsp;₽</b></p><p data-i="3">Банкет <b>500&nbsp;000&nbsp;₽</b></p><p data-i="4">Ведущий <b>60&nbsp;000&nbsp;₽</b></p><p data-i="5">Диджей <b>40&nbsp;000&nbsp;₽</b></p><p data-i="6">Логистика <b>20&nbsp;000&nbsp;₽</b></p><p data-i="6">Налог 10% <b>72&nbsp;000&nbsp;₽</b></p><p class="ka-itog" data-i="7">Итого <b>792&nbsp;000&nbsp;₽</b></p></div>
+<div class="ka-tel"><p class="ka-imya">Бот смет</p><ul class="ka-chat"><li>Какие услуги добавить?</li><li class="ka-ya">Площадка</li><li class="ka-ya">Банкет</li><li class="ka-ya">Ведущий</li><li class="ka-ya">Диджей и&nbsp;звук</li><li>Всё понял! Собираю смету</li><li class="ka-fajl"><i>PDF</i>Для клиента</li><li class="ka-fajl"><i>XLSX</i>Для себя</li></ul></div></article>
+<article class="ka-b ka-b4"><h3 class="ka-sl">Заявка</h3>
+<div class="ka-list ka-zay"><div data-i="7"><small>Telegram</small><strong>Анна</strong><p>100-200 человек</p><p>Через 1-2&nbsp;месяца</p></div><div><small>Max</small><strong>Олег</strong><p>50-100 человек</p><p>В&nbsp;этом месяце</p></div><div><small>Авито</small><strong>Вера</strong><p>До&nbsp;50 человек</p><p>Дата уже есть</p></div></div>
+<div class="ka-tel"><p class="ka-imya">Бот заявок</p><ul class="ka-chat"><li>Здравствуйте! Сколько человек планируете?</li><li class="ka-ya">100-200</li><li>Когда хотите провести?</li><li class="ka-ya">Через 1-2&nbsp;месяца</li><li>Оставьте контакт, менеджер перезвонит.</li><li class="ka-ya">Контакт отправлен</li><li>Спасибо! Передал заявку менеджеру.</li></ul></div></article>
+</div>
 </section>
 </main>
 <script src="fon.js" defer></script>
 <script src="raboty.js" defer></script>
 <script src="hr-volny.js?v=1" defer></script>
-<script src="kejsy.js?v=21" defer></script>
+<script src="../bloki/globus/globus.js" defer></script>
+<script src="../bloki/brending/brending.js" defer></script>
+<script src="kejsy.js?v=22" defer></script>
+<script src="kejsy-a.js?v=2" defer></script>
 <script src="../bloki/shlejf/shlejf.js" defer></script>
 <script src="../bloki/kniga/kniga.js" defer></script>
 <div class="ek" id="menyu" data-img="../bloki/ekran/img/"><a class="ek-domoj" href="../">Мария Элькина</a><button class="ek-m-kn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i></button>

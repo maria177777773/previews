@@ -1065,7 +1065,7 @@ function miniatyury(odno) {
     if (naPufe(id)) {
       return gotovaTkan(id).then(function () {
         if (n !== minN) return;
-        naryad(); g.clearRect(0, 0, c.width, c.height);
+        naryad(); g.clearRect(0, 0, c.width, c.height); c.style.background = '';
         var per = puf.per; puf.per = 1; puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); puf.per = per;
         delete zhdut[id]; pauza(dalshe);
       }).catch(function () { pauza(dalshe); });
@@ -1073,7 +1073,7 @@ function miniatyury(odno) {
     melkaya(id).then(function (t) { var o = opcii(id); o.color = t; return Promise.all([dvM.render(o), maska(id)]); }).then(function (k) {
       if (n !== minN) return;
       vyrezh(dvM, k[1], vyrezM);
-      g.clearRect(0, 0, c.width, c.height);
+      g.clearRect(0, 0, c.width, c.height); c.style.background = '';
       polozhi(g, vyrezM, k[1], id, 16, 14, c.width - 32, c.height - 28);
       delete zhdut[id];
       pauza(dalshe);
@@ -1107,7 +1107,7 @@ function stroj() {
   var len = $('.br-lenta');
   Mockup.ITEMS.forEach(function (i) {
     var l = radio('br-izd', i.id, i.name, 'br-mini'), c = document.createElement('canvas');
-    c.width = 232; c.height = 208; c.setAttribute('aria-hidden', 'true'); l.dataset.id = i.id; l.append(c); len.append(l);
+    c.width = 232; c.height = 208; c.setAttribute('aria-hidden', 'true'); c.style.background = 'url(' + baza + 'mini-' + i.id + '.webp) center/contain no-repeat'; l.dataset.id = i.id; l.append(c); len.append(l);
   });
   len.addEventListener('change', function (e) { izdelie(e.target.value); });
 }

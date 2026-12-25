@@ -285,7 +285,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 @media(max-width:600px){.kj .kj-dva.kj-4,.kj .kj-dva.kj-4.kj-ryadom{grid-template-columns:minmax(0,1fr)}}
 
 /* новые кейсы */
-.kj .kj-m9{background:#e6eaff;color:#0a0f2c}.kj .kj-m10{background:#c6f400;color:#140c56}.kj .kj-m11{background:#f1e6d2;color:#05070d}.kj .kj-m12{background:#ff6a1f;color:#1f0d00}
+.kj .kj-m9{background:#e6eaff;color:#0a0f2c}.kj .kj-m10{background:#0b7a55;color:#fff}.kj .kj-m11{background:#8ff0ff;color:#0f0b4a}.kj .kj-m12{background:#ff6a1f;color:#1f0d00}
 .kj-nov:not(.kj-vidno) *{animation-play-state:paused!important}
 .kj-prim{margin-top:18px;font-size:16px;line-height:1.45}
 
@@ -301,15 +301,12 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-sn figure{margin:0}.kj .kj-sn img{width:100%;border-radius:clamp(12px,1.4vw,22px)}
 .kj-sn h4{margin-top:18px}.kj-sn p{margin-top:8px;font-size:18px;line-height:1.45}
 
-.kj-glb{background:#05070d;color:#fff}.kj-glb .kj-dva h3{color:#f1e6d2}.kj .kj-glb .kj-kn{background:#f1e6d2;color:#05070d}
-.kj-glbg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:var(--kraj);align-items:center}
-.kj-mir{position:relative;aspect-ratio:1;isolation:isolate}
-.kj .kj-mir img{width:100%}
-.kj-mir i{position:absolute;inset:9%;z-index:-1;border:3px solid #f1e6d2;border-radius:50%;opacity:0;animation:kj-volna 3.6s ease-out infinite}
-.kj-mir i:nth-child(2){animation-delay:1.2s}.kj-mir i:nth-child(3){animation-delay:2.4s}
-@keyframes kj-volna{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
-.kj-glb.kj-byl .kj-mir img{animation:kj-voshod 1.8s cubic-bezier(.16,.84,.3,1) both}
-@keyframes kj-voshod{from{opacity:0;transform:translateY(45%) scale(.55) rotate(-35deg)}}
+/* «Волна FM» и «Брендинг»: живые блоки с главной из ../bloki, здесь только обёртка. Планета светится за край, поэтому без обрезки */
+.kj-glb,.kj-br{padding:0 0 clamp(44px,5vw,84px);color:#fff}.kj-glb{overflow:visible}
+.kj .kj-glb>.kj-dva,.kj .kj-br>.kj-dva,.kj-lic{margin-inline:var(--kraj)}
+.kj-glb .kj-dva h3{color:#8ff0ff}.kj-br .kj-dva h3{color:#c6f400}
+.kj-br .br{border-radius:inherit}
+.kj-lic{margin-top:clamp(28px,3vw,48px);font-size:17px;line-height:1.45}.kj-lic a{color:inherit;text-underline-offset:4px}
 
 .kj-vlk{background:#ff6a1f;color:#1f0d00}
 .kj-vlkg{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr) minmax(0,.6fr);gap:clamp(12px,2.4vw,40px);align-items:center;text-align:center}
@@ -332,30 +329,13 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-rjad{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:12px;margin-top:12px}
 .kj .kj-rjad .kj-kn{margin:0;background:#1f0d00;color:#fff;padding:0 16px}
 
-.kj-br{background:#c6f400;color:#140c56}.kj-br .kj-dva h3{color:#5a1fd6}
-.kj-brg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:var(--kraj);align-items:center}
-.kj .kj-br .kj-kn{background:#140c56;color:#fff}
-.kj-pole{display:block;margin-top:30px;font-size:17px;font-weight:600}
-.kj-pole input{display:block;width:100%;max-width:420px;min-height:64px;margin-top:8px;padding:0 24px;border:3px solid #140c56;border-radius:999px;background:#fff;color:#140c56;font:500 22px/1.2 Geologica,"Segoe UI",system-ui,sans-serif}
-.kj-tkani{display:flex;gap:12px;margin-top:18px}
-.kj .kj-tkani button{width:60px;height:60px;border-radius:50%;background:var(--c);border:4px solid #fff}
-.kj .kj-tkani button[aria-pressed=true]{border-color:#140c56;transform:scale(1.1)}
-.kj-stend{position:relative;min-width:0;aspect-ratio:1;overflow:hidden;border-radius:clamp(22px,2.4vw,38px);background:#fff;isolation:isolate}
-.kj-slovo{position:absolute;left:0;top:6%;z-index:-1;width:100%;overflow:hidden;color:#dbe4ff;font-weight:700;font-size:clamp(84px,11vw,190px);line-height:1;letter-spacing:-.06em;white-space:nowrap}
-.kj-slovo span{display:inline-block;padding-left:100%;animation:kj-begi 14s linear -6s infinite}
-@keyframes kj-begi{to{transform:translateX(-100%)}}
-.kj .kj-stend>img,.kj-stend canvas{display:block;width:100%;height:100%;object-fit:contain}
-.kj .kj-stend>img[hidden],.kj-stend canvas[hidden]{display:none}
-.kj-stend canvas{filter:drop-shadow(0 24px 24px rgba(10,3,40,.45))}
-
 @media(max-width:900px){
-.kj-glbg,.kj-brg,.kj-sn{grid-template-columns:minmax(0,1fr);gap:28px}
+.kj-sn{grid-template-columns:minmax(0,1fr);gap:28px}
 .kj-pary{grid-template-columns:repeat(2,minmax(0,1fr))}
 .kj-vlkg{grid-template-columns:1fr 1fr;justify-items:center}.kj-vlkg>div{grid-column:1/-1;order:-1}.kj .kj-zver{max-width:260px}
 .kj-rjad{grid-template-columns:minmax(0,1fr)}
-.kj .kj-kal>.kj-kn,.kj .kj-glb .kj-kn,.kj .kj-br .kj-kn{width:100%}
+.kj .kj-kal>.kj-kn{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.kj-slovo span{padding-left:4%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kj *,.kj *::after{animation:none!important;transition:none!important}}
 .kj-vlkg h2{font-size:clamp(34px,4.3vw,76px);overflow-wrap:normal;hyphens:manual}
 
@@ -418,8 +398,10 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-ks b{position:absolute;left:4cqw;top:3.4cqw;font-weight:700;font-size:16.5cqw;line-height:.95;letter-spacing:-.055em;text-transform:uppercase}
 .kj .kj-ks-e{position:absolute;left:4cqw;top:22cqw;width:68cqw;max-width:none;height:auto;border-radius:2cqw}
 .kj .kj-ks-t{position:absolute;right:4cqw;top:10cqw;width:23cqw;max-width:none;height:auto;aspect-ratio:9/19.5;object-fit:cover;border:.9cqw solid #0d0907;border-radius:3.4cqw}
-.kj-ks1{background:linear-gradient(90deg,#15254b 52%,#1d3468 0)}.kj-ks2{background:linear-gradient(90deg,#e0583c 52%,#d3452a 0)}.kj-ks3{background:linear-gradient(90deg,#b06f0a 52%,#c07c12 0)}
+.kj-ks1{background:linear-gradient(90deg,#15254b 52%,#1d3468 0)}.kj-ks2{background:linear-gradient(90deg,#e0583c 52%,#d3452a 0)}.kj-ks3{background:linear-gradient(90deg,#1d5a36 52%,#246b41 0)}
 @media(max-width:900px){.kj-menu{grid-template-columns:1fr 1fr}.kj .kj-menu .kj-mg{grid-column:1/-1;min-height:0;margin-top:20px;font-size:34px}
 .kj-ksr{grid-template-columns:minmax(0,1fr)}.kj .kj-dz .kj-kn{width:100%}.kj .kj-dz h2{font-size:10.6vw}.kj .kj-roli button,.kj .kj-vkl button{padding:6px 2px;letter-spacing:-.03em}.kj .kj-chel h2{font-size:15.4cqw}
 .kj .kj-che .kj-dva.kj-tri,.kj .kj-tigr .kj-dva.kj-tri{gap:28px}}
 @media(prefers-reduced-motion:reduce){.kj .kj-che{animation:none!important}}
+/* «Мария Элькина» стоит у верха страницы и уезжает вместе с ним; меню справа остаётся */
+body .ek .ek-domoj{position:absolute}
