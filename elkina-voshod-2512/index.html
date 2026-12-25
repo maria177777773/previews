@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#000"><title>Planet FM</title><link rel="icon" href="data:,">
+<link rel="preload" href="fonts/geologica-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Geologica;font-weight:100 900;src:url(fonts/geologica-cyrillic.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;font-weight:100 900;src:url(fonts/geologica-latin.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#000;color:#fff;font:400 17px/1.3 Geologica,system-ui,sans-serif}
+/* заставка */
+#voshod{position:fixed;inset:0;overflow:hidden;background:#000}
+.v-pole{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v-skr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.v-metka{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;pointer-events:none;will-change:transform;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.01em;text-shadow:0 0 3px #000,0 0 6px #000,0 0 12px #000,0 0 20px #000,0 0 28px #000}
+.v-tablo{position:absolute;right:clamp(32px,4.4vw,90px);top:clamp(28px,6vh,64px);max-width:32vw;text-align:right;transform-origin:100% 0;opacity:0;pointer-events:none;will-change:transform,opacity}
+[data-vid="2"] .v-tablo{left:0;right:0;margin:auto;max-width:90vw;text-align:center;transform-origin:50% 0}
+.v-tablo b{display:block;font-weight:600;font-size:clamp(40px,3.9vw,72px);line-height:1.08;letter-spacing:-.04em}
+.v-tablo i{display:block;font-style:normal;font-size:clamp(23px,1.75vw,32px);line-height:1.25;margin-top:4px;color:#c9dcff;font-variant-numeric:tabular-nums}
+.v-vybor{position:absolute;left:clamp(32px,4.4vw,90px);top:50%;margin-top:-1.25em;font-size:clamp(38px,4.3vw,84px);opacity:0;visibility:hidden}
+.v-vybor h2{font-weight:500;font-size:1em;line-height:1.06;letter-spacing:-.04em}
+.v-vybran{font-size:22px;line-height:1.3;margin-top:20px;min-height:1.3em;color:#c9dcff}
+.v-goroda{visibility:hidden}
+.v-goroda button{position:absolute;left:0;top:0;height:44px;padding:0 10px 0 28px;border:0;background:none;color:#fff;font:500 19px/44px Geologica,sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;opacity:0;text-shadow:0 0 10px #000,0 1px 4px #000;border-radius:22px;transition:color .2s,background-color .2s}
+.v-goroda button::before{content:"";position:absolute;left:10px;top:18px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0009,0 0 12px 2px #9cc8ff}
+.v-goroda .v-lev{padding:0 28px 0 10px}.v-goroda .v-lev::before{left:auto;right:10px}
+.v-goroda button:hover{color:#a9d1ff}.v-goroda button[aria-pressed=true]{background:#fff;color:#0a1030;text-shadow:none}.v-goroda button[aria-pressed=true]::before{background:#1f5bff;box-shadow:none}
+.v-uz .v-metka{font-size:19px}.v-uz .v-tablo{right:16px;top:max(3.4vh,env(safe-area-inset-top));max-width:56vw}.v-uz[data-vid="2"] .v-tablo{left:16px;max-width:none}.v-uz .v-tablo b{font-size:32px}.v-uz .v-tablo i{font-size:19px}
+.v-uz .v-vybor{left:16px;right:16px;top:max(5.5vh,24px);margin:0;font-size:min(10.6vw,6vh)}.v-uz .v-vybran{font-size:18px;margin-top:10px}
+.v-uz .v-goroda button{font-size:16px}
+/* кнопки */
+.kn{height:52px;padding:0 24px;border:1px solid #ffffff3d;border-radius:26px;background:#060a18b8;color:#fff;font:500 17px/1 Geologica,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s}
+.kn:hover{background:#1b2542}.kn[aria-pressed=true],#zvuk{background:#fff;color:#0a1030;border-color:#fff}#zvuk:hover{background:#d5e5ff}
+button:focus-visible{outline:3px solid #7db8ff;outline-offset:3px}[hidden]{display:none!important}
+#pult{position:fixed;right:32px;bottom:max(28px,env(safe-area-inset-bottom));display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:10px;z-index:3}
+#prevyu{position:fixed;left:32px;bottom:max(28px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:3}#prevyu .kn{min-width:52px;padding:0 18px}
+@media (max-aspect-ratio:4/5){#pult{left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));grid-auto-columns:1fr}#prevyu{left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 2fr;}.kn{padding:0 10px}}
+</style></head><body>
+<main id="voshod"></main>
+<div id="pult"><button class="kn" id="mimo" type="button">Пропустить</button><button class="kn" id="zvuk" type="button" hidden>Включить звук</button></div>
+<div id="prevyu"><button class="kn" type="button" data-z="1" aria-label="Вариант 1">1</button><button class="kn" type="button" data-z="2" aria-label="Вариант 2">2</button><button class="kn" type="button" id="povtor">Повтор</button></div>
+<script type="module">
+import { zapusk } from './js/voshod.js';
+const q = new URLSearchParams(location.search), el = i => document.getElementById(i), vidy = [...document.querySelectorAll('[data-z]')];
+let vid = q.get('z') === '2' ? 2 : 1; const stop = q.has('t') ? Math.max(0, +q.get('t') || 0) : null, metki = await (await fetch('zvuk/metki.json')).json();
+let z; const knopki = () => { vidy.forEach(b => b.setAttribute('aria-pressed', +b.dataset.z === vid)); if (!z) return; el('mimo').hidden = z.t >= 9.9; el('zvuk').hidden = !z.zvukEst; const s = z.zvukIdet ? 'Выключить звук' : 'Включить звук'; if (el('zvuk').textContent !== s) el('zvuk').textContent = s; };
+knopki();
+try {
+  z = window.zastavka = await zapusk(el('voshod'), { vid, stop, metki, zvuk: 'zvuk/efir', naShag: knopki }); knopki();
+  el('mimo').onclick = () => { z.propustit(); knopki(); }; el('povtor').onclick = () => z.snachala().then(knopki);
+  el('zvuk').onclick = async () => { z.zvukIdet ? z.zvukVykl() : await z.zvukVkl(); knopki(); };
+  vidy.forEach(b => b.onclick = () => { vid = +b.dataset.z; const u = new URL(location); u.searchParams.set('z', vid); u.searchParams.delete('t'); if (stop !== null) location = u; else { history.replaceState(0, '', u); z.pomenyat(vid).then(knopki); } });
+  document.documentElement.dataset.gotovo = 1;
+} catch (e) { console.error(e); document.documentElement.dataset.gotovo = 'net'; }
+</script></body></html>

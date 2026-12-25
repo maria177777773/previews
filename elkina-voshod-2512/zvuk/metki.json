@@ -1,0 +1,58 @@
+[
+ {
+  "t": 1.34,
+  "gorod": "Осака",
+  "stanciya": "Sound UP Station Nfrs",
+  "chastota": null,
+  "lat": 34.639,
+  "lon": 135.502
+ },
+ {
+  "t": 2.49,
+  "gorod": "Дели",
+  "stanciya": "Radio Udaan",
+  "chastota": null,
+  "lat": 28.678,
+  "lon": 77.18
+ },
+ {
+  "t": 3.309,
+  "gorod": "Москва",
+  "stanciya": "Культура",
+  "chastota": null,
+  "lat": 55.788,
+  "lon": 37.578
+ },
+ {
+  "t": 4.289,
+  "gorod": "Гамбург",
+  "stanciya": "NDR Info",
+  "chastota": null,
+  "lat": 53.576,
+  "lon": 9.991
+ },
+ {
+  "t": 5.27,
+  "gorod": "Барселона",
+  "stanciya": "RAC1 +1",
+  "chastota": null,
+  "lat": 41.393,
+  "lon": 2.146
+ },
+ {
+  "t": 6.42,
+  "gorod": "Бангалор",
+  "stanciya": "News Radio",
+  "chastota": null,
+  "lat": 12.939,
+  "lon": 77.622
+ },
+ {
+  "t": 7.081,
+  "gorod": "Мехико",
+  "stanciya": "Noticias 88.9",
+  "chastota": "88.9",
+  "lat": 19.434,
+  "lon": -99.134
+ }
+]
