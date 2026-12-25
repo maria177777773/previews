@@ -609,11 +609,11 @@ var FONY = { sinij: '#2430e8', fiolet: '#5a1fd6', malina: '#d0105a' };
 var RAMKI = { kreslo: [82, 104, 717, 689], podushka: [87, 105, 711, 694], koktejl: [207, 104, 592, 693], stol: [72, 229, 726, 570],
   krug: [141, 105, 657, 694], svis: [73, 161, 726, 636], pled: [73, 201, 726, 596], shezlong: [144, 105, 654, 693] };
 var SHRIFTY = Mockup.FONTS.map(function (f) { return { name: f.name, family: 'br-' + f.family, weight: f.weight }; });
-// у каждого изделия своя ткань и свой цвет надписи
+// у каждого изделия свой ровный цвет, без градиентов и узоров: ряд из восьми вещей не пестрит
 var vid = {
-  kreslo: { c: 'fuchsia', ink: null }, podushka: { c: 'u-leopard', ink: null }, koktejl: { c: 'u-gibiskus', ink: null },
-  stol: { c: 'u-shahmat', ink: null }, krug: { c: 'u-svirl', ink: null }, svis: { c: 'u-loskut', ink: null },
-  pled: { c: 'u-yolochka', ink: null }, shezlong: { c: 'u-polosy', ink: null }
+  kreslo: { c: 'fuchsia', ink: null }, podushka: { c: 'beige', ink: null }, koktejl: { c: 'coral', ink: null },
+  stol: { c: 'sky', ink: null }, krug: { c: 'yellow', ink: null }, svis: { c: 'mint', ink: null },
+  pled: { c: 'lavender', ink: null }, shezlong: { c: 'orange', ink: null }
 };
 // как узор лежит на изделии: ps крупность, pl плоскости (k контур или o овал, m наклон ткани), zone место надписи
 var LEZHIT = {
@@ -646,7 +646,7 @@ function gotovaTkan(id) {
 }
 // в ленте изделия мелкие: им хватает маленькой плитки, большая грузится только при выборе
 function melkaya(id) {
-  var c = tkan(vid[id].c);
+  var c = opcii(id, true).color;
   if (!c.pat) return Promise.resolve(c);
   if (!c.m) c.m = Mockup.loadImage(fotoUzora(c).replace('.webp', '-m.webp')).then(function (i) { return Object.assign({}, c, { id: c.id + '-m', img: i }); });
   c.m.catch(function () { c.m = null; });
@@ -957,8 +957,8 @@ var puf = null, pufGotov = Promise.resolve(false), pufKl = null, vidno = true, s
 var LEGCHE = [[1.5, 9], [1, 7], [1, 5]], legche = 0;   // [плотность точек, слоёв меха]: шаг вниз, если кадры идут реже 40 в секунду
 function naPufe(id) { return id === 'kreslo' && !!puf && puf.zhiv; }
 // ткань и печать пуфа: название или логотип рисуются на отдельном прозрачном листе, лист ложится на каждую стенку
-function naryad() {
-  var o = opcii('kreslo'), c = o.color, kl = [c.id, o.ink, o.text, sost.shrift, o.mono];
+function naryad(mini) {
+  var o = opcii('kreslo', mini), c = o.color, kl = [c.id, o.ink, o.text, sost.shrift, o.mono];
   if (pufKl && pufKl.logo === o.logo && pufKl.kl === kl.join('|')) return;
   pufKl = { logo: o.logo, kl: kl.join('|') };
   puf.tkan(c);
@@ -999,8 +999,8 @@ function shag(t) {
 function list() { var c = document.createElement('canvas'); c.width = c.height = 800; return c; }
 
 var dv, dvM, vyrez = list(), vyrezM = list(), tekM = null, tekId = '', nomer = 0, zhdu = 0, taj = 0, gotov = false;
-function opcii(id) {
-  var v = vid[id];
+function opcii(id, mini) {
+  var v = mini && vid[id].svoj || vid[id];
   return { item: id, color: tkan(v.c), ink: v.ink, text: sost.tekst, font: SHRIFTY[sost.shrift], logo: sost.logo, mono: sost.odnim };
 }
 function shriftGotov() {
@@ -1017,7 +1017,7 @@ function risuj() {
   polozhi(g, vyrez, tekM, tekId, pol, 4, W - pol * 2, H - 30, 0.8);
 }
 // skok: предмет сменился, показываем его с прыжком
-function obnovi(skok, odno) {
+function obnovi(skok, odno, sam) {
   if (!gotov) return;
   if (stat.classList.contains('br-beda')) skazhi(sost.logo ? NA_MESTE : PODSKAZKA);
   var id = sost.izd, n = ++nomer;
@@ -1036,7 +1036,8 @@ function obnovi(skok, odno) {
       holst.setAttribute('aria-label', podpis());
       sek.dataset.gotov = n;
       if (skok && !tiho.matches && holst.animate) holst.animate([{ transform: 'translateY(26px) scale(.9)', opacity: 0.2 }, { transform: 'translateY(-10px) scale(1.03)', opacity: 1, offset: 0.55 }, { transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      clearTimeout(taj); taj = setTimeout(function () { pauza(function () { miniatyury(odno); }); }, 350);
+      // автосмена красит только большой предмет: в ряду у вещи остаётся её цвет
+      if (!sam) clearTimeout(taj), taj = setTimeout(function () { pauza(function () { miniatyury(odno); }); }, 350);
     });
   }).catch(function () { if (n === nomer) skazhi('Фото не загрузилось. Проверьте интернет и нажмите на изделие ещё раз.', true); });
 }
@@ -1065,12 +1066,13 @@ function miniatyury(odno) {
     if (naPufe(id)) {
       return gotovaTkan(id).then(function () {
         if (n !== minN) return;
-        naryad(); g.clearRect(0, 0, c.width, c.height); c.style.background = '';
+        naryad(true); g.clearRect(0, 0, c.width, c.height); c.style.background = '';
         var per = puf.per; puf.per = 1; puf.polozhi(g, 8, 8, c.width - 16, c.height - 24, 1, UGOL0); puf.per = per;
+        if (vid[id].svoj) { naryad(); puf.per = 1; risuj(); }   // на сцену возвращается цвет автосмены
         delete zhdut[id]; pauza(dalshe);
       }).catch(function () { pauza(dalshe); });
     }
-    melkaya(id).then(function (t) { var o = opcii(id); o.color = t; return Promise.all([dvM.render(o), maska(id)]); }).then(function (k) {
+    melkaya(id).then(function (t) { var o = opcii(id, true); o.color = t; return Promise.all([dvM.render(o), maska(id)]); }).then(function (k) {
       if (n !== minN) return;
       vyrezh(dvM, k[1], vyrezM);
       g.clearRect(0, 0, c.width, c.height); c.style.background = '';
@@ -1285,7 +1287,8 @@ sek.addEventListener('pointermove', function (e) {
 });
 
 // ---- автосмена цвета: каждые 3 секунды, по кругу; после действий посетителя пауза 12 секунд и дальше ----
-var KRUG = ['fuchsia', 'electric', 'lime', 'coral', 'violet', 'yellow', 'emerald', 'g-sunset', 'sky', 'red', 'mint', 'g-aurora', 'orange', 'navy', 'lavender', 'g-ocean', 'powder', 'green', 'g-berry', 'terra'];
+// только ровные цвета: нижний ряд палитры (розовый, пудровый, коралловый) и бежевый. Градиенты и узоры посетитель выбирает сам
+var ROVNYE = ['fuchsia', 'powder', 'coral', 'beige'];
 var KADR = 3000, PEREDYSHKA = 12000, zhdiDo = 0, proshl = 0, tajP = 0, naEkrane = false;
 function zavod() {
   clearTimeout(tajP);
@@ -1297,9 +1300,9 @@ function smena() {
   // пока посетитель пишет название, цвет под рукой не меняем
   if (Date.now() < zhdiDo || (a && sek.contains(a) && a.matches('textarea,input:not([type=radio]):not([type=checkbox])'))) return zavod();
   var id = sost.izd; proshl = Date.now();
-  vid[id] = { c: KRUG[(KRUG.indexOf(vid[id].c) + 1) % KRUG.length], ink: null };
+  vid[id] = { c: ROVNYE[(ROVNYE.indexOf(vid[id].c) + 1) % ROVNYE.length], ink: null, svoj: vid[id].svoj || vid[id] };
   sverka();
-  obnovi(false, id).then(function () {
+  obnovi(false, id, true).then(function () {
     if (!naPufe(id) && holst.animate) holst.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
     zavod();
   });

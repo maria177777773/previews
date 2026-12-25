@@ -32,7 +32,7 @@ function oblozhka(v,p){ // прозрачное = фольга
   if(v==1){x.fillStyle='#120818';x.font=`38px ${O}`;x.fillText('МАРИЯ ЭЛЬКИНА',680,130);
     x.font=`88px ${D}`;x.fillText('Откуда берётся',680,300);let k=fit(x,'WOW?',1190,D,900);x.fillText('WOW?',680,330+k*.8);
     if(p.pred){const h=1180*p.pred.height/p.pred.width;x.drawImage(p.pred,90,1170-h*.32+60,1180,h)}
-    x.font=`47px ${O}`;x.fillText('50 главных событий мира',680,1762);x.fillText('глазами ивент-продюсера',680,1822)}
+    x.font=`44px ${O}`;x.fillText('50 главных событий мира',680,410+k*.8);x.fillText('глазами ивент-продюсера',680,466+k*.8)}
   else{x.fillStyle='#050408';x.fillRect(0,0,1360,1920);if(p.noch)cover(x,p.noch,0,0,1360,1920,1);x.fillStyle='#fff';x.font=`38px ${O}`;x.fillText('МАРИЯ ЭЛЬКИНА',680,130);
     x.font=`88px ${D}`;x.fillText('Откуда берётся',680,330);x.globalCompositeOperation='destination-out';const k=fit(x,'WOW?',1200,D,900);x.fillText('WOW?',672,360+k*.8);x.globalCompositeOperation='source-over';
     x.font=`44px ${O}`;x.fillText('50 главных событий мира',680,440+k*.8);x.fillText('глазами ивент-продюсера',680,496+k*.8)}
@@ -49,7 +49,7 @@ function koreshok(v){const [c,x]=holst(216,1920);x.fillStyle=v==1?'#120818':'#05
 function obrez(){const [c,x]=holst(64,512);let y=0,s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const q=['#7a2b1d','#2b2f55','#b0402f','#201a26','#a87a2b','#3b5b52'];while(y<512){const h=1+r()*3;x.fillStyle=r()<.2?q[r()*6|0]:`hsl(40 ${8+r()*8}% ${r()<.3?70:90+r()*7}%)`;x.fillRect(0,y,64,h);y+=h}return c}
 function oblako(){const [c,x]=holst(128,128);for(let i=0;i<26;i++){const a=i*2.4,d=i*1.25,X=64+Math.cos(a)*d,Y=64+Math.sin(a)*d,g=x.createRadialGradient(X,Y,0,X,Y,30);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}return c}
 const VS=`varying vec2 u;varying vec3 V,L;uniform vec3 svet;void main(){u=uv;mat4 I=inverse(modelMatrix);V=(I*vec4(cameraPosition,1.)).xyz-position;L=(I*vec4(svet,0.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
-const FS=`varying vec2 u;varying vec3 V,L;uniform sampler2D art;uniform vec3 N,TX;uniform float vsp;uniform float noch;
+const FS=`varying vec2 u;varying vec3 V,L;uniform sampler2D art;uniform vec3 N,TX;uniform float vsp;uniform sampler2D art2;uniform float k,lak;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 vec3 rad(float t){return .63+.37*cos(6.2832*(t+vec3(0.,.33,.66)));}
 void main(){vec3 v=normalize(V),l=normalize(L);vec3 n=normalize(N+TX*(u.x-.5)*.22+vec3(0.,(u.y-.5)*.16,0.));
@@ -58,14 +58,21 @@ void main(){vec3 v=normalize(V),l=normalize(L);vec3 n=normalize(N+TX*(u.x-.5)*.2
  vec3 c=rad(f);c=mix(c,rad(f*1.7+.3),.25);c=pow(c,vec3(1.45));
  float nh=max(dot(n,normalize(v+l)),0.);float b=pow(nh,42.),b2=pow(nh,420.);
  float br=.62+.5*pow(max(dot(N,v),0.),.6);c*=br;c+=b*.30+gr*.06*b;c=mix(c,vec3(1.),cl0(b2*.9+vsp));
- vec4 a=texture2D(art,u);vec3 p=a.rgb*(.72+.36*max(dot(N,v),0.));p=mix(p,vec3(1.),cl0(b2*.5+vsp*.8)*(noch>.5?.45:1.))+b*.05;
- gl_FragColor=vec4(mix(c,p,a.a),1.);
+ vec4 a=texture2D(art,u),a2=texture2D(art2,u);
+ // k: чёрный лак заливает обложку наискосок снизу, по кромке горит фольга
+ float d=u.x*.32+u.y*.68+.035*sin(u.x*9.+u.y*4.),fr=k*1.3-.15,m=1.-smoothstep(fr-.03,fr+.03,d),kr=exp(-pow((d-fr)*15.,2.))*step(.001,k)*step(k,.999);
+ float o=.72+.36*max(dot(N,v),0.);vec3 p1=mix(a.rgb*o,vec3(1.),cl0(b2*.5+vsp*.8))+b*.05,p2=mix(a2.rgb*o,vec3(1.),cl0(b2*.5+vsp*.8)*.45)+b*.05;
+ // лак: мягкий отсвет, который едет при повороте, и яркая полоса блика lak
+ float s=u.x+u.y*.42,ots=exp(-pow((s-.95-dot(v,TX)*1.8)*3.2,2.)),bl=exp(-pow((s-lak)*8.5,2.))+.55*exp(-pow((s-lak+.24)*26.,2.));
+ vec3 cv=mix(vec3(1.),c,.35);p2+=cv*(ots*.1+bl*.62);vec3 c2=c+vec3(bl*.5);
+ vec3 r1=mix(c,p1,a.a),r2=mix(c2,p2,a2.a);
+ gl_FragColor=vec4(mix(r1,r2,m)+c*kr*.9,1.);
  #include <colorspace_fragment>
 }`.replace('float h(','float cl0(float x){return clamp(x,0.,1.);}\nfloat h(');
-export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()=>{},start=3.9,zhdat=4,fonEl=host,malyj=false,sdvig=()=>[0,0]}={}){
+export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()=>{},start=3.9,zhdat=4,fonEl=host,malyj=false,sdvig=()=>[0,0],hod=null}={}){
   const F=[new FontFace(D,`url(${baza}/lib/dela.woff2)`),new FontFace(O,`url(${baza}/lib/onest5.woff2)`)];
   await Promise.all(F.map(f=>f.load().then(q=>document.fonts.add(q))));
-  const [pred,noch,...ph]=await Promise.all([img(`${baza}/img/predmety.webp`),null,...SOB.map(s=>img(`${baza}/img/${s.f}${malyj?'-m':''}.webp`))]);
+  const [pred,noch,...ph]=await Promise.all([img(`${baza}/img/predmety.webp`),img(`${baza}/img/noch.webp`),...SOB.map(s=>img(`${baza}/img/${s.f}${malyj?'-m':''}.webp`))]);
   const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:ruchnoj});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;host.append(R.domElement);
   const aniso=R.capabilities.getMaxAnisotropy(),tx=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;return t};
   const S=new THREE.Scene,K=new THREE.PerspectiveCamera(26,1,.1,60);
@@ -73,9 +80,9 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
   const stena=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({color:'#24104a',opacity:.2}));stena.position.z=-1.35;stena.receiveShadow=true;S.add(stena);
   const B=new THREE.Group,TELO=new THREE.Group;S.add(B);B.add(TELO);
   const tr=SOB.map((s,i)=>tx(razvorot(s,ph[i],i,malyj?.55:1))),foil=[];
-  const fm=(a,N,TX)=>{const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{art:{value:a},N:{value:N},TX:{value:TX},svet:{value:new THREE.Vector3(-.25,.3,1)},vsp:{value:0},noch:{value:0}}});foil.push(m);return m};
-  const art={1:[tx(oblozhka(1,{pred,noch})),tx(zad(1)),tx(koreshok(1))]};
-  const X=new THREE.Vector3(1,0,0),Z=new THREE.Vector3(0,0,1),mF=fm(art[1][0],Z.clone(),X.clone()),mB=fm(art[1][1],Z.clone().negate(),X.clone().negate()),mS=fm(art[1][2],Z.clone(),X.clone());
+  const fm=(a,a2,N,TX)=>{const m=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:FS,uniforms:{art:{value:a},N:{value:N},TX:{value:TX},svet:{value:new THREE.Vector3(-.25,.3,1)},vsp:{value:0},art2:{value:a2},k:{value:0},lak:{value:-1}}});foil.push(m);return m};
+  const art={1:[tx(oblozhka(1,{pred,noch})),tx(zad(1)),tx(koreshok(1))],2:[tx(oblozhka(2,{pred,noch})),tx(zad(2)),tx(koreshok(2))]};
+  const X=new THREE.Vector3(1,0,0),Z=new THREE.Vector3(0,0,1),mF=fm(art[1][0],art[2][0],Z.clone(),X.clone()),mB=fm(art[1][1],art[2][1],Z.clone().negate(),X.clone().negate()),mS=fm(art[1][2],art[2][2],Z.clone(),X.clone());
   const kraj=new THREE.MeshStandardMaterial({color:'#17101f',roughness:.5}),forz=new THREE.MeshStandardMaterial({color:'#ff2f87',roughness:.8});
   const box=(w,m)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,H+.06,C),m);q.castShadow=q.receiveShadow=true;return q};
   const gF=new THREE.Group,gB=new THREE.Group,gS=new THREE.Group;TELO.add(gF,gB,gS);
@@ -110,13 +117,20 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
   // частицы
   const NP=260,GP={konfetti:new THREE.PlaneGeometry(.06,.035),lepestki:new THREE.CircleGeometry(.036,7),kapli:new THREE.SphereGeometry(.025,14,10),pudra:new THREE.PlaneGeometry(.28,.28),iskry:new THREE.CircleGeometry(.014,10)},pm=new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),km2=new THREE.MeshStandardMaterial({roughness:.22}),pud=new THREE.MeshBasicMaterial({map:tx(oblako()),transparent:true,depthWrite:false,opacity:.4}),pi={},dm=new THREE.Object3D;GP.lepestki.scale(1,.6,1);
   for(const k in GP){const m=new THREE.InstancedMesh(GP[k],k=='kapli'?km2:k=='pudra'?pud:pm,NP);m.count=0;m.frustumCulled=false;S.add(m);pi[k]={m,a:[]}}
-  function vybros(v,c,n,sila=1,cx=0){const P=pi[v],col=new THREE.Color;P.a=[];for(let i=0;i<n;i++){const a=Math.random()*2*PI,r=Math.random();const isk=v=='iskry';P.a.push({x:cx+Math.cos(a)*r*1.3,y:Math.sin(a)*r*.7,z:.15,vx:Math.cos(a)*(isk?.5:2.3)*(.3+Math.random())*sila,vy:(Math.sin(a)*(isk?.4:1.7)*(.3+Math.random())+(isk?.7:.9))*sila,vz:(.8+Math.random()*2.2)*sila,g:isk?-.25:v=='kapli'?2.6:v=='pudra'?.12:1.5,t:0,l:(isk?2.6:1.7)*(.6+Math.random()*.7),s:.6+Math.random()*1.5,r:Math.random()*9});P.m.setColorAt(i,col.set(c[i%c.length]))}P.m.instanceColor.needsUpdate=true}
+  function vybros(v,c,n,sila=1,cx=0){if(ty)return;const P=pi[v],col=new THREE.Color;P.a=[];for(let i=0;i<n;i++){const a=Math.random()*2*PI,r=Math.random();const isk=v=='iskry';P.a.push({x:cx+Math.cos(a)*r*1.3,y:Math.sin(a)*r*.7,z:.15,vx:Math.cos(a)*(isk?.5:2.3)*(.3+Math.random())*sila,vy:(Math.sin(a)*(isk?.4:1.7)*(.3+Math.random())+(isk?.7:.9))*sila,vz:(.8+Math.random()*2.2)*sila,g:isk?-.25:v=='kapli'?2.6:v=='pudra'?.12:1.5,t:0,l:(isk?2.6:1.7)*(.6+Math.random()*.7),s:.6+Math.random()*1.5,r:Math.random()*9});P.m.setColorAt(i,col.set(c[i%c.length]))}P.m.instanceColor.needsUpdate=true}
   function chast(dt){for(const k in pi){const P=pi[k];let j=0;for(const q of P.a){q.t+=dt;const d=Math.exp(-dt*1.5);q.vx*=d;q.vy=q.vy*d-q.g*dt;q.vz*=d;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;const s=q.t>=q.l?0:q.s*ss(0,.12,q.t)*(1-ss(q.l*.6,q.l,q.t));dm.position.set(q.x,q.y,q.z);const pl=k=='iskry'||k=='kapli'||k=='pudra';dm.rotation.set(pl?0:q.r+q.t*5,pl?0:q.r*2+q.t*4,q.r);dm.scale.setScalar(k=='pudra'?s*(1+q.t*1.6):s);dm.updateMatrix();P.m.setMatrixAt(j++,dm.matrix)}P.m.count=j;P.m.instanceMatrix.needsUpdate=true}}
   // состояние
   const st={rod:start,otk:0,hoch:0,k:0,flip:null,ry:0,vy:.55,rx:.04,tx:0,ty:0,vsp:0,drag:null,pokoj:0,osh:0,kadr:0,shag:0,ob:null,fz:0,vz:1};const PO=.8,OB=7,PK=.7;let avt=avto;const RT=5.0;
-  const ty=matchMedia('(prefers-reduced-motion:reduce)').matches;if(ty){st.rod=RT;avt=false;st.vy=0}
+  const ty=matchMedia('(prefers-reduced-motion:reduce)').matches;if(ty){st.rod=RT;avt=false;st.vy=0;hod=null}if(hod){avto=avt=false;st.vy=0}
   const fon=v=>fonEl.style.setProperty('--fon',v),soobsh=()=>naSmenu({otkryta:!!st.hoch,k:st.k,rod:st.rod>=RT});
-  function obl(v){const a=art[v];mF.uniforms.art.value=a[0];mB.uniforms.art.value=a[1];mS.uniforms.art.value=a[2];for(const m of foil)m.uniforms.noch.value=v==2?1:0;st.vsp=Math.max(st.vsp,.2)}
+  function obl(v){for(const m of foil)m.uniforms.k.value=v==2?1:0;st.vsp=Math.max(st.vsp,.2)}
+  // прокрутка p 0..1: полный оборот → чёрный лак → блик → раскрылась; назад всё в обратном порядке. Рука главнее: сама открывает и закрывает только при переходе порога
+  const OTK=.8,ZAK=.74;let pp=-1,nado=null,byl=false;
+  const ugol=p=>2*PI*ss(.04,.32,p)-.34*ss(.32,.42,p)+.68*ss(.55,.78,p)-.34*ss(.76,.8,p);
+  function poHodu(dt){const p=hod();if(pp<0)pp=p;pp+=(p-pp)*(1-Math.exp(-dt*7));
+    if(!byl&&p>OTK){byl=true;nado=1}else if(byl&&p<ZAK){byl=false;nado=0}
+    if(nado===1&&pp>OTK-.03){otkryt();if(st.hoch)nado=null}else if(nado===0){zakryt();if(!st.hoch)nado=null}
+    for(const m of foil){m.uniforms.k.value=cl((pp-.36)/.2);m.uniforms.lak.value=mix(-.35,1.95,cl((pp-.57)/.21))}}
   const polyot=()=>vybros(SOB[st.k].v,SOB[st.k].c,SOB[st.k].v=='iskry'?240:150);
   function otkryt(){if(st.rod<RT||st.hoch)return;st.hoch=1;st.ry=((st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;st.fz=1;st.ob=null;st.jd=true;soobsh()}
   function zakryt(){if(!st.hoch||st.flip)return;st.hoch=0;st.fz=0;fon('transparent');soobsh()}
@@ -141,18 +155,20 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
     const kk=st.flip?mix(st.flip.a,st.flip.b,io(cl(st.flip.t))):st.k,hl=T*mix(.24,.72,kk/(SOB.length-1)),hr=T-hl;if(st.flip)list(st.flip.d>0?cl(st.flip.t):1-cl(st.flip.t),hr,hl);
     const a=-PI/2-PI/2*o,b=-PI*o;gS.position.set(0,0,-T/2);gS.rotation.y=a;gB.position.set(0,0,-T/2-sl*2.2);gF.position.set(T*Math.cos(a),0,-T/2-T*Math.sin(a)+sl*2.6);gF.rotation.y=b;gS.position.x=-sl*.7;
     bR.set(hr,o,-T/2*o,1);bL.set(hl,o,-T/2*o,-1);
+    if(hod)poHodu(dt);
     // поворот
     if(st.hoch){st.ry*=Math.exp(-dt*5);if(Math.abs(st.ry)<.002)st.ry=0;if(st.fz&&Math.abs(st.ry)<.35){st.fz=0;fon(SOB[st.k].bg)}}
     else if(avt&&!st.drag&&o<.02&&r>4.45){
       if(!st.ob){const n=((st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;st.ob={t:0,a:n,d:OB*(2*PI-n)/(2*PI)}}
       const q=st.ob;if(st.vz)q.t+=dt;const u=cl((q.t-PO)/q.d);st.ry=q.a+(2*PI-q.a)*u*u*(3-2*u);if(q.t>PO+q.d+PK){st.shag=0;otkryt()}}
-    else if(!st.drag&&o<.02&&r>4.45){st.ob=null;st.ry+=st.vy*dt;st.vy+=((ty?0:.62)-st.vy)*Math.min(1,dt*1.2);}
+    else if(hod&&!st.drag&&o<.02&&r>4.45&&(st.pokoj>1.6||!st.ruka)){st.ruka=0;const c=ugol(pp)+.05*Math.sin(performance.now()/1400),e=((c-st.ry+PI)%(2*PI)+2*PI)%(2*PI)-PI;st.ry+=e*(1-Math.exp(-dt*6));st.vy=0}
+    else if(!st.drag&&o<.02&&r>4.45){st.ob=null;st.ry+=st.vy*dt;st.vy+=((ty||hod?0:.62)-st.vy)*Math.min(1,dt*1.2);}
     st.rx+=((st.hoch?-.30:.05)-st.rx)*Math.min(1,dt*3);
     B.rotation.set(st.rx+st.ty*.10*(st.drag?0:1),st.ry+st.tx*.16*(st.hoch?1:.3),0);TELO.position.x=mix(-W/2,T/2,o);B.position.y=(st.hoch||r<RT?0:Math.sin(st.pokoj*1.3)*.03);
-    const nw=mix(2.55,W*2+.55,o),nh=mix(3.25,3.05,o),tg=Math.tan(13*PI/180);const roj=1-ss(3.4,4.6,r),dist=Math.max(mix(nh,5.9,roj)/2/tg,mix(nw,3.7,roj)/2/tg/K.aspect)+.9;K.position.set(0,0,dist);K.lookAt(0,0,0);const[zx,zy,ox=0,oy=0]=sdvig(IW,IH);K.setViewOffset(IW,IH,-mix(zx,ox,o)*IW,-mix(zy,oy,o)*IH,IW,IH);
+    const nw=mix(2.55,W*2+.55,o),nh=mix(3.25,3.05,o),tg=Math.tan(13*PI/180);const roj=1-ss(3.4,4.6,r),dist=Math.max(mix(nh,5.9,roj)/2/tg,mix(nw,3.7,roj)/2/tg/K.aspect)+.9;const[zx,zy,ox=0,oy=0,zm=1]=sdvig(IW,IH);K.position.set(0,0,dist/mix(zm,1,o));K.lookAt(0,0,0);K.setViewOffset(IW,IH,-mix(zx,ox,o)*IW,-mix(zy,oy,o)*IH,IW,IH);
     chast(dt);if(ris)R.render(S,K);st.kadr++}
   obl(1);fon('transparent');
-  const c=R.domElement;c.style.touchAction='pan-y';let sx=0,put=0;const ruka=()=>{avt=false;st.pokoj=0};
+  const c=R.domElement;c.style.touchAction='pan-y';let sx=0,put=0;const ruka=()=>{avt=false;st.pokoj=0;st.ruka=1};
   host.addEventListener('pointermove',e=>{const q=host.getBoundingClientRect();st.tx=((e.clientX-q.left)/q.width-.5)*2;st.ty=((e.clientY-q.top)/q.height-.5)*2;if(st.drag){const d=e.clientX-sx;sx=e.clientX;put+=Math.abs(d);st.sum+=d;if(!st.hoch){st.ry+=d*.009;st.vy=cl(d*.5,-7,7)}ruka()}});
   c.addEventListener('pointerdown',e=>{st.drag=1;st.sum=0;sx=e.clientX;put=0;c.setPointerCapture(e.pointerId)});
   const vverh=e=>{if(!st.drag)return;st.drag=null;ruka();if(e.type=='pointercancel')return;if(st.hoch){if(put<8){const q=c.getBoundingClientRect();list_(e.clientX>q.left+q.width/2?1:-1)}else if(Math.abs(st.sum)>40)list_(st.sum<0?1:-1)}else if(put<8)otkryt()};c.addEventListener('pointerup',vverh);c.addEventListener('pointercancel',vverh);

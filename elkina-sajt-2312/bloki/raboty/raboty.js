@@ -45,7 +45,7 @@ document.querySelectorAll('.rb-kino').forEach(k=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();});
 });
 // лента карточек на телефоне: точки показывают, сколько карточек и какая сейчас на экране
-document.querySelectorAll('.rb-tri,.rb-ekrany,.rb-mob').forEach(l=>{
+document.querySelectorAll('.rb-tri,.rb-ekrany').forEach(l=>{
   const t=document.createElement('div');t.className='rb-tochki';t.setAttribute('aria-hidden','true');
   const li=[...l.children],m=li.map(()=>t.appendChild(document.createElement('i')));l.after(t);
   const tut=()=>{const d=l.scrollWidth-l.clientWidth,n=d>0?Math.round(l.scrollLeft/d*(li.length-1)):0;m.forEach((e,i)=>e.classList.toggle('rb-tut',i===n));};
@@ -55,7 +55,7 @@ document.querySelectorAll('.rb-tri,.rb-ekrany,.rb-mob').forEach(l=>{
 const tiho=matchMedia('(prefers-reduced-motion: reduce)');
 if(!tiho.matches){
   const io=new IntersectionObserver(z=>z.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('rb-zhdet');io.unobserve(e.target);}}),{threshold:.22});
-  document.querySelectorAll('.rb-plakat,.rb-tender .rb-ryad,.rb-mob,.rb-ekrany').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rb-zhdet');io.observe(e);}});
+  document.querySelectorAll('.rb-plakat,.rb-tender .rb-ryad,.rb-ekrany').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rb-zhdet');io.observe(e);}});
 }
 // телефоны: касание, затем следующий снимок. Порядок в data-shagi. За экраном и при спокойном режиме стоят
 document.querySelectorAll('.rb-ekran').forEach((ek,nomer)=>{
@@ -168,10 +168,10 @@ document.querySelectorAll('.rb-hr').forEach(form=>{
  }
  palette(5);
  // панель один раз сама показывает все цвета; тронули её, показ окончен
- let pokaz=0,nachat=false;
+ let pokaz=0,nachat=false;const krug=!!form.closest('.rb-okno'); // в «Приложениях» цвета идут по кругу
  const hvatit=()=>{nachat=true;clearTimeout(pokaz);};
  ['pointerdown','keydown','focusin'].forEach(s=>form.addEventListener(s,hvatit));
- const pokazat=n=>{pokaz=setTimeout(()=>{if(!vidno||document.hidden)return pokazat(n);palette(n);if(n<5)pokazat(n+1);},n?1700:2200);};
+ const pokazat=n=>{pokaz=setTimeout(()=>{if(!vidno||document.hidden)return pokazat(n);palette(n);if(n<5||krug)pokazat((n+1)%6);},krug?2600:n?1700:2200);};
  new IntersectionObserver((e,o)=>{if(!e[e.length-1].isIntersecting||nachat)return;o.disconnect();nachat=true;if(!pokoj.matches)pokazat(0);},{threshold:.6}).observe(form);
  cveta.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();
   const b=cveta.children,i=(Array.prototype.indexOf.call(b,document.activeElement)+d+b.length)%b.length;b[i].focus();palette(i)});
@@ -241,35 +241,33 @@ const seredina=()=>{const l=Z.parentElement;if(lenta.scrollWidth>lenta.clientWid
 seredina();addEventListener('load',seredina,{once:true});
 })();
 
-/* «Ковёр-самолёт»: у экрана ролик грузится; на виду 3 секунды представляем Барсика стрелкой, потом полёт */
-(()=>{'use strict';
-const N=document.querySelector('.rb-kv-nebo[data-src]');if(!N)return;
-const v=N.querySelector('video'),img=N.querySelector('img'),Z=N.querySelector('.rb-kv-znak'),p=Z.querySelector('p'),dyra=Z.querySelector('i'),
- svg=Z.querySelector('svg'),[drevko,ostrie]=svg.querySelectorAll('path'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
-// знакомство один раз: при следующем заходе сразу полёт (сбросить: localStorage.removeItem('rb-barsik'))
-let bylo=false;try{bylo=localStorage.getItem('rb-barsik')==='1';}catch(e){}
-let ryadom=false,vidno=false,shlo=bylo,gotovo=bylo;v.muted=true;
-// стрелка целит в кота на картинке: те же cover и object-position 46% 50%, что у постера 1440x900
-const celit=()=>{const W=N.clientWidth,H=N.clientHeight;if(!W)return;const k=Math.max(W/1440,H/900),x0=(W-1440*k)*.46,y0=(H-900*k)*.5,X=x=>x0+x*k,Y=y=>y0+y*k;
-  dyra.style.cssText=`--x:${X(742)}px;--y:${Y(445)}px;--a:${150*k}px;--b:${235*k}px`;
-  const uzko=W<700,a=p.offsetLeft,b=p.offsetTop;
-  // широкий блок: от низа подписи дугой в бок кота; телефон: от верха подписи снизу вверх в лапы и грудь
-  const s=uzko?[a+p.offsetWidth*.16,b-8]:[a+Math.min(p.offsetWidth*.42,230),b+p.offsetHeight+22],
-    f=uzko?[X(668),Y(548)]:[X(660),Y(505)],
-    c=uzko?[s[0]-10,f[1]+(s[1]-f[1])*.15]:[s[0]+(f[0]-s[0])*.1,f[1]+(H*.13)];
-  const u=Math.atan2(f[1]-c[1],f[0]-c[0]),d=Math.max(20,Math.min(46,W*.032)),kr=g=>`${f[0]-d*Math.cos(u+g)} ${f[1]-d*Math.sin(u+g)}`;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  drevko.setAttribute('d',`M${s}Q${c} ${f}`);ostrie.setAttribute('d',`M${kr(.55)}L${f}L${kr(-.55)}`);};
-const letet=()=>{if(vidno&&gotovo&&!tiho.matches){if(!v.src)v.src=N.dataset.src;v.play().catch(()=>{});}else v.pause();};
-const predstavit=()=>{if(shlo||!vidno||tiho.matches)return;shlo=true;celit();N.classList.add('rb-znakomim');
-  setTimeout(()=>{try{localStorage.setItem('rb-barsik','1');}catch(e){}gotovo=true;if(v.currentTime)v.currentTime=0;N.classList.add('rb-poznakomil');letet();},3000);};
-// без анимаций: подпись и стрелка стоят, ролика нет
-const pokoj=()=>{N.classList.toggle('rb-pokoj',tiho.matches);if(tiho.matches){celit();v.pause();}else{predstavit();letet();}};
-if(!bylo)N.classList.add('rb-zhdet');
-v.addEventListener('playing',()=>N.classList.add('rb-letit'));tiho.addEventListener('change',pokoj);
-new ResizeObserver(celit).observe(N);document.fonts&&document.fonts.ready.then(celit);
-new IntersectionObserver(e=>{ryadom=e[e.length-1].isIntersecting;if(ryadom&&!v.src&&!tiho.matches){v.preload='auto';v.src=N.dataset.src;}},{rootMargin:'600px'}).observe(N);
-new IntersectionObserver(e=>{vidno=e[e.length-1].intersectionRatio>=.6;if(vidno)(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(predstavit);
-  if(!e[e.length-1].isIntersecting)v.pause();else letet();},{threshold:[0,.6]}).observe(N);
-pokoj();
+/* «Приложения»: блок стоит на экране, снизу на книжный клуб наезжает HR-панель. Низкое окно и «меньше движения»: обе карточки просто друг под другом */
+(()=>{const P=document.querySelector('.rb-app-put');if(!P)return;
+const B=P.querySelector('.rb-app-blok'),S=P.querySelector('.rb-app-shapka'),[klub,hr]=P.querySelectorAll('.rb-app-kadry>li'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
+let zhiv=false,id=0,p=-1;
+const hod=()=>{id=0;if(!zhiv)return;const h=innerHeight,n=Math.max(0,Math.min(1,(12-P.getBoundingClientRect().top-h*.2)/(h*.9)));if(n===p)return;p=n;
+  hr.style.translate=`0 ${((1-p)*104).toFixed(2)}%`;S.classList.toggle('rb-app-svet',p>.93);};
+const zhdu=()=>{if(!id)id=requestAnimationFrame(hod);};
+const mera=()=>{const z=!tiho.matches&&innerHeight>=640;if(z!==zhiv){zhiv=z;p=-1;P.classList.toggle('rb-app-zhiv',z);if(!z){hr.style.translate='';S.classList.remove('rb-app-svet');}}zhdu();};
+addEventListener('scroll',zhdu,{passive:true});addEventListener('resize',mera);tiho.addEventListener('change',mera);mera();
+// с клавиатуры: карточка, куда пришёл фокус, выходит на место
+P.addEventListener('focusin',e=>{if(!zhiv||!e.target.matches(':focus-visible'))return;const k=hr.contains(e.target);if(k?p>.9:p<.1)return;scrollTo({top:scrollY+P.getBoundingClientRect().top-12+(k?innerHeight*1.15:0),behavior:'instant'});});
+})();
+
+/* «Ковёр-самолёт»: ролик летит, только пока виден; в первые секунды первого полёта стрелка и подпись к Барсику */
+(()=>{const N=document.querySelector('.rb-kv-nebo');if(!N)return;
+const v=N.querySelector('video'),Z=N.querySelector('.rb-kv-znak'),p=Z.querySelector('p'),svg=Z.querySelector('svg'),[drevko,ostrie]=svg.querySelectorAll('path'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
+let vidno=false,letal=false;v.muted=true;
+// остриё у щеки Барсика: те же cover и object-position 46% 50%, что у ролика 1440x900
+const celit=()=>{const W=N.clientWidth,H=N.clientHeight;if(!W)return;const k=Math.max(W/1440,H/900),x=(W-1440*k)*.46+886*k,y=(H-900*k)*.5+356*k,uzko=W<700;
+  const sx=uzko?W*.84:p.offsetLeft+p.offsetWidth*.42,sy=p.offsetTop+p.offsetHeight+(uzko?6:12),cx=uzko?W*.86:sx-W*.01,cy=y+(uzko?4:H*.02);
+  const u=Math.atan2(y-cy,x-cx),d=Math.max(16,Math.min(38,W*.026)),kr=g=>`${x-d*Math.cos(u+g)} ${y-d*Math.sin(u+g)}`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drevko.setAttribute('d',`M${sx} ${sy}Q${cx} ${cy} ${x} ${y}`);ostrie.setAttribute('d',`M${kr(.55)}L${x} ${y}L${kr(-.55)}`);};
+const hod=()=>{if(vidno&&!tiho.matches){if(!v.src)v.src=N.dataset.src;v.play().catch(e=>{if(e.name==='NotAllowedError')Z.classList.add('rb-tut');});}else v.pause();Z.classList.toggle('rb-tut',tiho.matches);};
+v.addEventListener('playing',()=>{N.classList.add('rb-letit');if(letal)return;letal=true;Z.classList.add('rb-tut');const ushla=()=>{if(v.currentTime<4.6)return;v.removeEventListener('timeupdate',ushla);if(!tiho.matches)Z.classList.remove('rb-tut');};v.addEventListener('timeupdate',ushla);});
+tiho.addEventListener('change',hod);new ResizeObserver(celit).observe(N);document.fonts&&document.fonts.ready.then(celit);
+new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting&&!v.src&&!tiho.matches){v.preload='auto';v.src=N.dataset.src;N.querySelector('img').loading='eager';}},{rootMargin:'1600px'}).observe(N);
+// первый полёт ждёт, пока видна половина блока, иначе подпись пройдёт мимо зрителя
+new IntersectionObserver(e=>{const z=e[e.length-1];vidno=letal?z.isIntersecting:z.intersectionRatio>=.5;hod();},{threshold:[0,.5]}).observe(N);
+hod();
 })();

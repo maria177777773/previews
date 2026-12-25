@@ -149,7 +149,6 @@
 .rb-ekran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;visibility:hidden}
 .rb-ekran img.rb-tut{visibility:visible}
 .rb-palec{position:absolute;z-index:3;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(20,12,86,.32);border:2px solid #fff;box-shadow:0 2px 14px rgba(8,4,60,.5);opacity:0;pointer-events:none}
-.rb-mob.rb-zhdet .rb-tel{transform:translateY(90px) rotateX(24deg) scale(.86)}.rb-mob.rb-zhdet .rb-tel-l{transform:translate(70%,60px) rotateY(38deg) rotateZ(-7deg) scale(.82)}.rb-mob.rb-zhdet .rb-tel-p{transform:translate(-70%,60px) rotateY(-38deg) rotateZ(7deg) scale(.82)}
 
 @media (max-width:900px){
   .rb{font-size:17px}
@@ -244,26 +243,6 @@
 .rb-ekrany.rb-zhdet li:nth-child(1){transform:translate(200%,90px) scale(.82)}.rb-ekrany.rb-zhdet li:nth-child(2){transform:translate(100%,90px) scale(.86)}
 .rb-ekrany.rb-zhdet li:nth-child(3){transform:translateY(90px) scale(.9)}.rb-ekrany.rb-zhdet li:nth-child(4){transform:translate(-100%,90px) scale(.86)}.rb-ekrany.rb-zhdet li:nth-child(5){transform:translate(-200%,90px) scale(.82)}
 
-/* Приложения: широкие карточки, у каждой свой цвет и своя кнопка */
-.rb .rb-mob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,32px);margin-top:clamp(36px,4.4vw,68px);perspective:1800px}
-.rb .rb-mob li{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,4vw,56px) clamp(20px,3vw,48px) clamp(28px,3vw,44px);border-radius:clamp(30px,3.2vw,48px)}
-.rb .rb-mob .rb-tel{width:min(100%,360px);margin-bottom:36px}
-.rb .rb-mob li .rb-imya{font-size:clamp(34px,3.4vw,54px);font-weight:600;line-height:1.05;letter-spacing:-.035em}
-.rb .rb-mob li .rb-pro{max-width:26em;margin:14px 0 26px;font-size:clamp(18px,1.4vw,21px);line-height:1.45;color:inherit;text-wrap:balance}
-.rb .rb-mob li .rb-kn{width:min(100%,320px);min-height:68px;margin-top:auto;font-size:20px}
-.rb .rb-mob .rb-app-klub{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;justify-items:start;align-items:center;column-gap:clamp(24px,4vw,64px);text-align:left;color:#fff;background:radial-gradient(58% 80% at 78% 40%,#5a2fd0 0,rgba(90,47,208,0) 72%),#121018}
-.rb .rb-mob .rb-app-klub .rb-tel{grid-column:2;grid-row:1/-1;width:min(100%,340px);margin:0;justify-self:end;margin-right:clamp(0px,3vw,56px)}
-.rb-tel-zad{position:absolute;width:min(20%,270px);height:auto;right:30%;bottom:-90px;border:6px solid #2a2836;border-radius:34px;transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.5);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
-@media(hover:hover){.rb-app-klub:hover .rb-tel-zad{transform:rotate(-13deg) translate(-24px,-26px)}}
-.rb .rb-mob .rb-app-klub .rb-imya{grid-column:1;grid-row:2;align-self:end;font-size:clamp(44px,5.6vw,92px);line-height:.98;color:#e9ff5c;max-width:6em}
-.rb .rb-mob .rb-app-klub .rb-pro{grid-column:1;grid-row:3;max-width:19em;margin:24px 0 32px;font-size:clamp(19px,1.7vw,25px);text-wrap:pretty}
-.rb .rb-mob .rb-app-klub .rb-kn{grid-column:1;grid-row:4;margin:0;background:#e9ff5c;color:#121018}
-.rb .rb-mob .rb-app-hr{color:#17153a;background:radial-gradient(90% 60% at 50% 0,#c9d6ff 0,rgba(201,214,255,0) 75%),#f2f3fa}
-.rb .rb-mob .rb-app-hr .rb-kn{background:#17153a;color:#fff}
-.rb .rb-mob .rb-app-hlyup{color:#1d1503;background:radial-gradient(90% 60% at 50% 0,#fff0a8 0,rgba(255,240,168,0) 75%),#ffc93c}
-.rb .rb-mob .rb-app-hlyup .rb-kn{background:#1d1503;color:#fff}
-.rb .rb-mob li .rb-kn:hover{filter:brightness(1.25)}
-.rb .rb-mob li :focus-visible{outline-color:currentColor}
 
 @media (max-width:900px){
   .rb .rb-klub-karta{margin-inline:calc(12px - var(--rb-kraj));padding:40px 20px 24px}
@@ -276,24 +255,9 @@
   .rb-ekrany li{animation:none!important}
   .rb .rb-ekrany .rb-zvuk{width:min(68vw,290px)}
   .rb-klub-karta .rb-tochki{margin-top:-14px}.rb-klub-karta .rb-tochki i{background:rgba(20,18,28,.25)}.rb-klub-karta .rb-tochki i.rb-tut{background:#14121c}
-  .rb .rb-mob{grid-template-columns:minmax(0,1fr);gap:18px;margin-inline:calc(12px - var(--rb-kraj))}
-  .rb .rb-mob li{padding:32px 20px 28px}
-  .rb .rb-mob .rb-tel{width:min(100%,320px);margin-bottom:28px}
-  .rb .rb-mob li .rb-kn{width:100%}
-  .rb .rb-mob .rb-app-klub{display:flex;align-items:center;text-align:center}
-  .rb .rb-mob .rb-app-klub .rb-tel{order:-1;margin:0 0 28px;align-self:center}
-  .rb .rb-mob .rb-app-klub .rb-kn{margin-top:auto}
-  .rb .rb-mob .rb-app-klub .rb-imya{align-self:center}
-  .rb .rb-mob .rb-tel-zad{display:none}
   .rb .rb-mobilnye .rb-tochki{display:none}
 }
 
-/* HR во всю ширину: после «Хлюпа» приложений два, 24.12 */
-@media(min-width:900px){.rb .rb-mob .rb-app-hr{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;justify-items:start;align-items:center;column-gap:clamp(24px,4vw,64px);text-align:left}
-.rb .rb-mob .rb-app-hr .rb-tel{grid-column:1;grid-row:1/-1;width:min(100%,340px);margin:0 0 0 clamp(0px,3vw,56px)}
-.rb .rb-mob .rb-app-hr .rb-imya{grid-column:2;grid-row:2;font-size:clamp(44px,5.6vw,92px);line-height:.98}
-.rb .rb-mob .rb-app-hr .rb-pro{grid-column:2;grid-row:3;max-width:19em;margin:24px 0 32px;font-size:clamp(19px,1.7vw,25px)}
-.rb .rb-mob .rb-app-hr .rb-kn{grid-column:2;grid-row:4;margin:0}}
 
 /* «Ковёр-самолёт» 25.12: ролик полёта из самой игры, под ним его же первый кадр (он и остаётся при «меньше движения») */
 .rb-kv-shapka{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
@@ -302,20 +266,80 @@
 .rb-kv-nebo{position:relative;margin:clamp(28px,3.4vw,52px) calc(16px - var(--rb-kraj)) 0;height:min(90vh,62vw);overflow:hidden;isolation:isolate;border-radius:32px;background:#171170;box-shadow:0 40px 90px rgba(8,4,60,.55)}
 .rb .rb-kv-nebo img,.rb-kv-nebo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
 .rb-kv-nebo video{opacity:0;transition:opacity .25s}.rb-kv-nebo.rb-letit video{opacity:1}
-/* представление Барсика: синяя ночь с окном на кота, подпись и жёлтая стрелка */
-.rb-kv-znak{position:absolute;inset:0;z-index:1;display:none;pointer-events:none;transition:opacity .5s,visibility 0s .5s}
-.rb-zhdet .rb-kv-znak,.rb-pokoj .rb-kv-znak{display:block}
-.rb-kv-znak i{position:absolute;inset:0;background:radial-gradient(ellipse var(--a,110px) var(--b,170px) at var(--x,50%) var(--y,50%),rgb(14 9 82/0) 62%,rgb(14 9 82/.93) 108%)}
-.rb .rb-kv-znak p{position:absolute;left:4.5%;top:14%;width:min(35%,640px);font-weight:600;font-size:clamp(32px,4.4vw,78px);line-height:1.1;letter-spacing:-.03em;color:#fff;text-wrap:balance}
-.rb-kv-znak p span{display:block;margin-top:.35em;font-weight:500;font-size:.66em;line-height:1.2;color:#ffd21a}
-.rb-kv-znak svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffd21a;stroke-width:clamp(5px,.55vw,9px);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 4px 10px rgb(8 4 60/.7))}
-.rb-kv-znak p{opacity:0;translate:0 18px;transition:opacity .4s .1s,translate .6s .1s cubic-bezier(.2,1.3,.4,1)}
-.rb-kv-znak path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
-.rb-znakomim .rb-kv-znak p,.rb-pokoj .rb-kv-znak p{opacity:1;translate:0}
-.rb-znakomim .rb-kv-znak path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s .4s cubic-bezier(.5,0,.2,1),opacity 0s .4s}
-.rb-znakomim .rb-kv-znak .rb-kv-ostrie{transition:stroke-dashoffset .25s 1.15s,opacity 0s 1.15s}
-.rb-poznakomil .rb-kv-znak{opacity:0;visibility:hidden}
-.rb-pokoj .rb-kv-znak{display:block;opacity:1;visibility:visible}.rb-pokoj .rb-kv-znak path{opacity:1;stroke-dashoffset:0}
-@media(max-width:700px){.rb .rb-kv-znak p{top:auto;bottom:4%;left:4%;width:92%;font-size:clamp(26px,8vw,40px);text-align:center}}
 @media(max-width:600px){.rb .rb-kv-kn{width:100%;margin:0;min-height:72px}.rb-kv-nebo{height:auto;aspect-ratio:1;border-radius:24px}}
 @media(prefers-reduced-motion:reduce){.rb-kv-nebo video{display:none}}
+/* подпись к Барсику в первые секунды полёта: две строки в небе и стрелка к мордочке, ролик под ними не затемняем */
+.rb-kv-znak{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
+.rb-kv-znak.rb-tut{opacity:1}
+.rb .rb-kv-znak p{position:absolute;right:4%;top:7%;font-weight:600;font-size:clamp(28px,3vw,54px);line-height:1.18;letter-spacing:-.03em;color:#fff;white-space:nowrap;text-shadow:0 2px 14px rgb(8 4 60/.75);translate:0 14px;transition:translate .6s cubic-bezier(.2,1.3,.4,1)}
+.rb-kv-znak.rb-tut p{translate:0}
+.rb-kv-znak svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffd21a;stroke-width:clamp(4px,.45vw,8px);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgb(8 4 60/.7))}
+.rb-kv-znak path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
+.rb-kv-znak.rb-tut path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s .35s cubic-bezier(.5,0,.2,1),opacity 0s .35s}
+.rb-kv-znak.rb-tut .rb-kv-ostrie{transition:stroke-dashoffset .2s .9s,opacity 0s .9s}
+@media(max-width:700px){.rb .rb-kv-znak p{right:0;left:0;top:5%;text-align:center;font-size:clamp(24px,7.2vw,40px)}}
+@media(prefers-reduced-motion:reduce){.rb-kv-znak,.rb-kv-znak p,.rb-kv-znak.rb-tut path,.rb-kv-znak.rb-tut .rb-kv-ostrie{transition:none}}
+
+/* Приложения одним блоком: заголовок с подписью внутри, под ним по прокрутке клуб, потом HR-панель */
+.rb-app-blok{--app-v:clamp(104px,10vw,164px);position:relative;border-radius:clamp(28px,3.2vw,48px);background:#121018;color:#fff;overflow:clip;isolation:isolate;box-shadow:0 40px 90px rgba(8,4,60,.5)}
+.rb-app-shapka{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 40px;padding:clamp(28px,3vw,48px) clamp(20px,4.4vw,72px) 0;pointer-events:none;transition:color .3s}
+.rb .rb-app-shapka p{font-size:clamp(18px,1.5vw,23px);line-height:1.4}
+.rb .rb-app-kadry{display:grid;margin:0;padding:0;list-style:none}
+.rb .rb-app-kadry li{position:relative;overflow:clip;min-width:0;min-height:760px;padding:var(--app-v) clamp(20px,4.4vw,72px) 0}
+.rb .rb-app-kadry li+li{padding-top:clamp(40px,5vw,80px)}
+.rb .rb-app-kadry .rb-imya{font-size:clamp(44px,5.6vw,92px);font-weight:600;line-height:.98;letter-spacing:-.04em}
+.rb .rb-app-kadry .rb-pro{max-width:19em;margin:24px 0 32px;font-size:clamp(18px,1.6vw,24px);line-height:1.42;color:inherit;text-wrap:pretty}
+.rb .rb-app-kadry .rb-kn{width:min(100%,300px);min-height:68px;font-size:20px;margin:0}
+.rb .rb-app-kadry li>.rb-kn:hover{filter:brightness(1.2)}
+.rb .rb-app-kadry :focus-visible{outline-color:currentColor}
+.rb .rb-app-kadry .rb-tel{width:var(--tel);margin:0}
+.rb .rb-app-klub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1.3fr;justify-items:start;column-gap:clamp(24px,4vw,64px);background:radial-gradient(58% 80% at 78% 40%,#5a2fd0 0,rgba(90,47,208,0) 72%),#121018}
+.rb .rb-app-klub .rb-imya{grid-area:2/1;color:#e9ff5c;max-width:6em}
+.rb .rb-app-klub .rb-pro{grid-area:3/1}
+.rb .rb-app-klub .rb-kn{grid-area:4/1;background:#e9ff5c;color:#121018}
+.rb .rb-app-klub .rb-tel{--tel:clamp(260px,26vw,390px);grid-area:1/2/-1;justify-self:end;margin-right:clamp(0px,4vw,72px)}
+.rb-tel-zad{position:absolute;width:min(21%,290px);height:auto;right:33%;bottom:-70px;border:6px solid #2a2836;border-radius:34px;transform:rotate(-9deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+/* HR-панель: фон карточки идёт за цветом живой панели */
+.rb .rb-app-hr{--hc:#dfe8f6;--hk:#1b2740;color:var(--hk);display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1.3fr;justify-items:start;column-gap:clamp(24px,3.4vw,60px);background-color:var(--hc);transition:background-color .9s,color .9s}
+.rb .rb-app-hr:has(.rb-hr[data-t="1"]){--hc:#cfc3ff;--hk:#2b1c6b}
+.rb .rb-app-hr:has(.rb-hr[data-t="2"]){--hc:#9fe3cc;--hk:#07403a}
+.rb .rb-app-hr:has(.rb-hr[data-t="3"]){--hc:#ffcba6;--hk:#5a2214}
+.rb .rb-app-hr:has(.rb-hr[data-t="4"]){--hc:#a9ccff;--hk:#0b285f}
+.rb .rb-app-hr:has(.rb-hr[data-t="5"]){--hc:#ffb9d3;--hk:#5c1239}
+.rb .rb-app-hr .rb-imya{grid-area:2/1}.rb .rb-app-hr .rb-pro{grid-area:3/1}
+.rb .rb-app-hr>.rb-kn{grid-area:4/1;background:var(--hk);color:#fff;transition:background-color .9s}
+.rb-okno{grid-area:1/2/-1;justify-self:stretch;align-self:start;display:flex;flex-direction:column;height:600px;margin-right:clamp(20px,3vw,48px);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -20px color-mix(in srgb,var(--hk) 55%,transparent),0 0 0 8px #ffffff73}
+/* верх окна: настоящая шапка панели, выбор цвета справа закрыт, цвет меняет сама панель */
+.rb-okno-verh{position:relative;flex:none;aspect-ratio:1420/106;overflow:hidden;background:#fff}
+.rb .rb-okno-verh img{position:absolute;left:0;top:0;width:140.8%;max-width:none;height:auto}
+.rb-okno .rb-hr{flex:1;min-height:0;aspect-ratio:auto;border-radius:0}
+.rb .rb-okno .rb-hr-titul b{font-size:clamp(46px,7cqw,84px)}
+.rb-okno .rb-hr-palitra{right:auto;left:2.8%}
+.rb .rb-app-hr .rb-tel{--tel:clamp(170px,15.5vw,250px);position:absolute;z-index:2;right:clamp(20px,3vw,48px);bottom:-46px;padding:8px;border-radius:32px}
+.rb .rb-app-hr .rb-ekran{border-radius:25px}
+@media(min-width:901px){.rb-okno .rb-hr-idei button:nth-child(3){display:none}}/* третья подсказка ушла бы под телефон */
+/* блок стоит на экране: высота по окну, карточки одна поверх другой, положение ставит raboty.js */
+.rb-app-zhiv .rb-app-blok{position:sticky;top:12px;height:min(calc(100svh - 24px),940px)}
+.rb-app-zhiv.rb-app-put{height:calc(min(100svh - 24px,940px) + 140svh)}
+.rb-app-zhiv .rb-app-kadry{position:absolute;inset:0;display:block}
+.rb .rb-app-zhiv .rb-app-kadry li{position:absolute;inset:0;min-height:0;padding-top:var(--app-v);will-change:translate}
+.rb .rb-app-zhiv .rb-app-hr{translate:0 104%;border-radius:clamp(28px,3.2vw,48px) clamp(28px,3.2vw,48px) 0 0;box-shadow:0 -24px 60px rgba(8,4,60,.35)}
+.rb-app-zhiv .rb-okno{height:calc(100% - 44px)}
+.rb-app-zhiv .rb-app-svet{color:#1b2740}
+@media(max-width:900px){
+  .rb-app-put{margin-inline:calc(12px - var(--rb-kraj))}
+  .rb-app-blok{--app-v:126px}
+  .rb .rb-app-shapka .rb-zag{font-size:38px}
+  .rb .rb-app-shapka{padding-top:24px}.rb .rb-app-shapka p{font-size:17px}
+  .rb .rb-app-kadry li{display:flex!important;flex-direction:column;align-items:flex-start}
+  .rb .rb-app-kadry .rb-imya{font-size:40px}
+  .rb .rb-app-kadry .rb-pro{max-width:none;margin:12px 0 18px;font-size:17px;line-height:1.4}
+  .rb .rb-app-kadry .rb-kn{width:100%;min-height:60px;flex:none}
+  .rb-tel-zad,.rb .rb-app-hr .rb-tel{display:none}
+  .rb .rb-app-klub .rb-tel{--tel:min(100%,300px);order:9;margin:26px auto 0;flex:none}
+  .rb-okno{order:9;align-self:stretch;flex:none;height:440px;margin:22px 0 20px;border-radius:22px;box-shadow:0 0 0 5px #ffffff73}
+  .rb-app-zhiv .rb-okno{flex:1;height:auto;min-height:0}
+  .rb-okno-verh,.rb-okno .rb-hr-idei{display:none}
+  .rb .rb-okno .rb-hr-titul{top:7%}.rb .rb-okno .rb-hr-titul b{font-size:40px}.rb-okno .rb-hr-dela{top:auto;bottom:86px}
+  .rb-okno .rb-hr-palitra{left:50%;translate:-50% 0;bottom:10px}
+}

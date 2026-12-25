@@ -16,12 +16,12 @@ const pauza=ms=>O.zhdu(tiho.matches?0:ms),uzk=()=>innerWidth<=900;
 let shag=0,prav=null,zanyat=true,otv=[],repl=[],pan=[],chto=null,nom,sv,sg,stoit=true;
 const dvig=(...a)=>stoit?Promise.resolve():O.dvig(...a);
 const knop=(t,a)=>{const b=el('button','kn',t);b.setAttribute('aria-label',`${t}: ${a}`);return b;};
-const snimok=n=>{const g=new Image(560,315);g.alt='';g.dataset.uiSnimok='';g.src=`${BAZA}img/${n}.webp`;return g;};
+const snimok=n=>{const g=new Image(720,405);g.alt='';g.dataset.uiSnimok='';g.src=`${BAZA}img/${n}.webp`;return g;};
 
 /* четыре пульта собираются один раз и хранят введённое */
 function sobrat(){
   const p0=el('div'),pl=el('div','plitki');pl.setAttribute('role','group');pl.setAttribute('aria-label','Что нужно сделать');
-  RAB.forEach(r=>{const b=el('button','plitka');b.type='button';b.append(snimok(r.img),el('span','',r.n));b.onclick=()=>{if(!zanyat)otvet({t:r.n,r},b);};pl.append(b);});
+  RAB.forEach(r=>{const b=el('button','plitka');b.type='button';b.append(snimok(r.img),el('span','',r.n));b.onclick=()=>{if(zanyat)return;const t=$('.dlg-pole',p0).value.trim();otvet({t:t?`${r.n}: ${t}`:r.n,r,svoe:t},b);};pl.append(b);});
   const pole=(id,imya,podp,podsk,dop)=>`<div><label class="dlg-chtec" for="${id}">${podp}</label><input class="dlg-pole" id="${id}" name="${imya}" ${dop} placeholder="${podsk}"><p class="dlg-osh"></p></div><button class="dlg-kn" aria-label="Погнали: следующий вопрос">Погнали</button>`;
   const s0=el('div','stroka');s0.innerHTML=pole('dlg-svoe','zadacha','Своими словами','Или своими словами','autocomplete="off" maxlength="160"');p0.append(pl,s0);
   const p1=el('div','stroka');p1.innerHTML=pole('dlg-imya','given-name','Имя','Ваше имя','autocomplete="given-name" maxlength="40"');
@@ -42,9 +42,10 @@ function vysota(){ // только на первом шаге, пока в ра�
   if(uzk())S.style.setProperty('--dlg-mh',S.offsetHeight+'px');
 }
 /* на виду последняя реплика или ответ, который правят */
-const vid=()=>{merka();const b=prav!=null&&otv[prav];log.scrollTop=b?b.offsetTop-(log.clientHeight-b.offsetHeight)/2:log.scrollHeight;log.classList.toggle('dlg-est',len.offsetHeight>log.clientHeight-8);};
+const vid=()=>{merka();const b=prav!=null&&otv[prav];log.scrollTop=b?b.offsetTop-(log.clientHeight-b.offsetHeight)/2:log.scrollHeight;log.classList.toggle('dlg-est',len.offsetHeight>log.clientHeight-8&&log.scrollTop>4);};
 /* разговор едет плавно, когда меняется высота пульта или добавляется реплика */
-function plavno(f){const bylo=len.lastElementChild,a=bylo&&bylo.getBoundingClientRect().top;f();vid();
+function plavno(f){const bylo=len.lastElementChild,a=bylo&&bylo.getBoundingClientRect().top,zg=$('.dlg-zag'),za=zg.getBoundingClientRect().top;f();S.classList.toggle('dlg-est-otvet',!!otv.length);vid();
+  const zd=za-zg.getBoundingClientRect().top;if(Math.abs(zd)>1)dvig(zg,[{translate:`0 ${zd}px`},{translate:'0 0'}],{duration:480});
   if(bylo&&bylo.isConnected){const d=a-bylo.getBoundingClientRect().top;if(Math.abs(d)>1)dvig(len,[{translate:`0 ${d}px`},{translate:'0 0'}],{duration:480});}}
 async function skazat(t,k,cl){const d=el('div','tochki');d.setAttribute('aria-hidden','true');d.innerHTML='<i></i><i></i><i></i>';if(!tiho.matches){plavno(()=>len.append(d));await pauza(750);}
   const p=el('p',cl,t);plavno(()=>{d.remove();len.append(p);});dvig(p,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:450});if(k!=null)repl[k]=p;}
@@ -52,8 +53,8 @@ const vletet=(p,k)=>$$(k?':scope>*':'.dlg-plitka,.dlg-stroka',p).forEach((x,i)=>
 function pokaz(k,fokus=true){const p=pan[k];if(!k)O.osh($('.dlg-osh',p),$('.dlg-pole',p),'');plavno(()=>pult.replaceChildren(p));vletet(p,k);
   zanyat=false;if(fokus)[()=>$('.dlg-plitka',p),()=>nom.pole(),()=>sv.pole(),()=>sg.pole()][k]().focus({preventScroll:!uzk()});}
 const VOPR=[
- ()=>'Хотите, что-нибудь новое вам накодим?',
- ()=>`Записала${chto&&chto.r?`: ${chto.r.nu} ${chto.r.s}`:''}. Как вас зовут?`,
+ ()=>'Привет, меня зовут Мария. Расскажите, что вы хотите создать?',
+ ()=>`Записала${chto&&chto.r?`: ${chto.r.nu} ${chto.r.s}`:''}. Как\u00a0вас\u00a0зовут?`,
  ()=>`${nom.tekst}, куда вам ответить? Могу провести бесплатную 15-минутную консультацию.`,
  ()=>'Проверьте ответы и отправляйте заявку.'];
 function oblik(b,x){b.replaceChildren();if(x.r)b.append(snimok(x.r.img));b.append(el('span','',x.t));b.insertAdjacentHTML('beforeend',KAR);b.setAttribute('aria-label',`Исправить ответ: ${x.t}`);}
@@ -68,11 +69,11 @@ async function otvet(x,otkuda){dopechatat();zanyat=true;const k=prav??shag,o=otk
   shag++;O.fon(shag);await pauza(480);await skazat(VOPR[shag](),shag);pokaz(shag);}
 function ispravit(k){if(zanyat)return;otv.forEach(b=>b.classList.remove('dlg-prav'));if(k===prav){prav=null;pokaz(shag);return;}prav=k;otv[k].classList.add('dlg-prav');pokaz(k);O.skaji('Исправьте ответ');}
 pult.addEventListener('submit',async e=>{e.preventDefault();if(zanyat)return;const k=prav??shag,p=pan[k];
-  if(k===0){const i=$('.dlg-pole',p),t=i.value.trim();if(!O.osh($('.dlg-osh',p),i,t.length>1?'':'Выберите работу или напишите задачу')){i.focus();return;}otvet({t},i);}
+  if(k===0){const i=$('.dlg-pole',p),t=i.value.trim();if(!O.osh($('.dlg-osh',p),i,t.length>1?'':'Выберите работу или напишите задачу')){i.focus();return;}otvet({t,svoe:t},i);}
   else if(k===1){if(O.vse(nom))otvet({t:nom.tekst},nom.pole());}
   else if(k===2){if(O.vse(sv))otvet({t:sv.tekst},sv.pole().parentElement);}
   else{if(!O.vse(sg))return;zanyat=true;otv.forEach(b=>b.disabled=true);const kn=$('.dlg-kn',p);
-    const r=await O.otpravka(kn,$('.dlg-ne',p),{forma:'dialog',nuzhno:[chto.r?chto.r.s:chto.t],primery:[],imya:nom.tekst,svyaz:sv.dannye});
+    const r=await O.otpravka(kn,$('.dlg-ne',p),{forma:'dialog',nuzhno:[chto.r?.s,chto.svoe].filter(Boolean),primery:[],imya:nom.tekst,svyaz:sv.dannye});
     if(!r){otv.forEach(b=>b.disabled=false);zanyat=false;vid();return;}
     log.focus({preventScroll:true});plavno(()=>pult.replaceChildren());O.fon(4);
     $$('img,svg',foto).forEach(x=>dvig(x,[{scale:'1'},{scale:'1.05'},{scale:'1'}],{duration:1100}));
@@ -90,14 +91,14 @@ let kadr=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(kadr);kadr=requ
 /* Вопрос печатается, когда доехал до середины экрана или когда нажали «Написать».
    Текст всё время целиком в разметке: место под него занято сразу, чтец читает его целиком. */
 let pech=null; // null: ещё не начинали, объект: ждёт или идёт, false: закончено
-const kuski=()=>$$('.dlg-plitka,.dlg-stroka',pult);
+const kuski=()=>$$('.dlg-plitka',pult);
 function gotov(povtor){if(pech!==null||tiho.matches||shag||prav!=null||!repl[0]||S.contains(document.activeElement))return;
   const t=repl[0].textContent,w=el('span'),a=el('span','pech'),b=el('span','nepech',t);w.setAttribute('aria-hidden','true');w.append(a,b);
   pech={t,a,b,n:0,id:0,idet:false,karty:!povtor};log.setAttribute('aria-live','off');repl[0].replaceChildren(el('span','chtec',t),w);if(!povtor)S.classList.add('dlg-zhdet');}
 function dopechatat(){if(!pech)return;const p=pech;pech=false;clearTimeout(p.id);if(repl[0])repl[0].textContent=p.t;S.classList.remove('dlg-zhdet');log.removeAttribute('aria-live');
   kuski().forEach(x=>x.getAnimations().forEach(a=>a.finish()));}
 function karty(){pech.karty=false;S.classList.remove('dlg-zhdet');
-  kuski().forEach((x,i)=>dvig(x,[{transform:'none'},{transform:`translateY(-16px) scale(1.05) rotate(${i%2?3:-3}deg)`,offset:.4},{transform:'none'}],{duration:560,delay:i*150,easing:'cubic-bezier(.3,1.65,.5,1)',fill:'backwards'}));}
+  kuski().forEach((x,i)=>dvig(x,[{transform:'none'},{transform:'translateY(-14px)',offset:.4},{transform:'none'}],{duration:560,delay:i*150,easing:'cubic-bezier(.3,1.65,.5,1)',fill:'backwards'}));}
 function pechatat(){const p=pech;if(!p)return;p.n++;p.a.textContent=p.t.slice(0,p.n);p.b.textContent=p.t.slice(p.n);
   const c=p.t[p.n-1],tochka=/[.!?]/.test(c);if(p.karty&&tochka)karty();
   if(p.n<p.t.length)p.id=setTimeout(pechatat,tochka?430:c===','?210:(c===' '?45:26)+Math.random()*44);

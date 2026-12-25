@@ -55,7 +55,7 @@
 .ek-lenta-raboty{margin-top:clamp(24px,3.4vw,48px)}
 .ek-lenta-raboty li{flex:none;width:clamp(290px,33vw,520px);margin-right:clamp(14px,1.7vw,26px)}
 .ek-lenta-raboty img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;pointer-events:none;background:#1a1b1f}
-.ek-lenta-raboty p{margin-top:14px;font-size:18px;line-height:1.35}
+.ek-lenta-raboty p{margin-top:14px;font-size:18px;line-height:1.35;text-wrap:balance}
 
 
 @media (max-width:900px),(max-aspect-ratio:1/1){
@@ -170,7 +170,7 @@
 .ek-lenta-raboty .ek-pl-v img{aspect-ratio:auto;border-radius:0;background:none}
 /* смена кадров */
 .ek-sk-k{inset:0;overflow:hidden;will-change:transform}
-.ek-lenta-raboty .ek-sk-k>img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
+.ek-lenta-raboty .ek-sk-k>:is(img,video){position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
 .ek-lenta-raboty .ek-sk-k>.ek-sk-nerpa{left:62cqw;top:4cqw;width:30cqw}
 .ek-sk-sl{position:absolute;left:5cqw;bottom:3cqw;color:#fff;font:700 15cqw/1 Geologica,"Segoe UI",sans-serif;letter-spacing:-.05em}
 /* бот договоров */

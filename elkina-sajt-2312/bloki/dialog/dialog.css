@@ -67,7 +67,7 @@
 .dlg .dlg-set{margin-inline:auto}
 .dlg-l{display:flex;flex-direction:column;min-height:0}
 .dlg-nad{font-size:clamp(30px,2.8vw,46px);font-weight:500;line-height:1.04;letter-spacing:-.045em}
-.dlg-p>.dlg-zag{flex:none;font-size:clamp(34px,min(4.2vw,6.6svh),64px)}
+.dlg-p>.dlg-zag{flex:none;font-size:clamp(28px,2.5vw,38px);line-height:1.14;letter-spacing:-.035em}
 .dlg-vvod{font-size:clamp(18px,1.5vw,23px);line-height:1.4;max-width:24em;text-wrap:pretty}
 .dlg .dlg-vvod{margin-top:14px}
 .dlg-foto{position:relative;flex:1;min-height:0;perspective:1200px;container-type:size}
@@ -104,15 +104,21 @@
 .dlg-pult{flex:none;min-height:64px}
 .dlg-plitki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .dlg .dlg-plitki{margin-bottom:14px}
-.dlg .dlg-plitka{display:block;min-width:0;padding:0;overflow:hidden;border:0;border-radius:20px;background:#fff;color:#140c56;text-align:center;transition:transform .3s var(--dlg-plav),box-shadow .3s}
+.dlg .dlg-plitka{display:block;min-width:0;padding:0;overflow:hidden;border:0;border-radius:20px;background:var(--c);color:var(--t);text-align:center;transition:transform .3s var(--dlg-plav),box-shadow .3s}
 .dlg-plitka img{width:100%;height:clamp(80px,15svh,140px);object-fit:cover;transition:scale .5s var(--dlg-plav)}
 .dlg-plitka:hover img{scale:1.07}
-.dlg-plitka span{position:relative;display:block;background:#fff;padding:7px 2px 10px;font-size:18px;font-weight:500;line-height:1.2;white-space:nowrap}
+.dlg-plitka span{display:block;order:-1;padding:10px 2px 9px;font-size:18px;font-weight:500;line-height:1.2;white-space:nowrap}
+.dlg .dlg-plitka{display:flex;flex-direction:column}
+/* у каждой карточки цвет самой работы, подпись на нём, без белой полосы */
+.dlg-plitka:nth-child(1){--c:#e2a21f;--t:#4a0715}.dlg-plitka:nth-child(2){--c:#5a45ff;--t:#fff}.dlg-plitka:nth-child(3){--c:#e5f9fb;--t:#140c56}
+.dlg-plitka:nth-child(4){--c:#1f2cff;--t:#fff}.dlg-plitka:nth-child(5){--c:#2943ac;--t:#fff}.dlg-plitka:nth-child(6){--c:#fed52d;--t:#140c56}
+.dlg-log:has(.dlg-lenta:empty){display:none}
+.dlg-log:has(.dlg-lenta:empty)+.dlg-pult{margin-top:0}
+.dlg-zag:has(+.dlg-log .dlg-lenta:empty){margin-top:auto!important}
 /* варианты и поле видны сразу, печатается только приветствие */
 .dlg-nepech{color:transparent}
 .dlg-pech::after{content:"";position:absolute;width:3px;height:1.05em;margin:.1em 0 0 3px;border-radius:2px;background:#ff5fa8;animation:dlg-mig .8s steps(1) infinite}
 @keyframes dlg-mig{50%{opacity:0}}
-.dlg-plitka:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(8,4,60,.36)}
 .dlg-stroka{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:start}
 .dlg .dlg-stroka .dlg-kn{padding:0 12px}
 .dlg-pult-3{align-items:end}
@@ -121,13 +127,14 @@
 .dlg .dlg-pult-4 .dlg-kn{padding:0 34px}
 .dlg-pult-4 .dlg-sogl{min-height:64px}
 .dlg-ne{grid-column:1/-1}
+.dlg-plitka:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(8,4,60,.36)}
 @media (max-width:900px){
   /* высоту первого шага запоминает dialog.js, чтобы страница под блоком не прыгала */
   .dlg{height:auto;min-height:var(--dlg-mh,0);padding-block:74px 40px;font-size:17px}
   .dlg-set{display:flex;flex-direction:column;gap:18px;height:auto}
   .dlg-l{flex:none;display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
   .dlg-nad{grid-column:1/-1;font-size:clamp(22px,6.4vw,36px)}.dlg .dlg-nad{margin-bottom:16px}
-  .dlg-p>.dlg-zag{font-size:clamp(30px,8vw,48px)}
+  .dlg-p>.dlg-zag{font-size:clamp(23px,6.2vw,34px)}
   .dlg-vvod{grid-column:2}.dlg .dlg-vvod{margin-top:8px}
   .dlg .dlg-foto{grid-column:1/-1;container-type:normal;margin:0;height:136px}
   .dlg-foto>i,.dlg-foto>span{width:136px;height:136px;border-radius:26px;bottom:auto;top:0}
@@ -140,7 +147,7 @@
   .dlg .dlg-otvet:has(img){padding:7px 16px 7px 7px}.dlg-otvet img{width:84px;border-radius:12px}
   .dlg-plitki{gap:6px}.dlg .dlg-plitki{margin-bottom:10px}
   .dlg .dlg-plitka{border-radius:16px}.dlg-plitka img{height:auto;aspect-ratio:16/9}
-  .dlg-plitka span{font-size:18px;padding:7px 0 10px;letter-spacing:-.02em;font-weight:470}
+  .dlg-plitka span{font-size:18px;padding:8px 0 7px;letter-spacing:-.02em;font-weight:470}
   .dlg-stroka,.dlg-pult-4{grid-template-columns:minmax(0,1fr);gap:10px}
   .dlg-kn{min-height:60px}
   .dlg .dlg-pult .dlg-kn{width:100%}

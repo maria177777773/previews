@@ -1,8 +1,10 @@
-/* Блок «Живая книга»: живая книга, при открытии цвет события заливает блок. Классы kn-. Движок dvizhok.js собирает kniga-wow/perenos.py */
+/* Блок «Обложка книги»: .kn это дорожка прокрутки, .kn-scena липнет к экрану. Классы kn-. Движок dvizhok.js с 25.12 правится здесь: perenos.py затрёт чёрную обложку и прокрутку */
 @font-face{font-family:Dela;src:url(lib/dela.woff2);font-display:swap}
 .kn,.kn *{box-sizing:border-box}
-.kn{--fon:transparent;--kn-kraj:clamp(20px,5vw,72px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1100px;color:#fff;overflow:clip;isolation:isolate}
-.kn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fon);transition:background-color .9s ease;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.06) 6%,rgba(0,0,0,.26) 14%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.82) 30%,#000 40%,#000 60%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.26) 86%,rgba(0,0,0,.06) 94%,transparent);mask:linear-gradient(transparent,rgba(0,0,0,.06) 6%,rgba(0,0,0,.26) 14%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.82) 30%,#000 40%,#000 60%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.26) 86%,rgba(0,0,0,.06) 94%,transparent)}
+.kn{--fon:transparent;--kn-kraj:clamp(20px,5vw,72px);--kn-v:max(100svh,620px);position:relative;height:calc(var(--kn-v) + 260svh);color:#fff}
+.kn-scena{position:sticky;top:min(0px,calc(100svh - var(--kn-v)));height:var(--kn-v);overflow:clip;isolation:isolate;container:kn/size}
+@media(prefers-reduced-motion:reduce){.kn{height:var(--kn-v)}}.kn.bez{height:var(--kn-v)}
+.kn-scena::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fon);transition:background-color .9s ease;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.06) 6%,rgba(0,0,0,.26) 14%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.82) 30%,#000 40%,#000 60%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.26) 86%,rgba(0,0,0,.06) 94%,transparent);mask:linear-gradient(transparent,rgba(0,0,0,.06) 6%,rgba(0,0,0,.26) 14%,rgba(0,0,0,.55) 22%,rgba(0,0,0,.82) 30%,#000 40%,#000 60%,rgba(0,0,0,.82) 70%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.26) 86%,rgba(0,0,0,.06) 94%,transparent)}
 .kn-holst{position:absolute;inset:0}
 .kn-holst canvas{position:absolute;inset:0;display:block;cursor:grab}.kn-holst canvas:active{cursor:grabbing}
 .kn-t{position:absolute;left:var(--kn-kraj);top:50%;width:min(36%,560px);transform:translateY(calc(-50% - 60px));transition:opacity .5s,transform .7s;pointer-events:none}
@@ -21,12 +23,17 @@
 .kn.bez .kn-holst{left:42%;background:url(oblozhka.webp) center/contain no-repeat;background-origin:content-box;padding:28px 16px}.kn.bez .kn-upr{display:none}
 @media(max-aspect-ratio:1/1){
   /* описание в 5 строк: сцена на 90px ниже, обложка не ложится на текст */
-  .kn{height:calc(100vh + 90px);height:calc(100svh + 90px);min-height:710px;max-height:1190px}.kn-holst{top:90px}
-  .kn-t{top:clamp(64px,10%,100px);right:var(--kn-kraj);width:auto;transform:none}.kn.otkr .kn-t{transform:translateY(-20px)}
+  .kn{--kn-v:max(100svh,640px)}.kn-holst{top:90px}
+  .kn-t{top:clamp(56px,8%,90px);right:var(--kn-kraj);width:auto;transform:none}.kn.otkr .kn-t{transform:translateY(-20px)}
   .kn .kn-t h2{font-size:clamp(52px,15vw,110px)}.kn .kn-t p{margin-top:14px}
-  .kn-upr,.kn.otkr .kn-upr{left:var(--kn-kraj);right:var(--kn-kraj);bottom:clamp(56px,9%,90px)}.kn-gl,.kn .kn-kejs{flex:1;width:auto}.kn button,.kn .kn-kejs{font-size:18px}
-  .kn-pod{display:block;position:absolute;left:var(--kn-kraj);right:var(--kn-kraj);bottom:calc(clamp(56px,9%,90px) + 84px);color:#150a1e;font-size:18px;line-height:1.35;opacity:0;transition:opacity .35s;pointer-events:none}
-  .kn.otkr .kn-pod{opacity:1;transition-delay:1.4s}.kn.svet .kn-pod{color:#fff}
-  .kn-pod b{display:block;margin:4px 0 8px;font:400 clamp(28px,9vw,60px)/1.05 Dela,sans-serif}
+  .kn-upr,.kn.otkr .kn-upr{left:var(--kn-kraj);right:var(--kn-kraj);bottom:clamp(44px,6.5%,80px)}.kn-gl,.kn .kn-kejs{flex:1;width:auto}.kn button,.kn .kn-kejs{font-size:18px}
+  .kn-pod{display:block;position:absolute;left:var(--kn-kraj);right:var(--kn-kraj);bottom:calc(clamp(44px,6.5%,80px) + 84px);padding:12px 18px 14px;border-radius:22px;background:rgba(20,12,86,.82);color:#fff;font-size:17px;line-height:1.3;opacity:0;transition:opacity .35s;pointer-events:none}
+  .kn.otkr .kn-pod{opacity:1;transition-delay:1.4s}
+  .kn-pod b{display:block;margin:2px 0 5px;font:400 clamp(28px,9vw,60px)/1.05 Dela,sans-serif}
   .kn.bez .kn-holst{left:0;top:36%}
+}
+/* невысокий телефон: заголовок в строку, книга чуть меньше (зум в kniga.js с того же порога 800) */
+@container kn (max-aspect-ratio:1/1) and (max-height:799px){
+  .kn .kn-t h2{font-size:clamp(34px,10.4vw,60px)}.kn .kn-t p{margin-top:10px;font-size:17px;line-height:1.35}
+  .kn-pod{font-size:17px;line-height:1.3}
 }
