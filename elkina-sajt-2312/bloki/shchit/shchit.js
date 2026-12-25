@@ -65,7 +65,7 @@ const podpisi = n => {
   knopki.forEach(k => k.setAttribute('aria-pressed', String(+k.dataset.shcN === n)));
 };
 // поворот закончен: новая сторона становится передней, на две скрытые клеим соседей
-const vstal = () => { osn += napr; tek = cel; g = 0; anim = null; sosedi(); dalshe(); };
+const vstal = () => { osn += napr; tek = cel; delete blok.dataset.shcZastavka; g = 0; anim = null; sosedi(); dalshe(); };
 const dalshe = () => { if (ozhid) { const o = ozhid; ozhid = null; poehali(o.n, o.ot, o.st); } };
 // что будет на щите, когда всё остановится
 const itog = () => ozhid ? ozhid.n : anim && anim.b ? cel : tek;
@@ -167,7 +167,7 @@ const nachat = async () => {
   await zagruzit();
   // щит приезжает с работой на планках и один раз переворачивается на фото
   if (stoit !== null) { cel = tek = krug(+(q.get('shc-n') || 0)); podpisi(tek); }
-  else if (!tiho.matches && tek === 0) tek = N - 1;
+  else if (!tiho.matches && tek === 0) { tek = N - 1; blok.dataset.shcZastavka = ''; } // пока щит не повернулся на фото, кнопки «Обо мне» нет
   gotov = true; postroit(); shit.classList.add('shc-gotov');
   if (stoit !== null) { ot = Math.round(pl.length * .3); nastroit(tek + 1, -1); g = stoit; risuy(); blok.dataset.shcGotov = ''; return; }
   povorotNaFoto();

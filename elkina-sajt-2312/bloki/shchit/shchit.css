@@ -1,5 +1,5 @@
 /* Блок «Обо мне»: рекламный щит из поворотных планок. Всё под приставкой shc. Шрифт и фон страницы: ekran/fon.css */
-.shc{--shc-kraj:clamp(20px,5vw,72px);position:relative;color:#fff;overflow-x:clip;padding:clamp(72px,8vw,120px) var(--shc-kraj) clamp(12px,1.4vw,20px)}
+.shc{--shc-kraj:clamp(20px,5vw,72px);position:relative;color:#fff;overflow-x:clip;padding:clamp(72px,8vw,120px) var(--shc-kraj) clamp(72px,8vw,120px)}
 .shc *,.shc *::before,.shc *::after{box-sizing:border-box}
 .shc h2,.shc p{margin:0}
 .shc :focus-visible{outline:3px solid #fff;outline-offset:4px}
@@ -51,7 +51,7 @@
 @media(max-width:760px){.shc h2{font-size:clamp(44px,13.6vw,64px)}}
 /* кнопка «Обо мне» только на кадре с Марией: на других гранях она закрывала текст макетов */
 .shc-obo{transition:transform .2s,background-color .2s,opacity .3s,visibility 0s}
-.shc-nutro:has(.shc-kn[aria-pressed=true]) .shc-obo{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.shc-nutro:has(.shc-kn[aria-pressed=true]) .shc-obo,.shc[data-shc-zastavka] .shc-obo{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
 /* на телефоне на самом кадре нет надписи про опыт: ставим её строкой над щитом, только на кадре с Марией */
 .shc p.shc-let{display:none}
 @media(max-width:760px){
