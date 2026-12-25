@@ -49,3 +49,6 @@
 }
 @media (prefers-reduced-motion:reduce){.shc *{transition:none!important}}
 @media(max-width:760px){.shc h2{font-size:clamp(44px,13.6vw,64px)}}
+/* кнопка «Обо мне» только на кадре с Марией: на других гранях она закрывала текст макетов */
+.shc-obo{transition:transform .2s,background-color .2s,opacity .3s,visibility 0s}
+.shc-nutro:has(.shc-kn[aria-pressed=true]) .shc-obo{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
