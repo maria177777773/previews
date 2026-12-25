@@ -14,9 +14,9 @@
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="karty/bereg-2048.webp" as="fetch" crossorigin>
 <link rel="preload" href="karty/relef-2048.webp" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?1798220518">
+<link rel="stylesheet" href="style.css?1798222259">
 </head>
-<body class="vhod zast" data-v="1798220518">
+<body class="vhod zast" data-v="1798222259">
 <div class="fon" aria-hidden="true"></div>
 <div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, клавиши плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
   <canvas id="zemlya" aria-hidden="true"></canvas>
@@ -37,12 +37,12 @@
     <button type="button" id="bO"><span>О проекте</span></button>
   </nav>
 </header>
-<nav id="vyb" aria-label="Вариант планеты"></nav><style>#vyb{position:fixed;z-index:8;left:50%;bottom:22px;translate:-50%;display:flex;gap:6px;padding:6px;border-radius:99px;background:#0a0c18cc}#vyb a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 18px Geologica,sans-serif;text-decoration:none}#vyb a[aria-current]{background:#fff;color:#0a0c18}@media(max-width:759px){#vyb{bottom:auto;top:74px}}.okno #vyb,.vost #vyb,.vputi #vyb,.vgorode #vyb{display:none}</style><script>{const q=new URLSearchParams(location.search),p=q.get('p')||'5';document.body.dataset.p=p;vyb.innerHTML=[2,5,6].map((n,i)=>{q.set('p',n);return`<a href="?${q}"${n==p?' aria-current="page"':''} aria-label="Вариант ${i+1}">${i+1}</a>`}).join('')}</script>
+<nav id="vyb" hidden></nav><script>{const q=new URLSearchParams(location.search),p=q.get('p')||'5';document.body.dataset.p=p;vyb.innerHTML=[2,5,6].map((n,i)=>{q.set('p',n);return`<a href="?${q}"${n==p?' aria-current="page"':''} aria-label="Вариант ${i+1}">${i+1}</a>`}).join('')}</script>
 <main id="gr" data-st="zhdu">
   <div class="txt">
     <div id="priv" class="netu"><h2 id="privT"></h2><p id="privP"></p><p id="privN"></p></div>
     <div id="efir"><div id="kto"><img id="fl" alt="" width="72" height="54"><h2 id="str" aria-live="polite"></h2></div>
-    <div id="stanR"><p id="stan" aria-live="polite"></p><button type="button" class="srd" id="srdS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div><p id="gde"></p></div>
+    <div id="stanR"><p id="stan" aria-live="polite"></p><button type="button" class="srd" id="srdS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div><p id="gde"></p><p id="pesn" class="pes" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span></span></p></div>
   </div>
   <div class="upr"><button type="button" id="dal" class="kn">Маршруты</button>
   <button type="button" id="play" class="kn"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Слушать</span></button></div>
@@ -55,7 +55,7 @@
   <p id="gorKr" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M8 7 3 12l5 5M40 7l5 5-5 5M3 12c6 5 36 5 42 0"/></svg>Вид можно вращать</p>
   <div class="vnutri">
     <div class="gorL"><h2 id="gorN"></h2><p id="gorP"></p><p id="gorV"></p></div>
-    <div id="gorR" data-st="stop"><button type="button" id="gorB"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><div aria-live="polite"><p id="gorI"></p><h3 id="gorT"></h3></div><button type="button" class="srd" id="srdG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div>
+    <div id="gorR" data-st="stop"><button type="button" id="gorB"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><div aria-live="polite"><p id="gorI"></p><h3 id="gorT"></h3><p id="gorPe" class="pes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span></span></p></div><button type="button" class="srd" id="srdG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div>
     <canvas id="gorW" aria-hidden="true"></canvas>
     <p id="gorD">Доступные радиостанции</p>
     <div id="gorS" role="group" aria-labelledby="gorD"></div>
@@ -118,6 +118,6 @@
   <p class="ist"><a href="licenzii.html" target="_blank" rel="noopener">Источники</a></p></div>
 </div></div>
 <noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#0a0c18;color:#fff;z-index:99">Чтобы крутить планету и слушать радио, включите JavaScript.</p></noscript>
-<script src="app.js?1798220518" defer></script>
+<script src="app.js?1798222259" defer></script>
 </body>
 </html>
