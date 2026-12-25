@@ -14,9 +14,9 @@
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="karty/bereg-2048.webp" as="fetch" crossorigin>
 <link rel="preload" href="karty/relef-2048.webp" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?1798222259">
+<link rel="stylesheet" href="style.css?1798226376">
 </head>
-<body class="vhod zast" data-v="1798222259">
+<body class="vhod zast" data-v="1798226376">
 <div class="fon" aria-hidden="true"></div>
 <div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, клавиши плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
   <canvas id="zemlya" aria-hidden="true"></canvas>
@@ -51,7 +51,6 @@
 <div id="gorod" role="dialog" aria-modal="true" aria-labelledby="gorN" tabindex="-1" hidden>
   <div class="vid"><canvas id="pan" role="img" aria-label="Панорама города"></canvas></div>
   <button type="button" class="zak" id="gorX" aria-label="Вернуться к планете"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-  <button type="button" id="gorF" class="srd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button>
   <p id="gorKr" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M8 7 3 12l5 5M40 7l5 5-5 5M3 12c6 5 36 5 42 0"/></svg>Вид можно вращать</p>
   <div class="vnutri">
     <div class="gorL"><h2 id="gorN"></h2><p id="gorP"></p><p id="gorV"></p></div>
@@ -70,7 +69,7 @@
 
 <section id="marP" aria-label="Маршрут" hidden>
   <button type="button" id="mNaz" class="kn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg><span><i>Назад</i><b></b></span></button>
-  <div class="mS"><div class="mV"><button type="button" id="mT"><i id="mN"></i><b id="mG" aria-live="polite"></b></button><button type="button" id="modX">Выйти</button></div><div id="mD" role="group" aria-label="Города маршрута"></div></div>
+  <div class="mS"><div class="mV"><button type="button" id="mT"><i id="mN"></i><b id="mG" aria-live="polite"></b></button><button type="button" id="modX" aria-label="Выйти из маршрута"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="mD" role="group" aria-label="Города маршрута"></div></div>
   <button type="button" id="mVp" class="kn"><span><i>Дальше</i><b></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></button>
 </section>
 
@@ -80,6 +79,7 @@
   <div class="verh"><input id="pole" type="search" aria-label="Страна, город, язык или станция" placeholder="Страна, город, язык" autocomplete="off" spellcheck="false"><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
   <div id="mesta"><button type="button" data-m="utro" aria-pressed="false">Где сейчас утро</button><button type="button" data-m="noch" aria-pressed="false">Где полночь</button><button type="button" data-m="put">Маршруты</button></div>
   <div id="rez" aria-live="polite"></div>
+  <p class="ist"><a href="licenzii.html" target="_blank" rel="noopener">Источники</a></p>
 </div></div>
 
 <div id="izb" class="okno" role="dialog" aria-modal="true" aria-labelledby="izbT" hidden><div class="list">
@@ -103,21 +103,10 @@
   <h2 id="oT">Привет! Меня зовут Мария, я&nbsp;автор Planet&nbsp;FM.</h2>
   <p>Сейчас, когда путешествия затруднены, мне захотелось возродить дух открытий&nbsp;— так появился проект Planet&nbsp;FM. Если нельзя просто взять и&nbsp;отправиться в&nbsp;любую точку мира, всё равно можно почувствовать её настроение: услышать местную музыку, незнакомый диалект, звуки улиц и&nbsp;шум моря. Ведь именно это мы и&nbsp;ценим в&nbsp;поездках&nbsp;— атмосферу и&nbsp;дух приключений!</p>
   <blockquote>Марк Твен говорил: «Только о&nbsp;двух вещах мы будем жалеть на&nbsp;смертном одре&nbsp;— что мало любили и&nbsp;мало путешествовали».</blockquote>
-  <div class="oK"><button type="button" class="kn" data-op="blaj">Кругосветка</button><button type="button" class="kn vt" data-op="svoi">Свой маршрут</button></div>
   <p class="avt">Мария Варламова<a href="https://maria-works.ru/" target="_blank" rel="noopener">Мой сайт: maria-works.ru</a></p>
-  <section class="opis">
-    <h3>Planet&nbsp;FM&nbsp;— все радиостанции Земли в&nbsp;одном приложении.</h3>
-    <p>Крути глобус и&nbsp;отправляйся в&nbsp;музыкальное путешествие. Послушай, как звучат все уголки планеты.</p>
-    <p>Какое у&nbsp;тебя сегодня настроение? Начать утро под уличные ритмы Нью-Йорка, днём погрузиться в&nbsp;романтичные мелодии Парижа, а&nbsp;вечером перенестись на&nbsp;далёкий остров Бора-Бора и&nbsp;услышать, чем прямо сейчас дышит океанский берег.</p>
-    <p>Почувствуй атмосферу самых разных и&nbsp;экзотических мест Земли. Выбирай направление на&nbsp;глобусе и&nbsp;послушай, как звучит мир прямо сейчас!</p>
-    <h4>Что ждет внутри:</h4>
-    <ul><li>Весь мир на&nbsp;одном глобусе&nbsp;— вращай планету, приближай континенты, смотри фотографии городов и&nbsp;островов и&nbsp;находи радиостанции в&nbsp;самых отдаленных точках.</li>
-    <li>Музыкальное путешествие&nbsp;— отправляйся в&nbsp;кругосветку, перемещайся между странами в&nbsp;одно касание и&nbsp;открывай локальную культуру через живой эфир.</li>
-    <li>Радиостанции всего мира&nbsp;— музыка всех жанров, новости, подкасты и&nbsp;разговорные шоу со&nbsp;всего света.</li></ul>
-  </section>
-  <p class="ist"><a href="licenzii.html" target="_blank" rel="noopener">Источники</a></p></div>
+  </div>
 </div></div>
 <noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#0a0c18;color:#fff;z-index:99">Чтобы крутить планету и слушать радио, включите JavaScript.</p></noscript>
-<script src="app.js?1798222259" defer></script>
+<script src="app.js?1798226376" defer></script>
 </body>
 </html>

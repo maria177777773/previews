@@ -212,3 +212,10 @@ nav{display:flex;gap:36px}nav button{pointer-events:auto;display:flex;align-item
 @media(max-width:760px){.pes{font-size:18px;gap:8px}.pes svg{width:20px;height:20px}#pesn{margin-top:4px;min-height:24px}#gorPe{font-size:16px}}
 
 #gorKr,#vyb{display:none!important}
+
+/* 25.12, вечер 3 */
+#marP #modX{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#ffffff1f;text-decoration:none}#modX svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}#marP #modX:hover{background:#ffffff42}
+.vost #marP #modX,.vgorode #marP #modX{display:none}
+#poisk .ist{flex:none;font-size:17px;padding:10px 0 4px}#poisk .ist a{color:var(--tih)}
+.tekst .avt,.tekst p.avt:last-child{font-size:22px;margin:0 0 auto}
+@media(max-width:759px){#marP #modX{top:-4px}#marP #mT i{padding-right:56px}.oList img{height:42vh;height:42svh;object-position:50% 3%}.oList .tekst{padding-top:0}.oList .tekst::before{margin-top:0;height:28px;background:none}.tekst .avt,.tekst p.avt:last-child{font-size:20px}}
