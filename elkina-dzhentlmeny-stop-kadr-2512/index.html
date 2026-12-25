@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Джентльмены, сериал Гая Ричи</title>
+<meta name="description" content="Герои сериала «Джентльмены»: Эдди, Сьюзи, Бобби и Стэнли.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#df3015">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23df3015'/%3E%3Cpath d='M8 7h16v5H18v13h-5V12H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/para.webp">
+<link rel="preload" as="font" type="font/woff2" href="f/SofiaSansExtraCondensed-cyrillic.woff2" crossorigin>
+<style>
+@font-face{font-family:Onest;src:url(f/Onest-cyrillic.woff2);font-weight:100 900;unicode-range:U+0400-04FF}
+@font-face{font-family:Onest;src:url(f/Onest-latin.woff2);font-weight:100 900;unicode-range:U+0000-03FF,U+2000-22FF}
+@font-face{font-family:Sofia;src:url(f/SofiaSansExtraCondensed-cyrillic.woff2);font-weight:1 1000}
+*{box-sizing:border-box;margin:0}
+html{scroll-snap-type:y mandatory;scrollbar-width:none;background:var(--fon,#df3015)}
+html::-webkit-scrollbar{display:none}
+body{font:500 clamp(20px,1.75vw,30px)/1.3 Onest,sans-serif;color:var(--ink,#fff)}
+a{color:inherit}
+section{height:100vh;height:100svh;scroll-snap-align:start;scroll-snap-stop:always}
+/* Сцена закреплена, прокрутка только переключает план */
+.s{position:fixed;inset:0;overflow:hidden;background:var(--c);color:var(--t);visibility:hidden}
+.on .s{visibility:visible}
+.s{--u:1px;--hf:88;--fw:calc(var(--hf)*1vh*var(--r));--p:48px}
+.f{position:absolute;bottom:0;height:calc(var(--hf)*1vh);width:var(--fw);right:var(--dx,3vw)}
+.f img{display:block;width:100%;height:100%}
+.lev .f{right:auto;left:var(--dx,1vw)}
+.x{position:absolute;left:var(--p);right:calc(var(--fw) + var(--dx,3vw) - var(--zah,0px));top:17vh}
+.lev .x{left:calc(var(--fw) + var(--dx,1vw) + 24px);right:var(--p)}
+.n{font:900 200px/.74 Sofia,sans-serif;text-transform:uppercase;white-space:nowrap;height:var(--nh,40vh);width:max-content}
+.n span{display:inline-block;padding:.12em 0;margin:-.12em 0;background:var(--tkan);background-size:var(--tks,auto);-webkit-background-clip:text;background-clip:text;color:transparent;transform-origin:0 100%}
+.x p{max-width:21em;margin-top:5.2vh;text-wrap:pretty}
+.x .akt{font-weight:800;margin-top:5.2vh}.x .akt+p{margin-top:.35em}
+.b{display:inline-block;margin-top:4vh;padding:.85em 1.5em;background:var(--t);color:var(--c);font-weight:800;text-decoration:none;font-size:clamp(18px,1.4vw,24px)}
+.b:hover{background:var(--bh,#1d0508);color:var(--bt,#fff)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+/* Ткань: клетка из цветов костюма */
+.t0{--c:#df3015;--t:#fff;--r:.7292;--dx:-26px;--zah:46px;--nh:43vh;
+ --tkan:repeating-linear-gradient(0deg,#df30152e 0 calc(3*var(--u)),#0000 calc(3*var(--u)) calc(44*var(--u))),repeating-linear-gradient(90deg,#df30152e 0 calc(3*var(--u)),#0000 calc(3*var(--u)) calc(44*var(--u))),#fff}
+.t1{--c:#1cc6ce;--t:#4d0717;--r:.8306;--zah:0px;
+ --tkan:repeating-linear-gradient(90deg,#c9a46b 0 calc(3*var(--u)),#0000 calc(3*var(--u)) calc(13*var(--u)),#e7cf9f66 calc(13*var(--u)) calc(15*var(--u)),#0000 calc(15*var(--u)) calc(64*var(--u))),repeating-linear-gradient(0deg,#c9a46b 0 calc(3*var(--u)),#0000 calc(3*var(--u)) calc(13*var(--u)),#e7cf9f66 calc(13*var(--u)) calc(15*var(--u)),#0000 calc(15*var(--u)) calc(64*var(--u))),#6b0b22}
+.t2{--c:#ff8db6;--t:#43060f;--r:.8071;--zah:36px;
+ --tkan:repeating-linear-gradient(90deg,#d3224f99 0 calc(20*var(--u)),#0000 calc(20*var(--u)) calc(72*var(--u))),repeating-linear-gradient(0deg,#d3224f99 0 calc(20*var(--u)),#0000 calc(20*var(--u)) calc(72*var(--u))),repeating-linear-gradient(90deg,#0000 0 calc(45*var(--u)),#ffc7d9 calc(45*var(--u)) calc(47*var(--u)),#0000 calc(47*var(--u)) calc(72*var(--u))),repeating-linear-gradient(0deg,#0000 0 calc(45*var(--u)),#ffc7d9 calc(45*var(--u)) calc(47*var(--u)),#0000 calc(47*var(--u)) calc(72*var(--u))),#520a18}
+.t3{--c:#ffd021;--t:#3a1506;--r:.9333;--dx:0px;--zah:30px;
+ --tkan:repeating-linear-gradient(90deg,#2c0f0499 0 calc(26*var(--u)),#0000 calc(26*var(--u)) calc(58*var(--u))),repeating-linear-gradient(0deg,#2c0f0499 0 calc(26*var(--u)),#0000 calc(26*var(--u)) calc(58*var(--u))),repeating-linear-gradient(90deg,#0000 0 calc(41*var(--u)),#ffd021 calc(41*var(--u)) calc(43*var(--u)),#0000 calc(43*var(--u)) calc(58*var(--u))),repeating-linear-gradient(0deg,#0000 0 calc(41*var(--u)),#ffd021 calc(41*var(--u)) calc(43*var(--u)),#0000 calc(43*var(--u)) calc(58*var(--u))),#8a3c17}
+.t4{--c:#2b5cff;--t:#fff;--r:1.0102;--hf:86;
+ --tkan:repeating-linear-gradient(90deg,#7d8290 0 calc(2*var(--u)),#0000 calc(2*var(--u)) calc(9*var(--u)),#7d8290 calc(9*var(--u)) calc(11*var(--u)),#0000 calc(11*var(--u)) calc(58*var(--u))),repeating-linear-gradient(0deg,#7d8290 0 calc(2*var(--u)),#0000 calc(2*var(--u)) calc(9*var(--u)),#7d8290 calc(9*var(--u)) calc(11*var(--u)),#0000 calc(11*var(--u)) calc(58*var(--u))),#fff}
+.t5{--c:#ffae30;--t:#092f33;--bh:#fff;--bt:#092f33;--nh:20vh;
+ --tkan:repeating-linear-gradient(90deg,#04191f 0 calc(18*var(--u)),#0000 calc(18*var(--u)) calc(56*var(--u))),repeating-linear-gradient(0deg,#04191f99 0 calc(18*var(--u)),#0000 calc(18*var(--u)) calc(56*var(--u))),repeating-linear-gradient(90deg,#0000 0 calc(36*var(--u)),#3fd0bd calc(36*var(--u)) calc(38*var(--u)),#0000 calc(38*var(--u)) calc(56*var(--u))),repeating-linear-gradient(0deg,#0000 0 calc(36*var(--u)),#3fd0bd calc(36*var(--u)) calc(38*var(--u)),#0000 calc(38*var(--u)) calc(56*var(--u))),#0b6060}
+/* Первый экран: название во всю ширину, как на афише, ниже лиц */
+@media(min-width:761px) and (min-aspect-ratio:1/1){
+ .t0 .x{left:var(--p);right:var(--p);top:auto;bottom:5vh;z-index:2;display:flex;flex-direction:column-reverse}
+ .t0 .n{--nh:26vh}.t0 .pl{margin-bottom:6vh;max-width:min(52vw,760px)}.t0 .pl p{margin:0}
+}
+/* Финал: группа и дом из одного кадра, на своих местах */
+.k{position:absolute;right:0;bottom:0;height:max(100vh,56.25vw);aspect-ratio:16/9}
+.k img{position:absolute;inset:0;width:100%;height:100%}
+.t5 .x{right:auto;width:min(33vw,560px);top:15vh}
+.t5 .x p{margin-top:3vh}.t5 .b{margin-top:3vh}
+/* Меню */
+nav{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;gap:6px;padding:14px 34px;font-size:19px;font-weight:700;color:var(--ink,#fff)}
+nav a{text-decoration:none;padding:9px 14px;min-height:44px;border-bottom:4px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:currentColor}
+nav a:first-child{margin-right:auto}
+/* Склейка: ткань на миг, рывок, стоп */
+.w{position:absolute;inset:0;background:var(--tkan);visibility:hidden;pointer-events:none}
+.r{height:100%;transform:translate(var(--mx,0),0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.bobbi{all:unset;position:absolute;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ .on .w{animation:tk .2s steps(1) both}
+ .on .f{animation:ryv .5s cubic-bezier(.05,.85,.1,1) .16s both,plyv 9s linear .66s both}
+ .lev{--z:-1}
+ .on .n{animation:imya .42s cubic-bezier(.05,.9,.1,1) .24s both}
+ .on .x p,.on .x .b{animation:poyav .01s linear .66s both}
+ .on .gr{animation:ryv .5s cubic-bezier(.05,.85,.1,1) .16s both}
+}
+@keyframes tk{0%{visibility:visible}100%{visibility:hidden}}
+@keyframes ryv{from{transform:translateX(calc(var(--z,1)*46vw))}to{transform:none}}
+@keyframes plyv{from{translate:0 0}to{translate:calc(var(--z,1)*-10px) 0}}
+@keyframes imya{from{transform:translateX(calc(var(--z,1)*-60vw))}to{transform:none}}
+@keyframes poyav{from{opacity:0}to{opacity:1}}
+/* Бобби толкает своё имя */
+.t3 .n span{transition:transform .32s cubic-bezier(.3,1,.4,1) calc(var(--i)*55ms)}
+.t3 .f .r{transition:transform .26s cubic-bezier(.3,1,.4,1)}
+.t3.zhiv .f .r{transform:translate(calc(-1*var(--vyp,8vw)),0)}
+.t3.zhiv .n span{transform:translateX(calc(var(--sd)*-1)) rotate(calc(-17deg + var(--i)*2.4deg))}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .s{--p:20px;--hf:84;--u:.5px}
+ .f,.lev .f{left:50%;right:auto;margin-left:calc(var(--fw)*var(--cx,-.5))}
+ .x,.lev .x{left:20px;right:20px;top:66px;bottom:0;display:flex;flex-direction:column}
+ .n{--nh:10.6vh;flex:none}
+ .x{z-index:2;pointer-events:none}.x a{pointer-events:auto}
+ .x p,.x .akt,.x .b{margin:0}
+ .x .pl{position:absolute;left:-20px;right:-20px;bottom:0;padding:16px 20px calc(20px + env(safe-area-inset-bottom));background:var(--c)}
+ .b{display:block;text-align:center;margin-top:14px!important}
+ body{font-size:18px}
+ nav{padding:8px 8px;gap:0;justify-content:space-between;font-size:16px}
+ nav a{padding:9px 7px}nav a:first-child{display:none}
+ .t0{--hf:76;--cx:-.447}.t0 .n{--nh:16vh}
+ .t0 .f{bottom:0}
+ .t1{--hf:86;--cx:-.53}.t2{--cx:-.4}.t3{--hf:83;--cx:-.3}.t4{--hf:83;--cx:-.5}
+ .t3.zhiv .f .r{transform:translate(0,-5vh)}
+ .t5 .x{width:auto;right:20px;top:66px}.t5 .x p{margin:0}
+ .k{--kh:max(60vh,88vw);height:var(--kh);right:auto;left:50%;margin-left:calc(var(--kh)*16/9*-.675);bottom:150px}
+ .k .dom{-webkit-mask:linear-gradient(#0000,#000 30%);mask:linear-gradient(#0000,#000 30%)}
+}
+/* Планшет стоя: пара у правого края, срез рукава уходит за экран */
+@media(min-width:600px) and (max-aspect-ratio:1/1){.t0 .f{left:auto;right:-26px;margin:0}.t0{--hf:78}}
+/* Очень широкий или низкий экран: группа целиком, дом растворяется в цвете */
+@media(min-aspect-ratio:19/10){.k{height:91vh}.k .dom{-webkit-mask:linear-gradient(90deg,#0000,#000 35%),linear-gradient(#0000,#000 30%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 35%),linear-gradient(#0000,#000 30%);mask-composite:intersect}}
+</style>
+</head>
+<body>
+<nav aria-label="Герои"><a href="#nachalo">Джентльмены</a><a href="#eddi">Эдди</a><a href="#syuzi">Сьюзи</a><a href="#bobbi">Бобби</a><a href="#stenli">Стэнли</a><a href="#final">Поместье</a></nav>
+<main>
+<section id="nachalo" class="on"><div class="s t0">
+ <div class="x"><h1 class="n">Джентльмены</h1><div class="pl"><p>Сериал Гая Ричи. Герцог получает в наследство поместье, а вместе с ним подпольный бизнес мафии.</p><a class="b" href="https://www.netflix.com/title/81437051" target="_blank" rel="noopener">Смотреть на Netflix</a></div></div>
+ <div class="f"><div class="r"><img data-vert-ok src="img/para.webp" width="972" height="1333" alt="Сьюзи Гласс и Эдди Хорниман"></div></div><div class="w"></div></div></section>
+<section id="eddi"><div class="s t1 lev">
+ <div class="x"><h2 class="n">Эдди</h2><div class="pl"><p class="akt">Тео Джеймс</p><p>Второй сын герцога. Наследства не ждал, а получил титул, поместье и криминал в придачу.</p></div></div>
+ <div class="f"><div class="r"><img data-vert-ok src="img/eddi.webp" width="1030" height="1240" alt="Эдди в твидовом пиджаке и бордовом жилете"></div></div><div class="w"></div></div></section>
+<section id="syuzi"><div class="s t2">
+ <div class="x"><h2 class="n">Сьюзи</h2><div class="pl"><p class="akt">Кая Скоделарио</p><p>Дочь Бобби. Управляет криминальным бизнесом, пока отец в тюрьме.</p></div></div>
+ <div class="f"><div class="r"><img data-vert-ok src="img/syuzi.webp" width="1000" height="1239" alt="Сьюзи в бархатном жакете с телефоном в руке"></div></div><div class="w"></div></div></section>
+<section id="bobbi"><div class="s t3">
+ <div class="x"><h2 class="n">Бобби</h2><div class="pl"><p class="akt">Рэй Уинстон</p><p>Отец Сьюзи. Сидит в тюрьме, но за бизнесом следит сам.</p></div></div>
+ <div class="f" role="button" tabindex="0" aria-label="Бобби показывает пальцем"><div class="r"><img data-vert-ok src="img/bobbi.webp" width="1050" height="1125" alt=""></div></div><div class="w"></div></div></section>
+<section id="stenli"><div class="s t4 lev">
+ <div class="x"><h2 class="n">Стэнли</h2><div class="pl"><p class="akt">Джанкарло Эспозито</p><p>Очень богатый американец. Обожает британскую аристократию и присматривается к бизнесу Бобби.</p></div></div>
+ <div class="f"><div class="r"><img src="img/stenli.webp" width="990" height="980" alt="Стэнли в сером костюме с бокалом вина"></div></div><div class="w"></div></div></section>
+<section id="final"><div class="s t5">
+ <div class="k"><img class="dom" src="img/dom.webp" width="2000" height="1125" alt=""><img class="gr" src="img/gruppa.webp" width="2400" height="1350" alt="Сьюзи, Эдди, Бобби и тигр перед поместьем"></div>
+ <div class="x"><h2 class="n">Поместье</h2><div class="pl"><p>Герцог, семья Гласс и тигр. Два сезона уже на Netflix.</p><a class="b" href="https://www.netflix.com/title/81437051" target="_blank" rel="noopener">Смотреть на Netflix</a></div></div><div class="w"></div></div></section>
+</main>
+<script>
+const $$=s=>[...document.querySelectorAll(s)],S=$$('section'),A=$$('nav a'),R=document.documentElement,tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$$('.n').forEach(n=>{const w=n.textContent;n.setAttribute('aria-label',w);n.innerHTML=[...w].map((c,i)=>`<span aria-hidden="true" style="--i:${w.length-1-i};--sd:${(i+1)*.05}em">${c}</span>`).join('')});
+// Имя занимает всю свою полосу: по ширине, но не выше заданной высоты
+function imena(){$$('.n').forEach(n=>{const f=parseFloat(getComputedStyle(n).height)/.72;n.style.fontSize=f+'px';
+ const w=n.offsetWidth,W=n.parentElement.clientWidth;if(w>W)n.style.fontSize=f*W/w+'px'})}
+let k=0,tb;const bob=document.querySelector('.t3'),bf=bob.querySelector('.f'),zh=v=>{clearTimeout(tb);bob.classList.toggle('zhiv',v)};
+function plan(i){if(i===k)return;S[k].classList.remove('on');k=i;S[i].classList.add('on');otm();zh(false);
+ if(S[i].id==='bobbi'&&!tiho)tb=setTimeout(()=>{zh(true);tb=setTimeout(()=>zh(false),900)},1000)}
+function otm(){A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const c=getComputedStyle(S[k].firstElementChild);R.style.setProperty('--fon',c.backgroundColor);R.style.setProperty('--ink',c.color);
+ document.querySelector('meta[name=theme-color]').content=c.backgroundColor}
+const gde=()=>plan(Math.max(0,Math.min(S.length-1,Math.round(scrollY/S[0].offsetHeight))));
+addEventListener('scroll',gde,{passive:true});addEventListener('resize',()=>{imena();gde()});
+// Невидимая сцена не должна ловить фокус: она visibility:hidden, а меню доступно всегда
+bf.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')zh(true)});bf.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')zh(false)});
+const raz=()=>{zh(true);tb=setTimeout(()=>zh(false),1000)};
+bf.addEventListener('click',raz);bf.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();raz()}});
+if(!tiho)addEventListener('pointermove',e=>{if(e.pointerType==='mouse')S[k].style.setProperty('--mx',(.5-e.clientX/innerWidth)*22+'px')},{passive:true});
+document.fonts.load('900 40px Sofia','Ж').finally(()=>{imena();gde();otm()});
+</script>
+</body>
+</html>
