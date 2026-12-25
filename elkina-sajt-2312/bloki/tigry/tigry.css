@@ -20,9 +20,9 @@
 
 /* эмодзи игры крупным пикселем, листы по 8 в ряд */
 .tgr-e{display:inline-block;width:var(--r,40px);height:var(--r,40px);font-size:calc(var(--r,40px)*.8);line-height:1;flex:none}
-.tgr-spr{background:url(img/melk.png) calc(var(--r,40px)*var(--x)*-1) calc(var(--r,40px)*var(--y)*-1)/calc(var(--r,40px)*8) auto no-repeat;image-rendering:pixelated}
-.tgr-krup{background-image:url(img/krup.png)}
-.tgr-edas{background-image:url(img/eda.png)}
+.tgr-spr{background:url(img/melk.png?v=n25) calc(var(--r,40px)*var(--x)*-1) calc(var(--r,40px)*var(--y)*-1)/calc(var(--r,40px)*8) auto no-repeat;image-rendering:pixelated}
+.tgr-krup{background-image:url(img/krup.png?v=n25)}
+.tgr-edas{background-image:url(img/eda.png?v=n25)}
 
 /* едущие обои */
 .tgr-oboi{position:absolute;z-index:-1;inset:-192px 0 0 -192px;opacity:.13;image-rendering:pixelated;background:url(img/oboi.png) 0 0/192px 192px;animation:tgr-edut 14s linear infinite;pointer-events:none}

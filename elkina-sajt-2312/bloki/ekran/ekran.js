@@ -71,7 +71,7 @@ che.n.append(z1,z2,lico);
 // фон, круг, блик на лице
 const CVET=[['#d4ff3a','#ff2e88'],['#ffe600','#ff3b1f'],['#38e1ff','#ffe600'],['#ffffff','#ff2a1a']];
 // «Человеки»
-const chel=stvorka('chel'),l1=img('l1.webp',540,539,'l1'),l2=img('l2.webp',540,419,'l2'),l3=img('l3.webp',540,468,'l3'),slovo=sloj('slovo',znak('chel','0 0 6217 607')),podpis=el('div','podp','Персонал на ивенты'),podp=sloj('podp-sloj',podpis);
+const chel=stvorka('chel'),l1=img('l1.webp',540,539,'l1'),l2=img('l2.webp',540,419,'l2'),l3=img('l3.webp',540,468,'l3'),slovo=sloj('slovo',znak('chel','0 0 6217 607')),podpis=el('div','podp','BTL-персонал на ивенты'),podp=sloj('podp-sloj',podpis);
 chel.n.append(slovo,l1,l3,l2,podp);
 // HR-панель
 const hr=stvorka('hr'),cv=document.createElement('canvas'),c2=document.createElement('canvas');hr.f.append(cv,c2);

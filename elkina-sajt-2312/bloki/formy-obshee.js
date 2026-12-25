@@ -8,7 +8,7 @@ const zhdu=ms=>new Promise(r=>setTimeout(r,ms));
    zayavka = {forma:'dialog'|'papka', nuzhno:['сайт',…], primery:['Клуб Че',…], imya:'Анна', svyaz:{vid:'tg'|'max'|'tel', znachenie:'@nik' или '+7 (916) …'}}
    vid 'max': ответить в Max на этот номер; 'tel': позвонить.
    Приём: https://maria-works.ru/zayavka (Hetzner, служба maria-zayavki, исходник ~/projects/maria-works/zayavki).
-   Когда утвердят адрес: отправить zayavka сюда и вернуть {}. Не дошло: бросить ошибку, форма сама попросит повторить, введённое останется. */
+   Успех: вернуть {}. Не дошло: бросить ошибку, форма сама попросит повторить, введённое останется. */
 async function otpravit(zayavka){
   const st=new AbortController(),t=setTimeout(()=>st.abort(),20000);
   try{const [r]=await Promise.all([fetch('https://maria-works.ru/zayavka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(zayavka),signal:st.signal}),zhdu(700)]);
@@ -95,7 +95,7 @@ function dlya(S,pr){
       get tekst(){return kak()==='tg'?'Telegram, @'+nik():(kak()==='max'?'Max, ':'')+M.tekst;},get dannye(){return{vid:kak(),znachenie:kak()==='tg'?'@'+nik():M.tekst};}};
   }
   function soglasie(h){
-    h.className=kl('sg');h.innerHTML=`<label class="${pr}sogl"><input type="checkbox"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></svg></i><span>Даю согласие на обработку имени и контакта, чтобы получить ответ</span></label><p class="${pr}osh"></p>`;
+    h.className=kl('sg');h.innerHTML=`<label class="${pr}sogl"><input type="checkbox"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m4 10.5 4 4 8-9"/></svg></i><span>Даю согласие на обработку имени и контакта, чтобы получить ответ. <a href="politika/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Политика обработки данных</a></span></label><p class="${pr}osh"></p>`;
     const i=$('input',h),p=$(`.${pr}osh`,h),prov=()=>osh(p,i,i.checked?'':'Без согласия ответить не получится');
     i.addEventListener('change',()=>{if(i.checked)osh(p,i,'');});
     return{prov,pole:()=>i,fokus(){i.focus();},sbros(){i.checked=false;osh(p,i,'');}};

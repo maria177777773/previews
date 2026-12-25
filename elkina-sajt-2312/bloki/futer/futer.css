@@ -8,6 +8,7 @@
 .ft-fraza{margin:0;font-weight:500;font-size:clamp(28px,3.1vw,50px);line-height:1.16;letter-spacing:-.04em;max-width:19em;text-wrap:balance}
 .ft-kn{display:inline-grid;place-items:center;min-height:68px;margin-top:clamp(26px,2.6vw,40px);padding:0 44px;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:clamp(19px,1.5vw,23px);letter-spacing:-.02em;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background-color .2s}
 .ft-kn:hover{transform:scale(1.05);background:#ffe14a}.ft-kn:active{transform:scale(.97)}
+.ft-politika{margin:14px 0 0}.ft-politika a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px;text-underline-offset:.3em}.ft-politika a:hover{color:#ffe14a}
 .ft-razdely{list-style:none;margin:clamp(30px,3.4vw,54px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,max-content);gap:4px clamp(24px,3vw,52px)}
 .ft-razdely a{display:flex;align-items:center;min-height:46px;color:#fff;font-size:clamp(18px,1.4vw,21px);text-decoration:none;text-underline-offset:.3em;text-decoration-thickness:2px}
 .ft-razdely a:hover{color:#ffe14a;text-decoration-line:underline}
