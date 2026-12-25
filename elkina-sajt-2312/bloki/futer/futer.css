@@ -1,32 +1,51 @@
-/* Футер: кот печатает на ноутбуке и сидит на имени. Приставка ft-. Шрифт Geologica и фон даёт ekran/fon.css */
-.ft,.ft *,.ft *::before,.ft *::after{box-sizing:border-box}
-.ft{--ft-k:clamp(20px,5vw,72px);position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 72px);overflow:clip;font-family:Geologica,"Segoe UI",sans-serif;font-size:19px;line-height:1.3;color:#140c56;
-  background:radial-gradient(60% 70% at 85% 10%,#ff9ad0,transparent),radial-gradient(60% 80% at 0 100%,#ffb03a,transparent),#ffd84a}
-.ft p{margin:0;padding:0}
-.ft a{color:inherit;text-decoration:none}
-.ft :focus-visible{outline:3px solid currentColor;outline-offset:4px}
-.ft-verh{display:flex;justify-content:space-between;gap:30px;padding:clamp(28px,3.4vw,52px) var(--ft-k) 0}
-.ft-fraza{max-width:10em;font-weight:500;font-size:clamp(32px,3.6vw,56px);line-height:1.05;letter-spacing:-.04em;text-wrap:balance}
-.ft-verh nav{display:grid;justify-items:start;align-content:start;gap:2px;font-size:21px;font-weight:470}
-.ft-verh nav a{display:flex;align-items:center;min-height:44px}.ft-verh nav a:hover{text-decoration:underline;text-underline-offset:.3em}
-.ft-scena{position:relative;margin-top:auto;padding:0 var(--ft-k)}
-.ft-imya{position:relative;font-weight:600;font-size:11.9vw;line-height:.98;letter-spacing:-.06em;white-space:nowrap}
-.ft-imya span{display:inline-block}
-.ft-kot{position:absolute;z-index:1;left:46%;bottom:calc(100% - 3.3vw);width:clamp(300px,37vw,600px);height:auto;translate:-50% 0}
-.ft-kot[hidden]{display:none}
-.ft-krug{position:absolute;z-index:2;left:70%;top:39%;display:grid;place-items:center;width:clamp(140px,12.5vw,190px);aspect-ratio:1;border-radius:50%;background:#2430e8;font-weight:500;font-size:clamp(21px,1.8vw,27px);letter-spacing:-.03em;animation:ft-dysh 3s ease-in-out infinite;transition:background-color .2s}
-.ft a.ft-krug{color:#fff}
-.ft-krug:hover{background:#140c56}
-@keyframes ft-dysh{50%{transform:scale(1.07) rotate(-5deg)}}
-.ft-niz{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;padding:14px var(--ft-k) calc(14px + env(safe-area-inset-bottom));font-size:16px}
-.ft-niz a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+/* Футер. Приставка ft-. Шрифт Geologica и фон даёт ekran/fon.css */
+.ft{--ft-kraj:clamp(20px,5vw,72px);--ft-c:#4a17e0;position:relative;margin-top:clamp(56px,7vw,110px);color:#fff;overflow-x:clip;font-family:Geologica,"Segoe UI",sans-serif}
+.ft *,.ft *::before,.ft *::after{box-sizing:border-box}
+.ft-kraj{display:block;width:100%;height:clamp(70px,10vw,150px);margin-bottom:-1px;overflow:visible}
+.ft-kraj path{fill:var(--ft-c)}
+.ft-telo{background:var(--ft-c);padding:clamp(20px,2vw,36px) var(--ft-kraj) calc(22px + env(safe-area-inset-bottom))}
+.ft-verh{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:center}
+.ft-fraza{margin:0;font-weight:500;font-size:clamp(28px,3.1vw,50px);line-height:1.16;letter-spacing:-.04em;max-width:19em;text-wrap:balance}
+.ft-kn{display:inline-grid;place-items:center;min-height:68px;margin-top:clamp(26px,2.6vw,40px);padding:0 44px;border-radius:999px;background:#fff;color:#140c56;font-weight:500;font-size:clamp(19px,1.5vw,23px);letter-spacing:-.02em;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+.ft-kn:hover{transform:scale(1.05);background:#ffe14a}.ft-kn:active{transform:scale(.97)}
+.ft-razdely{list-style:none;margin:clamp(30px,3.4vw,54px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,max-content);gap:4px clamp(24px,3vw,52px)}
+.ft-razdely a{display:flex;align-items:center;min-height:46px;color:#fff;font-size:clamp(18px,1.4vw,21px);text-decoration:none;text-underline-offset:.3em;text-decoration-thickness:2px}
+.ft-razdely a:hover{color:#ffe14a;text-decoration-line:underline}
+.ft :focus-visible{outline:3px solid #ffe14a;outline-offset:4px;border-radius:6px}.ft .ft-kn:focus-visible{border-radius:999px}
+.ft-foto{position:relative;aspect-ratio:1}
+.ft-foto i,.ft-foto img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;clip-path:ellipse(48% 48%)}
+.ft-foto i:nth-child(1){background:#ff3d8b;transform:translate(-7%,4%) rotate(-9deg)}
+.ft-foto i:nth-child(2){background:#ffd21a;transform:translate(6%,-3%) rotate(12deg)}
+.ft-imya{margin:clamp(22px,2.4vw,40px) 0 0;font-weight:500;font-size:13.4vw;line-height:1.02;letter-spacing:-.05em;white-space:nowrap;cursor:default;user-select:none}
+.ft-imya>span{display:inline-block}.ft-imya>span+span{margin-left:.2em}
+.ft-imya b{display:inline-block;font-weight:500;text-align:center;letter-spacing:0;white-space:nowrap}
+.ft-niz{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:clamp(4px,.6vw,10px)}
+.ft-rol{margin:0;font-size:clamp(18px,1.4vw,21px)}
+.ft-lic{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:17px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.ft-lic:hover{color:#ffe14a}
+/* портрет в музейной раме: рама висит, качается, наклоняется за курсором; по золоту идёт блик */
+.ft-foto.ft-foto-rama{aspect-ratio:1040/1381;perspective:1100px}
+.ft-foto-rama i{inset:-8% -15%;width:130%;height:116%}
+.ft-rama{position:absolute;inset:0;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 30px 28px #0d034599) drop-shadow(0 5px 5px #0d034580)}
+.ft-foto-rama .ft-rama img{clip-path:none}
+.ft-rama span{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,transparent 38%,#fff 50%,transparent 62%) calc(var(--ft-blik,.5)*100%) 0/320% 100%}
 @media (max-width:760px){
-  .ft-verh{flex-direction:column;gap:16px}
-  .ft-verh nav{grid-template-columns:auto auto;justify-content:start;gap:0 26px;font-size:18px}.ft-verh nav a{white-space:nowrap}
-  .ft-krug{left:auto;right:20px;top:auto;bottom:calc(46vw + 72px + 40vw);width:124px;font-size:20px}
-  .ft-scena{padding-top:78vw}
-  .ft-imya{font-size:22.6vw;line-height:.88}.ft-imya span{display:block;width:max-content}
-  .ft-kot{left:44%;bottom:calc(100% - 78vw - 4.6vw);width:92vw}
-  .ft-niz{font-size:15px}
+  .ft-verh{grid-template-columns:1fr;gap:34px}
+  .ft-foto{order:-1;width:min(78vw,380px);margin:0 auto}
+  .ft-foto.ft-foto-rama{width:min(74vw,360px);margin:14px auto 12px}
+  .ft-kn{width:100%}
+  .ft-razdely{justify-content:space-between;gap:2px 16px}.ft-razdely a{min-height:50px;font-size:19px}
+  .ft-imya{font-size:23vw;line-height:.98;margin-top:30px}.ft-imya>span{display:block;width:max-content}.ft-imya>span+span{margin-left:0}
 }
-@media (prefers-reduced-motion:reduce){.ft *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.ft *{transition:none!important}}
+
+.ft-nb{white-space:nowrap}
+
+/* кот печатает на ноутбуке в розовом круге. Все размеры в долях круга */
+.ft-m{position:relative;width:100%;aspect-ratio:1/.86}
+.ft-m-krug{position:absolute;left:8%;top:0;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 34%,#ff7ab4,#ff2e88 62%)}
+.ft-m-okno{position:absolute;inset:0}
+.ft-kot{position:absolute;left:-1%;bottom:0;width:102%;height:auto;display:block}
+.ft-kot[hidden]{display:none}
+@media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(380px,42vw,640px);gap:clamp(24px,3vw,56px)}.ft-m{margin-top:clamp(-150px,-9vw,-60px)}.ft-razdely{grid-template-columns:repeat(2,max-content)}}
+@media (max-width:760px){.ft-m{order:-1;width:min(100%,430px);margin:-30px auto 0}.ft-razdely{grid-template-columns:auto auto}.ft-niz{flex-wrap:wrap;gap:4px 20px}}

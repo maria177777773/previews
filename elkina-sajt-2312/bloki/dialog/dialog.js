@@ -10,7 +10,7 @@ const RAB=[
  {n:'ИИ-сервис',s:'ИИ-сервис',nu:'нужен',img:'f2-ii'},
  {n:'Приложение',s:'приложение',nu:'нужно',img:'f2-prilozhenie'},
  {n:'Автоматизация',s:'автоматизация',nu:'нужна',img:'f2-avtomatizaciya'},
- {n:'Игра',s:'игра',nu:'нужна',img:'f2-igra'}];
+ {n:'Игра',s:'игра',nu:'нужна',img:'f3-igra'}];
 const KAR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m3 17 .8-3.8L13.5 3.5l3 3-9.7 9.7z"/></svg>';
 const pauza=ms=>O.zhdu(tiho.matches?0:ms),uzk=()=>innerWidth<=900;
 let shag=0,prav=null,zanyat=true,otv=[],repl=[],pan=[],chto=null,nom,sv,sg,stoit=true;

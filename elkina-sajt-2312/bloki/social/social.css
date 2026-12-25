@@ -40,6 +40,7 @@ a[href$="#social"]::before{content:"";flex:none;display:inline-block;width:1.4em
 @keyframes soc-vzmah{0%,60%,100%{transform:none}70%{transform:rotate(-16deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-5deg)}}
 
 /* форма */
+.soc .soc-nomer{margin:0 0 12px;font-size:18px;font-weight:500}
 .soc-karta{position:relative;z-index:1;display:grid;align-items:center;min-width:0;padding-bottom:44px}
 .soc-f,.soc-shag{min-width:0}
 .soc-shag .soc-lab{margin:34px 0 10px;font-size:19px}

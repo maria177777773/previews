@@ -628,6 +628,7 @@ var LEZHIT = {
   shezlong: { ps: 0.62, pl: [{ m: [1, -0.026, 0.3, 0.95, 312, 250] }] }
 };
 Mockup.ITEMS.forEach(function (i) { for (var k in LEZHIT[i.id]) i[k] = LEZHIT[i.id][k]; });
+Mockup.COLORS.splice(Mockup.COLORS.findIndex(function (c) { return c.id === 'g-rainbow'; }), 0, { id: 'g-nebo', g: 'grad', name: 'Голубое небо', grad: ['#18e0ff', '#2b6bff'] });
 var UZORY = Mockup.COLORS.filter(function (c) { return c.g === 'pat'; }).map(function (c) { return c.id; });
 var sost = { izd: 'kreslo', shrift: 0, tekst: '', logo: null, odnim: false };
 
@@ -1287,8 +1288,8 @@ sek.addEventListener('pointermove', function (e) {
 });
 
 // ---- автосмена цвета: каждые 3 секунды, по кругу; после действий посетителя пауза 12 секунд и дальше ----
-// только ровные цвета: нижний ряд палитры (розовый, пудровый, коралловый) и бежевый. Градиенты и узоры посетитель выбирает сам
-var ROVNYE = ['fuchsia', 'powder', 'coral', 'beige'];
+// порядок Марии 25.12: цвет, «Шезлонг занят», цвет, яркий голубой градиент, цвет, радуга
+var ROVNYE = ['fuchsia', 'u-polosy', 'coral', 'g-nebo', 'yellow', 'g-rainbow'];
 var KADR = 3000, PEREDYSHKA = 12000, zhdiDo = 0, proshl = 0, tajP = 0, naEkrane = false;
 function zavod() {
   clearTimeout(tajP);
@@ -1327,7 +1328,9 @@ function start0() {
     if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { vidno = z[z.length - 1].isIntersecting; krutit(); }).observe(scena);
   }
   stroj(); sverka(true); obnovi(true).then(zavod);
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { naEkrane = z[z.length - 1].isIntersecting; zavod(); }, { threshold: 0.5 }).observe(scena);
+  // узор из автосмены грузится заранее, чтобы его кадр не задерживался
+  ROVNYE.forEach(function (c) { c = tkan(c); if (c.pat && !c.img) Mockup.loadImage(fotoUzora(c)).then(function (i) { c.img = i; }, function () {}); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { var v = z[z.length - 1].isIntersecting; if (v && !naEkrane) proshl = Date.now(); naEkrane = v; zavod(); }, { threshold: 0.25 }).observe(scena);
   else naEkrane = true;
 }
 pishi();

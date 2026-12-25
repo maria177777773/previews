@@ -16,18 +16,18 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bloki/ekran/fon.css?v=b92957">
-<link rel="stylesheet" href="bloki/ekran/ekran.css?v=677566">
+<link rel="stylesheet" href="bloki/ekran/ekran.css?v=c76be3">
 <link rel="stylesheet" href="bloki/che/che.css?v=82d7ed">
 <link rel="stylesheet" href="bloki/raboty/raboty.css?v=61284e">
-<link rel="stylesheet" href="bloki/dialog/dialog.css?v=e9a8e4">
+<link rel="stylesheet" href="bloki/dialog/dialog.css?v=913da6">
 <link rel="stylesheet" href="bloki/boty/boty.css?v=37fe69">
 <link rel="stylesheet" href="bloki/polet/polet.css?v=9b8df1">
 <link rel="stylesheet" href="bloki/brending/brending.css?v=c5bf92">
 <link rel="stylesheet" href="bloki/tigry/tigry.css?v=9a170d">
 <link rel="stylesheet" href="bloki/globus/globus.css?v=b23dc2">
 <link rel="stylesheet" href="bloki/shchit/shchit.css?v=f2ed86">
-<link rel="stylesheet" href="bloki/social/social.css?v=9b5e5a">
-<link rel="stylesheet" href="bloki/futer/futer.css?v=860a9b">
+<link rel="stylesheet" href="bloki/social/social.css?v=e364b5">
+<link rel="stylesheet" href="bloki/futer/futer.css?v=109012">
 <link rel="stylesheet" href="bloki/shlejf/shlejf.css?v=c2048b">
 <style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */
 /* стыки: воздух между соседними блоками, как у остальных */
@@ -486,14 +486,16 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
     <div class="soc-karta">
       <form class="soc-f" novalidate>
         <div class="soc-shag" data-shag="1">
+          <p class="soc-nomer">Шаг 1 из 2</p>
           <h2 class="soc-zag" id="soc-zag" tabindex="-1">Привет!</h2>
-          <p class="soc-vvod">Если у&nbsp;вас социальный проект, такие проекты делаю <b>бесплатно</b>. Например, помощь пенсионерам, приют для животных или вам просто нужна помощь.</p>
+          <p class="soc-vvod">А&nbsp;если у&nbsp;вас социальный проект, расскажите мне о&nbsp;нём, и&nbsp;я сделаю всё <b>бесплатно</b>. Например, помощь пенсионерам, приют для животных или вам просто нужна помощь.</p>
           <label class="soc-lab" for="soc-o">Расскажите о&nbsp;проекте</label>
           <textarea class="soc-pole" id="soc-o" name="proekt" rows="4" maxlength="700"></textarea><p class="soc-osh soc-o-o"></p>
-          <button class="soc-kn" type="submit">Отправить</button>
+          <button class="soc-kn" type="submit">Дальше</button>
         </div>
         <div class="soc-shag" data-shag="2" hidden>
           <button class="soc-nazad" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Назад</button>
+          <p class="soc-nomer">Шаг 2 из 2</p>
           <h2 class="soc-zag" tabindex="-1">Как с&nbsp;вами связаться?</h2>
           <div class="soc-sv"></div>
           <div class="soc-sg"></div>
@@ -507,11 +509,32 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
 </dialog>
 
 <footer class="ft" id="futer">
-  <div class="ft-verh"><p class="ft-fraza">Расскажите, что&nbsp;вы хотите создать</p>
-    <nav aria-label="Разделы"><a href="kejsy/">Кейсы</a><a href="#tigry">Игры</a><a href="obo-mne/">Обо мне</a><a href="#social">Социальные проекты</a></nav></div>
-  <a class="ft-krug" href="#dialog"><span>Написать</span></a>
-  <div class="ft-scena"><img loading="lazy" class="ft-kot" src="bloki/futer/img/v/kot.webp" data-img="bloki/futer/img/v/kot-lapy.webp" width="820" height="547" alt="Кот в жёлтых очках печатает на ноутбуке"><p class="ft-imya" aria-label="Мария Элькина"><span>Мария</span> <span>Элькина</span></p></div>
-  <div class="ft-niz"><p>Сайты, боты и&nbsp;автоматизация</p><a href="politika/">Политика обработки данных</a></div>
+  <svg class="ft-kraj" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V70C240 10 480 130 720 70S1200 10 1440 70V150Z"/></svg>
+  <div class="ft-telo">
+    <div class="ft-verh">
+      <div>
+        <p class="ft-fraza">Разрабатываю сайты, ботов и&nbsp;системы автоматизации, которые убирают ручную работу</p>
+        <a class="ft-kn" href="#dialog">Написать</a>
+        <nav aria-label="Разделы">
+          <ul class="ft-razdely">
+            <li><a href="kejsy/">Кейсы</a></li>
+            <li><a href="#tigry">Игры</a></li>
+            <li><a href="obo-mne/">Обо мне</a></li>
+            <li><a href="#social">Социальные проекты</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="ft-m">
+        <i class="ft-m-krug" aria-hidden="true"></i>
+        <div class="ft-m-okno ft-scena"><img loading="lazy" class="ft-kot" src="bloki/futer/img/v/kot.webp" data-img="bloki/futer/img/v/kot-lapy.webp" width="820" height="547" alt="Кот в жёлтых очках печатает на ноутбуке"></div>
+      </div>
+    </div>
+    <p class="ft-imya" aria-label="Мария Элькина"><span>Мария</span> <span>Элькина</span></p>
+    <div class="ft-niz">
+      <p class="ft-rol">IT-разработчик</p>
+      <a class="ft-lic" href="politika/">Политика обработки данных</a>
+    </div>
+  </div>
 </footer>
 </main>
 <script src="bloki/ekran/ekran.js?v=cf6c8c" defer></script>
@@ -519,15 +542,15 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
 <script src="bloki/formy-obshee.js?v=1c165c" defer></script>
 <script src="bloki/che/che.js?v=f97b06" defer></script>
 <script src="bloki/raboty/raboty.js?v=7834e4" defer></script>
-<script src="bloki/dialog/dialog.js?v=3bb239" defer></script>
+<script src="bloki/dialog/dialog.js?v=456f0b" defer></script>
 <script src="bloki/boty/boty.js?v=12c09c" defer></script>
 <script src="bloki/polet/polet.js?v=a0a004" defer></script>
-<script src="bloki/brending/brending.js?v=f8350e" defer></script>
+<script src="bloki/brending/brending.js?v=515e5c" defer></script>
 <script src="bloki/tigry/tigry.js?v=cc2104" defer></script>
 <script src="bloki/globus/globus.js?v=d3fee8" defer></script>
 <script src="bloki/shchit/shchit.js?v=76d2f3" defer></script>
 <script src="bloki/social/social.js?v=7141d2" defer></script>
-<script src="bloki/futer/futer.js?v=63ec7f" defer></script>
+<script src="bloki/futer/futer.js?v=a06f38" defer></script>
 <script src="bloki/shlejf/shlejf.js?v=1cd2c6" defer></script>
 <style>
 .vyb{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;color:#140c56;font:600 17px/1.2 Geologica,Arial,sans-serif}

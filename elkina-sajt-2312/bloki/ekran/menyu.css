@@ -45,9 +45,9 @@
 .ek-sc-igry{background:linear-gradient(135deg,#ff2e88,#d92ce0 25%,#9b3dff 50%,#118dff 75%,#00b8c4) 0 0/400% 400%}
 .ek-sl .ek-sc-igry{animation:ek-fon-igry 9s ease-in-out infinite alternate}
 @keyframes ek-fon-igry{to{background-position:100% 100%}}
-.ek-sc-shar{position:absolute;left:55cqw;top:18cqw;width:28cqw;height:28cqw;border-radius:50%;background:#2b63d9;overflow:hidden;box-shadow:0 0 0 max(1.5px,.3cqw) #fff}
+.ek-sc-shar{position:absolute;left:55cqw;top:18cqw;width:28cqw;height:28cqw;border-radius:50%;background:#2b63d9;overflow:hidden}
 .ek-m .ek-sc-shar canvas{filter:brightness(1.25);position:absolute;inset:0;width:100%;height:100%}
-.ek-sc-shar::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgb(255 255 255/.38),transparent 46%),radial-gradient(circle at 36% 30%,transparent 48%,rgb(12 4 70/.42) 100%)}
+.ek-sc-shar::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgb(255 255 255/.2),transparent 46%),radial-gradient(circle at 36% 30%,transparent 48%,rgb(12 4 70/.42) 100%)}
 /* тигр слева, планета отдельно справа сверху. Рот: 4 кадра из _src/tigr_rot.py, голова поднимается; еда лежит слоем выше тигра и гаснет внутри открытого рта */
 .ek-sc-tigr{position:absolute;left:18cqw;top:22cqw;width:32cqw;height:38.4cqw;background:url(img/igra-tigr-rot.png) 0 0/400% 100%;image-rendering:pixelated;transform-origin:50% 95%}
 @keyframes ek-tigr{0%,72%,100%{transform:none}10%{transform:scale(1.1,.86)}20%{transform:none}28%{transform:scale(1.07,.92)}46%{transform:translateY(-13%) scale(.96,1.05)}60%{transform:scale(1.06,.93)}}
