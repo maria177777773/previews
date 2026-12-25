@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Planet FM: города в буквах</title><link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Sofia;font-weight:900;src:url(fonts/sofia-cyrillic.woff2);unicode-range:U+0301,U+0400-045F}
+@font-face{font-family:Sofia;font-weight:900;src:url(fonts/sofia-latin.woff2);unicode-range:U+0000-00FF}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#0d0b33;color:#fff}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button{font:900 19px/1 Sofia,sans-serif;letter-spacing:.04em;color:#fff;border:0;cursor:pointer}
+#pult{position:fixed;z-index:9;left:32px;bottom:22px;display:flex;gap:4px;padding:5px;border-radius:99px;background:#000a}
+#pult button{height:44px;min-width:44px;border-radius:99px;background:none}
+#pult button[aria-pressed=true]{background:#fff;color:#0d0b33}
+#pult #povtor{padding:0 18px}
+#skip{position:fixed;z-index:9;right:24px;bottom:27px;height:44px;padding:0 22px;border-radius:99px;background:#000a;box-shadow:inset 0 0 0 2px #fff9}
+#skip[hidden]{display:none}
+button:focus-visible{outline:3px solid #ffe04a;outline-offset:2px}
+@media (max-aspect-ratio:3/4){
+ #pult{left:50%;transform:translateX(-50%);bottom:14px;white-space:nowrap}
+ #skip{right:50%;transform:translateX(50%);bottom:76px}
+}
+</style></head><body>
+<h1>Приготовься к путешествию</h1>
+<canvas id="c" aria-hidden="true"></canvas>
+<button type="button" id="skip">Пропустить</button>
+<nav id="pult" aria-label="Варианты заставки"><button type="button" data-z="1">1</button><button type="button" data-z="2">2</button><button type="button" data-z="3">3</button><button type="button" data-z="4">4</button><button type="button" id="povtor">Повтор</button></nav>
+<script>
+// ключ: название, точка кадрирования по достопримечательности
+const G={paris:['Париж',.5,.6],rome:['Рим',.55,.4],london:['Лондон',.32,.6],sydney:['Сидней',.45,.47],cairo:['Каир',.28,.36],
+moskva:['Москва',.47,.4],newyork:['Нью-Йорк',.4,.5],bangkok:['Бангкок',.5,.3],istanbul:['Стамбул',.5,.55],amsterdam:['Амстердам',.3,.45],
+seoul:['Сеул',.5,.5],mumbai:['Мумбаи',.38,.5],spb:['Петербург',.72,.6],kyoto:['Киото',.55,.45],marrakesh:['Марракеш',.7,.5],
+mexico:['Мехико',.52,.45],rio:['Рио',.55,.55],vienna:['Вена',.45,.55]};
+const $=s=>document.querySelector(s),C=$('#c'),X=C.getContext('2d'),L=document.createElement('canvas'),Y=L.getContext('2d');
+const tiho=matchMedia('(prefers-reduced-motion: reduce)'),IMG={},FON='#0d0b33';
+const clamp=v=>v<0?0:v>1?1:v,step=(a,b,t)=>clamp((t-a)/(b-a)),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out=t=>1-Math.pow(1-t,3),mix=(a,b,t)=>a+(b-a)*t;
+let W,H,D,tel,T={},nomer=1,t0=0,raf=0,DL=5.7;
+
+// картинка на весь прямоугольник, с центром на достопримечательности
+function kadr(c,k,x,y,w,h,z=1){const i=IMG[k],s=Math.max(w/i.width,h/i.height)*z,sw=w/s,sh=h/s,[,fx,fy]=G[k];
+ c.drawImage(i,clamp((i.width*fx-sw/2)/(i.width-sw||1))*(i.width-sw),clamp((i.height*fy-sh/2)/(i.height-sh||1))*(i.height-sh),sw,sh,x,y,w,h)}
+function imya(c,s,x,y,size,al=1,align='center'){if(al<=0)return;c.save();c.globalAlpha=al;c.font=`900 ${size}px Sofia`;c.textAlign=align;c.textBaseline='middle';
+ c.lineJoin='round';c.lineWidth=size*.18;c.strokeStyle=FON;c.strokeText(s.toUpperCase(),x,y);c.fillStyle='#fff';c.fillText(s.toUpperCase(),x,y);c.restore()}
+
+// раскладка надписи: строки во всю ширину, буквы вытянуты по высоте
+function raskladka(){tel=W/H<.75;const rows=tel?['Приготовься','к','путешествию']:['Приготовься','к путешествию'];
+ const w=W*(tel?.955:.95),pod=tel?30:46,verh=tel?68:112,niz=tel?138:104,mest=H-verh-niz;
+ X.font='900 100px Sofia';const lines=rows.map(s=>{s=s.toUpperCase();const m=X.measureText(s),fs=s.length>1?w/m.width*100:0;return{s,fs}});
+ const base=Math.min(...lines.filter(l=>l.fs).map(l=>l.fs));lines.forEach(l=>l.fs||(l.fs=tel?150:base));
+ const capK=X.measureText('П').actualBoundingBoxAscent/100,gap=pod+(tel?14:18),sum=lines.reduce((a,l)=>a+l.fs*capK,0);
+ const kor=l=>tel&&l.s.length<2,fix=lines.filter(kor).reduce((a,l)=>a+l.fs*capK,0),dl=sum-fix;
+ const sy=Math.min(tel?3.7:1.5,(mest-gap*(lines.length-1)-pod-fix)/dl);
+ const vys=dl*sy+fix+gap*(lines.length-1);let y=verh+(mest-pod-vys)/2+8;const bukvy=[];
+ lines.forEach((l,n)=>{X.font=`900 ${l.fs}px Sofia`;l.w=X.measureText(l.s).width;l.x=(W-l.w)/2;l.sy=kor(l)?1:sy;l.h=l.fs*capK*l.sy;l.y=y;y+=l.h+gap;
+  [...l.s].forEach((ch,i)=>{if(ch===' ')return;const a=X.measureText(l.s.slice(0,i)).width,b=X.measureText(l.s.slice(0,i+1)).width;bukvy.push({ch,x:l.x+a,w:b-a,y:l.y,h:l.h,n})})});
+ T={lines,bukvy,pod,y0:lines[0].y,y1:lines.at(-1).y+lines.at(-1).h,x0:Math.min(...lines.map(l=>l.x)),x1:Math.max(...lines.map(l=>l.x+l.w))}}
+function tekst(c,obvod){const lw=obvod&&obvod*D/c.getTransform().a;for(const l of T.lines){c.save();c.translate(l.x,l.y+l.h);c.scale(1,l.sy);c.font=`900 ${l.fs}px Sofia`;c.textBaseline='alphabetic';c.textAlign='left';
+ if(obvod){c.lineJoin='round';c.strokeStyle='#fff';c.lineWidth=lw;c.strokeText(l.s,0,0)}else c.fillText(l.s,0,0);c.restore()}}
+
+// общий кадр: фон, картинки только внутри букв, тонкий белый контур
+function bukvami(risuy,cam,zaliv=0,al=1){
+ Y.setTransform(1,0,0,1,0,0);Y.globalCompositeOperation='source-over';Y.globalAlpha=1;Y.clearRect(0,0,L.width,L.height);Y.setTransform(D,0,0,D,0,0);
+ risuy(Y);
+ const m=M.getContext('2d');m.setTransform(1,0,0,1,0,0);m.clearRect(0,0,M.width,M.height);m.setTransform(D,0,0,D,0,0);if(cam)cam(m);m.fillStyle='#fff';tekst(m);
+ if(zaliv>0){m.setTransform(D,0,0,D,0,0);m.globalAlpha=zaliv;m.fillRect(0,0,W,H);m.globalAlpha=1}
+ Y.setTransform(1,0,0,1,0,0);Y.globalCompositeOperation='destination-in';Y.drawImage(M,0,0);
+ X.save();X.globalAlpha=al;
+ X.save();if(cam)cam(X);tekst(X,tel?3:8);X.restore();
+ X.drawImage(L,0,0,W,H);X.restore()}
+const M=document.createElement('canvas');
+
+/* 1. Четыре окна: в каждом свой город, буквы перещёлкиваются по одной вразброс */
+const V1=['sydney','cairo','london','bangkok','paris','istanbul','newyork','rome','moskva','spb','seoul','mumbai'],SM=[0,1.6,3.2];
+function v1(t){const okna=[];
+ T.lines.forEach((l,n)=>{if(l.s.length<2)return;const bb=T.bukvy.filter(b=>b.n===n),pol=Math.ceil(bb.length/2);
+  [bb.slice(0,pol),bb.slice(pol)].forEach(q=>okna.push({bb:q,x:q[0].x,w:q.at(-1).x+q.at(-1).w-q[0].x,y:l.y,h:l.h,w4:okna.length}))});
+ const sost=o=>{let k=0;for(let j=1;j<3;j++)if(t>=SM[j]+o.w4*.07)k=j;return{k,od:t-SM[k]-o.w4*.07}};
+ const gor=(o,k)=>V1[k*4+o.w4];
+ bukvami(c=>{const risuyB=(o,b,i,klyuch)=>{const{k,od}=sost(o),y=o.y-o.h*.2,h=o.h*1.3,p=k?out(step(0,.18,od-(i*7%11)/11*.24)):1,
+    pic=g=>klyuch?kadr(c,g,b.x-3,y,b.w+6,h):kadr(c,g,o.x,y,o.w,h);
+   c.save();c.beginPath();c.rect(b.x-3,y,b.w+6,h);c.clip();
+   if(p<1)pic(gor(o,k-1));
+   c.translate(0,(1-p)*h*(i%2?-1:1));c.beginPath();c.rect(b.x-3,y,b.w+6,h);c.clip();pic(gor(o,k));c.restore()};
+  for(const o of okna)o.bb.forEach((b,i)=>risuyB(o,b,i));
+  // узкая «К» на телефоне: целиком один город
+  for(const b of T.bukvy)if(T.lines[b.n].s.length<2)risuyB({y:b.y,h:b.h,w4:0},b,0,true)});
+ for(const o of okna){const{k,od}=sost(o),j=k&&od<.2?k-1:k;imya(X,G[gor(o,j)][0],o.x+o.w/2,o.y+o.h+T.pod*.62,tel?27:40)}}
+
+/* 2. Лента: по строкам навстречу едут города, название под каждым */
+const V2=['sydney','paris','cairo','london','bangkok','newyork','istanbul','rome','moskva','amsterdam','seoul','spb','mumbai','vienna','marrakesh','mexico','rio','kyoto'];
+function v2(t){const n=T.lines.length,po=tel?[8,1,8]:[9,9],p=(x=>x*.8+io(x)*.2)(clamp(t/4.9));let s=0;
+ const lents=T.lines.map((l,i)=>{const gor=V2.slice(s,s+po[i]);s+=po[i];const odin=gor.length<2,tw=odin?W:tel?W*.54:W*.34,full=tw*gor.length,hod=full-W,
+  dx=odin?0:i%2?-hod*(1-p):-hod*p;return{l,gor,tw,dx}});
+ bukvami(c=>{for(const{l,gor,tw,dx}of lents)gor.forEach((k,j)=>{const x=dx+j*tw;if(x>W||x+tw<0)return;if(gor.length<2){const b=T.bukvy.find(b=>T.lines[b.n]===l);kadr(c,k,b.x-3,l.y-l.h*.22,b.w+6,l.h*1.28);return}kadr(c,k,x,l.y-l.h*.22,tw,l.h*1.28);c.fillStyle='#fff';c.fillRect(x-2,l.y-l.h*.24,4,l.h*1.32)})});
+ for(const{l,gor,tw,dx}of lents)gor.forEach((k,j)=>{const x=dx+j*tw+tw/2;if(x>-tw/2&&x<W+tw/2){const fs=tel?27:38;X.font=`900 ${fs}px Sofia`;const p2=X.measureText(G[k][0].toUpperCase()).width/2+6;imya(X,G[k][0],x,l.y+l.h+T.pod*.62,fs,clamp(Math.min(x-p2,W-x-p2)/30+.3))}})}
+
+/* 3. Влёт: в буквах двенадцать городов, камера ныряет в два из них */
+const V3=['sydney','paris','rome','london','moskva','bangkok','istanbul','spb','seoul','mumbai','amsterdam','vienna'];
+const V3B=['kyoto','marrakesh','mexico','rio','vienna','amsterdam','paris','mumbai','istanbul','sydney','spb','moskva'];
+function gruppy(vtoraya){const g=[];T.lines.forEach((l,n)=>{const bb=T.bukvy.filter(b=>b.n===n),kol=l.s.length<2?1:(tel?4:n?6:6);
+  const po=Math.ceil(bb.length/kol);for(let i=0;i<bb.length;i+=po){const q=bb.slice(i,i+po);g.push({x:q[0].x,y:l.y,w:q.at(-1).x+q.at(-1).w-q[0].x,h:l.h,n})}});
+ g.forEach((q,i)=>q.k=(vtoraya?V3B:V3)[i%12]);const[a,b]=celi(g);a.g.k='newyork';b.g.k='cairo';return g}
+// две цели: буква Ш (Париж заменяется на город её группы) и Т в первой строке
+function celi(g){const sh=T.bukvy.find(b=>b.ch==='Ш'),te=T.bukvy.find(b=>b.ch==='Т'&&b.n===0);
+ return[sh,te].map(b=>({px:b.x+b.w*.5,py:b.y+b.h*.6,sw:b.w*.16,g:g.find(q=>q.n===b.n&&b.x+b.w/2>=q.x&&b.x+b.w/2<=q.x+q.w)}))}
+function v3(t){const g=gruppy(t>=2.4),[a,b]=celi(g);
+ let c0=a,p=0;
+ if(t>=1.3&&t<2.8){p=t<2.4?io(step(1.3,1.85,t)):1-io(step(2.4,2.8,t))}
+ else if(t>=3.7){c0=b;p=io(step(3.7,4.25,t))}
+ const z=Math.pow(Math.max(14,W/c0.sw),p),q=clamp(p*1.15),cx=mix(c0.px,W/2,q),cy=mix(c0.py,H/2,q);
+ const cam=c=>{c.translate(cx,cy);c.scale(z,z);c.translate(-c0.px,-c0.py)};
+ const R=(x,y,w,h)=>[cx+(x-c0.px)*z,cy+(y-c0.py)*z,w*z,h*z],full=step(.45,.92,p);
+ bukvami(c=>{for(const r of g){if(r===c0.g&&p>0)continue;kadr(c,r.k,...R(r.x-2,r.y-r.h*.22,r.w+4,r.h*1.3),mix(1.14,1,step(0,1.3,t)))}
+   if(p>0){const r=c0.g,s=R(r.x-2,r.y-r.h*.22,r.w+4,r.h*1.3),k=io(step(.05,.8,p));kadr(c,r.k,mix(s[0],0,k),mix(s[1],0,k),mix(s[2],W,k),mix(s[3],H,k),1+.05*(c0===a?step(1.85,2.4,t):step(4.25,5,t)))}},p>0?cam:null,full);
+ if(full>0)imya(X,G[c0.g.k][0],W/2,H*(tel?.72:.8),tel?66:130,step(.75,1,p));
+ if(p<.4)for(const r of g){const nx=p>0?cx+(r.x+r.w/2-c0.px)*z:r.x+r.w/2,ny=p>0?cy+(r.y+r.h-c0.py)*z:r.y+r.h;
+   imya(X,G[r.k][0],nx,ny+T.pod*.6,tel?(r.n===1?30:19):34,1-step(0,.25,p))}}
+
+/* 4. Полосы: надпись собирается из окон разных городов, окна прокручиваются */
+const V4=['paris','sydney','cairo','london','rome','moskva','bangkok','newyork','istanbul','spb','seoul','amsterdam','mumbai','vienna','marrakesh','kyoto','mexico','rio'];
+function okna(){const o=[];if(tel)T.lines.forEach((l,n)=>{if(l.s.length<2){const b=T.bukvy.find(b=>b.n===n);o.push({x:b.x-3,w:b.w+6,y:l.y,h:l.h,n,i:o.length,col:0})}else[0,1].forEach(i=>o.push({x:i*W/2,w:W/2,y:l.y,h:l.h,n,i:o.length,col:i}))});
+ else T.lines.forEach((l,n)=>[0,1,2,3].forEach(i=>o.push({x:l.x+i*l.w/4,w:l.w/4,y:l.y,h:l.h,n,i:n*4+i,col:i})));return o}
+function v4(t){const o=okna(),n=o.length,sdv=[0,1.75,3.35];
+ const sost=q=>{const d=(q.col*.07+q.n*.04);let k=0;for(let j=1;j<3;j++)if(t>=sdv[j]+d)k=j;return{k,p:k?io(step(0,.45,t-sdv[k]-d)):1}};
+ const vhod=q=>(1-out(step(q.col*.05,.55+q.col*.05,t)))*(q.i%2?1:-1);
+ const gor=(q,k)=>V4[(q.i+k*n)%V4.length];
+ bukvami(c=>{for(const q of o){const{k,p}=sost(q),hh=q.h*1.32,y=q.y-q.h*.24,napr=q.i%2?-1:1;c.save();c.beginPath();c.rect(q.x,y,q.w,hh);c.clip();
+   c.translate(0,vhod(q)*H*.5);
+   if(p<1)kadr(c,gor(q,k-1),q.x,y+napr*p*hh,q.w,hh);
+   kadr(c,gor(q,k),q.x,y-napr*(1-p)*hh,q.w,hh,1.04);
+   c.fillStyle='#fff';c.fillRect(q.x-2,y-hh,4,hh*3);c.restore()}});
+ for(const q of o){const{k,p}=sost(q),j=p<.5?k-1:k;imya(X,G[gor(q,Math.max(0,j))][0],q.x+q.w/2,q.y+q.h+T.pod*.62,tel?28:38,(k?Math.abs(p-.5)*2:1)*step(.35,.65,t))}}
+
+const V=[v1,v2,v3,v4],KON=[4.95,4.9,5,4.9],POKOJ=[1.15,1.6,.9,1.2];
+function planeta(a,p){const r=(tel?W*.45:Math.min(W,H)*.4)*mix(.55,1,out(p)),d=r*1600/700;
+ X.globalAlpha=step(0,.45,a);X.fillStyle=FON;X.fillRect(0,0,W,H);a=step(.35,1,a);X.globalAlpha=a;X.drawImage(IMG.planeta,W/2-d/2,H*(tel?.47:.53)-d/2,d,d);
+ imya(X,'Planet FM',W/2,tel?64:58,tel?52:66,a);X.globalAlpha=1}
+function risuy(t){X.setTransform(D,0,0,D,0,0);X.globalAlpha=1;X.fillStyle=FON;X.fillRect(0,0,W,H);
+ const k=KON[nomer-1],p=step(k,k+.8,t);
+ if(p<1){if(nomer!==3||t<1.3||(t>2.8&&t<3.7))imya(X,'Planet FM',W/2,tel?40:54,tel?36:50,1-p);
+  X.save();if(p>0){const s=1+.35*io(p);X.translate(W/2,H/2);X.scale(s,s);X.translate(-W/2,-H/2)}
+  V[nomer-1](Math.min(t,k));X.restore();X.setTransform(D,0,0,D,0,0)}
+ if(p>0)planeta(step(0,.9,p),p);
+ $('#skip').hidden=t>=k}
+function cikl(now){const t=Math.max(0,(now-t0)/1000);risuy(Math.min(t,DL));if(t<DL)raf=requestAnimationFrame(cikl)}
+function start(z){cancelAnimationFrame(raf);nomer=z;document.querySelectorAll('[data-z]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z==z));history.replaceState(null,'','?z='+z);
+ W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);for(const c of[C,L,M]){c.width=W*D;c.height=H*D}raskladka();DL=KON[z-1]+.8;t0=performance.now();
+ if(tiho.matches){// спокойная версия: неподвижная надпись, потом мягкая смена на планету
+  const cikl2=now=>{const t=(now-t0)/1000;if(t<2.6){risuy(POKOJ[z-1]);raf=requestAnimationFrame(cikl2)}else{const a=step(2.6,3.4,t);risuy(POKOJ[z-1]);X.setTransform(D,0,0,D,0,0);planeta(a,1);$('#skip').hidden=a>0;if(a<1)raf=requestAnimationFrame(cikl2)}};raf=requestAnimationFrame(cikl2)}
+ else{risuy(0);raf=requestAnimationFrame(cikl)}}
+window.kadrT=t=>{cancelAnimationFrame(raf);risuy(t)};
+$('#pult').onclick=e=>{const b=e.target.closest('button');if(b)start(b.dataset.z?+b.dataset.z:nomer)};
+$('#skip').onclick=()=>{cancelAnimationFrame(raf);X.setTransform(D,0,0,D,0,0);planeta(1,1);$('#skip').hidden=true};
+let rt;addEventListener('resize',()=>{if(innerWidth===W&&Math.abs(innerHeight-H)<120)return;clearTimeout(rt);rt=setTimeout(()=>start(nomer),250)});
+Promise.all([document.fonts.load('900 20px Sofia','Пa'),...[...Object.keys(G),'planeta'].map(k=>{const i=new Image;i.src=`img/${k}.webp`;IMG[k]=i;return i.decode()})])
+ .then(()=>{start(Math.min(4,Math.max(1,+new URLSearchParams(location.search).get('z')||1)));document.body.dataset.gotov=1});
+</script></body></html>
