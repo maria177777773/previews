@@ -14,9 +14,9 @@
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="karty/bereg-2048.webp" as="fetch" crossorigin>
 <link rel="preload" href="karty/relef-2048.webp" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?1798226376">
+<link rel="stylesheet" href="style.css?1798228026">
 </head>
-<body class="vhod zast" data-v="1798226376">
+<body class="vhod zast" data-v="1798228026">
 <div class="fon" aria-hidden="true"></div>
 <div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, клавиши плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
   <canvas id="zemlya" aria-hidden="true"></canvas>
@@ -52,8 +52,9 @@
   <div class="vid"><canvas id="pan" role="img" aria-label="Панорама города"></canvas></div>
   <button type="button" class="zak" id="gorX" aria-label="Вернуться к планете"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <p id="gorKr" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M8 7 3 12l5 5M40 7l5 5-5 5M3 12c6 5 36 5 42 0"/></svg>Вид можно вращать</p>
+  <div id="gorM" role="group" aria-label="Что посмотреть"></div>
   <div class="vnutri">
-    <div class="gorL"><h2 id="gorN"></h2><p id="gorP"></p><p id="gorV"></p></div>
+    <div class="gorL"><h2 id="gorN"></h2><p id="gorP" aria-live="polite"></p><p id="gorO"></p><p id="gorV"></p></div>
     <div id="gorR" data-st="stop"><button type="button" id="gorB"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><div aria-live="polite"><p id="gorI"></p><h3 id="gorT"></h3><p id="gorPe" class="pes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span></span></p></div><button type="button" class="srd" id="srdG"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div>
     <canvas id="gorW" aria-hidden="true"></canvas>
     <p id="gorD">Доступные радиостанции</p>
@@ -107,6 +108,6 @@
   </div>
 </div></div>
 <noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#0a0c18;color:#fff;z-index:99">Чтобы крутить планету и слушать радио, включите JavaScript.</p></noscript>
-<script src="app.js?1798226376" defer></script>
+<script src="app.js?1798228026" defer></script>
 </body>
 </html>
