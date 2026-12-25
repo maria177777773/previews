@@ -41,11 +41,17 @@
 
 .ft-nb{white-space:nowrap}
 
-/* кот печатает на ноутбуке в розовом круге. Все размеры в долях круга */
+/* кот печатает на ноутбуке в круге, цвет круга плавно меняется. Все размеры в долях круга */
 .ft-m{position:relative;width:100%;aspect-ratio:1/.86}
-.ft-m-krug{position:absolute;left:8%;top:0;width:84%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 34%,#ff7ab4,#ff2e88 62%)}
+.ft-m-krug{position:absolute;left:8%;top:0;width:84%;aspect-ratio:1;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 34%,#ff7ab4,#ff2e88 62%)}
+.ft-m-krug::before,.ft-m-krug::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0}
+.ft-m-krug::before{background:radial-gradient(circle at 32% 26%,#ffe14a,#ff8a1f 68%)}
+.ft-m-krug::after{background:radial-gradient(circle at 66% 28%,#7dfbe0,#14a8ff 70%)}
+.ft[data-idet] .ft-m-krug::before{animation:ft-cvet 15s ease-in-out infinite}
+.ft[data-idet] .ft-m-krug::after{animation:ft-cvet 15s ease-in-out 5s infinite}
+@keyframes ft-cvet{0%,60%,100%{opacity:0}22%,38%{opacity:1}}
 .ft-m-okno{position:absolute;inset:0}
 .ft-kot{position:absolute;left:-1%;bottom:0;width:102%;height:auto;display:block}
 .ft-kot[hidden]{display:none}
-@media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(380px,42vw,640px);gap:clamp(24px,3vw,56px)}.ft-m{margin-top:clamp(-150px,-9vw,-60px)}.ft-razdely{grid-template-columns:repeat(2,max-content)}}
+@media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(380px,42vw,640px);gap:clamp(24px,3vw,56px)}.ft-m{margin-top:clamp(-90px,-5vw,-30px);translate:-5% 0}.ft-razdely{grid-template-columns:repeat(2,max-content)}}
 @media (max-width:760px){.ft-m{order:-1;width:min(100%,430px);margin:-30px auto 0}.ft-razdely{grid-template-columns:auto auto}.ft-niz{flex-wrap:wrap;gap:4px 20px}}

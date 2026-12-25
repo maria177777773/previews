@@ -48,7 +48,7 @@ a{color:inherit;text-underline-offset:4px}
 .uch-vysshee span{font-size:clamp(18px,1.5vw,22px);font-weight:500}
 .uch-lime{--c:#d8ff1f}.uch-pink{--c:#ff9fd6}.uch-yellow{--c:#ffe600}.uch-orange{--c:#ffa347}
 .uch-podp{margin:clamp(56px,7vw,100px) 0 30px;max-width:22em;font-size:clamp(26px,3vw,46px);font-weight:500;line-height:1.16;letter-spacing:-.025em}
-.kurs{padding:clamp(26px,3.4vw,52px);border-radius:44px;color:#150c4d;background:var(--c);box-shadow:0 -18px 50px -20px rgba(3,0,30,.6)}
+.kurs{padding:clamp(26px,3.4vw,52px);border-radius:44px;color:#150c4d;background:var(--c)}
 .kurs+.kurs{margin-top:22px}
 .kurs h3{font-weight:600;font-size:clamp(34px,4.4vw,70px);line-height:1;letter-spacing:-.045em;margin-bottom:.6em;text-wrap:balance}
 .kurs ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:34px}
@@ -58,10 +58,6 @@ a{color:inherit;text-underline-offset:4px}
 .kurs-ai{--c:#d8ff1f}
 .kurs-sajt{--c:#ff9fd6}
 .kurs-poisk{--c:#9fe6ff}
-/* на большом экране листы ложатся стопкой друг на друга */
-@media (min-width:1100px) and (min-height:760px) and (prefers-reduced-motion:no-preference){
-  .kurs{position:sticky;top:calc(18px + var(--n)*22px)}
-}
 
 .fin{display:grid;justify-items:center;gap:30px;text-align:center;padding:clamp(90px,11vw,180px) 20px 60px}
 .fin p{max-width:14em;font-weight:500;font-size:clamp(40px,6vw,96px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}

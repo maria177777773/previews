@@ -39,12 +39,12 @@ document.fonts?.load('600 40px Geologica','Мария').then(()=>{razmer();pusk(
 tiho.addEventListener('change',pusk);
 })();
 
-// Футер: кот быстро печатает, лапы стучат по очереди. Кадры собраны _src/lapy.py. Корпус неподвижен; вне экрана стоит
+// Футер: кот неспешно печатает, лапы стучат по очереди. Кадры собраны _src/lapy.py. Корпус неподвижен; вне экрана стоит
 (()=>{'use strict';
 const img=document.querySelector('#futer .ft-kot');if(!img)return;
 const tiho=matchMedia('(prefers-reduced-motion:reduce)');
 const X=270,Y=300,W=270,H=200;                      // кусок снимка с лапами, тот же R, что в lapy.py
-const RYAD=[0,1,2,1,3,1,4,1],SHAG=70;               // кадры полосы: левая вверху, обе на полпути, правая вверху, перебор вбок
+const RYAD=[0,1,2,1,3,1,4,1],SHAG=170;              // кадры полосы: левая вверху, обе на полпути, правая вверху, перебор вбок
 const c=document.createElement('canvas');c.className='ft-kot';c.width=820;c.height=547;c.setAttribute('role','img');c.setAttribute('aria-label',img.alt);
 const g=c.getContext('2d'),polosa=new Image();
 let gotov=false,vidno=false,id=0,byl=-1,vyshel=false;
