@@ -1,0 +1,42 @@
+[
+ {
+  "t": 0.4,
+  "do": 2.1,
+  "yazyk": "en",
+  "gorod": "Туам",
+  "stanciya": "Midwest Radio",
+  "chastota": null,
+  "lat": 53.762,
+  "lon": -8.766
+ },
+ {
+  "t": 2.6,
+  "do": 3.8,
+  "yazyk": "hi",
+  "gorod": "Дели",
+  "stanciya": "Radio Udaan",
+  "chastota": null,
+  "lat": 28.678,
+  "lon": 77.18
+ },
+ {
+  "t": 4.3,
+  "do": 5.8,
+  "yazyk": "ru",
+  "gorod": "Москва",
+  "stanciya": "Радио России",
+  "chastota": null,
+  "lat": 55.747,
+  "lon": 37.62
+ },
+ {
+  "t": 6.25,
+  "do": 7.5,
+  "yazyk": "fr",
+  "gorod": "Париж",
+  "stanciya": "Radio Campus Paris",
+  "chastota": null,
+  "lat": 48.857,
+  "lon": 2.352
+ }
+]
