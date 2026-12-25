@@ -103,7 +103,7 @@
 /* пульт: меняется под вопрос */
 .dlg-pult{flex:none;min-height:64px}
 .dlg-plitki{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.dlg .dlg-plitki{margin-bottom:14px}
+.dlg .dlg-plitki{margin-bottom:16px}
 .dlg .dlg-plitka{display:block;min-width:0;padding:0;overflow:hidden;border:0;border-radius:20px;background:var(--c);color:var(--t);text-align:center;transition:transform .3s var(--dlg-plav),box-shadow .3s}
 .dlg-plitka img{width:100%;height:clamp(80px,15svh,140px);object-fit:cover;transition:scale .5s var(--dlg-plav)}
 .dlg-plitka:hover img{scale:1.07}
@@ -118,6 +118,7 @@
 /* варианты и поле видны сразу, печатается только приветствие */
 .dlg-nepech{color:transparent}
 .dlg-pech::after{content:"";position:absolute;width:3px;height:1.05em;margin:.1em 0 0 3px;border-radius:2px;background:#ff5fa8;animation:dlg-mig .8s steps(1) infinite}
+.dlg-pech:has(+.dlg-nepech:empty)::after{display:none}
 @keyframes dlg-mig{50%{opacity:0}}
 .dlg-stroka{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:start}
 .dlg .dlg-stroka .dlg-kn{padding:0 12px}

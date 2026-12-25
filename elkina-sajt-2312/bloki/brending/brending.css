@@ -87,7 +87,7 @@
 #br-p-uzor .br-obr{grid-template-columns:repeat(3,1fr);gap:9px}
 /* высота страницы не меняется при переходе на вкладку «Узор» */
 .br-obrazec{width:auto;height:64px;border-radius:20px}
-@media (min-width:1181px){.br-pravo{min-height:455px}}
+@media (min-width:1181px){.br-pravo{min-height:455px;padding-top:42px}}
 @media (min-width:1181px) and (min-height:900px){.br-obrazec{height:74px}.br-pravo{min-height:495px}}
 .br-obrazec i{border-radius:20px;box-shadow:none}
 .br-obrazec:hover i{transform:scale(1.03)}
