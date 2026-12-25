@@ -55,7 +55,7 @@ const VOPR=[
  ()=>'Хотите, что-нибудь новое вам накодим?',
  ()=>`Записала${chto&&chto.r?`: ${chto.r.nu} ${chto.r.s}`:''}. Как вас зовут?`,
  ()=>`${nom.tekst}, куда вам ответить? Могу провести бесплатную 15-минутную консультацию.`,
- ()=>'Проверьте ответы: любой можно исправить, если нажать на него.'];
+ ()=>'Проверьте ответы и отправляйте заявку.'];
 function oblik(b,x){b.replaceChildren();if(x.r)b.append(snimok(x.r.img));b.append(el('span','',x.t));b.insertAdjacentHTML('beforeend',KAR);b.setAttribute('aria-label',`Исправить ответ: ${x.t}`);}
 /* ответ вылетает из того места, где его дали */
 async function otvet(x,otkuda){dopechatat();zanyat=true;const k=prav??shag,o=otkuda.getBoundingClientRect();if(!k)chto=x;
@@ -81,7 +81,7 @@ pult.addEventListener('submit',async e=>{e.preventDefault();if(zanyat)return;con
 });
 /* без e: первый показ, всё стоит на месте и ждёт, пока блок въедет в экран */
 async function nachat(e){zanyat=true;shag=0;prav=null;chto=null;otv=[];repl=[];len.replaceChildren();log.classList.remove('dlg-est');if(e)log.focus({preventScroll:true});pult.replaceChildren();sobrat();O.fon(0);
-  if(e)await skazat(VOPR[0](),0);else len.append(repl[0]=el('p','',VOPR[0]()));pokaz(0,!!e);}
+  repl[0]=$('.dlg-zag');pokaz(0,!!e);} /* первый вопрос стоит крупно над вариантами, а не репликой в переписке */
 if(matchMedia('(hover:hover)').matches)S.addEventListener('pointermove',e=>{if(tiho.matches||e.pointerType!=='mouse')return;foto.style.setProperty('--dlg-mx',(e.clientX/innerWidth*2-1).toFixed(3));foto.style.setProperty('--dlg-my',(e.clientY/innerHeight*2-1).toFixed(3));},{passive:true});
 nachat();stoit=false;vysota();
 (document.fonts?.ready||Promise.resolve()).then(()=>{vysota();vid();});
@@ -106,13 +106,13 @@ function start(){if(!pech||pech.idet)return;pech.idet=true;pech.id=setTimeout(pe
 /* click, а не pointerdown: касание для прокрутки печать не обрывает */
 for(const t of['click','keydown','focusin'])S.addEventListener(t,dopechatat,true);
 /* строка прошла середину экрана; или видна целиком 1,5 секунды, если до середины страница не доезжает */
-new IntersectionObserver(z=>{if(z[z.length-1].isIntersecting){gotov();start();}},{rootMargin:'0px 0px -45% 0px'}).observe(len);
-let zhd=0;new IntersectionObserver(z=>{clearTimeout(zhd);if(z[z.length-1].intersectionRatio>.98)zhd=setTimeout(()=>{gotov();start();},1500);},{threshold:[0,.99]}).observe(len);
+new IntersectionObserver(z=>{if(z[z.length-1].isIntersecting){gotov();start();}},{rootMargin:'0px 0px -45% 0px'}).observe($('.dlg-zag'));
+let zhd=0;new IntersectionObserver(z=>{clearTimeout(zhd);if(z[z.length-1].intersectionRatio>.98)zhd=setTimeout(()=>{gotov();start();},1500);},{threshold:[0,.99]}).observe($('.dlg-zag'));
 /* нажали «Написать»: ждём, пока страница доедет, и печатаем. Нетронутую форму печатаем заново, ответы не трогаем */
 function prishli(){
   if(pech===false&&!zanyat&&!shag&&prav==null&&!otv.length&&!$('.dlg-pole',pan[0]).value){if(S.contains(document.activeElement))document.activeElement.blur();pech=null;gotov(true);}else gotov();
   if(!pech||pech.idet)return;
-  let y=-1,stoim=0;const t0=performance.now(),shagom=()=>{if(!pech||pech.idet)return;const r=len.getBoundingClientRect();stoim=scrollY===y?stoim+1:0;y=scrollY;
+  let y=-1,stoim=0;const t0=performance.now(),shagom=()=>{if(!pech||pech.idet)return;const r=$('.dlg-zag').getBoundingClientRect();stoim=scrollY===y?stoim+1:0;y=scrollY;
     if(stoim>8&&r.top<innerHeight*.95&&r.bottom>0)start();else if(performance.now()-t0<6000)requestAnimationFrame(shagom);};requestAnimationFrame(shagom);}
 document.addEventListener('click',e=>{if(e.target.closest?.('a[href$="#dialog"]'))prishli();},true);
 addEventListener('hashchange',()=>{if(location.hash==='#dialog'&&pech!==false)prishli();});
@@ -120,7 +120,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#dialog'&&pech!==false)pr
 const kraj=new IntersectionObserver(z=>{if(z.some(x=>x.isIntersecting)){kraj.disconnect();gotov();}});kraj.observe(S);
 O.vidno(srazu=>{
   if(shag||zanyat||S.contains(document.activeElement))return;gotov();
-  if(srazu)$$('.dlg-zag,.dlg-vvod').forEach((x,i)=>dvig(x,[{opacity:0,translate:'0 34px'},{opacity:1,translate:'0 0'}],{duration:700,delay:i*90,fill:'backwards'}));
+  if(srazu)$$('.dlg-nad,.dlg-zag,.dlg-vvod').forEach((x,i)=>dvig(x,[{opacity:0,translate:'0 34px'},{opacity:1,translate:'0 0'}],{duration:700,delay:i*90,fill:'backwards'}));
   if(srazu||foto.getBoundingClientRect().top>innerHeight-30||!uzk()){
     dvig($('i',foto),[{opacity:0,translate:'0 80px',rotate:'-14deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:1000,delay:80,fill:'backwards'});
     dvig($('span',foto),[{opacity:0,translate:'0 120px',scale:'.9'},{opacity:1,translate:'0 0',scale:'1'}],{duration:1000,delay:200,fill:'backwards'});

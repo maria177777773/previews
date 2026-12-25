@@ -79,4 +79,9 @@
   .om-shapka h3{font-size:min(13vw,72px)}
   .om-slova{justify-self:start}
 }
+/* длинная подпись (Astro Night) мельче соседних, и на столе, и крупно */
+.om .om-melko figcaption{font-size:16px;line-height:1.32}
+@media (min-width:1200px){.om .om-melko figcaption{font-size:max(15px,1.1cqw)}}
+.om-okno .om-tekst.om-melko{font-size:clamp(18px,1.7vw,28px);line-height:1.3;letter-spacing:-.01em}
+@media (max-width:900px) and (orientation:portrait){.om-okno .om-tekst.om-melko{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.om *{transition:none!important;animation:none!important}}

@@ -15,17 +15,17 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bloki/ekran/fon.css?v=5f091e">
-<link rel="stylesheet" href="bloki/ekran/ekran.css?v=572521">
+<link rel="stylesheet" href="bloki/ekran/ekran.css?v=8a51a2">
 <link rel="stylesheet" href="bloki/che/che.css?v=e9beaf">
-<link rel="stylesheet" href="bloki/raboty/raboty.css?v=eeaaf3">
-<link rel="stylesheet" href="bloki/dialog/dialog.css?v=fcdd54">
+<link rel="stylesheet" href="bloki/raboty/raboty.css?v=0d1d0d">
+<link rel="stylesheet" href="bloki/dialog/dialog.css?v=22e26f">
 <link rel="stylesheet" href="bloki/boty/boty.css?v=37fe69">
 <link rel="stylesheet" href="bloki/polet/polet.css?v=9b8df1">
 <link rel="stylesheet" href="bloki/brending/brending.css?v=672017">
-<link rel="stylesheet" href="bloki/tigry/tigry.css?v=0f0714">
+<link rel="stylesheet" href="bloki/tigry/tigry.css?v=9a170d">
 <link rel="stylesheet" href="bloki/globus/globus.css?v=b23dc2">
-<link rel="stylesheet" href="bloki/shchit/shchit.css?v=c6eddd">
-<link rel="stylesheet" href="bloki/social/social.css?v=4e078a">
+<link rel="stylesheet" href="bloki/shchit/shchit.css?v=db13e7">
+<link rel="stylesheet" href="bloki/social/social.css?v=331380">
 <link rel="stylesheet" href="bloki/futer/futer.css?v=f8a723">
 <link rel="stylesheet" href="bloki/shlejf/shlejf.css?v=c2048b">
 <style>.tgr,.rb-hr,.rb-hr canvas{opacity:.999}/* не 1: без видеокарты Chrome рисует рядом со сплошным блоком чёрный прямоугольник на холсте фона */
@@ -274,7 +274,7 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}html #futer{margin-top:0;padding-t
         </div>
         <canvas class="glb-ekv" aria-hidden="true"></canvas>
       </div>
-      <div class="glb-para"><button class="glb-kn glb-pusk" type="button">Слушать</button><a class="glb-kn glb-vse" href="https://maria177777773.github.io/previews/elkina-volna-2412/" target="_blank" rel="noopener">Путешествовать</a></div>
+      <div class="glb-para"><button class="glb-kn glb-pusk" type="button">Слушать</button><a class="glb-kn glb-vse" href="https://planet-fm.online/" target="_blank" rel="noopener">Путешествовать</a></div>
     </div>
   </div>
   <div class="glb-planeta" data-ui-snimok><img src="bloki/globus/img/planeta.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Планета Земля, на ней светятся точки радиостанций"><span class="glb-tip" hidden></span></div>
@@ -344,6 +344,11 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}html #futer{margin-top:0;padding-t
   <div class="rb-kv-nebo" data-ui-snimok data-src="https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/kover-polet-2512.mp4">
     <img src="bloki/raboty/img/kv-polet.webp" width="1440" height="900" alt="Рыжий кот Барсик в жёлтых очках летит на ковре сквозь разведённый Дворцовый мост, сзади луна и Зимний дворец" loading="lazy" decoding="async">
     <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+    <div class="rb-kv-znak">
+      <i></i>
+      <p>Знакомьтесь, это&nbsp;Барсик, <span>коренной петербуржец</span></p>
+      <svg aria-hidden="true" focusable="false"><path class="rb-kv-drevko" pathLength="1"/><path class="rb-kv-ostrie" pathLength="1"/></svg>
+    </div>
   </div>
 </section>
 
@@ -446,10 +451,11 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}html #futer{margin-top:0;padding-t
 <section class="dlg" id="dialog" aria-labelledby="dlg-zag">
   <div class="dlg-set">
     <div class="dlg-l">
-      <h2 class="dlg-zag" id="dlg-zag">Привет, меня зовут Мария. Расскажите, что&nbsp;бы вы хотели создать</h2>
+      <p class="dlg-nad">Форма заказа</p>
       <div class="dlg-foto"><i aria-hidden="true"></i><span><img loading="lazy" src="bloki/dialog/img/maria-vecher.webp" width="600" height="600" alt=""></span><p class="dlg-podp">Мария, <span class="dlg-nb">IT-разработчик</span></p></div>
     </div>
     <div class="dlg-p">
+      <h2 class="dlg-zag" id="dlg-zag">Привет, меня зовут Мария. Расскажите, что вы&nbsp;хотели создать?</h2>
       <div class="dlg-log" role="log" tabindex="0" aria-label="Переписка"></div>
       <form class="dlg-pult" novalidate></form>
     </div>
@@ -471,9 +477,10 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}html #futer{margin-top:0;padding-t
         <p><b>«Голодные тигры».</b> Игра-дневник питания: ИИ&nbsp;разбирает надиктованную фразу, за&nbsp;серии дней даются бейджи.</p>
       </div>
     </div>
+    <p class="shc-let">Больше <b>10&nbsp;лет</b> опыта</p>
     <div class="shc-korob">
       <div class="shc-shit">
-        <picture><source media="(max-width:760px)" srcset="bloki/shchit/img/uzk-maria-okno.webp"><img src="bloki/shchit/img/shir-maria-okno.webp" width="2016" height="896" loading="lazy" decoding="async" alt="Мария Элькина, больше 10 лет опыта" draggable="false"></picture>
+        <picture><source media="(max-width:760px)" srcset="bloki/shchit/img/uzk-maria.webp"><img src="bloki/shchit/img/shir-maria.webp" width="2016" height="896" loading="lazy" decoding="async" alt="Мария Элькина, больше 10 лет опыта" draggable="false"></picture>
       </div>
       <a class="shc-obo" href="obo-mne/">Обо мне</a>
     </div>
@@ -488,34 +495,31 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}html #futer{margin-top:0;padding-t
   </div>
 </section>
 
-<section class="soc" id="social" aria-labelledby="soc-imya soc-zag">
+<dialog class="soc" id="social" aria-labelledby="soc-zag">
+  <button class="soc-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="soc-list">
     <div class="soc-l">
-      <p class="soc-razdel" id="soc-imya">Социальные проекты</p>
-      <h2 class="soc-zag" id="soc-zag">Помогаете <span class="soc-sl soc-est">животным</span>, <span class="soc-sl">старикам</span> или&nbsp;<span class="soc-sl">детям</span>?</h2>
-      <p class="soc-vvod">Нужен сайт для&nbsp;<span class="soc-sl">храма</span> или&nbsp;приюта? Расскажите. Такие проекты я&nbsp;делаю бесплатно.</p>
-      <div class="soc-foto" aria-hidden="true">
-        <img class="soc-est" src="bloki/social/img/sobaka.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
-        <img src="bloki/social/img/babushka.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
-        <img src="bloki/social/img/deti.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
-        <img class="soc-hram" src="bloki/social/img/hram.webp" width="1200" height="800" loading="lazy" decoding="async" alt="">
-      </div>
+      <h2 class="soc-zag" id="soc-zag" tabindex="-1">Социальные проекты</h2>
+      <p class="soc-vvod">Нужен сайт для&nbsp;храма или&nbsp;приюта? Расскажите. Такие проекты я&nbsp;делаю бесплатно.</p>
+      <figure class="soc-foto">
+        <img src="bloki/social/img/shchenok.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Радостный щенок смотрит вверх">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:01_puppy_portrait_Kim_8_weeks.jpg" target="_blank" rel="noopener">Фото: Marilyn Peddle</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.ru" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;2.0</a></figcaption>
+      </figure>
     </div>
     <div class="soc-karta">
       <form class="soc-f" novalidate>
-        <div class="soc-rost"><label class="soc-lab" for="soc-o">Кому помогаете и&nbsp;что нужно</label>
-        <textarea class="soc-pole" id="soc-o" name="proekt" rows="3" maxlength="700" placeholder="Приют для&nbsp;собак, нужен&nbsp;сайт"></textarea><p class="soc-osh soc-o-o"></p></div>
-        <div><label class="soc-lab" for="soc-im">Как вас зовут</label>
-        <input class="soc-pole" id="soc-im" name="given-name" autocomplete="given-name" maxlength="40"><p class="soc-osh soc-im-o"></p></div>
-        <div><p class="soc-lab">Куда ответить</p><div class="soc-sv"></div></div>
+        <div><label class="soc-lab" for="soc-o">Кому помогаете и&nbsp;что нужно</label>
+        <textarea class="soc-pole" id="soc-o" name="proekt" rows="2" maxlength="700" placeholder="Приют для&nbsp;собак, нужен&nbsp;сайт"></textarea><p class="soc-osh soc-o-o"></p></div>
+        <div><label class="soc-chtec" for="soc-im">Как вас зовут</label>
+        <input class="soc-pole" id="soc-im" name="given-name" autocomplete="given-name" maxlength="40" placeholder="Как вас зовут"><p class="soc-osh soc-im-o"></p></div>
+        <div><div class="soc-sv"></div></div>
         <div class="soc-sg"></div>
         <div><button class="soc-kn" type="submit">Рассказать о&nbsp;проекте</button><p class="soc-osh soc-ne"></p></div>
       </form>
       <div class="soc-itog" tabindex="-1" hidden></div>
-      <noscript><p>Чтобы отправить форму, включите JavaScript.</p></noscript>
     </div>
   </div>
-</section>
+</dialog>
 
 <footer class="ft" id="futer">
   <svg class="ft-kraj" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V70C240 10 480 130 720 70S1200 10 1440 70V150Z"/></svg>
@@ -543,16 +547,16 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}html #futer{margin-top:0;padding-t
 <script src="bloki/ekran/ekran.js?v=9b0ed8" defer></script>
 <script src="bloki/polet/fon-obshchij.js?v=e774b9" defer></script>
 <script src="bloki/formy-obshee.js?v=1c165c" defer></script>
-<script src="bloki/che/che.js?v=fd33c7" defer></script>
-<script src="bloki/raboty/raboty.js?v=9ab165" defer></script>
-<script src="bloki/dialog/dialog.js?v=2fc2e0" defer></script>
+<script src="bloki/che/che.js?v=fd15ea" defer></script>
+<script src="bloki/raboty/raboty.js?v=1c7776" defer></script>
+<script src="bloki/dialog/dialog.js?v=28e24c" defer></script>
 <script src="bloki/boty/boty.js?v=12c09c" defer></script>
 <script src="bloki/polet/polet.js?v=5f8a9c" defer></script>
-<script src="bloki/brending/brending.js?v=ae4d68" defer></script>
-<script src="bloki/tigry/tigry.js?v=f4aeeb" defer></script>
-<script src="bloki/globus/globus.js?v=f718f8" defer></script>
-<script src="bloki/shchit/shchit.js?v=3c358c" defer></script>
-<script src="bloki/social/social.js?v=2fe874" defer></script>
+<script src="bloki/brending/brending.js?v=9acf47" defer></script>
+<script src="bloki/tigry/tigry.js?v=cc2104" defer></script>
+<script src="bloki/globus/globus.js?v=fea724" defer></script>
+<script src="bloki/shchit/shchit.js?v=c42720" defer></script>
+<script src="bloki/social/social.js?v=dcd6fe" defer></script>
 <script src="bloki/futer/futer.js?v=4d4cf3" defer></script>
 <script src="bloki/shlejf/shlejf.js?v=1cd2c6" defer></script>
 </body>

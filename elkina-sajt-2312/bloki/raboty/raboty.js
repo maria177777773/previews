@@ -241,11 +241,35 @@ const seredina=()=>{const l=Z.parentElement;if(lenta.scrollWidth>lenta.clientWid
 seredina();addEventListener('load',seredina,{once:true});
 })();
 
-/* «Ковёр-самолёт»: ролик грузится у экрана и летит, только пока виден */
+/* «Ковёр-самолёт»: у экрана ролик грузится; на виду 3 секунды представляем Барсика стрелкой, потом полёт */
 (()=>{'use strict';
 const N=document.querySelector('.rb-kv-nebo[data-src]');if(!N)return;
-const v=N.querySelector('video'),tiho=matchMedia('(prefers-reduced-motion:reduce)');let vidno=false;v.muted=true;
-const hod=()=>{if(vidno&&!tiho.matches){if(!v.src)v.src=N.dataset.src;v.play().catch(()=>{});}else v.pause();};
-v.addEventListener('playing',()=>N.classList.add('rb-letit'));tiho.addEventListener('change',hod);
-new IntersectionObserver(e=>{vidno=e[e.length-1].isIntersecting;hod();},{rootMargin:'200px'}).observe(N);
+const v=N.querySelector('video'),img=N.querySelector('img'),Z=N.querySelector('.rb-kv-znak'),p=Z.querySelector('p'),dyra=Z.querySelector('i'),
+ svg=Z.querySelector('svg'),[drevko,ostrie]=svg.querySelectorAll('path'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
+// знакомство один раз: при следующем заходе сразу полёт (сбросить: localStorage.removeItem('rb-barsik'))
+let bylo=false;try{bylo=localStorage.getItem('rb-barsik')==='1';}catch(e){}
+let ryadom=false,vidno=false,shlo=bylo,gotovo=bylo;v.muted=true;
+// стрелка целит в кота на картинке: те же cover и object-position 46% 50%, что у постера 1440x900
+const celit=()=>{const W=N.clientWidth,H=N.clientHeight;if(!W)return;const k=Math.max(W/1440,H/900),x0=(W-1440*k)*.46,y0=(H-900*k)*.5,X=x=>x0+x*k,Y=y=>y0+y*k;
+  dyra.style.cssText=`--x:${X(742)}px;--y:${Y(445)}px;--a:${150*k}px;--b:${235*k}px`;
+  const uzko=W<700,a=p.offsetLeft,b=p.offsetTop;
+  // широкий блок: от низа подписи дугой в бок кота; телефон: от верха подписи снизу вверх в лапы и грудь
+  const s=uzko?[a+p.offsetWidth*.16,b-8]:[a+Math.min(p.offsetWidth*.42,230),b+p.offsetHeight+22],
+    f=uzko?[X(668),Y(548)]:[X(660),Y(505)],
+    c=uzko?[s[0]-10,f[1]+(s[1]-f[1])*.15]:[s[0]+(f[0]-s[0])*.1,f[1]+(H*.13)];
+  const u=Math.atan2(f[1]-c[1],f[0]-c[0]),d=Math.max(20,Math.min(46,W*.032)),kr=g=>`${f[0]-d*Math.cos(u+g)} ${f[1]-d*Math.sin(u+g)}`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  drevko.setAttribute('d',`M${s}Q${c} ${f}`);ostrie.setAttribute('d',`M${kr(.55)}L${f}L${kr(-.55)}`);};
+const letet=()=>{if(vidno&&gotovo&&!tiho.matches){if(!v.src)v.src=N.dataset.src;v.play().catch(()=>{});}else v.pause();};
+const predstavit=()=>{if(shlo||!vidno||tiho.matches)return;shlo=true;celit();N.classList.add('rb-znakomim');
+  setTimeout(()=>{try{localStorage.setItem('rb-barsik','1');}catch(e){}gotovo=true;if(v.currentTime)v.currentTime=0;N.classList.add('rb-poznakomil');letet();},3000);};
+// без анимаций: подпись и стрелка стоят, ролика нет
+const pokoj=()=>{N.classList.toggle('rb-pokoj',tiho.matches);if(tiho.matches){celit();v.pause();}else{predstavit();letet();}};
+if(!bylo)N.classList.add('rb-zhdet');
+v.addEventListener('playing',()=>N.classList.add('rb-letit'));tiho.addEventListener('change',pokoj);
+new ResizeObserver(celit).observe(N);document.fonts&&document.fonts.ready.then(celit);
+new IntersectionObserver(e=>{ryadom=e[e.length-1].isIntersecting;if(ryadom&&!v.src&&!tiho.matches){v.preload='auto';v.src=N.dataset.src;}},{rootMargin:'600px'}).observe(N);
+new IntersectionObserver(e=>{vidno=e[e.length-1].intersectionRatio>=.6;if(vidno)(img.decode?img.decode().catch(()=>{}):Promise.resolve()).then(predstavit);
+  if(!e[e.length-1].isIntersecting)v.pause();else letet();},{threshold:[0,.6]}).observe(N);
+pokoj();
 })();

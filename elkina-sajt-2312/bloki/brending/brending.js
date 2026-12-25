@@ -1284,23 +1284,31 @@ sek.addEventListener('pointermove', function (e) {
   scena.style.setProperty('--br-ny', ((e.clientY - r.top) / r.height - 0.5) * -6 + 'deg');
 });
 
-// ---- автопоказ: пуф сам меняет наряд, пока посетитель ничего не тронул ----
-var POKAZ = ['fuchsia', 'powder', 'coral', 'g-sunset', 'g-aurora', 'u-lapka'], KADR = 4000, nomerP = 0, pokaz = !tiho.matches, tajP = 0, naEkrane = false;
-var SHIROKO = matchMedia('(min-width:1181px)');   // на узком экране вкладку не переключаем: страница под пальцем не прыгает
+// ---- автосмена цвета: каждые 3 секунды, по кругу; после действий посетителя пауза 12 секунд и дальше ----
+var KRUG = ['fuchsia', 'electric', 'lime', 'coral', 'violet', 'yellow', 'emerald', 'g-sunset', 'sky', 'red', 'mint', 'g-aurora', 'orange', 'navy', 'lavender', 'g-ocean', 'powder', 'green', 'g-berry', 'terra'];
+var KADR = 3000, PEREDYSHKA = 12000, zhdiDo = 0, proshl = 0, tajP = 0, naEkrane = false;
 function zavod() {
   clearTimeout(tajP);
-  if (pokaz && gotov && tekM && naEkrane && !document.hidden) tajP = setTimeout(smena, KADR);
+  if (!tiho.matches && gotov && tekM && naEkrane && !document.hidden) tajP = setTimeout(smena, Math.max(300, (proshl || Date.now()) + KADR - Date.now(), zhdiDo - Date.now()));
 }
 function smena() {
-  if (!pokaz || !naEkrane || tiho.matches) return;
-  vid.kreslo = { c: POKAZ[++nomerP], ink: null };
-  if (nomerP === POKAZ.length - 1) pokaz = false;
-  else if (nomerP === POKAZ.length - 2) { var u = tkan(POKAZ[nomerP + 1]); Mockup.loadImage(fotoUzora(u)).then(function (i) { u.img = i; }, function () {}); }
-  sverka(SHIROKO.matches); obnovi(false, 'kreslo').then(zavod);
+  if (!naEkrane || tiho.matches || document.hidden) return;
+  var a = document.activeElement;
+  // пока посетитель пишет название, цвет под рукой не меняем
+  if (Date.now() < zhdiDo || (a && sek.contains(a) && a.matches('textarea,input:not([type=radio]):not([type=checkbox])'))) return zavod();
+  var id = sost.izd; proshl = Date.now();
+  vid[id] = { c: KRUG[(KRUG.indexOf(vid[id].c) + 1) % KRUG.length], ink: null };
+  sverka();
+  obnovi(false, id).then(function () {
+    if (!naPufe(id) && holst.animate) holst.animate([{ opacity: 0.4 }, { opacity: 1 }], { duration: 600, easing: 'ease-out' });
+    zavod();
+  });
 }
-function hvatit() { pokaz = false; clearTimeout(tajP); }
+function hvatit() { zhdiDo = Date.now() + PEREDYSHKA; zavod(); }
 ['click', 'input', 'change', 'drop'].forEach(function (s) { sek.addEventListener(s, hvatit, true); });
 sek.addEventListener('keydown', function (e) { if (e.key !== 'Tab') hvatit(); }, true);
+// ленту образцов листают пальцем или колесом: не выдёргиваем её из-под руки
+['touchstart', 'wheel'].forEach(function (s) { sek.addEventListener(s, function (e) { if (e.target.closest && e.target.closest('.br-obr, .br-lenta')) hvatit(); }, { capture: true, passive: true }); });
 document.addEventListener('visibilitychange', zavod);
 
 function start0() {

@@ -20,9 +20,9 @@
 
 /* эмодзи игры крупным пикселем, листы по 8 в ряд */
 .tgr-e{display:inline-block;width:var(--r,40px);height:var(--r,40px);font-size:calc(var(--r,40px)*.8);line-height:1;flex:none}
-.tgr-spr{background:url(img/melk.png?v=n25) calc(var(--r,40px)*var(--x)*-1) calc(var(--r,40px)*var(--y)*-1)/calc(var(--r,40px)*8) auto no-repeat;image-rendering:pixelated}
-.tgr-krup{background-image:url(img/krup.png?v=n25)}
-.tgr-edas{background-image:url(img/eda.png?v=n25)}
+.tgr-spr{background:url(img/melk.png?v=vzr2512) calc(var(--r,40px)*var(--x)*-1) calc(var(--r,40px)*var(--y)*-1)/calc(var(--r,40px)*8) auto no-repeat;image-rendering:pixelated}
+.tgr-krup{background-image:url(img/krup.png?v=vzr2512)}
+.tgr-edas{background-image:url(img/eda.png?v=vzr2512)}
 
 /* едущие обои */
 .tgr-oboi{position:absolute;z-index:-1;inset:-192px 0 0 -192px;opacity:.13;image-rendering:pixelated;background:url(img/oboi.png) 0 0/192px 192px;animation:tgr-edut 14s linear infinite;pointer-events:none}
@@ -145,6 +145,8 @@
 .tgr-tels{position:relative;height:270px;overflow:hidden;border-bottom:7px solid var(--tgr-ch)}
 .tgr .tgr-tel{position:absolute;top:16px;width:200px;height:auto;border:7px solid var(--tgr-ch);border-radius:28px;display:block}
 .tgr-tel1{left:calc(50% - 206px);transform:rotate(-5deg)}.tgr-tel2{left:calc(50% + 6px);transform:rotate(5deg)}
+/* левый телефон стоит ниже: край блока режет дневник после двух верхних дней */
+.tgr .tgr-tel1{top:72px}
 .tgr-vtx{font-size:22px;font-weight:700;line-height:1.35;max-width:26em;text-wrap:pretty}
 .tgr .tgr-vsya .tgr-kn{width:100%;max-width:380px;margin-top:18px}
 
@@ -175,7 +177,7 @@
   .tgr-zvan{font-size:min(13.6vw,84px)}.tgr .tgr-zvan{margin:14px 0 12px .06em}
   .tgr-zs{font-size:19px}.tgr .tgr-fin .tgr-okno{margin-top:16px;font-size:16px}
   .tgr-vsya{grid-template-columns:minmax(0,1fr);gap:14px}.tgr .tgr-vsya{margin-top:24px}
-  .tgr-tels{height:220px}.tgr .tgr-tel{width:150px;border-width:5px;border-radius:20px}.tgr-tel1{left:calc(50% - 158px)}.tgr-tel2{left:calc(50% + 8px)}
+  .tgr-tels{height:220px}.tgr .tgr-tel{width:150px;border-width:5px;border-radius:20px}.tgr-tel1{left:calc(50% - 158px)}.tgr .tgr-tel1{top:68px}.tgr-tel2{left:calc(50% + 8px)}
   .tgr-vtx{font-size:19px}.tgr .tgr-vsya .tgr-kn{max-width:none}
 }
 @media (max-width:359px){.tgr-lev{grid-template-columns:96px minmax(0,1fr)}.tgr-tigr{--r:96px}.tgr .tgr-pl{font-size:12px}.tgr-po{font-size:13px}}

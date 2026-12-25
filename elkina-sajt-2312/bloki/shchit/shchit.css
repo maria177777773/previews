@@ -52,3 +52,10 @@
 /* кнопка «Обо мне» только на кадре с Марией: на других гранях она закрывала текст макетов */
 .shc-obo{transition:transform .2s,background-color .2s,opacity .3s,visibility 0s}
 .shc-nutro:has(.shc-kn[aria-pressed=true]) .shc-obo{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+/* на телефоне на самом кадре нет надписи про опыт: ставим её строкой над щитом, только на кадре с Марией */
+.shc p.shc-let{display:none}
+@media(max-width:760px){
+  .shc p.shc-let{display:block;margin:0 0 14px;font-weight:600;font-size:clamp(30px,9vw,44px);line-height:1;letter-spacing:-.04em;white-space:nowrap;transition:opacity .3s,visibility 0s}
+  .shc-let b{font-weight:800;color:#ffe600}
+  .shc-nutro:has(.shc-kn[aria-pressed=true]) .shc-let{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+}

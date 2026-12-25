@@ -191,12 +191,14 @@ const podhod = new IntersectionObserver(e => {
 }, { rootMargin: '150% 0px' });
 podhod.observe(blok);
 if (!tiho.matches) {
-  vse.forEach(s => s.el.classList.add('om-zhdet', 'om-bez'));
+  // прилетает только треть снимков (каждый третий), остальные уже на местах
+  const letyat = vse.filter(s => s.i % 3 === 0);
+  letyat.forEach(s => s.el.classList.add('om-zhdet', 'om-bez'));
   const o = new IntersectionObserver(zz => {
     let k = 0;
     for (const e of zz) if (e.isIntersecting) { const s = vse.find(a => a.el === e.target); o.unobserve(e.target); upal(s, shirQ.matches ? 110 * k++ : 90 * Math.max(0, 3 - (s.i - s.st.verh + s.st.sn.length) % s.st.sn.length)); }
   }, { threshold: .12 });
-  vse.forEach(s => o.observe(s.el));
+  letyat.forEach(s => o.observe(s.el));
 }
 
 /* ---- ролик играет, только пока виден */
@@ -237,7 +239,7 @@ const razmer = d => {
   const W = krupno.clientWidth - 24, H = krupno.clientHeight - 24, a = +d.dataset.ar, w = Math.min(W, H * a, 960);
   d.style.setProperty('--bw', w + 24 + 'px'); d.style.setProperty('--bh', w / a + 24 + 'px');
 };
-const podpis = n => { tekst.textContent = vse[n].pod; schet.textContent = `${n + 1} из ${vse.length}`; };
+const podpis = n => { tekst.textContent = vse[n].pod; tekst.classList.toggle('om-melko', vse[n].el.classList.contains('om-melko')); schet.textContent = `${n + 1} из ${vse.length}`; };
 const otkryt = n => {
   tek = n; zakr = false; podpis(n); okno.showModal(); document.documentElement.style.overscrollBehavior = 'none';
   krupno.textContent = ''; bol = bolshoj(n); krupno.append(bol); razmer(bol); resheniya.forEach(f => f());

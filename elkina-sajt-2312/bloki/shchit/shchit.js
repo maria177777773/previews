@@ -4,7 +4,7 @@
 const blok = document.getElementById('shchit');
 if (!blok) return;
 const shit = blok.querySelector('.shc-shit'), knopki = [...blok.querySelectorAll('.shc-kn')], slova = [...blok.querySelectorAll('.shc-slova p')];
-const BAZA = blok.dataset.img || 'img/', IMENA = ['maria-okno', 'sajty', 'boty', 'ii', 'paneli', 'avto', 'igry'], N = IMENA.length;
+const BAZA = blok.dataset.img || 'img/', IMENA = ['maria', 'sajty', 'boty', 'ii', 'paneli', 'avto', 'igry'], N = IMENA.length;
 const uzkQ = matchMedia('(max-width:760px)'), tiho = matchMedia('(prefers-reduced-motion:reduce)');
 const q = new URLSearchParams(location.search), stoit = q.has('shc-g') ? +q.get('shc-g') : null; // съёмка: ?shc-g=0..1&shc-n=3
 const krug = n => ((n % N) + N) % N, ogr = (x, a, b) => Math.max(a, Math.min(b, x));

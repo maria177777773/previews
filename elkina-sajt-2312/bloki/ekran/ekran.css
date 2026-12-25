@@ -272,21 +272,24 @@
 .ek-sl .ek-sc-kejsy.ek-da img:nth-child(1){animation-delay:.3s,-1s}.ek-sl .ek-sc-kejsy.ek-da img:nth-child(2){animation-delay:.4s,-3s}.ek-sl .ek-sc-kejsy.ek-da img:nth-child(3){animation-delay:.5s,-2s}.ek-sl .ek-sc-kejsy.ek-da img:nth-child(4){animation-delay:.6s,-.4s}
 @keyframes ek-veer{from{translate:0 4cqw;scale:.45}}
 @keyframes ek-kach{from{rotate:calc(var(--r) - 3deg)}to{rotate:calc(var(--r) + 3deg)}}
-.ek-sc-igry{background:#ff2e88}
-.ek-sc-shar{position:absolute;left:25cqw;top:38cqw;width:50cqw;height:50cqw;border-radius:50%;background:#2b63d9;overflow:hidden;box-shadow:0 0 0 max(1.5px,.3cqw) #fff}
+/* фон коллекции игр сам плавно перетекает из цвета в цвет */
+.ek-sc-igry{background:linear-gradient(135deg,#ff2e88,#d92ce0 25%,#9b3dff 50%,#118dff 75%,#00b8c4) 0 0/400% 400%}
+.ek-sl .ek-sc-igry{animation:ek-fon-igry 9s ease-in-out infinite alternate}
+@keyframes ek-fon-igry{to{background-position:100% 100%}}
+.ek-sc-shar{position:absolute;left:55cqw;top:18cqw;width:28cqw;height:28cqw;border-radius:50%;background:#2b63d9;overflow:hidden;box-shadow:0 0 0 max(1.5px,.3cqw) #fff}
 .ek-m .ek-sc-shar canvas{filter:brightness(1.25);position:absolute;inset:0;width:100%;height:100%}
 .ek-sc-shar::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgb(255 255 255/.38),transparent 46%),radial-gradient(circle at 36% 30%,transparent 48%,rgb(12 4 70/.42) 100%)}
-/* рот: 4 кадра из _src/tigr_rot.py, челюсть стоит на шаре, голова поднимается; еда лежит слоем выше тигра и гаснет внутри открытого рта */
-.ek-sc-tigr{position:absolute;left:38.25cqw;top:11.3cqw;width:23.5cqw;height:28.2cqw;background:url(img/igra-tigr-rot.png) 0 0/400% 100%;image-rendering:pixelated;transform-origin:50% 95%}
+/* тигр слева, планета отдельно справа сверху. Рот: 4 кадра из _src/tigr_rot.py, голова поднимается; еда лежит слоем выше тигра и гаснет внутри открытого рта */
+.ek-sc-tigr{position:absolute;left:18cqw;top:22cqw;width:32cqw;height:38.4cqw;background:url(img/igra-tigr-rot.png) 0 0/400% 100%;image-rendering:pixelated;transform-origin:50% 95%}
 @keyframes ek-tigr{0%,72%,100%{transform:none}10%{transform:scale(1.1,.86)}20%{transform:none}28%{transform:scale(1.07,.92)}46%{transform:translateY(-13%) scale(.96,1.05)}60%{transform:scale(1.06,.93)}}
 @keyframes ek-rot{0%,100%{background-position:0 0}74%,98%{background-position:33.333% 0}78%,96%{background-position:66.667% 0}82%{background-position:100% 0}}
-.ek-sc-eda{position:absolute;z-index:1;left:50cqw;top:63cqw;width:0;height:0}
-.ek-sc-eda i{position:absolute;left:-5cqw;top:-5cqw;width:10cqw;height:10cqw;background:url(img/igra-eda.webp) calc(var(--k)*25%) 0/500% 100%;transform:rotate(var(--u)) translateY(-31cqw)}
-.ek-sc-eda i:nth-child(1){--k:1;--u:38deg}.ek-sc-eda i:nth-child(2){--k:2;--u:68deg}.ek-sc-eda i:nth-child(3){--k:3;--u:-46deg}.ek-sc-eda i:nth-child(4){--k:1;--u:-76deg}
+.ek-sc-eda{position:absolute;z-index:1;left:34cqw;top:83.9cqw;width:0;height:0}
+.ek-sc-eda i{position:absolute;left:-5cqw;top:-5cqw;width:10cqw;height:10cqw;background:url(img/igra-eda.webp) calc(var(--k)*25%) 0/500% 100%;transform:rotate(var(--u)) translateY(-34cqw)}
+.ek-sc-eda i:nth-child(1){--k:1;--u:36deg}.ek-sc-eda i:nth-child(2){--k:2;--u:56deg}.ek-sc-eda i:nth-child(3){--k:3;--u:74deg}.ek-sc-eda i:nth-child(4){--k:1;--u:92deg}
 .ek-sl .ek-da .ek-sc-eda i{animation:ek-eda 5.6s linear infinite;animation-delay:-5.6s}
 .ek-sl .ek-da .ek-sc-eda i:nth-child(2){animation-delay:-1.4s}.ek-sl .ek-da .ek-sc-eda i:nth-child(3){animation-delay:-2.8s}
 .ek-sl .ek-da .ek-sc-eda i:nth-child(4){animation-delay:-4.2s}
-@keyframes ek-eda{0%{transform:rotate(100deg) translateY(-31cqw) scale(0)}7%{transform:rotate(94deg) translateY(-31cqw) scale(1)}90%{transform:rotate(26deg) translateY(-31cqw) scale(1);animation-timing-function:cubic-bezier(.4,0,.7,1)}97%{transform:rotate(0deg) translateY(-32cqw) scale(.44);opacity:1}98.6%{transform:rotate(0deg) translateY(-31.8cqw) scale(.34);opacity:1}99.1%,100%{transform:rotate(0deg) translateY(-31.6cqw) scale(.1);opacity:0}}
+@keyframes ek-eda{0%{transform:rotate(100deg) translateY(-34cqw) scale(0)}7%{transform:rotate(94deg) translateY(-34cqw) scale(1)}90%{transform:rotate(26deg) translateY(-34cqw) scale(1);animation-timing-function:cubic-bezier(.4,0,.7,1)}97%{transform:rotate(0deg) translateY(-35cqw) scale(.44);opacity:1}98.6%{transform:rotate(0deg) translateY(-34.8cqw) scale(.34);opacity:1}99.1%,100%{transform:rotate(0deg) translateY(-34.6cqw) scale(.1);opacity:0}}
 .ek-sc-mariya{background:#0b0838}
 .ek .ek-sc-mariya img{inset:0;width:100%;height:100%;object-fit:cover}
 .ek-sl .ek-sc-mariya.ek-da img{animation:ek-naezd-m 1.6s cubic-bezier(.2,.8,.2,1) backwards}

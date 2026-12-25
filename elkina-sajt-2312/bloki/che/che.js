@@ -229,9 +229,9 @@ if(!tiho.matches&&'IntersectionObserver'in window){const o=document.createElemen
  new IntersectionObserver((e,io)=>{if(e[e.length-1].isIntersecting){io.disconnect();setTimeout(()=>{if(o.isConnected&&!uhod)snyat(o);else o.remove();},350);}},{threshold:.6}).observe(T);}
 })();
 
-// «Клуб в телефоне»: ?klub=2 и ?klub=3 меняют оформление, без параметра блок остаётся прежним. Градиент ходит так же, как в прежнем виде.
+// «Клуб в телефоне»: ?klub=2 и ?klub=3 меняют оформление, без параметра вид 2 (выбор Маши 25.12), ?klub=1 прежний. Градиент ходит так же, как в прежнем виде.
 (()=>{'use strict';
-const v=new URLSearchParams(location.search).get('klub'),C=document.querySelector('section.che');if(!C||v!=='2'&&v!=='3')return;
+const v=new URLSearchParams(location.search).get('klub')||'2',C=document.querySelector('section.che');if(!C||v!=='2'&&v!=='3')return;
 const BAZA=C.dataset.baza||new URL('.',document.currentScript.src).href,APP='https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&mode=member&tab=';
 const E=[['glavnaya','home','вызов недели'],['golosa','vote','голосование за книгу'],['kniga','book','чтение книги по главам'],['vstrecha','meet','встреча клуба'],['nagrady','rewards','награды и портреты']];
 const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},tiho=matchMedia('(prefers-reduced-motion:reduce)');

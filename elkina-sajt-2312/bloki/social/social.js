@@ -1,22 +1,7 @@
-// Блок «Социальные проекты»: слово в тексте и фото сменяются вместе; короткая заявка. Нужен ../formy-obshee.js до этого файла.
+// Блок «Социальные проекты»: попап по ссылке «…#social» с короткой заявкой. Нужен ../formy-obshee.js до этого файла.
 (()=>{'use strict';
-const S=document.getElementById('social');if(!S||!window.ElkinaFormy)return;
+const S=document.getElementById('social');if(!S||!S.showModal||!window.ElkinaFormy)return;
 const O=window.ElkinaFormy.dlya(S,'soc-'),{$,$$,el,tiho}=O;
-
-/* смена: новое фото раскрывается кругом поверх прежнего, слово подчёркивается */
-const foto=$$('.soc-foto img'),slova=$$('.soc-sl');let n=0,t=0,vid=false;
-function dalshe(){
-  const j=(n+1)%foto.length,im=foto[j],st=foto[n];
-  if(!im.complete||!im.naturalWidth){im.loading='eager';return;} // ещё не загрузилось: ждём следующего круга
-  foto.forEach(x=>x.classList.remove('soc-bylo'));st.classList.add('soc-bylo');st.classList.remove('soc-est');im.classList.add('soc-est');
-  slova.forEach((s,i)=>s.classList.toggle('soc-est',i===j));n=j;
-  O.dvig(im,[{clipPath:'circle(0% at 22% 100%)'},{clipPath:'circle(130% at 22% 100%)'}],{duration:1100,easing:'cubic-bezier(.6,0,.2,1)'});
-}
-/* идёт, только пока блок на экране; человек пишет в форме: фото стоит */
-const hod=()=>{clearInterval(t);t=0;if(vid&&!tiho.matches&&!document.hidden&&!$('.soc-karta').contains(document.activeElement))t=setInterval(dalshe,3400);};
-new IntersectionObserver(z=>{vid=z[z.length-1].isIntersecting;if(vid)foto.forEach(i=>i.loading='eager');hod();},{threshold:.15}).observe(S);
-document.addEventListener('visibilitychange',hod);tiho.addEventListener('change',hod);
-$('.soc-karta').addEventListener('focusin',hod);$('.soc-karta').addEventListener('focusout',()=>setTimeout(hod,0));
 
 /* заявка */
 const F=$('.soc-f'),itog=$('.soc-itog'),o=$('#soc-o'),oO=$('.soc-o-o'),kn=$('.soc-kn'),ne=$('.soc-ne');
@@ -25,7 +10,8 @@ const proekt={prov:()=>O.osh(oO,o,oT()),fokus(){o.focus();}};
 o.addEventListener('input',()=>{if(oO.textContent&&!oT())O.osh(oO,o,'');});
 const imya=O.imya($('#soc-im'),$('.soc-im-o')),h=$('.soc-sv'),sv=O.svyaz(h),sg=O.soglasie($('.soc-sg'));
 // телефон первым и сразу открыт: сюда чаще пишут те, кому привычнее звонок
-const r=$('input[value=tel]',h);r.closest('.soc-sv-t').prepend(r.closest('label'));r.checked=true;r.dispatchEvent(new Event('change'));
+const r=$('input[value=tel]',h);r.closest('.soc-sv-t').prepend(r.closest('label'));
+const telefon=()=>{r.checked=true;r.dispatchEvent(new Event('change'));};telefon();
 h.setAttribute('aria-label','Куда ответить: телефон, Telegram или Max');
 
 F.addEventListener('submit',async e=>{
@@ -36,9 +22,35 @@ F.addEventListener('submit',async e=>{
   // номер целиком в одной строке; длинный ник Telegram может переноситься
   const kuda=el('p','kuda','Отвечу сюда: ');kuda.append(el('span',sv.dannye.vid==='tg'?'nik':'nom',sv.tekst));
   itog.append(el('p','spas',`Спасибо, ${imya.tekst}!`),el('p','','Прочитаю и отвечу, смогу ли взяться.'),kuda);
-  if(innerWidth>1000)F.parentElement.style.minHeight=F.parentElement.offsetHeight+'px';
+  if(innerWidth>760)F.parentElement.style.minHeight=F.parentElement.offsetHeight+'px';
   F.hidden=true;itog.hidden=false;itog.focus({preventScroll:true});O.skaji(`Спасибо, ${imya.tekst}! Заявка отправлена.`);
   O.dvig(itog,[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:500});
-  if(itog.getBoundingClientRect().top<0)itog.scrollIntoView({block:'center',behavior:tiho.matches?'auto':'smooth'});
+  S.scrollTop=0;
 });
+
+/* окно: открывается ссылкой на #social и адресом с #social; закрывается крестиком, Esc и нажатием мимо */
+let otkuda=null;
+function otkryt(ssylka){
+  if(S.open)return;
+  otkuda=ssylka||document.activeElement;
+  // после удачной отправки следующий раз открывается чистая форма
+  if(!itog.hidden){itog.replaceChildren();itog.hidden=true;F.hidden=false;F.parentElement.style.minHeight='';o.value='';imya.sbros();sv.sbros();telefon();sg.sbros();}
+  S.showModal();S.scrollTop=0;$('.soc-zag').focus({preventScroll:true});
+}
+S.addEventListener('close',()=>{
+  if(location.hash==='#social')history.replaceState(history.state,'',location.pathname+location.search);
+  if(otkuda&&otkuda!==document.body&&otkuda.isConnected)otkuda.focus({preventScroll:true});
+});
+$('.soc-x').addEventListener('click',()=>S.close());
+const mimo=e=>{const k=S.getBoundingClientRect();return e.target===S&&(e.clientX<k.left||e.clientX>k.right||e.clientY<k.top||e.clientY>k.bottom);};
+let vniz=false;
+S.addEventListener('pointerdown',e=>{vniz=mimo(e);});
+S.addEventListener('click',e=>{if(vniz&&mimo(e))S.close();vniz=false;});
+document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href$="#social"]');
+  if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.pathname!==location.pathname)return;
+  e.preventDefault();otkryt(a);
+});
+const poAdresu=()=>{if(location.hash==='#social')otkryt();};
+addEventListener('hashchange',poAdresu);poAdresu();
 })();
