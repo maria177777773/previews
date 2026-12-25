@@ -103,5 +103,6 @@
 }
 @media (prefers-reduced-motion:reduce){.ek-m-kn::before,.ek-m-kn:hover::before{animation:none;border-radius:58% 42% 47% 53%/46% 55% 45% 54%}.ek-m-kl{border-radius:50%}.ek .ek-m *,.ek .ek-m *::before,.ek .ek-m *::after{animation:none!important;transition:none!important}}
 .ek-pl>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ek-lenta-raboty a.ek-pl-ssyl{display:block;color:inherit;text-decoration:none}
 
 .ek-domoj{position:fixed;z-index:850;left:max(20px,1.7vw);top:24px;padding:14px 24px;border-radius:999px;background:#fff;color:#140c56;font:600 19px/1.4 Geologica,Arial,sans-serif;text-decoration:none}.ek-domoj:hover{background:#ffe600}.ek-domoj:focus-visible{outline:3px solid #ffd21a;outline-offset:3px}.sh{padding-right:calc(max(20px,1.7vw) + 84px)!important}@media(max-width:760px){.sh nav,.sh .sh-kn{display:none}.sh{min-height:76px}.kj-verh{padding-top:104px!important}}

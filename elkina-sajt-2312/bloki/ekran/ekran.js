@@ -300,11 +300,14 @@ const plKadr=n=>{plId=0;const d=Math.min(50,n-(plT||n));plT=n;let est1=false;for
 const plGo=()=>{if(tiho.matches||plStoit!==null){for(const p of zhivie)p.f(plStoit!==null?plStoit:p.konec);return;}if(!plId){plT=0;plId=requestAnimationFrame(plKadr);}};
 const plGl=new IntersectionObserver(e=>{for(const x of e){const p=x.target.ekPl;x.target.classList.toggle('ek-zh',x.isIntersecting);if(p){p.vid=x.isIntersecting;if(!p.vid&&p.stop)p.stop();}const vd=x.target.ekVd;if(vd){if(x.isIntersecting&&!tiho.matches)vd.play().catch(()=>{});else vd.pause();}}plGo();});
 // f: имя картинки img/l-<f>.webp, t: подпись, vid1: чем живёт плитка (см. LENTA), skor: скорость ролика, n: номер по порядку
-const plitka=([f,t,vid1,skor=1],n)=>{const li=el('li'),o=el('div','ek-pl'),rolik=/\.mp4$/.test(vid1||'')&&vid1;if(n%2)o.classList.add('ek-pl-proezd');
+const plitka=([f,t,vid1,skor=1,knopka],n)=>{const li=el('li'),o=el('div','ek-pl'),rolik=/\.mp4$/.test(vid1||'')&&vid1;if(n%2)o.classList.add('ek-pl-proezd');
   if(rolik){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp?v=5`});vd.setAttribute('aria-label',t);vd.src=/^https?:/.test(rolik)?rolik:CDN+rolik;vd.defaultPlaybackRate=vd.playbackRate=skor;o.append(vd);o.ekVd=vd;}
   else if(SCENY[vid1]){const v=el('div','ek-pl-v ek-pl-'+f);o.append(v);o.setAttribute('aria-hidden','true');const s=SCENY[vid1](v);o.ekPl={t:0,vid:false,...s};zhivie.add(o.ekPl);s.f(0);}
   else{if(vid1==='stoit')o.classList.add('ek-pl-stoit');const im=new Image(880,495);im.loading='lazy';im.decoding='async';im.src=`${BAZA}l-${f}.webp`;im.alt=t;im.draggable=false;im.dataset.uiSnimok='';o.append(im);}
-  plGl.observe(o);li.append(o,el('p','',t));return li;};
+  plGl.observe(o);let kuda=li;
+  // пятым можно дать селектор кнопки на главной: плитка ведёт туда же, куда она
+  if(knopka){kuda=el('a','ek-pl-ssyl');kuda.href=document.querySelector(knopka)?.href||'#kover';kuda.draggable=false;li.append(kuda);}
+  kuda.append(o,el('p','',t));return li;};
 
 // ---------- бегущие строки
 // новая плитка = одна строка: ['имя','Подпись','чем живёт']; картинка 16:9 лежит в img/l-<имя>.webp
@@ -324,7 +327,7 @@ const LENTA=[
 ['bot-kp','Бот делает КП из одной фразы'],
 ['baikal','Байкал: зимний тур','baikal'],
 ['stena','Книжный клуб Че'],
-['trenazher','Игра: тренажёр продаж'],
+['kover','Игра «Ковёр-самолёт» с котом Барсиком','https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/kover-polet-2512.mp4',1,'.rb-kv-kn'],
 ['dogovor','Бот собирает договор и счёт из переписки','dogovor'],
 ['hr-panel','HR-панель','hr'],
 ];
@@ -345,9 +348,9 @@ blok.querySelectorAll('.ek-lenta').forEach(l=>{
   l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')navel=true;});l.addEventListener('pointerleave',()=>navel=false);
   l.addEventListener('focus',()=>fok=l.matches(':focus-visible'));l.addEventListener('blur',()=>fok=false);
   l.addEventListener('keydown',e=>{const k={ArrowLeft:120,ArrowRight:-120}[e.key];if(k&&!tiho.matches){e.preventDefault();x+=k;}});
-  l.addEventListener('pointerdown',e=>{if(tiho.matches)return;tyan={x:e.clientX,b:x};l.setPointerCapture(e.pointerId);l.classList.add('ek-tyanut');});
+  l.addEventListener('pointerdown',e=>{if(tiho.matches)return;tyan={x:e.clientX,b:x,x0:e.clientX,a:e.button?null:e.target.closest('a')};l.setPointerCapture(e.pointerId);l.classList.add('ek-tyanut');});
   l.addEventListener('pointermove',e=>{if(tyan){x+=e.clientX-tyan.x;tyan.x=e.clientX;}});
-  for(const n of['pointerup','pointercancel'])l.addEventListener(n,()=>{tyan=null;l.classList.remove('ek-tyanut');});
+  for(const n of['pointerup','pointercancel'])l.addEventListener(n,e=>{if(n==='pointerup'&&tyan&&tyan.a&&Math.abs(e.clientX-tyan.x0)<6)location.href=tyan.a.href;tyan=null;l.classList.remove('ek-tyanut');});
 });
 
 // ---------- меню-клякса: кнопка всегда под рукой, по нажатию клякса растекается на весь экран
