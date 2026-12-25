@@ -18,7 +18,9 @@ const RAZV=[
  [p('b23'),p('b20')],[a('vstrecha','Встреча','#ffe600'),p('v6')],G('g11','#1f46ff'),
  [p('b25'),p('b13')],[{t:'s',i:['g3','g16']},p('b16')],[a('glavnaya','Вызовы','#d2231c','#fff'),p('v9')],G('g17','#f0eadb'),
  [p('b27'),a('nagrady','Награды','#6a2cf5','#fff')],G('g15','#111')];
-const STENA=[['b9',-1,-.42,-8,.86],['v2',-1,.03,5,.42],['v11',-1,.47,7,.82],['v8',1,-.43,7,.86],['v3',1,.02,-6,.42],['v7',1,.46,-8,.82]];// плакат, сторона, высота, наклон, отступ от края экрана
+// плакаты лежат дугой вокруг книги: слева «(», справа «)». Угол на дуге даёт и место, и наклон, поэтому ряд ровный
+const DUGA=[['b23','b9','v2','v11'],['v8','v9','v3','v7']],UG=[-1,-.36,.3,.9];
+const STENA=DUGA.flatMap((r,j)=>r.map((i,n)=>[i,j?1:-1,UG[n]]));// плакат, сторона, место на дуге от -1 (верх) до 1 (низ)
 const EKR={golosa:'голосование за книгу',kniga:'чтение книги по главам',vstrecha:'встреча клуба по сценарию',glavnaya:'вызов недели',nagrady:'песо и коллекция портретов'};
 const imya=o=>o.t==='a'?'Экран клуба: '+EKR[o.i]:o.t==='s'?o.i.map(imya0).join('. '):o.t==='0'?'':imya0(o.i),imya0=i=>'Плакат «'+P[i]+'»';
 let KN=[];// [{l,r}]
@@ -26,7 +28,7 @@ const sobrat=()=>{
  if(!odna.matches)return RAZV.map(r=>r.G?{l:{t:'g',i:r.i,fon:r.fon},r:{t:'g',i:r.i,fon:r.fon}}:{l:r[0],r:r[1]});
  const v=[],pust={t:'0'};let zh=null;
  for(const r of RAZV){if(r.G){if(zh){v.push({t:'s',i:[zh,r.i]});zh=null;}else zh=r.i;}else v.push(...r);}
- for(const s of STENA)v.push(p(s[0]));
+ const est=new Set(RAZV.flatMap(r=>r.G?[]:r.map(o=>o.i)));for(const s of STENA)if(!est.has(s[0]))v.push(p(s[0]));
  return v.map(r=>({l:pust,r}));
 };
 const kart=(f,alt,c)=>{const i=el('img',c);i.decoding='sync';i.draggable=false;i.alt=alt||'';if(!f.startsWith('a-'))i.dataset.uiSnimok='';/* плакат, не фото: вертикальный формат законный */i.src=BAZA+'img/'+f+'.webp';return i;};
@@ -46,7 +48,7 @@ const sc=$('.che-scena'),mir=el('div','che-mir'),kn=el('div','che-kniga');
 const doskL=el('div','che-dosk che-dosk-l'),doskP=el('div','che-dosk che-dosk-p'),obL=el('div','che-obrez che-obrez-l'),obP=el('div','che-obrez che-obrez-p'),
  stL=el('div','che-st che-st-l'),stP=el('div','che-st che-st-p'),tL=el('div','che-ten che-ten-l'),tP=el('div','che-ten che-ten-p');
 kn.append(doskL,doskP,obL,obP,stL,stP,tL,tP);
-for(const[i,x,y,r,k]of STENA){const e=el('div','che-plakat');e.style.cssText=`--che-x:${x};--che-y:${y};--che-r:${r}deg;--che-k:${k}`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
+for(const[i,x,u]of STENA){const e=el('div','che-plakat'),f=u*.92;e.style.cssText=`--che-x:${x};--che-s:${(Math.sin(f)/Math.sin(.92)).toFixed(3)};--che-g:${((1-Math.cos(f))/(1-Math.cos(.92))).toFixed(3)};--che-r:${(x*u*21).toFixed(1)}deg`;e.setAttribute('aria-hidden','true');mir.append(e);e.dataset.i=i;}
 mir.append(kn);sc.append(mir);
 const schet=$('.che-schet'),chtec=$('.che-chtec');
 let W=0,H=0,s=0,hod=null,intro=null,otkryta=false;
@@ -189,7 +191,8 @@ const vybor=i=>{fi=i;const f=FR[i];f.o=f.o||[...f.v].map(c=>parseInt(c,36)/35);
  vol.replaceChildren(...f.o.map(x=>{const b=el('b');b.style.height=Math.max(7,x*100)+'%';return b;}));
  fr.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));};
 const kadr=()=>{gid=0;const q=zv&&zv.duration?zv.currentTime/zv.duration:0,f=FR[fi];
- [...vol.children].forEach((b,j)=>b.classList.toggle('che-byl',j/48<q));[...es.children].forEach((n,j)=>n.classList.toggle('che-skaz',q>=f.nach[j]));
+ const ig=zv&&!zv.paused&&!tiho.matches,gr=ig?f.o[Math.min(47,Math.floor(q*48))]||0:0,tt=performance.now()/90;
+ [...vol.children].forEach((b,j)=>{b.classList.toggle('che-byl',j/48<q);b.style.scale=ig?'1 '+(1+gr*1.1*Math.abs(Math.sin(tt+j*1.9))).toFixed(2):'';});[...es.children].forEach((n,j)=>n.classList.toggle('che-skaz',q>=f.nach[j]));
  play.style.setProperty('--che-gr',zv&&!zv.paused?(f.o[Math.min(47,Math.floor(q*48))]||0).toFixed(2):0);
  if(zv&&!zv.paused)gid=requestAnimationFrame(kadr);};
 const stop=()=>{pleer.classList.remove('che-igraet');play.setAttribute('aria-label','Послушай Че');podp.textContent='Послушай';cancelAnimationFrame(gid);kadr();};
@@ -224,4 +227,32 @@ new IntersectionObserver(z=>{const a=document.activeElement;if(!z[z.length-1].is
 // обложка открывается, когда тетрадь доехала до экрана
 if(!tiho.matches&&'IntersectionObserver'in window){const o=document.createElement('div');o.className='che-staryj che-oblozhka';o.setAttribute('aria-hidden','true');o.innerHTML='<b>Че</b><i>от А до Я</i>';T.append(o);
  new IntersectionObserver((e,io)=>{if(e[e.length-1].isIntersecting){io.disconnect();setTimeout(()=>{if(o.isConnected&&!uhod)snyat(o);else o.remove();},350);}},{threshold:.6}).observe(T);}
+})();
+
+// «Клуб в телефоне»: ?klub=2 и ?klub=3 меняют оформление, без параметра блок остаётся прежним. Градиент ходит так же, как в прежнем виде.
+(()=>{'use strict';
+const v=new URLSearchParams(location.search).get('klub'),C=document.querySelector('section.che');if(!C||v!=='2'&&v!=='3')return;
+const BAZA=C.dataset.baza||new URL('.',document.currentScript.src).href,APP='https://maria177777773.github.io/knizhnyy-klub/app/?brand=che&mode=member&tab=';
+const E=[['glavnaya','home','вызов недели'],['golosa','vote','голосование за книгу'],['kniga','book','чтение книги по главам'],['vstrecha','meet','встреча клуба'],['nagrady','rewards','награды и портреты']];
+const el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e;},tiho=matchMedia('(prefers-reduced-motion:reduce)');
+let S=document.querySelector('#klub-ekrany');if(!S){S=el('section');S.id='klub-ekrany';C.after(S);}
+S.className='chk chk-'+v;S.setAttribute('aria-labelledby','chk-z');
+S.innerHTML='<div class="chk-karta">'+(v==='2'?'<div class="chk-sl">':'')+'<h2 id="chk-z"><span>Клуб'+(v==='2'?' в</span> <span>телефоне':'</span> <span>в телефоне')+'</span></h2>'
+ +'<a class="chk-kn" target="_blank" rel="noopener" href="'+APP+'home">Открыть клуб</a>'+(v==='2'?'</div>':'')+'<a class="chk-tel" target="_blank" rel="noopener"></a></div>';
+const karta=S.firstChild,tel=S.querySelector('.chk-tel');
+const kart=i=>{const m=el('img');m.src=BAZA+'img/a-'+E[i][0]+'.webp';m.width=600;m.height=1305;m.alt='';m.decoding='async';m.dataset.uiSnimok='';return m;};
+const ek=()=>el('span','chk-ek');
+let n=0,vert=null,ug=0,vidno=false,takt=0,smena=0,shag=0;
+const podpis=()=>{tel.href=APP+E[n][1];tel.setAttribute('aria-label','Экран клуба: '+E[n][2]);};
+if(v==='2'){const e=ek();e.append(kart(0));tel.append(e);}
+else{vert=el('span','chk-vert');const a=ek(),b=ek();a.append(kart(0));b.append(kart(1));vert.append(a,b);
+ for(let z=-10;z<=10;z+=2){const i=el('i');i.style.transform=`translateZ(${z}px)`;vert.append(i);}tel.append(vert);}
+podpis();
+const dalshe=async()=>{const k=(n+1)%E.length,m=kart(k);await m.decode().catch(()=>{});if(!vidno)return;n=k;podpis();
+ if(v==='2'){const e=tel.firstChild,st=e.lastChild;while(e.children.length>1)e.firstChild.remove();st.className='chk-star';m.className='chk-nov';e.append(m);const a=tel.classList.contains('chk-a');tel.classList.toggle('chk-a',!a);tel.classList.toggle('chk-b',a);}
+ else{ug+=180;vert.children[ug/180%2].replaceChildren(m);vert.style.transform=`rotateY(${ug}deg)`;}};
+const cvet=()=>karta.style.setProperty('--cv',(50-50*Math.cos(shag/400*Math.PI+1.1)).toFixed(2)+'%');cvet();
+const hod=()=>{clearInterval(takt);clearInterval(smena);if(!vidno||tiho.matches)return;takt=setInterval(()=>{shag++;cvet();},360);smena=setInterval(dalshe,3200);};
+tiho.addEventListener('change',hod);
+new IntersectionObserver(e=>{vidno=e[e.length-1].isIntersecting;hod();},{threshold:.15}).observe(S);
 })();

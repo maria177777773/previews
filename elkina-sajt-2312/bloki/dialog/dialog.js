@@ -5,7 +5,7 @@ const BAZA=S.dataset.baza||new URL('.',document.currentScript.src).href;
 const O=window.ElkinaFormy.dlya(S,'dlg-'),{$,$$,el,tiho}=O;
 const log=$('.dlg-log'),pult=$('.dlg-pult'),foto=$('.dlg-foto'),len=el('div','lenta');log.append(len);
 const RAB=[
- {n:'Сайт',s:'сайт',nu:'нужен',img:'f2-sajt'},
+ {n:'Сайт',s:'сайт',nu:'нужен',img:'f2-dzhentlmeny'},
  {n:'Бот',s:'бот',nu:'нужен',img:'f2-bot'},
  {n:'ИИ-сервис',s:'ИИ-сервис',nu:'нужен',img:'f2-ii'},
  {n:'Приложение',s:'приложение',nu:'нужно',img:'f2-prilozhenie'},

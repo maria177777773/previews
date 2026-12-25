@@ -12,6 +12,7 @@
 .ft-razdely{list-style:none;margin:clamp(30px,3.4vw,54px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,max-content);gap:4px clamp(24px,3vw,52px)}
 .ft-razdely a{display:flex;align-items:center;min-height:46px;color:#fff;font-size:clamp(18px,1.4vw,21px);text-decoration:none;text-underline-offset:.3em;text-decoration-thickness:2px}
 .ft-razdely a:hover{color:#ffe14a;text-decoration-line:underline}
+.ft-razdely li:nth-child(4){grid-column:1/-1}
 .ft :focus-visible{outline:3px solid #ffe14a;outline-offset:4px;border-radius:6px}.ft .ft-kn:focus-visible{border-radius:999px}
 .ft-foto{position:relative;aspect-ratio:1}
 .ft-foto i,.ft-foto img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;clip-path:ellipse(48% 48%)}
@@ -49,6 +50,8 @@
 .ft-qr-kod{display:block;width:100%;height:auto;fill:#140c56}
 .ft-qr-sam{display:none}
 @media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(260px,24vw,380px);gap:clamp(24px,5vw,90px)}}
+/* компьютер: QR меньше и сдвинут левее края */
+@media (min-width:1000px) and (hover:hover){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(200px,16.5vw,270px)}.ft-qr{margin-left:calc(-1*clamp(40px,5vw,84px));padding:clamp(24px,2.2vw,36px) clamp(24px,2.2vw,36px) clamp(18px,1.5vw,24px);font-size:clamp(20px,1.65vw,27px)}}
 /* телефон и планшет: сканировать нечем, остаётся одна кнопка с самолётиком */
 @media (max-width:999px),(hover:none){
   .ft-qr-kod{display:none}

@@ -240,3 +240,12 @@ new IntersectionObserver(e=>{vidno=e[e.length-1].isIntersecting;S.classList.togg
 const seredina=()=>{const l=Z.parentElement;if(lenta.scrollWidth>lenta.clientWidth+4)lenta.scrollLeft=l.offsetLeft-lenta.offsetLeft-(lenta.clientWidth-l.offsetWidth)/2;};
 seredina();addEventListener('load',seredina,{once:true});
 })();
+
+/* «Ковёр-самолёт»: ролик грузится у экрана и летит, только пока виден */
+(()=>{'use strict';
+const N=document.querySelector('.rb-kv-nebo[data-src]');if(!N)return;
+const v=N.querySelector('video'),tiho=matchMedia('(prefers-reduced-motion:reduce)');let vidno=false;v.muted=true;
+const hod=()=>{if(vidno&&!tiho.matches){if(!v.src)v.src=N.dataset.src;v.play().catch(()=>{});}else v.pause();};
+v.addEventListener('playing',()=>N.classList.add('rb-letit'));tiho.addEventListener('change',hod);
+new IntersectionObserver(e=>{vidno=e[e.length-1].isIntersecting;hod();},{rootMargin:'200px'}).observe(N);
+})();

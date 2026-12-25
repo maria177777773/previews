@@ -69,19 +69,21 @@
 .che-tolsh i{position:absolute;background:#eee5d2}
 .che-tolsh .che-zad{left:0;top:-9px;width:calc(var(--che-w) + 9px);height:calc(100% + 18px);border-radius:0 7px 7px 0;background:#b81a15}
 
-/* плакаты вокруг книги */
-/* место считается от края экрана, а не от книги: --che-k доля ширины плаката от края до его середины */
-.che-plakat{--che-pw:calc(var(--che-w)*.43);--che-px:calc(var(--che-x)*min(50vw - var(--che-pw)*var(--che-k),var(--che-w)*2.15)*1.0375);
+/* плакаты вокруг книги лежат дугой. --che-s высота на дуге (-1..1), --che-g насколько плакат подошёл к книге (0 середина дуги, 1 концы) */
+.che-plakat{--che-pw:calc(var(--che-w)*.47);--che-pole:calc(50vw - var(--che-w));
+  --che-px:calc(var(--che-x)*(50vw - min(var(--che-pole),var(--che-w)*1.25)*(.36 + var(--che-g)*.2) - max(0px,var(--che-pole) - var(--che-w)*1.25)*.6)*1.0375);
+  --che-py:calc(var(--che-s)*var(--che-w)*.4);
   position:absolute;left:50%;top:50%;width:var(--che-pw);aspect-ratio:3/4;margin:calc(var(--che-pw)*-.6667) 0 0 calc(var(--che-pw)*-.5);opacity:0;
-  transform:translate3d(var(--che-px),calc(var(--che-y)*var(--che-w)),-90px) rotate(var(--che-r));box-shadow:0 18px 34px rgba(6,3,46,.42)}
+  transform:translate3d(var(--che-px),var(--che-py),-90px) rotate(var(--che-r));border-radius:2px 5px 5px 2px;
+  box-shadow:1px 1px 0 #f6efdf,2px 2px 0 #c9bda4,3px 3px 0 #f6efdf,4px 4px 0 #c9bda4,5px 5px 0 #f6efdf,6px 6px 0 #8d110d,0 20px 34px rgba(6,3,46,.46)}
 .che-plakat img{width:100%;height:100%;display:block}
 .che-vylet .che-plakat{animation:che-let 1.25s cubic-bezier(.2,.75,.25,1) var(--che-d) both}
 .che-mesto .che-plakat{opacity:1}
 @keyframes che-let{
   0%{opacity:0;transform:translate3d(calc(var(--che-px)*.08),0,30px) rotateY(120deg) rotate(calc(var(--che-r)*-9)) scale(.3)}
   12%{opacity:1}
-  48%{transform:translate3d(calc(var(--che-px)*.72),calc(var(--che-y)*var(--che-w)*.7 - 90px),420px) rotateY(20deg) rotate(calc(var(--che-r)*-2))}
-  100%{opacity:1;transform:translate3d(var(--che-px),calc(var(--che-y)*var(--che-w)),-90px) rotate(var(--che-r))}
+  48%{transform:translate3d(calc(var(--che-px)*.72),calc(var(--che-py)*.7 - 90px),420px) rotateY(20deg) rotate(calc(var(--che-r)*-2))}
+  100%{opacity:1;transform:translate3d(var(--che-px),var(--che-py),-90px) rotate(var(--che-r))}
 }
 
 /* низ: листание и голос */
@@ -94,7 +96,7 @@
 .che-pleer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 22px;align-items:center;padding:14px 22px 14px 16px;border-radius:22px;background:#ffe600;color:#111}
 .che .che-pleer :focus-visible{outline-color:#111}
 /* портрет и красная кнопка: нажимается всё вместе */
-.che-play{display:grid;grid-template-columns:auto 164px;gap:14px;align-items:start;padding:0;border:0;background:none;border-radius:24px;color:#fff;font:inherit;cursor:pointer}
+.che-play{display:grid;grid-template-columns:auto 164px;gap:14px;align-items:end;padding:0;border:0;background:none;border-radius:24px;color:#fff;font:inherit;cursor:pointer}
 .che-lico{position:relative;display:block;width:104px;height:104px}
 .che-lico img{position:relative;width:100%;height:100%;display:block;border-radius:50%;scale:calc(1 + var(--che-gr,0)*.07)}
 .che-lico::before{content:"";position:absolute;inset:0;border-radius:50%;background:#ff2e88;scale:calc(1 + var(--che-gr,0)*.22);opacity:.9}
@@ -107,9 +109,9 @@
 .che-es span{transition:color .12s}
 .che-igraet .che-es span{color:#665b00}.che-igraet .che-es .che-skaz{color:#c4120c}
 .che-ru{font-size:17px;line-height:1.35;margin-top:4px!important}
-/* волна стоит под красной кнопкой, справа от портрета */
-.che-volna{display:flex;align-items:center;gap:2px;height:42px;width:164px;grid-area:1/1;place-self:center end;translate:0 31px;pointer-events:none}
-.che-volna b{flex:1;min-width:0;border-radius:2px;background:#111;opacity:.3}
+/* эквалайзер стоит над красной кнопкой, кнопка у нижнего края */
+.che-volna{display:flex;align-items:center;gap:2px;height:44px;width:164px;grid-area:1/1;place-self:start end;pointer-events:none}
+.che-volna b{flex:1;min-width:0;max-height:100%;border-radius:2px;background:#111;opacity:.42}
 .che-volna .che-byl{opacity:1;background:#c4120c}
 .che-frazy{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .che-frazy button{min-height:48px;padding:0 16px;border:2px solid #111;border-radius:12px;background:none;color:#111;font:inherit;font-size:16px;font-weight:560;cursor:pointer;transition:background .2s,color .2s}
@@ -117,37 +119,47 @@
 @media(hover:hover){.che-kn:hover{background:#ffe600;color:#111;scale:1.06}.che-play:hover .che-krasn{background:#b81a15}.che .che-otkr:hover{background:#ffe600;color:#111}.che-frazy button:not([aria-pressed=true]):hover{background:#fff}}
 .che-kn:active{scale:.95}
 
-@media(max-width:1180px){.che-pleer{gap:12px 18px}.che-volna{display:none}.che-play{grid-template-columns:148px;gap:0;justify-items:center}.che-lico{width:80px;height:80px}.che-krasn{height:46px;margin-top:-8px;font-size:18px}}
+@media(max-width:1180px){.che-pleer{gap:12px 18px}.che-lico{display:none}.che-play{grid-template-columns:148px;padding-top:50px}.che-volna{width:148px}}
 @media(max-width:1000px){.che-niz{grid-template-columns:1fr}.che-nav{justify-content:center}.che-shapka{grid-template-columns:1fr}.che-opis{max-width:36em}}
 
 /* десктоп: книга берёт высоту, которая осталась от шапки и плеера, блок целиком входит в экран */
 @media(min-width:1001px){
-  .che{--che-w:clamp(260px,min((93.6svh - 360px)*.75,29.5vw),520px);padding:3.2svh 0}
-  .che-scena{margin:16px 0}
+  .che{--che-w:clamp(250px,min((96svh - 376px)*.75,29.5vw),520px);padding:2.6svh 0 1.4svh}
+  .che-shapka{grid-template-columns:1fr minmax(320px,480px);padding-right:calc(var(--che-kraj) + 40px)}
+  .che-opis{font-size:17px}
+  /* от заголовка до книги 56 px: ещё 5 px внутри сцены до переплёта */
+  .che-scena{margin:51px 0 14px}
+}
+/* узкий экран ноутбука и планшета: заголовок одной строкой, справа место под кнопку меню */
+@media(min-width:1001px) and (max-width:1240px){
+  .che{--che-w:clamp(225px,min((96svh - 440px)*.75,29.5vw),520px)}
+  .che-shapka{grid-template-columns:1fr 390px;gap:24px 32px;padding-right:calc(var(--che-kraj) + 60px)}
+  .che-zag{font-size:clamp(40px,4.2vw,52px);white-space:nowrap}
+  .che-opis{font-size:16px}.che .che-rech h3{font-size:13px;white-space:nowrap}
 }
 
 /* телефон: одна страница, корешок у левого края */
 @media(max-width:759px){
   .che{--che-w:min(calc(100vw - 46px),58svh,440px);padding:56px 0}
   .che-zag{font-size:clamp(42px,13.4vw,76px)}
-  .che-scena{margin:32px 0 28px;perspective:1500px}
+  .che-scena{margin:50px 0 28px;perspective:1500px}
   .che-kniga{left:calc((100vw - var(--che-w))/2 + 4px)}
   .che-kn{width:60px;height:60px}
   .che-otkr{width:100%}
   .che-pleer{grid-template-columns:minmax(0,1fr);gap:16px;padding:18px 16px}
-  .che-play{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;width:100%}
-  .che-lico{width:92px;height:92px}
+  .che-play{grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;width:100%;padding:0;order:4}
+  .che-lico{display:block;width:92px;height:92px}
   .che-krasn{height:60px;margin:0;border-radius:30px;font-size:21px}
   .che-play svg{width:30px;height:30px}
   .che-es{font-size:22px}
-  .che-volna{display:flex;grid-area:auto;width:100%;height:44px;translate:none}
+  .che-volna{grid-area:auto;width:100%;height:52px;order:3}
   .che .che-play,.che-rech,.che-frazy{grid-area:auto}
   .che-vylet .che-plakat{animation-name:che-mimo;animation-duration:1.9s}
   .che-mesto:not(.che-vylet) .che-plakat{display:none}
   @keyframes che-mimo{0%{opacity:0;transform:translate3d(0,0,60px) rotate(0) scale(.35)}10%{opacity:1}
-    55%{opacity:1;transform:translate3d(calc(var(--che-x)*24vw),calc(var(--che-y)*95vw),330px) rotateY(-12deg) rotate(calc(var(--che-r)*2))}
+    55%{opacity:1;transform:translate3d(calc(var(--che-x)*24vw),calc(var(--che-s)*48vw),330px) rotateY(-12deg) rotate(calc(var(--che-r)*2))}
     92%{opacity:1}
-    100%{opacity:0;transform:translate3d(calc(var(--che-x)*180vw),calc(var(--che-y)*150vw - 60px),420px) rotateY(-30deg) rotate(calc(var(--che-r)*7))}}
+    100%{opacity:0;transform:translate3d(calc(var(--che-x)*180vw),calc(var(--che-s)*75vw - 60px),420px) rotateY(-30deg) rotate(calc(var(--che-r)*7))}}
 }
 /* почему Че: снимок у левого края, рассказ справа, тетрадь лежит на снимке */
 .che-ist{--che-fw:min(52vw,860px);display:grid;grid-template-columns:var(--che-fw) minmax(0,clamp(600px,44vw,880px));grid-template-rows:auto 132px;column-gap:clamp(48px,5.4vw,104px);margin-top:clamp(96px,14svh,150px);padding-bottom:clamp(72px,7vw,120px)}
@@ -191,3 +203,55 @@
 }
 @media(max-width:759px){.che-rasskaz .che-otkr{width:100%}}
 @media(prefers-reduced-motion:reduce){.che *{transition:none!important;animation:none!important}.che-plakat{opacity:1}}
+
+/* «Клуб в телефоне»: два других оформления, включает che.js по адресу ?klub=2 и ?klub=3. Цвета градиента те же, что у прежнего вида */
+.chk{--chk-ot:clamp(56px,6vw,96px);position:relative;padding:0 clamp(20px,5vw,72px);overflow-x:clip;color:#14121c}
+.chk *{box-sizing:border-box}
+/* ширина телефона считается от высоты так, чтобы снимок 600x1305 вошёл в рамку без обрезки */
+.chk-karta{--chk-v:clamp(500px,min(84svh,60vw),940px);--chk-k:clamp(420px,min(70svh,50vw),780px);--chk-sh:calc(var(--chk-v)/2.114);--chk-r:calc(var(--chk-sh)*.13);
+  display:grid;grid-template-rows:var(--chk-k);align-items:center;margin:calc(var(--chk-ot) + (var(--chk-v) - var(--chk-k))/2) 0 calc((var(--chk-v) - var(--chk-k))/2);border-radius:clamp(30px,3.6vw,52px);background:#ff9ac6 linear-gradient(104deg,#ffe600 8%,#ffa02e 28%,#ff6fb3 50%,#b79bff 72%,#12c2ff 92%) var(--cv,50%) 0/210% 100%}
+.chk h2{margin:0;font-weight:600;line-height:.94;letter-spacing:-.055em}
+.chk h2 span{display:block;white-space:nowrap}
+.chk .chk-kn{display:inline-flex;align-items:center;justify-content:center;width:300px;max-width:100%;min-height:72px;border-radius:999px;background:#14121c;color:#fff;font-size:21px;line-height:1.2;font-weight:560;text-decoration:none;transition:background .2s}
+.chk :focus-visible{outline:3px solid #14121c;outline-offset:5px}
+.chk-tel{position:relative;display:block;width:var(--chk-sh);height:var(--chk-v);border-radius:var(--chk-r)}
+.chk-ek{position:absolute;inset:0;overflow:hidden;border:calc(var(--chk-sh)*.026) solid #15141b;border-radius:var(--chk-r);background:#15141b}
+.chk-ek img{position:absolute;left:0;top:0;display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--chk-r)*.8)}
+@media(hover:hover){.chk .chk-kn:hover{background:#3323c9}}
+/* 2: слова слева, один телефон справа выше самой карточки, экраны въезжают снизу */
+.chk-2 .chk-karta{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(28px,3vw,56px);padding:0 clamp(40px,7.4vw,130px) 0 clamp(28px,4.4vw,76px)}
+.chk-2 h2{font-size:clamp(56px,9.8vw,176px)}
+.chk-2 .chk-kn{margin-top:clamp(32px,3.6vw,56px)}
+.chk-2 .chk-tel{rotate:5deg;box-shadow:0 40px 70px rgba(40,10,70,.42)}
+.chk-2 .chk-nov{animation:chk-vezd .85s cubic-bezier(.2,.8,.2,1) both}
+.chk-2 .chk-star{animation:chk-uezd .85s cubic-bezier(.2,.8,.2,1) both}
+.chk-2 .chk-tel.chk-a{animation:chk-kach-a .9s cubic-bezier(.3,.7,.3,1)}.chk-2 .chk-tel.chk-b{animation:chk-kach-b .9s cubic-bezier(.3,.7,.3,1)}
+@keyframes chk-vezd{from{transform:translateY(102%)}}
+@keyframes chk-uezd{to{transform:translateY(-30%) scale(.94)}}
+@keyframes chk-kach-a{35%{translate:0 -16px;rotate:3deg}}
+@keyframes chk-kach-b{35%{translate:0 -16px;rotate:7deg}}
+/* 3: телефон в середине заголовка, поворачивается вокруг себя, на обороте следующий экран. Слово слева и слова справа одной ширины */
+.chk-3 .chk-karta{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(24px,3vw,56px);padding:0 clamp(24px,3vw,56px);isolation:isolate}
+.chk-3 h2{display:contents}
+.chk-3 h2 span{grid-row:1}
+.chk-3 h2 span:first-child{grid-column:1;justify-self:end;font-size:clamp(76px,10.4vw,190px)}
+.chk-3 h2 span:last-child{grid-column:3;font-size:clamp(34px,4.75vw,86px);translate:0 -56px}
+.chk-3 .chk-tel{grid-column:2;grid-row:1;perspective:1800px}
+.chk-3 .chk-kn{grid-column:3;grid-row:1;translate:0 56px}
+.chk-vert{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.5,.05,.2,1)}
+.chk-3 .chk-ek{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(11px)}
+.chk-3 .chk-ek+.chk-ek{transform:rotateY(180deg) translateZ(11px)}
+.chk-vert i{position:absolute;inset:0;border-radius:var(--chk-r);background:#2a2833}
+.chk-3 .chk-tel::after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:-14px;height:40px;border-radius:50%;background:rgba(40,10,70,.5);filter:blur(18px)}
+@media(max-width:759px){
+  .chk{padding:0 12px}
+  .chk .chk-karta{--chk-v:min(150vw,72svh,620px);display:flex;flex-direction:column;align-items:center;padding:40px 20px 28px;margin:64px 0 0}
+  .chk h2,.chk-3 h2{display:block;align-self:stretch;font-size:min(15.6vw,96px)}
+  .chk.chk-3 .chk-karta{--chk-v:min(150vw,66svh,620px);padding-top:32px}
+  .chk-3 h2{text-align:center}
+  .chk-3 h2 span:first-child,.chk-3 h2 span:last-child{justify-self:auto;translate:none}
+  .chk-3 h2 span:first-child{font-size:min(28vw,180px);line-height:1.1;margin-top:-.16em}.chk-3 h2 span:last-child{font-size:min(13.4vw,86px)}
+  .chk-2 .chk-sl{display:contents}
+  .chk .chk-tel{margin-top:34px}.chk .chk-kn{order:3;width:100%;margin-top:40px;translate:none}
+}
+@media(prefers-reduced-motion:reduce){.chk *{transition:none!important;animation:none!important}}

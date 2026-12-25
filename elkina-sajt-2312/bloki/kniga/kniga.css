@@ -1,4 +1,4 @@
-/* Блок «Моя книга»: живая книга, при открытии цвет события заливает блок. Классы kn-. Движок dvizhok.js собирает kniga-wow/perenos.py */
+/* Блок «Живая книга»: живая книга, при открытии цвет события заливает блок. Классы kn-. Движок dvizhok.js собирает kniga-wow/perenos.py */
 @font-face{font-family:Dela;src:url(lib/dela.woff2);font-display:swap}
 .kn,.kn *{box-sizing:border-box}
 .kn{--fon:transparent;--kn-kraj:clamp(20px,5vw,72px);position:relative;height:100vh;height:100svh;min-height:620px;max-height:1100px;color:#fff;overflow:clip;isolation:isolate}
@@ -18,8 +18,10 @@
 .kn.otkr .kn-t{opacity:0;transform:translateY(calc(-50% - 60px)) translateX(-40px)}
 .kn.otkr .kn-str{display:grid}.kn.otkr .kn-upr{left:0;right:0;justify-content:center;bottom:clamp(24px,4.5%,48px)}
 .kn-pod{display:none}
-.kn.bez .kn-holst{left:42%;background:url(oblozhka.webp) center/contain no-repeat}.kn.bez .kn-upr{display:none}
+.kn.bez .kn-holst{left:42%;background:url(oblozhka.webp) center/contain no-repeat;background-origin:content-box;padding:28px 16px}.kn.bez .kn-upr{display:none}
 @media(max-aspect-ratio:1/1){
+  /* описание в 5 строк: сцена на 90px ниже, обложка не ложится на текст */
+  .kn{height:calc(100vh + 90px);height:calc(100svh + 90px);min-height:710px;max-height:1190px}.kn-holst{top:90px}
   .kn-t{top:clamp(64px,10%,100px);right:var(--kn-kraj);width:auto;transform:none}.kn.otkr .kn-t{transform:translateY(-20px)}
   .kn .kn-t h2{font-size:clamp(52px,15vw,110px)}.kn .kn-t p{margin-top:14px}
   .kn-upr,.kn.otkr .kn-upr{left:var(--kn-kraj);right:var(--kn-kraj);bottom:clamp(56px,9%,90px)}.kn-gl,.kn .kn-kejs{flex:1;width:auto}.kn button,.kn .kn-kejs{font-size:18px}

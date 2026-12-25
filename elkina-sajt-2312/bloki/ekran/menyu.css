@@ -42,19 +42,20 @@
 @keyframes ek-veer{from{translate:0 4cqw;scale:.45}}
 @keyframes ek-kach{from{rotate:calc(var(--r) - 3deg)}to{rotate:calc(var(--r) + 3deg)}}
 .ek-sc-igry{background:#ff2e88}
-.ek-sc-shar{position:absolute;left:25cqw;top:35.5cqw;width:50cqw;height:50cqw;border-radius:50%;background:#2b63d9;overflow:hidden;box-shadow:0 0 0 1.6cqw #fff}
+.ek-sc-shar{position:absolute;left:25cqw;top:38cqw;width:50cqw;height:50cqw;border-radius:50%;background:#2b63d9;overflow:hidden;box-shadow:0 0 0 max(1.5px,.3cqw) #fff}
 .ek-m .ek-sc-shar canvas{filter:brightness(1.25);position:absolute;inset:0;width:100%;height:100%}
 .ek-sc-shar::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgb(255 255 255/.38),transparent 46%),radial-gradient(circle at 36% 30%,transparent 48%,rgb(12 4 70/.42) 100%)}
-.ek-sc-tigr{position:absolute;left:39cqw;top:15cqw;width:22cqw;height:22cqw;background:url(img/igra-tigr.png) 0 0/800% 100%;image-rendering:pixelated;transform-origin:50% 95%}
-.ek-sl .ek-da .ek-sc-tigr{animation:ek-tigr 1.4s cubic-bezier(.3,0,.3,1) infinite}
-@keyframes ek-tigr{0%,100%{transform:none}10%{transform:scale(1.12,.84)}32%{transform:translateY(-22%) scale(.95,1.08)}40%{transform:translateY(-22%) rotate(4deg)}62%{transform:scale(1.1,.86)}74%{transform:none}}
-.ek-sc-eda{position:absolute;left:50cqw;top:60.5cqw;width:0;height:0}
-.ek-sc-eda i{position:absolute;left:-5cqw;top:-37cqw;width:10cqw;height:10cqw;transform-origin:50% 37cqw;background:url(img/igra-eda.webp) calc(var(--k)*25%) 0/500% 100%;transform:rotate(var(--u))}
+/* рот: 4 кадра из _src/tigr_rot.py, челюсть стоит на шаре, голова поднимается; еда лежит слоем выше тигра и гаснет внутри открытого рта */
+.ek-sc-tigr{position:absolute;left:38.25cqw;top:11.3cqw;width:23.5cqw;height:28.2cqw;background:url(img/igra-tigr-rot.png) 0 0/400% 100%;image-rendering:pixelated;transform-origin:50% 95%}
+@keyframes ek-tigr{0%,72%,100%{transform:none}10%{transform:scale(1.1,.86)}20%{transform:none}28%{transform:scale(1.07,.92)}46%{transform:translateY(-13%) scale(.96,1.05)}60%{transform:scale(1.06,.93)}}
+@keyframes ek-rot{0%,100%{background-position:0 0}74%,98%{background-position:33.333% 0}78%,96%{background-position:66.667% 0}82%{background-position:100% 0}}
+.ek-sc-eda{position:absolute;z-index:1;left:50cqw;top:63cqw;width:0;height:0}
+.ek-sc-eda i{position:absolute;left:-5cqw;top:-5cqw;width:10cqw;height:10cqw;background:url(img/igra-eda.webp) calc(var(--k)*25%) 0/500% 100%;transform:rotate(var(--u)) translateY(-31cqw)}
 .ek-sc-eda i:nth-child(1){--k:1;--u:38deg}.ek-sc-eda i:nth-child(2){--k:2;--u:68deg}.ek-sc-eda i:nth-child(3){--k:3;--u:-46deg}.ek-sc-eda i:nth-child(4){--k:1;--u:-76deg}
 .ek-sl .ek-da .ek-sc-eda i{animation:ek-eda 5.6s linear infinite;animation-delay:-5.6s}
 .ek-sl .ek-da .ek-sc-eda i:nth-child(2){animation-delay:-1.4s}.ek-sl .ek-da .ek-sc-eda i:nth-child(3){animation-delay:-2.8s}
 .ek-sl .ek-da .ek-sc-eda i:nth-child(4){animation-delay:-4.2s}
-@keyframes ek-eda{0%{transform:rotate(128deg)}90%{transform:rotate(19deg);opacity:1}97%,100%{transform:rotate(9deg) scale(.3);opacity:0}}
+@keyframes ek-eda{0%{transform:rotate(100deg) translateY(-31cqw) scale(0)}7%{transform:rotate(94deg) translateY(-31cqw) scale(1)}90%{transform:rotate(26deg) translateY(-31cqw) scale(1);animation-timing-function:cubic-bezier(.4,0,.7,1)}97%{transform:rotate(0deg) translateY(-32cqw) scale(.44);opacity:1}98.6%{transform:rotate(0deg) translateY(-31.8cqw) scale(.34);opacity:1}99.1%,100%{transform:rotate(0deg) translateY(-31.6cqw) scale(.1);opacity:0}}
 .ek-sc-mariya{background:#0b0838}
 .ek .ek-sc-mariya img{inset:0;width:100%;height:100%;object-fit:cover}
 .ek-sl .ek-sc-mariya.ek-da img{animation:ek-naezd-m 1.6s cubic-bezier(.2,.8,.2,1) backwards}
@@ -78,15 +79,17 @@
 .ek .ek-kot img{position:absolute;inset:0;width:100%;height:100%}
 .ek .ek-kot img:nth-child(2){transform-origin:56.6% 64.9%}.ek .ek-kot img:nth-child(3){transform-origin:39.8% 63.5%}
 .ek-sl .ek-sc-kot.ek-da .ek-kot{animation:ek-kot-v .7s cubic-bezier(.2,1.3,.4,1) .25s backwards}
-.ek-sl .ek-sc-kot.ek-da img:nth-child(n+2){animation:ek-lapa 2.2s ease-in-out 1.1s infinite}.ek-sl .ek-sc-kot.ek-da img:nth-child(3){animation-delay:2.2s}
+/* печать вразнобой: удары неровные, периоды лап не кратны друг другу */
+.ek-sl .ek-sc-kot.ek-da img:nth-child(2){animation:ek-lapa-p .97s linear .9s infinite}.ek-sl .ek-sc-kot.ek-da img:nth-child(3){animation:ek-lapa-l 1.31s linear .95s infinite}
 @keyframes ek-kot-v{from{translate:0 60cqw}}
-@keyframes ek-lapa{0%,46%,100%{transform:none}23%{transform:scaleY(.925)}}
+@keyframes ek-lapa-p{0%,11%,25%,38%,58%,70%,84%,100%{transform:none}5%{transform:scaleY(.915) skewX(1.5deg)}18%{transform:scaleY(.94) skewX(-1.5deg)}31%{transform:scaleY(.905)}64%{transform:scaleY(.93) skewX(2deg)}77%{transform:scaleY(.91) skewX(-1deg)}92%{transform:scaleY(.945) skewX(1deg)}}
+@keyframes ek-lapa-l{0%,9%,18%,37%,46%,57%,66%,86%,100%{transform:none}4%{transform:scaleY(.92) skewX(-1.5deg)}14%{transform:scaleY(.94) skewX(1.5deg)}41%{transform:scaleY(.905) skewX(1deg)}52%{transform:scaleY(.93) skewX(-2deg)}61%{transform:scaleY(.915)}91%{transform:scaleY(.91) skewX(1.5deg)}}
 .ek-sc-kot span{position:absolute;left:29cqw;top:17cqw;padding:2.2cqw 3.6cqw 2.8cqw;background:#fff;color:#140c56;border-radius:5cqw 6cqw 5.5cqw 1cqw;font:700 9.5cqw/1 EkRuka,cursive;transform:rotate(-4deg);transform-origin:0 100%}
 .ek-sc-kot b{display:block;font-weight:700}
 .ek-sl .ek-sc-kot.ek-da span{animation:ek-puzyr .5s cubic-bezier(.2,1.6,.4,1) .85s backwards}
 @keyframes ek-puzyr{from{transform:rotate(-20deg) scale(0)}}
 .ek-sl .ek-da b{animation:ek-pechat 4.5s steps(8) 1.2s infinite backwards}
-.ek-sl .ek-da b.ek-sc-tigr{animation:ek-tigr 1.4s cubic-bezier(.3,0,.3,1) infinite}
+.ek-sl .ek-da b.ek-sc-tigr{animation:ek-tigr 1.4s cubic-bezier(.3,0,.3,1) infinite,ek-rot 1.4s step-end infinite}
 @keyframes ek-pechat{0%{clip-path:inset(-20% 100% -20% 0)}22%,100%{clip-path:inset(-20% -15% -20% 0)}}
 @media (max-width:900px){
   .ek-m-kn{width:58px;height:58px;right:12px;top:8px}.ek-m-kn i{width:24px;height:13px}

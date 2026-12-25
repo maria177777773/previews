@@ -294,3 +294,13 @@
 .rb .rb-mob .rb-app-hr .rb-imya{grid-column:2;grid-row:2;font-size:clamp(44px,5.6vw,92px);line-height:.98}
 .rb .rb-mob .rb-app-hr .rb-pro{grid-column:2;grid-row:3;max-width:19em;margin:24px 0 32px;font-size:clamp(19px,1.7vw,25px)}
 .rb .rb-mob .rb-app-hr .rb-kn{grid-column:2;grid-row:4;margin:0}}
+
+/* «Ковёр-самолёт» 25.12: ролик полёта из самой игры, под ним его же первый кадр (он и остаётся при «меньше движения») */
+.rb-kv-shapka{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
+.rb .rb-kv-kn{min-height:80px;padding:0 72px;font-size:26px;font-weight:600;background:#ffc400;color:#0b0838}
+.rb .rb-kv-kn:hover{background:#ffd84d}
+.rb-kv-nebo{position:relative;margin:clamp(28px,3.4vw,52px) calc(16px - var(--rb-kraj)) 0;height:min(90vh,62vw);overflow:hidden;isolation:isolate;border-radius:32px;background:#171170;box-shadow:0 40px 90px rgba(8,4,60,.55)}
+.rb .rb-kv-nebo img,.rb-kv-nebo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.rb-kv-nebo video{opacity:0;transition:opacity .25s}.rb-kv-nebo.rb-letit video{opacity:1}
+@media(max-width:600px){.rb .rb-kv-kn{width:100%;margin:0;min-height:72px}.rb-kv-nebo{height:auto;aspect-ratio:1;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.rb-kv-nebo video{display:none}}

@@ -301,7 +301,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-sn figure{margin:0}.kj .kj-sn img{width:100%;border-radius:clamp(12px,1.4vw,22px)}
 .kj-sn h4{margin-top:18px}.kj-sn p{margin-top:8px;font-size:18px;line-height:1.45}
 
-/* «Волна FM» и «Брендинг»: живые блоки с главной из ../bloki, здесь только обёртка. Планета светится за край, поэтому без обрезки */
+/* «Planet FM» и «Брендинг»: живые блоки с главной из ../bloki, здесь только обёртка. Планета светится за край, поэтому без обрезки */
 .kj-glb,.kj-br{padding:0 0 clamp(44px,5vw,84px);color:#fff}.kj-glb{overflow:visible}
 .kj .kj-glb>.kj-dva,.kj .kj-br>.kj-dva,.kj-lic{margin-inline:var(--kraj)}
 .kj-glb .kj-dva h3{color:#8ff0ff}.kj-br .kj-dva h3{color:#c6f400}
@@ -339,7 +339,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.kj *,.kj *::after{animation:none!important;transition:none!important}}
 .kj-vlkg h2{font-size:clamp(34px,4.3vw,76px);overflow-wrap:normal;hyphens:manual}
 
-/* кейс «Моя книга»: живой блок bloki/kniga и четыре колонки */
+/* кейс «Живая книга»: живой блок bloki/kniga и четыре колонки */
 .kj-m13{background:#ff2f87;color:#22000f}
 .kj-kng{background:#1a0f7a;color:#fff;padding-top:0}.kj-kng .kj-dva{margin-top:clamp(12px,2vw,32px)}.kj-kng .kj-dva h3{color:#ffd21f}
 .kj-kng .kn{margin:0 calc(-1*var(--kraj));--kn-kraj:var(--kraj)}
@@ -405,3 +405,11 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 @media(prefers-reduced-motion:reduce){.kj .kj-che{animation:none!important}}
 /* «Мария Элькина» стоит у верха страницы и уезжает вместе с ним; меню справа остаётся */
 body .ek .ek-domoj{position:absolute}
+
+/* живой тренажёр под кейсом: блок из ../bloki/volki без своего заголовка, общие стили .kj его не раздувают */
+.kj .vlk{margin-top:var(--otst);scroll-margin-top:0}
+.kj .vlk-vop{font-size:23px;line-height:1.15;letter-spacing:-.035em}
+@media (min-width:1001px){.kj .vlk-geroi{flex:none;min-height:0;height:clamp(440px,39vw,560px);margin-block:auto}}
+@media (max-width:1000px){.kj .vlk-vop{font-size:21px}}
+@media (min-width:1001px) and (max-height:800px){.kj .vlk-ek{padding-block:12px}}
+@media (min-width:1001px) and (max-width:1640px){.kj .vlk-ek{padding-inline:var(--vlk-kraj) max(var(--vlk-kraj),104px)}}

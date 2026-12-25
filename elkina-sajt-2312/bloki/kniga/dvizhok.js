@@ -32,10 +32,10 @@ function oblozhka(v,p){ // прозрачное = фольга
   if(v==1){x.fillStyle='#120818';x.font=`38px ${O}`;x.fillText('МАРИЯ ЭЛЬКИНА',680,130);
     x.font=`88px ${D}`;x.fillText('Откуда берётся',680,300);let k=fit(x,'WOW?',1190,D,900);x.fillText('WOW?',680,330+k*.8);
     if(p.pred){const h=1180*p.pred.height/p.pred.width;x.drawImage(p.pred,90,1170-h*.32+60,1180,h)}
-    x.font=`47px ${O}`;x.fillText('50 главных событий мира',680,1762);x.fillText('глазами event-продюсера',680,1822)}
+    x.font=`47px ${O}`;x.fillText('50 главных событий мира',680,1762);x.fillText('глазами ивент-продюсера',680,1822)}
   else{x.fillStyle='#050408';x.fillRect(0,0,1360,1920);if(p.noch)cover(x,p.noch,0,0,1360,1920,1);x.fillStyle='#fff';x.font=`38px ${O}`;x.fillText('МАРИЯ ЭЛЬКИНА',680,130);
     x.font=`88px ${D}`;x.fillText('Откуда берётся',680,330);x.globalCompositeOperation='destination-out';const k=fit(x,'WOW?',1200,D,900);x.fillText('WOW?',672,360+k*.8);x.globalCompositeOperation='source-over';
-    x.font=`44px ${O}`;x.fillText('50 главных событий мира',680,440+k*.8);x.fillText('глазами event-продюсера',680,496+k*.8)}
+    x.font=`44px ${O}`;x.fillText('50 главных событий мира',680,440+k*.8);x.fillText('глазами ивент-продюсера',680,496+k*.8)}
   return c}
 function zad(v){const [c,x]=holst(1360,1920);if(v==2){x.fillStyle='#050408';x.fillRect(0,0,1360,1920)}
   x.fillStyle=v==1?'#120818':'#fff';const abz=(t,y,s,l)=>{x.font=`${s}px ${O}`;let r='';for(const w of t.split(' ')){if(x.measureText(r+w).width>1100){x.fillText(r,130,y);y+=l;r=''}r+=w+' '}x.fillText(r,130,y);return y+l};

@@ -191,7 +191,27 @@ const TP=(q.get('tp')||'').match(/^[123]$/)?+q.get('tp'):2,plStoit=chislo('ek-pl
 const rub=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0'),puh=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const sm=(n,x,y,s=1,r=0,o=1)=>{n.style.transform=`translate(${x}cqw,${y}cqw) rotate(${r}deg) scale(${s})`;n.style.opacity=o;};
 const duga=(a,b,h,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)-h*4*k*(1-k)];
+// смена кадров: камера медленно едет по кадру, следующий накрывает его. K: [файл,высота при ширине 960,начало,конец[,слои]], положение камеры [масштаб,x,y] в cqw
+// kak: 'vbok' и 'vverh' шторкой, 'taet' наплывом. Кадр, который ещё не скачался, ждём на предыдущем
+const lim=(f,w,h,c='')=>Object.assign(new Image(w,h),{loading:'lazy',decoding:'async',alt:'',className:c,src:BAZA+f});
+const smena=(K,kak,shag=3000,per=750)=>v=>{
+  v.classList.add('ek-sk');const n=K.length,U=K.map(([f,h,a,b,sloi])=>{const d=el('div','ek-sk-k'),im=lim(f,960,h);d.append(im);v.append(d);const s=sloi&&sloi(d);return{d,im,a,b,s,vse:[...d.querySelectorAll('img')]};});
+  const got=u=>u.vse.every(i=>i.complete&&i.naturalWidth),ease=x=>x*x*(3-2*x);let cur=0,krug=-1;
+  const kam=(u,x)=>{const e=ease(kak==='vverh'?otr(x,.45,.95):x);u.im.style.transform=`translate(${mix(u.a[1],u.b[1],e)}cqw,${mix(u.a[2],u.b[2],e)}cqw) scale(${mix(u.a[0],u.b[0],e)})`;if(u.s)u.s(x);};
+  return{konec:shag*.1,f:t=>{const c=Math.floor(t/shag),tl=t%shag;if(c!==krug||plStoit!==null){krug=c;if(got(U[c%n]))cur=c%n;}
+    const i=c%n,j=(c+1)%n,q=cur===i&&got(U[j])?vhvyh(otr(tl,shag-per,shag)):0,x=(tl+per)/(shag+per);
+    U.forEach((u,m)=>{const vid=m===cur||m===j&&q>0;u.d.style.visibility=vid?'visible':'hidden';if(!vid)return;const nov=m===j&&m!==cur;u.d.style.zIndex=nov?2:1;kam(u,nov?(tl-shag+per)/(shag+per):x);
+      const s=(nov?1-q:q)*100;
+      if(kak==='taet'){u.d.style.opacity=nov?q:1;return;}
+      const y=kak==='vverh';u.d.style.clipPath=nov?(y?`inset(${s}% 0 0 0)`:`inset(0 0 0 ${s}%)`):'none';u.d.style.transform=y?`translateY(${(nov?.3:-.3)*s}%)`:`translateX(${(nov?.3:-.3)*s}%)`;});}};};
 const SCENY={
+// «Джентльмены»: Эдди, Сьюзи, её брат-боксёр, Сьюзи с Эдди
+dzhentlmeny:smena([['l-dzhentlmeny.webp',540,[1,0,0],[1.03,0,0]],['ls-dzh-syuzi.webp',540,[1.12,3,2],[1.02,0,0]],['ls-dzh-bokser.webp',540,[1.02,0,.5],[1.12,0,3]],['ls-dzh-vdvoem.webp',540,[1.14,-6,1],[1.02,0,0]]],'vbok',2800),
+// книжный клуб: камера спускается по плакату от слов к лицу Че
+klub:smena([['ls-klub-sempre.webp',853,[1,0,0],[1,0,-32.4]],['ls-klub-beret.webp',853,[1,0,0],[1,0,-32.4]],['ls-klub-karta.webp',853,[1,0,0],[1,0,-32.4]]],'vverh',3400),
+// Байкал: нерпа поднимается к проруби, её морда, юрты ночью, люди на закате
+baikal:smena([['ls-bk-prorub.webp',540,[1.02,0,0],[1.14,0,2],d=>{const s=el('b','ek-sk-sl','Байкал'),n=lim('ls-bk-nerpa.webp',460,763,'ek-sk-nerpa');d.append(s,n);return x=>{n.style.transform=`translate(${mix(6,-7,x)}cqw,${mix(30,-3,vyh(x))}cqw) rotate(${mix(-10,4,x)+Math.sin(x*14)*2.5}deg) scaleX(-1)`;};}],
+  ['ls-bk-morda.webp',540,[1,0,0],[1.16,0,1]],['ls-bk-yurty.webp',540,[1.18,-3,-3],[1.02,0,0]],['ls-bk-zakat.webp',540,[1.02,0,0],[1.14,5,-2]]],'taet',3300,900),
 // HR-панель: те же три ленты, что в живой панели (raboty.js, frame), палитра «Фарфор», холст мельче
 hr:v=>{
   const c=document.createElement('canvas'),W=c.width=440,H=c.height=248,g=c.getContext('2d'),B=g.createImageData(W,H),b=B.data,F=new Uint32Array(b.buffer),pole=el('div','ek-hr-pole','менеджер продаж'),kn=el('div','ek-hr-kn','Создать вакансию'),zag=el('div','ek-hr-zag');
@@ -270,10 +290,10 @@ const zhivie=new Set();let plId=0,plT=0;
 const plKadr=n=>{plId=0;const d=Math.min(50,n-(plT||n));plT=n;let est1=false;for(const p of zhivie)if(p.vid){p.t+=d;p.f(p.t);est1=true;}if(est1&&!document.hidden&&!tiho.matches&&plStoit===null)plId=requestAnimationFrame(plKadr);};
 const plGo=()=>{if(tiho.matches||plStoit!==null){for(const p of zhivie)p.f(plStoit!==null?plStoit:p.konec);return;}if(!plId){plT=0;plId=requestAnimationFrame(plKadr);}};
 const plGl=new IntersectionObserver(e=>{for(const x of e){const p=x.target.ekPl;x.target.classList.toggle('ek-zh',x.isIntersecting);if(p){p.vid=x.isIntersecting;}const vd=x.target.ekVd;if(vd){if(x.isIntersecting&&!tiho.matches)vd.play().catch(()=>{});else vd.pause();}}plGo();});
-const CDN='https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/';
+const CDN='https://cdn.kp-catalyst.ru/previews/elkina-lenta-2412/',SAJT='https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/';
 // f: имя картинки img/l-<f>.webp, t: подпись, vid1: чем живёт плитка (см. LENTA), n: номер по порядку
 const plitka=([f,t,vid1],n)=>{const li=el('li'),o=el('div','ek-pl'),rolik=/\.mp4$/.test(vid1||'')&&vid1;if(n%2)o.classList.add('ek-pl-proezd');
-  if(rolik){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp?v=4`});vd.setAttribute('aria-label',t);vd.src=/^https?:/.test(rolik)?rolik:CDN+rolik;o.append(vd);o.ekVd=vd;}
+  if(rolik){const vd=el('video');Object.assign(vd,{muted:true,loop:true,playsInline:true,preload:'none',poster:`${BAZA}l-${f}.webp?v=5`});vd.setAttribute('aria-label',t);vd.src=/^https?:/.test(rolik)?rolik:CDN+rolik;o.append(vd);o.ekVd=vd;}
   else if(SCENY[vid1]){const v=el('div','ek-pl-v ek-pl-'+f);o.append(v);o.setAttribute('aria-hidden','true');const s=SCENY[vid1](v);o.ekPl={t:0,vid:false,...s};zhivie.add(o.ekPl);s.f(0);}
   else{if(vid1==='stoit')o.classList.add('ek-pl-stoit');const im=new Image(880,495);im.loading='lazy';im.decoding='async';im.src=`${BAZA}l-${f}.webp`;im.alt=t;im.draggable=false;im.dataset.uiSnimok='';o.append(im);}
   plGl.observe(o);li.append(o,el('p','',t));return li;};
@@ -284,20 +304,19 @@ const plitka=([f,t,vid1],n)=>{const li=el('li'),o=el('div','ek-pl'),rolik=/\.mp4
 // лента едет вправо: сначала видны первые строки, следом слева входят последние
 const LENTA=[
 ['lev','Африка: сайт путешествия','lev.mp4'],
-['volna-fm','Планета «Волна FM»'],
+['volna-fm','Радио Planet FM',SAJT+'l-planet-fm-2512.mp4'],
 ['kniga','Живая книга','kniga-4.mp4'],
 ['tigry','Игра «Голодные тигры»','tigry'],
-['dzhentlmeny','«Джентльмены»: путеводитель по сериалу'],
-['antarktida','Антарктида: сайт экспедиции','antarktida.mp4'],
+['dzhentlmeny','«Джентльмены»: путеводитель по сериалу','dzhentlmeny'],
+['antarktida-2512','Антарктида: сайт экспедиции',SAJT+'l-antarktida-2512.mp4'],
 ['propuska','«Человеки»: персонал на ивенты'],
 ['tender','«Тендер-Печь»: из задания в смету','tp'+TP],
-['ekrany','Корпоративный книжный клуб'],
+['ekrany','Корпоративный книжный клуб','klub'],
 ['bot-kp','Бот делает КП из одной фразы'],
-['baikal','Байкал: зимний тур'],
+['baikal','Байкал: зимний тур','baikal'],
 ['stena','Книжный клуб Че'],
 ['trenazher','Игра: тренажёр продаж'],
 ['dogovor','Бот собирает договор и счёт из переписки','dogovor'],
-['prokat','Каталог оборудования','stoit'],
 ['hr-panel','HR-панель','hr'],
 ];
 // бегущие строки: первый элемент уходит в конец, копий нет
