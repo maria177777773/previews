@@ -27,7 +27,8 @@ h2:not(.slovo){font:800 clamp(30px,3.6vw,54px)/1.02 Golos,sans-serif;letter-spac
 .live .pered>*,.live .zad>*{will-change:transform,opacity}
 .live .vkl{pointer-events:auto}
 
-.live #imya,.live #konecslovo{position:absolute;left:0;right:0;top:4.6vh;text-align:center;color:var(--krem);font-size:21.4vw}
+.live #imya,.live #konecslovo{position:absolute;left:0;right:0;top:2.8vh;text-align:center;color:var(--krem);font-size:min(14vw,23vh);white-space:nowrap}
+.live #konecslovo{top:calc(4.6vh + 4vw)}
 .live #imya span,.live #konecslovo span{display:inline-block;transform-origin:50% 0}
 .pol{font-style:normal}
 .live #fraza{position:absolute;left:3vw;bottom:290px;width:5em;font:800 clamp(22px,2.1vw,34px)/1.08 Golos;letter-spacing:-.02em;color:var(--tem)}
@@ -98,7 +99,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 @media (max-aspect-ratio:1/1){
  html{--e:min(1vw,.475vh)}
  body{font-size:18px}
- .live #imya,.live #konecslovo{font-size:calc(32*var(--e));top:62px;line-height:1;white-space:nowrap}
+ .live #imya,.live #konecslovo{font-size:calc(25*var(--e));top:62px;line-height:.92;white-space:nowrap}
+ .live #imya .pol,.live #konecslovo .pol{display:block}
  .live #fraza{left:124px;right:12px;width:auto;bottom:84px;font-size:22px}
  .live #kverhu{left:124px;right:14px;bottom:14px;min-height:58px;padding:0 8px;font-size:18px}
  .live #sloi li{width:34vw}
@@ -164,9 +166,9 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static .tekst{max-width:520px}.static .tekst h2+p{margin-top:16px}
 .static #verh,.static #konec{background:#ff4314}
 .static #verh{height:100vh;min-height:640px}
-.static #imya,.static #konecslovo{position:absolute;left:0;right:0;top:4.6vh;text-align:center;color:var(--krem);font-size:21.4vw}
+.static #imya,.static #konecslovo{position:absolute;left:0;right:0;top:2.8vh;text-align:center;color:var(--krem);font-size:min(14vw,23vh);white-space:nowrap}
 .static .miska.polnaya{background-image:url(t/polnaya.webp)}
-.static #verh .miska{position:absolute;left:50%;bottom:-13vh;width:min(66vw,108vh);aspect-ratio:1;transform:translateX(-50%)}
+.static #verh .miska{position:absolute;left:50%;bottom:-22vh;width:min(66vw,108vh);aspect-ratio:1;transform:translateX(-50%)}
 .static #verh .pered{position:absolute;inset:0}
 .static #fraza{position:absolute;left:3vw;bottom:290px;width:5em;font:800 clamp(22px,2.1vw,34px)/1.08 Golos;letter-spacing:-.02em}
 .static #kverhu{position:absolute;right:3vw;bottom:5vh}
@@ -222,13 +224,14 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border-radius:50%;bac
 .static .ingr{grid-row:2/4;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .static #konec{padding:4.6vh 3vw 5vh;display:flex;flex-direction:column}
 .static #konecslovo{position:static;margin:0 -3vw}
-.static .pustaya{width:min(40vw,520px);aspect-ratio:1;margin:-9vw auto 0;background-image:url(t/miska.webp)!important}
+.static .pustaya{width:min(40vw,520px);aspect-ratio:1;margin:-2vw auto 0;background-image:url(t/miska.webp)!important}
 .static #podval{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin-top:auto}
 .static #vse{font:800 clamp(24px,2.5vw,40px)/1.05 Golos}
 .static footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:24px;font-weight:600}
 @media (max-height:500px) and (min-width:561px){.static #podpisi p{width:11.5em;font-size:17px}}
 @media (max-width:760px){
- .static #imya,.static #konecslovo{font-size:32vw;top:3vh;line-height:1;white-space:nowrap}.static #imya{top:62px}
+ .static #imya,.static #konecslovo{font-size:25vw;top:3vh;line-height:.92;white-space:nowrap}.static #imya{top:62px}
+ .static #imya .pol,.static #konecslovo .pol{display:block}
  .static #verh .miska{width:112vw;bottom:19.5vh}
  .static #fraza{left:124px;right:12px;width:auto;bottom:84px;font-size:22px}
  .static #kverhu{left:124px;right:14px;bottom:14px;padding:0 8px;font-size:18px}
