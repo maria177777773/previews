@@ -1,0 +1,165 @@
+/* Блок «Диалог». Приставка dlg-, html, body и теги вне .dlg не трогает. */
+.dlg,.dlg *,.dlg ::before,.dlg ::after{box-sizing:border-box}
+.dlg *{margin:0}
+.dlg{--dlg-tx:#fff;--dlg-osh:#ffe27a;--dlg-pf:rgba(20,14,92,.42);--dlg-pk:rgba(255,255,255,.62);--dlg-ph:#d3daff;--dlg-fokus:#fff;--dlg-sin:#2430e8;
+  --dlg-kraj:clamp(20px,5vw,72px);--dlg-plav:cubic-bezier(.2,.8,.2,1);--dlg-sm:0;
+  position:relative;isolation:isolate;overflow-x:clip;padding:56px var(--dlg-kraj);color:var(--dlg-tx);font-size:18px;font-weight:380;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.dlg [hidden]{display:none!important}
+.dlg img,.dlg svg{display:block}
+.dlg button,.dlg input{font:inherit;letter-spacing:inherit;color:inherit}.dlg button{cursor:pointer}
+.dlg fieldset{border:0;padding:0;min-width:0}
+/* свой фон: верх и низ растворяются в странице. data-fon="net" отключает, если общий фон уже есть */
+.dlg::before,.dlg::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.dlg::before{background:radial-gradient(60% 60% at calc(82% - var(--dlg-sm)*9%) calc(25% + var(--dlg-sm)*8%),#1c36c4,transparent 72%),radial-gradient(60% 55% at calc(14% + var(--dlg-sm)*9%) calc(75% - var(--dlg-sm)*7%),#4a1fae,transparent 72%),#0f0b4a}
+.dlg::after{opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dlg[data-fon=net]::before,.dlg[data-fon=net]::after{display:none}
+@property --dlg-sm{syntax:"<number>";inherits:true;initial-value:0}
+.dlg{transition:--dlg-sm 1.2s ease}
+
+.dlg-zag{font-weight:500;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.dlg :focus-visible{outline:3px solid var(--dlg-fokus);outline-offset:4px}
+.dlg [tabindex="-1"]:focus{outline:none}
+.dlg-chtec{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dlg>.dlg-chtec{left:0;top:0}
+
+/* кнопка */
+.dlg-kn{display:inline-grid;grid-auto-flow:column;gap:.6em;place-items:center;place-content:center;min-height:64px;padding:0 34px;border:0;border-radius:999px;background:#fff;color:#140c56;white-space:nowrap;transition:background-color .2s,transform .2s}
+.dlg .dlg-kn{font-weight:500;font-size:19px;color:#140c56}
+.dlg-kn:hover{background:#dbe4ff}.dlg-kn:active{transform:scale(.98)}
+.dlg .dlg-kn-sin{background:var(--dlg-sin);color:#fff}.dlg .dlg-kn-sin:hover{background:#1721b8}
+.dlg-kn.dlg-idet{pointer-events:none}
+.dlg-kn.dlg-idet::after{content:"";width:20px;height:20px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:dlg-krug .8s linear infinite}
+@keyframes dlg-krug{to{rotate:1turn}}
+
+/* поля */
+.dlg input::placeholder{color:var(--dlg-ph);opacity:1}
+.dlg .dlg-pole,.dlg-sv-p{width:100%;height:64px;padding:0 20px;border:0;border-radius:18px;background:var(--dlg-pf);box-shadow:inset 0 0 0 1.5px var(--dlg-pk);color:var(--dlg-tx);font-size:21px;font-weight:420;transition:box-shadow .2s}
+.dlg .dlg-pole:focus,.dlg-sv-p:focus-within{outline:none;box-shadow:inset 0 0 0 3px var(--dlg-fokus)}
+.dlg .dlg-pole[aria-invalid=true],.dlg-sv-p:has([aria-invalid=true]){box-shadow:inset 0 0 0 3px var(--dlg-osh)}
+.dlg-osh{color:var(--dlg-osh);font-size:17px;font-weight:480;line-height:1.35;padding-top:8px}
+.dlg-osh:empty{display:none}
+/* Telegram, Max или телефон */
+.dlg-sv{width:100%}
+.dlg-sv-t{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--dlg-pf);margin-bottom:10px}
+.dlg .dlg-sv-t{margin-bottom:10px}
+.dlg-sv-t label{position:relative;cursor:pointer}
+.dlg-sv-t input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.dlg-sv-t span{display:grid;place-items:center;min-height:46px;border-radius:999px;font-size:18px;font-weight:470;transition:background-color .2s,color .2s}
+.dlg-sv-t input:checked+span{background:#fff;color:#140c56}
+.dlg-sv-t input:focus-visible+span{outline:3px solid var(--dlg-fokus);outline-offset:2px}
+.dlg-sv-p{display:flex;align-items:center;gap:12px;cursor:text}
+.dlg .dlg-sv-p input{flex:1;min-width:0;width:100%;height:100%;padding:0;border:0;background:none;outline:none;font-size:inherit;font-weight:inherit;font-variant-numeric:tabular-nums}
+.dlg-flag{flex:none;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(20,12,86,.28)}
+.dlg-sobaka{flex:none;font-weight:500}
+/* согласие */
+.dlg-sogl{position:relative;display:flex;align-items:center;gap:14px;min-height:44px;cursor:pointer;font-size:17px;line-height:1.35;text-wrap:pretty}
+.dlg-sogl input{position:absolute;left:0;top:50%;translate:0 -50%;width:30px;height:30px;opacity:0;cursor:pointer}
+.dlg-sogl i{flex:none;width:30px;height:30px;border-radius:9px;background:var(--dlg-pf);box-shadow:inset 0 0 0 2px var(--dlg-pk);display:grid;place-items:center;transition:background-color .2s}
+.dlg-sogl svg{width:22px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .25s}
+.dlg-sogl input:checked+i{background:var(--dlg-sin);box-shadow:inset 0 0 0 2px #fff}
+.dlg-sogl input:checked+i svg{stroke-dashoffset:0}
+.dlg-sogl input:focus-visible+i{outline:3px solid var(--dlg-fokus);outline-offset:3px}
+.dlg-sogl input[aria-invalid=true]+i{box-shadow:inset 0 0 0 3px var(--dlg-osh)}
+
+/* ---- разговор ---- */
+.dlg{height:clamp(700px,100svh,1000px)}
+.dlg-set{height:100%;max-width:1520px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(28px,5vw,84px)}
+.dlg .dlg-set{margin-inline:auto}
+.dlg-l{display:flex;flex-direction:column;min-height:0}
+.dlg-nad{font-size:clamp(30px,2.8vw,46px);font-weight:500;line-height:1.04;letter-spacing:-.045em}
+.dlg-p>.dlg-zag{flex:none;font-size:clamp(28px,2.5vw,38px);line-height:1.14;letter-spacing:-.035em}
+.dlg-vvod{font-size:clamp(18px,1.5vw,23px);line-height:1.4;max-width:24em;text-wrap:pretty}
+.dlg .dlg-vvod{margin-top:14px}
+.dlg-foto{position:relative;flex:1;min-height:0;perspective:1200px;container-type:size}
+.dlg .dlg-foto{margin-top:clamp(20px,3svh,36px)}
+.dlg-foto>i,.dlg-foto>span{position:absolute;left:0;bottom:0;width:min(100cqw,100cqh);height:min(100cqw,100cqh);border-radius:36px;transition:transform .5s ease-out}
+.dlg-foto>i{background:linear-gradient(140deg,#ff2f92,#8a3cf5 55%,#2f8bff);box-shadow:0 34px 80px rgba(8,4,60,.42);transform:rotateZ(calc(4deg + var(--dlg-mx,0)*2deg)) rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg)) scale(.97)}
+.dlg-foto>span{overflow:hidden;transform:rotateY(calc(var(--dlg-mx,0)*7deg)) rotateX(calc(var(--dlg-my,0)*-5deg))}
+.dlg-foto img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.dlg-podp{position:absolute;left:18px;bottom:18px;padding:12px 22px 13px;border-radius:999px;background:#fff;color:#140c56;font-size:clamp(17px,1.3vw,20px);font-weight:500;line-height:1.25;letter-spacing:-.015em}
+.dlg-p{display:flex;flex-direction:column;min-height:0;gap:22px}
+/* разговор прижат к пульту, старое уходит вверх */
+.dlg-log{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:clip;scrollbar-width:none;padding:6px;border-radius:18px}
+.dlg .dlg-log{margin:-6px}
+.dlg-log::-webkit-scrollbar{display:none}
+.dlg-log.dlg-est{-webkit-mask:linear-gradient(transparent,#000 56px);mask:linear-gradient(transparent,#000 56px)}
+.dlg-lenta{min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:16px}
+.dlg-lenta p{font-size:clamp(23px,2.05vw,32px);line-height:1.24;letter-spacing:-.022em;font-weight:430;max-width:22em;text-wrap:pretty}
+.dlg .dlg-lenta p+p{margin-top:-4px}
+.dlg .dlg-lenta .dlg-primer{font-size:19px;letter-spacing:0;line-height:1.4;font-weight:400;margin-top:0}
+.dlg .dlg-otvet{align-self:flex-end;display:flex;align-items:center;gap:16px;max-width:88%;min-height:56px;padding:12px 24px 13px;border:0;border-radius:28px 28px 8px 28px;background:#fff;color:#140c56;font-size:clamp(20px,1.6vw,24px);font-weight:480;line-height:1.25;text-align:left;overflow-wrap:anywhere;transform-origin:0 0;transition:background-color .2s}
+.dlg .dlg-otvet:hover{background:#dbe4ff}
+.dlg-otvet span{min-width:0}
+.dlg-nb{white-space:nowrap}
+.dlg-otvet img{flex:none;width:clamp(104px,9.4vw,140px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.dlg .dlg-otvet:has(img){padding:8px 26px 8px 8px}
+.dlg-otvet svg{flex:none;width:18px;fill:none;stroke:#4a539c;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.dlg-otvet.dlg-prav{box-shadow:0 0 0 4px #ffe27a}
+.dlg .dlg-otvet:disabled{cursor:default;background:#fff}.dlg-otvet:disabled svg{display:none}
+.dlg-tochki{display:flex;gap:8px;height:32px;align-items:center}
+.dlg-tochki i{width:11px;height:11px;border-radius:50%;background:#fff;animation:dlg-toch 1s infinite}
+.dlg-tochki i:nth-child(2){animation-delay:.15s}.dlg-tochki i:nth-child(3){animation-delay:.3s}
+@keyframes dlg-toch{0%,60%,100%{opacity:.4;transform:none}30%{opacity:1;transform:translateY(-6px)}}
+/* пульт: меняется под вопрос */
+.dlg-pult{flex:none;min-height:64px}
+/* папка: у листа и его корешка один цвет, соседние корешки выглядывают сзади */
+.dlg-papka{--v0:#0d3f2a;--v1:#d81468;--v2:#ffb914;--list:var(--v0);--ch:#fff;--dlg-osh:#fff}
+.dlg-papka[data-v="1"]{--list:var(--v1)}.dlg-papka[data-v="2"]{--list:var(--v2);--ch:#140c56}
+.dlg-vkladki{position:relative;display:flex;gap:6px;padding:0 14px}
+.dlg .dlg-vkl{position:relative;min-width:0;height:62px;padding:0 clamp(18px,2.2vw,34px) 4px;border:0;border-radius:20px 20px 0 0;background:var(--c);color:#fff;font-size:clamp(19px,1.5vw,23px);font-weight:520;letter-spacing:-.02em;white-space:nowrap;translate:0 10px;transition:translate .35s var(--dlg-plav)}
+.dlg-vkl:nth-child(1){--c:var(--v0)}.dlg-vkl:nth-child(2){--c:var(--v1)}.dlg .dlg-vkl:nth-child(3){--c:var(--v2);color:#140c56}
+.dlg .dlg-vkl:hover{translate:0 3px}
+.dlg .dlg-vkl[aria-selected=true]{translate:0 1px}
+.dlg .dlg-vkl:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.dlg-list{position:relative;overflow:hidden;border-radius:26px;background:var(--list);box-shadow:0 30px 70px rgba(8,4,60,.42)}
+.dlg-kadry{position:relative;height:clamp(200px,calc(100svh - 480px),500px);overflow:hidden}
+.dlg-kadry img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;visibility:hidden}
+.dlg-kadry img:first-child{object-fit:contain}
+.dlg-kadry img.dlg-tut{visibility:visible}
+.dlg-est-otvet .dlg-kadry{display:none}
+.dlg-list .dlg-stroka{padding:16px}
+.dlg .dlg-list .dlg-pole{background:transparent;color:var(--ch);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ch) 70%,transparent)}
+.dlg .dlg-list .dlg-pole:focus{box-shadow:inset 0 0 0 3px var(--ch)}
+.dlg .dlg-list .dlg-pole::placeholder{color:var(--ch);opacity:.88}
+.dlg-log:has(.dlg-lenta:empty){display:none}
+.dlg-log:has(.dlg-lenta:empty)+.dlg-pult{margin-top:0}
+.dlg-zag:has(+.dlg-log .dlg-lenta:empty){margin-top:auto!important}
+/* варианты и поле видны сразу, печатается только приветствие */
+.dlg-nepech{color:transparent}
+.dlg-pech::after{content:"";position:absolute;width:3px;height:1.05em;margin:.1em 0 0 3px;border-radius:2px;background:#ff5fa8;animation:dlg-mig .8s steps(1) infinite}
+@keyframes dlg-mig{50%{opacity:0}}
+.dlg-stroka{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:start}
+.dlg .dlg-stroka .dlg-kn{padding:0 12px}
+.dlg-pult-3{align-items:end}
+.dlg .dlg-pult-3:has(.dlg-osh:not(:empty)) .dlg-kn{margin-bottom:31px}
+.dlg-pult-4{grid-template-columns:minmax(0,1fr) auto}
+.dlg .dlg-pult-4 .dlg-kn{padding:0 34px}
+.dlg-pult-4 .dlg-sogl{min-height:64px}
+.dlg-ne{grid-column:1/-1}
+@media (max-width:900px){
+  /* высоту первого шага запоминает dialog.js, чтобы страница под блоком не прыгала */
+  .dlg{height:auto;min-height:var(--dlg-mh,0);padding-block:74px 40px;font-size:17px}
+  .dlg-set{display:flex;flex-direction:column;gap:18px;height:auto}
+  .dlg-l{flex:none;display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:18px}
+  .dlg-nad{grid-column:1/-1;font-size:clamp(22px,6.4vw,36px)}.dlg .dlg-nad{margin-bottom:16px}
+  .dlg-p>.dlg-zag{font-size:clamp(23px,6.2vw,34px)}
+  .dlg-vvod{grid-column:2}.dlg .dlg-vvod{margin-top:8px}
+  .dlg .dlg-foto{grid-column:1/-1;container-type:normal;margin:0;height:136px}
+  .dlg-foto>i,.dlg-foto>span{width:136px;height:136px;border-radius:26px;bottom:auto;top:0}
+  .dlg-foto>i{box-shadow:0 14px 30px rgba(8,4,60,.42)}
+  .dlg-podp{left:154px;bottom:auto;top:50%;translate:0 -50%;padding:0;background:none;color:inherit;font-size:19px;font-weight:450}
+  .dlg-p{gap:16px}
+  .dlg-log{flex:none;max-height:var(--dlg-lh,none)}
+  .dlg-lenta{gap:12px}.dlg-lenta p{font-size:clamp(20px,5.5vw,28px)}.dlg .dlg-lenta .dlg-primer{font-size:17px}
+  .dlg .dlg-otvet{font-size:19px;min-height:50px;padding:10px 18px 11px;gap:10px;max-width:94%}
+  .dlg .dlg-otvet:has(img){padding:7px 16px 7px 7px}.dlg-otvet img{width:84px;border-radius:12px}
+  .dlg-vkladki{gap:4px;padding:0 8px}
+  .dlg .dlg-vkl{flex:1 1 auto;height:54px;padding:0 6px 4px;font-size:clamp(16px,4.3vw,22px);letter-spacing:-.03em;border-radius:16px 16px 0 0}
+  .dlg-list{border-radius:22px}.dlg-kadry{height:auto;aspect-ratio:16/9}
+  .dlg-list .dlg-stroka{padding:12px}
+  .dlg-stroka,.dlg-pult-4{grid-template-columns:minmax(0,1fr);gap:10px}
+  .dlg-kn{min-height:60px}
+  .dlg .dlg-pult .dlg-kn{width:100%}
+  .dlg .dlg-pult-3:has(.dlg-osh:not(:empty)) .dlg-kn{margin:0}
+}
+@media (prefers-reduced-motion:reduce){.dlg,.dlg *,.dlg ::before,.dlg ::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
