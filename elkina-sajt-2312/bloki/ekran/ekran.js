@@ -315,6 +315,7 @@ const plitka=([f,t,vid1,skor=1,knopka],n)=>{const li=el('li'),o=el('div','ek-pl'
 // лента едет вправо: сначала видны первые строки, следом слева входят последние
 const LENTA=[
 ['lev','Африка: сайт путешествия','lev.mp4'],
+['ogonek','Мультфильм «Огонёк»',SAJT+'l-ogonek.mp4'],
 ['volna-fm','Радио Planet FM',SAJT+'l-planet-fm-2512.mp4',.75],
 ['kniga','Обложка книги','kniga-4.mp4'],
 ['tigry','Игра «Голодные тигры»','tigry'],

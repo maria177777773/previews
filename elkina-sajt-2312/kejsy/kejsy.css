@@ -350,7 +350,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj .kj-menu a{min-height:clamp(60px,5vw,80px);font-size:clamp(17px,1.5vw,25px)}
 .kj .kj-menu .kj-mg{grid-column:1;place-items:center start;padding:0;border-radius:0;font-size:clamp(28px,2.7vw,44px);letter-spacing:-.045em}
 .kj .kj-m13{color:#22000f}
-.kj .kj-m14{background:#74131f}.kj .kj-m15{background:#1450e0}
+.kj .kj-m14{background:#74131f}.kj .kj-m15{background:#1450e0}.kj .kj-m16{background:#1d3f7a}
 .kj-gr{padding:clamp(80px,10vw,170px) calc(var(--kraj) + var(--otst)) clamp(18px,2.4vw,40px);font-weight:600;font-size:clamp(58px,12.6vw,216px);line-height:.9;letter-spacing:-.065em;scroll-margin-top:-40px}
 
 /* задача, как было, что стало */
@@ -403,7 +403,7 @@ body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-g
 .kj-ksr{grid-template-columns:minmax(0,1fr)}.kj .kj-dz .kj-kn{width:100%}.kj .kj-dz h2{font-size:10.6vw}.kj .kj-roli button,.kj .kj-vkl button{padding:6px 2px;letter-spacing:-.03em}.kj .kj-chel h2{font-size:15.4cqw}
 .kj .kj-che .kj-dva.kj-tri,.kj .kj-tigr .kj-dva.kj-tri{gap:28px}}
 @media(prefers-reduced-motion:reduce){.kj .kj-che{animation:none!important}}
-/* «Мария Элькина» стоит у верха страницы и уезжает вместе с ним; меню справа остаётся */
+/* «Мария Варламова» стоит у верха страницы и уезжает вместе с ним; меню справа остаётся */
 body .ek .ek-domoj{position:absolute}
 
 /* живой тренажёр под кейсом: блок из ../bloki/volki без своего заголовка, общие стили .kj его не раздувают */

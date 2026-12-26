@@ -4,6 +4,7 @@
 const V=document.querySelector('.polet');if(!V)return;
 const RAB=/*DANNYE*/[
 {"k":"dzhentlmeny","w":880,"h":495,"z":1,"c":"#e2a51f","n":"«Джентльмены»","t":"Сайт о сериале с досье на каждого героя."},
+{"k":"ogonek","w":1040,"h":585,"z":1,"c":"#1d3f7a","n":"Мультфильм «Огонёк»","t":"Бурундучок несёт домой огонёк для ёлки. Новогодняя история без слов.","u":"kejsy/#ogonek","s":"Смотреть"},
 {"k":"che-chitay","w":780,"h":1040,"z":1,"c":"#c6ff2e","n":"Плакат «Читай как Чегевара»","t":"Зовёт сотрудников в книжный клуб: навёл камеру на плакат и записался."},
 {"k":"multik-balet","w":1040,"h":585,"z":1,"c":"#b4501e","n":"Мультфильм про Тендер-Печь","t":"Рассказывает, как печь помогла тендерному отделу."},
 {"k":"antarktida","w":1040,"h":585,"z":1,"c":"#1450e0","n":"Сайт экспедиции в Антарктиду","t":"Листаете вниз, лёд расступается, и корабль идёт к пингвинам.","u":"https://maria177777773.github.io/previews/elkina-antarktida-2312/"},
@@ -243,7 +244,7 @@ function vnutr(i){ // наполнить окно работой i: новый �
      pl-srazu на это время выключает плавную смену цвета кнопок: она нужна только наведению */
   tekst.classList.add('pl-srazu');
   [okno,h3,stroka,bDalshe.parentNode,bDalshe,bHochu,bSajt].forEach(x=>{x.style.setProperty('--pl-ink',temn?'#100b33':'#ffffff');x.style.setProperty('--pl-paper',temn?'#ffffff':'#100b33');});
-  bSajt.hidden=!r.u;if(r.u)bSajt.href=r.u;h3.textContent=r.n;stroka.textContent=r.t;void tekst.offsetHeight;tekst.classList.remove('pl-srazu');
+  bSajt.hidden=!r.u;if(r.u){bSajt.href=r.u;bSajt.textContent=r.s||'Открыть сайт';}h3.textContent=r.n;stroka.textContent=r.t;void tekst.offsetHeight;tekst.classList.remove('pl-srazu');
   const c=el('div','pl-cvet'),f=el('div','pl-krupno'),im=el('img');c.style.background=f.style.background=r.c;im.alt='Снимок работы: '+r.n;
   im.src=put(i,uz); // на телефоне тот же файл, что и в полёте: уже загружен
   f.append(im);smena(i,uz,f);okno.append(c,f);const st=[cvet,fig];cvet=c;fig=f;otkr=i;zhivoe(i,f,true);return st;

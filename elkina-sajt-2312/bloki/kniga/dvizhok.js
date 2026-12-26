@@ -29,11 +29,11 @@ function razvorot(s,i,n,q=1){
   x.fillStyle='#fff';x.font=`34px ${D}`;x.textAlign='right';x.shadowColor='#000a';x.shadowBlur=12;x.fillText(String(n*6+8),1970,1376);return c}
 function oblozhka(v,p){ // прозрачное = фольга
   const [c,x]=holst(1360,1920);x.textAlign='center';x.textBaseline='alphabetic';
-  if(v==1){x.fillStyle='#120818';x.font=`38px ${O}`;x.fillText('МАРИЯ ЭЛЬКИНА',680,130);
+  if(v==1){x.fillStyle='#120818';x.font=`38px ${O}`;x.fillText('МАРИЯ ВАРЛАМОВА',680,130);
     x.font=`88px ${D}`;x.fillText('Откуда берётся',680,300);let k=fit(x,'WOW?',1190,D,900);x.fillText('WOW?',680,330+k*.8);
     if(p.pred){const h=1180*p.pred.height/p.pred.width;x.drawImage(p.pred,90,1170-h*.32+60,1180,h)}
     x.font=`44px ${O}`;x.fillText('50 главных событий мира',680,410+k*.8);x.fillText('глазами ивент-продюсера',680,466+k*.8)}
-  else{x.fillStyle='#050408';x.fillRect(0,0,1360,1920);if(p.noch)cover(x,p.noch,0,0,1360,1920,1);x.fillStyle='#fff';x.font=`38px ${O}`;x.fillText('МАРИЯ ЭЛЬКИНА',680,130);
+  else{x.fillStyle='#050408';x.fillRect(0,0,1360,1920);if(p.noch)cover(x,p.noch,0,0,1360,1920,1);x.fillStyle='#fff';x.font=`38px ${O}`;x.fillText('МАРИЯ ВАРЛАМОВА',680,130);
     x.font=`88px ${D}`;x.fillText('Откуда берётся',680,330);x.globalCompositeOperation='destination-out';const k=fit(x,'WOW?',1200,D,900);x.fillText('WOW?',672,360+k*.8);x.globalCompositeOperation='source-over';
     x.font=`44px ${O}`;x.fillText('50 главных событий мира',680,440+k*.8);x.fillText('глазами ивент-продюсера',680,496+k*.8)}
   return c}
@@ -45,7 +45,7 @@ function zad(v){const [c,x]=holst(1360,1920);if(v==2){x.fillStyle='#050408';x.fi
   y=abz('В этой книге 50 таких событий. Про каждое рассказываю, как оно устроено изнутри и откуда в нём берётся WOW.',y,46,64);
   if(v==2)x.globalCompositeOperation='destination-out';x.textAlign='center';const k=fit(x,'WOW?',1100,D,900);x.fillText('WOW?',680,1790);return c}
 function koreshok(v){const [c,x]=holst(216,1920);x.fillStyle=v==1?'#120818':'#050408';x.fillRect(0,0,216,1920);x.save();x.translate(108,0);x.rotate(PI/2);x.textBaseline='middle';x.fillStyle='#fff';x.font=`58px ${D}`;x.fillText('Откуда берётся',110,0);
-  x.globalCompositeOperation='destination-out';x.font=`130px ${D}`;x.fillText('WOW?',690,0);x.globalCompositeOperation='source-over';x.font=`42px ${O}`;x.fillText('Мария Элькина',1380,0);x.restore();return c}
+  x.globalCompositeOperation='destination-out';x.font=`130px ${D}`;x.fillText('WOW?',690,0);x.globalCompositeOperation='source-over';x.font=`42px ${O}`;x.fillText('Мария Варламова',1380,0);x.restore();return c}
 function obrez(){const [c,x]=holst(64,512);let y=0,s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const q=['#7a2b1d','#2b2f55','#b0402f','#201a26','#a87a2b','#3b5b52'];while(y<512){const h=1+r()*3;x.fillStyle=r()<.2?q[r()*6|0]:`hsl(40 ${8+r()*8}% ${r()<.3?70:90+r()*7}%)`;x.fillRect(0,y,64,h);y+=h}return c}
 function oblako(){const [c,x]=holst(128,128);for(let i=0;i<26;i++){const a=i*2.4,d=i*1.25,X=64+Math.cos(a)*d,Y=64+Math.sin(a)*d,g=x.createRadialGradient(X,Y,0,X,Y,30);g.addColorStop(0,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}return c}
 const VS=`varying vec2 u;varying vec3 V,L;uniform vec3 svet;void main(){u=uv;mat4 I=inverse(modelMatrix);V=(I*vec4(cameraPosition,1.)).xyz-position;L=(I*vec4(svet,0.)).xyz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
@@ -143,12 +143,12 @@ export async function knigaWow(host,{baza='.',avto=true,ruchnoj=false,naSmenu=()
     else if(avto&&!avt&&st.pokoj>14&&!ty){avt=true;st.shag=0}
     st.vsp*=Math.exp(-dt*2.6);for(const m of foil)m.uniforms.vsp.value=st.vsp;
     // рождение
-    KG.visible=r<4.35;TELO.visible=r>=3.9;
+    const granica=host.closest("#kniga-kejs")?3.9:4.35;KG.visible=r<granica;TELO.visible=r>=3.9;
     if(KG.visible){const g=Math.min(1,K.aspect/1.1),RR=2.15*(.62+.38*g);KG.rotation.y=(1-io(cl((r-2.1)/1.7)))*(r*1.1+.4);KG.rotation.x=.22*(1-ss(2.4,3.6,r));for(const m of karty){const{d,z,i}=m.userData,a=back(cl((r-i*.014)/.95)),q=io(cl((r-2.15-i*.017)/1.05));const s=mix(cl(a,.001,1.2)*.29,1,q);const vih=Math.sin(PI*q)*.9;
         m.position.set(d.x*RR*a*(1-q)+Math.cos(q*7+i)*vih*.5,d.y*RR*a*(1-q)+Math.sin(q*7+i)*vih*.4,mix(d.z*RR*a,z,q)+vih*.6);m.scale.setScalar(s);
         const A=Math.atan2(d.x,d.z);m.rotation.set(-d.y*.7*(1-q),A*(1-q)+(1-q)*q*5,(1-q)*q*2)}}
     if(r>4.45&&!st.hlop){st.hlop=1;st.vsp=.22;st.ry=0;vybros('konfetti',['#ff2f87','#ffe14a','#29e0c8','#6a4bff','#ff8a2f','#fff'],130,.85)}
-    const sl=r<4.45?1-Math.pow(cl((r-3.9)/.55),3):0;
+    const sl=host.closest("#kniga-kejs") ? 0 : r<4.45?1-Math.pow(cl((r-3.9)/.55),3):0;
     // открытие
     const cel=st.hoch&&Math.abs(st.ry)<.05?1:0;st.osh=cl(st.osh+(cel?dt/1.5:-dt/1.25));const o=st.otk=io(st.osh);if(st.jd&&o>.93){st.jd=false;polyot()}
     if(st.flip){const f=st.flip;f.t+=dt/1.05;const t=cl(f.t);if(t>=1){bR.top.material.map=bL.top.material.map=tr[f.b];l1.visible=l2.visible=false;st.flip=null;polyot()}}

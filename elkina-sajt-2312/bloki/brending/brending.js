@@ -793,7 +793,7 @@ function Puf(baza) {
   if (!gl || !gl.getExtension('OES_standard_derivatives')) return null;
   var self = this, an = gl.getExtension('EXT_texture_filter_anisotropic'), n = 0, prog, progM, pol, buf, ram, mesto = {}, tex = {};
   cv.width = cv.height = 4;
-  self.cv = cv; self.ugol = -0.42; self.zhiv = false; self.per = 1; self.sloi = 14;
+  self.cv = cv; self.ugol = 0; self.zhiv = false; self.per = 1; self.sloi = 14;
   cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); self.zhiv = false; });
   cv.addEventListener('webglcontextrestored', function () { pusk(); if (self.vernut) self.vernut(); });
   var OBSH = 'uniform mat4 M;uniform mat3 R;uniform vec4 F;';
@@ -954,7 +954,7 @@ function Puf(baza) {
     g.imageSmoothingEnabled = true; g.drawImage(cv, 0, cv.height - H, W, H, x, y, w, h);
   };
 }
-var puf = null, pufGotov = Promise.resolve(false), pufKl = null, vidno = true, stoit = false, inerc = 0, tyanut = null, tik = 0, bylo = 0, medl = 0, plotn = 2, UGOL0 = -0.42;
+var puf = null, pufGotov = Promise.resolve(false), pufKl = null, vidno = true, stoit = false, inerc = 0, tyanut = null, tik = 0, bylo = 0, medl = 0, plotn = 2, UGOL0 = 0, fasDo = 0;
 var LEGCHE = [[1.5, 9], [1, 7], [1, 5]], legche = 0;   // [плотность точек, слоёв меха]: шаг вниз, если кадры идут реже 40 в секунду
 function naPufe(id) { return id === 'kreslo' && !!puf && puf.zhiv; }
 // ткань и печать пуфа: название или логотип рисуются на отдельном прозрачном листе, лист ложится на каждую стенку
@@ -988,14 +988,14 @@ function krutit() { if (!tik && mozhno()) { bylo = 0; tik = requestAnimationFram
 function shag(t) {
   tik = 0;
   if (!mozhno()) return;
-  var dt = bylo ? Math.min(0.1, (t - bylo) / 1000) : 0.016, sam = stoit || tiho.matches ? 0 : 0.42;
+  var dt = bylo ? Math.min(0.1, (t - bylo) / 1000) : 0.016, sam = stoit || t < fasDo || tiho.matches ? 0 : 0.42;
   // слабая видеокарта: рисуем в меньшей плотности
   if (bylo && legche < LEGCHE.length) { medl = t - bylo > 26 ? medl + 1 : Math.max(0, medl - 1); if (medl > 10) { var ur = LEGCHE[legche++]; plotn = ur[0]; puf.sloi = ur[1]; medl = 0; } }
   bylo = t;
   if (!tyanut) { inerc += (sam - inerc) * Math.min(1, dt * 1.8); if (tiho.matches) inerc = 0; puf.ugol += inerc * dt; }
   if (puf.per < 1) puf.per = tiho.matches ? 1 : Math.min(1, puf.per + dt / 0.9);
   risuj();
-  if (tyanut || Math.abs(inerc) > 0.004 || sam || puf.per < 1) tik = requestAnimationFrame(shag);
+  if (t < fasDo || tyanut || Math.abs(inerc) > 0.004 || sam || puf.per < 1) tik = requestAnimationFrame(shag);
 }
 function list() { var c = document.createElement('canvas'); c.width = c.height = 800; return c; }
 
@@ -1325,7 +1325,7 @@ function start0() {
   if (puf) {
     pufGotov = puf.gotov.then(function () { return true; }, function () { puf = null; return false; });
     puf.vernut = function () { pufKl = null; if (sost.izd === 'kreslo') obnovi(); };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { vidno = z[z.length - 1].isIntersecting; krutit(); }).observe(scena);
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (z) { vidno = z[z.length - 1].isIntersecting; if (vidno && !fasDo) { fasDo = performance.now() + 3000; puf.ugol = UGOL0; inerc = 0; } krutit(); }).observe(scena);
   }
   stroj(); sverka(true); obnovi(true).then(zavod);
   // узор из автосмены грузится заранее, чтобы его кадр не задерживался
