@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Джентльмены, сериал Гая Ричи</title>
-<meta name="description" content="Герои сериала «Джентльмены»: Эдди, Сьюзи, Бобби и Стэнли.">
+<meta name="description" content="Герои сериала «Джентльмены»: Эдди, Сьюзи, Бобби и мистер Джонстон.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#df3015">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23df3015'/%3E%3Cpath d='M8 7h16v5H18v13h-5V12H8z' fill='%23fff'/%3E%3C/svg%3E">
@@ -86,7 +86,14 @@ nav a:first-child{margin-right:auto}
 .t3 .f .r{transition:transform .26s cubic-bezier(.3,1,.4,1)}
 .t3.zhiv .f .r{transform:translate(calc(-1*var(--vyp,8vw)),0)}
 .t3.zhiv .n span{transform:translateX(calc(var(--sd)*-1)) rotate(calc(-17deg + var(--i)*2.4deg))}
+/* Джонстон: фамилия через Т, буква падает сверху и раздвигает соседей */
+.x .mr{max-width:none;margin:0 0 1.6vh;font:900 clamp(34px,8vh,96px)/.8 Sofia,sans-serif;text-transform:uppercase}
+.t4 .f{cursor:pointer}
+.t4 .n .bt{transition:margin-right .22s cubic-bezier(.3,1,.4,1),transform .42s cubic-bezier(.5,0,.7,1.35)}
+.t4.bezt .n .bt{margin-right:calc(var(--tw,.3em)*-1);transform:translateY(-110vh) rotate(-24deg);transition:margin-right .2s,transform .25s cubic-bezier(.6,0,.9,.4)}
+.zamer .n .bt{transition:none!important;margin-right:0!important}
 @media(max-width:760px),(max-aspect-ratio:1/1){
+ .x .mr{margin:0 0 8px;font-size:clamp(26px,4.6vh,44px);flex:none}
  .s{--p:20px;--hf:84;--u:.5px}
  .f,.lev .f{left:50%;right:auto;margin-left:calc(var(--fw)*var(--cx,-.5))}
  .x,.lev .x{left:20px;right:20px;top:66px;bottom:0;display:flex;flex-direction:column}
@@ -113,7 +120,7 @@ nav a:first-child{margin-right:auto}
 </style>
 </head>
 <body>
-<nav aria-label="Герои"><a href="#nachalo">Джентльмены</a><a href="#eddi">Эдди</a><a href="#syuzi">Сьюзи</a><a href="#bobbi">Бобби</a><a href="#stenli">Стэнли</a><a href="#final">Поместье</a></nav>
+<nav aria-label="Герои"><a href="#nachalo">Джентльмены</a><a href="#eddi">Эдди</a><a href="#syuzi">Сьюзи</a><a href="#bobbi">Бобби</a><a href="#stenli">Джонстон</a><a href="#final">Поместье</a></nav>
 <main>
 <section id="nachalo" class="on"><div class="s t0">
  <div class="x"><h1 class="n">Джентльмены</h1><div class="pl"><p>Сериал Гая Ричи. Герцог получает в наследство поместье, а вместе с ним подпольный бизнес мафии.</p><a class="b" href="https://www.netflix.com/title/81437051" target="_blank" rel="noopener">Смотреть на Netflix</a></div></div>
@@ -128,20 +135,22 @@ nav a:first-child{margin-right:auto}
  <div class="x"><h2 class="n">Бобби</h2><div class="pl"><p class="akt">Рэй Уинстон</p><p>Отец Сьюзи. Сидит в тюрьме, но за бизнесом следит сам.</p></div></div>
  <div class="f" role="button" tabindex="0" aria-label="Бобби показывает пальцем"><div class="r"><img data-vert-ok src="img/bobbi.webp" width="1050" height="1125" alt=""></div></div><div class="w"></div></div></section>
 <section id="stenli"><div class="s t4 lev">
- <div class="x"><h2 class="n">Стэнли</h2><div class="pl"><p class="akt">Джанкарло Эспозито</p><p>Очень богатый американец. Обожает британскую аристократию и присматривается к бизнесу Бобби.</p></div></div>
- <div class="f"><div class="r"><img src="img/stenli.webp" width="990" height="980" alt="Стэнли в сером костюме с бокалом вина"></div></div><div class="w"></div></div></section>
+ <div class="x"><p class="mr" aria-hidden="true">Мистер</p><h2 class="n" data-imya="Мистер Джонстон">Джонстон</h2><div class="pl"><p class="akt">Джанкарло Эспозито</p><p>Очень богатый американец. Обожает британскую аристократию и присматривается к бизнесу Бобби. И всегда поправляет: Джонстон, через «Т».</p></div></div>
+ <div class="f" role="button" tabindex="0" aria-label="Мистер Джонстон в сером костюме с бокалом вина. Вставить в фамилию букву Т"><div class="r"><img src="img/stenli.webp" width="990" height="980" alt=""></div></div><div class="w"></div></div></section>
 <section id="final"><div class="s t5">
  <div class="k"><img class="dom" src="img/dom.webp" width="2000" height="1125" alt=""><img class="gr" src="img/gruppa.webp" width="2400" height="1350" alt="Сьюзи, Эдди, Бобби и тигр перед поместьем"></div>
  <div class="x"><h2 class="n">Поместье</h2><div class="pl"><p>Герцог, семья Гласс и тигр. Два сезона уже на Netflix.</p><a class="b" href="https://www.netflix.com/title/81437051" target="_blank" rel="noopener">Смотреть на Netflix</a></div></div><div class="w"></div></div></section>
 </main>
 <script>
 const $$=s=>[...document.querySelectorAll(s)],S=$$('section'),A=$$('nav a'),R=document.documentElement,tiho=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$$('.n').forEach(n=>{const w=n.textContent;n.setAttribute('aria-label',w);n.innerHTML=[...w].map((c,i)=>`<span aria-hidden="true" style="--i:${w.length-1-i};--sd:${(i+1)*.05}em">${c}</span>`).join('')});
+$$('.n').forEach(n=>{const w=n.textContent;n.setAttribute('aria-label',n.dataset.imya||w);n.innerHTML=[...w].map((c,i)=>`<span aria-hidden="true" style="--i:${w.length-1-i};--sd:${(i+1)*.05}em">${c}</span>`).join('')});
 // Имя занимает всю свою полосу: по ширине, но не выше заданной высоты
-function imena(){$$('.n').forEach(n=>{const f=parseFloat(getComputedStyle(n).height)/.72;n.style.fontSize=f+'px';
- const w=n.offsetWidth,W=n.parentElement.clientWidth;if(w>W)n.style.fontSize=f*W/w+'px'})}
+const joh=document.querySelector('.t4'),bt=joh.querySelectorAll('.n span')[5],jf=joh.querySelector('.f');bt.classList.add('bt');
+function imena(){joh.classList.add('zamer');$$('.n').forEach(n=>{const f=parseFloat(getComputedStyle(n).height)/.72;n.style.fontSize=f+'px';
+ const w=n.offsetWidth,W=n.parentElement.clientWidth;if(w>W)n.style.fontSize=f*W/w+'px'});joh.style.setProperty('--tw',bt.getBoundingClientRect().width+'px');joh.classList.remove('zamer')}
+let tt;const bukvaT=p=>{if(tiho)return;clearTimeout(tt);joh.classList.add('bezt');tt=setTimeout(()=>joh.classList.remove('bezt'),p)};
 let k=0,tb;const bob=document.querySelector('.t3'),bf=bob.querySelector('.f'),zh=v=>{clearTimeout(tb);bob.classList.toggle('zhiv',v)};
-function plan(i){if(i===k)return;S[k].classList.remove('on');k=i;S[i].classList.add('on');otm();zh(false);
+function plan(i){if(i===k)return;S[k].classList.remove('on');k=i;S[i].classList.add('on');otm();zh(false);if(S[i].id==='stenli')bukvaT(1300);
  if(S[i].id==='bobbi'&&!tiho)tb=setTimeout(()=>{zh(true);tb=setTimeout(()=>zh(false),900)},1000)}
 function otm(){A.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
  const c=getComputedStyle(S[k].firstElementChild);R.style.setProperty('--fon',c.backgroundColor);R.style.setProperty('--ink',c.color);
@@ -152,6 +161,7 @@ addEventListener('scroll',gde,{passive:true});addEventListener('resize',()=>{ime
 bf.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')zh(true)});bf.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')zh(false)});
 const raz=()=>{zh(true);tb=setTimeout(()=>zh(false),1000)};
 bf.addEventListener('click',raz);bf.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();raz()}});
+jf.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!joh.classList.contains('bezt'))bukvaT(700)});jf.addEventListener('click',()=>bukvaT(700));jf.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bukvaT(700)}});
 if(!tiho)addEventListener('pointermove',e=>{if(e.pointerType==='mouse')S[k].style.setProperty('--mx',(.5-e.clientX/innerWidth)*22+'px')},{passive:true});
 document.fonts.load('900 40px Sofia','Ж').finally(()=>{imena();gde();otm()});
 </script>
