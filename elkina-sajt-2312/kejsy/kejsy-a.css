@@ -34,7 +34,8 @@
 
 /* боты: живая переписка, рядом на глазах заполняется документ */
 .ka-b{position:relative;container-type:inline-size;overflow:hidden;height:760px;border-radius:clamp(24px,2.4vw,40px);color:#fff;--f:#6a26ff}
-.ka-b1{background:#1b1470;--f:#4b2be0}.ka-b2{background:#d8321f;--f:#c22a18}.ka-b3{background:#6a26ff;--f:#5a1be0}.ka-b4{background:#b80f5c;--f:#b80f5c}
+.ka-b1{background:#1b1470;--f:#4b2be0}.ka-b2{background:#d8321f;--f:#c22a18}.ka-b3{background:#6a26ff;--f:#5a1be0}.ka-b4{background:#b80f5c;--f:#b80f5c}.ka-b5{background:#0b7a55;--f:#0b7a55}.ka-b6{background:#1546e0;--f:#1546e0}.ka-b7{background:#7a0f8e;--f:#7a0f8e}.ka-b8{background:#a83a00;--f:#a83a00}
+.ka-b{scroll-margin-top:24px}
 .ka-b .ka-sl{left:28px;top:22px;font-size:clamp(60px,18.6cqw,150px)}
 .kj .ka-b h3{font-weight:700;letter-spacing:-.055em;line-height:.95}
 .ka-tel{position:absolute;right:28px;top:152px;width:clamp(272px,47cqw,316px);aspect-ratio:9/19.5;display:flex;flex-direction:column;overflow:hidden;border:8px solid #0b0716;border-radius:44px;background:#e6ecf6;color:#10131f;box-shadow:0 18px 50px rgba(0,0,0,.34);font-size:17px;line-height:1.28}

@@ -23,6 +23,7 @@ a{color:inherit;text-underline-offset:4px}
 .ge h1{font-weight:500;font-size:clamp(68px,11vw,184px);line-height:.94;letter-spacing:-.055em;margin:0 0 .28em -.05em;white-space:nowrap}
 .ge-tekst>p{max-width:30em;font-size:clamp(18px,1.4vw,21px);line-height:1.45;text-wrap:pretty}
 .ge-tekst>p+p{margin-top:.75em}
+.ge-tekst>.ge-privet{font-size:clamp(30px,3vw,48px);line-height:1.12;font-weight:600;letter-spacing:-.03em}
 .ge-tekst>.ge-eshche{font-size:clamp(24px,2.2vw,34px);line-height:1.22;font-weight:600;color:#d8ff1f;margin-top:1em}
 .ge-knopki{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .ge-foto{justify-self:end;width:100%;max-width:700px;perspective:1100px}
