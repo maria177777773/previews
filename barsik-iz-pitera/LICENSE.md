@@ -45,13 +45,8 @@
 
 Записи с Freesound и Wikimedia Commons: вырезаны короткие отрывки, отфильтрованы, выровнена громкость, сжаты в mp3.
 
-- myau1: «Cat meow.wav», KaiAndersen. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/KaiAndersen/sounds/454805/
-- myau2: «ANMLCat_Domestic Cat Meows 01_KVV AUDIO_FREE», KVV_Audio. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/KVV_Audio/sounds/728095/
-- myau3: «Cute Iansan meow», fgbdjsgsdi. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/fgbdjsgsdi/sounds/728098/
-- myau4: «cat-meow-mp3», Eddy_86_. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/Eddy_86_/sounds/733767/
-- myau5: «House Cats - White Tomcat; Two Meows», TheKingOfGeeks360. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/TheKingOfGeeks360/sounds/815874/
-- myau6: «Cat meow», philsapphire. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/philsapphire/sounds/256452/
-- мурчание: «Felis silvestris catus purrs.ogg», Tobias Puderer. CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0/. Источник: https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_purrs.ogg
+- barsik1, barsik2, barsik3: три обработки «Cat_Meow», Countrygirls13. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/Countrygirls13/sounds/763906/
+- мурчание: «Cat Purring», timothyd4y. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/timothyd4y/sounds/504143/
 - sal1: «FRWKRec_Single Firework With City Reverb_Jaku5.wav», jakubp.jp. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/jakubp.jp/sounds/552699/
 - sal2: «Distant Fireworks 1», ted. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/ted/sounds/434225/
 - sal3: «Fireworks #1», danlucaz. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/danlucaz/sounds/569846/
