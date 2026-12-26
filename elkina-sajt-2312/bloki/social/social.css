@@ -34,7 +34,7 @@ html:has(#social[open]){overflow:hidden;scrollbar-gutter:stable}
 @keyframes soc-iskra{0%,100%{transform:scale(.35) rotate(-20deg);opacity:.35}50%{transform:none;opacity:1}}
 
 /* волшебная палочка у ссылки «Социальные проекты» */
-a[href$="#social"]::before{content:"";flex:none;display:inline-block;width:1.4em;height:1.4em;margin-right:.4em;vertical-align:-.24em;background:currentColor;
+a[href$="#social"]::after{content:"";flex:none;display:inline-block;width:1.4em;height:1.4em;margin-left:.4em;vertical-align:-.24em;background:currentColor;
   -webkit-mask:var(--soc-pal) center/contain no-repeat;mask:var(--soc-pal) center/contain no-repeat;transform-origin:20% 85%;animation:soc-vzmah 3.6s ease-in-out infinite;
   --soc-pal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3.5 20.5 12.5 11.5' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M15.5 3.5c.4 3.300 1.700 4.600 5 5-3.300.4-4.600 1.700-5 5-.4-3.300-1.700-4.600-5-5 3.300-.4 4.600-1.700 5-5ZM6.500 2.500c.2 1.900.9 2.600 2.800 2.800-1.900.2-2.600.9-2.800 2.800-.2-1.900-.9-2.600-2.800-2.800 1.900-.2 2.600-.9 2.800-2.800ZM19.500 15.500c.2 1.900.9 2.600 2.800 2.800-1.900.2-2.600.9-2.800 2.800-.2-1.900-.9-2.600-2.800-2.800 1.900-.2 2.600-.9 2.800-2.800Z'/%3E%3C/svg%3E")}
 @keyframes soc-vzmah{0%,60%,100%{transform:none}70%{transform:rotate(-16deg)}80%{transform:rotate(12deg)}90%{transform:rotate(-5deg)}}
