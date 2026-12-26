@@ -68,5 +68,6 @@
 }
 
 /* 26.12: акценты в описании, приглашение отдельным абзацем */
-.glb .glb-p mark{background:none;color:inherit}
+.glb .glb-p:not(.glb-p2){max-width:640px;font-size:clamp(21px,1.9vw,30px);line-height:1.39;font-weight:290;letter-spacing:-.027em;color:#d3d5ee}
+.glb .glb-p mark{background:none;color:#fff;font-weight:600;white-space:nowrap}
 .glb .glb-p2{margin-top:18px}
