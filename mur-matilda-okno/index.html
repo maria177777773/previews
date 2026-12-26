@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Мур. Питер. Матильда у окна Эрмитажа</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1030;overflow:hidden}img{display:block;width:100vw;height:100vh;height:100dvh;object-fit:cover}
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;width:min(860px,calc(100vw - 24px))}
+button{flex:1;min-height:54px;border:0;border-radius:14px;background:#14184af0;color:#fff;font:600 18px/1.15 system-ui,sans-serif;padding:6px 8px;cursor:pointer}button[aria-pressed=true]{background:#ffc400;color:#14184a}
+@media(max-width:600px){nav{flex-wrap:wrap}button{flex:1 1 30%}.w{display:none}}</style>
+<img id="i" alt="Барсик и Матильда у окна Эрмитажа">
+<nav><button data-k="vstrecha">Встреча</button><button data-k="podlet">Подлёт</button><button data-k="otlet">Отлёт</button><button class="w" data-k="belaya">Белая ночь</button><button class="w" data-k="zima">Зима</button></nav>
+<script>const m=matchMedia('(max-width:600px)'),b=[...document.querySelectorAll('button')];function s(){let k=location.hash.slice(1);if(!b.some(x=>x.dataset.k==k))k='vstrecha';const p=m.matches&&k!='zima'&&k!='belaya';i.src=k+(p?'-phone':'-film')+'.webp';b.forEach(x=>x.setAttribute('aria-pressed',x.dataset.k==k))}
+b.forEach(x=>x.onclick=()=>{location.hash=x.dataset.k});onhashchange=s;m.onchange=s;s()</script></html>
