@@ -421,3 +421,9 @@ body .ek .ek-domoj{position:absolute}
 
 /* 26.12: «Анимация» */
 .kj-mtp{background:#a8401c;color:#fff}.kj-krm{background:#e6006e;color:#fff}
+
+.kj-gr-d{font-size:clamp(44px,9.6vw,170px);text-wrap:balance}
+@media(max-width:480px){.kj-gr-d{font-size:12.4vw}}
+@media(min-width:901px){.kj-menu{grid-template-columns:minmax(0,1.5fr) minmax(0,4fr)}}
+.kj .kj-menu .kj-mg{text-align:left}
+.kj-gr-d{padding-bottom:0}.kj-gr-d+.kj-glb{margin-top:clamp(-70px,-4.5vw,-24px)}

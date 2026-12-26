@@ -273,12 +273,12 @@
 .rb-kv-znak.rb-tut{opacity:1}
 .rb .rb-kv-znak p{position:absolute;right:4%;top:7%;font-weight:600;font-size:clamp(28px,3vw,54px);line-height:1.18;letter-spacing:-.03em;color:#fff;white-space:nowrap;text-shadow:0 2px 14px rgb(8 4 60/.75);translate:0 14px;transition:translate .6s cubic-bezier(.2,1.3,.4,1)}
 .rb-kv-znak.rb-tut p{translate:0}
-.rb-kv-znak svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffd21a;stroke-width:clamp(4px,.45vw,8px);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgb(8 4 60/.7))}
-.rb-kv-znak path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
-.rb-kv-znak.rb-tut path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s .35s cubic-bezier(.5,0,.2,1),opacity 0s .35s}
-.rb-kv-znak.rb-tut .rb-kv-ostrie{transition:stroke-dashoffset .2s .9s,opacity 0s .9s}
+.rb-kv-znak>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffd21a;stroke-width:clamp(4px,.45vw,8px);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgb(8 4 60/.7))}
+.rb-kv-znak>svg path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
+.rb-kv-znak.rb-tut>svg path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s .35s cubic-bezier(.5,0,.2,1),opacity 0s .35s}
+.rb-kv-znak.rb-tut>svg .rb-kv-ostrie{transition:stroke-dashoffset .2s .9s,opacity 0s .9s}
 @media(max-width:700px){.rb .rb-kv-znak p{right:0;left:0;top:5%;text-align:center;font-size:clamp(24px,7.2vw,40px)}}
-@media(prefers-reduced-motion:reduce){.rb-kv-znak,.rb-kv-znak p,.rb-kv-znak.rb-tut path,.rb-kv-znak.rb-tut .rb-kv-ostrie{transition:none}}
+@media(prefers-reduced-motion:reduce){.rb-kv-znak,.rb-kv-znak p,.rb-kv-znak.rb-tut>svg path,.rb-kv-znak.rb-tut>svg .rb-kv-ostrie{transition:none}}
 
 /* Приложения одним блоком: заголовок с подписью внутри, под ним по прокрутке клуб, потом HR-панель */
 .rb-app-blok{--app-v:clamp(104px,10vw,164px);position:relative;border-radius:clamp(28px,3.2vw,48px);background:#121018;color:#fff;overflow:clip;isolation:isolate;box-shadow:0 40px 90px rgba(8,4,60,.5)}
@@ -319,13 +319,6 @@
 .rb .rb-app-hr .rb-ekran{border-radius:25px}
 @media(min-width:901px){.rb-okno .rb-hr-idei button:nth-child(3){display:none}}/* третья подсказка ушла бы под телефон */
 /* блок стоит на экране: высота по окну, карточки одна поверх другой, положение ставит raboty.js */
-.rb-app-zhiv .rb-app-blok{position:sticky;top:12px;height:min(calc(100svh - 24px),940px)}
-.rb-app-zhiv.rb-app-put{height:calc(min(100svh - 24px,940px) + 140svh)}
-.rb-app-zhiv .rb-app-kadry{position:absolute;inset:0;display:block}
-.rb .rb-app-zhiv .rb-app-kadry li{position:absolute;inset:0;min-height:0;padding-top:var(--app-v);will-change:translate}
-.rb .rb-app-zhiv .rb-app-hr{translate:0 104%;border-radius:clamp(28px,3.2vw,48px) clamp(28px,3.2vw,48px) 0 0;box-shadow:0 -24px 60px rgba(8,4,60,.35)}
-.rb-app-zhiv .rb-okno{height:calc(100% - 44px)}
-.rb-app-zhiv .rb-app-svet{color:#1b2740}
 @media(max-width:900px){
   .rb-app-put{margin-inline:calc(12px - var(--rb-kraj))}
   .rb-app-blok{--app-v:126px}
@@ -338,8 +331,19 @@
   .rb-tel-zad,.rb .rb-app-hr .rb-tel{display:none}
   .rb .rb-app-klub .rb-tel{--tel:min(100%,300px);order:9;margin:26px auto 0;flex:none}
   .rb-okno{order:9;align-self:stretch;flex:none;height:440px;margin:22px 0 20px;border-radius:22px;box-shadow:0 0 0 5px #ffffff73}
-  .rb-app-zhiv .rb-okno{flex:1;height:auto;min-height:0}
   .rb-okno-verh,.rb-okno .rb-hr-idei{display:none}
   .rb .rb-okno .rb-hr-titul{top:7%}.rb .rb-okno .rb-hr-titul b{font-size:40px}.rb-okno .rb-hr-dela{top:auto;bottom:86px}
   .rb-okno .rb-hr-palitra{left:50%;translate:-50% 0;bottom:10px}
 }
+
+/* 26.12: ничего ни на что не наезжает: две отдельные карточки друг под другом, без телефона поверх окна */
+.rb-app-blok{border-radius:0;background:none;box-shadow:none;overflow:visible}
+.rb .rb-app-kadry{gap:clamp(16px,2vw,32px)}
+.rb .rb-app-kadry li{border-radius:clamp(28px,3.2vw,48px)}
+.rb .rb-tel-zad,.rb .rb-app-hr .rb-tel{display:none}
+@media(min-width:901px){.rb .rb-app-kadry .rb-app-hr{padding-block:clamp(40px,4.4vw,72px)}.rb-okno{margin-right:0}}
+/* 26.12: подпись Барсика нарисована от руки (Astra), буквы пишутся по очереди */
+.rb .rb-kv-znak p{width:min(33%,620px);right:3%;top:5%;text-shadow:none}
+.rb-kv-bukvy{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:#ffd21f;stroke-linecap:round;stroke-linejoin:round;rotate:-4deg;filter:drop-shadow(0 2px 1px #100d35) drop-shadow(0 0 5px #100d35)}
+@media(max-width:700px){.rb .rb-kv-znak p{width:min(60%,270px);right:4%;left:auto;top:2%}}
+@media(prefers-reduced-motion:no-preference){.rb-kv-znak.rb-tut .rb-kv-bukvy path{stroke-dasharray:1 1;animation:rb-pero var(--t) ease-out var(--d) backwards}@keyframes rb-pero{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}}

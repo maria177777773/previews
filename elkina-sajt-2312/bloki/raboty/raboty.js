@@ -241,22 +241,9 @@ const seredina=()=>{const l=Z.parentElement;if(lenta.scrollWidth>lenta.clientWid
 seredina();addEventListener('load',seredina,{once:true});
 })();
 
-/* «Приложения»: блок стоит на экране, снизу на книжный клуб наезжает HR-панель. Низкое окно и «меньше движения»: обе карточки просто друг под другом */
-(()=>{const P=document.querySelector('.rb-app-put');if(!P)return;
-const B=P.querySelector('.rb-app-blok'),S=P.querySelector('.rb-app-shapka'),[klub,hr]=P.querySelectorAll('.rb-app-kadry>li'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
-let zhiv=false,id=0,p=-1;
-const hod=()=>{id=0;if(!zhiv)return;const h=innerHeight,n=Math.max(0,Math.min(1,(12-P.getBoundingClientRect().top-h*.2)/(h*.9)));if(n===p)return;p=n;
-  hr.style.translate=`0 ${((1-p)*104).toFixed(2)}%`;S.classList.toggle('rb-app-svet',p>.93);};
-const zhdu=()=>{if(!id)id=requestAnimationFrame(hod);};
-const mera=()=>{const z=!tiho.matches&&innerHeight>=640;if(z!==zhiv){zhiv=z;p=-1;P.classList.toggle('rb-app-zhiv',z);if(!z){hr.style.translate='';S.classList.remove('rb-app-svet');}}zhdu();};
-addEventListener('scroll',zhdu,{passive:true});addEventListener('resize',mera);tiho.addEventListener('change',mera);mera();
-// с клавиатуры: карточка, куда пришёл фокус, выходит на место
-P.addEventListener('focusin',e=>{if(!zhiv||!e.target.matches(':focus-visible'))return;const k=hr.contains(e.target);if(k?p>.9:p<.1)return;scrollTo({top:scrollY+P.getBoundingClientRect().top-12+(k?innerHeight*1.15:0),behavior:'instant'});});
-})();
-
 /* «Ковёр-самолёт»: ролик летит, только пока виден; в первые секунды первого полёта стрелка и подпись к Барсику */
 (()=>{const N=document.querySelector('.rb-kv-nebo');if(!N)return;
-const v=N.querySelector('video'),Z=N.querySelector('.rb-kv-znak'),p=Z.querySelector('p'),svg=Z.querySelector('svg'),[drevko,ostrie]=svg.querySelectorAll('path'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
+const v=N.querySelector('video'),Z=N.querySelector('.rb-kv-znak'),p=Z.querySelector('p'),svg=Z.querySelector(':scope>svg'),[drevko,ostrie]=svg.querySelectorAll('path'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
 let vidno=false,letal=false;v.muted=true;
 // остриё у щеки Барсика: те же cover и object-position 46% 50%, что у ролика 1440x900
 const celit=()=>{const W=N.clientWidth,H=N.clientHeight;if(!W)return;const k=Math.max(W/1440,H/900),x=(W-1440*k)*.46+886*k,y=(H-900*k)*.5+356*k,uzko=W<700;

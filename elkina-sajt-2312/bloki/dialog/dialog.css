@@ -114,8 +114,6 @@
 .dlg-plitka:nth-child(4){--c:#1f2cff;--t:#fff}.dlg-plitka:nth-child(5){--c:#2943ac;--t:#fff}.dlg-plitka:nth-child(6){--c:#3f68c4;--t:#fff}
 .dlg-plitka:nth-child(1) img{object-position:50% 0;transform-origin:50% 0}
 .dlg-log:has(.dlg-lenta:empty){display:none}
-.dlg-log:has(.dlg-lenta:empty)+.dlg-pult{margin-top:0}
-.dlg-zag:has(+.dlg-log .dlg-lenta:empty){margin-top:auto!important}
 /* варианты и поле видны сразу, печатается только приветствие */
 .dlg-nepech{color:transparent}
 .dlg-pech::after{content:"";position:absolute;width:3px;height:1.05em;margin:.1em 0 0 3px;border-radius:2px;background:#ff5fa8;animation:dlg-mig .8s steps(1) infinite}
@@ -157,3 +155,13 @@
 }
 @media (max-width:520px){.dlg-plitki{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.dlg,.dlg *,.dlg ::before,.dlg ::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* 26.12: первая строка разговора на уровне верха фотографии */
+@media (min-width:901px){
+  .dlg-p{padding-top:calc(clamp(30px,2.8vw,46px)*1.04 + clamp(20px,3svh,36px))}
+  .dlg .dlg-p>.dlg-zag{margin-top:-.2em!important}
+  .dlg-log:has(.dlg-lenta:empty)+.dlg-pult{margin-top:auto}
+  .dlg-plitka img{height:clamp(80px,15svh,160px)}
+  .dlg-foto>i,.dlg-foto>span{top:0;bottom:auto;width:100cqw;height:min(100cqh,133cqw)}
+}
+@media (min-width:1700px){.dlg-plitka img{height:clamp(110px,20svh,215px)}}
