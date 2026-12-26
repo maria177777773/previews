@@ -241,20 +241,133 @@ const seredina=()=>{const l=Z.parentElement;if(lenta.scrollWidth>lenta.clientWid
 seredina();addEventListener('load',seredina,{once:true});
 })();
 
-/* «Ковёр-самолёт»: ролик летит, только пока виден; в первые секунды первого полёта стрелка и подпись к Барсику */
-(()=>{const N=document.querySelector('.rb-kv-nebo');if(!N)return;
-const v=N.querySelector('video'),Z=N.querySelector('.rb-kv-znak'),p=Z.querySelector('p'),svg=Z.querySelector(':scope>svg'),[drevko,ostrie]=svg.querySelectorAll('path'),tiho=matchMedia('(prefers-reduced-motion:reduce)');
-let vidno=false,letal=false;v.muted=true;
-// остриё у щеки Барсика: те же cover и object-position 46% 50%, что у ролика 1440x900
-const celit=()=>{const W=N.clientWidth,H=N.clientHeight;if(!W)return;const k=Math.max(W/1440,H/900),x=(W-1440*k)*.46+886*k,y=(H-900*k)*.5+356*k,uzko=W<700;
-  const sx=uzko?W*.84:p.offsetLeft+p.offsetWidth*.42,sy=p.offsetTop+p.offsetHeight+(uzko?6:12),cx=uzko?W*.86:sx-W*.01,cy=y+(uzko?4:H*.02);
-  const u=Math.atan2(y-cy,x-cx),d=Math.max(16,Math.min(38,W*.026)),kr=g=>`${x-d*Math.cos(u+g)} ${y-d*Math.sin(u+g)}`;
-  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);drevko.setAttribute('d',`M${sx} ${sy}Q${cx} ${cy} ${x} ${y}`);ostrie.setAttribute('d',`M${kr(.55)}L${x} ${y}L${kr(-.55)}`);};
-const hod=()=>{if(vidno&&!tiho.matches){if(!v.src)v.src=N.dataset.src;v.play().catch(e=>{if(e.name==='NotAllowedError')Z.classList.add('rb-tut');});}else v.pause();Z.classList.toggle('rb-tut',tiho.matches);};
-v.addEventListener('playing',()=>{N.classList.add('rb-letit');if(letal)return;letal=true;Z.classList.add('rb-tut');const ushla=()=>{if(v.currentTime<4.6)return;v.removeEventListener('timeupdate',ushla);if(!tiho.matches)Z.classList.remove('rb-tut');};v.addEventListener('timeupdate',ushla);});
-tiho.addEventListener('change',hod);new ResizeObserver(celit).observe(N);document.fonts&&document.fonts.ready.then(celit);
-new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting&&!v.src&&!tiho.matches){v.preload='auto';v.src=N.dataset.src;N.querySelector('img').loading='eager';}},{rootMargin:'1600px'}).observe(N);
-// первый полёт ждёт, пока видна половина блока, иначе подпись пройдёт мимо зрителя
-new IntersectionObserver(e=>{const z=e[e.length-1];vidno=letal?z.isIntersecting:z.intersectionRatio>=.5;hod();},{threshold:[0,.5]}).observe(N);
-hod();
+// «Мур. Питер». До клика нет ни iframe, ни запросов к музыкальным сервисам.
+(()=>{
+  const shot=document.querySelector('#kover .rb-salyut');
+  if(!shot)return;
+  const button=shot.querySelector('.rb-kv-muz');
+  const panel=shot.querySelector('figure');
+  const box=panel.querySelector('.rb-kv-video');
+  const portrait=shot.querySelector('source'),media=portrait.media;
+  const radio=()=>document.querySelector('.pfm-main iframe');
+  let sdk,current;
+
+  function loadVK(){
+    if(window.VK?.VideoPlayer)return Promise.resolve();
+    if(sdk)return sdk;
+    sdk=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://vk.ru/js/api/videoplayer.js';
+      const fail=()=>{script.remove();sdk=null;reject()};
+      script.onerror=fail;
+      script.onload=()=>window.VK?.VideoPlayer?resolve():fail();
+      document.head.append(script);
+    });
+    return sdk;
+  }
+  function embed(src,title){
+    const frame=document.createElement('iframe');
+    frame.title=title;
+    frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock';
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.src=src;
+    box.replaceChildren(frame);
+    return frame;
+  }
+  function stop(){
+    if(!current)return;
+    clearTimeout(current.timer);
+    current.player?.destroy();
+    current.listeners.abort();
+    current=null;
+    box.replaceChildren();
+    panel.hidden=true;
+    portrait.media=media;
+    button.setAttribute('aria-expanded','false');
+    button.textContent='Включить «Ленинград»';
+  }
+  function start(){
+    const session=current={listeners:new AbortController()};
+    const {signal}=session.listeners;
+    const fm=radio();
+    fm?.contentWindow?.planeta?.stop();
+    document.querySelectorAll('audio,video').forEach(el=>{if(!el.muted&&!el.paused)el.pause()});
+    // У Planet FM собственный документ. Событие play не всплывает в родительское окно.
+    const listen=doc=>doc?.addEventListener('play',e=>{
+      if(e.target.matches('audio,video')&&!e.target.muted)stop();
+    },{capture:true,signal});
+    listen(document);
+    listen(fm?.contentDocument);
+    fm?.addEventListener('load',()=>listen(fm.contentDocument),{signal});
+    panel.hidden=false;
+    portrait.media='not all';
+    button.setAttribute('aria-expanded','true');
+    button.textContent='Выключить «Ленинград»';
+    shot.scrollIntoView({block:'center',behavior:'instant'});
+
+    const vk=embed('https://vkvideo.ru/video_ext.php?oid=-23053131&id=456241076&js_api=1&autoplay=0&t=62s','Ленинград, «В Питере пить». VK Видео');
+    const fallback=()=>{
+      if(current!==session||session.backup||session.ad)return;
+      session.backup=true;
+      clearTimeout(session.timer);
+      session.player?.destroy();
+      session.player=null;
+      embed('https://www.youtube.com/embed/qUnF9oPMFSU?autoplay=1&playsinline=1','Ленинград, «В Питере пить». YouTube');
+    };
+    session.timer=setTimeout(fallback,6000);
+    loadVK().then(()=>{
+      if(current!==session||session.backup)return;
+      const player=session.player=window.VK.VideoPlayer(vk);
+      player.on('error',fallback);
+      player.on('adStarted',()=>{session.ad=true;clearTimeout(session.timer)});
+      player.on('adCompleted',()=>{session.ad=false});
+      player.on('inited',()=>{
+        clearTimeout(session.timer);
+        // Первая метка припева из сцены салюта v8. Рекламой управляет VK.
+        if(!session.ad)player.seek(62);
+        player.unmute();
+        player.play();
+      });
+    }).catch(fallback);
+  }
+  button.addEventListener('click',()=>current?stop():start());
+  const visible=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.target===shot)shot.classList.toggle('rb-v-kadre',entry.isIntersecting);
+      if(!entry.isIntersecting&&current){
+        const rect=box.getBoundingClientRect();
+        if(rect.bottom<=0||rect.top>=innerHeight)stop();
+      }
+    }
+  });
+  visible.observe(shot);
+  visible.observe(box);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  window.addEventListener('pagehide',stop);
+  document.querySelector('.ek-m-kn')?.addEventListener('click',stop);
+})();
+
+// Пример одной смены из калькулятора «Человеков».
+(()=>{
+  const box=document.querySelector('.rb-schet');
+  if(!box)return;
+  const rows=[...box.querySelectorAll('.rb-stavka')];
+  const total=box.querySelector('output');
+  const rub=new Intl.NumberFormat('ru-RU');
+  const sum=()=>rows.reduce((result,row)=>{
+    const [people,hours]=row.querySelectorAll('[data-min]');
+    return result+Number(people.textContent)*Number(hours.textContent)*Number(row.dataset.rate);
+  },0);
+  box.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-step]');
+    if(!button)return;
+    const control=button.parentElement;
+    const value=control.querySelector('[data-min]');
+    const min=Number(value.dataset.min);
+    const next=Math.min(999,Math.max(min,Number(value.textContent)+Number(button.dataset.step)));
+    value.textContent=next;
+    control.firstElementChild.disabled=next===min;
+    control.lastElementChild.disabled=next===999;
+    total.textContent=rub.format(sum())+' ₽';
+  });
 })();

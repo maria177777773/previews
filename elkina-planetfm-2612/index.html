@@ -15,9 +15,9 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="preload" href="bloki/ekran/fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="bloki/ekran/fon.css?v=b92957">
-<link rel="stylesheet" href="bloki/ekran/ekran.css?v=5103aa">
+<link rel="stylesheet" href="bloki/ekran/ekran.css?v=2985b1">
 <link rel="stylesheet" href="bloki/che/che.css?v=82d7ed">
-<link rel="stylesheet" href="bloki/raboty/raboty.css?v=92d297">
+<link rel="stylesheet" href="bloki/raboty/raboty.css?v=9d47b8">
 <link rel="stylesheet" href="bloki/dialog/dialog.css?v=48b118">
 <link rel="stylesheet" href="bloki/boty/boty.css?v=37fe69">
 <link rel="stylesheet" href="bloki/polet/polet.css?v=9b8df1">
@@ -65,15 +65,23 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
   <button class="ek-m-kn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="Открыть меню"><i></i></button>
   <dialog class="ek-m" aria-label="Меню">
     <canvas aria-hidden="true"></canvas>
-    <div class="ek-m-kl" aria-hidden="true">
-      <div class="ek-sc ek-sc-kejsy"><img data-src="m-chel-plakat.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-multik-pech.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-che-ochki.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-che-stena.webp" width="560" height="350" alt="" decoding="sync"></div>
-      <div class="ek-sc ek-sc-igry"><div class="ek-sc-eda"><i></i><i></i><i></i><i></i></div><div class="ek-sc-shar"><canvas width="380" height="380"></canvas></div><b class="ek-sc-tigr"></b><img hidden data-src="m-zemlya.webp" width="1024" height="512" alt="" decoding="sync"><img hidden data-src="igra-tigr-rot.png" width="160" height="48" alt="" decoding="sync"><img hidden data-src="igra-eda.webp" width="680" height="136" alt="" decoding="sync"></div>
-      <div class="ek-sc ek-sc-mariya"><img data-src="m-gory.webp" width="720" height="720" alt="" decoding="sync"><i class="ek-sc-luch"></i><svg viewBox="0 0 100 100"><path pathLength="1" d="M23 22 18 17"/><path pathLength="1" d="M33 13 31 7"/><path pathLength="1" d="M67 13 70 7"/><path pathLength="1" d="M35 91.5C45 89.5 55 88.5 66 89 58 90 51 91.5 46 93.5 52 92.8 57 92.5 61 92.8"/></svg><span>Мария</span></div>
-      <div class="ek-sc ek-sc-kot"><div class="ek-kot"><img data-src="m-kot-telo.webp" width="820" height="547" alt="" decoding="sync"><img data-src="m-kot-p.webp" width="820" height="547" alt="" decoding="sync"><img data-src="m-kot-l.webp" width="820" height="547" alt="" decoding="sync"></div><span><b>Напишите</b></span></div>
+    <div class="ek-m-kl">
+      <div class="ek-sc ek-sc-kejsy" aria-hidden="true"><img data-src="m-chel-plakat.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-multik-pech.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-che-ochki.webp" width="560" height="350" alt="" decoding="sync"><img data-src="m-che-stena.webp" width="560" height="350" alt="" decoding="sync"></div>
+      <div class="ek-sc ek-sc-igry">
+        <img class="ek-neva" data-src="m-neva.webp" width="800" height="800" alt="" decoding="sync">
+        <div class="ek-sc-shar" aria-hidden="true"><canvas width="380" height="380"></canvas></div>
+        <img hidden data-src="m-zemlya.webp" width="1024" height="512" alt="" decoding="sync">
+        <button class="ek-polet" type="button" aria-label="Позвать Барсика" disabled>
+          <img class="ek-barsik" data-src="m-barsik.webp" width="1472" height="848" alt="" decoding="sync" draggable="false">
+        </button>
+        <span class="ek-myau" aria-live="polite"></span>
+      </div>
+      <div class="ek-sc ek-sc-mariya" aria-hidden="true"><img data-src="m-gory.webp" width="720" height="720" alt="" decoding="sync"><i class="ek-sc-luch"></i><svg viewBox="0 0 100 100"><path pathLength="1" d="M23 22 18 17"/><path pathLength="1" d="M33 13 31 7"/><path pathLength="1" d="M67 13 70 7"/><path pathLength="1" d="M35 91.5C45 89.5 55 88.5 66 89 58 90 51 91.5 46 93.5 52 92.8 57 92.5 61 92.8"/></svg><span>Мария</span></div>
+      <div class="ek-sc ek-sc-kot" aria-hidden="true"><div class="ek-kot"><img data-src="m-kot-telo.webp" width="820" height="547" alt="" decoding="sync"><img data-src="m-kot-p.webp" width="820" height="547" alt="" decoding="sync"><img data-src="m-kot-l.webp" width="820" height="547" alt="" decoding="sync"></div><span><b>Напишите</b></span></div>
     </div>
     <ul class="ek-m-sp">
       <li><a style="--n:0" href="kejsy/">Кейсы</a></li>
-      <li><a style="--n:1" href="#tigry">Игры</a></li>
+      <li><a style="--n:1" href="#kover">Игры</a></li>
       <li><a style="--n:2" href="obo-mne/">Обо&nbsp;мне</a></li>
       <li><a class="ek-m-gl" style="--n:3" href="#dialog">Написать</a></li>
     </ul>
@@ -297,34 +305,86 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
     <p class="rb-beda" data-k="beda" role="status" hidden>Видео не загрузилось. Проверьте интернет.</p>
   </div>
   <div class="rb-podpis"><h3 class="rb-imya">Фильм «Крёстная мать»</h3><div><p class="rb-pro">Ролик для презентации проекта внутри холдинга на&nbsp;400&nbsp;человек. Чтобы все знали: <span style="white-space:nowrap">BTL-персонал</span> на&nbsp;мероприятие теперь заказывают у&nbsp;своих, в&nbsp;«Человеках».</p><p class="rb-pro rb-rol">В&nbsp;ролике снялась главный HR компании, Анастасия Андреевна Баринова.</p></div></div>
-  <div class="rb-ryad">
-    <figure style="--r:1.600"><div class="rb-ten"><img src="bloki/raboty/img/chel-sajt.webp?v=28fe79" width="1600" height="1000" alt="Главная страница сайта «Человеки»" loading="lazy" decoding="async"></div>
-      <figcaption><b class="rb-imya">Сайт</b><p class="rb-pro">Команда на ивент одной заявкой: от хостес до ведущего</p></figcaption></figure>
-    <figure style="--r:1.600"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-slajd-m.webp?v=9152d2" width="1092" height="1092"><img src="bloki/raboty/img/chel-slajd.webp?v=ae40db" width="1600" height="1000" alt="Первый слайд презентации «Человеки»: персонал на мероприятие в одном приложении и список проблем" loading="lazy" decoding="async"></picture></div>
-      <figcaption><b class="rb-imya">Презентация</b><p class="rb-pro">Первый слайд: какую проблему решаем</p></figcaption></figure>
-  </div>
-  <div class="rb-ryad">
-    <figure style="--r:1.774"><div class="rb-ten"><img src="bloki/raboty/img/chel-propuska.webp?v=368747" width="1400" height="789" alt="Пропуска в фирменном стиле «Человеки»" loading="lazy" decoding="async"></div>
-      <figcaption><b class="rb-imya">Фирменный стиль</b><p class="rb-pro">Плакаты, пропуска, футболки и обложки соцсетей</p></figcaption></figure>
-    <figure style="--r:1.774"><div class="rb-ten"><picture><source media="(max-width:600px)" srcset="bloki/raboty/img/chel-platforma-m.webp?v=a6a6fc" width="1175" height="1175"><img src="bloki/raboty/img/chel-platforma.webp?v=ab15e4" width="1560" height="879" alt="Калькулятор смены на платформе «Человеки»: люди, часы и сумма для клиента" loading="lazy" decoding="async"></picture></div>
-      <figcaption><b class="rb-imya">Платформа</b><p class="rb-pro">Калькулятор: набираешь смену и&nbsp;сразу видишь стоимость</p></figcaption></figure>
+  <figure class="rb-propuska" data-ui-snimok>
+    <div><img src="bloki/raboty/img/chel-propuska.webp?v=368747" width="1400" height="789" loading="lazy" decoding="async" alt="Именные пропуска с чёрно-белыми портретами на розовых лентах"></div>
+    <figcaption><h3>Кто есть кто</h3><p>Сделала именные пропуска. На&nbsp;них видно, кто за&nbsp;что отвечает на&nbsp;площадке.</p></figcaption>
+  </figure>
+  <div class="rb-smena">
+    <div class="rb-smena-lid">
+      <h3>Сколько стоит смена?</h3>
+      <p>Калькулятор учитывает минимальное время работы для&nbsp;каждой роли.</p>
+      <img src="bloki/raboty/img/chel-vedushchij.webp?v=16a9b2" width="816" height="625" alt="" decoding="async" loading="lazy">
+    </div>
+    <div class="rb-schet" role="group" aria-label="Калькулятор смены">
+      <div class="rb-schet-head"><span>Специалист</span><span>Людей</span><span>Часов</span></div>
+      <div class="rb-stavka" data-rate="1500">
+        <div><b>Хостес</b><span>1&nbsp;500&nbsp;₽/ч · от 6 ч</span></div>
+        <div class="rb-step"><span>Людей</span><div>
+          <button type="button" aria-label="Хостес. Людей меньше" data-step="-1">−</button>
+          <span data-min="0">1</span>
+          <button type="button" aria-label="Хостес. Людей больше" data-step="1">+</button>
+        </div></div>
+        <div class="rb-step"><span>Часов</span><div>
+          <button type="button" aria-label="Хостес. Часов меньше" data-step="-1" disabled>−</button>
+          <span data-min="6">6</span>
+          <button type="button" aria-label="Хостес. Часов больше" data-step="1">+</button>
+        </div></div>
+      </div>
+      <div class="rb-stavka" data-rate="1800">
+        <div><b>Аниматор</b><span>1&nbsp;800&nbsp;₽/ч · от 4 ч</span><span>Без отдельной программы</span></div>
+        <div class="rb-step"><span>Людей</span><div>
+          <button type="button" aria-label="Аниматор. Людей меньше" data-step="-1">−</button>
+          <span data-min="0">2</span>
+          <button type="button" aria-label="Аниматор. Людей больше" data-step="1">+</button>
+        </div></div>
+        <div class="rb-step"><span>Часов</span><div>
+          <button type="button" aria-label="Аниматор. Часов меньше" data-step="-1" disabled>−</button>
+          <span data-min="4">4</span>
+          <button type="button" aria-label="Аниматор. Часов больше" data-step="1">+</button>
+        </div></div>
+      </div>
+      <div class="rb-stavka" data-rate="10000">
+        <div><b>Ведущий</b><span>10&nbsp;000&nbsp;₽/ч · от 4 ч</span><span>Без DJ и техники</span></div>
+        <div class="rb-step"><span>Людей</span><div>
+          <button type="button" aria-label="Ведущий. Людей меньше" data-step="-1">−</button>
+          <span data-min="0">1</span>
+          <button type="button" aria-label="Ведущий. Людей больше" data-step="1">+</button>
+        </div></div>
+        <div class="rb-step"><span>Часов</span><div>
+          <button type="button" aria-label="Ведущий. Часов меньше" data-step="-1" disabled>−</button>
+          <span data-min="4">4</span>
+          <button type="button" aria-label="Ведущий. Часов больше" data-step="1">+</button>
+        </div></div>
+      </div>
+      <div class="rb-summa">За смену <output aria-live="polite">63&nbsp;400&nbsp;₽</output></div>
+    </div>
   </div>
 </section>
 
 <section class="rb rb-kover" id="kover" aria-labelledby="rb-kv">
   <div class="rb-kv-shapka">
     <div><h2 class="rb-zag" id="rb-kv">Мур. Питер</h2>
-      <p class="rb-vvod">Рыжий кот Барсик катает над&nbsp;ночным Петербургом: залетает в&nbsp;соборы, кружит у&nbsp;разводных мостов и&nbsp;запускает салют. Запрыгивай на&nbsp;ковёр-самолёт! Ночной город ждёт!</p></div>
-    <a class="rb-kn rb-kv-kn" href="https://maria177777773.github.io/previews/mur-piter/">Полететь</a>
+      <p class="rb-vvod">Сделала игру про Барсика. Он летает над&nbsp;Петербургом на&nbsp;ковре, а&nbsp;салют гремит на&nbsp;уровне усов.</p></div>
   </div>
-  <div class="rb-kv-nebo" data-ui-snimok data-src="https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/kover-polet-2512.mp4">
-    <img src="bloki/raboty/img/kv-polet.webp?v=cf98e2" width="1440" height="900" alt="Рыжий кот Барсик в жёлтых очках летит на ковре сквозь разведённый Дворцовый мост, сзади луна и Зимний дворец" loading="lazy" decoding="async">
-    <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-    <div class="rb-kv-znak">
-      <p>Барсик, коренной петербуржец</p>
-      <svg aria-hidden="true" focusable="false"><path class="rb-kv-drevko" pathLength="1"/><path class="rb-kv-ostrie" pathLength="1"/></svg>
+  <div class="rb-salyut" data-ui-snimok>
+    <picture>
+      <source media="(max-aspect-ratio: 4/5)" srcset="bloki/raboty/img/kv-salyut-m.webp?v=ccf792" width="780" height="1688">
+      <img src="bloki/raboty/img/kv-salyut.webp?v=698a7d" width="1920" height="1200" alt="Барсик в тельняшке и бескозырке смотрит с ковра на салют над ночным Петербургом" loading="lazy" decoding="async">
+    </picture>
+    <div class="rb-kv-pult">
+      <figure id="rb-kv-pesnya" hidden>
+        <div class="rb-kv-video"></div>
+        <figcaption>Ленинград, «В Питере пить»</figcaption>
+      </figure>
+      <button class="rb-kn rb-kv-muz" type="button" aria-controls="rb-kv-pesnya" aria-expanded="false">Включить «Ленинград»</button>
+      <a class="rb-kn rb-kv-kn" href="https://maria177777773.github.io/previews/mur-piter/">Полететь</a>
     </div>
   </div>
+  <figure class="rb-pushkin">
+    <figcaption><h3 class="rb-zag">Музей-квартира Пушкина</h3>
+      <p class="rb-vvod">Набережная Мойки, 12. Здесь Пушкин провёл последние месяцы жизни.</p></figcaption>
+    <img src="bloki/raboty/img/kv-push.webp?v=679d82" width="800" height="533" alt="Дом Пушкина со стороны реки Мойки" loading="lazy" decoding="async">
+  </figure>
 </section>
 
 <section class="rb rb-tender" id="tender" aria-labelledby="rb-z2">
@@ -538,11 +598,11 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
   </div>
 </footer>
 </main>
-<script src="bloki/ekran/ekran.js?v=220e0c" defer></script>
+<script src="bloki/ekran/ekran.js?v=930da6" defer></script>
 <script src="bloki/polet/fon-obshchij.js?v=e774b9" defer></script>
 <script src="bloki/formy-obshee.js?v=1c165c" defer></script>
 <script src="bloki/che/che.js?v=f97b06" defer></script>
-<script src="bloki/raboty/raboty.js?v=03cc4f" defer></script>
+<script src="bloki/raboty/raboty.js?v=e083b6" defer></script>
 <script src="bloki/dialog/dialog.js?v=f51ccb" defer></script>
 <script src="bloki/boty/boty.js?v=12c09c" defer></script>
 <script src="bloki/polet/polet.js?v=d8af37" defer></script>

@@ -259,26 +259,53 @@
 }
 
 
-/* «Ковёр-самолёт» 25.12: ролик полёта из самой игры, под ним его же первый кадр (он и остаётся при «меньше движения») */
-.rb-kv-shapka{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
-.rb .rb-kv-kn{min-height:80px;padding:0 72px;font-size:26px;font-weight:600;background:#ffc400;color:#0b0838}
-.rb .rb-kv-kn:hover{background:#ffd84d}
-.rb-kv-nebo{position:relative;margin:clamp(28px,3.4vw,52px) calc(16px - var(--rb-kraj)) 0;height:min(90vh,62vw);overflow:hidden;isolation:isolate;border-radius:32px;background:#171170;box-shadow:0 40px 90px rgba(8,4,60,.55)}
-.rb .rb-kv-nebo img,.rb-kv-nebo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
-.rb-kv-nebo video{opacity:0;transition:opacity .25s}.rb-kv-nebo.rb-letit video{opacity:1}
-@media(max-width:600px){.rb .rb-kv-kn{width:100%;margin:0;min-height:72px}.rb-kv-nebo{height:auto;aspect-ratio:1;border-radius:24px}}
-@media(prefers-reduced-motion:reduce){.rb-kv-nebo video{display:none}}
-/* подпись к Барсику в первые секунды полёта: две строки в небе и стрелка к мордочке, ролик под ними не затемняем */
-.rb-kv-znak{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s}
-.rb-kv-znak.rb-tut{opacity:1}
-.rb .rb-kv-znak p{position:absolute;right:4%;top:7%;font-weight:600;font-size:clamp(28px,3vw,54px);line-height:1.18;letter-spacing:-.03em;color:#fff;white-space:nowrap;text-shadow:0 2px 14px rgb(8 4 60/.75);translate:0 14px;transition:translate .6s cubic-bezier(.2,1.3,.4,1)}
-.rb-kv-znak.rb-tut p{translate:0}
-.rb-kv-znak>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffd21a;stroke-width:clamp(4px,.45vw,8px);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 8px rgb(8 4 60/.7))}
-.rb-kv-znak>svg path{stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:0}
-.rb-kv-znak.rb-tut>svg path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .6s .35s cubic-bezier(.5,0,.2,1),opacity 0s .35s}
-.rb-kv-znak.rb-tut>svg .rb-kv-ostrie{transition:stroke-dashoffset .2s .9s,opacity 0s .9s}
-@media(max-width:700px){.rb .rb-kv-znak p{right:0;left:0;top:5%;text-align:center;font-size:clamp(24px,7.2vw,40px)}}
-@media(prefers-reduced-motion:reduce){.rb-kv-znak,.rb-kv-znak p,.rb-kv-znak.rb-tut>svg path,.rb-kv-znak.rb-tut>svg .rb-kv-ostrie{transition:none}}
+/* При переходе с внутренней страницы не прокручиваем промежуточную высоту всей главной. */
+html:has(.rb-kover:target){scroll-behavior:auto}
+.rb-kover{max-width:none;padding-inline:0}
+.rb-kv-shapka,.rb .rb-pushkin{max-width:1640px;margin-inline:auto;padding-inline:var(--rb-kraj)}
+.rb-kv-shapka .rb-vvod{max-width:32em}
+.rb-salyut{position:relative;isolation:isolate;margin-top:clamp(28px,3.4vw,52px);height:100svh;max-height:85vw}
+.rb-salyut picture{display:block;overflow:hidden;height:100%}
+.rb-salyut img{width:100%;height:100%;object-fit:cover;object-position:50% 53%}
+.rb-kv-pult{position:absolute;left:var(--rb-kraj);bottom:clamp(24px,4vw,64px);width:clamp(356px,27vw,420px);display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.rb-kv-pult .rb-kn{margin:0;border:0;padding:0 12px;width:100%;min-height:clamp(64px,5vw,80px);font:600 clamp(18px,1.46vw,23px)/1.2 Geologica,Arial,sans-serif;cursor:pointer}
+.rb-kv-pult .rb-kv-kn{background:#ffc400;color:#0b0838}
+.rb-kv-pult .rb-kv-kn:hover{background:#ffd84d}
+.rb-kv-video{width:100%;aspect-ratio:16/9;min-height:200px;background:#090721}
+.rb-kv-video iframe{display:block;border:0;width:100%;height:100%}
+.rb-kv-pult figcaption{font-size:18px;line-height:1.3;font-weight:500;text-align:center;padding:10px 0 4px;text-shadow:0 1px 4px #07052c,0 1px 12px #07052c}
+.rb-salyut:has(figure:not([hidden])) picture::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 48% 50% at 12% 86%,#08042ebe,transparent);pointer-events:none}
+.rb .rb-pushkin{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:5%;margin-top:clamp(64px,8vw,132px)}
+.rb-pushkin img{width:100%;height:auto;border-radius:26px}
+.rb .rb-pushkin h3{font-size:clamp(38px,3.85vw,63px);overflow-wrap:break-word}
+.rb .rb-pushkin p{max-width:24em}
+@media(max-width:1080px),(max-aspect-ratio:1/1){
+ .rb-salyut{display:flex;flex-direction:column;max-height:217vw}
+ .rb-kv-pult{width:min(400px,100% - 2 * var(--rb-kraj));bottom:20px;left:50%;transform:translateX(-50%);gap:10px}
+ .rb-kv-pult .rb-kn{min-height:60px}
+ .rb-salyut:has(figure:not([hidden])){min-height:710px;background:#0b0838}
+ .rb-salyut:has(figure:not([hidden])) picture{flex:1;min-height:0;position:relative}
+ .rb-salyut:has(figure:not([hidden])) picture::after{background:linear-gradient(transparent 80%,#0b0838)}
+ .rb-salyut:has(figure:not([hidden])) .rb-kv-pult{position:relative;bottom:auto;left:auto;transform:none;margin:0 auto 20px}
+}
+@media(max-aspect-ratio:4/5){
+ .rb-salyut:has(figure[hidden]) picture{height:calc(100% - 44px);mask-image:linear-gradient(#000 86%,transparent)}
+ .rb-salyut:has(figure[hidden]) img{object-position:50% 100%}
+}
+@media(min-aspect-ratio:19/10){.rb-salyut{height:55vw}}
+@media(max-width:900px){
+ .rb .rb-pushkin{grid-template-columns:minmax(0,1fr);gap:26px}
+ .rb-pushkin img{border-radius:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rb-salyut.rb-v-kadre img{animation:rb-svet 6.5s ease-in-out infinite}
+ @keyframes rb-svet{
+  0%,100%{transform:scale(1.012) translateY(-.38%);filter:brightness(1)}
+  23%,78%{filter:brightness(1.09)}
+  32%,88%{filter:brightness(1)}
+  50%{transform:scale(1.018) translateY(.45%);filter:brightness(1.035)}
+ }
+}
 
 /* Приложения одним блоком: заголовок с подписью внутри, под ним по прокрутке клуб, потом HR-панель */
 .rb-app-blok{--app-v:clamp(104px,10vw,164px);position:relative;border-radius:clamp(28px,3.2vw,48px);background:#121018;color:#fff;overflow:clip;isolation:isolate;box-shadow:0 40px 90px rgba(8,4,60,.5)}
@@ -342,14 +369,70 @@
 .rb .rb-app-kadry li{border-radius:clamp(28px,3.2vw,48px)}
 .rb .rb-tel-zad,.rb .rb-app-hr .rb-tel{display:none}
 @media(min-width:901px){.rb .rb-app-kadry .rb-app-hr{padding-block:clamp(40px,4.4vw,72px)}.rb-okno{margin-right:0}}
-/* 26.12: подпись Барсика нарисована от руки (Astra), буквы пишутся по очереди */
-.rb .rb-kv-znak p{width:min(33%,620px);right:3%;top:5%;text-shadow:none}
-.rb-kv-bukvy{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:#ffd21f;stroke-linecap:round;stroke-linejoin:round;rotate:-4deg;filter:drop-shadow(0 2px 1px #100d35) drop-shadow(0 0 5px #100d35)}
-@media(max-width:700px){.rb .rb-kv-znak p{width:min(60%,270px);right:4%;left:auto;top:2%}}
-@media(prefers-reduced-motion:no-preference){.rb-kv-znak.rb-tut .rb-kv-bukvy path{stroke-dasharray:1 1;animation:rb-pero var(--t) ease-out var(--d) backwards}@keyframes rb-pero{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}}
 
-/* 26.12: надпись как на картинке «Зима» в кейсе: белая, тонкая, в одну строку */
-.rb .rb-kv-znak p{width:auto;right:5%;top:9%;font:700 clamp(38px,4.2vw,76px)/1 EkRuka,Caveat,cursive;letter-spacing:0;color:#fff;text-shadow:0 2px 3px #100d35,0 0 12px rgb(16 13 53/.85);clip-path:inset(-30% 100% -30% -5%);translate:0;transition:clip-path 1.1s cubic-bezier(.4,0,.3,1)}
-.rb .rb-kv-znak.rb-tut p{clip-path:inset(-30% -5% -30% -5%)}
-@media(max-width:700px){.rb .rb-kv-znak p{left:0;right:0;top:6%;width:auto;text-align:center;font-size:clamp(27px,8vw,44px)}}
-@media(prefers-reduced-motion:reduce){.rb .rb-kv-znak p{transition:none}}
+/* Пропуска и калькулятор смены */
+.rb-chel .rb-propuska,.rb-chel .rb-smena{margin-top:clamp(48px,6vw,96px)}
+.rb .rb-propuska,.rb-smena{font-size:18px;isolation:isolate;border-radius:32px;overflow:hidden}
+.rb .rb-propuska{background:#ffd3e5;color:#210f1e}
+.rb-propuska>div{aspect-ratio:1400/625;overflow:hidden}
+.rb-propuska img{width:100%;height:auto}
+.rb-propuska figcaption{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:2.5% 6% 4%}
+.rb-propuska h3,.rb-smena h3{font-size:clamp(42px,5vw,80px);line-height:1;letter-spacing:-.05em;font-weight:630;text-wrap:balance}
+.rb-propuska p,.rb-smena-lid p{font-size:clamp(18px,1.55vw,26px);line-height:1.32;max-width:24em;text-wrap:pretty}
+.rb-smena{display:grid;grid-template-columns:38% 62%;background:#c60d5e;position:relative}
+.rb-smena-lid{padding:10% 7% 0 12%;display:flex;flex-direction:column;justify-content:space-between}
+.rb-smena-lid p{margin:24px 0 32px}
+.rb-smena-lid img{width:110%;height:auto;align-self:end;margin:auto 1% 0 0;filter:drop-shadow(3px -4px #fff) drop-shadow(-3px 0 #fff)}
+.rb-schet{margin:5% 6% 5% 0;background:#fff7fa;color:#290c1b;border-radius:24px;padding:clamp(22px,2.6vw,42px);display:flex;flex-direction:column}
+.rb-schet-head,.rb-stavka{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,26%);gap:4%;align-items:center}
+.rb-schet-head span+span,.rb-step{text-align:center}
+.rb-schet-head{color:#7e5066;padding-bottom:18px}
+.rb-stavka{flex:auto;border-top:1px solid #e6c8d6;padding:22px 0;line-height:1.35}
+.rb-stavka b{display:block;font-size:clamp(22px,1.9vw,32px);letter-spacing:-.03em;font-weight:600}
+.rb-stavka>div:first-child span{display:block;margin-top:4px;color:#72495c}
+.rb-step>span{display:none}
+.rb-step>div{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:#fff;border-radius:16px;border:1px solid #efcbdc;font-variant-numeric:tabular-nums;font-weight:550;font-size:21px;overflow:hidden}
+.rb-step button{font:inherit;font-size:26px;border:0;cursor:pointer;min-height:54px;background:#ffe3ef;color:#ad004d}
+.rb-step button:disabled{color:#966980;cursor:default;background:#f8edf2}
+.rb-step button:hover:enabled{background:#ce075e;color:white}
+.rb-step button:focus-visible{outline:3px solid #56012a;outline-offset:-4px}
+.rb-summa{border-top:2px solid #d9b1c4;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:clamp(22px,2vw,30px);font-weight:550}
+.rb-summa output{color:#c60d5e;font-size:clamp(42px,4.5vw,72px);line-height:1.08;letter-spacing:-.045em;font-weight:660;overflow-wrap:anywhere}
+@media(max-width:1100px){
+  .rb-smena{grid-template-columns:34% 66%}
+  .rb-smena-lid h3{font-size:clamp(34px,4.3vw,48px)}
+  .rb-schet{margin:24px 24px 24px 0;padding:22px}
+  .rb-stavka,.rb-schet-head{grid-template-columns:minmax(0,1fr) repeat(2,132px);gap:14px}
+  .rb-propuska p{max-width:20em}
+}
+@media(max-width:900px){
+  .rb-propuska figcaption{display:block;padding:20px 6% 32px}
+  .rb-propuska p{margin-top:12px;max-width:32em}
+  .rb-smena{display:block;padding:28px}
+  .rb-smena-lid{padding:0 0 24px}
+  .rb-smena-lid h3{font-size:42px}
+  .rb-smena-lid p{margin:12px 0 0;max-width:32em}
+  .rb-smena-lid img{display:none}
+  .rb-schet{margin:0}
+}
+@media(max-width:650px){
+  .rb .rb-propuska,.rb-smena{border-radius:24px}
+  .rb-propuska>div{width:min(100%,340px);aspect-ratio:344/620;margin:auto}
+  .rb-propuska img{width:406.977%;max-width:none;margin-left:-294.48%}
+  .rb-propuska h3,.rb-smena-lid h3{font-size:clamp(34px,9.5vw,46px)}
+  .rb-smena{padding:24px 10px 10px}
+  .rb-smena-lid{padding:0 12px 18px}
+  .rb-schet{padding:4px 12px 18px;border-radius:16px}
+  .rb-schet-head{display:none}
+  .rb-stavka{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 0}
+  .rb-schet-head+.rb-stavka{border:0}
+  .rb-stavka>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+  .rb-stavka>div:first-child span{margin-top:0}
+  .rb-stavka b{font-size:21px}
+  .rb-step>span{display:block;margin-bottom:4px}
+  .rb-step>div{font-size:18px;border-radius:12px}
+  .rb-step button{min-height:44px}
+  .rb-summa{font-size:18px;padding-top:14px}
+  .rb-summa output{font-size:clamp(31px,8.5vw,42px)}
+}
+@media(max-width:370px){.rb-chel .rb-smena{margin-inline:-8px}.rb-schet{padding-inline:8px}.rb-step>div{grid-template-columns:44px 1fr 44px}.rb-step button{padding:0}}

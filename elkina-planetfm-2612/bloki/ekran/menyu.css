@@ -41,24 +41,30 @@
 .ek-sl .ek-sc-kejsy.ek-da img:nth-child(1){animation-delay:.3s,-1s}.ek-sl .ek-sc-kejsy.ek-da img:nth-child(2){animation-delay:.4s,-3s}.ek-sl .ek-sc-kejsy.ek-da img:nth-child(3){animation-delay:.5s,-2s}.ek-sl .ek-sc-kejsy.ek-da img:nth-child(4){animation-delay:.6s,-.4s}
 @keyframes ek-veer{from{translate:0 4cqw;scale:.45}}
 @keyframes ek-kach{from{rotate:calc(var(--r) - 3deg)}to{rotate:calc(var(--r) + 3deg)}}
-/* фон коллекции игр сам плавно перетекает из цвета в цвет */
-.ek-sc-igry{background:linear-gradient(135deg,#ff2e88,#d92ce0 25%,#9b3dff 50%,#118dff 75%,#00b8c4) 0 0/400% 400%}
-.ek-sl .ek-sc-igry{animation:ek-fon-igry 9s ease-in-out infinite alternate}
-@keyframes ek-fon-igry{to{background-position:100% 100%}}
-.ek-sc-shar{position:absolute;left:55cqw;top:18cqw;width:28cqw;height:28cqw;border-radius:50%;background:#2b63d9;overflow:hidden}
+.ek-sc-igry{background:#0b0838}
+.ek .ek-neva{inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.84) saturate(1.25)}
+.ek-sc-shar{position:absolute;left:55cqw;top:14cqw;width:28cqw;height:28cqw;border-radius:50%;background:#2b63d9;overflow:hidden}
 .ek-m .ek-sc-shar canvas{filter:brightness(1.25);position:absolute;inset:0;width:100%;height:100%}
 .ek-sc-shar::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 26%,rgb(255 255 255/.2),transparent 46%),radial-gradient(circle at 36% 30%,transparent 48%,rgb(12 4 70/.42) 100%)}
-/* тигр слева, планета отдельно справа сверху. Рот: 4 кадра из _src/tigr_rot.py, голова поднимается; еда лежит слоем выше тигра и гаснет внутри открытого рта */
-.ek-sc-tigr{position:absolute;left:18cqw;top:22cqw;width:32cqw;height:38.4cqw;background:url(img/igra-tigr-rot.png) 0 0/400% 100%;image-rendering:pixelated;transform-origin:50% 95%}
-@keyframes ek-tigr{0%,72%,100%{transform:none}10%{transform:scale(1.1,.86)}20%{transform:none}28%{transform:scale(1.07,.92)}46%{transform:translateY(-13%) scale(.96,1.05)}60%{transform:scale(1.06,.93)}}
-@keyframes ek-rot{0%,100%{background-position:0 0}74%,98%{background-position:33.333% 0}78%,96%{background-position:66.667% 0}82%{background-position:100% 0}}
-.ek-sc-eda{position:absolute;z-index:1;left:34cqw;top:83.9cqw;width:0;height:0}
-.ek-sc-eda i{position:absolute;left:-5cqw;top:-5cqw;width:10cqw;height:10cqw;background:url(img/igra-eda.webp) calc(var(--k)*25%) 0/500% 100%;transform:rotate(var(--u)) translateY(-34cqw)}
-.ek-sc-eda i:nth-child(1){--k:1;--u:36deg}.ek-sc-eda i:nth-child(2){--k:2;--u:56deg}.ek-sc-eda i:nth-child(3){--k:3;--u:74deg}.ek-sc-eda i:nth-child(4){--k:1;--u:92deg}
-.ek-sl .ek-da .ek-sc-eda i{animation:ek-eda 5.6s linear infinite;animation-delay:-5.6s}
-.ek-sl .ek-da .ek-sc-eda i:nth-child(2){animation-delay:-1.4s}.ek-sl .ek-da .ek-sc-eda i:nth-child(3){animation-delay:-2.8s}
-.ek-sl .ek-da .ek-sc-eda i:nth-child(4){animation-delay:-4.2s}
-@keyframes ek-eda{0%{transform:rotate(100deg) translateY(-34cqw) scale(0)}7%{transform:rotate(94deg) translateY(-34cqw) scale(1)}90%{transform:rotate(26deg) translateY(-34cqw) scale(1);animation-timing-function:cubic-bezier(.4,0,.7,1)}97%{transform:rotate(0deg) translateY(-35cqw) scale(.44);opacity:1}98.6%{transform:rotate(0deg) translateY(-34.8cqw) scale(.34);opacity:1}99.1%,100%{transform:rotate(0deg) translateY(-34.6cqw) scale(.1);opacity:0}}
+.ek-m-sp{pointer-events:none}
+.ek-m-sp a{pointer-events:auto}
+.ek .ek-polet{position:absolute;left:12cqw;top:32cqw;width:76cqw;aspect-ratio:1472/848;padding:0;border:0;background:none;cursor:pointer;pointer-events:none;touch-action:manipulation;outline-offset:4px;border-radius:40%;translate:var(--mx,0px) var(--my,0px);transition:translate .28s ease-out}
+.ek-sl .ek-sc-igry.ek-da .ek-polet:enabled{pointer-events:auto}
+.ek .ek-polet .ek-barsik{inset:0;width:100%;height:auto;filter:drop-shadow(0 2cqw 2cqw #080431a8)}
+.ek-sl .ek-sc-igry.ek-da .ek-polet{animation:ek-polet 3.8s ease-in-out infinite alternate}
+.ek-sc-igry .ek-myau{position:absolute;top:15cqw;left:25cqw;color:#140c56;background:white;font:700 max(18px,9cqw)/1 EkRuka,cursive;rotate:-8deg;border-radius:6cqw 6cqw 1cqw;padding:1.7cqw 4cqw 2.6cqw;pointer-events:none}
+.ek-myau:empty{display:none}
+.ek-sl .ek-da .ek-myau:not(:empty){animation:ek-puzyr .25s ease-out}
+.ek-sl .ek-sc-igry.ek-da .ek-sc-shar{animation:ek-orbita 10s linear infinite}
+@keyframes ek-orbita{
+ 0%{transform:translate(40cqw,20cqw) scale(.62)}
+ 15%{transform:translate(5cqw,0) scale(1)}
+ 33%{transform:translate(-29cqw,3cqw) scale(1.18)}
+ 55%,100%{transform:translate(-88cqw,36cqw) scale(.7)}
+}
+.ek-sl .ek-sc-igry.ek-da .ek-neva{animation:ek-neva 9s ease-in-out infinite alternate}
+@keyframes ek-polet{from{transform:translateY(-1.6cqw) rotate(-3deg)}to{transform:translateY(1.6cqw) rotate(1deg)}}
+@keyframes ek-neva{from{transform:scale(1.03)}to{transform:scale(1.14) translateX(2%)}}
 .ek-sc-mariya{background:#0b0838}
 .ek .ek-sc-mariya img{inset:0;width:100%;height:100%;object-fit:cover}
 .ek-sl .ek-sc-mariya.ek-da img{animation:ek-naezd-m 1.6s cubic-bezier(.2,.8,.2,1) backwards}
@@ -92,7 +98,6 @@
 .ek-sl .ek-sc-kot.ek-da span{animation:ek-puzyr .5s cubic-bezier(.2,1.6,.4,1) .85s backwards}
 @keyframes ek-puzyr{from{transform:rotate(-20deg) scale(0)}}
 .ek-sl .ek-da b{animation:ek-pechat 4.5s steps(8) 1.2s infinite backwards}
-.ek-sl .ek-da b.ek-sc-tigr{animation:ek-tigr 1.4s cubic-bezier(.3,0,.3,1) infinite,ek-rot 1.4s step-end infinite}
 @keyframes ek-pechat{0%{clip-path:inset(-20% 100% -20% 0)}22%,100%{clip-path:inset(-20% -15% -20% 0)}}
 @media (max-width:900px){
   .ek-m-kn{width:58px;height:58px;right:12px;top:8px}.ek-m-kn i{width:24px;height:13px}
