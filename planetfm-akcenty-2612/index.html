@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0838">
+<title>Planet FM · 6 вариантов</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fon.css">
+<link rel="stylesheet" href="globus.css">
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<script>
+const variant = Number(new URLSearchParams(location.search).get('v'))
+document.body.className = 'v'+([1,2,3,4,5,6].includes(variant)?variant:1)
+</script>
+<canvas id="fon" aria-hidden="true"></canvas>
+<main>
+<section class="glb" id="globus" data-img="img/" aria-labelledby="glb-z">
+  <canvas class="glb-nebo" aria-hidden="true"></canvas>
+  <div class="glb-t1">
+    <div class="glb-shapka">
+      <h2 id="glb-z">Planet&nbsp;FM <span>Все радиостанции Земли в&nbsp;одном приложении</span></h2>
+      <p class="glb-p story"><span class="question">Какое у&nbsp;тебя сегодня настроение?</span>
+        <span class="route"><span class="lead">Начать утро под</span> <strong>уличные ритмы Нью-Йорка,</strong></span>
+        <span class="route"><span class="lead">днём погрузиться в</span> <strong>романтичные мелодии Парижа,</strong></span>
+        <span class="route"><span class="lead">а&nbsp;вечером перенестись на</span> <strong>далёкий остров Бора-Бора?</strong></span></p>
+      <p class="glb-p glb-p2">Послушай, чем прямо сейчас дышит планета!</p>
+    </div>
+    <div class="glb-gr">
+      <div class="glb-seychas">
+        <div class="glb-flag"><img src="img/flagi/it.svg" width="160" height="120" alt=""><canvas aria-hidden="true"></canvas></div>
+        <div class="glb-tx">
+          <p class="glb-ef" role="status">Сейчас в эфире</p>
+          <p class="glb-st">Radio Raheem</p>
+          <p class="glb-gde"><span class="glb-gorod">Милан, Италия</span> <span class="glb-vr"></span></p>
+        </div>
+        <canvas class="glb-ekv" aria-hidden="true"></canvas>
+      </div>
+      <div class="glb-para"><button class="glb-kn glb-pusk" type="button">Слушать</button><a class="glb-kn glb-vse" href="https://planet-fm.online/" target="_blank" rel="noopener">Путешествовать</a></div>
+    </div>
+  </div>
+  <div class="glb-planeta" data-ui-snimok><img src="img/planeta.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Планета Земля, на ней светятся точки радиостанций"><span class="glb-tip" hidden></span></div>
+</section></main>
+<nav aria-label="Варианты описания">
+<a href="?v=1" aria-label="Вариант 1">1</a>
+<a href="?v=2" aria-label="Вариант 2">2</a>
+<a href="?v=3" aria-label="Вариант 3">3</a>
+<a href="?v=4" aria-label="Вариант 4">4</a>
+<a href="?v=5" aria-label="Вариант 5">5</a>
+<a href="?v=6" aria-label="Вариант 6">6</a>
+</nav>
+<script src="fon.js"></script>
+<script>
+if(location.protocol==='file:')document.write('<script src="stations.js"><\/script>')
+</script>
+<script src="globus.js"></script>
+<script>
+const intro=document.querySelector('.glb-shapka')
+new ResizeObserver(()=>{
+ document.querySelector('#globus').style.setProperty('--intro',intro.offsetHeight+'px')
+}).observe(intro)
+const links=[...document.querySelectorAll('nav a')]
+const current=Number(document.body.className.slice(1))
+links[current-1].setAttribute('aria-current','page')
+document.addEventListener('keydown',event=>{
+ if(event.altKey||event.ctrlKey||event.metaKey)return
+ if(/^[1-6]$/.test(event.key))links[+event.key-1].click()
+})
+if(current===6){
+ const coords=[[40.71,-74],[48.86,2.35],[-16.5,-151.74]]
+ document.querySelectorAll('.route strong').forEach((el,index)=>{
+   el.tabIndex=0
+   el.setAttribute('role','button')
+   function fly(){
+     document.querySelector('.current')?.classList.remove('current')
+     el.classList.add('current')
+     window.ElkinaGlobus?.fly(...coords[index])
+   }
+   el.onpointerenter=e=>{if(e.pointerType==='mouse')fly()}
+   el.onfocus=el.onclick=fly
+   el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fly()}}
+ })
+}
+</script>
+</body></html>
