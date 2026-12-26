@@ -1,0 +1,9 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Planet FM: планеты</title>
+<style>@font-face{font-family:Geologica;src:url(/previews/elkina-planetfm-final-2612/fonts/geologica-cyrillic.woff2) format("woff2");font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#060610;color:#fff;font:500 18px/1.3 Geologica,system-ui,sans-serif}body{display:flex;flex-direction:column;height:100dvh}
+#sc{position:relative;flex:1;min-height:0;touch-action:none}#zemlya{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;cursor:grab}#zemlya:active{cursor:grabbing}
+#zh{position:absolute;left:0;right:0;top:50%;text-align:center;pointer-events:none}#zh[hidden]{display:none}
+#n{display:flex;align-items:center;gap:24px;padding:12px 24px calc(12px + env(safe-area-inset-bottom));background:#060610}#im{flex:1;font-size:22px;font-weight:600}
+#k{display:flex;gap:8px}#k button{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid #ffffff55;background:none;color:#fff;font:600 16px Geologica,system-ui,sans-serif;cursor:pointer}#k button:hover{border-color:#fff}#k button[aria-current]{background:#fff;color:#060610;border-color:#fff}
+@media(max-width:1100px){#n{flex-direction:column;align-items:stretch;gap:10px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}#im{flex:none;font-size:20px}#k{overflow-x:auto;scrollbar-width:none}}</style></head>
+<body><main id="sc"><canvas id="zemlya"></canvas><div id="zh">Загружаю планету</div></main><nav id="n" aria-label="Планеты"><div id="im"></div><div id="k"></div></nav><script src="app.js?1"></script></body></html>
