@@ -233,9 +233,16 @@ nav{display:flex;gap:36px}nav button{pointer-events:auto;display:flex;align-item
 @media(max-height:690px) and (min-width:761px){#gorO{display:none}}
 @media(max-height:560px) and (min-width:600px){#gorS{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;padding-right:var(--pole)}#gorS>*,#gorS button{flex:none!important;width:auto!important;white-space:nowrap}#gorM{top:12px;gap:8px}#gorM button{width:66px}#gorM img{width:66px;height:42px;border-radius:10px;margin:0}#gorO{display:none}#gorM span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#gorM i{top:22px;right:3px;font-size:11px;padding:0 4px}}
 
-/* фигурки городов */
-[data-v="2"] .gm .gk{width:128px;height:112px;border-radius:0;overflow:visible;background:none!important;box-shadow:none!important;transform-origin:50% 100%}[data-v="2"] .gm .gk img{object-fit:contain;object-position:50% 100%;transform:none!important;filter:drop-shadow(0 6px 10px #02030c99);transition:translate .35s var(--vyh)}[data-v="2"] .gm:hover .gk img{translate:0 -6px}[data-v="2"] .gm .gv b{font-size:25px;margin-top:2px}[data-v="2"] .gm .gf{display:none}
-@media(max-width:760px){[data-v="2"] .gm .gk{width:92px;height:80px}[data-v="2"] .gm .gv b{font-size:20px}}
+/* города: маленький кружок с фото, серединой на точке города; data-k = вид на выбор */
+[data-v="2"] .gm .gk{width:58px;height:58px;box-shadow:0 0 0 2.500px #fff,0 4px 14px #02030c80}[data-v="2"] .gm .gk img{transform:none!important}[data-v="2"] .gm .gf{display:none}[data-v="2"] .gm .gv b{font-size:19px;letter-spacing:-.02em;margin-top:7px}[data-v="2"] .gm:hover .gk{box-shadow:0 0 0 4px var(--akc),0 4px 14px #02030c80}
+[data-k="2"] .gm .gv{display:flex;align-items:center;gap:10px}[data-k="2"] .gm .gk{flex:none;width:44px;height:44px}[data-k="2"] .gm .gv b{margin:0;font-size:20px}
+[data-k="3"] .gm .gk{width:52px;height:52px}[data-k="3"] .gm .gv b{position:absolute;left:50%;top:100%;transform:translateX(-50%);opacity:0;transition:opacity .2s}[data-k="3"] .gm:hover .gv b,[data-k="3"] .gm:focus-visible .gv b{opacity:1}[data-k="3"] .gm:hover{z-index:2}
+[data-k="4"] .gm .gv{display:grid;grid-template-columns:44px auto;column-gap:10px;justify-items:start;align-items:center;padding:5px 18px 5px 5px;border-radius:99px;background:#0a0c18d9;box-shadow:0 4px 16px #02030c66}[data-k="4"] .gm .gk{grid-row:1/3;width:44px;height:44px;box-shadow:none}[data-k="4"] .gm .gv b{margin:0;font-size:17px;align-self:end;line-height:1.15}[data-k="4"] .gm .gv b::before{content:none}[data-k="4"] .gm em{display:block;font-style:normal;font-size:15px;line-height:1.2;align-self:start;color:#ffffffd1;font-variant-numeric:tabular-nums}[data-k="4"] .gm:hover .gv{background:#0a0c18}
+@media(max-width:760px){[data-v="2"] .gm .gk{width:48px;height:48px}[data-v="2"] .gm .gv b{font-size:16px;margin-top:5px}[data-k="2"] .gm .gk,[data-k="4"] .gm .gk{width:38px;height:38px}[data-k="2"] .gm .gv b{margin:0;font-size:17px}[data-k="4"] .gm .gv{grid-template-columns:38px auto;column-gap:8px;padding-right:14px}[data-k="4"] .gm .gv b{margin:0;font-size:16px}}
+[data-v="2"] .gm .gv b::before{text-shadow:0 0 3px #05060f,0 0 6px #05060fe6,0 0 14px #05060fcc,0 0 22px #05060f99}
+.vhod .ten{opacity:.4}
+#vidG{position:fixed;z-index:5;left:50%;top:24px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;padding:6px 6px 6px 18px;border-radius:99px;background:#0a0c18e6;color:#fff;font-size:17px;font-weight:500;white-space:nowrap}#vidG button{width:44px;height:44px;border-radius:50%;font-size:18px;font-weight:600;color:#fff}#vidG [aria-pressed=true]{background:#fff;color:#0a0c18}.vgorode #vidG,.okno #vidG{display:none}
+@media(max-width:1240px){#vidG{top:84px}}@media(max-width:760px){#vidG{top:74px}}
 
 
 /* выбор маршрута на планете */
