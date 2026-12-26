@@ -322,7 +322,7 @@ const LENTA=[
 // МЕСТО ПОД ПОКУПНОЙ РОЛИК «пингвины идут на камеру»: поменять адрес mp4 в строке ниже, обложка img/l-antarktida-2512n.webp
 ['antarktida-2512n','Антарктида: сайт экспедиции',SAJT+'l-antarktida-2512n.mp4'],
 ['ogonek','Новогодний мультфильм «Огонёк»',SAJT+'l-ogonek-2.mp4'],
-['kover','Игра «Ковёр-самолёт» с котом Барсиком','https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/kover-polet-2512.mp4',1,'.rb-kv-kn'],
+['kover','Игра «Мур. Питер» с котом Барсиком','https://cdn.kp-catalyst.ru/previews/elkina-sajt-2312/kover-polet-2512.mp4',1,'.rb-kv-kn'],
 ['propuska','«Человеки»: персонал на ивенты'],
 ['tender','Автоматизация для тендерного отдела, бот для составления КП','tp'+TP],
 ['ekrany','Корпоративный книжный клуб «Че»','klub'],
