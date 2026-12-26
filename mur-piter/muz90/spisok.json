@@ -1,0 +1,98 @@
+[
+ {
+  "file": "evro1.mp3",
+  "title": "Who Likes to Party",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Who%20Likes%20to%20Party.mp3",
+  "genre": "диско-поп с приметами 90-х",
+  "vocal": false,
+  "start": 131,
+  "sec": 38
+ },
+ {
+  "file": "evro2.mp3",
+  "title": "The Lift",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/The%20Lift.mp3",
+  "genre": "танцевальная электроника, евродэнс",
+  "vocal": false,
+  "start": 407,
+  "sec": 38
+ },
+ {
+  "file": "evro3.mp3",
+  "title": "Exit the Premises",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Exit%20the%20Premises.mp3",
+  "genre": "танцевальная электроника, евродэнс",
+  "vocal": false,
+  "start": 166,
+  "sec": 38
+ },
+ {
+  "file": "pop1.mp3",
+  "title": "Disco con Tutti",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Disco%20con%20Tutti.mp3",
+  "genre": "дискотечный поп с духовыми",
+  "vocal": false,
+  "start": 196,
+  "sec": 38
+ },
+ {
+  "file": "sint1.mp3",
+  "title": "Rhinoceros",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Rhinoceros.mp3",
+  "genre": "синтипоп",
+  "vocal": false,
+  "start": 46,
+  "sec": 38
+ },
+ {
+  "file": "sint2.mp3",
+  "title": "Newer Wave",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Newer%20Wave.mp3",
+  "genre": "синтипоп, новая волна",
+  "vocal": false,
+  "start": 113,
+  "sec": 38
+ },
+ {
+  "file": "ska1.mp3",
+  "title": "Upbeat Forever",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Upbeat%20Forever.mp3",
+  "genre": "ска",
+  "vocal": false,
+  "start": 11,
+  "sec": 38
+ },
+ {
+  "file": "evro4.mp3",
+  "title": "Future Cha Cha",
+  "author": "Kevin MacLeod",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Future%20Cha%20Cha.mp3",
+  "genre": "диско-техно с голосовыми вставками",
+  "vocal": false,
+  "start": 103,
+  "sec": 38
+ }
+]
