@@ -439,6 +439,9 @@ body.igra #mesto p{margin:6px 0 0;font-size:18px;line-height:1.23}
 html body.igra #malo #gar,html body #malo #gar{width:54px;min-width:54px;height:54px;min-height:54px;padding:0;justify-content:center}
 html body #malo #gar svg,html body.igra:has(#record) #malo #gar svg{display:block;width:32px;height:32px}
 html body.igra #prav .vyp>.kn{white-space:normal;padding:6px 10px;gap:6px;min-height:58px}
+@media(min-width:821px){
+ html body.igra #prav #vypm:has([data-n=us][aria-checked=true])>.kn{padding-inline:7px;gap:4px}
+}
 html body.igra #prav .vyp>.kn b{font-size:18px;line-height:1.12;text-align:left;white-space:normal;overflow:visible;flex:1;min-width:0}
 @media(max-width:820px){
  html body.igra #prav .vyp>.kn svg:not(.str){display:none}
