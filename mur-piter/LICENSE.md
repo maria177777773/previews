@@ -12,6 +12,7 @@
 
 С Викисклада. Все снимки обрезаны, уменьшены и приведены к одному тону. Изменённые версии снимков с лицензией CC BY-SA распространяются под той же лицензией.
 
+- Анненкирхе: GAlexandrova. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Источник: https://commons.wikimedia.org/wiki/File:2532._St._Petersburg._Lutheran_Church_of_St._Anne.jpg
 - Исаакиевский собор: kishjar? from Moscow, Russia. CC BY 2.0: https://creativecommons.org/licenses/by/2.0 Источник: https://commons.wikimedia.org/wiki/File:Saint_Isaac%27s_Cathedral_(32073391548).jpg
 - Медный всадник: WhiteSnowyDesert. CC BY-SA 3.0: https://creativecommons.org/licenses/by-sa/3.0 Источник: https://commons.wikimedia.org/wiki/File:%22%D0%9C%D0%B5%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B2%D1%81%D0%B0%D0%B4%D0%BD%D0%B8%D0%BA%22_(%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D0%B5%D1%82%D1%80%D1%83_%D0%9F%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D1%83,_%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8E_%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%D0%B0).jpg
 - Адмиралтейство: Alex 'Florstein' Fedorov. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0 Источник: https://commons.wikimedia.org/wiki/File:Admiralty_SPB.jpg
@@ -46,7 +47,8 @@
 Записи с Freesound и Wikimedia Commons: вырезаны короткие отрывки, отфильтрованы, выровнена громкость, сжаты в mp3.
 
 - barsik1, barsik2, barsik3: три обработки «Cat_Meow», Countrygirls13. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/Countrygirls13/sounds/763906/
-- мурчание: «Cat Purring», timothyd4y. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/timothyd4y/sounds/504143/
+- murkot6.mp3: «cat purring loop», busukbangak. CC0 https://creativecommons.org/publicdomain/zero/1.0/ https://freesound.org/people/busukbangak/sounds/866343/
+- murkot.mp3: «Cat Purring», timothyd4y. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/timothyd4y/sounds/504143/
 - sal1: «FRWKRec_Single Firework With City Reverb_Jaku5.wav», jakubp.jp. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/jakubp.jp/sounds/552699/
 - sal2: «Distant Fireworks 1», ted. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/ted/sounds/434225/
 - sal3: «Fireworks #1», danlucaz. CC0: https://creativecommons.org/publicdomain/zero/1.0/ Источник: https://freesound.org/people/danlucaz/sounds/569846/
@@ -200,3 +202,10 @@
 * `petro-ikony.webp` · Gzen92 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Forteresse_Pierre-et-Paul_-_cath%C3%A9drale_Saints-Pierre-et-Paul_-_int%C3%A9rieur_(2).jpg
 
 * `petro-zoloto.webp` · Gzen92 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Forteresse_Pierre-et-Paul_-_cath%C3%A9drale_Saints-Pierre-et-Paul_-_int%C3%A9rieur_-_iconostase_(2).jpg
+
+## Зал Анненкирхе
+
+- Луна (annen-luna.webp) по CGI Moon Kit, NASA’s Scientific Visualization Studio, Ernie Wright, данные LRO. https://svs.gsfc.nasa.gov/4720/
+- Облупившаяся штукатурка, кирпич и колонны (annen-oblup, annen-kirp, annen-kolonna) содержат обработанные фрагменты фотографии A.Savin. https://commons.wikimedia.org/wiki/File:Spb_Furshtatskaya_StAnne_Church_asv2019-09.jpg · Эти текстуры распространяются по Free Art License https://artlibre.org/licence/lal/en/
+- Штукатурка (annen-shtuk) по фото «Крест и лестница», Александр Скибицкий. Вырезан и обработан фрагмент. https://commons.wikimedia.org/wiki/File:Крест_и_лестница.jpg · Текстура доступна по CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+- Обработанные материалы кирпича и пола Poly Haven, CC0. https://polyhaven.com/a/medieval_red_brick и https://polyhaven.com/a/herringbone_pavement
