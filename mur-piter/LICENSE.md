@@ -5,10 +5,36 @@
 - **Шрифт Geologica.** SIL Open Font License 1.1. https://fonts.google.com/specimen/Geologica/license
 - **Шрифт Caveat.** © 2014 The Caveat Project Authors, SIL Open Font License 1.1. https://github.com/googlefonts/caveat
 - **Узор ковра.** Картинка создана нейросетью для этой игры.
-- **Барсик, ковёр, достопримечательности, корабли, небо, звуки города и гардероба.** Построены кодом для этой игры, чужих моделей нет.
+- **Барсик, ковёр, достопримечательности, корабли, небо, звуки города.** Построены кодом для этой игры, чужих моделей нет.
 - **Факты о местах.** Сверены по русской Википедии.
 
 ## Фото мест
+
+- **Музей-квартира Блока**. Sbarichev. Кадрирование и WebP, Общественное достояние · https://commons.wikimedia.org/wiki/File:Blok_museum.jpg
+
+- **Музей «Эрарта»**. Peterburg23. Кадрирование и WebP, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · https://commons.wikimedia.org/wiki/File:Muziy_SPb_2010_3180.jpg
+
+- **Музей Фаберже**. Retired electrician. Кадрирование и WebP, CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · https://commons.wikimedia.org/wiki/File:Fontanka_21_Shuvalov_Palace_Apr_2015_04.jpg
+
+- **Музей Набокова**. Vitold Muratov. Кадрирование и WebP, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:St-Petersburg._Nabokovs_house.jpg
+
+- **«Полторы комнаты» Бродского**. GAlexandrova. Кадрирование и WebP, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:244._%D0%9B%D0%B8%D1%82%D0%B5%D0%B9%D0%BD%D1%8B%D0%B9_%D0%BF%D1%80._24._%D0%94%D0%BE%D0%BC_%D0%90.%D0%94.%D0%9C%D1%83%D1%80%D1%83%D0%B7%D0%B8.JPG
+
+- **Музей Ахматовой в Фонтанном доме**. A.Savin. Кадрирование и WebP, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Spb_06-2012_Sheremetev_Palace_at_Fontanka.jpg
+
+- **Музей Достоевского**. S. Barichev. Кадрирование и WebP, Общественное достояние · https://commons.wikimedia.org/wiki/File:Dostoevsky_museum_Saint-Petersburg.jpg
+
+- **Музей-квартира Пушкина**. Florstein. Кадрирование и WebP, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Moyka-12.jpg
+
+- **Михайловский театр**. A.Savin. Кадрирование и WebP, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Spb_06-2012_MichaelTheatre.jpg
+
+- **Александринский театр**. Florstein. Кадрирование и WebP, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Alexandrinsky_Theatre.jpg
+
+- **Мариинский театр**. Nikolai Bulykin. Кадрирование и WebP, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C_%D0%9C%D0%B0%D1%80%D0%B8%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80%2C_%D1%84%D0%B0%D1%81%D0%B0%D0%B4_%28edited_version%29.jpg
+
+- **Русский музей**. A.Savin. Кадрирование и WebP, CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Spb_06-2012_MichaelPalace.jpg
+
+- **Эрмитаж**. Godot13. Кадрирование и WebP, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Winter_Palace.jpg
 
 С Викисклада. Все снимки обрезаны, уменьшены и приведены к одному тону. Изменённые версии снимков с лицензией CC BY-SA распространяются под той же лицензией.
 
@@ -209,3 +235,21 @@
 - Облупившаяся штукатурка, кирпич и колонны (annen-oblup, annen-kirp, annen-kolonna) содержат обработанные фрагменты фотографии A.Savin. https://commons.wikimedia.org/wiki/File:Spb_Furshtatskaya_StAnne_Church_asv2019-09.jpg · Эти текстуры распространяются по Free Art License https://artlibre.org/licence/lal/en/
 - Штукатурка (annen-shtuk) по фото «Крест и лестница», Александр Скибицкий. Вырезан и обработан фрагмент. https://commons.wikimedia.org/wiki/File:Крест_и_лестница.jpg · Текстура доступна по CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 - Обработанные материалы кирпича и пола Poly Haven, CC0. https://polyhaven.com/a/medieval_red_brick и https://polyhaven.com/a/herringbone_pavement
+
+## Эрмитаж, Русский музей и Мариинский театр
+
+* `ermit-tron.webp` · AnneHu · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · https://commons.wikimedia.org/wiki/File:Hermitage_Museum_003.jpg
+
+* `ermit-parket.webp` · Gzen92 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_de_l%27Ermitage_-_int%C3%A9rieur_-_hall_Saint-Georges_-_sol.jpg
+
+* `rus-freska.webp` · Andrey Korzun · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Fresco_on_the_theme_of_the_Homeric_epics_01.JPG
+
+* `rus-plafon.webp` · Shakko · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:White_hall_%28GRM%29_ceiling_04_by_shakko.jpg
+
+* `rus-friz.webp` · Shakko · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:White_hall_%28GRM%29_wall_01_by_shakko.jpg
+
+* `mari-zanaves.webp` · Voltmetro · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:2022-05-18_-_the_Mariinsky_Main_Scene.jpg
+
+## Примерка
+- Хлопковая ткань, khenshom, Foley - Cotton clothes rustling - Fabric movement sound.wav. Фрагмент с 0,31 до 0,96 с, фильтрация, моно, MP3. CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/ · https://freesound.org/people/khenshom/sounds/481075/
+- Caveat Bold (EkRuka), The Caveat Project Authors. SIL Open Font License 1.1, shrift/OFL-caveat.txt. https://github.com/google/fonts/tree/main/ofl/caveat
