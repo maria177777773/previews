@@ -55,3 +55,7 @@
 .ft-kot[hidden]{display:none}
 @media (min-width:761px){.ft-verh{grid-template-columns:minmax(0,1fr) clamp(380px,42vw,640px);gap:clamp(24px,3vw,56px)}.ft-m{margin-top:clamp(-90px,-5vw,-30px);translate:-5% 0}.ft-razdely{grid-template-columns:repeat(2,max-content)}}
 @media (max-width:760px){.ft-m{order:-1;width:min(100%,430px);margin:-30px auto 0}.ft-razdely{grid-template-columns:auto auto}.ft-niz{flex-wrap:wrap;gap:4px 20px}}
+
+/* 26.12: слева разделы, справа общественные и социальные */
+.ft .ft-razdely{grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-template-columns:auto auto}
+@media(min-width:761px){.ft .ft-razdely{grid-template-columns:max-content max-content}}

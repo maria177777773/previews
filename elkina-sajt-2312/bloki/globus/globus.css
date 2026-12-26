@@ -66,3 +66,8 @@
  .glb .glb-flag canvas{top:-4.55px;width:104px;height:87.1px}
  .glb .glb-st{font-size:23px}
 }
+
+/* 26.12: акценты в описании, приглашение отдельным абзацем */
+.glb .glb-p{line-height:1.6}
+.glb .glb-p mark{padding:.1em .5em .16em;border-radius:.6em;background:#ffe14a;color:#140c56;font-weight:500;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.glb .glb-p2{margin-top:18px;font-weight:600}

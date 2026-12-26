@@ -165,3 +165,13 @@
   .dlg-foto>i,.dlg-foto>span{top:0;bottom:auto;width:100cqw;height:min(100cqh,133cqw)}
 }
 @media (min-width:1700px){.dlg-plitka img{height:clamp(110px,20svh,215px)}}
+
+/* 26.12: заголовок чуть выше, плитки посередине между вопросом и полем */
+@media (min-width:901px){
+  .dlg-nad{position:relative;top:-14px}
+  .dlg-log:has(.dlg-lenta:empty)+.dlg-pult:has(.dlg-plitki){flex:1;margin-top:0;display:flex;flex-direction:column}
+  .dlg-pult>div:has(>.dlg-plitki){flex:1;display:flex;flex-direction:column}
+  .dlg .dlg-pult .dlg-plitki{margin-block:auto}
+}
+/* 26.12: на широком экране картинки не режут буквы */
+@media (min-width:1700px){.dlg .dlg-plitka img{height:auto;aspect-ratio:16/10}}
