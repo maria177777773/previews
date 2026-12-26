@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a45">
+  <title>Матильда у окна Эрмитажа</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #101a45; font: 700 20px/1.2 system-ui, sans-serif }
+    main, picture { position: fixed; inset: 0 }
+    img { display: block; width: 100%; height: 100%; object-fit: cover }
+    #polozhil:not(:target), #polozhil:target + #prines { display: none }
+    nav {
+      position: absolute;
+      inset-inline: 0;
+      bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px));
+      margin-inline: auto;
+      width: min(420px, 100% - 32px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    a {
+      display: grid;
+      place-items: center;
+      min-height: 58px;
+      border-radius: 18px;
+      border: 1px solid #ffffff80;
+      background: #101a45f5;
+      color: white;
+      box-shadow: 0 4px 18px #050c3266;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    #polozhil:not(:target) ~ nav a:first-child,
+    #polozhil:target ~ nav a:last-child {
+      color: #181733;
+      background: #ffcb28;
+      border-color: #ffe58a;
+    }
+    a:focus-visible { outline: 3px solid white; outline-offset: 3px }
+    a:active { transform: translateY(1px) }
+    @media (hover: hover) { a:hover { filter: brightness(1.15) } }
+    @media (max-height: 540px) {
+      nav { bottom: max(8px, env(safe-area-inset-bottom)); width: min(320px, 100% - 24px) }
+      a { min-height: 46px; font-size: 18px; border-radius: 14px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <picture id="polozhil">
+      <source media="(orientation: portrait)" srcset="polozhil-tall.webp">
+      <img src="polozhil-wide.webp" alt="Барсик положил корюшку прямо на каменный подоконник. Коты почти касаются носами.">
+    </picture>
+    <picture id="prines">
+      <source media="(orientation: portrait)" srcset="prines-tall.webp">
+      <img src="prines-wide.webp" alt="Барсик на ковре держит в зубах корюшку. Из окна Эрмитажа выглядывает пушистая белая Матильда.">
+    </picture>
+    <nav aria-label="Момент встречи">
+      <a href="#prines">Принёс</a>
+      <a href="#polozhil">Положил</a>
+    </nav>
+  </main>
+  <script>
+    function markCurrent() {
+      const current = location.hash === '#polozhil' ? '#polozhil' : '#prines';
+      for (const link of document.links) {
+        if (link.hash === current) link.setAttribute('aria-current', 'step');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    addEventListener('hashchange', markCurrent);
+    markCurrent();
+  </script>
+</body>
+</html>
