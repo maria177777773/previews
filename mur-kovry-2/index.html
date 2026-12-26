@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#100e35">
+<title>Ковры Барсика</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e35;color:#fff;font:600 18px/1.12 Arial,sans-serif}
+#scene,#photo{position:fixed;inset:0;width:100%;height:100%}
+#photo{object-fit:contain}
+nav{position:absolute;bottom:0;width:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;padding:42px 18px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b092acc)}
+a{color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+nav a{background:#19154cf5;min-height:64px;padding:5px 4px;border:1px solid #ffffff38;border-radius:15px}
+nav a[aria-current]{color:#100d35;background:#ffc400;border-color:#ffc400}
+a:focus-visible{outline:3px solid white;outline-offset:2px}
+@media(hover:hover){nav a:not([aria-current]):hover{background:#372f88}#grid a:hover img{outline:3px solid #ffc400}}
+#grid{min-height:100dvh;margin:auto;padding:24px;gap:24px;max-width:1750px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:center}
+#grid a{flex-direction:column;gap:12px;min-width:0}
+#grid img{width:100%;max-height:calc(50dvh - 90px);object-fit:contain;aspect-ratio:1024/683}
+[hidden]{display:none!important}
+@media(max-width:1290px){
+ nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding-inline:10px}
+ nav a{min-height:52px;padding:4px;border-radius:12px}
+ nav a:last-child{grid-column:span 2}
+}
+@media(max-width:739px){
+ nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:12px 8px max(10px,env(safe-area-inset-bottom))}
+ nav a{font-size:18px;min-height:50px;padding:4px 2px;line-height:1.08}
+ nav a:last-child{grid-column:auto}
+}
+@media(max-width:690px) and (orientation:portrait){
+ nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav a:last-child{grid-column:1/-1}
+ #grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:14px 12px}
+ #grid a{justify-content:flex-start;gap:7px}
+ #grid img{max-height:none}
+}
+@media(max-height:770px) and (orientation:portrait){
+ nav{padding-top:6px}
+ nav a{min-height:44px}
+ #photo{height:calc(100% - 160px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #photo{height:calc(100% - 116px)}
+ nav{padding:6px}
+ nav a{min-height:46px}
+}
+</style>
+</head>
+<body>
+<main id="scene"><picture><source media="(orientation:portrait)" id="phone"><img id="photo" alt=""></picture><nav aria-label="Ковры Барсика"></nav></main>
+<section id="grid" aria-label="Все ковры" hidden></section>
+<script>
+const items=[["zelenyj", "Зелёный бабушкин"], ["rozy", "Зелёный с розами"], ["moldavskie", "Молдавские розы"], ["lebedi", "Лебеди на пруду"], ["bogatyri", "Три богатыря"], ["ohotniki", "Охотники на привале"], ["pavliny", "Павлины"], ["sinij", "Синий кремлёвский"], ["vse", "Все ковры"]];
+const nav=document.querySelector('nav'),grid=document.querySelector('#grid'),scene=document.querySelector('#scene'),photo=document.querySelector('#photo'),phone=document.querySelector('#phone');
+for(const [id,title] of items){
+ const a=document.createElement('a');a.href='#'+id;a.textContent=title;nav.append(a)
+}
+function render(){
+ const [id,title]=items.find(([id])=>location.hash==='#'+id)||items[0];
+ const all=id==='vse';grid.hidden=!all;scene.hidden=all;
+ document.title=title+' | Ковры Барсика';
+ for(const a of nav.children)if(a.hash==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ if(!all){
+  photo.alt='Барсик на ковре «'+title+'»';
+  phone.srcset=id+'-390.webp';photo.src=id+'-1440.webp'
+ }else if(!grid.childElementCount){
+  for(const [key,name] of items.slice(0,-1)){
+   const a=document.createElement('a'),img=new Image();
+   a.href='#'+key;img.alt='';img.src=key+'.webp';a.append(img,name);grid.append(a)
+  }
+ }
+}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
