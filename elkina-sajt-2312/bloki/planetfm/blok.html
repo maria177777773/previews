@@ -9,10 +9,10 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="shrift/geologica.css">
 <link rel="stylesheet" href="radio.css">
-<style>html,body{overflow:hidden}html{background:none}@media(max-width:900px){html[data-v] h1{font-size:min(14.4vw,13svh)!important}html[data-v="3"] h1{font-size:min(13.4vw,9svh)!important}}</style>
+<style>html,body{overflow:hidden}html{background:none}@media(max-width:900px){html[data-v] h1{font-size:min(14.4vw,13svh)!important}html[data-v="3"] h1{font-size:min(13.4vw,9svh)!important}}@media(min-width:901px){html[data-v="6"] main{padding-top:72px}html[data-v="6"] .earth{--cy:56%;--size:min(54vw,78svh)}}@media(max-width:900px){html[data-v="6"] h1{font-size:min(13vw,13svh)!important}}</style>
 <script>
 const root=document.documentElement;
-function variant(){const n=new URLSearchParams(location.search).get('v');return /^[1-3]$/.test(n)?+n:1}
+function variant(){const n=new URLSearchParams(location.search).get('v');return /^[1236]$/.test(n)?+n:1}
 root.dataset.v=variant()
 </script>
 </head>
