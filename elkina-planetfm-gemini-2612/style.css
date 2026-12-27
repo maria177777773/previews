@@ -386,3 +386,8 @@ nav{display:flex;gap:36px}nav button{pointer-events:auto;display:flex;align-item
 .upr{flex-direction:row}#modX{text-decoration:none}#modX em{font-style:normal}
 .vost #modX{display:flex}#oX{right:auto;left:var(--pole);top:22px;width:auto;height:56px;display:flex;align-items:center;gap:12px;padding:0 26px 0 20px;border-radius:99px;font-weight:600;font-size:19px}#oX svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:759px){#gr{align-items:stretch}#gr .txt{width:100%}#gr::before{width:100vw;height:calc(100% + 130px);background:linear-gradient(to top,#05060ff2 45%,#05060f99 75%,#05060f00)}.upr .kn{flex:1 1 0;min-width:0}#oX{left:14px;top:12px;height:48px;padding:0 20px 0 14px;font-size:17px;gap:8px}#modX em{display:none}}
+/* 27.12: по замечаниям приёмщика */
+#o{background:#05060ffa}.o4 .sl p{text-wrap:pretty}
+@media(min-width:760px){.adr{padding-left:3cqw}.o3 .fony .ya{width:min(42%,720px);z-index:1;object-position:50% 30%;-webkit-mask:linear-gradient(90deg,#0000,#000 32%),linear-gradient(to top,#0000 22%,#000 48%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 32%),linear-gradient(to top,#0000 22%,#000 48%);mask-composite:intersect}.o3 .fr{max-width:12.5em}}
+@media(max-width:759px){.lin{width:41cqw}.shtemp{right:18cqw}.o2{gap:20px;padding:76px 20px 24px}.o2 figure img{height:27svh}.ne h2{font-size:15vw;margin-bottom:12px}.ne .za{font-size:25px;margin-bottom:8px}.ne p{font-size:18px;line-height:1.36;margin-bottom:10px}}
+.shk,.fr,.o3 .oLn{z-index:2}
