@@ -1,0 +1,5 @@
+.pfm{position:relative;isolation:isolate}
+main>.pfm{margin-top:clamp(72px,10vw,160px)}
+.pfm iframe{width:100%;height:max(116svh,720px,var(--content,0px));display:block;border:0;background:#030822}
+@media(max-width:900px){.pfm iframe{height:max(108svh,760px,var(--content,0px))}}
+.kj-gr-d+.kj-glb:has(>.pfm){margin-top:clamp(14px,2vw,36px)}
