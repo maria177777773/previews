@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11192c">
+<title>Мур. Питер</title>
+<style>
+:root{color-scheme:dark;--sun:#ffda49;--ink:#211a12;--pad:clamp(18px,3.5vw,72px);--height:clamp(50px,6.3vh,64px);--gap:10px}
+*{box-sizing:border-box}
+body{margin:0;background:#0b1226;color:#fff9e9;font:18px Arial,sans-serif}
+main{isolation:isolate;position:relative;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+#stage,.shot,.wash,main:after{position:absolute;inset:0;pointer-events:none}
+#stage{z-index:-2}
+.shot{display:grid;place-items:center;overflow:hidden;background:#131b2f;animation:dissolve .85s ease both}
+.wash{background-size:cover;background-position:center;filter:blur(36px) brightness(.44);transform:scale(1.18)}
+.shot img{position:relative;display:block;width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;animation:camera 8.4s ease-in-out both}
+main:after{content:"";z-index:-1;background:linear-gradient(#070d1a9e,transparent 18%,transparent 77%,#040913dc)}
+@keyframes dissolve{from{opacity:0}to{opacity:1}}
+@keyframes glow{from{filter:brightness(.975)}to{filter:brightness(1.055)}}
+@keyframes camera{from{transform:scale(1)}to{transform:scale(1.012);filter:brightness(1.04)}}
+.paused img,.paused .fill{animation-play-state:paused}
+header,footer{margin-inline:var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{padding-top:max(24px,env(safe-area-inset-top))}
+h1{margin:0;font:italic bold 44px/1 Georgia,serif;letter-spacing:-.04em;text-shadow:0 2px 12px #080e25}
+h1 span{color:var(--sun)}
+nav,.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);width:clamp(430px,36vw,624px)}
+a,button{border:none;background:var(--sun);color:var(--ink);text-decoration:none;border-radius:100px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 clamp(16px,1.25vw,22px)/1.08 Arial,sans-serif;min-height:var(--height);padding:4px 8px;text-align:center;box-shadow:0 2px 0 #916017,0 4px 16px #170a002b;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s,transform .18s}
+a[aria-current]{background:#ffbd24;box-shadow:inset 0 0 0 3px #fff5c0,0 2px 0 #916017,0 4px 16px #170a002b}
+@media(hover:hover){a:hover,button:hover{background:#ffeb8a;transform:translateY(-2px)}}
+:is(a,button):focus-visible{outline:3px solid white;outline-offset:4px}
+a:active,button:active{transform:translateY(2px)}
+svg{width:22px;height:22px;flex-shrink:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4}
+footer{padding-bottom:max(32px,env(safe-area-inset-bottom));align-items:center}
+.copy{flex:1;min-width:0;text-shadow:0 2px 8px #030514}
+p{font:normal clamp(24px,2.25vw,44px)/1.12 Georgia,serif;margin:0;text-wrap:balance}
+#progress{display:flex;gap:6px;width:min(255px,100%);margin-bottom:13px}
+.segment{height:5px;flex:1;border-radius:6px;background:#ffffff59;overflow:hidden}
+.past,.fill{background:var(--sun)}
+.fill{display:block;height:100%;transform-origin:left;animation:tick 7.5s linear both}
+@keyframes tick{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#play,.paused #pause{display:none}
+.paused #play{display:block}
+@media(max-aspect-ratio: 11/10){
+ main:after{background:linear-gradient(#050a198c,transparent 28%,transparent 69%,#050a19a8)}
+ header,footer{flex-direction:column;width:auto;gap:clamp(16px,4vh,44px);text-align:center}
+ header{padding-top:max(4.5vh,env(safe-area-inset-top))}
+ footer{padding-bottom:max(5vh,env(safe-area-inset-bottom))}
+ nav,.controls{width:min(100%,540px)}
+ h1{font-size:50px}
+ #progress{margin:0 auto 16px;width:min(52vw,280px)}
+ .copy{flex:none;min-height:calc(2.24em + 21px);font-size:clamp(23px,5.8vw,34px)}
+ p{font-size:inherit}
+ .shot img{height:min(66.6667vw,calc(100dvh - 326px));width:100%;animation-name:glow}
+}
+@media(max-width:680px){
+ :root{--gap:7px;--pad:12px;--height:56px}
+ a,button{font-size:16px;padding:4px;gap:4px}
+ svg{width:18px;height:18px}
+}
+@media(max-height:720px) and (max-aspect-ratio:11/10){
+ header,footer{gap:14px}header{padding-top:18px}footer{padding-bottom:22px}h1{font-size:34px}
+ .shot img{height:min(66.6667vw,calc(100dvh - 292px))}
+}
+@media(min-aspect-ratio:11/10) and (max-width:970px), (max-height:580px) and (orientation:landscape){
+ :root{--pad:14px;--gap:6px;--height:46px}
+ header,footer{gap:10px}header{padding-top:10px}footer{padding-bottom:12px}
+ nav,.controls{width:min(55vw,390px)}h1{font-size:27px}a,button{font-size:15px;padding:3px;gap:3px}
+ p{font-size:19px}#progress{margin-bottom:6px}svg{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.shot img{animation:none}.shot{animation-duration:.01s}a,button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+ <div id="stage"></div>
+ <header>
+  <h1><span>Мур.</span> Питер</h1>
+  <nav aria-label="Истории">
+   <a href="#matilda">Матильда</a>
+   <a href="#dom">Дом</a>
+   <a href="#lida">Лида Петровна</a>
+  </nav>
+ </header>
+ <footer>
+  <div class="copy">
+   <div id="progress" aria-hidden="true"></div>
+   <p id="caption" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <div class="controls">
+   <button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Назад</button>
+   <button id="toggle"><svg id="pause" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg><svg id="play" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4l13 8-13 8z"/></svg><span>Пауза</span></button>
+   <button id="next">Дальше<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+  </div>
+ </footer>
+</main>
+<script>
+const stories = {
+ matilda: [
+  ['В Эрмитаже Барсика уже ждут.', 'Белая Матильда выглядывает из окна. Над Невой к ней летит Барсик на ковре.'],
+  ['Матильда, это тебе!', 'Матильда разглядывает серебристую рыбку на ковре перед Барсиком.'],
+  ['До завтра, Матильда!', 'Рыбка на подоконнике. Барсик машет лапой и улетает.']
+ ],
+ dom: [
+  ['На Литейном светится одно окошко.', 'Ковёр подлетает к открытой мансарде над заснеженной улицей.'],
+  ['Печка греет. Тельняшки сохнут.', 'У печки сохнут тельняшки. На стене рыжая семья и фотография с Матильдой у Медного всадника.'],
+  ['Ещё немного помять коврик…', 'Барсик по очереди вдавливает передние лапки в мягкий коврик.'],
+  ['Нос под хвост. И до утра.', 'Барсик спит клубочком. Жёлтые очки лежат рядом.']
+ ],
+ lida: [
+  ['«Ой, Барсик, ты пришёл!»', 'Барсик стучит лапкой в окно первого этажа. Лида Петровна улыбается.'],
+  ['«Тебе молочка, а мне чаю».', 'Лида Петровна наливает молоко в блюдце перед Барсиком.'],
+  ['«Садись, посмотрим новости».', 'Они сидят рядом на диване. На экране телевизора разводят мосты.'],
+  ['Тише. Лида Петровна уснула.', 'Лида Петровна прилегла на диван. Барсик лапой выключает телевизор.'],
+  ['Чтобы плечи не замёрзли.', 'Барсик берёт край пледа зубами и укрывает Лиду Петровну.'],
+  ['Спокойной ночи, Лида Петровна.', 'Барсик тихонько прыгает в форточку к ковру. Лида Петровна спит под пледом.']
+ ]
+};
+const keys=Object.keys(stories), byId=id=>document.getElementById(id);
+const stage=byId('stage'), progress=byId('progress'), toggle=byId('toggle');
+const links=[...document.querySelectorAll('nav a')];
+let story, frame, serial=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const src=(key,i)=>'frames/'+key+(i+1)+'.webp';
+function syncPause(){
+ document.body.classList.toggle('paused',paused||document.hidden);
+ toggle.querySelector('span').textContent=paused?'Смотреть':'Пауза';
+}
+function neighbor(delta){
+ let s=story, i=frame+delta;
+ if(i>=stories[s].length){s=keys[(keys.indexOf(s)+1)%keys.length];i=0}
+ if(i<0){s=keys[(keys.indexOf(s)+keys.length-1)%keys.length];i=stories[s].length-1}
+ return [s,i];
+}
+async function show(key,index){
+ const request=++serial;
+ story=key; frame=index;
+ const [line,description]=stories[key][index];
+ const img=new Image();
+ img.alt=description; img.src=src(key,index);
+ try{await img.decode()}catch{
+  if(request===serial)byId('caption').textContent='Кадр не загрузился.';
+  return;
+ }
+ if(request!==serial)return;
+ if(location.hash!=='#'+key)history.replaceState(null,'','#'+key);
+ links.forEach((link,i)=>{
+  if(keys[i]===key)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ const shot=document.createElement('div'),wash=document.createElement('div');
+ wash.className='wash'; wash.style.backgroundImage='url("'+img.src+'")';
+ shot.className='shot'; shot.append(wash,img);
+ const previous=stage.lastElementChild;
+ if(previous)previous.setAttribute('aria-hidden','true');
+ stage.append(shot);
+ if(previous)setTimeout(()=>previous.remove(),900);
+ byId('caption').textContent=line;
+ progress.replaceChildren(...stories[key].map((_,i)=>{
+  const segment=document.createElement('span');
+  segment.className=i<index?'segment past':'segment';
+  if(i===index){
+   const fill=document.createElement('i');fill.className='fill';
+   fill.onanimationend=()=>{if(request===serial)show(...neighbor(1))};
+   segment.append(fill);
+  }
+  return segment;
+ }));
+ const preload=new Image();preload.src=src(...neighbor(1));
+}
+function fromHash(){const k=location.hash.slice(1);show(keys.includes(k)?k:'matilda',0)}
+links.forEach((a,i)=>a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();show(keys[i],0);
+});
+byId('back').onclick=()=>show(...neighbor(-1));
+byId('next').onclick=()=>show(...neighbor(1));
+toggle.onclick=()=>{paused=!paused;syncPause()};
+document.addEventListener('visibilitychange',syncPause);
+window.addEventListener('hashchange',fromHash);
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();show(...neighbor(e.key==='ArrowRight'?1:-1))}
+ if(e.code==='Space'&&!e.target.closest('button,a')){e.preventDefault();toggle.click()}
+});
+syncPause();fromHash();
+</script>
+</body>
+</html>
