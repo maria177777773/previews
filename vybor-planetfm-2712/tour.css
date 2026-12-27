@@ -1,0 +1,33 @@
+:host{display:block;margin-top:clamp(72px,10vw,160px);color:#fff;font:380 18px/1.35 Geologica,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+button{font:500 18px/1.15 Geologica,system-ui,sans-serif;color:inherit;cursor:pointer;padding:0;background:none;border:0;letter-spacing:-.025em;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ffda38;outline-offset:4px}
+section{position:relative;isolation:isolate;overflow:hidden;min-height:max(100svh,600px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(56px,11svh,120px) clamp(20px,5vw,72px) calc(clamp(28px,6svh,64px) + var(--niz,0px))}
+.films,.films video,.films:after{position:absolute;inset:0;width:100%;height:100%}
+.films{z-index:-1;background:#151339}
+video{object-fit:cover;opacity:0;transition:opacity .8s}
+video.on{opacity:1}
+.films:after{content:"";background:linear-gradient(180deg,#06041fc4,#06041f70 36%,transparent 60%),linear-gradient(0deg,#06041ff0,#06041f99 20%,transparent 46%)}
+h2{font-size:min(8.1vw,16svh);font-weight:500;letter-spacing:-.055em;line-height:1;margin-left:-.04em}
+h2 span,em{display:block}
+em{font-style:normal;color:#ffda38}
+.copy p{font-size:clamp(21px,2vw,36px);letter-spacing:-.025em;margin-top:clamp(16px,2.6svh,30px);text-wrap:balance}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:28px 40px}
+.listen{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#140c56;min-height:64px;border-radius:60px;min-width:310px;padding:12px 30px;font-size:20px;flex:none;transition:transform .2s}
+svg{width:19px;height:19px;fill:currentColor;flex:none}
+[aria-pressed=false] .pause,[aria-pressed=true] .start,.listen i,.pending svg{display:none}
+.pending i{display:block;width:20px;height:20px;border:3px solid #140c56;border-top-color:transparent;border-radius:50%;animation:spin .65s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.towns{display:flex;gap:clamp(20px,2.6vw,48px)}
+.towns button{text-align:left;font-size:clamp(20px,1.7vw,28px);min-height:56px;opacity:.82;white-space:nowrap}
+small{display:block;font-size:18px;font-weight:380;margin-top:5px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.towns [aria-pressed=true]{color:#ffda38;opacity:1}
+@media(hover:hover){.listen:hover{transform:translateY(-2px)}.towns button:hover{opacity:1}}
+@media(max-width:1100px){.foot{flex-direction:column-reverse;align-items:stretch}.towns{justify-content:space-between}}
+@media(max-width:900px){
+ h2{font-size:min(14.6vw,96px)}
+ .copy p{font-size:clamp(20px,5.4vw,26px)}
+ .towns{display:grid;grid-template-columns:repeat(3,auto);gap:12px 16px}
+ .listen{min-width:0;width:100%;min-height:56px;font-size:18px;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
