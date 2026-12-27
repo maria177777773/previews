@@ -87,7 +87,7 @@ function say(animate=true) {
 }
 const play=$('#play'), wave=$('#wave');
 const clips=sounds.map((sound,i)=>{
-  const clip=new Audio('zvuk/'+(i+1)+'.wav');
+  const clip=new Audio(window.ZVUKI[i]);
   clip.preload='auto';
   return clip;
 });
