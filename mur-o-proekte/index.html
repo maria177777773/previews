@@ -1,0 +1,119 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>О проекте | Мур. Питер</title>
+<style>
+@font-face{font-family:G;src:url(f/geologica-latin.woff2);font-weight:100 900}
+@font-face{font-family:G;src:url(f/geologica-cyrillic.woff2);font-weight:100 900;unicode-range:U+0400-04FF,U+2116,U+20BD}
+@font-face{font-family:C;src:url(f/caveat-latin.woff2);font-weight:400 700}
+@font-face{font-family:C;src:url(f/caveat-cyrillic.woff2);font-weight:400 700;unicode-range:U+0400-04FF}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:500 20px/1.45 G,sans-serif;color:#fff;background:#0b0838}
+button,a{font:inherit;color:inherit}button{border:0;cursor:pointer}
+#nav{position:fixed;inset:0 0 auto;height:60px;z-index:9;background:#fff;color:#0b0838;display:flex;gap:8px;align-items:center;justify-content:center;padding:0 12px}
+#nav button{height:44px;min-width:52px;padding:0 18px;border-radius:12px;background:#eceaff;color:#0b0838;font-weight:700;font-size:18px}#nav button[aria-pressed=true]{background:#0b0838;color:#fff}
+#nav i{font-style:normal}
+section{display:none;position:relative;height:100dvh;padding-top:60px;overflow:auto}section.on{display:block}
+h1,h2{font-weight:850;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+p{text-wrap:pretty}
+.kn{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 28px;border-radius:16px;background:#ffc400;color:#0b0838;font-weight:750;font-size:20px;text-decoration:none;flex:1 1 0;min-width:0;white-space:nowrap}
+.kn.b{background:#fff}.ryad{display:flex;gap:12px}
+.lic{font-size:18px;color:inherit;opacity:.8}
+.x{position:absolute;right:28px;top:84px;width:60px;height:60px;border-radius:16px;background:#ffc400;display:grid;place-items:center;z-index:3}.x svg{width:28px;stroke:#0b0838;stroke-width:3;stroke-linecap:round}
+/* 1 */
+#v1{overflow:hidden;background:#050a35}
+#v1 .bg{position:absolute;inset:60px 0 0;background:url(img/matilda1.webp) 50% 100%/cover;animation:pl 24s ease-in-out infinite alternate}@keyframes pl{to{transform:scale(1.06)}}
+#v1 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#050a35 12%,#050a35e6 38%,#050a3500 60%)}
+#v1 .t{position:absolute;left:64px;right:64px;bottom:36px;display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:end}
+#v1 h1{font-size:clamp(56px,7.6vw,118px)}#v1 p{font-size:22px}#v1 .ryad{margin-top:24px}#v1 .lic{display:inline-block;margin-top:16px}
+/* 2 */
+#v2{background:#0b0838 url(img/dom4.webp) 50%/cover}#v2:before{content:"";position:absolute;inset:60px 0 0;background:#0b0838b8}
+#v2 .o{position:relative;width:min(1240px,100% - 64px);min-height:min(700px,100dvh - 130px);margin:36px auto;background:#fbf3df;color:#1d1a4a;border-radius:10px;box-shadow:0 30px 90px #000a;transform:rotate(-.8deg);display:grid;grid-template-columns:1.45fr 1fr}
+#v2 .l{padding:44px 48px;font:600 34px/1.24 C}#v2 .l h1{font:700 68px/1 C;letter-spacing:0;margin-bottom:18px;color:#c2272d}#v2 .l p+p{margin-top:14px}#v2 .pod{color:#c2272d;font-size:38px;margin-top:16px}
+#v2 .r{padding:44px 44px 36px;border-left:2px solid #d9c9a0;display:flex;flex-direction:column}
+#v2 .m{align-self:flex-end;width:190px;background:#fff;padding:10px;outline:3px dotted #fbf3df;outline-offset:-2px;box-shadow:0 2px 10px #0003;transform:rotate(2.5deg)}#v2 .m img{display:block;width:100%;aspect-ratio:1/1.1;object-fit:cover}#v2 .m b{display:block;font-size:18px;text-align:center;margin-top:6px}
+#v2 .k{margin:auto 0;font:600 30px/1.75 C}#v2 .k span{display:block;border-bottom:2px solid #d9c9a0}
+#v2 .ryad{flex-direction:column}#v2 .kn{flex:none}
+#v2 .kn.b{background:#1d1a4a;color:#fff}
+/* 3 */
+#v3{background:#0b0838}#v3.on{display:flex;flex-direction:column}
+#v3 .top{padding:28px 120px 20px 64px}#v3 h1{font-size:56px}
+#v3 .lenta{flex:1;min-height:440px;display:grid;grid-auto-flow:column;grid-auto-columns:min(760px,82vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 64px 28px;scroll-padding:64px;scrollbar-width:none}
+#v3 article{scroll-snap-align:start;border-radius:28px;overflow:hidden;position:relative;display:flex;align-items:flex-end;background-size:cover;background-position:50% 30%}
+#v3 article:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07052bf2 12%,#07052bb0 42%,#07052b00 74%)}
+#v3 article div{position:relative;padding:36px 40px}#v3 h2{font-size:46px;margin-bottom:14px}#v3 article p{font-size:21px}
+#v3 .niz{padding:0 64px 32px;display:flex;gap:12px}
+/* 4 */
+#v4{background:#ffc400;color:#0b0838}#v4 .g{min-height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+#v4 figure{position:relative;min-height:420px;background-size:cover}#v4 .ma{background-image:url(img/mariya.webp);background-position:50% 20%}#v4 .ba{background-image:url(img/dom3.webp);background-position:62% 40%}
+#v4 .ob{position:absolute;left:36px;bottom:36px;max-width:min(430px,calc(100% - 72px));background:#fff;color:#0b0838;border:4px solid #0b0838;border-radius:34px 38px 30px 40px/38px 30px 40px 32px;padding:20px 26px;font-size:23px;font-weight:700;line-height:1.3;box-shadow:6px 7px 0 #0b0838}
+#v4 .ob:before{content:"";position:absolute;top:-31px;left:var(--l,60%);width:34px;height:34px;background:#fff;border:4px solid #0b0838;border-width:4px 0 0 4px;transform:rotate(45deg) skew(14deg,14deg)}
+#v4 .n{grid-column:1/-1;padding:36px 64px 40px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}#v4 h1{font-size:clamp(44px,5vw,76px)}#v4 .n p{font-size:21px;margin-bottom:20px}
+#v4 .kn{background:#0b0838;color:#fff}#v4 .kn.b{background:#fff;color:#0b0838}#v4 .x{background:#0b0838}#v4 .x svg{stroke:#fff}
+/* 5 */
+#v5{background:#120d49}#v5 .w{width:min(1320px,100% - 64px);margin:0 auto;padding:36px 0 56px}
+#v5 h1{font-size:clamp(44px,5.4vw,80px);max-width:1080px;padding-right:90px}#v5 .pod{font-size:22px;margin:14px 0 26px;max-width:820px}
+#v5 .s{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#v5 .c{position:relative;text-align:left;padding:0;background:#241c70;color:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 0 #ffc400;transition:transform .2s,box-shadow .2s}
+#v5 .c img{display:block;width:100%;aspect-ratio:1;object-fit:cover}#v5 .c span{display:block;padding:16px 18px 20px;font-size:18px;line-height:1.35}#v5 .c b{display:block;font-size:34px;font-weight:850;letter-spacing:-.03em;line-height:1;margin-bottom:10px;white-space:nowrap}
+#v5 .c[aria-pressed=true]{box-shadow:0 0 0 5px #ffc400;transform:translateY(-6px)}#v5 .c[aria-pressed=true] b{color:#ffc400}
+#v5 .pl{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin-top:24px;background:#fff;color:#0b0838;border-radius:22px;padding:18px 18px 18px 28px}#v5 .pl p{font-size:23px;font-weight:700;line-height:1.3}#v5 .pl .kn{min-width:330px}
+#v5 label{display:none;align-items:center;gap:10px;margin-top:10px;font-weight:700}#v5 label.on{display:flex}#v5 input{width:190px;height:56px;border:3px solid #0b0838;border-radius:14px;font:750 24px G;padding:0 16px;color:#0b0838;background:#fff}
+#v5 h2{font-size:52px;margin:60px 0 22px}#v5 .me{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}#v5 .me figure{background:#241c70;border-radius:22px;overflow:hidden}#v5 .me img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}#v5 .me figcaption{padding:16px 18px 20px;font-size:18px;line-height:1.35}#v5 .me b{display:block;font-size:24px;line-height:1.15;margin-bottom:6px}
+#v5 .niz{margin-top:44px;font-size:21px;display:flex;justify-content:space-between;gap:24px;align-items:center}
+:focus-visible{outline:4px solid #ffc400;outline-offset:3px}
+@media(max-width:820px){
+#nav{gap:6px;padding:0 8px}#nav button{padding:0;flex:1;min-width:0}#nav i{display:none}
+.x{right:14px;top:74px;width:54px;height:54px}
+.kn{font-size:18px;padding:0 4px;height:60px;letter-spacing:-.02em}
+#v1 .bg{background-position:14% 0;background-size:auto 66%;background-repeat:no-repeat}#v1 .bg:after{background:linear-gradient(0deg,#050a35 44%,#050a3500 66%)}
+#v1 .t{left:18px;right:18px;bottom:20px;grid-template-columns:1fr;gap:14px}#v1 h1{font-size:52px}#v1 p{font-size:18px}#v1 .ryad{margin-top:16px}#v1 .lic{margin-top:10px}
+#v2 .o{width:calc(100% - 24px);grid-template-columns:1fr;margin:84px auto 24px;transform:none}#v2 .x{top:68px}#v2 .l{padding:26px 22px 10px;font-size:26px}#v2 .l h1{font-size:50px}#v2 .r{border:0;padding:16px 22px 24px;gap:18px}#v2 .m{align-self:center}#v2 .k{display:none}
+#v3 .top{padding:22px 80px 16px 18px}#v3 h1{font-size:36px}#v3 .lenta{padding:0 18px 16px;scroll-padding:18px;gap:12px;grid-auto-columns:86vw}#v3 article div{padding:22px}#v3 h2{font-size:33px}#v3 article p{font-size:18px}#v3 .niz{padding:0 18px 20px}
+#v4 .g{grid-template-columns:1fr;grid-template-rows:none}#v4 figure{min-height:390px}#v4 .ob{left:16px;bottom:18px;max-width:calc(100% - 40px);font-size:19px;padding:14px 18px}#v4 .n{grid-template-columns:1fr;gap:16px;padding:26px 18px 30px}#v4 .n p{font-size:18px}#v4 h1{font-size:44px}
+#v5 .w{width:calc(100% - 36px);padding-top:24px}#v5 h1{font-size:40px;padding-right:62px}#v5 .pod{font-size:18px}
+#v5 .s{grid-template-columns:1fr 1fr;gap:12px}#v5 .c:nth-child(5){grid-column:1/-1;flex-direction:row;align-items:center}#v5 .c:nth-child(5) img{width:46%}#v5 .c span{padding:12px 14px 16px}#v5 .c b{font-size:29px}
+#v5 .pl{grid-template-columns:1fr;padding:14px;position:sticky;bottom:8px;box-shadow:0 12px 40px #0009;z-index:2;gap:14px}#v5 .pl p{font-size:19px}#v5 .pl .kn{min-width:0;flex:none;width:100%}
+#v5 h2{font-size:38px;margin-top:44px}#v5 .me{grid-template-columns:1fr}#v5 .niz{flex-direction:column;align-items:flex-start;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav id="nav" aria-label="Варианты"></nav>
+
+<section id="v1"><div class="bg"></div><div class="t"><h1>Никуда не&nbsp;спешим</h1><div><p>В&nbsp;этой игре нельзя проиграть. Нет очков, врагов и&nbsp;«у&nbsp;вас осталось три жизни». Жизней у&nbsp;кота и&nbsp;так девять.</p><p style="margin-top:12px">Есть ночной Питер, тёплый фонарь на&nbsp;ковре и&nbsp;Барсик, который всегда рад компании. Полетай, послушай город, загляни к&nbsp;кому-нибудь в&nbsp;окно. Там чай.</p><div class="ryad"><a class="kn" href="https://maria177777773.github.io/previews/mur-piter-14/">Летим</a><a class="kn b" href="#5">Угостить Барсика</a></div><a class="lic" href="https://maria-works.ru" target="_blank" rel="noopener">Придумала и&nbsp;сделала Мария В.</a></div></div></section>
+
+<section id="v2"><div class="o"><div class="l"><h1>Привет! Это Барсик.</h1><p>Пишу тебе с&nbsp;крыши. Внизу Питер, сверху звёзды, подо мной ковёр, во&nbsp;мне корюшка.</p><p>Меня придумала Маша. Она любит этот город, особенно ночью, когда мосты уже развели, а&nbsp;спать ещё жалко.</p><p>Цели у&nbsp;нас нет. Просто летаем. Иногда я&nbsp;умничаю про архитектуру, ты&nbsp;не&nbsp;обижайся: культурная столица, положено.</p><p>Если тебе сегодня грустно, садись рядом. Ковёр большой, я&nbsp;подвинусь.</p><p class="pod">Твой Барсик, лапа, хвост</p></div><div class="r"><div class="m"><img src="img/mariya.webp" alt="Мария В."><b>Мария В.</b></div><div class="k"><span>Кому: тебе</span><span>Куда: на ковёр, место у фонаря</span><span>Откуда: Питер, крыша, третья труба</span></div><div class="ryad"><a class="kn b" href="https://maria177777773.github.io/previews/mur-piter-14/">Лечу к тебе</a><a class="kn" href="#5">Угостить Барсика</a></div></div></div></section>
+
+<section id="v3"><div class="top"><h1>Кот, ковёр и&nbsp;ночной Питер</h1></div><div class="lenta" tabindex="0">
+<article style="background-image:url(img/matilda3.webp);background-position:0 50%"><div><h2>Цели нет</h2><p>Совсем. Никого не&nbsp;надо спасать, ничего не&nbsp;надо успеть. Просто летишь, и&nbsp;хорошо.</p></div></article>
+<article style="background-image:url(img/dom1.webp)"><div><h2>Город настоящий</h2><p>Соборы, мосты и&nbsp;улицы стоят на&nbsp;своих местах. Пролетишь пару раз и&nbsp;начнёшь узнавать дома в&nbsp;лицо.</p></div></article>
+<article style="background-image:url(img/lida2.webp)"><div><h2>В&nbsp;гостях наливают</h2><p>У&nbsp;Лиды Петровны молоко, у&nbsp;Матильды Эрмитаж, дома печка. Барсика везде ждут, и&nbsp;тебя с&nbsp;ним.</p></div></article>
+<article style="background-image:url(img/dom3.webp)"><div><h2>Немного умничаем</h2><p>Кто построил, кто жил и&nbsp;почему так красиво. Коротко, потому что рассказывает кот.</p></div></article>
+<article style="background-image:url(img/mariya.webp);background-position:50% 15%"><div><h2>Сделала Мария</h2><p>Из&nbsp;любви к&nbsp;Петербургу и&nbsp;рыжим котам. Остальные работы живут на&nbsp;maria-works.ru.</p></div></article>
+</div><div class="niz"><a class="kn" href="https://maria177777773.github.io/previews/mur-piter-14/">Летим</a><a class="kn b" href="#5">Угостить Барсика</a></div></section>
+
+<section id="v4"><div class="g"><figure class="ma"><div class="ob" style="--l:52%">Я&nbsp;просто хотела место, где ночь, Питер и&nbsp;никуда не&nbsp;надо.</div></figure><figure class="ba"><div class="ob" style="--l:62%">А&nbsp;я&nbsp;просто рыжий. И&nbsp;мне дали ковёр.</div></figure><div class="n"><h1>Так всё и&nbsp;началось</h1><div><p>Теперь они летают вдвоём: Мария придумывает, Барсик рулит и&nbsp;комментирует. Цели нет, очков нет, есть город, который ночью красивее всего. Третьим будешь?</p><div class="ryad"><a class="kn" href="https://maria177777773.github.io/previews/mur-piter-14/">Буду</a><a class="kn b" href="#5">Угостить Барсика</a></div></div></div></div></section>
+
+<section id="v5"><div class="w"><h1>Барсик летает бесплатно. Но&nbsp;ест&nbsp;за&nbsp;двоих</h1><p class="pod">Игра открыта для всех. Если тебе здесь стало теплее, можешь угостить пилота. Всё пойдёт на&nbsp;новые маршруты. Ну&nbsp;и&nbsp;на&nbsp;корюшку.</p>
+<div class="s">
+<button class="c" data-s="49" data-r="Одна корюшка. Маленькая, но&nbsp;от&nbsp;души. Мур!"><img src="img/d49.webp" alt=""><span><b>49 ₽</b>Корюшка. Съем не&nbsp;сразу. Вру, сразу</span></button>
+<button class="c" data-s="99" data-r="Пышка моя, какао моё. Сахарная пудра на&nbsp;усах общая."><img src="img/d99.webp" alt=""><span><b>99 ₽</b>Пышка и&nbsp;какао после ночной смены</span></button>
+<button class="c" data-s="299" data-r="Меняемся: тебе стикерпак со&nbsp;мной, мне слава."><img src="img/stikery.webp" alt=""><span><b>299 ₽</b>Тебе стикерпак, мне мировая слава</span></button>
+<button class="c" data-s="1000" data-r="Косарь?! Матильда, собирайся, мы&nbsp;идём в&nbsp;Мариинку!"><img src="img/d1000.webp" alt=""><span><b>Косарь</b>Всё, я&nbsp;богатый кот. Зовите меня Барсик Иваныч</span></button>
+<button class="c" data-s="" data-r="Сколько не&nbsp;жалко. Я&nbsp;не&nbsp;подглядываю. Почти."><img src="img/dsvoya.webp" alt=""><span><b>Своя сумма</b>Я&nbsp;не&nbsp;смотрю сколько. Ладно, одним глазом</span></button>
+</div>
+<div class="pl"><div><p id="rep" aria-live="polite"></p><label id="sv">Сумма, ₽ <input id="su" type="text" inputmode="numeric" value="500" maxlength="6"></label></div><button class="kn" id="pay"></button></div>
+<h2>Барсик с&nbsp;доставкой на&nbsp;диван</h2><div class="me">
+<figure><img src="img/kruzhka.webp" alt=""><figcaption><b>Кружка</b>Смотрит на&nbsp;тебя, пока ты&nbsp;просыпаешься</figcaption></figure>
+<figure><img src="img/futbolka.webp" alt=""><figcaption><b>Футболка</b>Чёрная. Шерсть будет видно, зато честно</figcaption></figure>
+<figure><img src="img/sharf.webp" alt=""><figcaption><b>Шарф пилота</b>Развевается, если бежать за&nbsp;автобусом</figcaption></figure>
+<figure><img src="img/otkrytki.webp" alt=""><figcaption><b>Открытки</b>Отправь маме. Она обрадуется</figcaption></figure></div>
+<div class="niz"><span>Денег нет? Просто полетай ещё. Барсику главное компания.</span><a class="lic" href="https://maria-works.ru" target="_blank" rel="noopener">Сделала Мария В.</a></div></div></section>
+<script>
+const im=['Кино','Письмо','Карточки','Вдвоём','Поддержать'],n=document.getElementById('nav'),S=[...document.querySelectorAll('section')];
+S.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=(i+1)+'<i>. '+im[i]+'</i>';b.setAttribute('aria-label',(i+1)+'. '+im[i]);b.onclick=()=>{location.hash=i+1};n.append(b);
+ const x=document.createElement('button');x.className='x';x.setAttribute('aria-label','Закрыть');x.innerHTML='<svg viewBox="0 0 26 26"><path d="M6 6l14 14M20 6L6 20"/></svg>';x.onclick=()=>{location.href='https://maria177777773.github.io/previews/mur-piter-14/'};s.append(x)});
+const go=()=>{const k=Math.min(5,Math.max(1,+location.hash.slice(1)||1));S.forEach((s,i)=>{s.classList.toggle('on',i===k-1);n.children[i].setAttribute('aria-pressed',i===k-1)});S[k-1].scrollTop=0};addEventListener('hashchange',go);go();
+const C=[...document.querySelectorAll('.c')],pay=document.getElementById('pay'),su=document.getElementById('su'),rep=document.getElementById('rep'),sv=document.getElementById('sv');let v;
+const f=x=>Number(x).toLocaleString('ru-RU')+' ₽';
+const cena=()=>{const x=v.dataset.s||su.value;pay.textContent=+x?'Угостить на '+f(x):'Угостить';pay.disabled=!+x};
+const vy=c=>{v=c;C.forEach(e=>e.setAttribute('aria-pressed',e===c));rep.innerHTML=c.dataset.r;sv.classList.toggle('on',!c.dataset.s);cena()};
+C.forEach(c=>c.onclick=()=>vy(c));su.oninput=()=>{su.value=su.value.replace(/\D/g,'');cena()};vy(C[2]);
+pay.onclick=()=>{rep.textContent='Мур-мур-мур! Ты теперь в моём списке любимых людей.'};
+</script></body></html>
