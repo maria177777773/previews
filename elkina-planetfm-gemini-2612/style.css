@@ -391,3 +391,5 @@ nav{display:flex;gap:36px}nav button{pointer-events:auto;display:flex;align-item
 @media(min-width:760px){.adr{padding-left:3cqw}.o3 .fony .ya{width:min(42%,720px);z-index:1;object-position:50% 30%;-webkit-mask:linear-gradient(90deg,#0000,#000 32%),linear-gradient(to top,#0000 22%,#000 48%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 32%),linear-gradient(to top,#0000 22%,#000 48%);mask-composite:intersect}.o3 .fr{max-width:12.5em}}
 @media(max-width:759px){.lin{width:41cqw}.shtemp{right:18cqw}.o2{gap:20px;padding:76px 20px 24px}.o2 figure img{height:27svh}.ne h2{font-size:15vw;margin-bottom:12px}.ne .za{font-size:25px;margin-bottom:8px}.ne p{font-size:18px;line-height:1.36;margin-bottom:10px}}
 .shk,.fr,.o3 .oLn{z-index:2}
+
+@media(min-width:1101px){#gr::before{width:min(1320px,100vw);background:radial-gradient(1320px 100% at 0 100%,#05060ff0 0 38%,#05060fa6 62%,#05060f00 100%)}}
