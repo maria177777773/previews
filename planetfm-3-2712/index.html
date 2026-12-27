@@ -522,7 +522,7 @@ html #dialog{margin-top:clamp(4px,2.6vw,38px)}
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const x=document.getElementById(a.getAttribute('href').slice(1));e.preventDefault();x?.scrollIntoView({behavior:'smooth'})});
 (()=>{if(!/^#(globus|goroda)$/.test(location.hash))return;history.scrollRestoration='manual';let moved=false,n=0;for(const e of ['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=true,{once:true,passive:true});
-const to=()=>(location.hash==='#goroda'&&document.querySelector('[data-tour]')||document.getElementById('globus')).scrollIntoView({behavior:'instant'});to();const k=setInterval(()=>{if(moved||n++>20)clearInterval(k);else to()},250)})();
+const to=()=>(location.hash==='#goroda'&&document.querySelector('[data-tour]')||document.getElementById('globus')).scrollIntoView({behavior:'instant'});to();const k=setInterval(()=>{if(document.readyState==='complete')n++;if(moved||n>20)clearInterval(k);else to()},250)})();
 </script>
 </body>
 </html>
