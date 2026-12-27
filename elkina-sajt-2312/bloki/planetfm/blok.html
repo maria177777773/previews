@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" data-v="1" data-phase="0">
+<html lang="ru" data-v="1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,48 +7,36 @@
 <meta name="referrer" content="no-referrer">
 <title>Planet FM</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="shrift/geologica.css">
-<link rel="stylesheet" href="radio.css">
-<style>html,body{overflow:hidden}html{background:none}@media(max-width:900px){html[data-v] h1{font-size:min(14.4vw,13svh)!important}html[data-v="3"] h1{font-size:min(13.4vw,9svh)!important}}@media(min-width:901px){html[data-v="6"] main{padding-top:72px}html[data-v="6"] .earth{--cy:56%;--size:min(54vw,78svh)}}@media(max-width:900px){html[data-v="6"] h1{font-size:min(13vw,13svh)!important}}</style>
-<script>
-const root=document.documentElement;
-function variant(){const n=new URLSearchParams(location.search).get('v');return /^[1236]$/.test(n)?+n:1}
-root.dataset.v=variant()
-</script>
+<link rel="stylesheet" href="shrift/geologica.css?v=dd0504">
+<link rel="stylesheet" href="radio.css?v=3a9d34">
 </head>
 <body>
 <main aria-labelledby="title">
-  <div class="sky" aria-hidden="true"></div>
-  <div class="earth" aria-hidden="true"><img alt="" width="1320" height="1320"><canvas></canvas></div>
-  <div class="shade"></div>
-  <div class="signals">
-    <svg class="arcs" aria-hidden="true"><path/><path/></svg>
-    <button class="pin" type="button"><i></i><span></span></button>
-    <button class="pin" type="button"><i></i><span></span></button>
-    <button class="pin" type="button"><i></i><span></span></button>
-  </div>
+  <div class="earth" aria-hidden="true"><img alt="" width="1320" height="1320" src="img/globe-1.webp?v=ee091b"><canvas></canvas><canvas class="atlas"></canvas></div>
   <div class="copy">
     <h1 id="title"><span>Planet</span> <b>FM</b></h1>
-    <h2>Все радиостанции Земли в одном приложении</h2>
-    <p class="story">Начни утро под уличные <mark>ритмы Нью-Йорка</mark>, днём погрузись в романтичные <mark>мелодии Парижа</mark>, а вечером перенесись на далёкий <mark>остров Бора-Бора</mark>.</p>
-    <p class="invitation">Послушай, чем прямо сейчас дышит планета!</p>
+    <p class="short">Я собрала радиостанции со&nbsp;всего мира на&nbsp;одном глобусе.</p>
     <div class="player">
-      <div class="tuner" role="group" aria-label="Радиостанции"></div>
+      <div class="countries" role="group" aria-label="Страны">
+        <button aria-label="Предыдущая страна"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="choices"></div>
+        <button aria-label="Следующая страна"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
       <div class="station">
-        <button class="previous" aria-label="Предыдущая станция"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
         <div class="wave" aria-hidden="true"></div>
-        <div class="info" aria-live="polite"><div class="meta"><i></i><span class="status">Сейчас в эфире</span></div><div class="now"><strong></strong><span class="city"></span></div></div>
-        <button class="next" aria-label="Следующая станция"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="info" aria-live="polite"><div class="meta"><i></i><span class="status"></span></div><div class="now"><strong></strong><span class="city"></span></div></div>
       </div>
       <div class="actions">
         <button class="play" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="start" d="M5 4a1.6 1.6 0 0 1 2.4-1.4l14 8a1.6 1.6 0 0 1 0 2.8l-14 8A1.6 1.6 0 0 1 5 20Z"/><path class="stop" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg><span>Слушать</span></button>
-        <a href="https://planet-fm.online/" rel="noopener noreferrer" target="_blank">Путешествовать<svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a href="https://planet-fm.online/" rel="noopener noreferrer" target="_blank">Открыть<svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
       </div>
     </div>
   </div>
   <audio preload="none"></audio>
 </main>
-<script src="stations.js"></script>
-<script src="earth.js"></script>
-<script src="radio.js"></script>
+<script src="world.js?v=ef6642"></script>
+<script src="atlas.js?v=402895"></script>
+<script src="tour.js?v=4e7b65"></script>
+<script src="earth.js?v=5739ee"></script>
+<script src="radio.js?v=6e05cf"></script>
 </body></html>
