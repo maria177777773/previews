@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#100d35">
+<title>Мур. Питер</title>
+<link rel="stylesheet" href="mur.css">
+<script src="vybor.js" defer></script>
+</head>
+<body>
+<main>
+  <div id="night" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio: 4/5)" srcset="kadry/ma.webp"><img fetchpriority="high" src="kadry/a.webp" alt=""></picture>
+    <picture hidden><source media="(max-aspect-ratio: 4/5)" srcset="kadry/mb.webp"><img src="kadry/b.webp" alt=""></picture>
+    <picture hidden><source media="(max-aspect-ratio: 4/5)" srcset="kadry/mc.webp"><img src="kadry/c.webp" alt=""></picture>
+  </div>
+  <header>
+    <span class="brand">Мур. Питер</span>
+    <nav class="glass" aria-label="Разделы">
+      <a href="#oblako-1"><svg viewBox="0 0 24 24"><path d="M20.8 10.3c0 4.5-3.8 7.6-9.1 7.6l-5.9 3 .8-4.4a7.3 7.3 0 0 1-3.9-6.2C2.7.5 20.8.5 20.8 10.3Z"/></svg>Облачко</a>
+      <a href="#zvuk-1"><svg viewBox="0 0 24 24"><path d="M3 10v4m4.5-8v12M12 2v20m4.5-15v10M21 10v4"/></svg>Звуки</a>
+      <a href="#zastavka-1"><svg viewBox="0 0 24 24"><path d="M11 3c0 6-3 9-9 9 6 0 9 3 9 9 0-6 3-9 9-9-6 0-9-3-9-9Zm8-1v5m-2.5-2.5h5"/></svg>Заставка</a>
+    </nav>
+  </header>
+  <section id="speech" hidden aria-label="Реплика Барсика">
+    <div id="bubble"><svg aria-hidden="true" viewBox="0 0 400 180" preserveAspectRatio="none"></svg>
+      <p aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="player" class="glass" hidden aria-label="Звук">
+    <div class="sound"><h1></h1><div id="wave" aria-hidden="true"></div></div>
+    <button id="play" class="yellow"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z" stroke="none"/></svg>Послушать</button>
+    <p id="warning" role="alert" hidden>Звук не загрузился</p>
+  </section>
+  <section id="intro" hidden aria-label="Заставка">
+    <div id="sign">
+      <h1>Мур. Питер</h1>
+      <p></p>
+    </div>
+    <button id="fit" class="yellow"><svg viewBox="0 0 26 26"><path d="M10 7a3 3 0 1 1 5.2 2L13 11 2.5 18a1.6 1.6 0 0 0 1 3h19a1.6 1.6 0 0 0 1-3L13 11"/></svg><span></span></button>
+    <div id="fitting" class="glass" hidden>
+      <h1></h1>
+      <div class="pair"><button>Шарф</button><button>Тельняшка</button></div>
+      <button id="return">К заставке</button>
+    </div>
+  </section>
+  <footer>
+    <div id="modes" class="glass pair" role="group" aria-label="Длина реплики" hidden><button>Короткая</button><button>Длинная</button></div>
+    <div id="types" class="glass pair" role="group" aria-label="Тип звука" hidden><a href="#zvuk-1">Ковёр</a><a href="#zvuk-8">Одежда</a></div>
+    <nav id="numbers" class="glass" aria-label="Варианты"></nav>
+  </footer>
+</main>
+</body>
+</html>
