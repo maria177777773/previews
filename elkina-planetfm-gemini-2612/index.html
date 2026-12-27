@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0c18">
-<title>Planet FM: радио со всего мира. Проект Марии Варламовой</title>
-<meta name="description" content="Planet FM — все радиостанции Земли в одном приложении. Крути глобус и отправляйся в музыкальное путешествие. Послушай, как звучат все уголки планеты.">
+<title>Планета FM: радио со всего мира. Проект Марии Варламовой</title>
+<meta name="description" content="Планета FM — все радиостанции Земли в одном приложении. Крути глобус и отправляйся в музыкальное путешествие. Послушай, как звучат все уголки планеты.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://planet-fm.online/">
-<meta property="og:title" content="Planet FM: радио со всего мира"><meta property="og:description" content="Planet FM — все радиостанции Земли в одном приложении. Крути глобус и отправляйся в музыкальное путешествие. Послушай, как звучат все уголки планеты.">
+<meta property="og:title" content="Планета FM: радио со всего мира"><meta property="og:description" content="Планета FM — все радиостанции Земли в одном приложении. Крути глобус и отправляйся в музыкальное путешествие. Послушай, как звучат все уголки планеты.">
 <meta property="og:image" content="https://planet-fm.online/foto/oblozhka-planet-fm.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0c18'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%235a6bff'/%3E%3Ccircle cx='19' cy='13' r='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="karty/den-2048.webp" as="fetch" crossorigin>
 <link rel="preload" href="karty/obl-2048.webp" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?1798327586">
+<link rel="stylesheet" href="style.css?1798359655">
 </head>
-<body class="vhod" data-v="1798327586">
+<body class="vhod" data-v="1798359655">
 <div class="fon" aria-hidden="true"></div>
 <div id="scena" tabindex="0" role="application" aria-label="Планета с радиостанциями. Стрелки крутят её, клавиши плюс и минус приближают, Enter включает ближайшую станцию, пробел ставит паузу.">
   <canvas id="zemlya" aria-hidden="true"></canvas>
@@ -30,24 +30,24 @@
 
 <h1 id="zast"><span><b>Мы</b> <b>собрали</b></span> <span><b>все</b> <b>радиостанции</b></span> <span><b>мира</b></span></h1>
 
-<div id="vidG" role="group" aria-label="Цвет планеты"><span>Цвет планеты</span><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button></div>
 
 <header>
-  <p class="logo">Planet <span>FM</span></p>
+  <p class="logo">Планета <span>FM</span></p>
   <nav aria-label="Главное">
     <button type="button" id="bIzb" aria-label="Избранное"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button>
     <button type="button" id="bPoisk" aria-label="Найти"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/></svg><span>Найти</span></button>
-    <button type="button" id="bO"><span>О проекте</span></button>
+    <button type="button" id="dal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h6.500"/></svg><span>Маршруты</span></button>
   </nav>
 </header>
+<button type="button" id="modX" hidden><span>Выйти<em> из маршрута</em></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 <main id="gr" data-st="zhdu">
   <div class="txt">
     <div id="priv" class="netu"><h2 id="privT"></h2><p id="privP"></p><p id="privN"></p></div>
     <div id="efir"><div id="kto"><img id="fl" alt="" width="72" height="54"><h2 id="str" aria-live="polite"></h2></div>
-    <div id="stanR"><p id="stan" aria-live="polite"></p><button type="button" class="srd" id="srdS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div><p id="gde"></p><p id="pesn" class="pes" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span></span></p></div>
+    <p id="gde"></p><div id="stanR"><p id="stan" aria-live="polite"></p><button type="button" class="srd" id="srdS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.600 3.500 9.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.700c0 6.200-8.500 11.100-8.500 11.100z"/></svg></button></div><p id="pesn" class="pes" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span></span></p></div>
+  <div class="upr"><button type="button" id="play" class="kn"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Слушать</span></button><button type="button" id="bPan" class="kn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c5 2.500 13 2.500 18 0v12c-5-2.500-13-2.500-18 0zM3 15l5-4 4 3.500 3-2.500 6 4"/></svg><span>Панорама</span></button></div>
   </div>
-  <div class="upr"><button type="button" id="play" class="kn"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg><span>Слушать</span></button>
-  <button type="button" id="dal" class="kn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18.500" r="2.500"/><circle cx="18" cy="5.500" r="2.500"/><path d="M8.500 18.500H15a3.500 3.500 0 0 0 0-7H9a3 3 0 0 1 0-6h6.500"/></svg><span>Маршруты</span></button></div>
+  <button type="button" id="bO"><span>О проекте</span></button>
 </main>
 
 <div id="gorod" role="dialog" aria-modal="true" aria-labelledby="gorN" tabindex="-1" hidden>
@@ -66,7 +66,7 @@
 
 <div id="ost" role="dialog" aria-labelledby="oN" tabindex="-1" hidden>
   <img id="oF" alt="" draggable="false">
-  <button type="button" class="zak" id="oX" aria-label="Вернуться к планете"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <button type="button" id="oX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg><span>К планете</span></button>
   <div class="oS"><p id="oD"></p><h2 id="oN"></h2><p id="oT2"></p><div id="oR"><button type="button" id="oB"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/></svg></button><p aria-live="polite"><b id="oRn"></b><span id="oRg"></span></p></div><p id="oPe" class="pes" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span></span></p>
     <div id="oExit" hidden><button type="button" class="kn" id="oPlanet">К планете</button><button type="button" class="kn" id="oRoutes">Другие маршруты</button></div>
   </div>
@@ -81,19 +81,11 @@
 
 <section id="marP" aria-label="Маршрут" hidden>
   <button type="button" id="mNaz" class="kn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500 4.500 12l6.500 6.500"/></svg><span><i>Назад</i><b></b></span></button>
-  <div class="mS"><div class="mV"><button type="button" id="mT"><i id="mN"></i><b id="mG" aria-live="polite"></b></button><button type="button" id="modX" aria-label="Выйти из маршрута"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="mD" role="group" aria-label="Города маршрута"></div></div>
+  <div class="mS"><div class="mV"><button type="button" id="mT"><i id="mN"></i><b id="mG" aria-live="polite"></b></button></div><div id="mD" role="group" aria-label="Города маршрута"></div></div>
   <button type="button" id="mVp" class="kn"><span><i>Дальше</i><b></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500l6.500 6.500-6.500 6.500"/></svg></button>
 </section>
 
 <div id="soob" role="status" aria-live="polite" hidden><p id="soobT"></p><button type="button" id="soobB" hidden></button><button type="button" id="soobB2" hidden></button></div>
-
-<aside id="gorKarta" role="dialog" aria-labelledby="gkN" aria-modal="false" hidden>
-  <button type="button" class="zak" id="gkX" aria-label="Закрыть карточку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-  <div class="gkV"><img id="gkF" alt="" width="40" height="30"><div><h3 id="gkN"></h3><p id="gkVr"></p></div></div>
-  <p id="gkSt"></p>
-  <p id="gkFmt"></p>
-  <div class="gkK"><button type="button" class="kn" id="gkSl">Слушать</button><button type="button" class="kn" id="gkPa">Панорама</button></div>
-</aside>
 
 <div id="poisk" class="okno" role="dialog" aria-modal="true" aria-label="Поиск станции" hidden><div class="list">
   <div class="verh"><input id="pole" type="search" aria-label="Страна, город, язык или станция" placeholder="Страна, город, язык" autocomplete="off" spellcheck="false"><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -117,16 +109,34 @@
   </div></div>
 </div>
 
-<div id="o" class="okno" role="dialog" aria-modal="true" aria-labelledby="oT" hidden><div class="list oList">
-  <img src="foto/maria.webp" alt="Мария Варламова" width="720" height="1280" loading="lazy">
-  <div class="tekst"><button type="button" class="zak" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-  <h2 id="oT">Привет! Меня зовут Мария, я&nbsp;автор Planet&nbsp;FM.</h2>
-  <p>Сейчас, когда путешествия затруднены, мне захотелось возродить дух открытий&nbsp;— так появился проект Planet&nbsp;FM. Если нельзя просто взять и&nbsp;отправиться в&nbsp;любую точку мира, всё равно можно почувствовать её настроение: услышать местную музыку, незнакомый диалект, звуки улиц и&nbsp;шум моря. Ведь именно это мы и&nbsp;ценим в&nbsp;поездках&nbsp;— атмосферу и&nbsp;дух приключений!</p>
-  <blockquote>Марк Твен говорил: «Только о&nbsp;двух вещах мы будем жалеть на&nbsp;смертном одре&nbsp;— что мало любили и&nbsp;мало путешествовали».</blockquote>
-  <p class="avt">Мария Варламова<a href="https://maria-works.ru/" target="_blank" rel="noopener">Мой сайт: maria-works.ru</a></p>
-  </div>
-</div></div>
+<div id="o" class="okno" role="dialog" aria-modal="true" aria-label="О проекте «Планета FM»" tabindex="-1" hidden>
+  <button type="button" class="zak" id="oZ" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div id="oV" role="group" aria-label="Варианты"><span>Вариант</span><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
+
+  <article class="o1" data-o="1" hidden><button type="button" class="otk" aria-label="Перевернуть открытку"><span class="lico"><img src="pano/lisbon-n2.webp" alt="Жёлтый трамвай на улице Лиссабона"><b>Привет<br>с другой стороны<br>планеты!</b></span><span class="obor">
+    <span class="pis"><i>Привет! Это Мария.</i><span>Я придумала «Планету&nbsp;FM», когда уехать далеко стало сложно, а&nbsp;слышать мир хотелось по-прежнему.</span><span>Здесь в&nbsp;прямом эфире местные станции: чужая речь, утренние новости, песни, которых у&nbsp;нас не&nbsp;ставят.</span><span>Шлю тебе голоса городов, где мы ещё побываем.</span></span>
+    <span class="adr"><span class="marka"><img src="foto/maria.webp" alt="Мария Варламова"></span><svg class="shtemp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="kr" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="54"/><text><textPath href="#kr" textLength="425">ПЛАНЕТА FM · АВИАПОЧТА · </textPath></text><path d="M62 88h76M62 100h76M62 112h76"/></svg><span class="lin"><u>Тебе</u><u>Планета Земля</u><u>В любой город</u></span></span></span></button>
+    <a class="oLn" href="https://maria-works.ru/" target="_blank" rel="noopener">Мария Варламова, maria-works.ru</a></article>
+
+  <article class="o2" data-o="2" hidden><img class="fo" src="mar/noch-efir-0.webp" alt="">
+    <div class="ne"><h2><span>Планета</span> <em>FM</em></h2><p class="za">Где-то уже утро</p>
+    <p>Мокрый асфальт, вывески, последнее такси. Ведущий говорит вполголоса на&nbsp;языке, которого не&nbsp;понимаешь. А&nbsp;песня всё равно твоя.</p>
+    <p>Я&nbsp;Мария. Когда уехать стало трудно, я&nbsp;собрала здесь живой эфир городов, где прямо сейчас ночь, утро или&nbsp;полдень.</p>
+    <a class="oLn" href="https://maria-works.ru/" target="_blank" rel="noopener">maria-works.ru</a></div>
+    <figure><img src="foto/maria.webp" alt="Мария Варламова"></figure></article>
+
+  <article class="o3" data-o="3" hidden><div class="fony"><img src="foto/maria.webp" alt="Мария Варламова" class="ya"><img src="mar/utro-0.webp" alt=""><img src="mar/tanec-3.webp" alt=""><img src="mar/legendy-1.webp" alt=""><img src="mar/utro-3.webp" alt=""></div>
+    <p class="fr" aria-live="polite"></p>
+    <div class="shk"><b class="ch"></b><div class="lenta3" aria-hidden="true"></div><i></i><input type="range" min="880" max="1080" step="1" value="900" aria-label="Настройка волны"></div>
+    <a class="oLn" href="https://maria-works.ru/" target="_blank" rel="noopener">Мария Варламова, maria-works.ru</a></article>
+
+  <article class="o4" data-o="4" hidden><div class="okna"><span><img src="mar/utro-0.webp" alt="Горы над облаками на рассвете"></span><span><img src="foto/maria.webp" alt="Мария Варламова"></span><span><img src="mar/utro-1.webp" alt="Фудзи на рассвете"></span></div>
+    <div class="sl"><h2>Сверху не&nbsp;слышно, о&nbsp;чём говорит земля</h2><div><p>С&nbsp;высоты видны реки, дороги и&nbsp;огни. Голоса остаются внизу.</p>
+    <p>Я&nbsp;Мария, и&nbsp;я&nbsp;сделала «Планету&nbsp;FM», чтобы их&nbsp;услышать: местное радио в&nbsp;прямом эфире, чужую речь, музыку за&nbsp;завтраком в&nbsp;другом часовом поясе.</p>
+    <p>Уехать сейчас бывает сложно. Но&nbsp;у&nbsp;каждого города есть голос, и&nbsp;отсюда он слышен.</p>
+    <a class="oLn" href="https://maria-works.ru/" target="_blank" rel="noopener">Мария Варламова, maria-works.ru</a></div></div></article>
+</div>
 <noscript><p style="position:fixed;inset:auto 0 0;padding:24px;background:#0a0c18;color:#fff;z-index:99">Чтобы крутить планету и слушать радио, включите JavaScript.</p></noscript>
-<script src="app.js?1798327586" defer></script>
+<script src="app.js?1798359655" defer></script>
 </body>
 </html>
