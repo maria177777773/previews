@@ -1,5 +1,5 @@
 {
- "obnovleno": "2026-12-27T21:20:07Z",
+ "obnovleno": "2026-12-28T09:20:15Z",
  "sezon": {
   "id": "2026-S1",
   "nazvanie": "Сезон 1: ноябрь 2026 - май 2027",
@@ -251,8 +251,54 @@
   "2026-W51-OB": [],
   "2026-W52-NY": [],
   "2026-W52-OB": [],
-  "2026-W53-NY": [],
-  "2026-W53-OB": []
+  "2026-W53-NY": [
+   {
+    "imya": "Claude",
+    "top": [
+     "NY1",
+     "NY5"
+    ],
+    "hudshie": [
+     "NY3",
+     "NY4"
+    ],
+    "lider": "NY1",
+    "cvet": "g",
+    "rezhim": "ruchnoj",
+    "vremya": "2026-12-21T09:20:19Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   }
+  ],
+  "2026-W53-OB": [
+   {
+    "imya": "Claude",
+    "top": [
+     "R21",
+     "R2",
+     "R20",
+     "R3",
+     "R17"
+    ],
+    "hudshie": [
+     "R35",
+     "R33",
+     "R2b",
+     "R29",
+     "R31"
+    ],
+    "lider": "R21",
+    "cvet": null,
+    "rezhim": "ruchnoj",
+    "vremya": "2026-12-21T09:20:36Z",
+    "posle_starta": false,
+    "ochki": null,
+    "razbor": null
+   }
+  ],
+  "2027-W01-NY": [],
+  "2027-W01-OB": []
  },
  "nedeli": [
   {
@@ -367,10 +413,30 @@
    "id": "2026-W52",
    "mon": "2026-12-21",
    "sun": "2026-12-27",
-   "status": "idet",
+   "status": "bez_dannyh",
    "turi": [
     "2026-W52-NY",
     "2026-W52-OB"
+   ],
+   "tablica": [],
+   "pobediteli": [],
+   "podium": [
+    [],
+    [],
+    []
+   ],
+   "bez_pobeditelya": true,
+   "uslovnyj": false,
+   "promezhutochnyj": false
+  },
+  {
+   "id": "2026-W53",
+   "mon": "2026-12-28",
+   "sun": "2027-01-03",
+   "status": "idet",
+   "turi": [
+    "2026-W53-NY",
+    "2026-W53-OB"
    ],
    "tablica": [],
    "pobediteli": [],
@@ -384,13 +450,13 @@
    "promezhutochnyj": false
   },
   {
-   "id": "2026-W53",
-   "mon": "2026-12-28",
-   "sun": "2027-01-03",
+   "id": "2027-W01",
+   "mon": "2027-01-04",
+   "sun": "2027-01-10",
    "status": "idet",
    "turi": [
-    "2026-W53-NY",
-    "2026-W53-OB"
+    "2027-W01-NY",
+    "2027-W01-OB"
    ],
    "tablica": [],
    "pobediteli": [],
@@ -641,6 +707,22 @@
     "ochki": null,
     "mesto_v_nedele": null,
     "razbor": null
+   },
+   {
+    "partiya": "2026-W53-NY",
+    "nedelya": "2026-W53",
+    "liga": "ny",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
+   },
+   {
+    "partiya": "2026-W53-OB",
+    "nedelya": "2026-W53",
+    "liga": "ob",
+    "ochki": null,
+    "mesto_v_nedele": null,
+    "razbor": null
    }
   ]
  },
@@ -696,7 +778,7 @@
  },
  "zayavki": [],
  "chislo_stavok": {
-  "2026-W53-NY": 0,
-  "2026-W53-OB": 0
+  "2027-W01-NY": 0,
+  "2027-W01-OB": 0
  }
 }
