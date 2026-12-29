@@ -302,3 +302,6 @@ html body .ccv1:not(#ccv1-n1):not(#ccv1-n2):not(#ccv1-n3) .send{padding:0 16px!i
 /* 29.12: карточки программ квадратом, мозаика фото в одной пропорции */
 @media(min-width:1101px){#rv#rv#rv .rv-cards:not(.is-3) .rv-card{height:auto;aspect-ratio:1/1}}
 #rv#rv#rv .rv-wp img,#rv#rv#rv .rv-wp img:first-child{aspect-ratio:3/2}
+/* 29.12: лента логотипов во всю ширину, переключатель короче */
+#rv#rv#rv .logo-track{animation-duration:40s}
+@media(min-width:761px){.rv-sw{bottom:10px}.rv-sw a:not(.on):not(:last-child) span{display:none}}
