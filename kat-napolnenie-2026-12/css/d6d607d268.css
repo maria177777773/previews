@@ -1,0 +1,10 @@
+/* n28 28.11.2026: вид страниц. Откат: убрать подключение n28-vid.css из snippet.html и 6 страниц. */
+/* Кружки с цифрами шагов: белая жирная цифра на тёмно-зелёном, контраст 5.45 (было 2.57) */
+.t550__circle{background:#067a3b!important}
+.t550__digit,.t550__digit::before{color:#fff!important;font-weight:700!important}
+.t502__circle{background-color:#067a3b!important;color:#fff!important}
+.t502__circle::before{color:#fff!important;font-weight:700!important}
+.t510__circle{border-color:#067a3b!important;color:#067a3b!important;font-weight:700!important}
+.t510__circle::before{color:#067a3b!important;font-weight:700!important}
+.n28-num .tn-atom{background-color:#067a3b!important}
+.n28-num .tn-atom__button-text{color:#fff!important;font-weight:700!important}
