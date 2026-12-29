@@ -15,10 +15,8 @@ const rs=$('[data-role]:not(body)');if(rs){rs.value=B.dataset.role;rs.onchange=(
 const pa=$('#proto');
 if(pa){const k=x=>`${x[0]}|${x[1]}`,i=PATH.findIndex(x=>k(x)==PG+'|'+S);const n=$('[data-path]');if(i>=0&&i<PATH.length-1){n.href=PATH[i+1][0]+'.html'+(PATH[i+1][1]?'?s='+PATH[i+1][1]:'');n.textContent='Дальше по пути заявки'}else n.textContent='Следующий экран';
  $$('.ps a').forEach(x=>{if(x.dataset.s==S)x.setAttribute('aria-current','true')});
- const small=innerWidth<1100||!B.classList.contains('work'),bt=$('[data-pt]');const fold=f=>{pa.classList.toggle('min',f);bt.textContent=f?'Открыть':'Свернуть';bt.setAttribute('aria-expanded',!f);dispatchEvent(new Event('resize'))};
- fold(small);
- const work=B.classList.contains('work');DragPanel.make(pa,{key:'crm-'+(small?'m':'d')+(work?'w':'c'),handle:'.drag-handle',side:work&&!small?'left':'right',top:innerHeight-pa.offsetHeight-(small?(work?76:12):12)});
- bt.onclick=()=>fold(!pa.classList.contains('min'))}
+ const bt=$('[data-pt]'),fold=f=>{pa.classList.toggle('min',f);bt.setAttribute('aria-expanded',!f);bt.textContent=f?'Экраны и состояния':'Свернуть'};fold(true);bt.onclick=()=>fold(!pa.classList.contains('min'))}
+$$('[data-zh]').forEach(f=>f.addEventListener('change',e=>{$$('tr[data-z]').forEach(r=>r.hidden=e.target.value!='Все'&&!r.dataset.z.includes(e.target.value))}));
 const sp=$$('[data-spam]');if(PG=='11-podozritelnye'&&S)sp.forEach(x=>S=='pusto'?x.remove():x.textContent='2');if(S=='pusto'&&PG=='02-segodnya')sp.forEach(x=>x.remove());
 // маска телефона
 const mask=v=>{let d=v.replace(/\D/g,'');if(/^[78]/.test(d))d=d.slice(1);d=d.slice(0,10);const p='+7 (___) ___-__-__';let i=0;return p.replace(/_/g,()=>d[i++]||'_')};
@@ -75,7 +73,7 @@ if(kpEl){if(keep){const k=KP();Object.entries(k.add||{}).forEach(([i,o])=>row(i,
 // КП глазами клиента
 function docs(){const k=KP();$$('[data-kpdoc]').forEach(d=>{let rent=0;$$('li[data-k]',d).forEach(l=>{const p=int($('[data-dq]',l).textContent.split(' по ')[1]),v2=d.dataset.kpdoc==2&&l.dataset.k=='girl'&&!l.dataset.ok,q=v2&&k.qty?.girl!=null?k.qty.girl+2:l.dataset.ok||k.qty?.[l.dataset.k]==null||d.dataset.kpdoc==2&&l.dataset.k=='girl'?int($('[data-dq]',l).textContent.split('шт')[0]):k.qty[l.dataset.k];l.dataset.ok=1;l.hidden=!q;$('[data-dq]',l).textContent=num(q)+'\u00a0шт. по '+rub(p);$('[data-ds]',l).textContent=rub(p*q);rent+=p*q});
  $$('li.added',d).forEach(x=>x.remove());Object.entries(k.add||{}).forEach(([i,o])=>{const q=k.qty?.[i]??o.q;if(!q)return;const l=document.createElement('li');l.className='added';l.innerHTML=`<div><b></b><span class="mut">${num(q)}\u00a0шт. по ${rub(o.p)}</span></div><b class="nr">${rub(o.p*q)}</b>`;$('b',l).textContent=o.n;$('.doc-i',d).append(l);rent+=o.p*q});
- const set=(x,t)=>$(`[data-dt="${x}"] dd`,d).textContent=t;['del','mon','zal','pre'].forEach(x=>{if(k[x]?.v)set(x,rub(k[x].v));else set(x,$('[data-review]')&&!k[x]?.s?'не заполнено':'согласуем отдельно')});if(k.disc){$('[data-dt="disc"]',d).hidden=false;set('disc','−'+rub(k.disc))}
+ const set=(x,t)=>{const e=$(`[data-dt="${x}"] dd`,d);e.textContent=t;e.classList.toggle('miss',/не вписали/.test(t))};['del','mon','zal','pre'].forEach(x=>{if(k[x]?.v)set(x,rub(k[x].v));else set(x,$('[data-review]')&&!k[x]?.s?'сумму ещё не вписали':'согласуем отдельно')});if(k.disc){$('[data-dt="disc"]',d).hidden=false;set('disc','−'+rub(k.disc))}
  const x=(k.del?.v||0)+(k.mon?.v||0);$('[data-all]',d).textContent=rub(Math.max(0,rent-(k.disc||0)+x));if(x)$('[data-alll]',d).textContent='Итого';$$('[data-r-sum]').forEach(e=>e.textContent=rub(Math.max(0,rent-(k.disc||0)))) })}
 if(S!='mozhno')docs();
 // проверка КП
