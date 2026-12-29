@@ -268,6 +268,7 @@ html body #rv#rv#rv .client-logos{visibility:visible!important;overflow:hidden}
 #rv#rv#rv .rv-h2-cl{margin:0 0 16px;text-align:inherit}
 #rv#rv#rv .rv-sub-otz{margin:-20px 0 28px}
 @media(max-width:767px){#rv#rv#rv .rv-sub-otz{margin:-8px 0 24px}}
+@media(max-width:767px){#rv#rv#rv .rv-msg{display:grid;gap:12px}#rv#rv#rv .rv-msg .rv-btn{margin:0}#rv#rv#rv .rv-role+.rv-txt{margin-top:12px}}
 /* сильнее общих стилей каркаса */
 #rv#rv#rv .rv-q{font-size:28px!important;line-height:35px!important}
 #rv#rv#rv .rv-checks li,#rv#rv#rv .rv-grid2 li{border-top:1px solid #e1e1e1!important}
