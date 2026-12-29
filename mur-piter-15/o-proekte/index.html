@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffca28">
+<title>О проекте | Мур. Питер</title>
+<link rel="stylesheet" href="mur.css">
+<script defer src="mur.js"></script>
+</head>
+<body>
+<main>
+<section id="comic" aria-labelledby="about">
+  <header><h1 id="about" tabindex="-1">О проекте</h1><span class="signature">Мур. Питер</span></header>
+  <div class="strip">
+    <figure class="panel maria">
+      <img fetchpriority="high" src="img/mariya.webp" width="1080" height="1350" alt="Мария">
+      <figcaption class="say long">Я Мария. Придумала игру, где ночь, Питер и&nbsp;никуда не&nbsp;надо.</figcaption>
+    </figure>
+    <figure class="panel question">
+      <img src="img/barsik.webp" width="360" height="444" alt="Рыжий Барсик на фоне огней Петербурга">
+      <figcaption class="say">А можно мне <br>что помягче?</figcaption>
+    </figure>
+    <figure class="panel motor">
+      <img src="img/rug.webp" width="1000" height="743" alt="Барсик устроился на узорном ковре">
+      <figcaption><span class="caption">Мария дала Барсику ковёр.</span><span class="sound">Мур-р-р!</span></figcaption>
+    </figure>
+    <figure class="panel sky">
+      <img src="img/fly.webp" width="756" height="546" alt="Ковёр взлетел над разведённым Дворцовым мостом">
+      <figcaption class="say">Маш, я на нём <br>лежать собирался!</figcaption>
+    </figure>
+  </div>
+  <footer class="invite">
+    <h2>Го с нами</h2>
+    <nav class="actions" aria-label="Что дальше">
+      <a class="button dark" href="../" data-return>Погнали</a>
+      <a class="button paper" href="#2">Поддержать проект</a>
+    </nav>
+  </footer>
+  <p class="license-link"><a href="../avtory.html" target="_blank" rel="noopener">Фото, музыка и лицензии</a></p>
+  <a class="close" aria-label="Закрыть и вернуться в полёт" href="../" data-return>×</a>
+</section>
+<section id="food" aria-labelledby="support" hidden>
+  <div class="donate">
+    <h1 id="support" tabindex="-1">Поддержать проект</h1>
+    <div class="pilot">
+      <img id="mood" src="img/look4.webp" alt="Барсик в бескозырке" width="262" height="420">
+      <p class="say" aria-live="polite" aria-atomic="true" id="remark"><span>Я рыбу люблю. <br>Даже в мечтах!</span></p>
+    </div>
+    <div class="choice">
+      <div class="sums" role="group" aria-label="Сумма в рублях">
+        <button type="button" aria-pressed="false">49 руб.</button>
+        <button type="button" aria-pressed="false">99 руб.</button>
+        <button type="button" aria-pressed="false">299 руб.</button>
+        <button type="button" aria-pressed="false">Косарь</button>
+        <button type="button" aria-pressed="false" aria-controls="own" aria-expanded="false">Своя сумма</button>
+        <label id="own" hidden><input type="text" inputmode="numeric" autocomplete="off" aria-label="Своя сумма в рублях" maxlength="7" placeholder="0"><span>руб.</span></label>
+      </div>
+      <button class="button gold" type="button" id="menu">Что в меню?</button>
+    </div>
+  </div>
+  <div class="merch">
+    <header><h2>Стикерпак «Мур. Питер»</h2><p>Барсик в восьми местах Петербурга</p></header>
+    <div class="stickers" aria-label="Стикеры Барсика">
+      <button data-place="Исаакиевский собор"><img loading="lazy" width="544" height="426" src="img/s1.webp" alt="Барсик у Исаакия"><span>Я тоже золотой!</span></button>
+      <button data-place="Спас на Крови"><img loading="lazy" width="544" height="426" src="img/s2.webp" alt="Барсик у Спаса на Крови"><span>Спас от хандры</span></button>
+      <button data-place="Анненкирхе"><img loading="lazy" width="544" height="426" src="img/s3.webp" alt="Барсик и Луна в Анненкирхе"><span>Кто подвесил сыр?</span></button>
+      <button data-place="Казанский собор"><img loading="lazy" width="544" height="426" src="img/s4.webp" alt="Барсик на фоне Казанского собора"><span>Котоннада!</span></button>
+      <button data-place="Дворцовый мост"><img loading="lazy" width="544" height="426" src="img/s5.webp" alt="Барсик у разведённого моста"><span>Усы развели!</span></button>
+      <button data-place="Мариинский театр"><img loading="lazy" width="544" height="426" src="img/s6.webp" alt="Барсик у Мариинского театра"><span>Мяу на бис!</span></button>
+      <button data-place="Улица Рубинштейна"><img loading="lazy" width="544" height="426" src="img/s7.webp" alt="Барсик на улице Рубинштейна"><span>Рубинштейна. Не спим!</span></button>
+      <button data-place="Кафе «Манна»"><img loading="lazy" width="544" height="426" src="img/s8.webp" alt="Барсик у кафе «Манна»"><span>Булочку с муром!</span></button>
+    </div>
+  </div>
+  <section class="merch goods" aria-labelledby="goods">
+    <header><h2 id="goods">Мерч</h2><p>Две идеи для сувениров с Барсиком</p></header>
+    <div class="stickers">
+      <figure><img loading="lazy" width="544" height="426" src="img/s4.webp" alt=""><figcaption>Шопер «Котоннада»</figcaption></figure>
+      <figure><img loading="lazy" width="544" height="426" src="img/s5.webp" alt=""><figcaption>Открытка «Усы развели»</figcaption></figure>
+    </div>
+  </section>
+  <footer class="free">
+    <p>Барсику главное компания.</p>
+    <a class="button paper" href="../" data-return>Вернуться в полёт</a>
+  </footer>
+  <a class="close" aria-label="Закрыть и вернуться к комиксу" href="#1">×</a>
+</section>
+</main>
+<dialog id="detail" aria-labelledby="where">
+  <button class="close" aria-label="Закрыть стикер">×</button>
+  <div aria-live="polite">
+    <h2 id="where"></h2>
+    <div class="large"><img width="544" height="426" alt=""><span></span></div>
+  </div>
+  <div class="actions"><button class="button paper" id="prev">Назад</button><button class="button paper" id="next">Дальше</button></div>
+</dialog>
+<dialog id="order" aria-labelledby="special">
+  <button class="close" aria-label="Закрыть меню">×</button>
+  <h2 id="special">Меню Барсика</h2>
+  <p id="dish"></p>
+  <p>Это игровое меню. Суммы меняют реплики Барсика.</p>
+  <button class="button gold" id="back">К Барсику</button>
+</dialog>
+</body>
+</html>

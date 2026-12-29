@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Мария В."><title>Мур. Питер</title><meta name="robots" content="noindex,nofollow"><meta name="description" content="Барсик, рыжий кот в жёлтых очках, летит на ковре над Невой, Исаакием и крышами Петербурга. Запрыгивай на ковёр-самолёт! Ночной город ждёт!"><meta property="og:description" content="Барсик, рыжий кот в жёлтых очках, летит на ковре над Невой, Исаакием и крышами Петербурга. Запрыгивай на ковёр-самолёт! Ночной город ждёт!"><meta name="twitter:description" content="Барсик, рыжий кот в жёлтых очках, летит на ковре над Невой, Исаакием и крышами Петербурга. Запрыгивай на ковёр-самолёт! Ночной город ждёт!"><meta property="og:title" content="Мур. Питер"><meta property="og:image" content="https://maria177777773.github.io/previews/mur-piter/kartinki/barsik.webp">
+<meta name="theme-color" content="#0b0838"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0838'/%3E%3Crect x='4' y='12' width='11' height='8' rx='1' fill='none' stroke='%23ffc400' stroke-width='3'/%3E%3Crect x='17' y='12' width='11' height='8' rx='1' fill='none' stroke='%23ffc400' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preload" href="shrift/geologica-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Caveat;src:url(shrift/caveat.woff2)format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Geologica;src:url(shrift/geologica-cyrillic.woff2)format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Geologica;src:url(shrift/geologica-latin.woff2)format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#0b0838;color:#fff;font:500 18px/1.4 Geologica,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+#mir{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;opacity:0;transition:opacity 1.2s}.gotovo #mir{opacity:1}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#zast{position:fixed;left:clamp(20px,6vw,96px);top:0;bottom:0;width:min(600px,44vw);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px;pointer-events:none;transition:opacity .6s,visibility .6s}
+#zast::before{content:"";position:absolute;z-index:-1;inset:0 -14vw 0 -8vw;background:linear-gradient(90deg,#0b0838b8,#0b0838a8 55%,#0b083800)}
+.igra #zast{opacity:0;visibility:hidden}
+h1{font-weight:800;font-size:clamp(44px,6vw,92px);line-height:.98;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 2px 30px #0b083899}
+#zast p{font-size:clamp(18px,1.5vw,22px);max-width:24em;text-shadow:0 1px 3px #0b0838,0 1px 14px #0b0838}
+#poletel{pointer-events:auto;background:#ffc400;color:#0b0838;font-weight:750;font-size:24px;min-height:68px;padding:0 44px;border-radius:14px;transition:background .2s,transform .15s}#poletel:hover{background:#ffd84d}#poletel:active{transform:scale(.97)}#poletel:disabled{opacity:0;visibility:hidden}
+
+.ik{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kn{min-height:52px;background:#0b0838c7;border-radius:12px;font-size:17px;padding:0 18px;display:flex;align-items:center;gap:10px;transition:background .2s,color .2s;white-space:nowrap}.kn:hover{background:#1c1670}.kn[aria-pressed=true]{background:#fff;color:#0b0838}.kn:disabled{opacity:.45;cursor:default}
+.hud{position:fixed;z-index:2;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}.gotovo .hud.vsegda,.igra .hud{opacity:1;visibility:visible}.naKarte .hud{visibility:hidden!important}.hud:has([aria-expanded=true]){z-index:4!important}
+#marsh{pointer-events:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(480px,100%)}#marsh .kn{justify-content:center}body:not(.gotovo) #marsh{visibility:hidden}
+#prav{right:24px;top:24px;display:flex;gap:8px}.vyp{position:relative}.vyp>.kn{width:212px}.vyp>.kn .str{margin-left:auto;transition:transform .2s}.vyp>.kn[aria-expanded=true] .str{transform:rotate(180deg)}
+.menu{position:absolute;right:0;top:60px;width:300px;max-height:calc(100dvh - 180px);overflow:auto;background:#0b0838;border-radius:14px;padding:8px;display:grid;gap:4px}.hud .kn,#marsh .kn{box-shadow:inset 0 0 0 1px #ffffff38}.hud .menu .kn{box-shadow:none}.menu .kn{background:none;width:100%}.menu .kn:hover{background:#2a248a}.menu .kn[aria-checked=true]{background:#fff;color:#0b0838}#trek{padding:10px 18px 6px;font-size:17px;line-height:1.35}.menu .dal{background:#ffc400;color:#0b0838;justify-content:center;font-weight:650}.menu .dal:hover{background:#ffd84d}
+#lev{left:24px;top:24px;width:212px}#mini{display:block;width:100%;aspect-ratio:1;padding:0;border-radius:16px;overflow:hidden;background:#12105a;box-shadow:0 0 0 2px #ffffff59;transition:box-shadow .2s}#mini:hover{box-shadow:0 0 0 3px #ffc400}#mk{display:block;width:100%;height:100%}#nadpis{text-wrap:balance}#rajon,#hod{width:max-content;max-width:300px;padding:6px 12px;border-radius:12px;background:#0b0838b8}#rajon:empty,#hod:empty{display:none}#rajon{margin-top:10px;font-weight:650;font-size:18px;line-height:1.2}#hod{margin-top:6px;font-size:17px;line-height:1.3}
+#malo{left:24px;bottom:24px;display:flex;gap:8px}#zvuk{width:52px;padding:0;justify-content:center}#zvuk[aria-pressed]{background:#0b0838c7;color:#fff}#zvuk[aria-pressed=false] .volna{display:none}#zvuk[aria-pressed=true] .net{display:none}.igra #izk{display:none}body:not(.igra) #mar{display:none}
+#bystro{right:24px;bottom:24px;height:64px;padding:0 30px;background:#ffc400;color:#0b0838;font-weight:750;font-size:20px;border-radius:14px;touch-action:none}#bystro:hover{background:#ffd84d}
+@media(min-width:1000px) and (min-height:561px){#bystro{width:228px;padding:0}}
+#verh{position:fixed;z-index:1;left:50%;top:24px;transform:translateX(-50%);width:min(560px,calc(100vw - 980px));display:grid;gap:10px;justify-items:center;pointer-events:none}.naKarte #verh{visibility:hidden}
+#mesto,#nadpis{background:#0b0838d9;border-radius:14px;padding:14px 22px;opacity:0;transform:translateY(-10px);transition:opacity .45s,transform .45s}#mesto.vid,#nadpis.vid{opacity:1;transform:none}#mesto h2{font-size:24px;line-height:1.15;color:#ffc400;font-weight:750;text-wrap:balance}#mesto p{font-size:18px;margin-top:4px}#mesto{position:fixed;z-index:1;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));width:min(600px,calc(100vw - 540px));margin-left:calc(min(600px,100vw - 540px)/-2);pointer-events:none}.naKarte #mesto,body:not(.igra) #mesto{visibility:hidden}#nadpis{text-align:center;font-size:19px}
+#metka{position:fixed;z-index:1;left:0;top:0;pointer-events:none;background:#ffc400;color:#0b0838;font-weight:650;font-size:17px;line-height:1.2;padding:8px 14px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .3s}.igra #metka.vid{opacity:1}.naKarte #metka{visibility:hidden}
+
+body:has(dialog[open]) #myau{visibility:hidden}#myau{position:fixed;z-index:1;left:0;top:0;pointer-events:none;background:#fff;color:#0b0838;font:600 32px/1 Caveat,cursive;padding:8px 18px 11px;border-radius:22px 22px 22px 4px;opacity:0;transition:opacity .2s}#myau.vid{opacity:1}
+#dj{display:none;position:fixed;left:16px;bottom:98px;width:clamp(90px,14vmin,126px);aspect-ratio:1;border-radius:50%;border:2px solid #ffffffa6;background:#0b083844;touch-action:none;cursor:grab;z-index:2;place-items:center;user-select:none}
+.igra:not(.gard,.naKarte,.vnutri) #dj{display:grid}#dj:active{cursor:grabbing}#dj i{width:42%;aspect-ratio:1;border-radius:50%;background:#ffc400;pointer-events:none;box-shadow:0 2px 9px #20135040}
+.igra #mir{cursor:grab}.igra #mir.ved{cursor:grabbing}#mir.kot{cursor:pointer!important}
+[hidden]{display:none!important}
+#karta{position:fixed;inset:0;z-index:5;background:#12105a}#kcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#kverh{position:absolute;left:24px;top:24px;width:400px;padding:22px 24px;background:#0b0838eb;border-radius:18px 18px 0 0;height:149px}#kverh h2{font-size:32px;line-height:1.05;letter-spacing:-.02em;font-weight:800}#kpod{margin-top:8px;font-size:17px;min-height:3em}
+#kniz{position:absolute;left:24px;top:173px;width:400px;padding:0 24px 24px;background:#0b0838eb;border-radius:0 0 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}#kniz .kn{background:#2a248a;justify-content:center;padding:0 8px}#kniz .kn:hover:not(:disabled){background:#3a33ad}#kniz .kn[aria-pressed=true]{background:#fff;color:#0b0838}#kniz #klet{background:#ffc400;color:#0b0838;font-weight:750;font-size:20px;min-height:60px}#kniz #klet:hover{background:#ffd84d}#kniz #kub{min-height:60px}
+#kniz #kub:disabled{opacity:1;background:#1c1670;color:#c9c6f0}
+#kzak{position:absolute;right:24px;top:24px}#kmas{position:absolute;right:24px;bottom:56px;display:grid;gap:8px}#kmas .kn{width:60px;height:60px;padding:0;justify-content:center}#kosm{position:absolute;right:24px;bottom:18px;font-size:17px;color:#fff;text-shadow:0 0 5px #0b0838}
+dialog{margin:auto;border:0;border-radius:18px;background:#fff;color:#0b0838;padding:32px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}dialog::backdrop{background:#0b0838a6}#gard::backdrop{background:none}
+#gar{position:relative;background:#ffc400;color:#0b0838;font-size:20px;font-weight:700;min-height:60px;padding:0 22px}#gar:hover{background:#ffd84d}#gar .ik{width:28px;height:28px}
+
+.gard .hud,.gard #zast,.gard #mesto,.gard #verh{visibility:hidden!important}.gard #zast *{visibility:hidden!important}
+#gard{inset:16px 16px 16px auto;margin:0;width:460px;height:auto;max-height:none;background:#0b0838f2;color:#fff;padding:20px;touch-action:none;overflow:hidden}#gard[open]{display:flex;flex-direction:column;gap:14px}#gav{display:flex;align-items:center;gap:14px}#gard h2{margin:0;flex:1}#gaz{width:48px;height:48px;border-radius:12px;background:#1c1670;color:#fff;display:grid;place-items:center}#gaz:hover{background:#2a248a}
+#gam{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}#gam button{min-height:48px;border-radius:12px;color:#fff;background:#1c1670;font-size:17px;padding:0}#gam button:hover{background:#2a248a}#gam button[aria-selected=true]{background:#fff;color:#0b0838}
+#gas{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;grid-auto-rows:max-content;touch-action:pan-x pan-y;padding:3px}.ve{display:grid;grid-template-rows:auto 1fr auto;justify-items:start;text-align:left;gap:4px;background:#1c1670;color:#fff;border-radius:14px;padding:0 12px 12px;font-size:17px;line-height:1.2;overflow:hidden;box-shadow:0 0 0 0 #ffc400;transition:box-shadow .15s,background .15s}.gard #metka{display:none}.ve:hover{background:#2a248a}.ve i{width:calc(100% + 24px);margin:0 -12px 6px;aspect-ratio:4/3;background:#2a248a url(kartinki/veshi2.webp) 0 0/600% 400%}.ve b{font-weight:650}.ve[aria-pressed=true]{box-shadow:0 0 0 3px #fff}.ve.prim{box-shadow:0 0 0 3px #ffc400}
+#gan p{margin:0 0 10px;min-height:44px;font-size:17px;line-height:1.3;display:flex;align-items:center}#gak{width:100%;min-height:60px;border-radius:12px;background:#ffc400;color:#0b0838;font-size:20px;font-weight:700}#gak:hover{background:#ffd84d}#gak:disabled{background:#2a248a;color:#fff;cursor:default}#gard :focus-visible{outline:3px solid #fff;outline-offset:-5px}#gard .ve[aria-pressed=true]:focus-visible,#gam [aria-selected=true]:focus-visible,#gak:focus-visible{outline-color:#0b0838}dialog h2{font-size:30px;line-height:1.1;margin-bottom:14px;letter-spacing:-.02em}dialog p{margin-bottom:12px}dialog a{color:#2a1fb0}dialog .ryad{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}dialog .ryad button,#izz{background:#0b0838;color:#fff;min-height:56px;padding:0 20px;border-radius:12px;font-weight:650}dialog .ryad button:first-child{background:#ffc400;color:#0b0838}#ciferki{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:18px 0 6px}#ciferki div{display:flex;flex-direction:column-reverse}#ciferki dd{margin:0;font-size:36px;font-weight:800;line-height:1.05;letter-spacing:-.02em}#ciferki dt{font-size:17px}
+@media(max-width:1360px) and (min-width:821px){#verh{top:96px;width:min(560px,calc(100vw - 440px))}}
+@media(max-width:1100px) and (min-width:821px){.vyp>.kn{width:206px;padding:0 12px}#verh{top:96px}#lev{width:170px}}
+#avt{color:#ffe28a;text-underline-offset:4px;pointer-events:auto;padding:8px 0}#avt:hover{color:#fff}
+@media(min-width:821px){#poletel{width:min(480px,100%)}#mesto{left:464px;right:196px;width:auto;max-width:600px;margin-left:0}}
+@media(max-width:1100px) and (min-width:821px){#mesto{left:24px;right:24px;margin:0 auto;bottom:92px}}
+@media(max-width:820px){#zast{left:16px;right:16px;width:auto;justify-content:flex-start;padding-top:calc(80px + env(safe-area-inset-top));gap:10px}#zast::before{inset:0 -16px auto;height:340px;background:linear-gradient(#0b0838b8 60%,#0b083800);-webkit-mask:linear-gradient(90deg,#000 58%,#0002 76%);mask:linear-gradient(90deg,#000 58%,#0002 76%)}h1{font-size:clamp(38px,11vw,64px)}
+#poletel{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));min-height:64px}#marsh{position:fixed;left:16px;right:16px;width:auto;bottom:calc(158px + env(safe-area-inset-bottom))}#marsh .kn{padding:0 6px}
+#prav{left:16px;right:16px;top:calc(12px + env(safe-area-inset-top))}.vyp{flex:1}.vyp>.kn{width:100%;padding:0 12px}.igra #prav{left:172px;right:12px;flex-direction:column}.menu{width:min(300px,calc(100vw - 32px));top:58px}#vypm .menu .kn{min-height:46px}#vypv .menu{right:auto;left:0}.igra #vypv .menu{left:auto;right:0}.igra #vypv{z-index:2}
+#lev{left:12px;top:calc(12px + env(safe-area-inset-top));width:148px}#rajon{width:max-content;max-width:calc(100vw - 24px);margin-top:8px}#hod{width:max-content}
+#malo{left:16px;bottom:calc(20px + env(safe-area-inset-bottom))}
+#gard{inset:auto 0 0 0;width:100%;max-width:none;height:min(56dvh,500px);border-radius:18px 18px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}#gard[open]{gap:10px}#gard h2{font-size:26px}#gas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:148px;grid-template-rows:1fr;align-content:stretch;overflow:auto hidden}.ve i{aspect-ratio:auto;height:100%;min-height:0;background-size:600% 400%}.ve{grid-template-rows:minmax(0,1fr) auto auto;padding-bottom:10px}#gan{display:grid;gap:8px}#gan p{margin:0;min-height:22px;line-height:1.25}#gak{min-height:56px}#bystro{right:16px;bottom:calc(20px + env(safe-area-inset-bottom));padding:0 24px}
+#verh{top:calc(254px + env(safe-area-inset-top));width:calc(100vw - 24px)}#mesto{left:12px;width:calc(100vw - 24px);margin-left:0;bottom:calc(92px + env(safe-area-inset-bottom))}#mesto h2{font-size:21px}#mesto,#nadpis{padding:12px 16px}#mesto p,#nadpis{font-size:17px}#znak{font-size:30px}
+.shir{display:none}#kverh{left:0;right:0;top:0;width:auto;height:auto;border-radius:0 0 16px 16px;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}#kverh h2{font-size:26px;line-height:52px}#kpod{margin-top:2px;min-height:0}#kzak{right:12px;top:calc(14px + env(safe-area-inset-top))}#kniz{left:0;right:0;top:auto;bottom:0;width:auto;border-radius:16px 16px 0 0;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}#kmas{right:12px;bottom:calc(290px + env(safe-area-inset-bottom))}#kosm{left:12px;right:auto;bottom:calc(220px + env(safe-area-inset-bottom))}dialog{padding:24px 20px}}
+@media(max-height:560px) and (min-width:560px){#zast{left:24px;right:auto;width:48vw;gap:8px;padding-top:14px;justify-content:flex-start}h1{font-size:clamp(24px,3.4vw,32px);line-height:1.1}#zast p:not(#oshibka){display:none}#poletel,#marsh{position:static;width:100%}#zast::before{inset:0 -60px 0 -24px;height:100dvh;background:linear-gradient(90deg,#0b0838a6 55%,#0b083800)}#poletel{min-height:52px;font-size:20px}#lev{left:12px;top:12px;width:112px}#malo{left:24px;bottom:12px}.igra #malo{left:12px}#gard{inset:0 0 0 auto;width:min(400px,54vw);height:100dvh;border-radius:18px 0 0 18px;padding:10px 12px}#gard[open]{gap:8px}#gard h2{font-size:22px}#gaz{width:44px;height:44px}#gam button{min-height:44px;font-size:17px;letter-spacing:-.02em}#gas{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:138px;grid-template-rows:1fr;align-content:stretch;overflow:auto hidden}.ve i{aspect-ratio:auto;height:100%;min-height:0}.ve{grid-template-rows:minmax(0,1fr) auto auto;padding-bottom:8px;gap:2px}#gan{display:block}#gan p{display:none}#gak{min-height:48px}#bystro{right:12px;bottom:12px;height:56px}#verh{top:12px;width:calc(100vw - 480px)}
+#prav,.igra #prav{left:auto;right:12px;top:12px;width:200px;flex-direction:column}body:not(.igra) #prav{top:auto;bottom:12px;width:408px;flex-direction:row}.vyp{flex:1}.vyp>.kn{width:100%;padding:0 12px}.menu,#vypv .menu,.igra #vypv .menu{left:auto;right:0;width:260px;max-height:calc(100dvh - 90px)}.igra #vypm .menu,.igra #vypv .menu{top:0;right:208px;max-height:calc(100dvh - 24px)}.igra #vypm .menu{top:-60px}body:not(.igra) .menu{top:auto;bottom:60px}#vypm .menu,.igra #vypm .menu{width:min(420px,calc(100vw - 240px));grid-template-columns:1fr 1fr}#vypm .menu{padding:6px;gap:2px}#vypm .menu .kn{min-height:44px;height:44px}#vypm #trek{padding:4px 18px 2px}#trek,#sled{grid-column:1/-1}body:not(.igra) #vypm .menu{width:min(580px,calc(100vw - 24px));grid-template-columns:repeat(3,1fr)}body:not(.igra) #sled{grid-column:span 2}body:not(.igra) #trek{order:2}
+#mesto{top:12px;bottom:auto;left:50%;right:auto;width:calc(100vw - 460px);max-width:480px;margin:0;translate:-50% 0;padding:10px 16px}body:has(#mesto.vid) #nadpis{opacity:0}#mesto h2{font-size:20px}#znak{font-size:28px}
+#kverh{left:12px;top:12px;width:340px;height:auto;right:auto;padding:12px 16px 6px;border-radius:16px 16px 0 0}#kpod{display:none}#kverh h2{font-size:24px;line-height:30px}#kniz{left:12px;width:340px;top:60px;right:auto;bottom:auto;padding:6px 16px 14px;border-radius:0 0 16px 16px}#kzak{right:12px;top:12px}#kmas{bottom:44px;right:12px}#kosm{left:auto;right:12px;bottom:10px}}
+@media(max-width:559px){.vyp{min-width:0}body:not(.igra) .vyp>.kn .ik:not(.str){display:none}body:not(.igra) .vyp>.kn{padding:0 10px 0 14px}.igra #vypm{width:100%;flex:none}.vyp>.kn{padding:0 10px;gap:6px}.vyp>.kn b{min-width:0;white-space:normal;text-align:left;line-height:1.08}.vyp>.kn .ik{flex:none;width:22px;height:22px}body:not(.igra) #malo{right:16px;gap:6px}body:not(.igra) #malo .kn{padding:0 10px;gap:7px;justify-content:center}body:not(.igra) #gar{flex:1}body:not(.igra) #gar>.ik{display:none}body:not(.igra) #malo #zvuk{padding:0;flex:none}body:has(#nadpis.vid) #metka{opacity:0}#verh{top:calc(262px + env(safe-area-inset-top))}.igra #gar{padding:0 8px;gap:6px;width:136px;justify-content:center;white-space:normal;text-align:left;line-height:1.1;position:fixed;right:12px;top:calc(132px + env(safe-area-inset-top))}.igra #rajon{max-width:calc(100vw - 168px)}#hod{transition:opacity .3s}body:has(#znak.vid) #hod{opacity:0}}
+@media(max-width:379px){body:not(.igra) #marsh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 6px}#marsh .kn{padding:0;letter-spacing:-.25px}body:not(.igra) .vyp>.kn{padding:0 5px 0 9px;gap:3px;letter-spacing:-.2px}body:not(.igra) #malo .kn{padding:0 5px;gap:5px}h1{font-size:35px}#zast{padding-top:calc(74px + env(safe-area-inset-top))}#lev{width:128px}.igra #prav{left:148px}#rajon{font-size:17px;padding:6px 10px;max-width:calc(100vw - 150px)}#bystro{padding:0 16px}}
+@media(max-height:560px) and (min-width:560px) and (max-width:760px){#mesto,#verh{left:134px;right:222px;width:auto;translate:none;transform:none}#mesto{padding:8px 14px}#mesto p{line-height:1.3;margin-top:2px}#verh{justify-items:stretch}body:has(#mesto.vid) :is(#rajon,#hod){visibility:hidden}body:not(.igra) #gar{position:relative;left:auto;bottom:auto}body:not(.igra) #izk{position:fixed;right:12px;top:52px}}
+@media(max-height:360px) and (min-width:560px){.igra #prav{z-index:3}.igra #vypm #trek{padding:0 18px}}
+@media(min-width:821px) and (min-height:561px){#mini{aspect-ratio:1/1.72}}
+@media(max-width:820px) and (min-height:561px){#vypm .menu{gap:2px;max-height:calc(100dvh - 140px)}#vypm .menu .kn{min-height:44px;height:44px}}
+@media(max-width:820px),(max-height:560px){.igra #prav{z-index:3}}
+@media(min-width:821px) and (min-height:561px) and (max-height:720px){#mini{aspect-ratio:1/1.5}#zast{padding-bottom:88px}h1{font-size:48px}}
+/* места, облёт, о проекте */
+#obl{right:24px;bottom:100px;max-width:228px;min-height:56px;padding:9px 18px;background:#fff;color:#0b0838;border-radius:14px;font-size:17px;line-height:1.2;text-align:center}#obl:hover{background:#e6e3ff}#obl b{display:block;font-size:19px;font-weight:750}
+body:not(.igra) #mes{display:none}#kniz #kspis{grid-column:1/-1;box-shadow:inset 0 0 0 2px #ffffff80}
+#mest{width:min(820px,calc(100vw - 32px));height:min(780px,calc(100dvh - 32px));padding:0;overflow:hidden}#mest[open]{display:flex;flex-direction:column}#mesv{display:flex;align-items:center;justify-content:space-between;padding:24px 24px 12px 32px}#mest h2,#iz h2{font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:800}#mesz,#izx{width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:#eceaff;color:#0b0838;padding:0;flex:none}#mesz:hover,#izx:hover{background:#d9d5ff}
+#mspis{flex:1;min-height:0;overflow:auto;padding:0 32px 20px}#mspis h3{font-size:20px;font-weight:700;margin:18px 0 8px}#mspis h3:first-child{margin-top:4px}#mspis div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#mspis button{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px;border-radius:12px;background:#2a248a;color:#fff;font-size:18px;font-weight:600;line-height:1.2;text-align:left}#mspis button:hover{background:#3a33ad}#mspis small{font-size:17px;font-weight:400;color:#dcd9ff;white-space:nowrap}
+#iz:has(#iz-frame){box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;padding:0;border:0;border-radius:0}#iz-frame{display:block;width:100%;height:100%;border:0}#iz>#music{display:none!important}
+#vylet-about{flex:none}#mespro{margin:4px 16px 12px;padding:0 20px;min-height:56px;border-radius:12px;background:#2a248a;color:#fff;font-size:19px;font-weight:700}#mespro:hover{background:#3a33ad}
+#iz{width:min(640px,calc(100vw - 32px))}#dvoe{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0 16px}#dvoe figure{margin:0}#dvoe img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}#dvoe figcaption{margin-top:10px;font-size:17px;line-height:1.3}#dvoe b{display:block;font-size:20px;font-weight:750}#iz .gl span{white-space:nowrap}#izv{display:flex;align-items:center;justify-content:space-between;margin-top:-8px}#iz .gl{font-size:21px;line-height:1.35;font-weight:550}#iz h3{font-size:20px;font-weight:700;margin:22px 0 4px}
+#shtora{position:fixed;inset:0;z-index:6;display:grid;place-items:center;padding:24px;background:#0b0838;color:#ffc400;font-size:clamp(34px,6vw,76px);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-align:center;text-wrap:balance;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .42s,visibility .42s}#shtora.vid{opacity:1;visibility:visible}
+@media(min-width:1241px) and (min-height:561px){#mesto{left:560px;right:276px}}
+@media(min-width:821px) and (max-width:1240px) and (min-height:561px){#mesto{left:24px;right:276px;margin:0;bottom:92px}}
+@media(max-width:820px){#mspis div{grid-template-columns:1fr}#mesv{padding:16px 16px 8px 20px}#mspis{padding:0 16px 14px}#mespro{margin:4px 12px 8px}#mest h2,#iz h2{font-size:28px}#dvoe{gap:12px}#kmas{bottom:calc(350px + env(safe-area-inset-bottom))}#kosm{bottom:calc(280px + env(safe-area-inset-bottom))}}
+@media(max-width:820px) and (min-height:561px){#obl{right:16px;bottom:calc(92px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}.blz #mesto{bottom:calc(168px + env(safe-area-inset-bottom))}}
+@media(max-width:559px){#mes{position:fixed;right:12px;top:calc(192px + env(safe-area-inset-top))}}
+@media(max-height:560px) and (min-width:560px){#obl{right:12px;bottom:76px;min-height:48px;padding:6px 14px}#kmas{bottom:44px}#kosm{bottom:10px}#kniz .kn,#kniz #klet,#kniz #kub{min-height:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* экран v5 */
+#izk{order:3}
+@media(min-width:821px){body:not(.igra) #izk{position:fixed;right:24px;bottom:24px;gap:6px}}
+@media(max-width:820px){body:not(.igra) #izk{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;line-height:1.15;padding:0 12px;margin-left:auto}body:not(.igra) #malo{right:16px}body:not(.igra) #malo #zvuk{order:2}}
+/* превью маршрута */
+#obzor{right:24px;top:92px;bottom:92px;width:360px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;pointer-events:none;opacity:0!important;visibility:hidden!important;transition:opacity .25s,visibility .25s}
+#obzor.vid{opacity:1!important;visibility:visible!important;pointer-events:auto}body.igra #obzor,body:has(dialog[open]) #obzor,.naKarte #obzor,.gard #obzor{display:none}
+#obzor p{align-self:flex-start;background:#0b0838e8;border-radius:12px;padding:8px 14px;font-size:19px;font-weight:700;color:#ffc400}
+#obzor ul{list-style:none;padding:8px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start;background:#0b0838e8;border-radius:16px;min-height:0;overflow:auto}
+#obzor li{display:flex;flex-direction:column;gap:4px}#obzor img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;background:#1c1670;display:block}#obzor span{font-size:17px;line-height:1.15}
+body:has(#obzor.vid) #znak{display:none}
+@media(max-height:560px) and (min-width:761px){body:not(.igra) #izk{position:static;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;line-height:1.15;padding:0 12px}}
+@media(max-width:820px) and (min-height:561px){#obzor{left:0;right:0;width:auto;top:auto;bottom:calc(284px + env(safe-area-inset-bottom));gap:6px}#obzor p{margin-left:16px;font-size:17px;padding:6px 12px}#obzor ul{display:flex;overflow:auto hidden;margin:0 8px;scroll-snap-type:x mandatory}#obzor li{flex:none;width:150px;scroll-snap-align:start}#obzor span{overflow-wrap:anywhere}}
+@media(max-height:560px) and (min-width:560px){#obzor{left:auto;right:12px;top:12px;bottom:72px;width:min(284px,34vw)}}
+/* места: крупные карточки */
+#mest{width:min(1120px,calc(100vw - 32px));height:min(860px,calc(100dvh - 32px))}
+#mspis div{grid-template-columns:repeat(3,1fr);gap:14px}
+#mspis button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;overflow:hidden;border-radius:16px}
+#mspis button img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#1c1670;transition:transform .35s}#mspis button:hover img,#mspis button:focus-visible img{transform:scale(1.05)}
+#mspis button span{padding:10px 14px 2px;font-size:19px;position:relative}#mspis button small{padding:0 14px 12px;position:relative}
+#mspis button:focus-visible{outline:4px solid #ffc400;outline-offset:2px}
+@media(max-width:980px){#mspis div{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){#mspis div{grid-template-columns:1fr}}
+/* карточка на подлёте */
+#mesto.sfoto{display:grid;grid-template-columns:168px 1fr;column-gap:16px;padding:12px 18px 12px 12px;align-content:center}
+#mesto.sfoto img{grid-column:1;grid-row:1/3;width:168px;height:112px;object-fit:cover;border-radius:10px;align-self:center}
+#mesto.sfoto h2{grid-column:2;align-self:end}#mesto.sfoto p{grid-column:2;align-self:start}
+@media(max-width:820px){#mesto.sfoto{grid-template-columns:112px 1fr;column-gap:12px;padding:10px 12px}#mesto.sfoto img{grid-row:1;width:112px;height:80px}#mesto.sfoto h2{grid-column:2;align-self:center}#mesto.sfoto p{grid-column:1/3;margin-top:8px}}
+@media(max-height:560px) and (min-width:560px){#mesto.sfoto{grid-template-columns:104px 1fr;column-gap:10px;padding:8px}#mesto.sfoto img{width:104px;height:74px}}
+@media(max-height:560px) and (min-width:760px){#mesto.sfoto{left:268px;translate:none;width:356px;max-width:356px;grid-template-columns:64px 1fr;padding:8px 10px}#mesto.sfoto img{grid-row:1;width:64px;height:44px}#mesto.sfoto h2{align-self:center}#mesto.sfoto p{grid-column:1/3;margin-top:4px;line-height:1.2}}
+/* стрелка на здание */
+#strelka{position:fixed;z-index:1;left:0;top:0;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .65s}#strelka.vid{opacity:1;transition-duration:.32s}
+#strelka span{position:absolute;bottom:22px;left:0;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 36px);text-align:center;background:#fffef5ed;color:#221d47;font-weight:550;font-size:17px;line-height:1.25;padding:8px 16px;border-radius:22px;box-shadow:0 4px 18px #100d3626}
+body:has(#strelka.vid) #metka{visibility:hidden}
+.naKarte #strelka,body:has(dialog[open]) #strelka{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#mspis button img{transition:none}}
+/* карта: одна квадратная маленькая и светлая большая */
+#mini{background:#b4d0e2}
+@media(min-width:821px) and (min-height:561px){#mini{aspect-ratio:1}}
+#karta{background:#b4d0e2}#kosm{color:#0b0838;text-shadow:0 0 4px #fff,0 0 4px #fff}
+#kzak,#kmas .kn{box-shadow:0 2px 12px #0b083855}
+#kniz .kn[aria-pressed=true]:hover:not(:disabled){background:#fff;color:#0b0838}
+/* сведение экрана */
+body.gard #rep{visibility:hidden}
+@media(max-width:820px) and (min-height:561px){body.igra #mes{width:136px;height:60px;justify-content:center}}
+@media(max-height:560px) and (min-width:761px){body:not(.igra) #prav{width:370px}}
+@media(max-height:560px) and (min-width:760px){#mesto.sfoto{left:280px;width:344px;max-width:344px}}
+/* «Ленинград»: карточка места не спорит с кнопкой прогулки и плеером, на низком экране плеер виден целиком */
+body.len-let #mesto{visibility:hidden}
+
+@media(max-width:700px){body:has(#rep.vid) #strelka{opacity:0}}
+/* Карта и редактор */
+#panelPut{position:absolute;top:24px;left:24px;width:400px;max-height:calc(100dvh - 48px);overflow:auto;background:#0b0838f5;border-radius:20px;padding:20px;display:grid;gap:14px}
+#panelPut :is(#kverh,#kniz){position:static;background:none;padding:0;width:auto;height:auto;min-width:0}
+#panelPut #kpod{display:block;margin:6px 0 0;min-height:0;line-height:1.25;color:#ffda55}
+#panelPut #kspis{grid-column:auto}
+#panelPut #kniz{grid-template-columns:repeat(2,minmax(0,1fr))}
+#panelPut .kn{white-space:normal;line-height:1.15}
+#panelPut #klet:disabled{opacity:.55}
+#tochki{grid-column:1/-1;list-style:none;margin:0;padding:0;max-height:min(32dvh,300px);overflow:auto;overscroll-behavior:contain}
+#tochki li{display:grid;grid-template-columns:1fr repeat(3,44px);align-items:center;gap:3px;padding:4px 0;border-top:1px solid #ffffff35}
+#tochki span{font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+#tochki button{background:#282470;color:white;font-size:24px;height:44px;border-radius:12px}
+#tochki button:disabled{opacity:.4}
+#tochki button:enabled:hover{background:#4942b6}
+#tochki button:focus-visible{outline:3px solid #ffc400;outline-offset:-3px}
+#mvybor{display:flex;gap:8px;margin:10px 16px}
+#mvybor button{flex:1;justify-content:center;padding:4px 8px;line-height:1.15}
+#mest #mvybor button{background:#ffc400;color:#0b0838;font-size:18px}
+#mest #mvybor button:hover{background:#ffda52}
+#mest #mespro{margin:0 auto 8px;background:none;color:inherit;min-height:40px;font-size:18px}
+#mspis button{position:relative}
+#mspis button[data-nomer]{box-shadow:inset 0 0 0 3px #ffc400}
+#mspis button[data-nomer]:after{content:attr(data-nomer);position:absolute;top:8px;left:8px;background:#ffc400;color:#0b0838;border:2px solid #0b0838;border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-weight:800}
+#lev #hod{pointer-events:auto;white-space:pre-line;text-align:left;color:white;width:max-content;max-width:min(340px,calc(100vw - 24px));background:#0b0838e6;font-weight:600;line-height:1.3;padding:10px 12px}
+#lev #hod::first-line{color:#ffda55}
+#lev #hod:hover{background:#282470}
+@media(max-width:820px) and (min-height:561px){
+ #panelPut{inset:auto 0 0;width:auto;max-height:62dvh;padding:14px 12px calc(14px + env(safe-area-inset-bottom));gap:10px;border-radius:18px 18px 0 0}
+ #panelPut h2{line-height:1.1;font-size:23px}
+ #panelPut #kniz .kn{min-height:46px;font-size:16px}
+ #tochki{max-height:14dvh}
+ #karta #kosm{left:10px;top:14px;bottom:auto;font-size:14px}
+ #karta #kmas{top:82px;bottom:auto}
+ #lev:has(#hod:not(:empty)) #rajon{display:none}
+ #lev #hod{max-width:calc(100vw - 172px);font-size:14px;padding:8px}
+}
+@media(max-height:560px) and (min-width:560px){
+ #panelPut{top:10px;left:10px;max-height:calc(100dvh - 20px);width:348px;padding:10px;gap:6px}
+ #panelPut #kniz{gap:5px}
+ #panelPut #kniz .kn{min-height:42px;font-size:16px}
+ #panelPut h2{display:none}
+ #panelPut #kpod{font-size:16px;margin:0}
+ #tochki{max-height:calc(100dvh - 258px)}
+ #lev:has(#hod:not(:empty)) #rajon{display:none}
+ body.igra #lev #hod:not(:empty){opacity:1;visibility:visible;font-size:14px;max-width:216px;padding:7px}
+ #mest #mesv{padding:6px 16px}
+ #mest #mespro{display:none}
+ #mvybor{margin:6px 16px}
+}
+#iz .avtory{display:block;margin:14px auto 0;width:fit-content;font-size:15px}
+#iz figcaption a{display:block;line-height:1.3;text-wrap:balance}
+#vypm .menu #trek{order:10;padding:12px 10px 6px;margin:5px 0 0;border-top:1px solid #ffffff40;color:#dddafa;font-size:16px;line-height:1.35;overflow-wrap:anywhere}
+#vypm .menu #sled{background:#ffc400;color:#0b0838;justify-content:center;font-weight:700;grid-column:1/-1}
+#vypm .menu #sled:hover{background:#ffdb62}
+#obzor li button{background:none;text-align:left;color:white;display:grid;padding:0;gap:4px;border-radius:10px}
+#obzor li button:hover,#obzor li button:focus-visible{outline:2px solid #ffcf35;color:#ffcf35}
+#poletel[data-place]{font-size:18px;white-space:normal;line-height:1.15;padding:6px 10px}
+#vypm .menu #sled{order:9}
+body.igra:not(.naKarte) #lev #hod:not(:empty){opacity:1}
+body:has(#rep.vid) #znak{visibility:hidden}
+#hod span{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hod span:before{content:"· "}
+#metka{max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+
+/* Длинное название занимает отдельный ряд и в меню, и на карте. */
+:is(#marsh,#kniz) [data-m=kultura]{grid-column:1/-1}
+@media(max-width:820px) and (min-height:561px){
+ #obzor{bottom:calc(402px + env(safe-area-inset-bottom))}
+}
+@media(max-width:820px) and (max-height:795px) and (min-height:561px){
+ body:has(#obzor.vid) #zast>:is(h1,p){visibility:hidden}
+}
+
+/* Старт и гардероб */
+body:not(.igra) :is(#prav,#mes),#poletel,#zast:before,body:not(.gotovo) #pognali{display:none!important}
+#zast{inset:0;width:100%;padding:0;justify-content:center;align-items:center}
+#pognali{position:absolute;bottom:108px;min-height:58px;background:#ffc400;color:#0b0838;border-radius:14px;font-size:23px;font-weight:750;width:min(380px,90%);pointer-events:auto}
+#gard{position:fixed;top:82px;bottom:20px;right:20px;border:1px solid #ffffff38;border-radius:24px;background:#0c0a39ed;box-shadow:0 16px 48px #08062c45}
+#gard h2{font-size:30px}
+#gard #gam button,#gard .ve,#gard #gat{font-size:18px}
+#gard #gas{grid-auto-rows:192px}
+#gard .ve{grid-template-rows:minmax(0,1fr) 44px;position:relative}
+#gard .ve i{height:100%;aspect-ratio:auto;background-color:#26206a}
+#gard .ve b{align-self:center}
+#gard .ve span{display:none}
+#gard .ve[aria-pressed=true]{box-shadow:0 0 0 3px #ffcc16}
+#gard .ve[aria-pressed=true]:after,#plitochki [data-nomer]:before{content:"✓";position:absolute;z-index:1;top:8px;right:8px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#ffc400;color:#100d35;font-weight:800}
+#gard #gat{margin-bottom:8px;line-height:1.15}
+#gard #gak{font-size:23px}
+#gard #gak:focus-visible{outline-offset:-5px}
+body.gard #myau.vid{visibility:visible;z-index:4}
+@media(max-width:820px) and (min-height:561px){
+ #gard{inset:auto 0 0;width:100%;height:min(370px,48dvh);border-radius:22px 22px 0 0}
+ #gard[open]{gap:8px}
+ #gard #gas{grid-template-rows:100%;grid-auto-rows:auto;grid-auto-columns:144px}
+ #gard #gat{display:none}
+ #gard h2{font-size:25px}
+ #gard .ve{padding:0 6px 6px}
+ #gard .ve i{width:calc(100% + 12px);margin:0 -6px}
+ #gard #gam{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gard #gam button{letter-spacing:-.5px}
+}
+@media(max-height:560px) and (min-width:560px){
+ #gard{inset:4px 76px 4px auto;width:45vw;max-width:460px;height:auto;padding:8px}
+ #gard[open]{gap:6px}#gard #gat,#gav h2{display:none}
+ #gard #gas{grid-auto-rows:154px;grid-template-columns:1fr 1fr;grid-auto-flow:row;overflow:auto}
+ #gard #gam{grid-template-columns:repeat(5,minmax(62px,1fr));overflow:auto}
+ #gard #gaz{margin-left:auto}#gard #gak{min-height:44px}
+ #znak p{font-size:3vw}
+}
+/* Звук не наследует видимость панели города. Верхний слой нужен и поверх модальных окон. */
+html body :is(#zvuk,#music):is(#zvuk,#music)[aria-pressed][aria-label]{position:fixed!important;inset:calc(12px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) auto auto!important;z-index:10000;display:flex;visibility:visible!important;pointer-events:auto;align-items:center;justify-content:center;width:52px;height:52px;min-height:52px;min-width:52px;margin:0;padding:0;border:1px solid #ffffff57;background:#0b0838ec;color:white;border-radius:15px;box-shadow:0 3px 12px #08062c30}
+html body :is(#zvuk,#music):is(#zvuk,#music):hover{background:#292471}
+html body #vyl{z-index:8}
+#karta #kzak{top:calc(12px + env(safe-area-inset-top));right:78px}
+body.igra #prav{right:80px;top:calc(12px + env(safe-area-inset-top))}
+html body #shou h2{max-width:calc(100vw - 154px);white-space:normal;text-align:center;line-height:1.1}
+html body :is(.kn,#strelka span,#metka,#rajon,#hod,#kpod,#kosm,#mesto p,#nadpis,#rep,#mspis button,#mspis small,#tochki span,#mespro,#ciferki dt,#dvoe figcaption,#trek,#obl b,#obl span,#zab button,#zab #obl b){font-size:max(18px,1em)}
+html body #zab button,html body #zab #obl b,html body #zab #obl span,html body #panelPut #kniz .kn,html body #lev #hod,html body #vypm .menu #trek,html body #karta #kosm,html body #mest #mespro,html body:not(.shou) #rep{font-size:18px}
+@media(max-width:820px) and (min-height:561px){
+ body.igra #prav{left:172px;right:12px;top:calc(74px + env(safe-area-inset-top))}
+ body.igra #prav .vyp>.kn{min-height:50px}
+ body.igra #prav .menu{max-height:calc(100dvh - 204px)}
+ body.igra #mes{top:calc(12px + env(safe-area-inset-top));right:78px;min-height:52px}
+ body.igra #lev #hod{max-width:148px;overflow-wrap:anywhere}
+ #karta #kosm{width:146px;line-height:1.12}
+ #mest[open],#iz[open],#itog[open]{margin:76px auto auto;max-height:calc(100dvh - 88px)}
+}
+/* Выбор направления */
+#vylet{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:calc(16px + env(safe-area-inset-top)) max(16px,(100vw - 1290px)/2) max(20px,env(safe-area-inset-bottom));background:linear-gradient(150deg,#191453f5,#080628f9);color:#fff;border-radius:0;overflow:hidden}
+#vylet[open],#napravleniya{display:flex;flex-direction:column;gap:20px;min-height:0}
+#vylet [hidden]{display:none!important}
+#vylet button{font:650 19px/1.17 Geologica,sans-serif;border-radius:14px;min-height:54px;padding:8px 14px;border:0;background:#312b72;color:white;cursor:pointer}
+#vylet button:enabled:hover{background:#494198}
+#vylet button:focus-visible{outline:3px solid white;outline-offset:-4px}
+#vylet header{display:grid;grid-template-columns:1fr minmax(380px,42%) 1fr;gap:16px}
+#vylet #nazad{justify-self:start}
+#razdel,#kategorii,#nabor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#vylet [aria-pressed=true],#vylet #vput,#vylet #desyat,#vylet #sobrat,#vylet .rub-perv{background:#ffc400;color:#100d35}
+#vylet #vput:hover,#vylet #desyat:hover,#vylet #sobrat:hover,#vylet .rub-perv:hover{background:#ffdb58}
+#vylet #gruppa{font-size:22px}
+#vylet button:disabled{opacity:.52;cursor:default}
+#napravleniya{flex:1}
+#plitochki,#vylet #marsh{position:static;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(220px,33dvh,350px);gap:16px;overflow:auto;align-content:start;padding:4px 4px 16px;overscroll-behavior:contain}
+#vylet #plitochki button{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 75px;overflow:hidden;text-align:left;padding:0;background:#251f62}
+#vylet #plitochki button:hover,#vylet #plitochki [aria-pressed=true]{box-shadow:0 0 0 3px #ffcb17}
+#plitochki img{width:100%;height:100%;object-fit:cover}
+#plitochki span{align-self:center;padding:4px 12px;overflow-wrap:normal;hyphens:manual}
+#plitochki [data-nomer]:before{content:attr(data-nomer)}
+#vylet #marsh{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:108px;max-width:940px;margin:4vh auto}
+#vylet #marsh button{display:grid;place-items:center;gap:4px;align-content:center;font-size:22px;grid-column:auto}
+#marsh span{font-size:18px;font-weight:500}
+#poryadok{grid-column:1/-1;overflow:auto;max-height:64px;margin:0;font-size:18px;line-height:1.2}
+#poryadok:empty{display:none}
+@media(max-width:1050px){#plitochki{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ #vylet{padding:calc(12px + env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+ #vylet[open],#napravleniya{gap:12px}
+ #vylet header{grid-template-columns:1fr;gap:10px}
+ #vylet button,#vylet #gruppa,#vylet #marsh button{font-size:18px;min-height:52px;padding:6px}
+ #vylet #nazad{padding:0 14px}
+ #kategorii{grid-template-columns:1fr;gap:8px}
+ #vylet #gruppa{width:100%;padding:0 12px}
+ #plitochki{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:222px;gap:10px}
+ #vylet #plitochki button{grid-template-rows:minmax(0,1fr) 84px;font-size:18px;line-height:1.08}
+ #plitochki span{padding:4px 8px}
+ #vylet #marsh{gap:10px;margin:0;grid-auto-rows:118px}
+ #vylet #marsh button{overflow-wrap:anywhere}
+}
+/* Отводим стрелку от морды при приближении камеры. */
+#znak svg{transition:opacity .16s}
+#znak.primerka svg{opacity:0}
+#gard .ve[aria-pressed=true]:after,#plitochki [data-nomer]:before{font-family:system-ui,sans-serif}
+#vylet #plitochki [aria-pressed=true]{color:#fff}
+#vylet #razdel [aria-pressed=true]:hover{background:#ffdb58}
+#vylet #marsh button{white-space:normal;min-width:0;text-wrap:balance;line-height:1.15}
+#vylet #kategorii:has(#desyat[hidden]){grid-template-columns:1fr}
+#karta #kniz [data-m=kultura]{grid-column:auto}
+#karta #kniz [data-m]{padding:5px 4px;min-height:54px}
+#karta #kniz{grid-auto-rows:minmax(52px,auto)}
+#iz .avtory,#iz .gl,#iz p,#iz a,#itog p,#mspis button span{font-size:18px}
+body.naKarte .hud,body.naKarte #zab{transition:none!important;visibility:hidden!important}
+@media(min-width:1100px){
+ body.igra #malo :is(#gar,#mes){width:202px;padding:0 6px;justify-content:center}
+ #pognali{bottom:24px}
+}
+@media(max-width:820px) and (min-height:561px){
+ body.igra #malo #gar{top:calc(190px + env(safe-area-inset-top));width:calc(100vw - 184px);height:50px;justify-content:center}
+ body.igra #malo #mes{width:calc(100vw - 250px);justify-content:center}
+ #karta #kniz{grid-auto-rows:minmax(50px,auto);gap:6px}
+ #karta #kniz [data-m]{min-height:52px;padding:4px;letter-spacing:-.35px}
+ #karta #panelPut{max-height:64dvh}
+ #vylet #marsh button{font-size:18px;letter-spacing:-.3px;white-space:normal}
+ #vylet #marsh{grid-auto-rows:114px}
+ #vylet #plitochki button{grid-template-rows:minmax(0,1fr) 90px}
+}
+/* На сцене оставляем только выход, переключение номера, реплику и звук. */
+body.shou #zab,body.shou #obl,body.shou #malo{display:none!important}
+#gard .ve[aria-pressed=true]:after{content:"";background:#ffc400;border:8px solid #ffc400;box-sizing:border-box}
+#gard .ve[aria-pressed=true]:before{content:"";position:absolute;right:20px;top:15px;width:8px;height:15px;transform:rotate(43deg);border:solid #100d35;border-width:0 3px 3px 0;z-index:2}
+@media(max-width:820px) and (min-height:561px){
+ #lev #hod>div{display:none}
+ #lev #hod:not(:empty){line-height:1.15}
+ #mesto.sfoto h2{overflow-wrap:anywhere}
+}
+/* Для изменённых вещей используем кадры с новыми моделями. */
+#gard .ve:is([data-id=zh],[data-id=beska],[data-id=treug]) i{background-size:contain;background-repeat:no-repeat;background-position:center!important}
+#gard .ve[data-id=zh] i{background-image:url(kartinki/primerka-zh.webp);filter:brightness(1.29)}
+#gard .ve[data-id=beska] i{background-image:url(kartinki/primerka-beska.webp)}
+#gard .ve[data-id=treug] i{background-image:url(kartinki/primerka-treug.webp)}
+body.gard #rep{display:none!important}
+
+body.pokaz>:not(#mir,#iz-pokaza,#sal-selector,#zvuk,#music,#rep,style,script){display:none!important}
+#iz-pokaza{position:fixed;top:calc(12px + env(safe-area-inset-top));left:16px;z-index:30;width:190px;min-height:54px;font:700 18px Geologica,sans-serif;border:0;border-radius:14px;color:#100d35;background:#ffc400;cursor:pointer}
+body:is(.len-let,.vnutri) :is(#zab,#strelka,#mesto,#nadpis,#metka,#prav,#izk){display:none!important}
+body.obletaem #strelka{display:none}
+@media(max-width:820px) and (min-height:561px){
+ body.obletaem #mesto.vid{position:fixed;top:calc(188px + env(safe-area-inset-top));bottom:auto;left:12px;right:12px;width:auto;display:block;transform:none;translate:none;text-align:center;padding:8px 12px}
+ body.obletaem #mesto :is(img,p),body.obletaem #rajon,body.obletaem #hod{display:none}
+ body.obletaem #mesto h2{font-size:19px;line-height:1.12;margin:0}
+}
+@media(max-width:820px) and (min-height:561px){
+ body.igra #lev #rajon{max-width:148px;white-space:normal;overflow-wrap:anywhere}
+}
+body.naKarte :is(#myau,#rep,#strelka,#nadpis){display:none!important}
+body.pokaz #mir{pointer-events:none}
+@media(min-width:1241px) and (min-height:561px){
+ body.obletaem #mesto{top:82px;bottom:auto;left:50%;right:auto;translate:-50% 0;width:600px;margin:0}
+}
+@media(max-width:820px) and (min-height:561px){
+ body.obletaem:has(#mesto.vid) #malo #gar{visibility:hidden!important}
+ body.obletaem #mesto{transition:none}
+}
+
+body.razvorot>:not(#mir,#myau,#zvuk,#music,#k-mestam,style,script){display:none!important}
+body.razvorot #mir{pointer-events:none}
+#k-mestam{position:fixed;right:16px;bottom:20px;z-index:3}
+#k-mestam[hidden]{display:none}
+#kniz :is(#ksam,#kub)[hidden]{display:none}
+#kniz #ksam{font-weight:750}
+/* Короткая подпись у края кадра. В списке мест фотографии остаются. */
+body.igra #mesto{position:fixed;left:20px;top:calc(332px + env(safe-area-inset-top));width:min(268px,24vw);right:auto;bottom:auto;display:block;translate:none;transform:none;margin:0;padding:12px 14px;text-align:left;pointer-events:none}
+body.igra #mesto img{display:none}
+body.igra #mesto h2{margin:0;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+body.igra #mesto p{margin:6px 0 0;font-size:18px;line-height:1.23}
+#doska{position:fixed;left:0;top:0;z-index:3;pointer-events:none;box-sizing:border-box;max-width:min(288px,43vw);padding:10px 14px;color:#fff3cf;background:#1e2330f5;border:1px solid #d4b574;border-radius:6px;box-shadow:inset 0 0 0 3px #1e2330,inset 0 0 0 4px #a08a63,0 3px 14px #05051666;font-size:18px;line-height:1.18;text-align:center;font-weight:600;white-space:pre-line}
+#doska i{position:absolute;height:2px;background:#ffdb84;transform-origin:0 50%}
+#doska i:after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;background:#ffdb84;border-radius:50%}
+@media(max-width:820px),(max-height:650px){
+ body.igra #mesto{left:10px;top:calc(188px + env(safe-area-inset-top));width:max-content;max-width:calc(100vw - 20px);padding:8px 10px}
+ body.igra #mesto p{display:none}
+ body.igra #mesto h2{font-size:18px}
+ #doska{max-width:62vw}
+}
+
+#vylet #kategorii{grid-template-columns:minmax(0,1fr) auto}
+#vylet #gruppa{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;scroll-snap-type:x proximity;overscroll-behavior:contain}
+#vylet #gruppa button{flex:0 0 202px;scroll-snap-align:start;min-height:60px}
+#vylet #desyat{min-width:202px}
+@media(max-width:820px){
+ #vylet #kategorii{grid-template-columns:minmax(0,1fr);gap:6px}
+ #vylet #gruppa button{flex-basis:165px}
+}
+html body.igra #malo #gar,html body #malo #gar{width:54px;min-width:54px;height:54px;min-height:54px;padding:0;justify-content:center}
+html body #malo #gar svg{display:block;width:32px;height:32px}
+html body.igra #prav .vyp>.kn{white-space:normal;padding:6px 10px;gap:6px;min-height:58px}
+@media(min-width:821px){
+}
+html body.igra #prav .vyp>.kn b{font-size:18px;line-height:1.12;text-align:left;white-space:normal;overflow:visible;flex:1;min-width:0}
+@media(max-width:820px){
+ html body.igra #prav .vyp>.kn svg:not(.str){display:none}
+ html body.igra #prav .vyp>.kn{min-height:52px;padding:4px 8px}
+}
+#pastor{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top));left:50%;translate:-50% 0;width:max-content;max-width:calc(100vw - 172px);background:#0b0838dd;color:white;border-radius:16px;font-size:19px;line-height:1.22;padding:12px 18px;text-align:center;pointer-events:none;animation:pastor-out .8s ease 8s forwards}
+@media(max-width:650px){#pastor{left:12px;translate:none;max-width:calc(100vw - 94px);font-size:18px}}
+@media(max-width:599px){body.annen:has(#rep.vid) #pastor{visibility:hidden;animation-play-state:paused}}
+@keyframes pastor-out{to{opacity:0}}
+@media(max-width:520px){
+ #vylet #plitochki{grid-auto-flow:dense}
+}
+
+#first-cat{position:fixed;inset:0;margin:auto;width:min(96vw,83vh);pointer-events:none}
+body:not(.gotovo) #gak{background:linear-gradient(90deg,#ffc400 var(--ready,0%),#ffdc79 var(--ready,0%))}
+#vylet #gruppa button[aria-pressed=true]:hover{background:#ffdb58;color:#100d35}
+@media(max-width:820px){
+ body.igra:has(#mesto.vid) #lev #rajon{display:none}
+ body.igra #lev #rajon{margin-top:32px;max-width:calc(100vw - 100px);width:max-content;overflow-wrap:normal;white-space:normal}
+ body.igra:not(.obletaem) #mesto{height:max-content;bottom:auto!important;top:calc(246px + env(safe-area-inset-top))}
+ body.igra #mesto:not(.vid){visibility:hidden}
+}
+#gard{user-select:none;-webkit-user-select:none}
+
+/* Вкладки делят свободное место с учётом длины названий. */
+#gard #gam{grid-template-columns:repeat(6,auto)}
+#gard #gam button{white-space:nowrap}
+#gard #gas[aria-labelledby=ga-kover]{scroll-padding:3px;overscroll-behavior:contain}
+#gard .ve.kover{scroll-snap-align:start}
+#gard .ve.kover b{font-size:18px;line-height:1.12}
+@media(max-width:820px) and (min-height:561px){
+ #gard #gas[aria-labelledby=ga-kover]{grid-auto-columns:166px;scroll-snap-type:x proximity}
+}
+#gard .ve.kover i{background-size:contain;background-position:center;background-repeat:no-repeat}
+#gard .ve.kover[aria-busy=true] i{opacity:.6}
+@media(max-width:375px){
+ #gard #gam{grid-template-columns:repeat(3,1fr)}
+ #gard #gam button{min-height:42px}
+ #gard{height:min(416px,54dvh)}
+}
+
+/* На телефоне выход и ускорение образуют нижнюю пару. */
+html body.obletaem #zab #obl{background:#ffc400;color:#0b0838}
+@media(max-width:820px) and (min-height:561px){
+ html body.obletaem #zab #obl,html body.obletaem #bystro{
+  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));width:calc(50vw - 19px);
+  height:52px;min-height:52px;padding:4px 6px;font-size:18px;border-radius:12px
+ }
+ html body.obletaem #zab #obl{left:16px;right:auto}
+ html body.obletaem #bystro{right:16px}
+ html body.obletaem #zab{bottom:calc(74px + env(safe-area-inset-bottom));grid-auto-rows:52px}
+}
+#sal-selector{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:31;display:flex;gap:7px}
+#sal-selector button{width:clamp(44px,12vw,56px);aspect-ratio:1;border:0;border-radius:14px;background:#ffc400;color:#110e32;font:750 20px Geologica,sans-serif;cursor:pointer;box-shadow:0 3px 7px #110e3266}
+body.salut #zab button:not(#obl){display:none}
+body:is(.naKarte,.len-let,.shou,.vnutri) #sal-selector,body:has(dialog[open]) #sal-selector{display:none}
+@media(max-width:820px){
+ body.salut #sal-selector{bottom:auto;top:calc(72px + env(safe-area-inset-top));gap:5px}
+ body.salut :is(#lev,#vypm,#gar,#mesto,#metka,#rechka div){display:none!important}
+ body.salut #sal-selector button{width:min(12vw,48px)}
+ body.salut #zab button:not(#obl){display:none}
+ body.salut:not(.obletaem) #zab #obl{display:none}
+ body.salut #dj{bottom:18px}
+ body.salut #rechka{background:none;padding:0}
+}
+
+/* Водная прогулка */
+#rechka{position:fixed;z-index:12;left:50%;top:24px;transform:translateX(-50%);width:min(680px,52vw);display:flex;gap:16px;padding:14px 20px;align-items:center;background:#15132bee;color:#fff;border-radius:24px;font-size:19px;line-height:1.22}
+#rechka b{color:#ffda73}#rechka p{margin:4px 0 0}#rechka button{flex:none;padding:12px 18px;font-size:19px;background:#ffcf51;color:#271d30;border-radius:24px}
+.po-reke :is(#mesto,#strelka,#metka,#rajon,#hod,#myau),body:has(#gard[open]) #rechka{display:none!important}
+@media(max-width:760px){
+ #rechka{width:calc(100% - 20px);box-sizing:border-box;top:calc(136px + env(safe-area-inset-top));font-size:18px;display:block;padding:12px 14px;text-align:center}
+ #rechka button{position:absolute;top:-124px;left:2px;min-height:60px;width:146px;padding:8px 5px;white-space:normal;justify-content:center}
+ body.po-reke #malo #gar{position:fixed;top:calc(74px + env(safe-area-inset-top));left:12px;right:auto}
+ body.po-reke:has(.menu:not([hidden])) #rechka{display:none}
+ .po-reke #mini{display:none!important}
+}
+
+/* Все разделы видны без горизонтальной прокрутки. */
+#vylet #gruppa{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;overflow:visible}
+#vylet #gruppa button{min-height:52px;min-width:0;padding:5px}
+#vylet #plitochki{grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-width:var(--limit);align-self:center;grid-auto-rows:clamp(204px,31dvh,300px)}
+#vylet #plitochki span{overflow-wrap:anywhere;hyphens:manual}
+#vylet #marsh{max-width:1160px;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:auto;gap:14px;margin:0 auto}
+#vylet #marsh h2{grid-column:1/-1;font-size:23px;margin:12px 0 0;text-align:left;color:#ffdc79}
+#vylet #marsh button{grid-column:span 3;min-height:102px;background:#322c73;color:white}
+#vylet #marsh :is([data-m=top],[data-m=svoboda]),#vylet #marsh #sobrat{grid-column:span 4}
+#vylet #marsh button:hover{background:#50489c}
+#vylet #marsh #sobrat{background:#ffc400;color:#100d35}
+#vylet #marsh #sobrat:hover{background:#ffdb58}
+@media(max-width:1050px){
+ #vylet #plitochki{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #vylet #plitochki button:last-child:nth-child(odd){grid-column:1/-1}
+ #vylet #kategorii{grid-template-columns:1fr}
+ #vylet #marsh button,#vylet #marsh :is([data-m=top],[data-m=svoboda]){grid-column:span 6}
+ #vylet #marsh #sobrat{grid-column:1/-1}
+}
+@media(max-width:700px){
+ #vylet #marsh{gap:8px;padding-bottom:6px}
+ #vylet #marsh h2{font-size:19px;margin:5px 0 0}
+ #vylet #marsh button{min-height:63px;height:auto;padding:4px 5px;line-height:1.1}
+ #vylet #marsh span{display:none}
+ #vylet #gruppa{grid-template-columns:1fr 1fr;gap:6px}
+ #vylet #gruppa button{min-height:44px}
+ #vylet #plitochki{grid-auto-rows:224px}
+ #vylet #napravleniya{overflow-y:auto}
+ #vylet #kategorii{flex:none}
+ #vylet #plitochki{min-height:min(230px,32dvh)}
+}
+
+#lev #hod strong{display:block;text-align:center;background:#ffc400;color:#100d35;border-radius:14px;padding:10px 6px;min-width:116px;margin-top:7px;line-height:1.2;font-size:18px}
+body.naKarte #rechka{display:none}
+@media(max-width:700px){
+ body.igra:not(.naKarte):has(#mesto.vid) #lev #hod:not(:empty){visibility:visible;position:fixed;top:calc(138px + env(safe-area-inset-top));right:10px;padding:0;background:none}
+ body.igra:has(#mesto.vid) #hod :is(b,span){display:none}
+}
+
+#music[aria-pressed=true] .net{display:none}
+html body #music[aria-pressed=false],html body #zvuk[aria-pressed=false]{color:#ffda68}
+#karta #kzak{right:138px}
+@media(max-width:820px){#karta #kzak{right:82px}}
+html body.igra #prav{right:140px}
+@media(max-width:820px) and (min-height:561px){
+ html body.igra #prav{right:12px}
+ html body.igra #malo #mes{right:136px;width:calc(100vw - 300px);min-width:84px;padding:0 4px;height:52px}
+ body.igra.len-let #prav{right:140px}
+ #pastor{max-width:calc(100vw - 152px)}
+}
+#vylet header{grid-template-columns:204px 1fr 204px;align-items:center;padding-right:138px}
+#vylet #razdel{display:block;font-size:28px;text-align:center;margin:0}
+#vylet header button{width:100%;height:56px}
+#vylet #kategorii{grid-template-columns:1fr}
+#vylet #plitochki{--cols:5;--limit:1525px}
+#vylet #plitochki strong{position:absolute;top:10px;left:10px;background:#ffcf40;color:#160d39;border-radius:10px;font:650 18px/1.2 Geologica,sans-serif;padding:5px 10px}
+#vylet #plitochki button:last-child:nth-child(odd){grid-column:auto}
+@media(max-width:820px){
+ #vylet header{grid-template-columns:1fr 1fr;padding:0;gap:8px}
+ #vylet #razdel{grid-row:1;grid-column:1/-1;text-align:left;line-height:52px;font-size:24px}
+ #vylet #gruppa{display:flex;overflow:auto;gap:6px;padding:0 0 6px}
+ #vylet #gruppa button{flex:0 0 calc((100% - 16px)/3);min-height:52px}
+ #vylet #plitochki{flex:1;min-height:0}
+ #vylet #napravleniya{overflow:hidden}
+ #vylet #plitochki button{grid-template-rows:minmax(0,1fr) 76px}
+}
+body.igra #mesto.sobytie.vid p{display:block;font-size:18px}
+@media(max-width:820px){
+ body.igra.obletaem:has(#mesto.sobytie.vid) :is(#lev,#vypm){visibility:hidden}
+ body.igra.obletaem #mesto.sobytie.vid{top:calc(70px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none;translate:none}
+ body.igra.obletaem #mesto.sobytie.vid p{margin:4px 0 0;line-height:1.13}
+}
+
+@media(min-width:821px) and (min-height:716px){
+ body.salut #sal-selector{left:24px;transform:none;bottom:214px;display:flex}
+ body.salut :is(#rajon,#mesto,#hod,#metka){display:none!important}
+}
+html body #zab #obl{background:#ffc400;color:#0b0838}
+/* Вход и фасад закреплены над видом на церковь. */
+@media (min-width:821px) and (min-height:561px){
+ body:not(.salut) #zab.kirha button:nth-child(-n+2){position:fixed;top:88px;right:24px;width:228px;height:68px}
+ body:not(.salut) #zab.kirha button:nth-child(2){top:164px}
+}
+@media (max-width:820px) and (min-height:561px){
+ body:not(.salut) #zab.kirha button:nth-child(-n+2){position:fixed;top:calc(168px + env(safe-area-inset-top));left:16px;width:calc(50vw - 19px);height:52px}
+ body:not(.salut) #zab.kirha button:nth-child(2){left:auto;right:16px}
+ body.igra:has(#zab.kirha:not([hidden])) #malo #gar{top:calc(230px + env(safe-area-inset-top))!important}
+ body:has(#zab.kirha:not([hidden])) #mesto.vid{top:calc(234px + env(safe-area-inset-top))}
+}
+
+/* Выход доступен и во время загрузки истории. */
+#istoriya{inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;background:transparent;overflow:hidden;color:#fff9e9}
+#istoriya::backdrop{background:none}
+body:has(#istoriya[open])>:not(#mir,#istoriya,script,style){display:none!important}
+#istoriya .vyhod{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));min-height:52px;border-radius:30px;padding:0 26px;background:#ffda49;color:#211a12;font:700 18px Arial,sans-serif}
+
+/* Ракурс из fit(). На широком экране центр смещён на половину ширины панели. */
+body:not(.igra){background:linear-gradient(#0e0d45a6,transparent 55%),url(kartinki/primerka-gorod.webp) center/cover}
+#first-cat{inset:calc(50% + 15px) auto auto calc(50% - 240px);width:auto;height:100%;translate:-33.3333% -51.6667%;transition:opacity .45s}
+@media(orientation:portrait){
+ #first-cat{inset:calc(50% - min(185px,24dvh) + 33px) auto auto 50%;translate:-50% -31.9905%}
+}
+body.fitting #first-cat,body.igra #first-cat{opacity:0}
+body.fitting #mir{opacity:1;transition:none}
+body:not(.igra) #pognali{display:none!important}
+body:not(.igra) #gard #gam button:focus{outline:none}
+body.saved-look #first-cat{display:none}
+body.saved-look:not(.fitting):has(#oshibka[hidden]){visibility:hidden}
+body.saved-look:not(.fitting) #gard{visibility:hidden}
+#rug-cat{position:fixed;inset:0;pointer-events:none}
+@media(max-width:820px) and (min-height:561px){
+ body:not(.igra){background-size:100% 100%,auto calc(100dvh - min(370px,48dvh) + 28px);background-position:center,center top;background-repeat:no-repeat;background-color:#100d35}
+}
+#gard .ve[data-id=frak] i{background:url(kartinki/primerka-frak.webp) center/contain no-repeat #26206a!important}
+
+/* Облачко 1, v15-vybor/mur.css. Размер ограничивает свободный участок кадра. */
+html body:not(.shou) :is(#rep,#myau){
+ position:fixed;pointer-events:none;translate:none;transform:none!important;bottom:auto;right:auto;margin:0;
+ isolation:isolate;display:grid;place-items:center;width:max-content;min-width:min-content;
+ max-width:calc(100vw - 20px);padding:0;min-height:94px;
+ text-align:center;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none;
+ color:#161331;background:none;border:0;opacity:0;
+ transition:opacity .15s
+}
+html body:not(.shou) :is(#rep,#myau).vid{opacity:1;animation:pop-mur .29s ease-out}
+@keyframes pop-mur{from{scale:.48;rotate:-5deg;opacity:0}71%{scale:1.035;rotate:1deg}to{scale:1;rotate:0deg}}
+:is(#rep,#myau) svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 6px 0 #0d0a3580) drop-shadow(0 10px 15px #08062938)}
+:is(#rep,#myau) span{font:700 clamp(34px,3.7vw,58px)/1 EkRuka,cursive;letter-spacing:-.02em;transform:rotate(-3deg);padding: .44em 1em .49em}
+:is(#rep,#myau).long span{font:600 clamp(18px,1.6vw,27px)/1.16 Geologica,sans-serif;letter-spacing:-.025em;transform:none;padding:1.38em 2.28em 1.52em}
+@media(max-width:820px){
+ body.igra:has(#rep.vid,#myau.vid) :is(#mesto:not(.sobytie),#rajon){visibility:hidden}
+ :is(#rep,#myau) span{font-size:42px;padding:.4em .75em .48em}
+ :is(#rep,#myau).long span{padding:.94em 1.84em 1.14em}
+ html body:not(.shou) :is(#rep,#myau){min-height:76px}
+}
+@media(prefers-reduced-motion:reduce){html body:not(.shou) :is(#rep,#myau).vid{animation:none;transition:none}}
+body.gard:not(.gotovo) #myau.vid{visibility:hidden}
+#weather,#weather-list{position:fixed;z-index:14;right:calc(76px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top))}
+#weather{display:grid;place-items:center;padding:0;min-width:52px;width:52px;height:52px;min-height:52px;background:#100f3bd9;color:white;border:1px solid #ffffff52;border-radius:15px}
+#weather.active,#weather[aria-expanded=true]{color:#ffd447}
+#weather-list:not([hidden]){display:grid;gap:6px;grid-template-columns:repeat(2,1fr);width:286px;right:16px;top:calc(72px + env(safe-area-inset-top));padding:8px;background:#100f3bf5;border-radius:20px}
+#weather-list button{background:#ffc400;border-radius:14px;color:#110e32;font:750 18px/1.1 Geologica,sans-serif;height:60px;cursor:pointer}
+#weather-list button[aria-pressed=true]{background:#fff4cc}
+body:not(.igra) :is(#weather,#weather-list),body:is(.naKarte,.vnutri,.shou,.salut,.len-let,.po-reke,.annen,.pokaz,.razvorot) :is(#weather,#weather-list),body:has(dialog[open]) :is(#weather,#weather-list){display:none!important}
+@media(max-width:820px){
+ #weather-list:not([hidden]){width:calc(100vw - 20px);right:10px;grid-template-columns:repeat(3,1fr)}
+ #weather-list button{padding:0 2px}
+}
+@media(max-width:820px){
+ body:has(#weather-list:not([hidden])) :is(#mini,#gar,#prav){visibility:hidden!important}
+}
+
+/* Первая примерка модальная. Обе кнопки доступны внутри её нижней строки. */
+body:not(.igra) #ga-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body:not(.igra) #gard #izk{position:static;order:0;margin:0;width:100%;border:0;border-radius:12px;padding:0 4px;background:#ffc400;color:#0b0838;font:700 20px Geologica,sans-serif}
+body:not(.igra) #gard #gak{font-size:20px;padding:0 4px}
+@media(min-width:1051px){
+ #vylet #gruppa{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #vylet #napravleniya:has(#gruppa button:nth-child(2)[aria-pressed=true]) #plitochki{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#mspis .lichnye button{justify-content:center;align-items:center;background:#ffc400;color:#0b0838;font-weight:750;padding:5px}
+#mspis .lichnye button:hover{background:#ffda52}
+body:has(#svoi[aria-pressed=true]) #mspis .lichnye{display:none}
+@media(min-width:700px){#mspis div.lichnye{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* На время короткой сценки убираем только подпись. Выход с реки остаётся. */
+body.nomer #rechka div{display:none}
+body.nomer #rechka{background:none;justify-content:center}
+@media(max-width:820px){body.nomer #mini,body.nomer #rajon{visibility:hidden}}
+@media(max-width:600px){
+ #vylet #plitochki :is([data-place=admir],[data-place=aleks],[data-place=petro],[data-place=ohta],[data-place=blag]) span{
+  padding-inline:5px;letter-spacing:-.65px
+ }
+}
+
+@font-face{font-family:EkRuka;src:url(shrift/caveat-cyrillic.woff2) format("woff2");font-weight:700;font-display:swap}
+/* v15-vybor/mur.css, #zastavka-3. Панель сохраняет геометрию для камеры примерки. */
+body:has(#gard #znak){visibility:visible!important;background:#100d35}
+body #gard[open]:has(#znak){visibility:visible;background:none;box-shadow:none;border-color:transparent}
+#gard:has(#znak)>:not(#znak){display:none!important}
+#gard #znak{position:fixed;inset:0;isolation:isolate;overflow:hidden;color:white;background:#100d35;font:500 18px/1.3 Geologica,sans-serif}
+#znak picture,#znak img,#znak:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+#znak:after{content:"";background:linear-gradient(#09082d55,transparent 21%,transparent 74%,#09061e8c),radial-gradient(ellipse at 39% 50%,transparent 42%,#0808254d)}
+#znak .brand{position:absolute;top:calc(max(clamp(16px,3.6vh,42px),env(safe-area-inset-top)) + 10px);font:700 40px/1 EkRuka,cursive;left:3.5vw;transform:rotate(-5deg);text-shadow:0 2px 8px #100d3560}
+#znak #intro{position:absolute;left:70%;top:47%;width:min(41vw,560px);transform:translate(-50%,-50%);text-align:center;align-items:center;display:flex;flex-direction:column;gap:38px;--tube:#c3fff5;--neon:#00e5d3;--line:#ff96c9;--halo:#ff47aa}
+#znak #sign{position:relative;width:100%;border:3px solid var(--line);box-shadow:0 0 4px white,0 0 16px var(--halo),inset 0 0 18px var(--halo),0 16px 54px #160c3b99;background:#0c1035e8;border-width:3px 0;transform:rotate(-3deg);padding:32px 18px}
+#znak #sign h1{padding-block:.14em;margin:-.14em 0 6px;font:700 clamp(58px,6.2vw,92px)/1 EkRuka,cursive;letter-spacing:-.05em;color:var(--tube);text-shadow:0 0 3px #fff,0 0 10px var(--neon),0 0 26px var(--neon),0 0 49px var(--neon)}
+#znak #sign p{margin:0;font-size:clamp(19px,1.66vw,26px);text-wrap:balance;line-height:1.32;letter-spacing:-.018em;white-space:pre-line}
+#znak #fit{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:28px;padding:0;cursor:pointer;touch-action:manipulation;font:650 20px/1.3 Geologica,sans-serif;background:#ffcd29;color:#100d35;width:min(100%,360px);height:56px;gap:12px;box-shadow:0 6px 24px #14092a30}
+#znak #fit:hover{background:#ffdc68}
+#znak #fit:focus-visible{outline:3px solid white;outline-offset:3px}
+#znak #fit svg{width:28px;height:28px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linejoin:round;stroke-linecap:round}
+@media(max-width:1000px){#znak #intro{left:73%}}
+@media(max-aspect-ratio:4/5),(max-width:760px){
+ #znak .brand{top:max(14px,env(safe-area-inset-top));font-size:34px}
+ #znak #intro{left:50%;width:min(92vw,450px);top:calc(81px + max(0px,env(safe-area-inset-top) - 14px));transform:translateX(-50%);gap:0;bottom:calc(84px + max(0px,env(safe-area-inset-bottom) - 14px));justify-content:space-between}
+ #znak #sign{width:98%;padding:13px 14px 17px;border-width:2px 0;transform:rotate(-2deg)}
+ #znak #sign h1{font-size:clamp(42px,12vw,54px)}
+ #znak #sign p{font-size:18px;line-height:1.2;letter-spacing:-.028em}
+ #znak #fit{width:94%;height:46px;font-size:18px}
+}
+@media(max-height:740px) and (orientation:portrait){#znak #intro{top:54px;bottom:22px}#znak .brand{font-size:26px;top:8px}#znak #sign h1{font-size:34px}}
+@media(max-height:530px) and (orientation:landscape){#znak #intro{top:50%;bottom:auto;left:73%;width:45vw;gap:14px;transform:translate(-50%,-50%)}#znak #sign{padding:10px}#znak #sign h1{font-size:38px}#znak #sign p{font-size:18px}}
+</style></head><body>
+<canvas id="mir" tabindex="-1" aria-label="Полёт на ковре над Петербургом"></canvas>
+<picture><source media="(orientation:portrait)" data-src="kartinki/primerka-390.webp"><img id="first-cat" data-src="kartinki/primerka-1440.webp" alt="Барсик на ковре"></picture>
+<script>
+ window.oshibkaStarta=()=>{
+  document.getElementById('gard')?.close();
+  document.getElementById('first-cat').hidden=true;
+  document.getElementById('oshibka').hidden=false
+ };
+</script>
+<main id="zast"><button id="pognali">Погнали</button><p id="oshibka" hidden>Не получилось открыть город. Обнови страницу или зайди из другого браузера.</p><button id="poletel" hidden disabled>Полетели</button></main>
+<dialog id="vylet" aria-label="Куда летим?">
+ <header><button id="nazad">К Барсику</button><h2 id="razdel">Места</h2><button id="sobrat">Свой маршрут</button></header>
+ <section id="napravleniya">
+  <div id="kategorii"><div id="gruppa" role="group" aria-label="Группа мест"></div></div>
+  <div id="plitochki"></div>
+  <footer id="nabor" hidden><p id="poryadok" role="status"></p><button id="ochistit">Сбросить</button><button id="vput">Лететь</button></footer>
+ </section>
+ <footer id="vylet-about"><button type="button" id="mespro">О проекте</button></footer>
+</dialog>
+<div id="myau" aria-hidden="true">Мяу!</div><div id="metka" aria-hidden="true"></div>
+<div class="hud" id="lev"><button id="mini" aria-label="Открыть карту города"><canvas id="mk"></canvas></button><p id="rajon"></p><button id="hod" aria-live="polite"></button></div>
+<div class="hud vsegda" id="prav"><div class="vyp" id="vypm"><button class="kn" aria-expanded="false" aria-haspopup="true" aria-label="Выбор музыки"><b>Драм-н-бейс</b><svg class="ik str" viewBox="0 0 26 26" aria-hidden="true"><path d="M7 10.5l6 6 6-6"/></svg></button><div class="menu" role="menu" hidden><button class="kn" role="menuitemradio" data-n="flow">Питер Флоу</button><button class="kn" role="menuitemradio" data-n="db">Драм-н-бейс</button><button class="kn" role="menuitemradio" data-n="fh">Французский хаус</button><button class="kn" role="menuitemradio" data-n="fu">Фанк</button><button class="kn" role="menuitemradio" data-n="sw">Синтвейв</button><button class="kn" role="menuitemradio" data-n="fo">Фонк</button><button class="kn" role="menuitemradio" data-n="dj">Диджейский сет</button><button class="kn" role="menuitemradio" data-n="ha">Хаус</button><button class="kn" role="menuitemradio" data-n="lo">Лоу-фай</button><button class="kn" role="menuitemradio" data-n="ja">Джаз</button><button class="kn" role="menuitemradio" data-n="kl">Классика</button><button class="kn" role="menuitemradio" data-n="sl">Случайно</button><button class="kn dal" id="sled" role="menuitem" hidden>Следующий трек</button><p id="trek" role="status" hidden></p></div></div></div>
+<div class="hud vsegda" id="malo"><button class="kn" id="gar" aria-label="Гардероб Барсика" aria-haspopup="dialog"><svg class="ik" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 10.5V9.2a2.9 2.9 0 1 0-2.9-2.9M13 10.5L2.8 18.2c-1 .8-.5 2.3.8 2.3h18.8c1.3 0 1.8-1.5.8-2.3z"/></svg></button><button class="kn" id="mes" aria-haspopup="dialog">Места</button><button class="kn" id="music" aria-pressed="true" aria-label="Музыка" title="Музыка"><svg class="ik" viewBox="0 0 26 26" aria-hidden="true"><path d="M10 19V6l11-2v13"/><circle cx="7" cy="19" r="3"/><circle cx="18" cy="17" r="3"/><path class="net" d="M3 3l20 20"/></svg></button></div>
+<button class="hud" id="obl" hidden><b></b><span></span></button><button class="hud" id="bystro">Быстрее</button><div id="dj" aria-label="Управление полётом" role="group"><i></i></div>
+<div id="mesto" role="status"><h2></h2><p></p></div><div id="verh"><div id="nadpis" role="status"></div></div>
+<div id="karta" role="dialog" aria-modal="true" aria-labelledby="kzag" hidden><canvas id="kcv" aria-label="Карта Петербурга"></canvas><section id="panelPut"><div id="kverh"><h2 id="kzag">Куда летим?</h2><p id="kpod" role="status"></p></div><div id="kniz"><button class="kn" data-m="top" aria-pressed="true">Облететь топ-10</button><button class="kn" data-m="dvorcy" aria-pressed="false">Дворцы и соборы</button><button class="kn" data-m="mosty" aria-pressed="false">Мосты и вода</button><button class="kn" data-m="svoboda" aria-pressed="false">Свободный полёт</button><button class="kn" data-m="kultura" aria-pressed="false">Культурная программа</button><button class="kn" data-m="lit" aria-pressed="false">Литературный Петербург</button><button class="kn" data-m="fontanka" aria-pressed="false">Фонтанка</button><button class="kn" data-m="moyka" aria-pressed="false">Мойка</button><button class="kn" data-m="neva" aria-pressed="false">Нева</button><button class="kn" data-m="zaliv" aria-pressed="false">Финский залив</button><button class="kn" id="svoi" aria-pressed="false">Свой маршрут</button><button class="kn" id="kspis" aria-haspopup="dialog">Список мест</button><ol id="tochki" aria-label="Порядок мест" hidden></ol><button class="kn" id="kub">Сбросить</button><button class="kn" id="ksam" hidden>Управлять ковром</button><button class="kn" id="klet">Лететь</button></div></section><button class="kn" id="kzak">Закрыть</button><div id="kmas"><button class="kn" id="kpl" aria-label="Ближе"><svg class="ik" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 5v16M5 13h16"/></svg></button><button class="kn" id="kmi" aria-label="Дальше"><svg class="ik" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 13h16"/></svg></button></div><p id="kosm">© участники OpenStreetMap</p></div>
+<dialog id="gard" aria-labelledby="gah">
+<div id="znak">
+ <picture><source media="(max-aspect-ratio: 4/5)" srcset="kartinki/zastavka-390.webp"><img fetchpriority="high" src="kartinki/zastavka-1440.webp" alt="Барсик на ковре над ночным Петербургом"></picture>
+ <span class="brand">Мур. Питер</span>
+ <section id="intro" data-style="3">
+  <div id="sign"><h1>Мур. Питер</h1><p>Сегодня бесплатно покажу тебе
+ночной Питер и расскажу пару баек.</p></div>
+  <button id="fit" autofocus><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M10 7a3 3 0 1 1 5.2 2L13 11 2.5 18a1.6 1.6 0 0 0 1 3h19a1.6 1.6 0 0 0 1-3L13 11"/></svg><span>Какой сегодня образ?</span></button>
+ </section>
+</div>
+<div id="gav"><h2 id="gah">В чём летим?</h2><button id="gaz" aria-label="Закрыть"><svg class="ik" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 6l14 14M20 6L6 20"/></svg></button></div><div id="gam" role="tablist" aria-label="Гардероб"><button role="tab" id="ga-glaza" data-m="glaza" aria-controls="gas">Очки</button><button role="tab" id="ga-golova" data-m="golova" aria-controls="gas">Голова</button><button role="tab" id="ga-telo" data-m="telo" aria-controls="gas">Тело</button><button role="tab" id="ga-sheya" data-m="sheya" aria-controls="gas">Шея</button><button role="tab" id="ga-spina" data-m="spina" aria-controls="gas">Спина</button><button role="tab" id="ga-kover" data-m="kover" aria-controls="gas">Ковёр</button></div><div id="gas" role="tabpanel"><button class="ve" data-id="zh" aria-pressed="false"><i style="background-position:0% 0%"></i><b>Жёлтые очки</b></button><button class="ve" data-id="krug" aria-pressed="false"><i style="background-position:20% 0%"></i><b>Круглые очки поэта</b></button><button class="ve" data-id="serdce" aria-pressed="false"><i style="background-position:40% 0%"></i><b>Очки-сердечки</b></button><button class="ve" data-id="avia" aria-pressed="false"><i style="background-position:60% 0%"></i><b>Очки с закатом</b></button><button class="ve" data-id="letn" aria-pressed="true"><i style="background-position:80% 0%"></i><b>Лётные очки</b></button></div><div id="gan"><p id="gat" role="status">На Барсике: лётные очки, шапка-ушанка, тельняшка</p><div id="ga-actions"><button id="izk" aria-haspopup="dialog">О проекте</button><button id="gak">Погнали</button></div></div></dialog>
+<script>
+ // До загрузки модуля гардероб уже на месте. Сохраняем ранние нажатия по порядку.
+ if(!new URLSearchParams(location.search).has('salut')){
+  const panel=document.querySelector('#gard');
+  const intro=document.querySelector('#znak');
+  function dress(){
+   intro.remove();panel.setAttribute('aria-labelledby','gah');
+   panel.dispatchEvent(new Event('dress'));
+   if(!document.body.classList.contains('fitting')){
+    const cat=document.querySelector('#first-cat'),source=cat.previousElementSibling;
+    source.srcset=source.dataset.src;cat.src=cat.dataset.src
+   }
+   panel.querySelector('#ga-glaza').focus({preventScroll:true});
+   panel.removeEventListener('cancel',skip,true)
+  }
+  function skip(e){e.preventDefault();e.stopImmediatePropagation();dress()}
+  panel.setAttribute('aria-labelledby','sign');
+  panel.addEventListener('cancel',skip,true);
+  intro.querySelector('#fit').onclick=e=>{e.stopPropagation();dress()};
+  window.primerkaQueue=[];
+  panel.querySelector('#ga-glaza').setAttribute('aria-selected','true');
+  panel.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(b&&window.primerkaQueue)window.primerkaQueue.push(b.id?'#'+b.id:'[data-id="'+b.dataset.id+'"]')
+  });
+  panel.oncancel=e=>{e.preventDefault();window.primerkaQueue?.push('#gak')};
+  panel.showModal();
+  // Не смешиваем сохранённую одежду со стартовой.
+  try{
+   const d=JSON.parse(localStorage.getItem('kover-garderob'));
+   if(d?.n&&(d.n.glaza!=='letn'||d.n.golova!=='ushanka'||d.n.telo!=='teln'||d.n.sheya||d.n.spina||d.kover&&d.kover!=='kover'))document.body.classList.add('saved-look')
+  }catch{}
+ }else document.querySelector('#znak').remove()
+</script>
+<dialog id="itog" aria-labelledby="ith"><h2 id="ith">Прилетели</h2><p id="itt"></p><dl id="ciferki"></dl><div class="ryad"><button id="itm">Ещё маршрут</button><button id="itz">Лететь дальше</button></div></dialog>
+<dialog id="iz" aria-label="О проекте"><iframe id="iz-frame" title="О проекте"></iframe></dialog>
+<dialog id="mest" aria-labelledby="mesh"><div id="mesv"><h2 id="mesh">Места</h2><button id="mesz" aria-label="Закрыть"><svg class="ik" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 6l14 14M20 6L6 20"/></svg></button></div><div id="mspis"></div><div id="mvybor"><button id="msvoi" class="kn">Свой маршрут</button><button id="mkarta" class="kn">На карту</button></div></dialog><div id="shtora" aria-hidden="true"></div>
+<script type="module" src="igra.js" onerror="oshibkaStarta()"></script></body></html>
