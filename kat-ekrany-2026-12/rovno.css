@@ -199,7 +199,7 @@ body.rv-b #rv#rv#rv .rv-btn.is-main:hover,body.rv-c #rv#rv#rv .rv-btn.is-main:ho
 /* градиент живёт только в заявке */
 html body.rv-b #rv .rv-form :is(#ccv1-root,.ccv1):not(#ccv1-n1):not(#ccv1-n2) .wrap,html body.rv-c #rv .rv-form :is(#ccv1-root,.ccv1):not(#ccv1-n1):not(#ccv1-n2) .wrap{background:var(--rv-grad)!important}
 html body #rv#rv#rv .rv-fp{margin:12px auto 0!important;max-width:640px;width:100%;font-size:18px;line-height:27px;text-align:center!important;color:#0a0a0a}
-#rv .rv-form .ccv1 .fld input[type=tel]{width:100%!important;flex:1 1 auto;min-width:0;text-align:left}
+html body #rv#rv#rv#rv .rv-form .ccv1 .fld input[type=tel]{width:9em!important;text-align:left}
 #rv#rv#rv .rv-faq>div{min-width:0;grid-template-columns:minmax(0,1fr)}
 /* лента логотипов как на главной */
 html body #rv#rv#rv .client-logos{visibility:visible!important;overflow:hidden}
