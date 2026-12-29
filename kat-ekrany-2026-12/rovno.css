@@ -269,6 +269,30 @@ html body #rv#rv#rv .client-logos{visibility:visible!important;overflow:hidden}
 #rv#rv#rv .rv-sub-otz{margin:-20px 0 28px}
 @media(max-width:767px){#rv#rv#rv .rv-sub-otz{margin:-8px 0 24px}}
 @media(max-width:767px){#rv#rv#rv .rv-msg{display:grid;gap:12px}#rv#rv#rv .rv-msg .rv-btn{margin:0}#rv#rv#rv .rv-role+.rv-txt{margin-top:12px}}
+#rv#rv#rv h3.rv-h2{font-weight:700!important}
+
+#rv#rv#rv .rv-card{height:380px}
+#rv#rv#rv .rv-card::after{inset:0;background:linear-gradient(rgba(12,12,12,0) 12%,rgba(12,12,12,.78) 46%,rgba(12,12,12,.95) 74%)}
+#rv#rv#rv .rv-card p,#rv#rv#rv .rv-card small{font-size:16px;line-height:21px}
+@media(min-width:761px){#rv#rv#rv .rv-btns{display:grid;grid-template-columns:repeat(2,max-content);width:max-content}#rv#rv#rv .rv-btns .rv-btn{width:100%;min-width:275px}
+#rv#rv#rv .rv-wp{align-items:stretch}#rv#rv#rv .rv-wp>div{display:flex;flex-direction:column}#rv#rv#rv .rv-wp .rv-checks{flex:1;display:flex;flex-direction:column}#rv#rv#rv .rv-wp .rv-checks li{flex:1;display:flex;align-items:center}#rv#rv#rv .rv-wp .rv-checks li::before{top:calc(50% - 15px)}
+#rv#rv#rv .rv-hl{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 40px}}
+#rv#rv#rv .rv-exp>img{object-position:50% 25%}
+#rv#rv#rv .rv-rows.is-k{margin-top:48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#rv#rv#rv .rv-rows.is-k>div{display:block;background:var(--bg);border:0;border-radius:24px;padding:32px 36px 36px}
+#rv#rv#rv .rv-rows.is-k h3{font-size:24px;line-height:30px;margin-bottom:16px}
+#rv#rv#rv .rv-pl{display:flex;align-items:center;gap:10px;min-height:30px;font-size:17px}
+#rv#rv#rv .rv-pl img{height:28px;width:auto;display:block}
+@media(max-width:760px){#rv#rv#rv .rv-card{height:320px}#rv#rv#rv .rv-card p,#rv#rv#rv .rv-card small{font-size:15px;line-height:20px}
+#rv#rv#rv .rv-rows.is-k{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:32px}#rv#rv#rv .rv-rows.is-k>div{padding:24px 20px;border-radius:16px}#rv#rv#rv .rv-rows.is-k h3{font-size:21px;line-height:27px}
+#rv#rv#rv .rv-rate.is-3{grid-template-columns:minmax(0,1fr)}#rv#rv#rv .rv-rate.is-3 .rv-r{display:flex;flex-direction:row;align-items:center;justify-content:space-between;min-height:0;padding:16px 20px}#rv#rv#rv .rv-rate.is-3 .rv-r>div{display:flex;align-items:center;gap:10px;margin:0}
+#rv#rv#rv .rv-hl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}}
+
+@media(min-width:761px){#rv#rv#rv .rv-facts{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:12px 28px}
+#rv#rv#rv .rv-rows.is-k{grid-template-columns:minmax(0,1fr)}#rv#rv#rv .rv-rows.is-k>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:16px 40px}#rv#rv#rv .rv-rows.is-k h3{margin:0}#rv#rv#rv .rv-rows.is-k .rv-txt{columns:2;column-gap:40px}#rv#rv#rv .rv-rows.is-k .rv-txt>*{break-inside:avoid;margin:0 0 14px}}
+html body .ccv1:not(#ccv1-n1):not(#ccv1-n2):not(#ccv1-n3) .send{padding:0 16px!important}
+@media(max-width:760px){html body .ccv1:not(#ccv1-n1):not(#ccv1-n2):not(#ccv1-n3) .send .rv-ar{display:none!important}}
+@media(max-width:760px){#rv#rv#rv .rv-exp>img{aspect-ratio:1/1;height:auto;object-position:50% 0}}
 /* сильнее общих стилей каркаса */
 #rv#rv#rv .rv-q{font-size:28px!important;line-height:35px!important}
 #rv#rv#rv .rv-checks li,#rv#rv#rv .rv-grid2 li{border-top:1px solid #e1e1e1!important}
