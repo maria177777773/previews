@@ -184,3 +184,4 @@ mark{padding:1px 2px;margin:0 -2px}
 .need.ai[hidden]{display:none}
 
 @media(max-width:1000px){.cols[data-review=""]>div>*{order:1}.cols[data-review=""]>aside>.next{order:2}.cols[data-review=""]>aside>.box{order:3}}
+.own{margin-left:10px}
