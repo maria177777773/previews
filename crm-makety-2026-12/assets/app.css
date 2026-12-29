@@ -169,9 +169,16 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 .doc-t .all small{display:block;font-size:16px;font-weight:400;color:var(--mut)}.doc-t .all small:empty{display:none}
 .p-04 .top-s{visibility:hidden}
 .hub li p{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0}.hub li p span{display:flex;flex-wrap:wrap;gap:0 22px}.hx b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-@media(min-width:1001px){[data-review]>div{position:sticky}}
 @media(max-width:1000px){.ps{gap:8px}.ed{min-height:44px}.stsel{display:block;position:sticky;top:60px;z-index:5;background:var(--bg);padding:8px 0 12px;margin-bottom:8px}.stg:not(.on),.bc:not(.on),.bc>h2{display:none}.board{grid-template-columns:minmax(0,1fr)}.stg+.stg{margin-top:0}
 .talk.short li:nth-child(n+4){display:none}.all-t:not([hidden]){display:flex;width:100%;margin-top:16px}
 .p-06 .tab{display:none}.p-06 .work{padding-bottom:24px}.deals.stack tr{align-items:baseline}}
 @media(max-width:700px){.hub li p{grid-template-columns:minmax(0,1fr)}}
 .hub li p i{align-self:start}
+
+.bh:has(+.player){margin-bottom:20px}
+.p-07 dl .mk{background:none;color:var(--mut);padding:0}
+.back{display:none}
+@media(max-width:1000px){.back{display:inline-flex}}
+@media(min-width:1001px){#proto .ps{order:9;flex:1 1 100%}#proto .pl{margin-left:auto}}
+mark{padding:1px 2px;margin:0 -2px}
+.need.ai[hidden]{display:none}
