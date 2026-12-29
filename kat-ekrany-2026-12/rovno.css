@@ -319,3 +319,4 @@ html body footer.continuation-block{padding-bottom:88px!important}
 /* длинный заголовок: одна линия, не касается следующей строки */
 #rv#rv#rv .rv-h1.is-l{line-height:1.22}
 #rv#rv#rv .rv-h1.is-l .rv-u{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6C80 2 210 2 298 5' fill='none' stroke='%23ffdf4a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% 7px no-repeat;padding-bottom:2px;margin-bottom:-2px}
+#rv#rv#rv .rv-hero-p .rv-tags{top:auto!important;bottom:18px}
