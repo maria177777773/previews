@@ -160,5 +160,5 @@ select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/s
 .who{display:block;color:var(--mut);font-size:15px}.need.ai{display:block;margin-top:6px;font-size:15px;font-weight:400}.q-ai{border:2px solid #9a5b00!important}
 
 .doc-t dd.miss{color:var(--red);font-weight:500}.off b,.off td{color:var(--mut)}.off b{font-weight:500}
-.next .tl>div{padding:8px 0;gap:16px}.hx{text-decoration:none}.hub li i{font-style:normal;color:var(--mut)}
+.next .tl>div{padding:8px 0;gap:16px}.hx{text-decoration:none}.hub li i{display:inline-flex;align-items:center;min-height:44px;font-style:normal;font-size:16px;color:var(--mut)}.hub .hx{align-self:start}
 #proto select{min-width:0;max-width:100%;text-overflow:ellipsis;padding-right:32px}
