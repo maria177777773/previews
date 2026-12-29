@@ -2,7 +2,7 @@
 #rv,#rv#rv#rv *{box-sizing:border-box}
 #rv#rv#rv{--g:#0aba59;--ink:#141414;--grey:#5f6368;--bg:#f3f2ed;--line:#e1e1e1;--y:#ffdf4a;font-family:Roboto,Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.5}
 #rv#rv#rv .rv-w{width:min(1400px,calc(100% - 48px));margin:140px auto 0;padding:0}
-#rv#rv#rv .rv-hero+.rv-w{margin-top:56px}
+#rv#rv#rv .rv-hero+.rv-w{margin-top:140px}
 #rv#rv#rv p{margin:0}
 #rv#rv#rv .rv-h2{font:700 42px/46.2px Roboto,Arial,sans-serif;letter-spacing:-.84px;color:var(--ink);margin:0;max-width:980px;text-wrap:balance}
 #rv#rv#rv .rv-sub{font-size:18px;line-height:1.5;color:var(--grey);margin-top:16px;max-width:820px}
@@ -159,7 +159,7 @@ body.rv-b #rv#rv#rv .rv-btn.is-main:hover,body.rv-c #rv#rv#rv .rv-btn.is-main:ho
 @media(max-width:1100px){#rv#rv#rv .rv-cards,#rv#rv#rv .rv-vids{grid-template-columns:repeat(3,minmax(0,1fr))}#rv#rv#rv .rv-h1{font-size:48px;line-height:51px}}
 @media(max-width:760px){
 #rv#rv#rv{font-size:16px}
-#rv#rv#rv .rv-w{width:calc(100% - 24px);margin-top:100px}#rv#rv#rv .rv-hero+.rv-w{margin-top:32px}
+#rv#rv#rv .rv-w{width:calc(100% - 24px);margin-top:100px}#rv#rv#rv .rv-hero+.rv-w{margin-top:100px}
 #rv#rv#rv .rv-h2{font-size:28px;line-height:31.9px;letter-spacing:-.56px}#rv#rv#rv .rv-sub{font-size:16px;margin-top:12px}#rv#rv#rv .rv-head{margin-bottom:24px}
 #rv#rv#rv .rv-panel{padding:24px 20px;border-radius:16px}
 #rv#rv#rv .rv-hero{border-radius:0 0 32px 32px;padding:8px 0 12px}
@@ -305,3 +305,17 @@ html body .ccv1:not(#ccv1-n1):not(#ccv1-n2):not(#ccv1-n3) .send{padding:0 16px!i
 /* 29.12: лента логотипов во всю ширину, переключатель короче */
 #rv#rv#rv .logo-track{animation-duration:40s}
 @media(min-width:761px){.rv-sw{bottom:10px}.rv-sw a:not(.on):not(:last-child) span{display:none}}
+
+/* ровные отступы, кнопки и рамка фото: 29.12 вечер */
+#rv#rv#rv .rvh-more{justify-content:flex-start!important;text-align:left!important}
+#rv#rv#rv .rvh-more .cta{min-width:265px!important;height:54px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;font:500 17px/1 Roboto,Arial,sans-serif!important}
+#rv#rv#rv .rv-hero-p:has(img[src*="cases-hero-team"]){min-height:0;aspect-ratio:3/2;align-self:center}
+@media(min-width:761px){html body section.continuation-block#s10{margin-top:140px!important}.rv-sw{left:20px;transform:none}}
+@media(max-width:760px){html body section.continuation-block#s10{margin-top:100px!important}#rv#rv#rv .rvh-more .cta{width:100%!important}}
+@media(min-width:761px){#rv#rv#rv>#otzyvy .rvh-more{padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}#rv#rv#rv>#otzyvy .rv-note{padding-left:24px!important;text-align:left!important}}
+/* ровный шаг строк в заголовке с подчёркиванием, запас под переключатель */
+#rv#rv#rv .rv-u{margin-bottom:-12px}
+html body footer.continuation-block{padding-bottom:88px!important}
+/* длинный заголовок: одна линия, не касается следующей строки */
+#rv#rv#rv .rv-h1.is-l{line-height:1.22}
+#rv#rv#rv .rv-h1.is-l .rv-u{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6C80 2 210 2 298 5' fill='none' stroke='%23ffdf4a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") 0 100%/100% 7px no-repeat;padding-bottom:2px;margin-bottom:-2px}
