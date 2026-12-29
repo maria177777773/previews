@@ -57,7 +57,7 @@ let dg;$$('.dc').forEach(c=>c.addEventListener('dragstart',()=>dg=c));$$('.stg')
 // запись звонка
 const pl=$('[data-player]');let ti;const sec=t=>t.split(':').reduce((a,b)=>a*60+ +b,0),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function pos(s){const r=$('input',pl);r.value=s;$('[data-pos]',pl).textContent=mmss(+s);let c;$$('.talk li[id]').forEach(l=>{l.classList.remove('now');if(sec(l.id.slice(1).replace('-',':'))<=s)c=l});if(c&&s>0)c.classList.add('now')}
-function play(on){const b=$('[data-play]',pl);if(ti&&!on){clearInterval(ti);ti=0;b.textContent='Слушать запись';return}clearInterval(ti);b.textContent='Остановить';ti=setInterval(()=>{const r=$('input',pl);if(+r.value>=400)return play();pos(+r.value+1)},1000)}
+function play(on){const b=$('[data-play]',pl);if(ti&&!on){clearInterval(ti);ti=0;b.textContent='Слушать запись';return}clearInterval(ti);b.textContent='Остановить';ti=setInterval(()=>{const r=$('input',pl);if(+r.value>=+r.max)return play();pos(+r.value+1)},1000)}
 function seek(t){pos(sec(t));play(1)}
 if(pl){$('input',pl).oninput=e=>pos(+e.target.value);if(/^#t\d/.test(location.hash)){const l=$(location.hash);if(l){pos(sec(location.hash.slice(2).replace('-',':')));l.scrollIntoView({block:'center'})}}}
 // черновик КП
