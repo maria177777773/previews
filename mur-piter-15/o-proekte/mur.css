@@ -220,3 +220,4 @@ body:has(dialog[open]){overflow:hidden}
 
 .maria img,#mood{object-fit:cover!important}.maria img{object-position:center top!important}.goods .stickers img{aspect-ratio:544/426;object-fit:contain}
 .maria img{height:100%!important;width:auto!important;max-width:none!important;aspect-ratio:1}.maria .say{width:44%}.question img{height:100%!important;top:0!important;left:1%!important}@media(max-width:620px){.maria{height:190px!important}.maria .say{width:45%!important;--type:16px!important}.license-link{margin-top:22px}}
+@media(max-width:620px){.question .say{width:52%!important;top:2%!important;--type:25px!important}}
