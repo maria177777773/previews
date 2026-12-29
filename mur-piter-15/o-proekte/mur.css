@@ -217,3 +217,5 @@ body:has(dialog[open]){overflow:hidden}
 .goods{grid-column:2}.goods .stickers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.goods .stickers figure{margin:0;min-width:0;text-align:center}.goods .stickers img{display:block;height:auto;width:100%}.goods figcaption{padding:8px;font-weight:700}
 
 @media(max-width:620px){.donate h1{font-size:clamp(34px,10vw,54px)}}
+
+.maria img,#mood{object-fit:cover!important}.maria img{object-position:center top!important}.goods .stickers img{aspect-ratio:544/426;object-fit:contain}
