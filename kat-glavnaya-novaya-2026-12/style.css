@@ -80,6 +80,7 @@ summary::-webkit-details-marker{display:none}
 .hero-title{font:700 clamp(70px,7vw,101px)/.86 Commons,Arial,sans-serif;letter-spacing:-.054em;margin-left:-.03em}
 .hero-title em{font-style:normal;color:#ffd3ff}
 .scene-hero .hero-intro{margin:24px 0 24px;color:#fff}
+.scene-hero .hero-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(455px,100%)}
 .scene-hero .hero-choices button{background:#211530;border-color:#ad8fbb}
 .scene-hero .hero-choices button[aria-pressed=true]{background:var(--green);border-color:var(--bright)}
 .choice-hero{background:radial-gradient(ellipse at 84% 0%,#445cb0 0%,#253a89 38%,#142054 82%)}
@@ -328,7 +329,7 @@ dialog ul{display:grid;gap:13px;margin:20px 0}
   .catalog-filters{gap:5px}
   .catalog-filters button{font-size:14px;padding-inline:8px}
   .catalog-banner,.team-included-columns,.faq-columns,.seo-layout,.lead-panel,.contact-scene{grid-template-columns:1fr}
-  .catalog-banner{gap:14px}
+  .catalog-banner{gap:22px}
   .catalog-cover{max-width:255px;justify-self:center}
   .inline-help,.corporate-bottom{align-items:stretch;flex-direction:column;gap:10px}
   .corporate-grid{gap:0}
