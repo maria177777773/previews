@@ -1,8 +1,17 @@
+function loadProjectPhoto(photo) {
+  if (!photo.dataset.photoSrc) return;
+  photo.parentElement.querySelectorAll('source[data-photo-srcset]').forEach((source) => {
+    source.srcset = source.dataset.photoSrcset;
+    delete source.dataset.photoSrcset;
+  });
+  photo.src = photo.dataset.photoSrc;
+  delete photo.dataset.photoSrc;
+}
+
 const photoLoader = new IntersectionObserver((entries) => {
   entries.forEach(({target, isIntersecting}) => {
     if (!isIntersecting || !target.dataset.photoSrc) return;
-    target.src = target.dataset.photoSrc;
-    delete target.dataset.photoSrc;
+    loadProjectPhoto(target);
     photoLoader.unobserve(target);
   });
 }, {rootMargin: '56px'});
@@ -71,6 +80,23 @@ more.addEventListener('click', () => {
 });
 
 const reviewTrack = document.querySelector('.review-track');
+const reviewCards = [...reviewTrack.children];
+function fitVisibleReviews() {
+  const minimum = reviewTrack.scrollLeft + 8;
+  const maximum = reviewTrack.scrollLeft + reviewTrack.clientWidth - 8;
+  const trackStart = reviewTrack.getBoundingClientRect().left;
+  const visible = reviewCards.filter((card) => {
+    const x = card.getBoundingClientRect().left - trackStart + reviewTrack.scrollLeft;
+    return x + card.offsetWidth > minimum && x < maximum;
+  });
+  const tallest = Math.max(0, ...visible.map((card) => card.offsetHeight));
+  if (tallest) reviewTrack.style.height = (tallest + 19) + 'px';
+}
+
+reviewTrack.addEventListener('scroll', fitVisibleReviews, {passive:true});
+const reviewResize = new ResizeObserver(fitVisibleReviews);
+reviewCards.forEach((card) => reviewResize.observe(card));
+fitVisibleReviews();
 document.querySelectorAll('[data-review]').forEach((button) => button.addEventListener('click', () => {
   const gap = parseFloat(getComputedStyle(reviewTrack).columnGap);
   const width = reviewTrack.firstElementChild.getBoundingClientRect().width + gap;

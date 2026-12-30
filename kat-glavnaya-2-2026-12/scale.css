@@ -66,7 +66,6 @@
 .design-2 .editorial-cases .case-card:first-child,.design-2 .editorial-cases .case-card:nth-child(4){grid-column:span 2}
 .design-2 .editorial-cases h3{font-size:clamp(22px,2.5vw,35px)}
 .design-2 .editorial-cases .case-extra{grid-column:span 2;background:#c8c6fa}
-.design-2 .editorial-cases .case-card:not(:first-child):not(:nth-child(4)) img{aspect-ratio:1.35}
 .design-2 .review{background:#cad5ff}
 .design-2 .director-editorial{background:#fadaae}
 @media(max-width:840px){
@@ -104,15 +103,12 @@
   .design-2 .corporate-item p{margin-top:7px}
   .design-2 .editorial-cases{grid-template-columns:1fr}
   .design-2 .editorial-cases .case-card:first-child,.design-2 .editorial-cases .case-card:nth-child(4),.design-2 .editorial-cases .case-extra{grid-column:auto}
-  .design-2 .editorial-cases .case-card:not(:first-child):not(:nth-child(4)) img{aspect-ratio:1.75}
 }
 .design-2 .editorial-cases .case-ice{background:#f8cdad}
 
 @media(max-width:650px){.scale-offer p{font-size:16px}}
 .scale-recommendation{margin-bottom:18px}
 @media(min-width:960px){
-  .design-2 .editorial-cases .case-card img{height:clamp(210px,18vw,260px);aspect-ratio:auto}
 }
 @media(min-width:651px) and (max-width:959px){
-  .design-2 .editorial-cases .case-card img{height:clamp(185px,30vw,260px);aspect-ratio:auto}
 }
