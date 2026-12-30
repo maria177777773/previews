@@ -1004,6 +1004,6 @@
 }
 #top.slovo :is(.kit,dialog) .scene:has(img[src*="company-d"]) a:hover img {transform:none}
 
-/* К1е: «Персонал» стоит на нижнем крае карточки, срез фигуры уходит за край */
-#top.slovo #catalog .cats .category:nth-child(8) {padding-bottom:0}
-#top.slovo #catalog .cats .category:nth-child(8) .tile-art {margin-bottom:-1px;height:calc(100% + 1px)}
+/* К1е: «Персонал» стоит на нижнем крае карточки; высота кадра как у соседей, сдвиг на нижнее поле + 1px */
+#top.slovo #catalog .cats .category:nth-child(8) .tile-art {translate:0 13px}
+@media (max-width:730px) {#top.slovo #catalog .cats .category:nth-child(8) .tile-art {translate:0 8px}}
