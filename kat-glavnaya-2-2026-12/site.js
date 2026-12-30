@@ -80,23 +80,27 @@ more.addEventListener('click', () => {
 });
 
 const reviewTrack = document.querySelector('.review-track');
-const reviewCards = [...reviewTrack.children];
-function fitVisibleReviews() {
-  const minimum = reviewTrack.scrollLeft + 8;
-  const maximum = reviewTrack.scrollLeft + reviewTrack.clientWidth - 8;
-  const trackStart = reviewTrack.getBoundingClientRect().left;
-  const visible = reviewCards.filter((card) => {
-    const x = card.getBoundingClientRect().left - trackStart + reviewTrack.scrollLeft;
-    return x + card.offsetWidth > minimum && x < maximum;
-  });
-  const tallest = Math.max(0, ...visible.map((card) => card.offsetHeight));
-  if (tallest) reviewTrack.style.height = (tallest + 19) + 'px';
+const mobileReviews = matchMedia('(max-width: 650px)');
+function fitCurrentReview() {
+  if (!mobileReviews.matches) {
+    reviewTrack.style.removeProperty('height');
+    return;
+  }
+  const gap = parseFloat(getComputedStyle(reviewTrack).columnGap);
+  const width = reviewTrack.firstElementChild.getBoundingClientRect().width;
+  const index = Math.round(reviewTrack.scrollLeft / (width + gap));
+  const review = reviewTrack.children[index];
+  if (review) {
+    const style = getComputedStyle(reviewTrack);
+    const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    reviewTrack.style.height = Math.ceil(review.getBoundingClientRect().height + padding) + 'px';
+  }
 }
+reviewTrack.addEventListener('scroll', fitCurrentReview, {passive: true});
+window.addEventListener('resize', fitCurrentReview);
+document.fonts.ready.then(fitCurrentReview);
+fitCurrentReview();
 
-reviewTrack.addEventListener('scroll', fitVisibleReviews, {passive:true});
-const reviewResize = new ResizeObserver(fitVisibleReviews);
-reviewCards.forEach((card) => reviewResize.observe(card));
-fitVisibleReviews();
 document.querySelectorAll('[data-review]').forEach((button) => button.addEventListener('click', () => {
   const gap = parseFloat(getComputedStyle(reviewTrack).columnGap);
   const width = reviewTrack.firstElementChild.getBoundingClientRect().width + gap;
