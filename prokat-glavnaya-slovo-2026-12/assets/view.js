@@ -363,7 +363,9 @@ function dateCaption(item){
 function holidayList(now){
  return nextHolidays(now).map(item=>{
   const {slug,name}=item
-  return L(occHref(slug),'<div class="seasonPic">'+pic(eventArt(slug),name)+'<time>'+dateCaption(item)+'</time></div><span><b>'+safe(name)+'</b>'+I('arrow')+'</span><small>Смотреть готовые наборы</small>','holiday')
+  const date = dateCaption(item)
+  const badge = date===name ? '' : '<time>'+date+'</time>'
+  return L(occHref(slug),'<div class="seasonPic">'+pic(eventArt(slug),name)+badge+'</div><span><b>'+safe(name)+'</b>'+I('arrow')+'</span><small>Смотреть готовые наборы</small>','holiday')
  }).join('')
 }
 function holidays(){

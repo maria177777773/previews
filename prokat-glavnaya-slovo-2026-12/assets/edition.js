@@ -79,7 +79,8 @@
       try { await preload.decode() } catch { return }
       if (chosen !== cards[active]) return
       heading.textContent = chosen.querySelector('b').textContent
-      date.textContent = chosen.querySelector('time').textContent
+      date.textContent = chosen.querySelector('time')?.textContent || ''
+      date.hidden = !date.textContent
       image.alt = heading.textContent
       image.src = url
     })
@@ -124,11 +125,13 @@
       const replacement = productArt[id]
       const [photo,...extra] = anchor?.querySelectorAll('img') || []
       if (!replacement || !photo) continue
-      card.dataset.productPhoto = 'true'
+      const [src, fit] = replacement
+      card.dataset.productPhoto = fit
+      if (container === popular) anchor.parentElement.classList.remove('item18', 'studio')
       photo.removeAttribute('srcset')
       photo.removeAttribute('sizes')
       photo.removeAttribute('class')
-      photo.src = replacement
+      photo.src = src
       extra.forEach(original => original.remove())
       anchor.querySelector('.tag18')?.remove()
     }
@@ -142,4 +145,26 @@
     if (allProducts) arrangeProducts(allProducts)
   }).observe(dialog,{childList:true,subtree:true})
 
+  const unitPattern = new RegExp("(\\d)[ \t]+(?=(?:кВт|Вт|кг|мг|г|км|см|мм|м[²³]?|мл|л|Гц|°[CС]|дюйм(?:а|ов)?|чел\\.?|шт\\.?|мин(?:ут[аыу]?)?|час(?:а|ов)?|сек(?:унд[ауы]?)?|₽|%)(?![а-яёa-z]))", 'giu')
+  const replaceUnitSpace = text => {
+    if (text.parentElement?.closest('script, style, h1, .occasion-copy')) return
+    const normalized = text.data.replace(unitPattern, '$1\u00a0')
+    if (normalized !== text.data) text.data = normalized
+  }
+  const unitObserver = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'characterData') replaceUnitSpace(record.target)
+      for (const added of record.addedNodes) {
+        if (added.nodeType === Node.TEXT_NODE) {
+          replaceUnitSpace(added)
+        } else if (added.nodeType === Node.ELEMENT_NODE) {
+          const walker = document.createTreeWalker(added, NodeFilter.SHOW_TEXT)
+          while (walker.nextNode()) replaceUnitSpace(walker.currentNode)
+        }
+      }
+    }
+  })
+  for (const container of [document.querySelector('main'), dialog]) {
+    unitObserver.observe(container, {subtree:true, childList:true, characterData:true})
+  }
 })();

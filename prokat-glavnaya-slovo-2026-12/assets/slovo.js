@@ -9,7 +9,7 @@
   const playIcon = 'm9 6 8 6-8 6z'
   const delay = 2700
   let current = 0
-  let rotation, typing
+  let rotation
   let paused = reduced.matches
   let composing = false
 
@@ -22,25 +22,11 @@
     return img
   }
 
-  function write(word, animate) {
-    clearInterval(typing)
-    if (!animate || input.value || document.activeElement === input || reduced.matches) {
-      input.placeholder = word
-      return
-    }
-    let length = 1
-    input.placeholder = word[0]
-    typing = setInterval(() => {
-      input.placeholder = word.slice(0, ++length)
-      if (length >= word.length) clearInterval(typing)
-    }, Math.min(54, 480 / word.length))
-  }
-
   let change = 0
-  async function show(index, animate = true) {
+  async function show(index) {
     const request = ++change
     const target = (index + slides.length) % slides.length
-    try { await warm(target).decode() } catch {}
+    try { await warm(target).decode() } catch { return }
     if (request !== change) return
     slides[current].hidden = true
     current = target
@@ -49,7 +35,7 @@
     const {bg, fg, word} = slide.dataset
     document.documentElement.style.setProperty('--hero-bg', bg)
     document.documentElement.style.setProperty('--hero-fg', fg)
-    write(word, animate)
+    input.placeholder = form.contains(document.activeElement) ? 'Что ищете?' : word
     warm((current + 1) % slides.length)
   }
 
@@ -80,10 +66,10 @@
   form.addEventListener('focusin', () => {
     ++change
     clearTimeout(rotation)
-    write('Что ищете?', false)
+    input.placeholder = 'Что ищете?'
   })
   form.addEventListener('focusout', () => queueMicrotask(() => {
-    if (!form.contains(document.activeElement)) write(slides[current].dataset.word, false)
+    if (!form.contains(document.activeElement)) input.placeholder = slides[current].dataset.word
     resetClock()
   }))
   input.addEventListener('compositionstart', () => {
