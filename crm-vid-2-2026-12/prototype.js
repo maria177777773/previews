@@ -250,13 +250,39 @@ function offer(){
 }
 function reportStats(key,period){
   const base=key==='rental'?36:28;
-  const count=period==='march'?base:base-8;
+  const months=['2027-02','2027-03'];
+  const selectedMonth=period==='march'?months[1]:months[0];
+  const asOf='2027-03-31';
   const sources=key==='rental'?['Форма на сайте','Авито','Звонок','Почта']:['Форма на сайте','Звонок','Почта','Рекомендация'];
-  const unique=Array.from({length:count},(_,i)=>({id:i,source:sources[i%4],paid:i%4===0||i%7===0,priceOnly:i%6===0&&i%4!==0&&i%7!==0,proposal:i%4===0||i%7===0||i%3===0,manager:i%2?'Саша Ветрова':'Лена Круглова'}));
-  const interactions=[...unique,...unique.slice(0,4).map(record=>({...record,source:'Почта'}))];
-  const cohort=[...new Map(interactions.slice().reverse().map(record=>[record.id,record])).values()];
-  return {unique:cohort,incoming:interactions.length,dup:interactions.length-cohort.length,
-    paid:cohort.filter(x=>x.paid).length,price:cohort.filter(x=>x.priceOnly).length,sources};
+  const appeals=months.flatMap((month,monthIndex)=>{
+    const count=monthIndex===0?base-8:base;
+    const first=Array.from({length:count},(_,i)=>{
+      const paid=i%4===0||i%7===0;
+      const paymentMonth=i%8===0?(months[monthIndex+1]||'2027-04'):month;
+      return {
+        id:month+'-'+i,
+        date:month+'-'+String(i%21+1).padStart(2,'0'),
+        source:sources[i%4],
+        paidAt:paid?paymentMonth+'-26':null,
+        priceOnly:!paid&&i%6===0,
+        proposal:paid||i%3===0,
+        manager:i%2?'Саша Ветрова':'Лена Круглова',
+      };
+    });
+    const repeat=first.slice(0,4).map(record=>({...record,date:month+'-25',source:'Почта'}));
+    return [...first,...repeat];
+  });
+  const firstByClient=new Map();
+  for(const appeal of appeals){
+    const first=firstByClient.get(appeal.id);
+    if(!first||appeal.date<first.date)firstByClient.set(appeal.id,appeal);
+  }
+  const unique=[...firstByClient.values()]
+    .filter(appeal=>appeal.date.startsWith(selectedMonth))
+    .map(appeal=>({...appeal,paid:Boolean(appeal.paidAt&&appeal.paidAt<=asOf)}));
+  const incoming=appeals.filter(appeal=>appeal.date.startsWith(selectedMonth)).length;
+  return {unique,incoming,dup:incoming-unique.length,
+    paid:unique.filter(x=>x.paid).length,price:unique.filter(x=>x.priceOnly).length,sources};
 }
 function report(){
   if(!activeRole())return `${heading('Отчёт','Доступ руководителя')}${empty('Финансовый отчёт доступен руководителю','Выберите роль руководителя для просмотра.',button('Роль руководителя','lead','primary'))}`;

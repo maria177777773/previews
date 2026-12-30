@@ -83,7 +83,7 @@ body[data-brand="catalyst"] .spot{background:radial-gradient(ellipse at 100% 0%,
 .spot p{color:#e4ebfa}
 .spot-foot{margin-top:auto;padding-top:23px}
 .spot-foot .primary{background:#fff;color:#172239}
-.task-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.task-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:17px 0;border-top:1px solid var(--line)}
 .task-title{display:inline-block;min-height:25px;font-weight:640;letter-spacing:-.01em;color:var(--text);overflow-wrap:anywhere}
 .task-title:hover{text-decoration:underline;color:var(--accent)}
 .task-row p,.ledger-row p{font-size:var(--small-size);color:var(--muted)}
@@ -226,7 +226,7 @@ dialog form{display:grid;gap:9px}
 .ref-page .page-heading{display:block}
 .ref-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ref-grid figure{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:13px;min-width:0}
-.ref-grid figure img{display:block;width:100%;height:auto;border-radius:7px}
+.ref-grid figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;background:var(--soft);border-radius:7px}
 .ref-grid figcaption{padding:8px 0 0}
 .ref-grid figcaption strong{display:block}
 .ref-grid figcaption p{margin:4px 0;color:var(--muted)}
@@ -276,9 +276,9 @@ dialog form{display:grid;gap:9px}
   .spot{min-height:210px;padding:14px}
   .spot h2{font-size:29px;margin:11px 0 6px}
   .spot-top strong{font-size:24px}
-  .spot-foot{padding-top:13px}
+  .spot-foot{padding-top:18px}
   .queue,.surface,.today-summary{padding:11px}
-  .task-row{grid-template-columns:50px minmax(0,1fr) auto;gap:7px;padding-block:6px}
+  .task-row{grid-template-columns:50px minmax(0,1fr) auto;gap:7px;padding-block:17px}
   .task-row .button{padding-inline:7px}
   .today-summary .today-overview,body[data-concept="2"] .today-overview{grid-template-columns:repeat(2,1fr);gap:0 9px}
   .today-overview>div{padding:6px 0}
