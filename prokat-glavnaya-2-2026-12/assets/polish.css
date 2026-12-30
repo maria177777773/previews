@@ -107,9 +107,9 @@ body#top, body#top > header {
   color: var(--ink);
   font: inherit;
   cursor: pointer;
-  padding: 0 34px 0 12px;
+  padding: 0 26px 0 10px;
   border-radius: 12px;
-  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%23006860' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/18px;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%23006860' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 7px center/16px;
 }
 #top .op182-guests #guestCountCustom:not([hidden]) {
   width: 100%;
@@ -206,8 +206,10 @@ body#top, body#top > header {
 }
 @media (max-width: 420px) {
   #top .op182-guests select {
-    font-size: 15px;
-    padding-left: 9px;
+    font-size: 14px;
+    padding: 0 21px 0 8px;
+    background-position: right 4px center;
+    background-size: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
