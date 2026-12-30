@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+<title>Прокат Столица</title>
+<circle cx="60" cy="60" r="60" fill="white"/>
+<g fill="none" stroke="#ba325a" stroke-width="7">
+<circle cx="60" cy="53" r="39"/>
+<path d="M60 14v78M21 53h78M32 25l56 56M32 81l56-56" stroke-width="5"/>
+<path d="M32 104h56M36 103l24-50 24 50" stroke="#1b1b34" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>
+</g>
+<g stroke="#fff" stroke-width="3">
+<circle cx="60" cy="14" r="10" fill="#ec294e"/><circle cx="88" cy="25" r="10" fill="#f3ab1c"/><circle cx="99" cy="53" r="10" fill="#ec294e"/><circle cx="88" cy="81" r="10" fill="#ff8828"/><circle cx="60" cy="92" r="9" fill="#f3ab1c"/><circle cx="32" cy="81" r="10" fill="#00887d"/><circle cx="21" cy="53" r="10" fill="#327aca"/><circle cx="32" cy="25" r="10" fill="#8051af"/><circle cx="60" cy="53" r="11" fill="#f3ab1c"/>
+</g></svg>
