@@ -34,7 +34,7 @@ h4{font-size:clamp(22px,2vw,30px);line-height:1.12}
 .theme-car{--tone:#ffbd56;--flare:#fff5ab;--hue:#ff90a1;--deep:#3a2118}
 .theme-city{--tone:#76d3f3;--flare:#e1fdff;--hue:#a8a8fd;--deep:#162849}
 .theme-tower{--tone:#f0a0cf;--flare:#fff0b9;--hue:#d9b2fd;--deep:#491b3d}
-.theme-raft{--tone:#b9e78d;--flare:#edffb1;--hue:#83e7e0;--deep:#213422}
+.theme-raft{--tone:#f2d075;--flare:#fff3c7;--hue:#a6e2ef;--deep:#31271d}
 .object-hero{position:relative;isolation:isolate;overflow:hidden;color:#221733}
 .object-stage{position:absolute;inset:0;z-index:-1}
 .object-frame{position:absolute;inset:0;background:radial-gradient(ellipse at 11% 16%,var(--flare),transparent 56%),linear-gradient(127deg,var(--hue),var(--tone) 66%);overflow:hidden;isolation:isolate}
@@ -109,7 +109,7 @@ h4{font-size:clamp(22px,2vw,30px);line-height:1.12}
 #trust-numbers{background:linear-gradient(127deg,#f3b5e9,#cbc7ff);padding-block:58px}
 .numbers-composition .number-projects strong{font-size:clamp(30px,4.8vw,74px);line-height:.93}
 .number-workshop img{border-radius:4px}
-.director-editorial,.design-2 .director-editorial{background:#c9e9dd}
+.director-editorial,.design-2 .director-editorial{background:#d0e7fa}
 .director-editorial .director-author{align-self:start}
 .director-portrait-tile img{width:135px;height:auto;object-fit:contain}
 .review-track{grid-auto-columns:calc((100% - 19px)/2)}
@@ -206,3 +206,10 @@ h4{font-size:clamp(22px,2vw,30px);line-height:1.12}
 .case-spread-number small{display:block;font-family:Roboto,sans-serif;font-size:clamp(18px,3vw,42px);letter-spacing:0;margin-top:6px}
 .editorial-cases .case-extra{display:grid;align-items:center;min-height:170px;padding:26px 30px;margin:0;border:0;background:#dfcffc;border-radius:4px 54px 4px 4px;font-size:clamp(27px,3.2vw,50px);line-height:.98}
 @media(min-width:841px){.object-frame.theme-pizza{--right:-18%;--natural:1190px}}
+
+.design-1 .editorial-cases .case-ice{background:#f4c2cb}
+@media(min-width:651px){
+  .design-1 .editorial-cases{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .design-1 .editorial-cases>.case-card:nth-child(2),.design-1 .editorial-cases>.case-card:nth-child(3),.design-1 .editorial-cases .case-extra{grid-column:span 3}
+  .design-1 .editorial-cases>.case-card:nth-child(n+4){grid-column:span 2}
+}
