@@ -123,6 +123,7 @@
       flag.setAttribute('aria-label', 'Россия')
       flag.setAttribute('role', 'img')
       field.before(wrap)
+      flag.innerHTML = "<svg class=\"flag-svg\" viewBox=\"0 0 18 12\" aria-hidden=\"true\" focusable=\"false\"><rect width=\"18\" height=\"4\" fill=\"#fff\"></rect><rect y=\"4\" width=\"18\" height=\"4\" fill=\"#0039a6\"></rect><rect y=\"8\" width=\"18\" height=\"4\" fill=\"#d52b1e\"></rect></svg>"
       wrap.append(flag, field)
     }
     for (const consent of dialog.querySelectorAll('input[name="consent"][checked]')) consent.removeAttribute('checked')

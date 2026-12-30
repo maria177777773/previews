@@ -108,9 +108,9 @@ function wireForm(form,info){
  const el=form.elements
  const create=(discount)=>{
   const phone=el.phone.value.trim(),person=el.client.value.trim()
-  const event=el.occasion?.value?el.occasion.selectedOptions[0].textContent:''
-  const guests=el.guest_range?.value
-  const hasData=!!(phone||person||event)
+  const event=el.occasion?.value ? (form.querySelector('[name=occasion]:checked')?.dataset.label || el.occasion.selectedOptions?.[0]?.textContent || '') : ''
+  const guests=Array.from(el.guest_range||[]).find(radio=>radio.checked)?.dataset.label
+  const hasData=!!(phone||person||event||guests)
   if(phone){
    const num=phone.replace(/\D/g,'')
    el.phone.setCustomValidity(!/^[+()0-9 .-]+$/.test(phone)||num.length<10||num.length>15?'Проверьте номер телефона':'')

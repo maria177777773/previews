@@ -30,7 +30,7 @@ function notify(t){(modal.open?modal:document.body).append(toast);toast.textCont
 function sync(){window.refreshBag26?.();
  const n=cart.reduce((s,r)=>s+r.qty,0)
  $('.bag').classList.toggle('filled',n>0);$('.bag strong').textContent=n;$('.bag span').textContent='Корзина'
- $('.bag').setAttribute('aria-label','Корзина · '+cartSum24())
+ $('.bag').setAttribute('aria-label',n?'Корзина, позиций: '+n:'Корзина')
  $('.action[data-act="fav"]').classList.toggle('has',!!fav.size)
  $$('[data-act^="like:"]').forEach(b=>{let yes=fav.has(b.dataset.act.split(':')[1]);b.classList.toggle('liked',yes);if(b.getAttribute('aria-pressed')!==String(yes))b.setAttribute('aria-pressed',String(yes))})
  $$('[data-act^="add:"]').forEach(b=>{let r=cart.find(x=>x.id===b.dataset.act.split(':')[1]);const had=b.classList.contains('has')
