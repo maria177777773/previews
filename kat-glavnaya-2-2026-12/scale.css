@@ -109,3 +109,10 @@
 .design-2 .editorial-cases .case-ice{background:#f8cdad}
 
 @media(max-width:650px){.scale-offer p{font-size:16px}}
+.scale-recommendation{margin-bottom:18px}
+@media(min-width:960px){
+  .design-2 .editorial-cases .case-card img{height:clamp(210px,18vw,260px);aspect-ratio:auto}
+}
+@media(min-width:651px) and (max-width:959px){
+  .design-2 .editorial-cases .case-card img{height:clamp(185px,30vw,260px);aspect-ratio:auto}
+}
