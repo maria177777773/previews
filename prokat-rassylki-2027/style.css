@@ -1,0 +1,70 @@
+:root{color-scheme:light;--ink:#191927;--muted:#625969;--line:#ddd6dc;--accent:#a9204b;--paper:#f6f3f5;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-padding-top:14px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:.17em}
+a:focus-visible,summary:focus-visible{outline:3px solid #3e439d;outline-offset:3px}
+main{width:min(1160px,calc(100% - 72px));margin:42px auto 72px}
+h1,h2,h3,h4,p,dl,dd{margin:0}
+.cover{display:grid;grid-template-columns:1fr 1.03fr;background:#fff;min-width:0;border-radius:16px;overflow:hidden}
+.cover-copy{padding:26px 42px 36px;display:flex;flex-direction:column;min-width:0;justify-content:space-between;gap:25px}
+.cover-copy>img{width:158px;height:auto;display:block;margin-left:-5px}
+.cover-photo{display:block;width:100%;height:100%;min-height:360px;object-fit:cover;object-position:54% 52%}
+.cover .period{color:var(--accent);font-size:15px;font-weight:bold;letter-spacing:.035em}
+h1{font-size:clamp(44px,6vw,83px);letter-spacing:-.065em;line-height:.99;margin:8px 0 17px}
+.cover p:last-child{font-size:clamp(17px,1.55vw,21px);max-width:435px;line-height:1.42}
+.section-head{margin:52px 0 20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.section-head p{color:var(--muted)}
+h2{font-size:clamp(29px,4vw,46px);letter-spacing:-.045em;line-height:1}
+.months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.month{background:#fff;border-radius:10px;padding:17px 18px 20px}
+.month h3{font-size:22px;letter-spacing:-.02em}
+.month ul{list-style:none;padding:0;margin:7px 0 0}
+.month li{display:grid;grid-template-columns:47px minmax(0,1fr);align-items:start;gap:8px;border-top:1px solid #eee8ed;padding:8px 0}
+.month li:last-child{padding-bottom:0}
+.month time,.letter time{font-variant-numeric:tabular-nums;color:var(--accent);font-weight:bold}
+.month li a{color:var(--ink);font-weight:bold;width:fit-content}
+.month li a:hover{color:var(--accent)}
+.month a span{display:block;color:var(--muted);font-size:14px;font-weight:normal}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 38px}
+nav a{display:grid;align-content:center;text-align:center;background:#ebe4ea;border-radius:8px;padding:9px 6px;min-height:48px;font-weight:bold}
+.chain{margin:0 auto 35px;max-width:790px;padding:24px 0 0;border-top:1px solid var(--line)}
+.chain h3{font-size:30px;letter-spacing:-.03em;line-height:1.15}
+.chain>p{margin:6px 0 15px;color:var(--muted)}
+.letter{border-top:1px solid var(--line);background:#fff}
+.letter:last-child{border-bottom:1px solid var(--line)}
+.letter summary{list-style:none;cursor:pointer;padding:12px 17px;min-height:49px;display:grid;align-items:baseline;grid-template-columns:49px minmax(0,1fr) 20px;gap:10px;font-weight:bold}
+.letter summary::-webkit-details-marker{display:none}
+.letter summary::after{content:"+";font-size:19px;justify-self:center;line-height:1;color:var(--accent)}
+.letter[open] summary::after{content:"−"}
+.letter-inside{padding:0 16px 20px}
+.envelope,.mail,.message{width:100%;max-width:600px;margin:0 auto}
+.envelope{padding:5px 11px 13px;font-size:14px}
+.envelope div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:4px 8px;padding:3px 0}
+.envelope dt{color:var(--muted)}
+.mail{border:1px solid var(--line);box-sizing:content-box;max-width:min(600px,calc(100% - 2px));border-radius:9px;overflow:hidden}
+.message{margin-top:14px;padding:15px 17px;background:#f7f2f6;border-radius:8px}
+.message p{margin-top:6px}
+@media(max-width:760px){
+ main{width:calc(100% - 32px);margin:16px auto 45px}
+ .cover{grid-template-columns:1fr}
+ .cover-copy{padding:19px 20px 24px;gap:17px}
+ .cover-copy>img{width:136px}
+ .cover-photo{min-height:0;height:auto;aspect-ratio:2/1}
+ .section-head{margin:35px 0 15px}
+ .months{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .month{padding:13px}
+ nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:23px}
+ .chain{padding-top:15px}
+ .letter summary{padding-inline:10px;gap:6px;grid-template-columns:42px minmax(0,1fr) 18px}
+ .letter-inside{padding-inline:7px}
+ .envelope{padding-inline:6px}
+ .envelope div{grid-template-columns:108px minmax(0,1fr)}
+}
+@media(max-width:495px){
+ .months{grid-template-columns:1fr}
+ .month{padding:11px 14px}
+ .month a span{display:inline;margin-left:7px}
+ .month h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
