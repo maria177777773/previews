@@ -757,7 +757,7 @@ function tender18(){
  const stage=document.querySelector('.seatDetail'),groups=[...document.querySelectorAll('.choice41')]
  const chosen=()=>groups.filter(g=>g.dataset.label!=='секция').map(g=>g.dataset.label+': '+g.querySelector('[aria-pressed="true"]').dataset.value).join(', ')
  const save=()=>{if(!stage||!groups.length)return;const all=read(),text=chosen();if(text)all[stage.dataset.key]=text;localStorage.setItem(KEY,JSON.stringify(all))}
- const quote=()=>{const q=document.querySelector('#quoteText'),text=chosen();if(!q||!text)return;const next=q.textContent.split(' · Выбрано')[0]+' · Выбрано '+text;if(q.textContent!==next)q.textContent=next}
+ const quote=()=>{const q=document.querySelector('#quoteText'),text=chosen();if(!q||!text)return;const add=' · '+text[0].toUpperCase()+text.slice(1),next=q.textContent.replace(q.dataset.added||'','')+add;q.dataset.added=add;if(q.textContent!==next)q.textContent=next}
  const pick=b=>{
   const g=b.closest('.choice41')
   g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
