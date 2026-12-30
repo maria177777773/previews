@@ -26,13 +26,30 @@
 .k7-guide .buttons15 .btn {width:100%;text-align:center}
 @media(max-width:500px) {
     .k7-guide th,.k7-guide td {padding:.5em .25em}
+    .k7-guide thead th:first-child {width:29%}
     .occasionPage #compare15 .rateTable {
-        min-width:0!important;width:100%;table-layout:fixed;white-space:normal
+        display:block;min-width:0!important;width:100%;white-space:normal
     }
-    .occasionPage #compare15 .rateTable :is(th,td) {
-        white-space:normal;min-width:0;padding:.55em .35em;overflow-wrap:anywhere
+    .occasionPage #compare15 .rateTable thead {
+        position:absolute;width:1px;height:1px;overflow:hidden;
+        clip-path:inset(50%);white-space:nowrap
     }
-    .occasionPage #compare15 .rateTable thead th:first-child {width:38%}
+    .occasionPage #compare15 .rateTable tbody {display:block}
+    .occasionPage #compare15 .rateTable tbody tr {
+        display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+        align-items:start;border-bottom:1px solid #dbe1e7;padding:.5em 0
+    }
+    .occasionPage #compare15 .rateTable tbody :is(th,td) {
+        display:block;white-space:normal;min-width:0;padding:.4em .45em;
+        text-align:left;border:0
+    }
+    .occasionPage #compare15 .rateTable tbody th {grid-column:1/-1}
+    .occasionPage #compare15 .rateTable tbody td::before {
+        display:block;font-size:.86em;font-weight:600
+    }
+    .occasionPage #compare15 .rateTable tbody td:nth-child(2)::before {content:"Участники"}
+    .occasionPage #compare15 .rateTable tbody td:nth-child(3)::before {content:"Стоимость от"}
+    .occasionPage #compare15 .rateTable tbody td:nth-child(4)::before {content:"На гостя ≈"}
 }
 @media(prefers-reduced-motion:reduce) {.k7-guide *, .k7-faq * {animation:none!important;transition:none!important}}</style><script data-k7="" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://prokat-stolitsa.ru/"},{"@type":"ListItem","position":2,"name":"Все поводы","item":"https://prokat-stolitsa.ru/prazdniki/"},{"@type":"ListItem","position":3,"name":"Татьянин день","item":"https://prokat-stolitsa.ru/tatyanin-den/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит набор «Студенческая вечеринка»?","acceptedAnswer":{"@type":"Answer","text":"Набор «Студенческая вечеринка» стоит от 72 690 ₽ за набор. Его формат в подборке: до 30 человек · лофт."}},{"@type":"Question","name":"На сколько гостей рассчитан «Татьянин день в клубе»?","acceptedAnswer":{"@type":"Answer","text":"Набор «Татьянин день в клубе» рассчитан на формат 100 человек · клуб. Фотозону разместите в стороне от танцпола"}},{"@type":"Question","name":"Как разделить караоке и съёмку на Дне студента?","acceptedAnswer":{"@type":"Answer","text":"Отведите разные углы лофта: ожидание песни не должно перекрывать вход к фотобудке. Фотобудки"}},{"@type":"Question","name":"Что подготовить для конкурса между факультетами?","acceptedAnswer":{"@type":"Answer","text":"Соберите песни или фонограммы заранее и назначьте человека, который будет вызывать команды. Звуковое оборудование"}},{"@type":"Question","name":"Как выбрать место для вечеринки студентов?","acceptedAnswer":{"@type":"Answer","text":"Для встречи с караоке подойдёт лофт, для концерта нужен зал с зоной под сцену и зрителей. Лофты от 10 до 40 гостей"}}]}]}</script><style>details.contents a.piece{min-height:0;text-decoration:underline} details.contents a.piece img{display:none}</style><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="image/jpeg" property="og:image:type"/><meta content="Выпускники на фоне здания университета" property="og:image:alt"/><meta content="ru_RU" property="og:locale"/><meta content="Прокат Столица" property="og:site_name"/><meta content="summary_large_image" name="twitter:card"/><meta content="https://maria177777773.github.io/previews/prokat-k7-3012/tatyanin-den/og.jpg" name="twitter:image"/><meta content="form-action 'none'; connect-src 'none'; script-src 'none'; object-src 'none'" http-equiv="Content-Security-Policy"/></head><body class="occasionPage" id="top"><header><div class="wrap nav">
 <a class="logo" href="https://prokat-stolitsa.ru/"><img alt="Прокат Столица" height="62" loading="eager" src="https://prokat-stolitsa.ru/assets/l0.svg" width="182"/></a><button class="btn ink browse" data-act="catalog" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"></path></svg>Каталог</button>
