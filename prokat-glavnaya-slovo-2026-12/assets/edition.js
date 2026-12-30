@@ -41,12 +41,32 @@
 
   const stage = document.querySelector('.holiday-stage')
   const features = JSON.parse(stage.dataset.featureMap)
-  const cards = [...document.querySelectorAll('#holidayStrip .holiday')]
-    .filter(card => Object.hasOwn(features,card.getAttribute('href')))
+  const strip = document.querySelector('#holidayStrip')
+  const calendar = [...strip.querySelectorAll('.holiday')]
+  const cards = calendar.filter(card => Object.hasOwn(features,card.getAttribute('href')))
+  const upcoming = calendar.filter(card => card.getAttribute('href') !== 'novyj-god/')
   const image = stage.querySelector('img')
   const heading = stage.querySelector('h3')
   const date = stage.querySelector('p')
   const next = stage.querySelector('button')
+  let first = 0
+  const showHolidays = () => {
+    const visible = upcoming.slice(first,first+3)
+    calendar.forEach(card => { card.hidden = !visible.includes(card) })
+  }
+  const arrows = document.querySelector('#holidays .arrows')
+  arrows.addEventListener('click', event => {
+    const button = event.target.closest('button')
+    if (!button) return
+    event.stopPropagation()
+    const direction = button === arrows.firstElementChild ? -1 : 1
+    const limit = upcoming.length-3
+    first += 3*direction
+    if (first < 0) first = limit
+    if (first > limit) first = first-3 === limit ? 0 : limit
+    showHolidays()
+  })
+  showHolidays()
   if (next && cards.length > 1) {
     const dir = image.src.slice(0,image.src.lastIndexOf('/')+1)
     let active = cards.findIndex(card => image.src.endsWith('/'+features[card.getAttribute('href')]))
@@ -62,10 +82,7 @@
       date.textContent = chosen.querySelector('time').textContent
       image.alt = heading.textContent
       image.src = url
-      chosen.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant',container:'nearest'})
     })
-  } else if (next) {
-    next.hidden = true
   }
 
   const kits = document.querySelector('#kits')
@@ -101,13 +118,13 @@
   const popular = document.querySelector('#popularItems')
   const productArt = JSON.parse(popular.closest('#popular').dataset.productArt)
   function arrangeProducts() {
-    for (const card of popular.querySelectorAll('.product:not([data-product-cut])')) {
+    for (const card of popular.querySelectorAll('.product:not([data-product-photo])')) {
       const anchor = card.querySelector('.objectPhoto')
       const id = card.querySelector('[data-act^="add:"]')?.dataset.act.split(':')[1]
       const replacement = productArt[id]
       const [photo,...extra] = anchor?.querySelectorAll('img') || []
       if (!replacement || !photo) continue
-      card.dataset.productCut = 'true'
+      card.dataset.productPhoto = 'true'
       photo.removeAttribute('srcset')
       photo.removeAttribute('sizes')
       photo.removeAttribute('class')
@@ -119,34 +136,4 @@
   arrangeProducts()
   new MutationObserver(arrangeProducts).observe(popular,{childList:true})
 
-  const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const objects = [...document.querySelectorAll('.pick-art, #catalog .category, .connect19, #sets')];
-  if ('IntersectionObserver' in window) {
-    const visible = new Set()
-    const scroll = () => {
-      if (motion.matches) return
-      for (const element of visible) {
-        const rect = element.getBoundingClientRect()
-        const phase = (innerHeight/2 - (rect.top + rect.height/2))/innerHeight
-        element.style.setProperty('--drift', `${Math.max(-13,Math.min(13,phase*24))}px`)
-      }
-    }
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target)
-        else visible.delete(entry.target)
-      }
-      scroll()
-    })
-    objects.forEach(element => observer.observe(element))
-    let pending = false
-    window.addEventListener('scroll', () => {
-      if (pending || motion.matches) return
-      pending = true
-      requestAnimationFrame(() => {
-        pending = false
-        scroll()
-      })
-    }, {passive:true})
-  }
 })();

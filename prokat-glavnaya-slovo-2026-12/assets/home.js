@@ -373,7 +373,7 @@ function renderPacks(slug,guests='',scroll=false){
  $('#sets .batch22')?.remove()
  $('#kits').classList.add('grid22')
  const options=slug==='pick'&&!guests?start22:ids
- const shown=Math.min(innerWidth>1000?6:innerWidth>680?4:2,ids.length)
+ const shown=Math.min(innerWidth>1000?7:innerWidth>730?5:3,ids.length)
  $('#kits').innerHTML=ids.length?ids.slice(0,shown).map(card).join(''):'<div class="empty">Соберём комплект под ваше число гостей.</div>'
  $('#kits').insertAdjacentHTML('afterend',batch22(options,'',shown))
  $('#pickInfo').hidden=!hints.length
@@ -455,7 +455,7 @@ function decoration(){
 }
 function updateArrows(){
  if(!$('#kits'))return
- for(const id of ['kits','popularItems','holidayStrip']){
+ for(const id of ['kits','popularItems']){
   const rail=$('#'+id),buttons=rail.closest('section').querySelector('.arrows')
   const space=rail.scrollWidth-rail.clientWidth
   buttons.hidden=space<=2||rail.classList.contains('grid22')
