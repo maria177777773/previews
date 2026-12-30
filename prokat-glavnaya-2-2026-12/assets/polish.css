@@ -14,7 +14,7 @@ body#top, body#top > header {
 }
 #top main.wrap > section.block > h2,
 #top main.wrap > section.block > div > h2,
-#top main.wrap > section.block#order h2 {
+#top main.wrap > section.block#order.evening47 .mock46 .night46 h2 {
   font: 650 var(--home-section-heading)/1.1 var(--face) !important;
   letter-spacing: -.035em;
   text-wrap: balance;
