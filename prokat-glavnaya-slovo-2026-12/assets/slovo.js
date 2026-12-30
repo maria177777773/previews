@@ -13,11 +13,6 @@
   let paused = reduced.matches
   let composing = false
 
-  for (const slide of slides) {
-    const key = slide.dataset.key
-    if (key && db[key]) slide.href = new URL(itemHref(key), document.baseURI)
-  }
-
   function warm(index) {
     const img = slides[index].querySelector('img')
     if (img.dataset.src) {
