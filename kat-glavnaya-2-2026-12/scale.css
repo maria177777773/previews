@@ -24,7 +24,7 @@
 .scale-offer{min-height:105px;display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;border-top:1px solid var(--edge);padding-block:13px 15px}
 .scale-offer h2{font-size:30px;text-align:left;text-wrap:initial}
 .scale-offer h2 a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.scale-offer p{font-size:16px;margin-top:4px}
+.scale-offer p{font-size:18px;margin-top:4px}
 .scale-offer strong{font-size:25px;line-height:1.04;white-space:nowrap}
 .scale-motion{position:absolute;top:31px;right:40px;background:#f4f1ff}
 .group-programs{padding-top:100px}
@@ -107,3 +107,5 @@
   .design-2 .editorial-cases .case-card:not(:first-child):not(:nth-child(4)) img{aspect-ratio:1.75}
 }
 .design-2 .editorial-cases .case-ice{background:#f8cdad}
+
+@media(max-width:650px){.scale-offer p{font-size:16px}}
