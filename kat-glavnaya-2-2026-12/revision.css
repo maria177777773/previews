@@ -585,3 +585,28 @@ body { --card-photo-radius: 18px; }
   #s7 .director-portrait-tile { justify-self: stretch; }
   #s7 .director-portrait-tile img { margin-inline: auto; }
 }
+
+
+/* Форма и портрет на обеих концепциях. */
+:is(.design-1,.design-2) #contacts .lead-panel {
+  border-radius: var(--card-photo-radius);
+}
+
+#s7 .continuation-inner {
+  --director-photo-gap: clamp(35px,5vw,72px);
+  padding-block: var(--director-photo-gap);
+}
+
+#s7 .director-portrait-tile {
+  align-self: center;
+}
+
+@media (max-width: 650px) {
+  #s7 .continuation-inner {
+    --director-photo-gap: 28px;
+  }
+
+  #s7 .director-portrait-tile {
+    margin-block-start: calc(var(--director-photo-gap) - 13px);
+  }
+}
