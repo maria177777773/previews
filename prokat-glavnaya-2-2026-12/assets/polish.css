@@ -217,3 +217,23 @@ body#top, body#top > header {
     transition-duration: .01ms !important;
   }
 }
+
+#top #popularItems .object {
+  aspect-ratio: 1.2;
+}
+#top #popularItems .objectPhoto img.ph18:not([data-review-photo]) {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 4%;
+  transform: none !important;
+  object-fit: contain !important;
+}
+@media (max-width: 760px) {
+  #top #catalog .expand,
+  #top #custom-kit .cta44 {
+    margin-top: 20px;
+  }
+}
