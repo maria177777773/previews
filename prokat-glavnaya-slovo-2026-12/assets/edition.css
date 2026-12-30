@@ -7,6 +7,7 @@
   --coral: #ff895a;
   --aqua: #42d8d3;
   --section-y: clamp(42px, 6vw, 88px);
+  --minimum-copy: 17px;
 }
 
 #top.slovo {background:#fff9f4}
@@ -55,6 +56,7 @@
   border-radius:9px;
 }
 #top.slovo header .tools .bag.filled {padding-right:21px}
+#top.slovo header :is(.browse,nav a,nav button,.tools .bag span,.call39 span) {font-size:var(--minimum-copy)}
 #top .slovo-stage .op182-name,#top .slovo-hero .op182-facts {font-size:17px}
 .hero-object[data-asset=shater]{inset:-4% -8% 9% -7%}
 .hero-object[data-asset=kreslo-meshok]{inset:9% 8% 13%}
@@ -184,9 +186,9 @@
 #top.slovo #holidays .holiday :is(span,small) {padding:0}
 #top.slovo #holidays .holiday span {align-self:center;padding-top:7px}
 #top.slovo #holidays .holiday small {padding-bottom:8px;line-height:1.15}
-#top.slovo #holidays .holiday time {font-size:17px}
+#top.slovo #holidays .holiday time {font-size:var(--minimum-copy)!important}
 #top.slovo #holidays .arrows {display:none}
-#top.slovo #holidays .calendarLink,#top.slovo #choiceP1 .title a {padding:9px 17px;border:1px solid currentColor;border-radius:12px;background:none;color:inherit;font-weight:800}
+#top.slovo #holidays .calendarLink,#top.slovo #choiceP1 .title a {padding:9px 17px;border:1px solid currentColor;border-radius:12px;background:none;color:inherit;font-weight:800;font-size:var(--minimum-copy)}
 
 #top.slovo #sets {background:#ffd747}
 #top.slovo #reasons,#top.slovo #topTabs {
@@ -254,7 +256,7 @@
 #top.slovo #popularItems .footline {margin:auto 0 0;gap:5px;flex-wrap:nowrap}
 #top.slovo #popularItems .footline .ink {background:#392059;color:white;flex:none}
 #top.slovo #popularItems .footline small {white-space:normal}
-#top.slovo #popular .links39 summary {font-size:17px}
+#top.slovo #popular .links39 summary {font-size:var(--minimum-copy);color:var(--ink)}
 
 #top.slovo #purchase {
   display:block;
@@ -365,6 +367,7 @@
 @media (max-width:730px) {
   :root {--section-y:40px}
   #top.slovo>main>:is(.block,#pick,#catalog,#holidays,#sets,#popular,#purchase,#also,#choiceP1,#questions,#order) {padding:var(--section-y) 16px}
+  :root {--minimum-copy:16px}
   #top.slovo main>.block :is(button,legend,label,small,time),#top.slovo main>.block p {font-size:16px}
   #top .slovo-stage .op182-name,#top .slovo-hero .op182-facts,#top.slovo .blueFoot :is(p,a,summary,.bottom) {font-size:16px}
   #top.slovo header .nav {gap:7px!important;align-items:center}
@@ -397,8 +400,8 @@
   #top.slovo #catalog .category:nth-child(5) {grid-column:span 3}
   #top.slovo #catalog .category:nth-child(6) {grid-column:span 3}
   #top.slovo #catalog .category:nth-child(n+9) {min-height:58px}
-  #top.slovo #catalog .category span {font-size:clamp(17px,4.6vw,26px);line-height:1.05}
-  #top.slovo #catalog .category:nth-child(5) span {font-size:clamp(18px,5vw,25px)}
+  #top.slovo #catalog .category span {font-size:clamp(17px,4.6vw,26px)!important;line-height:1.05}
+  #top.slovo #catalog .category:nth-child(5) span {font-size:clamp(18px,5vw,25px)!important}
   #top.slovo #catalog .category[style*="--subject"]::after {right:-1%;bottom:-3%;height:min(var(--ph,80%),74%)}
   #top.slovo #catalog .category:nth-child(1)[style*="--subject"]::after {width:92%;right:-3%}
   #top.slovo #holidays .holiday-deck {grid-template-columns:1fr;gap:10px}
@@ -433,7 +436,7 @@
   #top.slovo #popularItems .objectPhoto {inset:13px 5px 8px}
   #top.slovo #popularItems .product:has(.fav) .objectPhoto {right:34px}
   #top.slovo #popularItems .fav {width:32px;height:32px;right:4px;top:4px}
-  #top.slovo #popularItems .footline :is(b,small) {font-size:16px}
+  #top.slovo :is(#sets,#popularItems) .footline :is(b,small) {font-size:16px!important}
   #top.slovo #purchase>.section-frame {display:flex;flex-direction:column;align-items:stretch;gap:22px}
   #top.slovo #purchase h2 {max-width:14ch}
   #top.slovo #purchase h2 {font-size:clamp(40px,11vw,62px)}
