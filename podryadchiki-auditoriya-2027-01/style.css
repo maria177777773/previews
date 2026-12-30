@@ -27,8 +27,8 @@ p { margin-bottom: 14px; }
 .jump { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-bottom: 1px solid var(--line); }
 .jump a { text-align: center; display: grid; place-items: center; min-height: 49px; font-size: 15px; font-weight: 700; padding: 6px; }
 .jump a:hover { background: var(--wash); }
-section { padding: 49px 0; border-bottom: 1px solid var(--line); }
-.intro { max-width: 83ch; color: var(--muted); }
+section { padding: 70px 0; border-bottom: 1px solid var(--line); }
+#top { padding-top: 49px; }
 .top { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .top article { display: flex; flex-direction: column; padding: 23px; background: var(--wash); }
 .kicker { display: block; color: var(--accent); font: 700 14px/1.35 Arial,sans-serif; margin-bottom: 12px; }
@@ -44,10 +44,31 @@ thead th { background: var(--wash); font-size: 14px; vertical-align: middle; col
 th[scope=row] { font-size: 17px; line-height: 1.25; }
 td > p { margin-bottom: 10px; }
 td > p:last-child { margin-bottom: 0; }
-.compare col:nth-child(1) { width: 16%; }
-.compare col:nth-child(2) { width: 29%; }
+.overview col:nth-child(1) { width: 23%; }
+.overview col:nth-child(2) { width: 20%; }
+.overview col:nth-child(3) { width: 24%; }
+.overview td { padding-block: 12px; }
+.overview th[scope=row] { padding-block: 12px; }
+.compare col:nth-child(1) { width: 18%; }
+.compare col:nth-child(2) { width: 28%; }
 .compare col:nth-child(3) { width: 22%; }
-.compare col:nth-child(4) { width: 33%; }
+.compare col:nth-child(4) { width: 32%; }
+.compare + .compare { margin-top: 64px; }
+.compare caption { padding-top: 12px; }
+.service-details { margin-top: 20px; }
+.service-details summary {
+  padding: 14px 16px;
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.service-details summary:focus-visible { outline: 3px solid #465dc5; outline-offset: 3px; }
+.service-details[open] summary { margin-bottom: 20px; }
+.reviews { margin-top: 12px; }
+.reviews p { margin-bottom: 6px; }
+.reviews .sources + .sources { margin-top: 8px; }
+.forecast col:first-child { width: 20%; }
 .cell-label { display: none; }
 .verdict { font-weight: 700; color: var(--accent); display: inline-block; margin-bottom: 7px; }
 .verdict.stop { color: #922a4f; }
@@ -56,6 +77,7 @@ aside p:last-child { margin-bottom: 0; }
 .cal .datecell { width: 16%; }
 .detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 30px; }
 .detail-grid article { padding: 18px 0; border-top: 1px solid var(--line); }
+.detail-grid article:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .drafts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
 .drafts article { padding: 22px; background: var(--wash); }
 .drafts p:last-child { margin-bottom: 0; }
@@ -72,7 +94,8 @@ footer { color: var(--muted); padding: 20px 0 35px; font-size: 14px; }
   .masthead { padding: 28px 0 30px; }
   .masthead .date { margin-bottom: 17px; }
   h1 { margin-bottom: 18px; }
-  section { padding: 34px 0; }
+  section { padding: 44px 0; }
+  #top { padding-top: 34px; }
   .jump { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .jump a:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   caption { display: block; font-size: 22px; padding-block: 20px 8px; }
@@ -82,6 +105,10 @@ footer { color: var(--muted); padding: 20px 0 35px; font-size: 14px; }
   th[scope=row], td { display: block; min-width: 0; border-bottom: 0; padding: 12px; }
   td { border-top: 1px solid var(--line); }
   th[scope=row] { background: var(--wash); font-size: 19px; }
+  .overview tr { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .overview th[scope=row], .overview td:last-child { grid-column: 1 / -1; }
+  .overview td:nth-child(3) { border-left: 1px solid var(--line); }
+  .overview td:last-child .cell-label { display: none; }
   .cell-label { display: block; font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
   .cal .datecell { width: auto; }
   .sources a { padding-block: 5px; }
