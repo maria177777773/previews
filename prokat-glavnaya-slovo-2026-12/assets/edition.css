@@ -697,41 +697,6 @@
 #top.slovo .pick-link {grid-template-columns:88px minmax(0,1fr);min-height:108px}
 #top.slovo .pick-thumb {width:88px;height:88px;object-fit:cover}
 
-#top.slovo #catalog .category:nth-child(-n+8) {overflow:hidden}
-#top.slovo #catalog .tile-picture {display:contents}
-#top.slovo #catalog .tile-art {filter:drop-shadow(0 5px 5px #29164233)}
-#top.slovo #catalog .category:nth-child(8) {padding-bottom:0}
-#top.slovo #catalog .category:nth-child(8) .tile-art {object-position:right bottom}
-@media (min-width:1050px) {
-  #top.slovo #catalog .cats {grid-auto-rows:300px}
-  #top.slovo #catalog .cats.open {grid-template-rows:repeat(3,300px)}
-  #top.slovo #catalog .category:nth-child(-n+8) {display:block;padding:12px 14px}
-  #top.slovo #catalog .category:nth-child(-n+8) .tile-art {
-    position:absolute;bottom:3px;right:14px;
-    width:auto;height:85.4%;max-width:none;
-    object-position:right bottom;
-  }
-  #top.slovo #catalog .category:is(:nth-child(2),:nth-child(4),:nth-child(7)) .tile-art {right:12px}
-  #top.slovo #catalog .category:nth-child(1) span {display:block;max-width:36%}
-  #top.slovo #catalog .category:is(:nth-child(5),:nth-child(6),:nth-child(8)) {
-    padding-top:3px;font-size:32px
-  }
-  #top.slovo #catalog .category:nth-child(8) .tile-art {right:5px;bottom:0;height:86%}
-}
-@media (min-width:1050px) and (max-width:1350px) {
-  #top.slovo #catalog .category:nth-child(6) {margin-right:64px}
-  #top.slovo #catalog .category:nth-child(7) {margin-left:-64px}
-}
-@media (max-width:1049px) {
-  #top.slovo #catalog .tile-art {max-width:none}
-}
-
-#top.slovo #holidays .holiday {display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0 0 10px;overflow:hidden}
-#top.slovo #holidays .holiday .seasonPic {flex:1 0 100px;height:auto;min-height:100px;border-radius:0}
-#top.slovo #holidays .holiday .seasonPic img {position:absolute;inset:0;object-position:50% 24%}
-#top.slovo #holidays #holidayStrip .holiday>span {margin:9px 12px 4px}
-#top.slovo #holidays .holiday small {margin:0 12px}
-
 #top.slovo #popularItems .product {
   padding:0 0 12px;overflow:hidden;
 }
@@ -812,3 +777,229 @@
   #top.slovo #custom-kit .cta44 svg {flex:none}
 
 }
+
+/* К1д */
+#top.slovo #catalog .cats,
+#top.slovo #catalog .cats.open {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:none;
+  grid-auto-rows:auto;
+  grid-auto-flow:row;
+  gap:10px;
+}
+#top.slovo #catalog .cats .category {
+  grid-column:span 1;
+  margin:0;
+}
+#top.slovo #catalog .cats .category:nth-child(-n+9) {
+  display:grid;
+  grid-template: auto minmax(0,1fr) / minmax(0,1fr);
+  justify-content:stretch;
+  align-items:stretch;
+  align-self:stretch;
+  gap:3px;
+  height:clamp(215px,25vw,300px);
+  padding:24px 24px 12px;
+  overflow:hidden;
+  font:650 clamp(24px,2.5vw,36px)/1.07 var(--face);
+}
+#top.slovo #catalog .cats .category:nth-child(-n+9) span {
+  max-width:none;
+  font:inherit!important;
+  white-space:nowrap;
+}
+#top.slovo #catalog .cats .category .tile-art {
+  position:static;
+  inset:auto;
+  place-self:stretch;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-width:none;
+  object-fit:contain;
+  object-position:center;
+  transform:none;
+}
+#top.slovo #catalog .cats .category:nth-child(8) .tile-art {
+  object-position:center bottom;
+}
+#top.slovo #catalog .cats:not(.open) .category:nth-child(n+10) {display:none}
+
+#top.slovo #holidays .holiday-deck {
+  --holiday-height:clamp(380px,36vw,510px);
+  grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);
+  gap:16px;
+}
+#top.slovo #holidays .holiday-stage {
+  min-height:0;
+  height:var(--holiday-height);
+}
+#top.slovo #holidays .holidayList {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  height:var(--holiday-height);
+  max-height:none;
+  padding:0;
+  gap:12px;
+  overflow:visible;
+}
+#top.slovo #holidays #holidayStrip .holiday {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  align-items:end;
+  min-height:0;
+  border-radius:18px;
+  padding:0;
+  gap:0;
+  color:white;
+  background:#231638;
+  overflow:hidden;
+}
+#top.slovo #holidays #holidayStrip .holiday[hidden] {display:none}
+#top.slovo #holidays #holidayStrip .seasonPic {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  padding:0;
+  margin:0;
+  width:100%;
+  height:100%;
+  min-height:0;
+  aspect-ratio:auto;
+  border-radius:0;
+}
+#top.slovo #holidays .seasonPic img,
+#top.slovo #holidays .holiday-stage > img {
+  display:block;
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  object-fit:cover;
+  object-position:center top;
+}
+#top.slovo #holidays .holiday-caption,
+#top.slovo #holidays .holiday-label {
+  background:linear-gradient(0deg,#1d102bf5 0%,#1d102bc4 42%,#1d102b00 100%);
+}
+#top.slovo #holidays .holiday-caption {
+  padding:34px 24px 20px;
+  color:white;
+}
+#top.slovo #holidays .holiday-label {
+  position:absolute;
+  inset:auto 0 0;
+  z-index:1;
+  display:grid;
+  gap:4px;
+  padding:24px 16px 13px;
+  color:white;
+}
+#top.slovo #holidays #holidayStrip .holiday-label > span {
+  display:block;
+  justify-self:start;
+  margin:0;
+  padding:0;
+  color:inherit;
+}
+#top.slovo #holidays #holidayStrip .holiday-label b {
+  display:block;
+  color:inherit;
+  font:680 clamp(20px,2.15vw,29px)/1.06 var(--face);
+  overflow-wrap:normal;
+}
+#top.slovo #holidays .holiday-stage[data-long] h3 {
+  font-size:clamp(32px,4.4vw,62px);
+}
+#top.slovo #holidays #holidayStrip .holiday-label time {
+  position:static;
+  width:auto;
+  margin:0;
+  padding:0;
+  justify-self:start;
+  background:none;
+  box-shadow:none;
+  color:inherit;
+  line-height:1.15;
+}
+#top.slovo #holidays .holiday-label small {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:0;
+  clip-path:inset(50%);
+  overflow:hidden;
+  white-space:nowrap;
+}
+#top.slovo #holidays #holidayStrip .holiday:focus-visible {
+  outline:3px solid #231638;
+  outline-offset:3px;
+}
+#top.slovo #sets :is(.grow22,.more43,.batch22 a[href*="gotovye-nabory"]) {
+  box-sizing:border-box;
+  min-height:56px;
+  height:56px;
+}
+#top.slovo #reasons,
+#top.slovo #topTabs,
+#top.slovo .occasion-menu {padding-inline-start:0;margin-inline-start:0}
+#top.slovo #kits .spot[hidden] {display:none!important}
+#top.slovo #popularItems .product h3 {
+  flex:1 0 auto;
+  align-self:stretch;
+  display:flex;
+  align-items:flex-start;
+}
+#top.slovo #popularItems .product h3 a {align-self:flex-start;align-items:flex-start}
+#top.slovo .blueFoot .bottom {gap:16px;justify-content:space-between}
+#top.slovo .blueFoot .bottom :is(span,a:last-child) {margin-inline:0}
+
+@media (min-width:1050px) {
+  #top.slovo #choiceP1 [data-enhanced] .occasion-panel .occasion-copy {
+    align-self:stretch;
+    min-height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+  }
+  #top.slovo #choiceP1 [data-enhanced] .occasion-copy p {
+    font-size:clamp(18px,1.4vw,20px);
+    line-height:1.5;
+  }
+}
+@media (max-width:730px) {
+  #top.slovo #catalog .cats,
+  #top.slovo #catalog .cats.open {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  #top.slovo #catalog .cats .category:nth-child(-n+9) {
+    height:clamp(155px,43vw,230px);
+    padding:14px 14px 7px;
+    font-size:clamp(15px,4.9vw,24px);
+  }
+  #top.slovo #catalog .cats .category:first-child {grid-column:1/-1}
+  #top.slovo #holidays .holiday-deck {grid-template-columns:minmax(0,1fr);gap:10px}
+  #top.slovo #holidays .holiday-stage,
+  #top.slovo #holidays #holidayStrip .holiday {
+    height:auto;
+    aspect-ratio:3/2;
+    border-radius:14px;
+  }
+  #top.slovo #holidays .holidayList {
+    grid-template-rows:none;
+    height:auto;
+    gap:10px;
+  }
+  #top.slovo #holidays .holiday-caption {padding:25px 14px 14px}
+  #top.slovo #holidays .holiday-stage[data-long] h3 {font-size:26px;letter-spacing:-.03em}
+  #top.slovo .blueFoot .bottom {gap:12px}
+}
+
+#top.slovo :is(.kit:has([data-act="pack:47"]), dialog) .scene:has(img[src*="company-d"]) {
+  aspect-ratio:3/2;
+}
+#top.slovo :is(.kit,dialog) .scene:has(img[src*="company-d"]) a:hover img {transform:none}

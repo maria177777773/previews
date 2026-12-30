@@ -40,51 +40,55 @@
   activate(0)
 
   const stage = document.querySelector('.holiday-stage')
-  const features = JSON.parse(stage.dataset.featureMap)
-  const strip = document.querySelector('#holidayStrip')
-  const calendar = [...strip.querySelectorAll('.holiday')]
-  const cards = calendar.filter(card => Object.hasOwn(features,card.getAttribute('href')))
-  const upcoming = calendar.filter(card => card.getAttribute('href') !== 'novyj-god/')
-  const image = stage.querySelector('img')
-  const heading = stage.querySelector('h3')
-  const date = stage.querySelector('p')
-  const next = stage.querySelector('button')
-  let first = 0
-  const showHolidays = () => {
-    const visible = upcoming.slice(first,first+3)
-    calendar.forEach(card => { card.hidden = !visible.includes(card) })
-  }
+  const calendar = [...document.querySelectorAll('#holidayStrip .holiday')]
+  const stagePhoto = stage.querySelector('img')
+  const stageHeading = stage.querySelector('h3')
+  const stageDate = stage.querySelector('p')
   const arrows = document.querySelector('#holidays .arrows')
+  const perPage = 2
+  const pageCount = Math.ceil((calendar.length - 1) / perPage)
+  let holidayPage = 0
+  let active = 0
+  let requested = 0
+
+  function showHolidays() {
+    const upcoming = calendar.filter((_, index) => index !== active)
+    const offset = Math.min(holidayPage * perPage, upcoming.length - perPage)
+    const visible = upcoming.slice(offset, offset + perPage)
+    calendar.forEach(card => {
+      card.hidden = !visible.includes(card)
+      if (card.hidden) card.setAttribute('aria-hidden','true')
+      else card.removeAttribute('aria-hidden')
+    })
+    visible.forEach((card, index) => { card.style.order = index })
+  }
+
   arrows.addEventListener('click', event => {
     const button = event.target.closest('button')
     if (!button) return
     event.stopPropagation()
     const direction = button === arrows.firstElementChild ? -1 : 1
-    const limit = upcoming.length-3
-    first += 3*direction
-    if (first < 0) first = limit
-    if (first > limit) first = first-3 === limit ? 0 : limit
+    holidayPage = (holidayPage + direction + pageCount) % pageCount
     showHolidays()
   })
   showHolidays()
-  if (next && cards.length > 1) {
-    const dir = image.src.slice(0,image.src.lastIndexOf('/')+1)
-    let active = cards.findIndex(card => image.src.endsWith('/'+features[card.getAttribute('href')]))
-    next.addEventListener('click', async () => {
-      active = (active+1) % cards.length
-      const chosen = cards[active]
-      const url = dir + features[chosen.getAttribute('href')]
-      const preload = new Image()
-      preload.src = url
-      try { await preload.decode() } catch { return }
-      if (chosen !== cards[active]) return
-      heading.textContent = chosen.querySelector('b').textContent
-      date.textContent = chosen.querySelector('time')?.textContent || ''
-      date.hidden = !date.textContent
-      image.alt = heading.textContent
-      image.src = url
-    })
-  }
+
+  stage.querySelector('button').addEventListener('click', async () => {
+    requested = (requested + 1) % calendar.length
+    const chosen = calendar[requested]
+    const preload = new Image()
+    preload.src = chosen.querySelector('img').src
+    try { await preload.decode() } catch { return }
+    if (chosen !== calendar[requested]) return
+    active = requested
+    showHolidays()
+    stageHeading.textContent = chosen.querySelector('b').textContent
+    stage.toggleAttribute('data-long',stageHeading.textContent.length > 15)
+    stageDate.textContent = chosen.querySelector('time')?.textContent || ''
+    stageDate.hidden = !stageDate.textContent
+    stagePhoto.alt = stageHeading.textContent
+    stagePhoto.src = preload.src
+  })
 
   const kits = document.querySelector('#kits')
   const kitArt = JSON.parse(kits.closest('#sets').dataset.kitArt)
@@ -94,6 +98,26 @@
       if (!scene) continue
       const id = scene.querySelector('[data-act^="pack:"]')?.dataset.act.split(':')[1]
       const photo = scene.querySelector('img')
+      if (kitPinUpdates.has(id) && !scene.hasAttribute('data-pins-aligned')) {
+        const names = Object.keys(packs[id][7])
+        const active = new Map(pins[id].map(([index,x,y])=>[names[index],[x,y]]))
+        for (const marker of scene.querySelectorAll('.spot')) {
+          const key = marker.dataset.act?.slice(5)
+          const point = active.get(key)
+          marker.hidden = !point
+          if (!point) continue
+          const [x,y] = point
+          marker.style.left = `${x}%`
+          marker.style.top = `${y}%`
+          marker.classList.toggle('right',x<35)
+          marker.classList.toggle('left',x>60)
+          marker.classList.toggle('below',y<45)
+          active.delete(key)
+        }
+        const missing = pins[id].filter(([index])=>active.has(names[index]))
+        if (missing.length) scene.insertAdjacentHTML('beforeend',dots(missing,names))
+        scene.setAttribute('data-pins-aligned','')
+      }
       if (photo && kitArt[id] && photo.getAttribute('src') !== kitArt[id]) {
         photo.removeAttribute('srcset')
         photo.removeAttribute('sizes')

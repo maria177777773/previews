@@ -72,7 +72,7 @@ body.slovo{background:var(--paper);color:var(--ink);font-size:17px}
 .slovo main .title .btn,.slovo .calendarLink,.slovo .searchBtn,.slovo .showGrid20{min-height:46px}
 #top.slovo #catalog .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
 #top.slovo #catalog .category{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:100px;aspect-ratio:auto;text-align:left;background:#f0eafe;color:#271845;border:0;border-radius:18px;padding:12px 14px;font:690 clamp(15px,1.45vw,22px)/1.1 var(--face);letter-spacing:-.035em;box-shadow:none}
-#top.slovo #catalog .cats:not(.open) .category:nth-child(n+9){display:none}
+#top.slovo #catalog .cats:not(.open) .category:nth-child(n+10){display:none}
 #top.slovo #catalog .category:hover{background:#dcccfa}
 #top.slovo #catalog .category .icon3{flex:none;width:clamp(34px,4.4vw,70px);height:clamp(34px,4.4vw,70px);margin:0}
 #top.slovo #catalog .expand{margin:16px auto 0;background:transparent;border:1px solid #c6b6e0;height:48px;border-radius:14px}

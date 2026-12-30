@@ -229,6 +229,9 @@ for(const entry of packs){
  entry[6]=kitPrice24(entry[7])
  if(entry[6]===null)throw Error('Для набора требуется индивидуальный расчёт')
 }
+const kitPinUpdates = new Set(["42", "43", "44", "45", "46", "47", "194"]);
+Object.assign(pins,{"42": [[1, 16, 31], [3, 52, 79], [5, 64, 25], [6, 86, 35]], "43": [[0, 13, 30], [2, 38, 76], [3, 53, 77], [4, 79, 29]], "44": [[0, 50, 41], [1, 20, 66], [3, 12, 50], [5, 51, 20], [7, 87, 54]], "45": [[0, 46, 14], [1, 49, 28], [2, 65, 37], [6, 40, 76]], "46": [[0, 82, 33], [1, 27, 25], [7, 37, 81], [8, 8, 87]], "47": [[0, 12, 53], [2, 50, 28], [3, 52, 53], [4, 31, 42]], "194": [[0, 30, 49], [1, 91, 45]]});
+packs[47][5]="https://maria177777773.github.io/previews/prokat-glavnaya-slovo-2026-12/assets/company-d.webp";
 const spot=(x,y,n,info,act,href)=>{
  const cls='spot '+(x<35?'right':x>60?'left':'')+(y<45?' below':'')
  const body='<span>'+I('add')+'</span><span class="tip">'+safe(n)+'<b>'+safe(info)+'</b></span>'
