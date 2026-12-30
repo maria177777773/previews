@@ -12,9 +12,11 @@ h1,h2,h3,h4,p,dl,dd{margin:0}
 .cover-photo{display:block;width:100%;height:100%;min-height:360px;object-fit:cover;object-position:54% 52%}
 .cover .period{color:var(--accent);font-size:15px;font-weight:bold;letter-spacing:.035em}
 h1{font-size:clamp(44px,6vw,83px);letter-spacing:-.065em;line-height:.99;margin:8px 0 17px}
-.cover p:last-child{font-size:clamp(17px,1.55vw,21px);max-width:435px;line-height:1.42}
-.section-head{margin:52px 0 20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.cover-summary{font-size:clamp(17px,1.55vw,21px);max-width:435px;line-height:1.42}
+.cover-summary + .cover-summary{margin-top:10px}
+.section-head{margin:0 0 20px;display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
 .section-head p{color:var(--muted)}
+main>section{margin-top:140px}
 h2{font-size:clamp(29px,4vw,46px);letter-spacing:-.045em;line-height:1}
 .months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .month{background:#fff;border-radius:10px;padding:17px 18px 20px}
@@ -51,7 +53,8 @@ nav a{display:grid;align-content:center;text-align:center;background:#ebe4ea;bor
  .cover-copy{padding:19px 20px 24px;gap:17px}
  .cover-copy>img{width:136px}
  .cover-photo{min-height:0;height:auto;aspect-ratio:2/1}
- .section-head{margin:35px 0 15px}
+ main>section{margin-top:35px}
+ .section-head{margin-bottom:15px}
  .months{grid-template-columns:repeat(2,minmax(0,1fr))}
  .month{padding:13px}
  nav{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:23px}
