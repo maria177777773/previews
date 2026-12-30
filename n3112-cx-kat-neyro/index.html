@@ -819,7 +819,7 @@ html body .ccc-ov .ccl-sys,html body .ccc-ov .ccl-card.ask{display:none!importan
 .k9-byline{font-size:.9em;line-height:1.45;margin:.65em 0 0}
 .k9-inline-lead{max-width:62ch;margin:.65em 0 0;line-height:1.45}
 .k9-before-content{margin-top:32px}
-body .cov .cov-in :is(.k9-inline-lead,.k9-byline){color:#fff!important}
+body .cover .cov-in :is(.k9-inline-lead,.k9-byline){color:#fff!important}
 @media(max-width:600px){
  html body:not(#pv1x) .hero .hero-copy p.intro.k9-hero-lead{display:block!important;width:100%!important;max-width:100%!important}
  .k9-content{margin-block:64px}
@@ -828,7 +828,7 @@ body .cov .cov-in :is(.k9-inline-lead,.k9-byline){color:#fff!important}
  .k9-content thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .k9-content tbody{width:100%;display:block}
  .k9-content tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #b7b7b7;padding-block:.75em}
- .k9-content tbody th,.k9-content tbody td{width:auto;border:0;padding:.25em .6em}
+ .k9-content tbody th[scope="row"],.k9-content tbody td{width:auto;border:0;padding:.25em .6em}
  .k9-content tbody th,.k9-content tr td:last-child:nth-child(2){grid-column:1/-1}
  .k9-content td::before{content:attr(data-label);display:block;font-weight:700}
 }
