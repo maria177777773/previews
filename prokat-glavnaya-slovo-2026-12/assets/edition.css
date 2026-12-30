@@ -255,7 +255,7 @@
 }
 #top.slovo #popularItems .footline {margin:auto 0 0;gap:5px;flex-wrap:nowrap}
 #top.slovo #popularItems .footline .ink {background:#392059;color:white;flex:none}
-#top.slovo #popularItems .footline small {white-space:normal}
+#top.slovo :is(#popularItems,dialog .reviewGrid20) .footline small {white-space:normal}
 #top.slovo #popular .links39 summary {font-size:var(--minimum-copy);color:var(--ink)}
 
 #top.slovo #purchase {
@@ -599,13 +599,16 @@
 
 #top.slovo #popularItems .product .object {background:#fff;box-shadow:inset 0 0 0 1px #ddd5e5}
 #top.slovo #popularItems .product h3 {display:block;overflow:visible}
-#top.slovo #popularItems .footline > b {
+#top.slovo :is(#popularItems,dialog .reviewGrid20) .footline > b {
   display:flex;min-width:0;flex-direction:column;align-items:flex-start;
   line-height:1.18;gap:2px;
 }
-#top.slovo #popularItems .footline small {
+#top.slovo :is(#popularItems,dialog .reviewGrid20) .footline small {
   display:block;margin:0;white-space:nowrap;line-height:1.15;
 }
+
+#top.slovo dialog .reviewGrid20 .object {background:#fff}
+#top.slovo dialog .reviewGrid20 .objectPhoto img {object-fit:contain}
 
 #top.slovo #also .serviceGrid {grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 17px}
 #top.slovo #also .service:nth-child(n) {

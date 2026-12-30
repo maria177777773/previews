@@ -117,8 +117,8 @@
 
   const popular = document.querySelector('#popularItems')
   const productArt = JSON.parse(popular.closest('#popular').dataset.productArt)
-  function arrangeProducts() {
-    for (const card of popular.querySelectorAll('.product:not([data-product-photo])')) {
+  function arrangeProducts(container) {
+    for (const card of container.querySelectorAll('.product:not([data-product-photo])')) {
       const anchor = card.querySelector('.objectPhoto')
       const id = card.querySelector('[data-act^="add:"]')?.dataset.act.split(':')[1]
       const replacement = productArt[id]
@@ -133,7 +133,13 @@
       anchor.querySelector('.tag18')?.remove()
     }
   }
-  arrangeProducts()
-  new MutationObserver(arrangeProducts).observe(popular,{childList:true})
+  arrangeProducts(popular)
+  new MutationObserver(() => arrangeProducts(popular)).observe(popular,{childList:true})
+
+  const dialog = document.querySelector('dialog')
+  new MutationObserver(() => {
+    const allProducts = dialog.querySelector('.reviewGrid20')
+    if (allProducts) arrangeProducts(allProducts)
+  }).observe(dialog,{childList:true,subtree:true})
 
 })();
