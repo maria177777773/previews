@@ -340,3 +340,7 @@ dialog form{display:grid;gap:9px}
 
 .ru-flag{display:inline-block;flex:none;width:20px;height:14px;border:1px solid #768293;border-radius:2px;background:linear-gradient(#fff 0 33.33%,#1649a8 33.33% 66.66%,#ba2236 66.66%)}
 .section-head select{flex:none;min-width:164px}
+.today-summary>h2{margin-bottom:12px}
+.featured-task h2,.featured-task h3{text-wrap:balance}
+.task-row .button,.phone-body .task-row .button{padding-inline:11px}
+@media(min-width:671px){body[data-concept="1"] .today-side{align-self:start;position:sticky;top:12px}}
