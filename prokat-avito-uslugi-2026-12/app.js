@@ -18,6 +18,8 @@ function image(path, alt, eager = false) {
   const node = element('img');
   node.src = path;
   node.alt = alt;
+  node.width = 800;
+  node.height = 600;
   if (!eager) node.loading = 'lazy';
   node.decoding = 'async';
   return node;
@@ -116,14 +118,21 @@ function services() {
   content.yandex.forEach(card => {
     const detail = element('details', 'service');
     const heading = element('summary');
-    const cover = image(card.photo[0], '');
-    cover.className = 'service-lead';
-    heading.append(cover, element('strong', 'service-title', card.title), element('span', 'service-price', `${amount(card)} ${card.period}`));
+    if (card.photo.length) {
+      const cover = image(card.photo[0], '');
+      cover.className = 'service-lead';
+      heading.append(cover);
+    } else {
+      detail.classList.add('service-text');
+    }
+    const cost = element('span', 'service-cost');
+    cost.append(element('strong', 'service-price', amount(card)), element('span', 'service-period', card.period));
+    heading.append(element('strong', 'service-title', card.title), cost);
     const description = element('div', 'service-content');
     description.append(paragraphs(card.description));
     detail.addEventListener('toggle', () => {
       const shown = description.querySelector('.gallery');
-      if (detail.open && !shown) description.append(gallery(card));
+      if (detail.open && !shown && card.photo.length) description.append(gallery(card));
       if (!detail.open && shown) shown.remove();
     });
     detail.append(heading, description);
@@ -139,7 +148,7 @@ function portfolio() {
   content.portfolio.forEach(group => {
     const collection = element('section', 'portfolio-group');
     const items = element('div', 'portfolio-items');
-    if (group.items.length === 4) items.classList.add('portfolio-items-four');
+    items.style.setProperty('--items', group.items.length);
     group.items.forEach(item => {
       const link = element('a');
       link.href = item.image;
@@ -158,7 +167,7 @@ function yandex() {
   info.append(element('p', 'eyebrow', 'Аренда оборудования на выезде'),
               element('h1', '', 'Прокат Столица'),
               element('p', 'bio', content.profile));
-  const photo = image(content.profilePhoto, 'Гости и артисты у арочной сцены на празднике', true);
+  const photo = image(content.profilePhoto, content.profilePhotoAlt, true);
   photo.className = 'hero-photo';
   hero.append(info, photo);
   main.append(hero, services(), portfolio());
