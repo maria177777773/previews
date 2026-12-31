@@ -72,6 +72,7 @@ h1 { font-size: clamp(2.25rem, 4.6vw, 4.25rem); letter-spacing: -.022em; }
   list-style: none;
 }
 .idea {
+  min-width: 0;
   display: grid;
   grid-template-rows: auto 1fr;
   height: 100%;
@@ -134,12 +135,15 @@ figure { margin: 0; }
   .container { width: calc(100% - 28px); }
   .mast-inner { display: grid; gap: 12px; padding-block: 16px; justify-content: stretch; }
   .brands { margin-block: 14px; }
-  .ideas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .ideas { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .ideas > li { grid-column: span 2; min-width: 0; }
+  .ideas > li:nth-child(n + 4) { grid-column: span 3; }
   .idea { padding: 2px; }
   .idea span { padding: 4px 1px 2px; font-size: .8125rem; }
   .work { grid-template-columns: 1fr; gap: 12px; margin-top: 16px; padding-top: 13px; }
   .preview-bar { grid-template-columns: minmax(0, 1fr) 136px; gap: 8px; }
   .copy { padding: 14px; }
+  .actions .button { padding-inline: 6px; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto; animation: none; transition: none; }
