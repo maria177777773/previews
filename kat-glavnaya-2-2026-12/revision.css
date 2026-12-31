@@ -610,3 +610,17 @@ body { --card-photo-radius: 18px; }
     margin-block-start: calc(var(--director-photo-gap) - 13px);
   }
 }
+
+/* k6: правки по приёмке 31.12 */
+:is(.design-1,.design-2) .block-corporate,
+:is(.design-1,.design-2) .block-corporate :is(h2,h3,p,a:not(.btn)) { color: var(--ink); }
+:is(.design-1,.design-2) .block-corporate p { font-family: Commons,Roboto,sans-serif; }
+.design-2 #included .team-included-result { border-radius: 16px; }
+#included .team-included-paper { border-radius: 16px; }
+@media (max-width: 600px) {
+  .client-band .client-logos { gap: 16px; }
+  .client-band .client-logos img { height: 30px; }
+  .lead-form .ways { grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr) minmax(0,.8fr); }
+  .lead-form .ways input + span { padding-inline: 8px; }
+  .lead-form .ways input:is([value="tg"],[value="max"]) + span { font-size: 16px; }
+}
