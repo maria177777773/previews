@@ -1,0 +1,223 @@
+/* Checkout actions and product photos on a rental card. */
+#top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 56px !important;
+  gap: 16px !important;
+  margin: 20px 0 8px !important;
+  width: 100%;
+}
+#top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions .btn {
+  width: 100%;
+  min-height: 56px;
+  height: 56px;
+  padding-inline: 8px;
+  font-size: clamp(14px, 1.45vw, 17px);
+  line-height: 1.2;
+  white-space: normal;
+  text-align: center;
+}
+#top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions [data-act="seatBuy"] {
+  grid-area: 1 / 1 !important;
+}
+#top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions .toOrder {
+  grid-area: 1 / 2 !important;
+}
+#top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions .fav {
+  grid-area: 1 / 3 !important;
+}
+#top:is(.goodsPage17, .seatPage) #order .quickForm #quoteText:not([hidden]) {
+  border-inline-start: 0 !important;
+  padding-inline-start: 0 !important;
+  margin-block-end: 20px !important;
+}
+#top:is(.goodsPage17, .seatPage) .barButtons20 {
+  gap: 16px;
+}
+#top:is(.goodsPage17, .seatPage) .barItems21 .fixed20 svg {
+  background: #08786f;
+  color: #fff;
+}
+#top:is(.goodsPage17, .seatPage) .barItems21 .barPhoto21:not([data-no-photo]) img {
+  box-sizing: border-box !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  clip-path: none !important;
+  transform: none !important;
+  object-fit: contain !important;
+}
+#top:is(.goodsPage17, .seatPage) .mainPhoto img[src*="media/card-quality/"],
+#top:is(.goodsPage17, .seatPage) .album[data-full-hero] .mainPhoto img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  clip-path: none !important;
+  transform: none !important;
+}
+#top:is(.goodsPage17, .seatPage) .related39 .tiles39 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+#top:is(.goodsPage17, .seatPage) .related39 .tiles39 > a {
+  justify-content: flex-start !important;
+  align-self: stretch !important;
+  margin-block: 0;
+}
+#top:is(.goodsPage17, .seatPage) .related39 .tiles39 > a > strong {
+  min-height: 2lh;
+}
+#top:is(.goodsPage17, .seatPage) .related39 .tiles39 a:has(img) img {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  background: #f3f5f7;
+  object-fit: cover;
+}
+#top:is(.goodsPage17, .seatPage) .related39 .tiles39 [data-photo-contain] img {
+  box-sizing: border-box;
+  padding: 8px;
+  object-fit: contain;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+#top:is(.goodsPage17, .seatPage) .related39 .tiles39 .cardPhotoField {
+  display: block;
+  isolation: isolate;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f1f3f5;
+}
+#top:is(.goodsPage17, .seatPage) .grid.similar {
+  align-items: start;
+}
+#top:is(.goodsPage17, .seatPage) .grid.similar > .product {
+  min-width: 0;
+  align-self: start;
+}
+#top:is(.goodsPage17, .seatPage) .grid.similar .objectPhoto {
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  overflow: hidden;
+}
+#top:is(.goodsPage17, .seatPage) .grid.similar .objectPhoto img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  clip-path: none !important;
+  transform: none !important;
+  object-fit: contain !important;
+}
+#top:is(.goodsPage17, .seatPage) .grid.similar .objectPhoto img:is(.live18, .hoverShot),
+#top:is(.goodsPage17, .seatPage):is([data-card-photo-layout="aviation"], [data-card-photo-layout="mirror"]) .grid.similar .objectPhoto img {
+  object-fit: cover !important;
+}
+#top:is(.goodsPage17, .seatPage):is([data-card-photo-layout="printer"], [data-card-photo-layout="tent"]) .grid.similar .objectPhoto img,
+#top:is(.goodsPage17, .seatPage)[data-card-photo-layout="chair"] .grid.similar .objectPhoto img:not(.hoverShot) {
+  object-fit: contain !important;
+  padding: 8px !important;
+}
+#top[data-card-photo-layout="mirror"] .grid.similar:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#top:is(.goodsPage17, .seatPage) .barItems21 .barPhoto21[data-photo-cover] img {
+  object-fit: cover !important;
+  mix-blend-mode: normal;
+}
+#top:is(.goodsPage17, .seatPage) .services21 .svcPic img[src*="/staff-helper.webp"] {
+  object-position: center top;
+}
+#top[data-card-photo-layout="chair"] .opts36 article {
+  display: flex;
+  flex-direction: column;
+}
+#top[data-card-photo-layout="chair"] .opts36 article > :is(button, a) {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  margin-top: auto;
+  min-height: 48px;
+  padding: 8px;
+  text-align: center;
+}
+#top[data-card-photo-layout="chair"] .pick43 .art44 {
+  display: none;
+}
+#top[data-card-photo-layout="chair"] .guide20 {
+  right: max(4px, env(safe-area-inset-right));
+}
+@media (min-width: 851px) {
+  #top:is(.goodsPage17, .seatPage) #guide.guide15:has(> [data-options56]) {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 7%;
+    row-gap: 16px;
+    align-items: start;
+  }
+  #top:is(.goodsPage17, .seatPage) #guide.guide15:has(> [data-options56]) > .advice225 {
+    grid-area: 1 / 1 / 2 / -1;
+  }
+  #top:is(.goodsPage17, .seatPage) #guide.guide15:has(> [data-options56]) > h2 {
+    grid-area: 2 / 1;
+    margin: 0;
+  }
+  #top:is(.goodsPage17, .seatPage) #guide.guide15:has(> [data-options56]) > div:not([data-options56], .advice225) {
+    grid-area: 2 / 2 / span 2;
+  }
+  #top:is(.goodsPage17, .seatPage) #guide.guide15:has(> [data-options56]) > [data-options56] {
+    grid-area: 3 / 1;
+  }
+  #top[data-card-photo-layout="chair"] .guide20 .open20 {
+    width: 52px;
+    height: 52px;
+  }
+}
+#top:is(.goodsPage17, .seatPage) .pick43 {
+  gap: 20px !important;
+}
+#top:is(.goodsPage17, .seatPage) .pick43 .cta44 {
+  gap: 16px;
+}
+@media (max-width: 850px) {
+  #top:is(.goodsPage17, .seatPage) .related39 .tiles39 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #top[data-card-photo-layout="mirror"] .grid.similar:has(> :nth-child(3):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  #top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions {
+    grid-template-columns: minmax(0, 1fr) 54px !important;
+  }
+  #top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions .toOrder {
+    grid-area: 2 / 1 !important;
+  }
+  #top:is(.goodsPage17, .seatPage) .seatDetail .checkout19 .seatActions .fav {
+    grid-area: 1 / 2 !important;
+  }
+}
+
+#top:is(.goodsPage17, .seatPage) .guide20[data-checkout-covered] .open20[aria-expanded="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
