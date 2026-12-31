@@ -1,0 +1,12 @@
+/* n01 01.12.2026: «Каталог программ» и «Портфолио» в меню на размер крупнее */
+html body .mega-menu[data-kind="programs"] .mega-head h3{font-size:28px!important}
+html body :is(#mobile-site-navigation,#catalyst-site-navigation,nav,div) a.mobile-row[href$="/cases/"],html body :is(#mobile-site-navigation,#catalyst-site-navigation,nav,div) a.mobile-row[href$="/cases/"]>span{font-size:18px!important}
+
+/* n01mpk 01.12.2026: место под шапку резервируется сразу, чтобы страница не прыгала, когда шапка появится */
+html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{content:"";display:block;height:74px}
+@media (min-width:701px){html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{height:84px}}
+@media (min-width:1101px){html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{height:124.5px}}
+@media (min-width:1180px){html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{height:126.75px}}
+@media (min-width:1240px){html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{height:124px}}
+@media (min-width:1306px){html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{height:128px}}
+@media (min-width:1366px){html:not(.catalyst-navigation-ready):has(script[src*="/interaction-update-20261105/navigation.js"]) body::before{height:132px}}

@@ -1,0 +1,176 @@
+/* Корректировки областей касания и форм на узких экранах. */
+@media (max-width: 768px) {
+  .ccc-f input[data-mobile-phone-flag],
+  #ti-lead-form input[data-mobile-phone-flag] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M0 0h24v16H0z'/%3E%3Cpath fill='%230039a6' d='M0 5.33h24v5.34H0z'/%3E%3Cpath fill='%23d52b1e' d='M0 10.67h24V16H0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 16px center;
+    background-size: 21px 14px;
+    padding-inline-start: 47px;
+    box-sizing: border-box;
+  }
+
+  .ccc-f input[data-mobile-phone-flag] {
+    font-size: clamp(18px, 5.5vw, 22px);
+    padding-inline-start: 16px;
+    padding-inline-end: 12px;
+  }
+
+  /* После инициализации общая маска сама отводит место для флага. */
+  .ccc-f input[data-mobile-phone-flag]:not([data-fm-flag]) {
+    text-indent: 30px;
+  }
+
+  #ti-lead-form input[data-mobile-phone-flag] + .ti-floating-label {
+    top: 0;
+    left: 14px;
+    padding-inline: 3px;
+    transform: translateY(-50%);
+    font-size: 11px;
+  }
+
+  .ccc-f input[type=tel],
+  .ccc-f button[type=submit],
+  .ccc-duo > a,
+  .ccc-ov .ccc-x,
+  .ccv1 button.way,
+  .ccv1 button.send,
+  #ti-lead-form button[type=submit],
+  #order-form-ng button[type=submit],
+  .kv-g > .kv-go,
+  .kv-slot > .kv-f,
+  .task-chips > .task-chip,
+  .portfolio-pagination > button,
+  dialog .ti-close,
+  #brief .close {
+    min-block-size: 44px;
+  }
+
+  .ccc-ov .ccc-x,
+  .portfolio-pagination > button,
+  dialog .ti-close,
+  #brief .close {
+    min-inline-size: 44px;
+  }
+
+  .portfolio-pagination {
+    flex-wrap: wrap;
+    column-gap: 2px;
+  }
+
+  #telegram-invite > .ti-close {
+    min-block-size: 44px !important;
+    min-inline-size: 44px !important;
+  }
+
+  #scroll-offer > .scroll-offer-close,
+  #contact-dialog .cf-close {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+
+  .uz-card-b > .uz-more,
+  .article-hero-text > .article-topic,
+  .roadmap-cases-wrap > .roadmap-more-cases {
+    min-block-size: 44px;
+    align-items: center;
+  }
+
+  .tn-elem__5568208881676110404697,
+  .tn-elem__5568326601676110404697 {
+    max-inline-size: calc(100vw - 28px);
+    overflow: visible;
+  }
+  .tn-elem__5568208881676110404697 > h3.tn-atom,
+  .tn-elem__5568326601676110404697 > h3.tn-atom {
+    overflow: visible;
+  }
+
+  #rec556820888 > .t396 > .t396__artboard,
+  #rec556832660 > .t396 > .t396__artboard {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  #uz .uz-tbl th:nth-child(3) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  #order-form-ng .co-tel > input {
+    font-size: 20px !important;
+    padding-inline-end: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Окно акций и кнопка связи занимают разные уровни у правого края. */
+  #scroll-offer {
+    bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 375px) {
+  .ccc-ov .ccc-f input[data-mobile-phone-flag],
+  #order-form-ng .co-tel > input {
+    font-size: 16px !important;
+    letter-spacing: normal !important;
+    padding-inline-end: 10px;
+  }
+
+  #contact-dialog .cf-floating-field > input[type="tel"] {
+    font-size: 16px !important;
+    padding-inline-end: 8px;
+  }
+
+  #order-form-ng .co-tel > input {
+    padding-inline-start: 56px !important;
+  }
+
+  #order-form-ng .co-flag {
+    inset-inline-start: 16px;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .ccc-ov,
+  .ccc-box,
+  .ccv1-pop {
+    scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 768px) {
+  html[data-kv-mode="korp"] body #catalog :is(.kv-f, .kv-go) {
+    min-block-size: 44px !important;
+  }
+
+  html[data-kv-mode="korp"] .hero-actions:has(#open-catalog) {
+    max-inline-size: min(calc(100% - 108px), calc(100vw - 178px)) !important;
+  }
+
+  html[data-kv-mode="korp"] .hero-actions:has(#open-catalog) > .button {
+    flex: 1 1 0 !important;
+    min-inline-size: 0 !important;
+    max-inline-size: calc(50vw - 148px) !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 768px) {
+  #rec556824775 .t-card__btn-wrapper,
+  #rec556831204 .t-card__btn-wrapper {
+    flex-wrap: wrap;
+  }
+
+  #rec556824775 .t-card__btn-wrapper > .t-btnflex,
+  #rec556831204 .t-card__btn-wrapper > .t-btnflex {
+    max-inline-size: 100%;
+    min-block-size: 44px;
+    white-space: normal;
+  }
+
+  #rec556824775 .t-card__btn-wrapper .t-btnflex__text,
+  #rec556831204 .t-card__btn-wrapper .t-btnflex__text {
+    white-space: normal;
+  }
+}
