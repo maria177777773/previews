@@ -7,7 +7,10 @@ const formatter = new Intl.NumberFormat('ru-RU');
 function element(tag, className, value) {
   const node = document.createElement(tag);
   if (className) node.className = className;
-  if (value) node.textContent = value;
+  if (value) {
+    node.textContent = value.replace(/\d+(?:[.,]\d+)?(?: × \d+(?:[.,]\d+)?){1,2}(?: м(?![А-Яа-яЁё])|(?=[^\wА-Яа-яЁё]|$))/gu,
+      size => size.replaceAll(' ', '\u00a0'));
+  }
   return node;
 }
 
@@ -39,9 +42,12 @@ function gallery(card, eager = true) {
   if (card.photo.length === 1) return frame;
 
   const strip = element('div', 'thumbs');
+  strip.setAttribute('role', 'group');
   strip.setAttribute('aria-label', 'Фотографии');
+  strip.style.setProperty('--photo-count', card.photo.length);
   const buttons = card.photo.map((path, index) => {
-    const button = element('button', '', String(index + 1));
+    const button = element('button');
+    button.append(image(path, '', true));
     button.type = 'button';
     button.setAttribute('aria-label', `Фото ${index + 1}`);
     button.setAttribute('aria-pressed', String(index === 0));
@@ -69,38 +75,39 @@ function offer(offerCard) {
   });
   cost.append(element('p', 'price', amount(offerCard)), element('p', 'period', offerCard.period));
   info.append(element('p', 'eyebrow', offerCard.family), element('h1', '', offerCard.title), cost, facts);
-  item.append(gallery(offerCard), info);
-
   const more = element('section', 'offer-more');
   more.append(element('h2', '', 'Описание'), paragraphs(offerCard.description));
-  return [item, more];
+  info.append(more);
+  item.append(gallery(offerCard), info);
+  return item;
 }
 
 function avito(params) {
-  const browserRow = element('div', 'browser-row');
-  const caption = element('label', '', 'Объявления Авито');
-  caption.htmlFor = 'listing';
-  const select = element('select');
-  select.id = 'listing';
-  const listing = element('div');
-  const first = content.avito.find(card => card.id === params.get('ad')) ?? content.avito[0];
-  content.avito.forEach(card => {
-    const option = element('option', '', card.title);
-    option.value = card.id;
-    select.append(option);
-  });
-  select.value = first.id;
-  listing.append(...offer(first));
-  select.addEventListener('change', () => {
-    const chosen = content.avito.find(card => card.id === select.value);
-    listing.replaceChildren(...offer(chosen));
-    const target = new URL(window.location.href);
-    target.searchParams.set('p', 'avito');
-    target.searchParams.set('ad', chosen.id);
-    window.history.replaceState(null, '', target);
-  });
-  browserRow.append(caption, select);
-  main.append(browserRow, listing);
+  const selected = content.avito.find(card => card.id === params.get('ad'));
+  if (selected) {
+    const back = element('a', 'overview-link', 'Все объявления');
+    back.href = './#' + selected.id;
+    main.append(back, offer(selected));
+    document.title = selected.title + ' | Прокат Столица';
+    return;
+  }
+
+  const grid = element('ul', 'listings');
+  for (const [index, card] of content.avito.entries()) {
+    const item = element('li');
+    item.id = card.id;
+    const link = element('a', 'listing-card');
+    link.href = '?ad=' + card.id;
+    const cover = image(card.photo[0], '', index < 8);
+    cover.className = 'listing-cover';
+    const caption = element('div', 'listing-caption');
+    caption.append(element('h2', '', card.title), element('span', 'listing-price', amount(card)),
+                   element('span', 'listing-period', card.period));
+    link.append(cover, caption);
+    item.append(link);
+    grid.append(item);
+  }
+  main.append(element('h1', 'listings-title', 'Объявления Авито'), grid);
 }
 
 function services() {
@@ -132,6 +139,7 @@ function portfolio() {
   content.portfolio.forEach(group => {
     const collection = element('section', 'portfolio-group');
     const items = element('div', 'portfolio-items');
+    if (group.items.length === 4) items.classList.add('portfolio-items-four');
     group.items.forEach(item => {
       const link = element('a');
       link.href = item.image;
@@ -150,7 +158,7 @@ function yandex() {
   info.append(element('p', 'eyebrow', 'Аренда оборудования на выезде'),
               element('h1', '', 'Прокат Столица'),
               element('p', 'bio', content.profile));
-  const photo = image(content.profilePhoto, 'Цветочная фотозона на мероприятии', true);
+  const photo = image(content.profilePhoto, 'Гости и артисты у арочной сцены на празднике', true);
   photo.className = 'hero-photo';
   hero.append(info, photo);
   main.append(hero, services(), portfolio());
