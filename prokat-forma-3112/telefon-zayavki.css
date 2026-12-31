@@ -1,0 +1,24 @@
+/* Запас для флага, маски и двух отступов при действующем размере шрифта. */
+.quickForm {
+  --phone-column: clamp(213px, calc(56px + 12.6vw), 242px);
+}
+
+@media (min-width: 1101px) {
+  #order.evening47 .fields15 {
+    grid-template-columns: minmax(0, 1fr) minmax(var(--phone-column), 1fr);
+  }
+
+  /* Пока обе подсказки не помещаются рядом, используем прежний мобильный порядок. */
+  @container (inline-size < 1170px) {
+    #order.evening47 .fields15 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (min-width: 541px) {
+  #order.lead19 .fields15,
+  dialog .brief19 .fields15 {
+    grid-template-columns: minmax(0, 1fr) minmax(var(--phone-column), 1fr);
+  }
+}
