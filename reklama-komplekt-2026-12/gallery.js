@@ -9,6 +9,7 @@ const original = document.getElementById('original');
 const landing = document.getElementById('landing');
 const preview = document.getElementById('preview');
 const ideas = [...document.querySelectorAll('[data-banner]')];
+const series = [...document.querySelectorAll('.series')];
 const brands = [...document.querySelectorAll('[data-brand]')];
 const sizes = new Set([...sizeSelect.options].map(option => option.value));
 
@@ -45,6 +46,7 @@ function render(banner, size) {
     if (key === banner.key) idea.setAttribute('aria-current', 'true');
     idea.href = href(key, size) + '#preview';
   }
+  for (const group of series) group.hidden = group.id !== banner.brand;
   for (const tab of brands) {
     const brand = tab.dataset.brand;
     const key = lastByBrand[brand] ?? banners.find(item => item.brand === brand).key;
