@@ -729,7 +729,7 @@ window.prokatPreview = {
       "title": "Фотобудки",
       "items": [
         {
-          "image": "images/03-01.jpg",
+          "image": "images/03-02.jpg",
           "title": "Фотозона «Видео-селфи 360 градусов»"
         },
         {
@@ -808,7 +808,7 @@ window.prokatPreview = {
           "title": "Арочная сцена 6 × 4 м «Металлик»"
         },
         {
-          "image": "images/11-01.jpg",
+          "image": "images/11-04.jpg",
           "title": "Двускатная сцена 4 × 3 м «Металлик»"
         },
         {
