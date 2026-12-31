@@ -1,0 +1,56 @@
+/* Сетка фотографий и локальные отступы страниц поводов. */
+.occasionPage { --winter-gap: var(--space, 124px); }
+.occasionPage #guide { margin-bottom: var(--winter-gap); }
+.occasionPage .nav27 + .related15 { margin-top: clamp(36px, 4.2vw, 60px); }
+.occasionPage #packs15 .pick43 { margin-top: var(--winter-gap); }
+.occasionPage #questions summary i {
+  display: grid; place-items: center; transform: none; font-style: normal;
+}
+.occasionPage #questions details[open] summary i { transform: none; }
+.occasionPage #compare15 .rateTable td small { display: block; white-space: nowrap; }
+.occasionPage #packs15 .footline small { white-space: nowrap; }
+main[data-event] .shelf28 .tile28.winter-photo-fill .frame28 { aspect-ratio: 4 / 3; }
+main[data-event] .shelf28 .tile28.winter-photo-fill .frame28 img {
+  object-fit: cover; object-position: center; padding: 0;
+}
+main[data-event="maslenitsa"] .shelf28 .frame28 { aspect-ratio: 4 / 3; }
+main[data-event="maslenitsa"] .shelf28 .tile28:not(.winter-photo-fill) .frame28 {
+  background: #fff;
+}
+#nabor-tir-v-ofise .scene > a > img,
+.occasionPage .popScene img[src*="/zima-foto/kovbojskij-tir"] {
+  object-fit: cover; object-position: center top;
+}
+#nabor-maslenitsa-v-ofise .scene > a > img,
+.occasionPage .popScene img[src*="/zima-b/maslenitsa-v-ofise"] {
+  object-position: center top;
+}
+main[data-event="14-fevralya"] .heroForEvent .heroPhoto img { object-position: right center; }
+main[data-event="23-fevralya"] .heroForEvent .heroPhoto img { object-position: 19% center; }
+main[data-event="tatyanin-den"] .heroForEvent .heroPhoto img { object-position: center; }
+#nabor-studencheskaya-vecherinka .scene > .spot:not([data-act="item:ps-044eff34"]) {
+  display: none;
+}
+body.occasionPage:has(main[data-event="maslenitsa"]) footer .footbrand .logo img {
+  object-position: left center;
+}
+@media (min-width: 1025px) {
+  html body main.wrap[data-event="tatyanin-den"] > .heroForEvent {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr) !important;
+  }
+  main[data-event="tatyanin-den"] .heroForEvent .summary15 { padding: 20px clamp(25px, 3.15vw, 50px); }
+}
+@media (min-width: 831px) {
+  main[data-event="8-marta"] .fullKits h3,
+  main[data-event="14-fevralya"] .fullKits h3 { min-block-size: 2lh; }
+}
+@media (max-width: 820px) {
+  .occasionPage main .crumbs > span,
+  .occasionPage main .crumbs > svg:last-of-type { display: inline-block; }
+  .occasionPage main .crumbs { flex-wrap: wrap; }
+  .occasionPage #order.lead20 .voucher20::before,
+  .occasionPage #order.lead20 .voucher20::after { display: none; }
+}
+body.occasionPage.winter-chat-overlap .guide20 .open20[aria-expanded="false"]:not(:focus-visible) {
+  visibility: hidden; pointer-events: none;
+}
