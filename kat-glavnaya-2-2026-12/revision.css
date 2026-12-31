@@ -620,7 +620,8 @@ body { --card-photo-radius: 18px; }
 @media (max-width: 600px) {
   .client-band .client-logos { gap: 16px; }
   .client-band .client-logos img { height: 30px; }
-  .lead-form .ways { grid-template-columns: minmax(0,.8fr) minmax(0,1.25fr) minmax(0,.8fr); }
-  .lead-form .ways input + span { padding-inline: 8px; }
-  .lead-form .ways input:is([value="tg"],[value="max"]) + span { font-size: 16px; }
+  .lead-form .ways { gap: 6px; }
+  .lead-form .ways input + span { padding-inline: 2px; }
+  .lead-form .ways input:is([value="tg"],[value="max"]) + span { font-size: 15px; gap: 4px; }
+  .catalog-filters { flex-wrap: wrap; overflow-x: visible; }
 }
