@@ -31,43 +31,8 @@ dl{display:grid;gap:16px;margin-top:24px}dt{font-size:var(--melko);color:var(--t
 <body>
 <main>
 <h1>Заказы сейчас</h1>
-<p class="kogda">Обновлено 31 декабря, 17:44</p>
-<article class="zakaz">
-<div class="levo">
-<h2>Нужен парсинг и наполнение групп и сайта товарами и услугами</h2>
-<dl>
-<div><dt>Бюджет</dt><dd>По договорённости</dd></div>
-<div><dt>Откликов</dt><dd>2</dd></div>
-<div><dt>Размещён</dt><dd>31 декабря, 17:43</dd></div>
-<div><dt>Ваша цена</dt><dd>100 000 ₽</dd></div>
-<div><dt>Ваш срок</dt><dd>14 дней</dd></div>
-</dl>
-</div>
-<div class="pravo">
-<p class="tekst" id="t5533875">Добрый вечер!
-
-Меня зовут Мария, я разработчик со стажем 10+ лет.
-Могу настроить парсинг товаров и услуг и их загрузку на сайт и в группы. Лишнее отсеется по вашим правилам.
-
-Первый прототип покажу через 2-4 дня, затем ещё неделя на разработку основной части. Работаю быстро.
-
-По стоимости от 100 тыс.
-
-Сначала покажу вам прототип и первый этап, если устроит, оплатите. Затем буду сдавать по этапам. Вы ничем не рискуете:)
-
-Мои работы: https://maria-works.ru
-
-Можем созвониться минут на 20-30 или обсудить здесь, затем сразу приступлю.
-Если удобнее, сначала пришлю вам план работ.
-
-Хорошего вечера!
-Мария</p>
-</div>
-<div class="knopki">
-<button type="button" class="kn" data-t="t5533875">Скопировать отклик</button>
-<a class="kn kn-svet" href="https://www.fl.ru/projects/5533875/nujen-parsing-i-napolnenie-grupp-i-sayta-tovarami-i-uslugami.html" target="_blank" rel="noopener noreferrer">Открыть заказ</a>
-</div>
-</article>
+<p class="kogda">Обновлено 31 декабря, 18:25</p>
+<p class="pusto">Подходящих заказов сейчас нет.</p>
 </main>
 <script>document.querySelectorAll('button[data-t]').forEach(k=>{const b=k.textContent;let t;k.addEventListener('click',async()=>{const p=document.getElementById(k.dataset.t);let ok=true;
 try{await navigator.clipboard.writeText(p.textContent)}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');if(ok)s.removeAllRanges()}
