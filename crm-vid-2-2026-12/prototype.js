@@ -1,13 +1,19 @@
 import {samples,checks,initialDeals} from './sample.js';
 
 const screenNames={today:'Сегодня',pipeline:'Воронка',deal:'Сделка',offer:'Проверка КП',report:'Отчёт',phone:'Телефон'};
-const views={1:{name:'Рабочая очередь', intro:'Менеджер начинает с ближайшего срока и ведёт одну сделку за раз.', home:'today'},2:{name:'Обзор воронки',intro:'Сделки видны по этапам, а разговор и следующий шаг открываются рядом.',home:'pipeline'}};
+const views={1:{name:'Рабочая очередь', intro:'Менеджер начинает с ближайшего срока и ведёт одну сделку за раз.', home:'today'},2:{name:'Обзор воронки',intro:'Сделки сгруппированы по этапам.',home:'pipeline'}};
 const shell=document.querySelector('#shell');
 const modal=document.querySelector('#dialog');
+const narrowBoard=matchMedia('(max-width: 670px)');
 let brand,concept,view,selected,phone,role,range,month,reportMode;
 let query='',filter='',order='active',preview=false,toastTimer,dragId;
 const states={};
-const rub=n=>new Intl.NumberFormat('ru-RU').format(Math.round(n))+' руб.';
+const moneyFormat=new Intl.NumberFormat('ru-RU');
+const dealPlural=new Intl.PluralRules('ru-RU');
+const rub=n=>moneyFormat.format(Math.round(n))+' ₽';
+const dealCount=n=>n+' '+({one:'сделка',few:'сделки'}[dealPlural.select(n)]||'сделок');
+const searchIcon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.2 15.2 4.8 4.8"/></svg>';
+const dragGrip='<span class="drag-grip" aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 5h.1m5.8 0h.1M6 10h.1m5.8 0h.1M6 15h.1m5.8 0h.1"/></svg></span>';
 const percent=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(n)+' %';
 const esc=(v='')=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const opts=(values,current)=>values.map(([key,text])=>`<option value="${esc(key)}"${String(current)===String(key)?' selected':''}>${esc(text)}</option>`).join('');
@@ -24,6 +30,11 @@ function deals(){
   if(!states[key]){
     try {states[key]=JSON.parse(sessionStorage.getItem('crm-vid-'+key)) || initialDeals(sample());}
     catch {states[key]=initialDeals(sample());}
+    if(brand==='rental'){
+      for(const d of states[key]){
+        if(d.who==='Решение вместе с руководителем площадки')d.who=sample().who;
+      }
+    }
   }
   return states[key];
 }
@@ -103,23 +114,28 @@ function filtered(list){
   return list.filter(d=>(!filter||String(d.stage)===filter)&&(!q||[d.name,d.contact,d.company,d.source,d.task,d.who,d.why,'№ '+d.id].some(x=>x.toLocaleLowerCase('ru').includes(q))));
 }
 function filters(){
-  return `<div class="filters"><label class="search"><input type="search" id="search" placeholder="Поиск сделок" aria-label="Поиск сделок" value="${esc(query)}"></label>
+  return `<div class="filters"><label class="search">${searchIcon}<input type="search" id="search" placeholder="Поиск сделок" aria-label="Поиск сделок" value="${esc(query)}"></label>
   <select data-change="filter" aria-label="Этап сделки">${opts([['','Все этапы'],...sample().stages.map((s,i)=>[i,s])],filter)}</select></div>`;
 }
 function taskRow(d){
   const label=d.done?'Выполнено':d.time;
   return `<article class="task-row"><span class="task-time ${d.priority==='Срочно'?'urgent':''}">${label}</span>
-  <div>${pageLink(d.task,view==='phone'?'phone':'deal','task-title',{deal:d.id,phone:view==='phone'?'deal':phone})}<p>${d.company} <span aria-hidden="true">·</span> ${d.priority}</p></div>
+  <div>${pageLink(d.task,view==='phone'?'phone':'deal','task-title',{deal:d.id,phone:view==='phone'?'deal':phone})}<p>${d.company} · ${stage(d)}${d.priority==='Срочно'?' <span class="task-priority">Срочно</span>':''}</p></div>
   ${d.done?'':button('Готово','complete','small',`data-id="${d.id}" aria-label="Готово: ${esc(d.task)}"`)}</article>`;
 }
+function inTaskOrder(a,b){
+  return Number(b.priority==='Срочно')-Number(a.priority==='Срочно')||a.time.localeCompare(b.time);
+}
+const priorityTask=()=>deals().filter(d=>!d.done).sort(inTaskOrder)[0];
 function todayResults(){
-  const items=filtered(deals()).filter(d=>order==='done'?d.done:!d.done).sort((a,b)=>Number(b.priority==='Срочно')-Number(a.priority==='Срочно')||a.time.localeCompare(b.time));
+  const featured=concept===1&&!query.trim()&&!filter?priorityTask():null;
+  const items=filtered(deals()).filter(d=>d!==featured&&(order==='done'?d.done:!d.done)).sort(inTaskOrder);
   const extra=deals().flatMap(d=>d.tasks.map((t,i)=>({d,t,i}))).filter(({d,t})=>filtered([d]).length&&(order==='done'?t.done:!t.done));
-  const tasks=extra.map(({d,t,i})=>`<article class="task-row"><span class="task-time">${dateLabel(t.date)}</span><div>${pageLink(esc(t.title),view==='phone'?'phone':'deal','task-title',{deal:d.id,phone:'deal'})}<p>${d.company} · ${esc(t.owner)}</p></div>${t.done?'':button('Готово','finish-extra','small',`data-id="${d.id}" data-index="${i}"`)}</article>`).join('');
+  const tasks=extra.map(({d,t,i})=>`<article class="task-row"><span class="task-time">${dateLabel(t.date)}</span><div>${pageLink(esc(t.title),view==='phone'?'phone':'deal','task-title',{deal:d.id,phone:'deal'})}<p>${d.company} · ${stage(d)} · ${esc(t.owner)}</p></div>${t.done?'':button('Готово','finish-extra','small',`data-id="${d.id}" data-index="${i}"`)}</article>`).join('');
   return items.length||extra.length?items.map(taskRow).join('')+tasks:empty(order==='done'?'Пока нет завершённых задач':'Задач не найдено',query||filter?'Измените поиск или этап.':'Здесь появятся задачи по сделкам.',query||filter?button('Сбросить поиск','reset','soft'):'');
 }
 function today(compact=false){
-  const first=deals().find(d=>!d.done&&d.priority==='Срочно') || deals().find(d=>!d.done);
+  const first=priorityTask();
   const quick=next=>button('Открыть задачу','open','primary',`data-id="${next.id}"`);
   const wait=deals().filter(d=>!d.done);
   const timer=first?.priority==='Срочно'?'В первую очередь':'Ближайшая задача';
@@ -129,10 +145,12 @@ function today(compact=false){
   const overview=`<div class="today-overview"><div><strong>${wait.length}</strong><span>В работе</span></div><div><strong>${wait.filter(d=>d.stage===0).length}</strong><span>Без ответа</span></div><div><strong>${wait.filter(d=>d.priority==='Пропущенный звонок').length}</strong><span>Пропущено</span></div><div><strong>${wait.filter(d=>d.priority==='Контроль КП').length}</strong><span>Контроль КП</span></div></div>`;
   return `${compact?'<h2 class="phone-heading">Сегодня</h2>':heading('Сегодня','Вторник, 16 марта')}
     <div class="today-grid">
-      <section class="today-side">${concept===1?spotlight:overview}</section>
+      <div class="today-side">
+        ${concept===1?`<div class="featured-task" ${query.trim()||filter?'hidden':''}>${spotlight}</div>
+        ${compact?'':`<aside class="today-summary"><h2>На сегодня</h2>${overview}</aside>`}`:overview}
+      </div>
       <section class="queue"><div class="section-head"><h2>${concept===1?'Очередь задач':'Действия по сделкам'}</h2><select data-change="order" aria-label="Состояние задач">${opts([['active','Активные'],['done','Выполненные']],order)}</select></div>
       ${compact?'':filters()}<div id="results">${todayResults()}</div></section>
-      ${concept===1?`<aside class="today-summary"><h2>На сегодня</h2>${overview}</aside>`:''}
     </div>`;
 }
 function boardResults(){
@@ -143,27 +161,30 @@ function boardResults(){
   if(concept===1){
     return `<div class="ledger">${columns.map(i=>{
       const items=result.filter(d=>d.stage===i);
-      return `<section class="ledger-stage" data-drop="${i}"><header><h2>${sample().stages[i]}</h2><span>${items.length} · ${rub(items.reduce((n,d)=>n+totalFor(d),0))}</span></header>
-      ${items.length?items.map(d=>`<article class="ledger-row" draggable="true" data-drag="${d.id}"><div>${pageLink(d.name,'deal','task-title',{deal:d.id})}<p>${d.source} · ${d.manager}</p></div><span>${d.done?'Следующая задача запланирована':d.task}</span><strong>${rub(totalFor(d))}</strong>${button('Перенести','move','small',`data-id="${d.id}"`)}</article>`).join(''):'<p class="stage-empty">Пока без сделок</p>'}</section>`;
+      return `<section class="ledger-stage" data-drop="${i}"><header><h2>${sample().stages[i]}</h2><span>${dealCount(items.length)} · ${rub(items.reduce((n,d)=>n+totalFor(d),0))}</span></header>
+      ${items.length?items.map(d=>`<article class="ledger-row" draggable="true" data-drag="${d.id}"><div class="draggable-heading">${pageLink(d.name,'deal','task-title',{deal:d.id})}${dragGrip}<p>${d.source} · ${d.manager}</p></div><span>${d.done?'Следующая задача запланирована':d.task}</span><strong>${rub(totalFor(d))}</strong>${button('Сменить этап','move','small',`data-id="${d.id}"`)}</article>`).join(''):'<p class="stage-empty">Пока без сделок</p>'}</section>`;
     }).join('')}</div>`;
   }
   return `<div class="board">${columns.map(i=>{
     const items=result.filter(d=>d.stage===i);
-    return `<section class="lane" data-drop="${i}"><header><h2>${sample().stages[i]}</h2><p>${items.length} · ${rub(items.reduce((n,d)=>n+totalFor(d),0))}</p></header>
+    return `<section class="lane" data-drop="${i}"><header><h2>${sample().stages[i]}</h2><p>${dealCount(items.length)} · ${rub(items.reduce((n,d)=>n+totalFor(d),0))}</p></header>
      ${items.length?items.map(d=>`<article class="board-card ${d.id===selected?'selected':''}" draggable="true" data-drag="${d.id}">
-     ${button(d.name,'inspect','card-title',`data-id="${d.id}" aria-pressed="${d.id===selected}"`)}
+     <div class="draggable-heading">${button(d.name,'inspect','card-title',`data-id="${d.id}" ${narrowBoard.matches?'aria-haspopup="dialog"':`aria-pressed="${d.id===selected}"`}`)}${dragGrip}</div>
      <strong>${rub(totalFor(d))}</strong><p>${d.done?'Шаг выполнен':d.task}</p>
-     <footer><span>${d.time}</span>${button('Перенести','move','small',`data-id="${d.id}"`)}</footer></article>`).join(''):'<p class="stage-empty">Пока без сделок</p>'}</section>`;
+     <footer><span>${d.time}</span>${button('Сменить этап','move','small',`data-id="${d.id}"`)}</footer></article>`).join(''):'<p class="stage-empty">Пока без сделок</p>'}</section>`;
   }).join('')}</div>`;
 }
-function inspector(d){
-  return `<aside class="inspector" id="inspector" aria-label="Быстрая карточка">
-    <div class="inspector-head">${stamp(stage(d),'accent')}<h2 tabindex="-1">${d.name}</h2><p>${d.company} · ${d.source}</p><strong>${rub(totalFor(d))}</strong></div>
+function inspector(d,isSheet=false){
+  const start=isSheet?'<dialog class="inspector deal-sheet" aria-labelledby="sheet-title">':'<aside class="inspector" id="inspector" aria-label="Быстрая карточка">';
+  return `${start}
+    <div class="inspector-head">${stamp(stage(d),'accent')}
+    ${isSheet?button('Закрыть','close','soft','autofocus'):''}
+    <h2 tabindex="-1" ${isSheet?'id="sheet-title"':''}>${d.name}</h2><p>${d.company} · ${d.source}</p><strong>${rub(totalFor(d))}</strong></div>
     <section><h3>Следующий шаг</h3><p><strong>${d.done?'Шаг выполнен':d.task}</strong> · ${d.time}</p></section>
     <section><h3>Из разговора</h3><p>${sample().quote}</p></section>
     <dl>${pair('Кто ещё решает',esc(d.who))}${pair('Ответственный',d.manager)}</dl>
     <div class="action-row">${pageLink('Открыть сделку','deal','button primary',{deal:d.id})}</div>
-  </aside>`;
+  ${isSheet?'</dialog>':'</aside>'}`;
 }
 function pipeline(){
   return `${heading('Воронка',concept===1?'Рабочая очередь':'Продажи')}
@@ -171,7 +192,7 @@ function pipeline(){
     <section class="pipeline-main">${filters()}<div class="phase" role="group" aria-label="Группа этапов">
       ${[['Продажи',0],['Исполнение',1],['Отказы',2]].map(([name,i])=>button(name,'phase','soft',`data-index="${i}" aria-pressed="${range===i}"`)).join('')}</div>
       <div id="results">${boardResults()}</div>
-    </section>${concept===2?inspector(deal()):''}
+    </section>${concept===2?inspector(deal(),narrowBoard.matches):''}
   </div>`;
 }
 function quote(d){
@@ -212,7 +233,7 @@ function historyView(d){
 function dealScreen(compact=false){
   const d=deal();
   const cap=compact?`<h2 class="phone-heading">${d.name}</h2>`:heading(d.name,`Сделка № ${String(d.id).padStart(3,'0')}`);
-  return `${cap}<div class="deal-meta">${stamp(stage(d),'accent')}<strong>${rub(totalFor(d))}</strong><span>${d.source}</span>${button('Перенести','move','soft',`data-id="${d.id}"`)}</div>
+  return `${cap}<div class="deal-meta">${stamp(stage(d),'accent')}<strong>${rub(totalFor(d))}</strong><span>${d.source}</span>${button('Сменить этап','move','soft',`data-id="${d.id}"`)}</div>
   <div class="deal-grid">
     <div class="deal-main">${concept===2||compact?follow(d):''}${quote(d)}${details(d)}${concept===1?historyView(d):dealExtras(d)}</div>
     <aside class="deal-side">${concept===1&&!compact?follow(d):''}${concept===1?dealExtras(d):historyView(d)}
@@ -323,6 +344,8 @@ function render(focus=false){
 function updateResults(){
   const result=document.querySelector('#results');
   if(result)result.innerHTML=view==='pipeline'?boardResults():todayResults();
+  const featured=shell.querySelector('.featured-task');
+  if(featured)featured.hidden=Boolean(query.trim()||filter);
 }
 function form(title,action,body,label='Сохранить'){
   const dialogTitle=`<div class="dialog-heading"><h2 id="dialog-title">${title}</h2>${button('Закрыть','close','soft')}</div>`;
@@ -387,7 +410,7 @@ function phoneInput(d){
   return `<div class="phone-input"><span aria-label="Россия" role="img" class="ru-flag"></span>${input('telephone',d.telephone||'+7 (___) ___-__-__','type="tel" autocomplete="tel" inputmode="numeric" aria-label="Телефон"')}</div>`;
 }
 function moveDialog(d){
-  form('Перенести сделку','move',`<p>${d.name} · ${stage(d)}</p>${input('id',d.id,'type="hidden"')}${field('Новый этап',`<select name="to" required>${opts(sample().stages.map((x,i)=>[i,x]),Math.min(d.stage+1,8))}</select>`)}`,'Перенести');
+  form('Сменить этап сделки','move',`<p>${d.name} · ${stage(d)}</p>${input('id',d.id,'type="hidden"')}${field('Новый этап',`<select name="to" required>${opts(sample().stages.map((x,i)=>[i,x]),Math.min(d.stage+1,8))}</select>`)}`,'Сменить этап');
 }
 function showLoss(d){
   form('Зафиксировать отказ','loss',`${input('id',d.id,'type="hidden"')}
@@ -444,17 +467,14 @@ function handleAction(name,control){
   switch(name){
     case 'inspect':
       go({deal:d.id},false);
-      if(matchMedia("(max-width: 670px)").matches){
-        shell.querySelector("#inspector h2")?.focus();
-      }else{
-        shell.querySelector(`[data-action="inspect"][data-id="${d.id}"]`)?.focus();
-      }
+      shell.querySelector(`[data-action="inspect"][data-id="${d.id}"]`)?.focus({preventScroll:true});
+      shell.querySelector('.deal-sheet')?.showModal();
       return;
     case 'open':
       go(view==='phone'?{screen:'phone',phone:'deal',deal:d.id}:{screen:'deal',deal:d.id});
       return;
     case 'lead':go({role:'lead'});return;
-    case 'close':modal.close();return;
+    case 'close':control.closest('dialog')?.close();return;
     case 'complete':handleComplete(d);return;
     case 'finish-extra':{
       const task=d.tasks[Number(control.dataset.index)];
@@ -697,21 +717,18 @@ document.addEventListener('dragover',event=>{
   if(!lane||!dragId)return;
   event.preventDefault();
   event.dataTransfer.dropEffect='move';
-  shell.querySelectorAll('[data-drop].over').forEach(x=>{if(x!==lane)x.classList.remove('over');});
-  lane.classList.add('over');
+  highlightDrop(lane);
 });
-document.addEventListener('dragend',()=>{
-  dragId=null;
-  shell.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));
-});
-document.addEventListener('drop',event=>{
-  const lane=event.target.closest('[data-drop]');
-  if(!lane||!dragId)return;
-  event.preventDefault();
-  const d=find(dragId);
+function highlightDrop(lane){
+  shell.querySelectorAll('[data-drop].over').forEach(marked=>{if(marked!==lane)marked.classList.remove('over');});
+  lane?.classList.add('over');
+}
+function dropDeal(id,lane){
+  highlightDrop(null);
+  if(!lane)return;
+  const d=find(id);
   const to=Number(lane.dataset.drop);
-  dragId=null;
-  lane.classList.remove('over');
+  if(to===d.stage)return;
   const result=tryMove(d,to);
   if(result===true)refresh('Сделка перенесена');
   if(typeof result==='string'){
@@ -719,6 +736,56 @@ document.addEventListener('drop',event=>{
     modal.querySelector('select').value=String(to);
     fail(result);
   }
+}
+document.addEventListener('dragend',()=>{
+  dragId=null;
+  highlightDrop(null);
+});
+document.addEventListener('drop',event=>{
+  const lane=event.target.closest('[data-drop]');
+  if(!lane||!dragId)return;
+  event.preventDefault();
+  dropDeal(dragId,lane);
+  dragId=null;
+});
+
+let touchDrag;
+const laneAt=(x,y)=>document.elementFromPoint(x,y)?.closest('[data-drop]');
+function followTouchDrag(){
+  if(!touchDrag)return;
+  const {x,y}=touchDrag;
+  const edge=52;
+  if(y<edge)window.scrollBy(0,-8);
+  else if(y>window.innerHeight-edge)window.scrollBy(0,8);
+  highlightDrop(laneAt(x,y));
+  touchDrag.frame=requestAnimationFrame(followTouchDrag);
+}
+shell.addEventListener('pointerdown',event=>{
+  const grip=event.target.closest('.drag-grip');
+  if(!grip||event.pointerType==='mouse'||touchDrag)return;
+  grip.setPointerCapture(event.pointerId);
+  touchDrag={id:grip.closest('[data-drag]').dataset.drag,pointer:event.pointerId,x:event.clientX,y:event.clientY};
+  touchDrag.frame=requestAnimationFrame(followTouchDrag);
+});
+shell.addEventListener('pointermove',event=>{
+  if(touchDrag?.pointer!==event.pointerId)return;
+  touchDrag.x=event.clientX;
+  touchDrag.y=event.clientY;
+});
+function endTouchDrag(event){
+  if(touchDrag?.pointer!==event.pointerId)return;
+  const {id,frame}=touchDrag;
+  touchDrag=null;
+  cancelAnimationFrame(frame);
+  dropDeal(id,event.type==='pointerup'?laneAt(event.clientX,event.clientY):null);
+}
+shell.addEventListener('pointerup',endTouchDrag);
+shell.addEventListener('pointercancel',endTouchDrag);
+shell.addEventListener('lostpointercapture',endTouchDrag);
+narrowBoard.addEventListener('change',()=>{
+  if(concept!==2||view!=='pipeline')return;
+  shell.querySelector('.deal-sheet[open]')?.close();
+  render();
 });
 window.addEventListener('popstate',()=>{readURL();query='';filter='';preview=false;render(true);});
 range=0;month='march';reportMode='current';
