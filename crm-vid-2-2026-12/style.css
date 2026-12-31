@@ -267,8 +267,8 @@ dialog form{display:grid;gap:9px}
   .work-top .brands a{padding-inline:5px;overflow-wrap:anywhere}
   .work-top .field select{width:100%;padding-left:8px}
   .brand strong{font-size:16px}
-  .workspace-nav{gap:10px;overflow-x:auto;scrollbar-width:thin;padding-inline:12px}
-  .navlink{flex:none;min-height:44px;white-space:nowrap}
+  .workspace-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;padding-inline:12px}
+  .navlink{min-height:44px;white-space:nowrap}
   .navlink[aria-current]::after{bottom:1px}
   .screen,body[data-concept="2"] .screen{padding:15px 12px 22px;min-height:0}
   .page-heading{align-items:start;margin-bottom:12px;flex-wrap:wrap;gap:8px}

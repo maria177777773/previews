@@ -94,7 +94,7 @@ function header(){
   return `<header class="compare"><div class="compare-top"><a class="compare-title" href="./">Два варианта CRM</a>
     ${segmented(Object.entries(views).map(([id,v])=>[`${id}. ${v.name}`,href({concept:id,screen:v.home,deal:1,phone:'today'}),concept===Number(id)]),'Концепции','concepts')}
     <a href="references.html" class="refs-link">Референсы</a>
-  </div><p>${views[concept].intro}</p></header>`;
+  </div></header>`;
 }
 function workspaceHeader(){
   const links=Object.entries(screenNames).map(([name,value])=>pageLink(value,name,'navlink')).join('');
