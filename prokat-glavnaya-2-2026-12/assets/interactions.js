@@ -1606,7 +1606,7 @@ const media=matchMedia('(max-width:760px)')
 const prefix=consent.querySelector('span')?.firstChild
 const wording=prefix?.nodeType===3?prefix.nodeValue:''
 function place(){
- if(media.matches)card.append(consent);else head.append(consent)
+ card.append(consent)
  if(wording.trim()==='Я даю согласие на')prefix.nodeValue=media.matches?'Даю согласие на ':wording
 }
 place()

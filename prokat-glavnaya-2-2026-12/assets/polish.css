@@ -1,5 +1,5 @@
 :root {
-  --home-section-gap: clamp(56px, 6.7vw, 100px);
+  --home-section-gap: clamp(64px, 9.72vw, 140px);
   --home-section-heading: clamp(28px, 3vw, 44px);
   --home-photo-radius: 22px;
   --home-button-height: 46px;
@@ -29,8 +29,13 @@ body#top, body#top > header {
 #top #custom-kit .spark44 {
   display: none;
 }
-#top #custom-kit .person44 img {
-  object-position: center 65%;
+#top #custom-kit .art44 .person44,
+#top dialog.manager45 .art44 .person44 {
+  inset: 0;
+}
+#top .art44 .person44 img {
+  object-fit: contain;
+  object-position: center;
 }
 #top #custom-kit .copy44 :is(strong,p) {
   color: var(--ink);
@@ -63,12 +68,10 @@ body#top, body#top > header {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover;
+  object-fit: cover !important;
+  padding: 0;
   transform: none !important;
   mix-blend-mode: normal !important;
-}
-#top #popularItems .objectPhoto img[data-review-photo="led-pouf.webp"] {
-  object-fit: contain;
 }
 #top .blueFoot {
   background: #fff;
@@ -143,32 +146,11 @@ body#top, body#top > header {
     column-gap: clamp(24px, 5vw, 76px);
   }
 }
-#top #order.evening47 .night46 :is(h2,p,.legal,.legal a) {
+#top #order.evening47 .night46 :is(h2,p) {
   color: #fff;
 }
 #top #order.evening47 .light46 .coupon46 {
   background: #eeedff;
-}
-#top .fields15 label:has(> input[type=tel]),
-#top .fields44 label:has(input[type=tel]) {
-  position: relative;
-}
-#top .fields15 label:has(> input[type=tel])::after,
-#top .fields44 .number44::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  inset: auto auto 18px 13px;
-  width: 18px;
-  height: 12px;
-  border-radius: 2px;
-  background: linear-gradient(#fff 0 33.33%,#2056bd 33.33% 66.66%,#db323f 66.66% 100%);
-  box-shadow: 0 0 0 1px #0002;
-  pointer-events: none;
-}
-#top .fields15 label > input[type=tel],
-#top .fields44 .number44 input[type=tel] {
-  padding-left: 40px;
 }
 #top :is(#guestCount,#guestCountCustom,#choose194):focus-visible {
   outline: 2px solid var(--teal);
@@ -221,7 +203,9 @@ body#top, body#top > header {
 }
 
 #top #popularItems .object {
-  aspect-ratio: 1.2;
+  aspect-ratio: 4/3;
+  padding: 0;
+  overflow: hidden;
 }
 #top #popularItems .objectPhoto img.ph18:not([data-review-photo]) {
   inset: 0 !important;
@@ -238,4 +222,79 @@ body#top, body#top > header {
   #top #custom-kit .cta44 {
     margin-top: 20px;
   }
+}
+#top #popularItems .objectPhoto img.ph18.sceneShot:not([data-review-photo]) {
+  padding: 0;
+  object-fit: cover !important;
+  object-position: 50% 30%;
+  mix-blend-mode: normal !important;
+}
+#top #custom-kit .art44::before,
+#top dialog.manager45 .art44::before {
+  display: none;
+}
+#top .footbrand .logo img {
+  object-position: left center;
+  transform: translateX(-4.8px);
+}
+#top .channels img.qr21[src*="telegram"] {
+  transform: scale(1.06);
+}
+@media (max-width: 760px) {
+  #top #catalog .cats:not(.open) .category:nth-child(9) {
+    display: flex;
+  }
+  #top #custom-kit .art44 {
+    width: 200px;
+    height: 140px;
+    background: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+  #top #popularItems {
+    grid-auto-columns: 44%;
+  }
+  #top .legal {
+    font-size: 13px;
+    line-height: 1.45;
+    row-gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  #top #order.evening47 label.legal {
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: -.01em;
+    gap: 8px;
+  }
+  #top #order.evening47 label.legal a {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  #top #order.evening47 .coupon46 strong {
+    width: 35%;
+    text-align: center;
+  }
+  #top #order.evening47 .coupon46 small {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #top #custom-kit .art44 {
+    flex: 0 0 140px;
+    min-width: 200px;
+    max-width: none;
+    margin-inline: auto;
+  }
+  #top #custom-kit .art44 .person44,
+  #top #custom-kit .art44 .person44 img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+}
+#top dialog .number44::before {
+  display: none;
 }
