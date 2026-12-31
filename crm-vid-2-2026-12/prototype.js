@@ -100,8 +100,7 @@ function workspaceHeader(){
   const links=Object.entries(screenNames).map(([name,value])=>pageLink(value,name,'navlink')).join('');
   return `<header class="workspace">
     <div class="work-top">
-      <div class="brand"><span class="mark" aria-hidden="true">${brand==='rental'?'П':'К'}</span><strong>${sample().label}</strong></div>
-      ${segmented(Object.entries(samples).map(([key,data])=>[data.label,href({brand:key,deal:1}),brand===key]),'Бизнес','brands')}
+      <div class="business"><span class="business-label">Бизнес</span>${segmented(Object.entries(samples).map(([key,data])=>[data.label,href({brand:key,deal:1}),brand===key]),'Бизнес','brands')}</div>
       ${field('Роль',`<select id="role" data-change="role" aria-label="Роль">${opts([['manager','Менеджер'],['lead','Руководитель']],role)}</select>`)}
     </div>
     <nav class="workspace-nav" aria-label="Экраны CRM">${links}</nav>
@@ -142,12 +141,14 @@ function today(compact=false){
   const spotlight=first?`<section class="spot"><div class="spot-top"><span>${timer}</span><strong>${first.time}</strong></div>
     <h2>${first.task}</h2><p>${first.company} · ${stage(first)}</p><div class="spot-foot">${quick(first)}${button('Готово','complete','on-dark',`data-id="${first.id}"`)}</div></section>`:
     `<section class="spot"><h2>Все задачи выполнены</h2><p>Новые действия появятся здесь.</p></section>`;
-  const overview=`<div class="today-overview"><div><strong>${wait.length}</strong><span>В работе</span></div><div><strong>${wait.filter(d=>d.stage===0).length}</strong><span>Без ответа</span></div><div><strong>${wait.filter(d=>d.priority==='Пропущенный звонок').length}</strong><span>Пропущено</span></div><div><strong>${wait.filter(d=>d.priority==='Контроль КП').length}</strong><span>Контроль КП</span></div></div>`;
+  const counts={work:[wait.length,'В работе'],silent:[wait.filter(d=>d.stage===0).length,'Без ответа'],missed:[wait.filter(d=>d.priority==='Пропущенный звонок').length,'Пропущено'],control:[wait.filter(d=>d.priority==='Контроль КП').length,'Контроль КП']};
+  const keys=concept===1?['silent','missed','work','control']:['work','silent','missed','control'];
+  const overview=`<div class="today-overview">${keys.map(key=>`<div${concept===1&&(key==='silent'||key==='missed')&&counts[key][0]?' class="alert"':''}><strong>${counts[key][0]}</strong><span>${counts[key][1]}</span></div>`).join('')}</div>`;
   return `${compact?'<h2 class="phone-heading">Сегодня</h2>':heading('Сегодня','Вторник, 16 марта')}
     <div class="today-grid">
       <div class="today-side">
-        ${concept===1?`<div class="featured-task" ${query.trim()||filter?'hidden':''}>${spotlight}</div>
-        ${compact?'':`<aside class="today-summary"><h2>На сегодня</h2>${overview}</aside>`}`:overview}
+        ${concept===1?`${compact?'':`<aside class="today-summary"><h2>На сегодня</h2>${overview}</aside>`}
+        <div class="featured-task" ${query.trim()||filter?'hidden':''}>${spotlight}</div>`:overview}
       </div>
       <section class="queue"><div class="section-head"><h2>${concept===1?'Очередь задач':'Действия по сделкам'}</h2><select data-change="order" aria-label="Состояние задач">${opts([['active','Активные'],['done','Выполненные']],order)}</select></div>
       ${compact?'':filters()}<div id="results">${todayResults()}</div></section>
