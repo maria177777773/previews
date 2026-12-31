@@ -1,70 +1,80 @@
 'use strict';
 
-const bannerSelect = document.getElementById('banner');
 const sizeSelect = document.getElementById('size');
 const picture = document.getElementById('art');
+const title = document.getElementById('selected');
 const headline = document.getElementById('offer');
 const description = document.getElementById('message');
 const original = document.getElementById('original');
 const landing = document.getElementById('landing');
-const retina = document.getElementById('retina');
-const brandName = document.getElementById('brand-line');
+const preview = document.getElementById('preview');
+const ideas = [...document.querySelectorAll('[data-banner]')];
 const brands = [...document.querySelectorAll('[data-brand]')];
+const sizes = new Set([...sizeSelect.options].map(option => option.value));
 
-function asset(key, width, height) {
-  return `bannery/${key}-${width}x${height}.jpg`;
+let selected;
+const lastByBrand = {};
+
+function href(key, size) {
+  const url = new URL(location.pathname, location.href);
+  url.searchParams.set('banner', key);
+  if (size && size !== defaultSize) url.searchParams.set('size', size);
+  return url.pathname + url.search;
 }
 
-function render(banner, size, updateHistory) {
+function render(banner, size) {
+  selected = banner;
+  lastByBrand[banner.brand] = banner.key;
+
   const [width, height] = size.split('×').map(Number);
-  const src = asset(banner.key, width, height);
-  bannerSelect.value = banner.key;
+  const src = `bannery/${banner.key}-${width}x${height}.jpg`;
   sizeSelect.value = size;
   picture.width = width;
   picture.height = height;
-  picture.alt = banner.head;
+  picture.alt = banner.label;
   picture.src = src;
+  title.textContent = banner.label;
   headline.textContent = banner.head;
   description.textContent = banner.text;
-  landing.href = banner.link.replace(/\?.*/, '') + new URL(banner.link).hash;
+  landing.href = banner.link;
   original.href = src;
-  const larger = hd[size];
-  retina.hidden = !larger;
-  if (larger) {
-    retina.textContent = `Скачать в увеличенном размере, ${larger.join('×')}`;
-    retina.href = asset(banner.key, ...larger);
+
+  for (const idea of ideas) {
+    const key = idea.dataset.banner;
+    idea.toggleAttribute('aria-current', key === banner.key);
+    if (key === banner.key) idea.setAttribute('aria-current', 'true');
+    idea.href = href(key, size) + '#preview';
   }
-  for (const nav of brands) {
-    const current = nav.dataset.brand === banner.brand;
-    if (current) {
-      nav.setAttribute('aria-current', 'page');
-      brandName.textContent = nav.textContent;
-    } else {
-      nav.removeAttribute('aria-current');
-    }
-    const u = new URL(nav.href);
-    u.searchParams.set('size', size);
-    nav.href = u;
-  }
-  if (updateHistory) {
-    const u = new URL(location.href);
-    u.searchParams.set('banner', banner.key);
-    u.searchParams.set('size', size);
-    history.replaceState(null, '', u);
+  for (const tab of brands) {
+    const brand = tab.dataset.brand;
+    const key = lastByBrand[brand] ?? banners.find(item => item.brand === brand).key;
+    tab.toggleAttribute('aria-current', brand === banner.brand);
+    if (brand === banner.brand) tab.setAttribute('aria-current', 'true');
+    tab.href = href(key, size);
   }
 }
 
-function initial() {
+function selectFromUrl() {
   const params = new URLSearchParams(location.search);
-  const banner = banners.find(x => x.key === params.get('banner')) ?? banners[0];
-  const size = sizes.some(x => x.join('×') === params.get('size')) ? params.get('size') : '1280×720';
-  render(banner, size, false);
+  const banner = banners.find(item => item.key === params.get('banner')) ?? banners[0];
+  const size = params.get('size');
+  render(banner, sizes.has(size) ? size : defaultSize);
 }
 
-function update() {
-  render(banners.find(x => x.key === bannerSelect.value), sizeSelect.value, true);
+function follow(event) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const isIdea = event.currentTarget.hasAttribute('data-banner');
+  history.pushState(null, '', event.currentTarget.href);
+  selectFromUrl();
+  if (isIdea) preview.focus();
 }
 
-bannerSelect.addEventListener('change', update);
-sizeSelect.addEventListener('change', update);
-initial();
+for (const link of [...ideas, ...brands]) link.addEventListener('click', follow);
+
+sizeSelect.addEventListener('change', () => {
+  history.replaceState(null, '', href(selected.key, sizeSelect.value) + location.hash);
+  render(selected, sizeSelect.value);
+});
+window.addEventListener('popstate', selectFromUrl);
+selectFromUrl();
