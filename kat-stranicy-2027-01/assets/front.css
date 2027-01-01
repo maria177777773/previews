@@ -1,0 +1,102 @@
+@font-face{font-family:Ki Commons;src:url(TT_Commons_Pro_Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Ki Roboto;src:url(roboto-cyrillic.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Ki Roboto;src:url(roboto-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20A0-20AB,U+20AD-20C0,U+2212,U+2215,U+FEFF,U+FFFD}
+.ki-front{--ki-text:#1e1b21;--ki-heading:Ki Commons,Arial,sans-serif;--ki-body:Ki Roboto,Arial,sans-serif;--ki-bg:#f7f4ef;--ki-media:#eae4f3;--ki-button:#ffd855;--ki-form-bg:#221931;--ki-gap:clamp(72px,9.7vw,140px);color:var(--ki-text);font:400 18px/1.55 var(--ki-body);margin:0 auto var(--ki-gap);max-width:1400px;text-align:left}
+.ki-front[data-tone="winter"]{--ki-bg:#f1eef8;--ki-media:#e7dff3;--ki-form-bg:#262043}
+.ki-front[data-tone="team"]{--ki-bg:#f5f1e7;--ki-media:#eee8d6;--ki-form-bg:#21283e}
+.ki-front,.ki-front *{box-sizing:border-box}
+.ki-front h1,.ki-front h2,.ki-front h3{color:inherit;font:700 1em/1.02 var(--ki-heading);letter-spacing:-.035em;margin:0;text-transform:none}
+.ki-front p,.ki-front figure{margin:0;color:inherit}
+.ki-front h1{font-size:60px;text-wrap:balance}
+.ki-front h2{font-size:60px;text-wrap:balance}
+.ki-front h3{font-size:32px}
+.ki-front a{color:inherit;text-underline-offset:4px}
+.ki-front img{display:block;height:auto;max-width:100%}
+.ki-front :is(a,button,input,summary):focus-visible{outline:3px solid #7555bc;outline-offset:4px}
+.ki-front .ki-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);min-width:0;gap:clamp(28px,4.5vw,68px);align-items:center;background:var(--ki-bg);border-radius:32px;padding:clamp(28px,4.4vw,66px)}
+.ki-front .ki-copy{min-width:0}
+.ki-front .ki-intro{max-width:40ch;margin-top:22px}
+.ki-front .ki-photo{min-width:0;position:relative;margin:0;align-self:stretch;display:grid;grid-template-rows:1fr auto}
+.ki-front .ki-photo img{width:100%;height:100%;min-height:300px;max-height:590px;object-fit:cover;aspect-ratio:4 / 3;border-radius:22px;background:var(--ki-media)}
+.ki-front .ki-photo figcaption{margin-top:10px;color:#513f5c;font-size:14px;letter-spacing:.005em;text-align:right}
+.ki-front .ki-price{margin:28px 0 0;display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap}
+.ki-front .ki-price strong{font:700 36px/1 var(--ki-heading);white-space:nowrap;letter-spacing:-.02em}
+.ki-front .ki-price span{color:#50475a;font-size:16px}
+.ki-front .ki-actions{display:grid;justify-content:start;justify-items:start;gap:16px;margin-top:22px}
+.ki-front .ki-button{border:0;border-radius:32px;display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:56px;padding:13px 24px;max-width:100%;font:700 20px/1.1 var(--ki-heading);cursor:pointer;text-decoration:none;text-align:center;background:var(--ki-button);color:#19131e;transition:background .18s ease}
+.ki-front .ki-button:hover{background:#ffce32;color:#19131e}
+.ki-front .ki-button:disabled{cursor:default;opacity:.77}
+.ki-front .ki-read{display:inline-flex;min-height:44px;align-items:center;font-size:16px}
+.ki-front .ki-read:hover,.ki-front .ki-card a:hover{color:#653b8e}
+.ki-front .ki-program,.ki-front .ki-faq,.ki-front .ki-contact{margin-top:var(--ki-gap);min-width:0}
+.ki-front .ki-program > h2{margin-bottom:38px;max-width:22ch}
+.ki-front .ki-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:24px}
+.ki-front .ki-card{display:grid;grid-template-rows:auto auto auto 1fr auto;min-width:0;margin:0}
+.ki-front .ki-card img{width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;border-radius:20px;background:var(--ki-media)}
+.ki-front .ki-card .ki-label{margin-top:17px;font-size:14px;letter-spacing:.025em;color:#584865}
+.ki-front .ki-card h3{margin-top:7px}
+.ki-front .ki-card h3 a{text-decoration:none}
+.ki-front .ki-card h3 a:hover{text-decoration:underline}
+.ki-front .ki-card p:last-child{margin-top:11px;max-width:36ch}
+.ki-front .ki-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.38fr);gap:32px;border-top:1px solid #d9d1df;padding-top:38px}
+.ki-front .ki-faq h2{max-width:12ch}
+.ki-front .ki-faq details{border-bottom:1px solid #d9d1df;margin:0}
+.ki-front .ki-faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:19px 0;font:700 24px/1.15 var(--ki-heading)}
+.ki-front .ki-faq summary::-webkit-details-marker{display:none}
+.ki-front .ki-faq summary::after{content:"+";font:400 24px/1.18 var(--ki-body);min-width:22px;text-align:center}
+.ki-front .ki-faq details[open] summary::after{content:"−"}
+.ki-front .ki-faq details p{max-width:61ch;padding:0 32px 21px 0;font-size:16px}
+.ki-front .ki-contact{scroll-margin-top:116px;border-radius:32px;background:var(--ki-form-bg);color:#fff;padding:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,88px)}
+.ki-front .ki-contact h2{max-width:13ch}
+.ki-front .ki-contact-copy p{margin-top:16px;font-size:16px;color:#ede8f4}
+.ki-front .ki-form{min-width:0;margin:0}
+.ki-front .ki-fields{display:grid;gap:13px}
+.ki-front .ki-form label:not(.ki-consent){display:grid;gap:8px;color:white;font-size:14px}
+.ki-front .ki-input{width:100%;min-width:0;min-height:52px;padding:10px 15px;font:400 16px/1.25 var(--ki-body);border:1px solid #fff;border-radius:13px;color:#201b27;background:#fff;appearance:auto;letter-spacing:normal}
+.ki-front .ki-input::placeholder{color:#625b69;opacity:1}
+.ki-front .ki-input[aria-invalid=true]{outline:3px solid #fc867b;outline-offset:2px}
+.ki-front select.ki-input{appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 42%,#241c30 42% 62%,transparent 62%),linear-gradient(135deg,transparent 38%,#241c30 38% 58%,transparent 58%);background-position:right 22px center,right 16px center;background-size:6px 8px;background-repeat:no-repeat}
+.ki-front .ki-phone{position:relative;min-width:0}
+.ki-front .ki-phone input{padding-left:50px}
+.ki-front .ki-flag{position:absolute;z-index:1;left:15px;top:50%;translate:0 -50%;height:14px;width:22px;border:1px solid #d7cfdc;border-radius:2px;background:linear-gradient(to bottom,#fff 0 33.33%,#1750ad 33.34% 66.66%,#d32232 66.67% 100%)}
+.ki-front .ki-consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;color:#fff;font-size:14px;line-height:1.4}
+.ki-front .ki-consent input{width:19px;height:19px;flex:none;accent-color:#ffd855;appearance:auto;margin:0}
+.ki-front .ki-form .ki-button{width:100%}
+.ki-front .ki-status:not(:empty){margin-top:16px;font-size:14px}
+.ki-front .ki-status[data-error]{color:#ffe0db}
+.ki-old-cover.cover{background:none!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important;color:#27212d!important}
+.ki-old-cover.cover::before,.ki-old-cover.cover::after,.ki-old-cover .cov-img{display:none!important}
+.ki-old-cover.cover .cov-in{position:static!important;padding:0!important;color:inherit!important}
+.ki-old-cover.cover .hero-answer{color:inherit!important}
+.ki-old-cover.cover .meta-row{margin:16px 0 20px}
+#rec589145139 .ki-old-title{display:none!important}
+#ki-article-start{scroll-margin-top:105px}
+@media(max-width:840px){
+  .ki-front .ki-hero{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ki-front h1{font-size:48px;text-wrap:initial}
+  .ki-front h2{font-size:48px}
+  .ki-front .ki-hero .ki-photo img{min-height:0;max-height:480px;aspect-ratio:4 / 3}
+  .ki-front .ki-card h3{font-size:28px}
+  .ki-front .ki-faq,.ki-front .ki-contact{grid-template-columns:minmax(0,1fr);gap:22px}
+  .ki-front .ki-faq h2,.ki-front .ki-contact h2{max-width:24ch}
+}
+@media(max-width:600px){
+  .ki-front{font-size:16px}
+  .ki-front .ki-hero{padding:24px;border-radius:23px}
+  .ki-front h1,.ki-front h2{font-size:36px}
+  .ki-front .ki-price strong{font-size:28px}
+  .ki-front .ki-intro{margin-top:16px}
+  .ki-front .ki-price{margin-top:21px}
+  .ki-front .ki-price span{font-size:14px}
+  .ki-front .ki-actions{margin-top:19px;gap:18px;justify-content:stretch;justify-items:stretch}
+  .ki-front .ki-read{justify-content:center}
+  .ki-front .ki-hero .ki-photo img,.ki-front .ki-card img{border-radius:15px}
+  .ki-front .ki-photo figcaption{font-size:14px}
+  .ki-front .ki-program > h2{margin-bottom:24px}
+  .ki-front .ki-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+  .ki-front .ki-faq{padding-top:25px}
+  .ki-front .ki-faq summary{font-size:22px}
+  .ki-front .ki-faq details p{font-size:16px}
+  .ki-front .ki-contact{border-radius:24px}
+}
+@media(prefers-reduced-motion:reduce){.ki-front *{transition:none!important;scroll-behavior:auto!important}}
