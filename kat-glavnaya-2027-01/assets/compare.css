@@ -1,0 +1,6 @@
+.variant-switch{display:flex;align-items:center;justify-content:flex-end;gap:4px;max-width:1328px;margin:0 auto;padding:8px 12px;font:600 14px/1.1 Roboto,sans-serif;box-sizing:border-box}
+.variant-switch a{display:grid;min-width:44px;min-height:40px;place-items:center;padding:0 13px;border-radius:6px;background:#211644;color:#fff;text-decoration:none}
+.variant-switch a[aria-current]{color:#201631;background:#ffc77b}
+.variant-switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@font-face{font-family:Roboto;src:url("roboto-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}
+@font-face{font-family:Roboto;src:url("roboto-latin.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
