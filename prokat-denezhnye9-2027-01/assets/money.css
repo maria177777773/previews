@@ -83,6 +83,8 @@
 .money-terms dd { margin: 5px 0 0; }
 .money-original { display: grid; gap: 8px; }
 .money-selected { font-weight: 700; }
+.money-contents #seatRates .rateTable td { padding-block: 18px; }
+.money-contents #seatRates .estimateLine + .fine { margin-top: 20px; }
 main a.money-photo-link { display: grid; place-items: center; text-align: center; }
 main a.money-photo-link::after { content: 'Фото в карточке'; font-size: 15px; padding: 8px; text-decoration: underline; }
 .money-contents [id] { scroll-margin-top: 84px; }
@@ -91,6 +93,22 @@ main a.money-photo-link::after { content: 'Фото в карточке'; font-s
 }
 @media (max-width: 730px) {
   body.chairIndex .seatMain.money-contents > #seatRates + #chairList { order: 0; }
+  .money-contents #chairList .toolbar138 { row-gap: 18px; }
+  .money-contents #chairList .objectPhoto {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .money-contents #chairList .objectPhoto img {
+    position: absolute;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  .money-contents .pick43 .cta44 { margin-top: 8px; }
   .money-hero { grid-template-columns: minmax(0,1fr); border-radius: 22px; }
   .money-hero-copy { padding: 20px; }
   .money-hero h1 { font-size: 29px; }
