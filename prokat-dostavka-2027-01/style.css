@@ -109,7 +109,7 @@ h2 { font-size: clamp(23px, 2.2vw, 33px); font-weight: 600; line-height: 1.12; l
   font-weight: 800;
 }
 .item-subtotal, .cart-subtotal { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 19px; }
-.item-subtotal { margin: 15px 0 9px; }
+.item-subtotal { margin: 15px 0 17px; }
 .item-subtotal strong { white-space: nowrap; font-weight: 850; }
 .card-actions, .empty-actions {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
@@ -142,6 +142,14 @@ h2 { font-size: clamp(23px, 2.2vw, 33px); font-weight: 600; line-height: 1.12; l
   width: 100%; height: var(--btn-h);
   min-width: 0; padding: 0 9px;
   border: 1px solid #ceced9; border-radius: 9px; background: #fff; color: var(--ink); font-size: 16px;
+}
+.delivery-fields select {
+  appearance: none;
+  padding-right: 28px;
+  background-image: conic-gradient(from 315deg at 50% 75%, var(--ink) 0 90deg, transparent 90deg);
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 10px 8px;
 }
 .delivery-fields input::placeholder { color: var(--muted); }
 .delivery-result { display: grid; gap: 6px; margin-top: 13px; padding-top: 10px; border-top: 1px solid #dbdbe3; }
@@ -216,6 +224,7 @@ h2 { font-size: clamp(23px, 2.2vw, 33px); font-weight: 600; line-height: 1.12; l
 
 body { min-height: 100vh; display: flex; flex-direction: column; }
 body > main { flex: 1; }
+.delivery-quick-line { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
 .delivery-jump {
   display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px;
   min-height: 44px; color: var(--muted); font-size: 16px; text-underline-offset: 3px;

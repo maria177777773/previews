@@ -83,13 +83,13 @@ calc.innerHTML = `
     <label id="access-field" hidden>Как поднять груз
       <select data-field="access">
         <option value="stairs">По лестнице</option>
-        <option value="lift">Грузовой лифт</option>
+        <option value="lift">На лифте</option>
       </select>
     </label>
     <label>Время доставки
       <select data-field="time">
         <option value="day">Днём</option>
-        <option value="timed">К точному времени</option>
+        <option value="timed">Точное время</option>
         <option value="night">Ночью</option>
       </select>
     </label>
