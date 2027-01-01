@@ -1,0 +1,20 @@
+:root { font-family: system-ui, sans-serif; line-height: 1.45; color: #171c19; background: #f6f7f6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: #155f35; text-underline-offset: .16em; }
+a:focus-visible, label:focus-within { outline: 2px solid #155f35; outline-offset: 4px; }
+.index { width: min(48rem, 100%); padding: 24px; margin: 24px auto; }
+.index ul { padding: 0; list-style: none; }
+.index a { display: block; padding: 10px 0; }
+.nav { display: flex; justify-content: space-between; padding: 12px 16px; flex-wrap: wrap; gap: 12px 20px; max-width: 1440px; margin: auto; }
+.nav span { display: flex; flex-wrap: wrap; gap: 12px; }
+.viewport { display: block; margin: 0 auto; }
+.desktop { max-width: 1440px; }
+.mobile { display: none; max-width: 390px; }
+img { display: block; width: 100%; height: auto; background: white; }
+#mobile:checked ~ main .desktop, #desktop:checked ~ main .mobile { display: none; }
+#mobile:checked ~ main .mobile, #desktop:checked ~ main .desktop { display: block; }
+label { cursor: pointer; text-decoration: underline; text-underline-offset: .16em; }
+.mode { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; margin: 0; }
+#desktop:focus-visible ~ .nav label[for="desktop"], #mobile:focus-visible ~ .nav label[for="mobile"] { outline: 2px solid #155f35; outline-offset: 4px; }
+@media (max-width: 700px) { .desktop { display: none; } .mobile { display: block; } }
