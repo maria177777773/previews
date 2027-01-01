@@ -139,3 +139,9 @@ select {
   .price-hero .price-hero-amount { font-size: 32px; }
   .preview-next #guide p { font-size: 16px; }
 }
+
+@media (min-width: 731px) {
+  body:not(.preview-next) #seatRates #priceGrid .rateTable tbody > tr > :is(th, td) {
+    padding-block: 18px !important;
+  }
+}
