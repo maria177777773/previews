@@ -164,7 +164,7 @@ h2 { font-size: clamp(23px, 2.2vw, 33px); font-weight: 600; line-height: 1.12; l
 .related { display: flex; gap: 13px; align-items: center; border: 1px solid var(--rule); padding: 10px; border-radius: 15px; text-decoration: none; min-width: 0; background: #fff; }
 .related:hover, .cart-product:hover { color: var(--accent); }
 .related-image { width: 76px; height: auto; border-radius: 8px; flex: none; }
-.related small, .cart-product small { display: block; color: var(--muted); }
+.related small, .cart-product small { display: block; color: var(--muted); font-size: 14px; }
 .related > span:last-child { margin-left: auto; padding-inline: 5px; }
 .cart-main { min-height: 64vh; }
 .cart-layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 62px); align-items: start; margin: 27px 0 60px; }
