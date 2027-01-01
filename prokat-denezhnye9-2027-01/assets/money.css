@@ -10,14 +10,14 @@
   align-self: center;
   min-width: 0;
 }
-.money-hero h1 { font-size: 48px; line-height: 1.06; letter-spacing: -.04em; }
+body main.money-contents .money-hero h1 { font-size: 48px !important; line-height: 1.06; letter-spacing: -.04em; }
 .money-hero-price {
   font: 700 48px/1.06 var(--face, Rubik, sans-serif);
   letter-spacing: -.035em;
   margin-top: 20px;
 }
 .money-hero-rate { font-size: 17px; margin-top: 8px; max-width: 38ch; }
-.money-zone { color: #41465b; margin-bottom: 11px; font-size: 15px; }
+.money-zone { color: #41465b; margin-bottom: 11px; font-size: 16px; }
 .money-hero-rate a, .money-table a, .money-kit a:not(.btn), .money-original a {
   text-decoration: underline;
   text-underline-offset: .16em;
@@ -41,7 +41,17 @@
 .money-actions .white { background: white; }
 .money-hero-media { display: grid; min-width: 0; background: #edf5fb; }
 .money-hero .money-art { display: contents; }
-.money-hero .money-art .chairArt { display: grid; position: relative; width: auto; height: auto; min-height: 0; aspect-ratio: auto; }
+.money-hero .money-art .chairArt {
+  display: grid;
+  position: relative;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
 .money-hero .money-hero-media img {
   position: static;
   width: 100%;
@@ -52,7 +62,9 @@
 }
 .money-hero[data-fit="contain"] img { object-fit: contain; }
 .money-section { margin-block: clamp(64px, 8vw, 138px) 0; }
+.money-contents :is(.money-section, #guide, #also) h2 { font-size: 40px; }
 .money-section h2 { margin-bottom: 12px; }
+.money-contents #guide p { font-size: 20px; }
 .money-section > p { max-width: 68ch; }
 .money-kits, .money-terms {
   display: grid;
@@ -71,29 +83,33 @@
 }
 .money-kit h3 { font-size: 28px; }
 .money-kit ul { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: 11px; }
-.money-kit li span { display: block; color: #51576b; font-size: 15px; margin-top: 4px; }
+.money-kit li span { display: block; color: #51576b; font-size: 16px; margin-top: 4px; }
 .money-kit-total { font-weight: 700; font-size: 32px; margin: 0 0 10px; }
 .money-section .money-note { margin-top: 16px; color: #464a60; }
 .money-table { width: 100%; border-collapse: collapse; margin-top: 17px; }
 .money-table :is(th,td) { padding: 18px 12px; border-bottom: 1px solid #dedfe7; text-align: left; vertical-align: top; }
 .money-table td { width: 31%; min-width: 105px; }
-.money-table td span { display: block; color: #51576b; font-size: 15px; }
+.money-table td span { display: block; color: #51576b; font-size: 16px; }
 .money-terms div { padding-top: 14px; border-top: 1px solid #dedfe7; min-width: 0; }
-.money-terms dt { font-weight: 700; font-size: 19px; }
+.money-terms dt { font-weight: 700; font-size: 18px; }
 .money-terms dd { margin: 5px 0 0; }
 .money-original { display: grid; gap: 8px; }
 .money-selected { font-weight: 700; }
 .money-contents #seatRates .rateTable td { padding-block: 18px; }
-.money-contents #seatRates .estimateLine + .fine { margin-top: 20px; }
+.money-contents #seatRates.seatEstimate > p.fine { padding-top: 10px; }
+.money-contents:has(#order .manager47) .pick43 { padding: 24px; }
+.money-contents:has(#order .manager47) .pick43 .art44 { display: none; }
 main a.money-photo-link { display: grid; place-items: center; text-align: center; }
 main a.money-photo-link::after { content: 'Фото в карточке'; font-size: 15px; padding: 8px; text-decoration: underline; }
 .money-contents [id] { scroll-margin-top: 84px; }
 @media (max-width: 1000px) {
-  .money-hero h1,.money-hero-price { font-size: 38px; }
+  body main.money-contents .money-hero h1 { font-size: 38px !important; }
+  .money-hero-price { font-size: 38px; }
 }
 @media (max-width: 730px) {
   body.chairIndex .seatMain.money-contents > #seatRates + #chairList { order: 0; }
-  .money-contents #chairList .toolbar138 { row-gap: 18px; }
+  body.chairIndex #chairList #seatFilters { margin-top: 18px; }
+  body.chairIndex #chairList #result138 { margin-top: 18px; }
   .money-contents #chairList .objectPhoto {
     position: relative;
     display: grid;
@@ -111,13 +127,16 @@ main a.money-photo-link::after { content: 'Фото в карточке'; font-s
   .money-contents .pick43 .cta44 { margin-top: 8px; }
   .money-hero { grid-template-columns: minmax(0,1fr); border-radius: 22px; }
   .money-hero-copy { padding: 20px; }
-  .money-hero h1 { font-size: 29px; }
-  .money-hero-price { margin-top: 12px; font-size: 34px; }
+  body main.money-contents .money-hero h1 { font-size: 28px !important; }
+  .money-hero-price { margin-top: 12px; font-size: 32px; }
   .money-hero-rate { font-size: 16px; }
   .money-hero-media { min-height: 0; }
   .money-actions { margin-top: 15px; }
   .money-hero .money-hero-media img { height: auto; aspect-ratio: 4/3; min-height: 200px; max-height: 265px; }
+  body.chairIndex .money-hero-media img { object-position: 68% center; }
   .money-kits, .money-terms { grid-template-columns: 1fr; }
+  .money-contents :is(.money-section, #guide, #also) h2 { font-size: 26px; }
+  .money-contents #guide p { font-size: 18px; }
   .money-table :is(th,td) { padding-inline: 4px; font-size: 16px; }
   .money-contents [id] { scroll-margin-top: 70px; }
 }
