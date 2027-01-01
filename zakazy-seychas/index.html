@@ -31,43 +31,8 @@ dl{display:grid;gap:16px;margin-top:24px}dt{font-size:var(--melko);color:var(--t
 <body>
 <main>
 <h1>Заказы сейчас</h1>
-<p class="kogda">Обновлено 1 января, 10:09</p>
-<article class="zakaz">
-<div class="levo">
-<h2>Разработка мультивалютной системы управленческого финансового учёта</h2>
-<dl>
-<div><dt>Бюджет</dt><dd>По договорённости</dd></div>
-<div><dt>Откликов</dt><dd>0</dd></div>
-<div><dt>Размещён</dt><dd>1 января, 10:08</dd></div>
-<div><dt>Ваша цена</dt><dd>400 000 ₽</dd></div>
-<div><dt>Ваш срок</dt><dd>14 дней</dd></div>
-</dl>
-</div>
-<div class="pravo">
-<p class="tekst" id="t5533888">Доброе утро!
-
-Меня зовут Мария, я разработчик со стажем 10+ лет.
-Могу сделать для вас такую систему учёта для группы компаний. Из цифры в отчёте откроется исходная операция.
-
-Первый прототип покажу через 2-4 дня, затем ещё неделя на разработку основной части. Работаю быстро.
-
-По стоимости от 400 тыс.
-
-Сначала сделаю вам прототип, если понравится, оплатите. Дальше буду сдавать по этапам. Вы ничем не рискуете:)
-
-Мои работы: https://maria-works.ru
-
-Можем созвониться минут на 20-30, затем сразу приступлю.
-Если нужно, пришлю сначала план работ.
-
-Хорошего дня!
-Мария</p>
-</div>
-<div class="knopki">
-<button type="button" class="kn" data-t="t5533888">Скопировать отклик</button>
-<a class="kn kn-svet" href="https://www.fl.ru/projects/5533888/razrabotka-multivalyutnoy-sistemyi-upravlencheskogo-finansovogo-uchta.html" target="_blank" rel="noopener noreferrer">Открыть заказ</a>
-</div>
-</article>
+<p class="kogda">Обновлено 1 января, 10:25</p>
+<p class="pusto">Подходящих заказов сейчас нет.</p>
 </main>
 <script>document.querySelectorAll('button[data-t]').forEach(k=>{const b=k.textContent;let t;k.addEventListener('click',async()=>{const p=document.getElementById(k.dataset.t);let ok=true;
 try{await navigator.clipboard.writeText(p.textContent)}catch(e){const s=getSelection(),r=document.createRange();r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy');if(ok)s.removeAllRanges()}
