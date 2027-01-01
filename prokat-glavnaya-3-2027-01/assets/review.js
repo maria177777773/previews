@@ -5,6 +5,7 @@ const previewOrder = document.querySelector('#order');
 const previewBody = previewOrder.querySelector('.r2-order-form');
 const previewPhone = previewBody.querySelector('input[type=tel]');
 const previewMask = '+7 (___) ___-__-__';
+const blocksButton = document.querySelector('.r2-blocks');
 let lastMenuControl;
 
 function openPreviewMenu(control) {
@@ -37,20 +38,22 @@ previewMenu.addEventListener('close', () => lastMenuControl?.focus({preventScrol
 
 document.addEventListener('click', event => {
   const control = event.target.closest('header [data-act="catalog"],header .hamburger');
-  const link = event.target.closest('a[href^="#"]');
-  const destination = link?.getAttribute('href');
-  if (control || destination === '#catalog-menu') {
+  const link = event.target.closest('a[data-preview-jump],a[href^="#"]');
+  const destination = link?.hash;
+  const plainClick = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  if (plainClick && link?.hasAttribute('data-preview-jump')) blocksButton.setAttribute('aria-expanded', 'false');
+  if (control || (plainClick && destination === '#catalog-menu')) {
     event.preventDefault();
     event.stopImmediatePropagation();
     openPreviewMenu(control || link);
     return;
   }
-  if (link && destination.length > 1 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+  if (plainClick && destination?.length > 1) {
     const target = document.getElementById(destination.slice(1));
     if (target) {
       event.preventDefault();
       event.stopImmediatePropagation();
-      history.replaceState(history.state, '', destination);
+      history.replaceState(history.state, '', new URL(destination, location.href));
       target.scrollIntoView({block: 'start'});
     }
   }
@@ -61,16 +64,12 @@ for (const version of document.querySelectorAll('[data-version]')) {
     const openMenu = previewMenu.open;
     const section = ['choiceP1', 'questions', 'order'].findLast(id =>
       document.getElementById(id).getBoundingClientRect().top <= 150);
-    version.hash = openMenu ? 'catalog-menu' : location.hash || (section || '');
+    version.hash = openMenu ? 'catalog-menu' : (section || '');
   });
 }
 
-const blocksButton = document.querySelector('.r2-blocks');
 blocksButton.addEventListener('click', () => {
   blocksButton.setAttribute('aria-expanded', String(blocksButton.getAttribute('aria-expanded') !== 'true'));
-});
-document.querySelector('#r2-preview-sections').addEventListener('click', () => {
-  blocksButton.setAttribute('aria-expanded', 'false');
 });
 
 if (location.hash === '#catalog-menu') openPreviewMenu(document.querySelector('header .browse'));

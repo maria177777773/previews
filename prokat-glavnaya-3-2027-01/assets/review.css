@@ -12,7 +12,7 @@ html[data-r2] header .action [aria-hidden=true] { color: inherit }
 html[data-r2] header :is(.action,.call39) svg { stroke: currentColor }
 html[data-r2] header .links44 a { color: var(--r2-ink) }
 html[data-r2] .k2 .k2-tag, html[data-r2] .k2 .k2-tag.main {
-  font-size: 12px; line-height: 1.15; padding: 5px 9px; border-radius: 8px; gap: 1px;
+  font-size: 13px; line-height: 1.15; padding: 5px 9px; border-radius: 8px; gap: 1px;
 }
 html[data-r2] .k2 .k2-tag b, html[data-r2] .k2 .k2-tag.main b { font-size: 14px; line-height: 1.1 }
 html[data-r2] .k2 .k2-tag.main b { font-weight: 780 }
@@ -176,6 +176,12 @@ html[data-r2="2"] .r2-order-form:has(.r2-order-contact:not([hidden])) .r2-next {
   html[data-r2] body { padding-bottom: 65px }
   .r2-review { flex-direction: row; gap: 4px; padding: 3px; bottom: 6px }
   .r2-blocks { display: grid; place-items: center; min-height: 44px; border: 0; border-radius: 9px; background: var(--r2-soft); padding: 0 12px; color: var(--r2-ink); cursor: pointer; font: inherit }
-  .r2-review nav { display: none }
-  .r2-review .r2-blocks[aria-expanded=true] + nav { display: grid; grid-template-columns: 1fr 1fr; position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 1px solid var(--r2-line); border-radius: 12px; padding: 3px }
+  #r2-preview-sections { display: none }
+  .r2-review .r2-blocks[aria-expanded=true] + #r2-preview-sections { display: grid; grid-template-columns: 1fr 1fr; position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; background: #fff; border: 1px solid var(--r2-line); border-radius: 12px; padding: 3px }
+}
+@media (min-width: 731px) {
+  html[data-r2] main .block > .title h2 { font-size: clamp(32px,3vw,46px); font-size: round(nearest,3vw,1px); font-size: clamp(32px,round(nearest,3vw,1px),46px) }
+}
+@media (max-width: 730px) {
+  html[data-r2] .k2 h1 { font-size: round(nearest,calc(var(--s) * 82),1px) }
 }
