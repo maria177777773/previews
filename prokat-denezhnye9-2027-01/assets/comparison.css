@@ -22,5 +22,5 @@ select {
   padding-right: 34px;
 }
 body.comparison-next #goods17 .objectPhoto { aspect-ratio: 4/3; }
-body.comparison-next #goods17 .objectPhoto img { inset: 0 !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
+body.comparison-next #goods17 .objectPhoto img { inset: 0 !important; transform: none !important; width: 100% !important; height: 100% !important; object-fit: cover !important; }
 body.comparison-next #goods17 .objectPhoto.still18 img { object-fit: contain !important; }

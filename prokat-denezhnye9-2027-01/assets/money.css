@@ -110,6 +110,7 @@ main a.money-photo-link::after { content: 'Фото в карточке'; font-s
   body.chairIndex .seatMain.money-contents > #seatRates + #chairList { order: 0; }
   body.chairIndex #chairList #seatFilters { margin-top: 18px; }
   body.chairIndex #chairList #result138 { margin-top: 18px; }
+  body.chairIndex .money-contents #chairList #seatSort { padding-inline-end: 32px; }
   .money-contents #chairList .objectPhoto {
     position: relative;
     display: grid;
@@ -120,6 +121,7 @@ main a.money-photo-link::after { content: 'Фото в карточке'; font-s
   .money-contents #chairList .objectPhoto img {
     position: absolute;
     inset: 0 !important;
+    transform: none !important;
     width: 100% !important;
     height: 100% !important;
     object-fit: contain !important;
