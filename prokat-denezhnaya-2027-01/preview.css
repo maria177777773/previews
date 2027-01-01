@@ -21,8 +21,8 @@ header { top: -1px; }
 .preview-next .red:hover { background: #a71337; color: white; }
 .price-hero { display: grid; grid-template-columns: 43% 57%; background: #e4f4ff; border-radius: 32px; overflow: hidden; align-items: stretch; }
 .price-hero-copy { align-self: center; padding: clamp(28px,4vw,66px); }
-.price-hero h1 { text-wrap: balance; }
-.price-hero .price-hero-amount { font: 640 clamp(32px,3.3vw,52px)/1.05 var(--face); margin-top: 22px; letter-spacing: -.04em; color: var(--ink); }
+.price-hero h1 { font-size: 46px; text-wrap: balance; }
+.price-hero .price-hero-amount { font: 640 48px/1.05 var(--face); margin-top: 22px; letter-spacing: -.04em; color: var(--ink); }
 .price-hero .price-hero-note { color: #373744; font-weight: 640; margin-top: 7px; }
 .price-hero-note a { text-decoration: underline; text-underline-offset: 3px; }
 .price-hero-media { min-width: 0; min-height: 330px; }
@@ -55,9 +55,16 @@ header { top: -1px; }
 .preview-table td strong, .preview-table td span { display: block; }
 .preview-table td span { color: var(--muted); font-size: 15px; }
 .preview-next #goods17 { margin-top: clamp(68px,8vw,132px); }
+.preview-next #goods17 .object.item18 { aspect-ratio: 4/3; }
 .preview-next #goods17 .objectPhoto { overflow: hidden; }
-.preview-next #goods17 .objectPhoto img { width: 100%; height: 100%; inset: 0; transform: none; object-fit: cover; }
-.preview-next #goods17 .objectPhoto.still18 img { object-fit: contain; }
+.preview-next #goods17 .objectPhoto img {
+  width: 100% !important;
+  height: 100% !important;
+  inset: 0 !important;
+  transform: none !important;
+  object-fit: cover !important;
+}
+.preview-next #goods17 .objectPhoto.still18 img { object-fit: contain !important; padding: 7%; }
 .preview-next #goods17 .objectPhoto .live18 { opacity: 0; }
 .preview-next #goods17 .objectPhoto:hover .live18 { opacity: 1; }
 .preview-next #goods17 :is(.preview-filter-close,.preview-filter-toggle) { min-height: 44px; }
@@ -75,7 +82,7 @@ header { top: -1px; }
 .preview-form .legal input { width: 20px; height: 20px; min-height: 20px; flex: none; }
 .preview-form .legal a { text-decoration: underline; }
 .preview-form .form-selection { font-weight: 700; }
-.preview-form .form-status { margin: 0; font-weight: 650; }
+.preview-form .form-status { margin: 6px 0 0; font-weight: 650; }
 .preview-next .qaGrid summary { min-height: 52px; }
 .preview-next .services21 .serviceMedia { aspect-ratio: 4/3; }
 @media (max-width: 950px) {
@@ -90,7 +97,7 @@ header { top: -1px; }
   .price-hero-copy { padding: 20px; }
   .price-hero .price-hero-amount { margin-top: 12px; }
   .price-hero .price-hero-note { font-size: 16px; }
-  .price-hero-actions { margin-top: 17px; gap: 8px; }
+  .price-hero-actions { margin-top: 17px; gap: 16px; }
   .price-hero-media { min-height: 0; }
   .price-hero-media img { max-height: 280px; height: auto; aspect-ratio: 4/3; }
   .preview-sets, .preview-conditions, .preview-form { grid-template-columns: 1fr; }
@@ -121,15 +128,14 @@ select {
   background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23191927' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 14px;
   padding-right: 34px;
 }
-.preview-next :is(.preview-set h3,.preview-conditions dt) { font-size: 23px; }
+
+.preview-next main h2 { font-size: 42px !important; }
+.preview-next :is(.preview-set h3,.preview-conditions dt,#extras summary,#also h3,#guide span) { font-size: 22px; }
+.preview-next #guide p { font-size: 18px; }
 .preview-next .preview-set-sum { font-size: 32px; }
-.preview-next .preview-section > h2,
-.preview-next main :is(.block,.zones214,#branding,#p15sheet) > h2,
-.preview-next .block .title h2 { font-size: 42px; }
-.preview-next .preview-section > p { font-size: 18px; }
 @media (max-width: 730px) {
-  .preview-next .preview-section > h2,
-  .preview-next main :is(.block,.zones214,#branding,#p15sheet) > h2,
-  .preview-next .block .title h2 { font-size: 28px; }
-  .preview-next .preview-section > p { font-size: 16px; }
+  .price-hero h1 { font-size: 28px; }
+  .preview-next main h2 { font-size: 28px !important; }
+  .price-hero .price-hero-amount { font-size: 32px; }
+  .preview-next #guide p { font-size: 16px; }
 }
