@@ -40,7 +40,16 @@
 }
 .money-actions .white { background: white; }
 .money-hero-media { display: grid; min-width: 0; background: #edf5fb; }
-.money-hero-media img { width: 100%; height: 100%; min-height: 350px; max-height: 485px; object-fit: cover; }
+.money-hero .money-art { display: contents; }
+.money-hero .money-art .chairArt { display: grid; position: relative; width: auto; height: auto; min-height: 0; aspect-ratio: auto; }
+.money-hero .money-hero-media img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  max-height: 485px;
+  object-fit: cover;
+}
 .money-hero[data-fit="contain"] img { object-fit: contain; }
 .money-section { margin-block: clamp(64px, 8vw, 138px) 0; }
 .money-section h2 { margin-bottom: 12px; }
@@ -81,6 +90,7 @@ main a.money-photo-link::after { content: 'Фото в карточке'; font-s
   .money-hero h1,.money-hero-price { font-size: 38px; }
 }
 @media (max-width: 730px) {
+  body.chairIndex .seatMain.money-contents > #seatRates + #chairList { order: 0; }
   .money-hero { grid-template-columns: minmax(0,1fr); border-radius: 22px; }
   .money-hero-copy { padding: 20px; }
   .money-hero h1 { font-size: 29px; }
@@ -88,7 +98,7 @@ main a.money-photo-link::after { content: 'Фото в карточке'; font-s
   .money-hero-rate { font-size: 16px; }
   .money-hero-media { min-height: 0; }
   .money-actions { margin-top: 15px; }
-  .money-hero-media img { height: auto; aspect-ratio: 4/3; min-height: 200px; max-height: 265px; }
+  .money-hero .money-hero-media img { height: auto; aspect-ratio: 4/3; min-height: 200px; max-height: 265px; }
   .money-kits, .money-terms { grid-template-columns: 1fr; }
   .money-table :is(th,td) { padding-inline: 4px; font-size: 16px; }
   .money-contents [id] { scroll-margin-top: 70px; }
